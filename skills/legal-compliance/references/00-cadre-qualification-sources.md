@@ -11,6 +11,7 @@ Statut : référentiel de conformité juridique · Skill : legal-compliance · T
 | Question | Pourquoi elle compte |
 | --- | --- |
 | Qui édite le site : particulier sans activité professionnelle, entrepreneur individuel, société, association, administration ? | Détermine le contenu des mentions légales et la possibilité de rester anonyme vis-à-vis du public |
+| Le projet est-il porté par un groupe informel qui n'est pas (encore) une association déclarée ? | Un groupe informel n'a pas de personnalité juridique : l'éditeur est la personne physique qui publie. Le site ne doit pas parler d'« adhérents », de « présidente » ni de « cotisation » tant que l'association n'existe pas |
 | Le site a-t-il une activité économique (vente, prestation, publicité, abonnement) ? | Déclenche les obligations du Code de la consommation ou du Code de commerce |
 | Clients particuliers (B2C), professionnels (B2B), ou les deux ? | Les règles de protection du consommateur ne s'appliquent qu'en B2C |
 | Quelles données personnelles sont collectées (formulaire, compte, commande, journaux, analytics) ? | Déclenche le RGPD : information, base légale, durée, droits, registre |

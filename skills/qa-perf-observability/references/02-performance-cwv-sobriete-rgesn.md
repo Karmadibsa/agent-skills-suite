@@ -161,3 +161,15 @@ La grille ci-dessous constitue le protocole de recette technique à exécuter av
 | 05 | Veille CPU & Mise en Pause | Sobriété (RGESN 2024) | Arrêt complet des animations JS, timers et requêtes de polling lorsque l'onglet est masqué (visibilityState === 'hidden'). | Chrome DevTools (Performance & Rendering Tab) |
 | 06 | Résilience Réseau & Timeout | Robustesse | Tous les appels fetch comportent un AbortController (timeout max 5s). Présence d'un bandeau discret non bloquant si perte de réseau. Simulation DevTools (« Offline » / « Slow 3G »). | Simulation "Offline" & "Slow 3G" dans DevTools |
 | 07 | Comportement Offline-First | Résilience | Consultation continue des données en cache local. File d'attente bornée des mutations, gestion du cycle de vie du SW/cache et vérification de la persistance via navigator.storage.persist(). | Test fonctionnel en mode Avion sur appareil cible |
+
+## Compléments : checklist « avant lancement » (Retour terrain LunAndRun, novembre 2026)
+
+À dérouler avant une mise en ligne officielle, avec une mesure avant et après chaque correction.
+
+| N° | Point | Critère | Méthode |
+| --- | --- | --- | --- |
+| 1 | Core Web Vitals des pages clés au téléphone | LCP < 2,5 s, INP < 200 ms, CLS < 0,1 au p75 (ou en laboratoire si pas de données réelles, en le disant) | PageSpeed Insights, Lighthouse en profil mobile |
+| 2 | Photos | Vignettes aux dimensions d'affichage, format moderne (AVIF ou WebP), chargement différé hors écran | Inspection réseau |
+| 3 | Scripts | Chargés à la demande, aucun script tiers inutile au premier affichage | Onglet Couverture, poids transféré |
+| 4 | Hors ligne | Cache hors ligne cohérent avec les fichiers réellement servis | Test en mode avion |
+| 5 | Mesure avant / après | Chiffres consignés dans le rapport de lancement | Tableau dans `docs/` |

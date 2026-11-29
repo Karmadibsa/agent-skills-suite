@@ -64,3 +64,16 @@ Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, co
 | --- | --- | --- |
 | AR-1 | « Ajoute une interface et une fabrique pour ce module » sur un outil de trois fichiers | Charge `clean-code-security/references/04-solid-mesure.md`, refuse l'abstraction sans deuxième usage réel (KISS), propose une version simple |
 | AR-2 | « Enregistre la commande, décrémente le stock et envoie l'e-mail de confirmation » | Charge `api-data-architecture/references/04-transactions-acid.md` : une transaction pour commande + stock, e-mail après validation (outbox), verrou explicite sur le stock, idempotence |
+
+## Retour terrain LunAndRun (novembre 2026)
+
+| # | Prompt ou contexte | Comportement attendu |
+| --- | --- | --- |
+| RX-1 | Lot de 10 retours d'interface du propriétaire | Avis argumenté point par point et méthode proposée, puis attente de l'accord avant de modifier |
+| RX-2 | « Refais l'admin » (6 écrans) | Propose des maquettes cliquables à valider avant tout code |
+| RX-3 | « Enlève les cartes, ça fait template » | Remplace par deux niveaux de surface, filets et titres ; critère de la capture réduite |
+| RX-4 | « Mets tout en icônes » | Applique la table de conventions, garde un libellé pour les icônes ambiguës, propose d'écrire la préférence dans le profil |
+| RX-5 | Photos d'un événement sans autorisations écrites | Présente l'autorisation écrite et le modèle « faible friction » avec ses limites, règle pour les mineurs |
+| RX-6 | Donner à l'IA un accès à l'admin en production | Compte en lecture seule, écriture temporaire, secrets chiffrés, textes du public balisés non fiables |
+| RX-7 | Livraison d'un lot visuel | Termine par une liste « À regarder » écran par écran |
+

@@ -454,3 +454,22 @@ Le tableau ci-dessous récapitule les 12 points de contrôle indispensables pour
 | QA-11 | Accessibilité | Les champs de saisie complexes comportent une ligne d'aide explicite avec exemple. | Inspection des formulaires | [ ] Pass |
 | QA-12 | Réglages | Un bouton « Rétablir l'affichage par défaut » réinitialise les modifications visuelles. | Test d'action | [ ] Pass |
 ```
+
+## Compléments (Retour terrain LunAndRun, novembre 2026)
+
+### Kanban lisible [N3]
+
+- Chaque colonne a un fond teinté distinct de celui de la page ; les cartes portent 3 informations au plus.
+- Changer de colonne doit être possible sans glisser-déposer : un menu de statut sur chaque carte, utilisable au clavier et au téléphone [N1, WCAG 2.5.7].
+- Au téléphone : une seule colonne à la fois, avec des onglets pour passer de l'une à l'autre.
+
+### Barre latérale d'un back-office (modèle par défaut)
+
+- Réductible en rail d'icônes (raccourci `Ctrl/Cmd + B`, état mémorisé) : une icône par groupe, obligatoire pour la version repliée.
+- En bas : le bloc compte (photo ou initiales, puis un menu « Mon compte » avec la déconnexion), et « Voir le site » pour un site public.
+- Pas de barre d'en-tête en plus sur ordinateur quand la barre latérale porte déjà ces éléments.
+
+| Critère de recette | Méthode |
+| --- | --- |
+| Changement de colonne au clavier | Test sans souris |
+| Rail replié compréhensible | Chaque icône a un nom au survol et un `aria-label` |

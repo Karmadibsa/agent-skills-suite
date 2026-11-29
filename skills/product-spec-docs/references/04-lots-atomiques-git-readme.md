@@ -332,3 +332,8 @@ Scénario: [Titre du scénario principal]
 | 7 | Cadrage Feature Request | Le modèle Feature Request inclut le rôle utilisateur (JTBD) et les alternatives analysées. |
 | 8 | Rigueur des Fusion PR | La checklist de PR impose la validation des tests, la propreté du code et l'actualisation de la doc. |
 | 9 | Architecture Documentaire Duale | Le README.md reste accessible à un utilisateur non-technicien tandis que les détails techniques d'exécution IA sont isolés dans AGENTS.md/CLAUDE.md et docs/. |
+
+## Compléments (Retour terrain LunAndRun, novembre 2026)
+
+- Chaque lot atomique livré se clôt par une liste **« À regarder »** écran par écran (format dans `release-deployment`), en plus du CHANGELOG.
+- Un lot visuel de plus de deux écrans commence par une maquette validée (voir `ux-ui-design`).

@@ -36,6 +36,12 @@ Règles :
 - Cible d'affichage : mobile d'abord | desktop d'abord | les deux
 - Niveau d'accessibilité visé : WCAG 2.2 AA | AAA sur les parcours critiques | à confirmer
 
+## Conventions d'interface (préférences du propriétaire, facultatif)
+- Actions en icône seule : convention de la suite | étendue à <liste>
+- Composants : natifs | maison aux couleurs de la marque
+- Accent réservé à : <ex. une seule action principale par écran>
+- Thème sombre : prévu après la refonte | non
+
 ## Conventions du projet
 - Emplacements des livrables : défauts de la suite | <écarts éventuels>
 - Branche principale : <main>

@@ -50,3 +50,8 @@ Si le service entre dans le champ de l'acte européen sur l'accessibilité ou de
 ## 7. Ce qui demande un professionnel du droit
 
 Données de santé ou sensibles, mineurs, traitement à grande échelle ou profilage, transferts hors de l'UE complexes, place de marché ou plateforme d'intermédiation, vente internationale, abonnements avec reconduction, publicité ciblée, litige ou contrôle en cours.
+
+## 8. Compléments (Retour terrain LunAndRun, novembre 2026)
+
+- **Mentions légales dans le pied de page** : un lien permanent en pied de page sur toutes les pages est la lecture courante de l'accès « facile, direct et permanent » exigé par la LCEN [N3]. Il n'est pas nécessaire de les mettre dans le menu principal.
+- **Photos de personnes** : voir la fiche `05-droit-a-l-image.md`.

@@ -47,3 +47,9 @@ Règles strictes :
 3. N'invente aucun score CVSS ni résultat de test non lancé.
 4. Vérifie la sécurité, la cohérence du README.md, l'accessibilité/UX, les données et le principe KISS, puis termine par une Perspective Table Rase (avec comparaison coûts/risques) et un plan de remédiation par lots.
 ```
+
+## 3. Règles pour les lots visuels (Retour terrain LunAndRun, novembre 2026)
+
+- Tout lot qui modifie l'apparence de plus de deux écrans porte la mention **« maquette d'abord »** : maquettes cliquables validées par le propriétaire avant le code (voir `ux-ui-design`).
+- Un retrait de cartes ou de décor s'accompagne toujours de la délimitation qui les remplace (filets, surfaces, titres) : ne jamais seulement supprimer.
+- Chaque lot livré se termine par une section **« À regarder »** : les changements visibles écran par écran, avec où cliquer pour les voir (voir `release-deployment`).

@@ -138,3 +138,25 @@ La grille ci-dessous récapitule les 6 points de contrôle obligatoires à valid
 | CK-04 | Changelog Mises à jour | Le fichier CHANGELOG.md a été mis à jour : les entrées de [Unreleased] ont été transférées sous la version [X.Y.Z] - AAAA-MM-JJ. | [ ] Validé |
 | CK-05 | Tagging Repository | Un tag Git annoté au format vX.Y.Z a été créé et poussé sur le dépôt distant (git push origin vX.Y.Z). | [ ] Validé |
 | CK-06 | Smoke Check & Rollback Ready | Les parcours critiques post-déploiement sont validés en production, et le mécanisme de rollback instantané est opérationnel en cas d'alerte. | [ ] Validé |
+
+## 5. « À regarder » et recette par un testeur (Retour terrain LunAndRun, novembre 2026)
+
+### Liste « À regarder » à chaque livraison [N3]
+
+Distincte du CHANGELOG technique, elle s'adresse au propriétaire et aux testeurs :
+
+```markdown
+## À regarder — version 1.4.0
+1. Accueil de l'admin — le tableau de bord commence par « À faire maintenant ». Où : Admin > Accueil.
+2. Formulaire d'inscription — les erreurs s'affichent sous chaque champ. Où : /inscription, valider le formulaire vide.
+```
+
+Recette : chaque livraison contient cette liste ; chaque ligne nomme l'écran et le geste pour voir le changement.
+
+### Recette par un testeur non technique (option)
+
+- La liste « À regarder » devient une checklist : pour chaque ligne, un lien « Voir », puis « Ça me va » ou « À revoir » avec un commentaire.
+- Les réponses sont regroupées par version pour le propriétaire.
+- Activable sur l'environnement de test, ou en production derrière un réglage réservé aux testeurs.
+- Les points de sécurité et de conformité juridique ne sont jamais soumis à ce testeur : ils restent vérifiés par la recette technique.
+- Mise en œuvre détaillée : skill `ux-feedback-module`, mode « recette ».

@@ -175,3 +175,18 @@ Spécifications d'interaction et directives d'expérience utilisateur pour le gu
 - Les traitements longs (> 5 s) proposent-ils une barre de progression déterminée, des étapes explicites et une option d'annulation ?
 
 - Les spinners possèdent-ils les attributs d'accessibilité appropriés (role="status" et aria-label) ?
+
+## Compléments (Retour terrain LunAndRun, novembre 2026)
+
+### Notifications de résultat visibles [N3, WCAG 2.2]
+
+- Fond plein dans la couleur du type (succès, avertissement, erreur, information), icône du type et texte au contraste AA sur ce fond.
+- Position là où se trouve le regard : en haut au centre, ou près de l'action qui l'a déclenchée ; ne cache jamais un bouton ni le champ concerné.
+- Durée : les erreurs restent jusqu'à leur fermeture ; les autres restent assez longtemps pour être lues, avec pause au survol et au focus (WCAG 2.2.1, réglage du temps).
+- Annoncée aux lecteurs d'écran (`role="status"` pour l'information, `role="alert"` pour l'erreur) ; fermable au clavier, et d'un toucher au téléphone.
+
+| Critère de recette | Méthode |
+| --- | --- |
+| Couleur pleine et contraste AA pour chaque type | Mesure des couleurs rendues |
+| Aucune notification ne masque une action | Test à 375 px et 1440 px |
+| Les erreurs ne disparaissent pas seules | Test manuel |

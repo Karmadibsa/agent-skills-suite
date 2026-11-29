@@ -187,3 +187,15 @@ Réalise un audit UX/UI méthodique du projet ci-joint (code source, composants 
    - Correctif Code / Design exact : [Fournir le code HTML/CSS/React ou les instructions de redesign exactes]
 
 Commence immédiatement l'analyse dès réception des fichiers du projet.
+
+## Compléments (Retour terrain LunAndRun, novembre 2026)
+
+### Retirer les cartes ne suffit pas : remplacer la délimitation [N3]
+
+Supprimer les cartes sans rien mettre à la place produit un écran plat où l'œil ne sait plus où se poser, souvent pire qu'avant. Quand on retire des cartes :
+
+- garder au plus **deux niveaux de surface** : un fond de page légèrement teinté, et des zones claires délimitées par un filet de 1 px et un titre ;
+- jamais de zone dans une zone ;
+- une barre latérale sur un fond qui lui est propre.
+
+Critère de recette : sur une capture réduite à 25 %, chaque zone de l'écran se repère d'un coup d'œil.

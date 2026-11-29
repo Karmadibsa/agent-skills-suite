@@ -59,3 +59,15 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 | ID | Contrôle | Ce qu'il faut inspecter | Alerte / Écart |
 | --- | --- | --- | --- |
 | CHK-PRD-01 | Utilité réelle des fonctionnalités | Cohérence avec le besoin utilisateur et le périmètre validé | Fonctionnalité gadget ou hors périmètre ajoutant de la dette |
+
+## Bloc G — Architecture de l'information (Retour terrain LunAndRun, novembre 2026)
+
+À inspecter systématiquement dès qu'il y a une navigation (site public ou back-office).
+
+| Point de contrôle | Méthode | Critère |
+| --- | --- | --- |
+| Inventaire des entrées de navigation | Lister toutes les entrées de menus, barres et pieds de page | Liste complète dans le rapport |
+| Doublons et entrées orphelines | Comparer libellés et destinations | Aucun doublon, aucune page inaccessible depuis la navigation |
+| Coût des tâches fréquentes | Compter les touchers ou clics pour les 3 à 5 tâches les plus fréquentes | Chaque tâche fréquente en 3 actions au plus, ou écart justifié |
+| Regroupement | Vérifier que les entrées sont rangées par thèmes compris des utilisateurs | Au plus 5 à 7 groupes au premier niveau (heuristique [N3]) |
+| Proposition | Rédiger 2 options de rangement et une recommandation | Présentes dans le rapport, avec le nombre d'entrées avant et après |

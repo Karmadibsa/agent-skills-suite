@@ -126,3 +126,15 @@ Standard d'ergonomie inter-plateformes pour le design d'interfaces adaptatives, 
 | Validation / Soumission | Cmd/Ctrl + Enter ou Enter | Valide le formulaire ou confirme l'action principale |
 | Navigation dans les listes | ↑ / ↓ | Déplace le focus visuel d'une ligne à l'autre |
 | Menu d'actions contextualisé | Shift + F10 ou touche Menu | Ouvre le menu contextuel de l'élément sélectionné |
+
+## Compléments (Retour terrain LunAndRun, novembre 2026)
+
+### Back-office utilisé surtout au téléphone
+
+Quand l'administration est utilisée surtout au téléphone (bénévoles, équipe terrain) :
+
+- barre de navigation basse : 4 entrées et « Plus », dans la zone du pouce ;
+- titre de l'écran compact dans la barre du haut (le fil d'Ariane reste) au lieu d'un grand titre de page ;
+- action principale en bas à droite.
+
+Critère : les tâches fréquentes se font d'une main, sans remonter en haut de l'écran.

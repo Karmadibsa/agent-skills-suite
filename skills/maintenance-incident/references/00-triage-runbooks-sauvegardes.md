@@ -64,3 +64,19 @@ Avant toute mise en production ou clôture d'un ticket de maintenance, le respon
 | 4 | Nettoyage Code & Fichiers | Absence totale de code mort, de commentaires temporaires, de fichiers orphelins ou de logs de debug résiduels. | [ ] |
 | 5 | Test de Non-Régression | Un test ciblé couvrant le cas corrigé a été ajouté et l'ensemble de la suite de tests passe avec succès. | [ ] |
 | 6 | Traçabilité & Changelog | Les entrées ont été renseignées dans CHANGELOG.md (Fixed) et l'état final documenté dans docs/HANDOFF.md. | [ ] |
+
+## Compléments (Retour terrain LunAndRun, novembre 2026)
+
+### Statut d'un retour ou d'un ticket
+
+Un retour ne passe à « traité » **qu'une fois la correction en production** et vérifiée. Avant : « corrigé, en attente de mise en ligne ». Critère : aucun retour « traité » dont la correction n'est pas déployée.
+
+### Sauvegarde manuelle avec rappel (option)
+
+Quand le propriétaire refuse d'automatiser les sauvegardes (par exemple pour ne confier aucune clé à un service) :
+
+- sauvegarde manuelle tous les 1 à 2 mois, procédure écrite pas à pas ;
+- rappel visible par le propriétaire seul après 2 mois sans sauvegarde, avec un bouton « J'ai fait une sauvegarde » qui enregistre la date ;
+- un essai de restauration au moins une fois, pour vérifier que la sauvegarde est exploitable.
+
+Limite à dire clairement : le risque d'oubli est réel ; la sauvegarde automatique reste préférable quand elle est acceptable.

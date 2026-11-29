@@ -310,3 +310,24 @@ Le tableau suivant regroupe l'ensemble des points de contrôle obligatoires à v
 - L'animation Shimmer ne provoque aucun saut d'image (60 fps constants) et n'affecte pas les propriétés de layout/reflow.
 
 - En activant la réduction de mouvement dans le système d'exploitation, toutes les apparitions échelonnées et le Shimmer sont désactivés instantanément.
+
+## Compléments (Retour terrain LunAndRun, novembre 2026)
+
+### Accueil d'un petit back-office
+
+Un tableau de bord opérationnel, dans cet ordre :
+
+1. **À faire maintenant** : 3 actions au plus ;
+2. **Cette semaine** : l'état de la semaine ;
+3. **Tâches de l'équipe** en version compacte : 3 à 5 tâches avec la personne et l'échéance, et « Voir tout ».
+
+### Statistiques d'audience
+
+- Chiffres clés avec la **moyenne par jour** sur la période.
+- Une ligne de moyenne sur l'histogramme.
+- Les pages les plus vues en tableau (chiffres alignés à droite).
+
+| Critère de recette | Méthode |
+| --- | --- |
+| L'accueil commence par des actions, pas par des chiffres | Inspection |
+| Moyenne par jour affichée avec la période | Inspection |

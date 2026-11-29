@@ -320,3 +320,21 @@ Chaque choix de composant, de disposition spatiale ou de comportement d'interact
 ```
 
 Ne génère aucun code front-end tant que ce bloc de justification n'est pas intégralement renseigné.
+
+## Compléments (Retour terrain LunAndRun, novembre 2026)
+
+### Dernière étape d'un assistant
+
+La dernière étape montre **ce qui reste à faire** : 2 ou 3 actions suivantes avec un lien direct, pas un récapitulatif complet (et jamais de cartes dans des cartes) [N3]. Critère : l'utilisateur sait quoi faire ensuite sans relire tout ce qu'il a saisi.
+
+### Composants aux couleurs de la marque (option)
+
+- **Par défaut, garder les éléments natifs** (`<select>`, cases, date) : ils sont accessibles et adaptés au téléphone [N1].
+- Styler un `<select>` fermé ne change pas la liste ouverte, qui reste celle du système : le dire clairement au propriétaire.
+- Si l'identité de marque l'exige (réglage du profil projet), prévoir dès la conception une petite bibliothèque de composants réutilisables : liste déroulante, cases, interrupteur, date, fichier, fenêtre, notification. Chaque composant améliore l'élément natif, qui reste dans la page pour les formulaires et l'accessibilité, et suit le modèle WAI-ARIA correspondant (listbox, combobox, switch, dialog) [N1].
+- Liste déroulante maison : panneau sous le champ sur ordinateur, tiroir qui monte du bas au téléphone.
+
+| Critère de recette | Méthode |
+| --- | --- |
+| Composant maison utilisable au clavier et au lecteur d'écran | Test clavier, NVDA ou VoiceOver |
+| Valeur transmise par le formulaire | Envoi réel du formulaire |

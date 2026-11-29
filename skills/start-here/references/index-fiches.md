@@ -27,6 +27,7 @@ Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation
 | `clean-code-security/references/02-securite-applicative-owasp-secrets.md` | Application des contrôles OWASP Top 10 et OWASP ASVS : validation stricte aux frontières, requêtes paramétrées anti-SQLi, échappement anti-XSS, protection CSRF, contrôle d'accès B… | Manipulation d'entrées utilisateur, auth, fichiers ou réseau |
 | `clean-code-security/references/03-hygiene-git-nettoyage-scripts-locaux.md` | Propreté du dépôt (absence de fichiers *_old, *_backup, *_v2 ou de code commenté), configuration strict du .gitignore, commits atomiques (Conventional Commits), versionnement SemV… | Création de dépôt, fin de lot ou phase de nettoyage |
 | `clean-code-security/references/04-solid-mesure.md` | Les cinq principes SOLID (responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances) expliqués avec exemples avant/après,… | Conception ou revue d'un module métier, d'une interface ou d'une hiérarchie de classes ; avant d'ajouter une abstraction |
+| `clean-code-security/references/05-agent-ia-en-production.md` | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes du public marqués non fiables, validation humaine des actions irrévers… | Dès qu'un assistant IA reçoit un accès à une application en production |
 
 ## full-project-audit
 
@@ -49,6 +50,7 @@ Conformité juridique d'un site ou d'une application en France et dans l'UE — 
 | `legal-compliance/references/02-rgpd-confidentialite-cookies.md` | Politique de confidentialité, bases légales, durées, droits, registre, sous-traitants, transferts, violations, cookies et traceurs | Dès qu'une donnée personnelle est collectée ou qu'un traceur non exempté est déposé |
 | `legal-compliance/references/03-cgu-cgv.md` | CGU, CGV B2C (information précontractuelle, rétractation, garanties, médiation) et B2B (paiement, pénalités), modèles de plan | Compte utilisateur, contenu publié par des utilisateurs, vente ou abonnement |
 | `legal-compliance/references/04-mise-en-oeuvre-verification.md` | Intégration dans le produit (pages, liens, bandeau cookies sans dark pattern, formulaires, tunnel de commande), checklist QA, accessibilité | Au moment d'intégrer les documents et avant la mise en ligne |
+| `legal-compliance/references/05-droit-a-l-image.md` | Droit à l'image : autorisation écrite ou modèle « faible friction » avec ses limites, règles pour les mineurs, retrait | Dès que le site publie des photos de personnes reconnaissables |
 
 ## maintenance-incident
 
@@ -153,6 +155,7 @@ Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobil
 | `ux-ui-design/references/04-accessibilite-typo-couleurs-motion.md` | Conformité WCAG 2.2 (AA/AAA), échelles typographiques fluides, palettes perceptuelles OKLCH, animations à valeur informative & gestion de prefers-reduced-motion. | Dès qu'on définit ou audite le Design System, les variables CSS ou l'accessibilité |
 | `ux-ui-design/references/07-anti-patterns-et-anti-slop.md` | Liste noire des anti-patterns d'interfaces IA, règles strictes d'éradication du slop visuel/structurel/textuel/code, grille et prompt d'audit pré-livraison. | Avant toute génération de code frontend ou revue de conception |
 | `ux-ui-design/references/12-coga-humain-ia-ethique-i18n.md` | Recommandations cognitives W3C COGA, guidage des interactions Humain-IA, prévention des Dark Patterns, internationalisation (LTR/RTL) & gestion de l'état déconnecté. | Interfaces intégrant de l'IA, applications internationales ou public spécifique |
+| `ux-ui-design/references/13-conventions-icones-visionneuse.md` | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de visionneuse photo accessible | Dès qu'un écran utilise des actions en icône ou affiche des photos en grand |
 
 ## Compléments externes (facultatifs)
 
