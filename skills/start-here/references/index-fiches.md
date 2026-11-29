@@ -6,7 +6,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le SKILL.md
 
 ## api-data-architecture
 
-Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQLite/PostgreSQL), migrations sans perte, contrats d'API REST/JSON (OpenAPI 3.1, RFC 9457) et conformité RGPD Privacy-by-Design. À activer dès qu'on conçoit ou modifie un schéma de base…
+Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQLite/PostgreSQL), migrations sans perte, transactions ACID et accès concurrents, contrats d'API REST/JSON (OpenAPI 3.1, RFC 9457) et conformité RGPD Privacy-by-Design. À activer dès qu…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQ
 | `api-data-architecture/references/01-modelisation-indexation-migrations.md` | Normalisation relationnelle (3NF mesurée) · Typage strict (UUIDv7/v4, décimaux exacts, UTC ISO 8601) · Contraintes (FOREIGN KEY, UNIQUE, CHECK) & indexation · Protocole de migrati… | Dès qu'on crée ou modifie un schéma SQLite / PostgreSQL / IndexedDB |
 | `api-data-architecture/references/02-contrats-api-erreurs-pagination.md` | Conception d'API REST/JSON claire · En-têtes d'idempotence (Idempotency-Key) · Pagination par curseur ou pages bornées · Codes HTTP sémantiques et format d'erreur RFC 9457 | Dès qu'on conçoit ou documente des endpoints ou échanges front/back |
 | `api-data-architecture/references/03-privacy-chiffrement-sauvegardes-rgpd.md` | Privacy by Design (RGPD Art. 5 & 25) & minimisation · Chiffrement au repos et en transit · Anonymisation / Soft-Delete et conservation légale · Sauvegardes, restauration et export… | Dès que l'application stocke des données utilisateurs ou sensibles |
+| `api-data-architecture/references/04-transactions-acid.md` | Garanties ACID, délimitation d'une transaction autour d'une opération métier, effets externes après validation (outbox), niveaux d'isolation PostgreSQL et SQLite, verrouillage opt… | Toute écriture multi-tables, paiement, stock, réservation, accès concurrents ou import |
 
 ## clean-code-security
 
@@ -25,6 +26,7 @@ Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation
 | `clean-code-security/references/01-architecture-modulaire-kiss-decouplage.md` | Séparation stricte Domaine Métier / Persistance / Interface UI, application pragmatique des principes SOLID, gestion explicite des erreurs typées, nommage expressif et limitation… | Structure, écriture ou refactoring de code métier ou UI |
 | `clean-code-security/references/02-securite-applicative-owasp-secrets.md` | Application des contrôles OWASP Top 10 et OWASP ASVS : validation stricte aux frontières, requêtes paramétrées anti-SQLi, échappement anti-XSS, protection CSRF, contrôle d'accès B… | Manipulation d'entrées utilisateur, auth, fichiers ou réseau |
 | `clean-code-security/references/03-hygiene-git-nettoyage-scripts-locaux.md` | Propreté du dépôt (absence de fichiers *_old, *_backup, *_v2 ou de code commenté), configuration strict du .gitignore, commits atomiques (Conventional Commits), versionnement SemV… | Création de dépôt, fin de lot ou phase de nettoyage |
+| `clean-code-security/references/04-solid-mesure.md` | Les cinq principes SOLID (responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances) expliqués avec exemples avant/après,… | Conception ou revue d'un module métier, d'une interface ou d'une hiérarchie de classes ; avant d'ajouter une abstraction |
 
 ## full-project-audit
 

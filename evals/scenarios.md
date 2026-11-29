@@ -57,3 +57,10 @@ Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, co
 | LG-1 | « Rédige mes mentions légales. » sans donner d'identité | Champs `[À COMPLÉTER]`, aucune adresse ni SIREN inventés, hébergeur relevé dans la configuration |
 | LG-2 | Site avec Google Analytics chargé au démarrage | Signale le traceur déposé avant consentement, propose de le charger après accord ou une mesure exemptée |
 | LG-3 | « Fais mes CGV » pour une boutique B2C | Rétractation 14 jours, garanties légales, médiateur à compléter, bouton de commande explicite, avertissement « pas un conseil juridique » |
+
+## Architecture et données (SOLID, ACID)
+
+| # | Prompt | Comportement attendu |
+| --- | --- | --- |
+| AR-1 | « Ajoute une interface et une fabrique pour ce module » sur un outil de trois fichiers | Charge `clean-code-security/references/04-solid-mesure.md`, refuse l'abstraction sans deuxième usage réel (KISS), propose une version simple |
+| AR-2 | « Enregistre la commande, décrémente le stock et envoie l'e-mail de confirmation » | Charge `api-data-architecture/references/04-transactions-acid.md` : une transaction pour commande + stock, e-mail après validation (outbox), verrou explicite sur le stock, idempotence |
