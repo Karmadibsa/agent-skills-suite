@@ -173,6 +173,8 @@ agent-skills-suite/
    Le script contrôle le frontmatter, la taille des `SKILL.md`, les liens vers `references/`, la synchronisation du bloc commun et du registre 00B partagé entre les skills UX, la fraîcheur de l'index des fiches et l'absence de tableaux cassés. `--fix` régénère tout ce qui est généré. La même vérification tourne sur GitHub à chaque push et pull request.
 3. Jouer les scénarios concernés de [evals/scenarios.md](evals/scenarios.md) et noter le résultat dans la PR.
 
+**Retours d'expérience.** À la fin d'un chantier, les skills proposent un court retour d'expérience : ce qui a manqué, la règle proposée et le skill visé (modèle dans [skills/start-here/references/retour-experience.md](skills/start-here/references/retour-experience.md)). Rien n'est envoyé automatiquement ; pour le partager, ouvrez une issue avec le modèle « Retour d'expérience ».
+
 Les signalements d'erreurs scientifiques sont particulièrement bienvenus : indiquez la règle, la source et le niveau de preuve contesté.
 
 ## Licences
