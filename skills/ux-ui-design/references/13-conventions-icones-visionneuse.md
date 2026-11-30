@@ -2,6 +2,19 @@
 
 Statut : référentiel UX/UI · Skill : ux-ui-design · Origine : Retour terrain LunAndRun, novembre 2026, recoupé avec NN/g et WAI-ARIA APG.
 
+## 0. Des icônes SVG d'une seule bibliothèque, jamais d'emoji [N3]
+
+- Choisir **une** bibliothèque d'icônes au début du projet et s'y tenir : par exemple Lucide (licence ISC), Heroicons (MIT), Phosphor (MIT) ou Tabler (MIT). Vérifier la licence avant de l'embarquer.
+- Intégrer les icônes en SVG (dans le code ou via un sprite local), sans police d'icônes ni appel réseau ; couleur par `currentColor`, épaisseur de trait égale à celle du texte voisin, taille de 16 à 24 px dans l'interface.
+- **Aucun emoji ni symbole typographique (✓, ✕, ▶, ⚠) en guise d'icône** : rendu différent selon le système, couleur et taille non maîtrisées, nom lu à voix haute par les lecteurs d'écran.
+- Icône décorative à côté d'un texte : `aria-hidden="true"`. Icône seule : `aria-label` sur le bouton (voir section 1).
+- Les emojis restent possibles comme **contenu** (messages ou réactions des utilisateurs).
+
+| Critère de recette | Méthode |
+| --- | --- |
+| Aucun emoji ni symbole utilisé comme icône dans l'interface | Recherche des plages Unicode emoji et des symboles dans le code |
+| Toutes les icônes viennent de la même bibliothèque | Inspection |
+
 ## 1. Table de conventions d'icônes, à fixer en début de projet
 
 Une icône n'est comprise sans texte que si elle est quasi universelle (NN/g, *Icon Usability*) [N3]. Fixer cette table une fois pour tout le projet, puis l'appliquer partout de la même façon.

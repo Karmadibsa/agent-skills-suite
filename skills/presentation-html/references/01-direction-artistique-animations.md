@@ -7,6 +7,7 @@ Statut : référentiel Présentations · Skill : presentation-html. Pour l'ident
 - **Palette restreinte** : 3 à 4 couleurs et un seul accent, utilisé pour ce qui doit attirer l'œil (le mot-clé, le chiffre à retenir, l'étape en cours).
 - **Deux polices au plus**, embarquées dans le fichier (WOFF2) : une pour les titres, une pour le texte.
 - **Composants réutilisés partout** : deux colonnes, rangée de chiffres clés, carte, flux en étapes, tableau, citation. Une nouvelle diapo assemble ces composants ; on n'en invente pas un nouveau par diapo.
+- **Icônes** : SVG d'une seule bibliothèque (Lucide, Heroicons, Phosphor, Tabler… en vérifiant la licence), embarquées dans le fichier, en `currentColor`. Jamais d'emoji ni de symbole typographique (✓, ✕, ▶) en guise d'icône : rendu différent selon l'ordinateur de soutenance, couleur non maîtrisée.
 - **Un procédé de signature** tiré du sujet (un motif, une mascotte, une forme), utilisé avec logique, pas en décoration. Une mascotte « fil rouge » peut guider le regard (pointer, zoomer, écrire au tableau) avec des bulles très courtes et rares.
 
 ## 2. Contraintes du vidéoprojecteur [N3]

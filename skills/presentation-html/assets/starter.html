@@ -56,7 +56,10 @@ body.idle, body.idle * { cursor: none !important; }
 .flow { display: flex; gap: 24px; align-items: stretch; margin-top: auto; }
 .flow .step { flex: 1; padding: 36px; border: 2px solid var(--line); border-radius: 16px; background: var(--bg-2); }
 .flow .step b { display: block; font: 600 36px/1.2 var(--display); color: var(--ink); margin-bottom: 12px; }
-.flow .arrow { align-self: center; font-size: 48px; color: var(--accent); }
+.flow .arrow { align-self: center; color: var(--accent); }
+.ic-arrow { width: 48px; height: 48px; display: block; }
+.ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+.p-btn { display: inline-flex; align-items: center; gap: 4px; }
 .card { padding: 40px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); }
 .quote { font: 500 italic 52px/1.25 var(--display); color: var(--ink); }
 .window { border-radius: 18px; overflow: hidden; background: #1C222B; border: 1px solid #333B46;
@@ -225,9 +228,9 @@ body.regie .p-next { display: none; }
       <h2>Trois étapes, aucune relance manuelle.</h2>
       <div class="flow">
         <div class="step" data-beat="1"><b>1. Créneau</b><p>Le responsable publie un créneau.</p></div>
-        <div class="arrow" data-beat="2">→</div>
+        <div class="arrow" data-beat="2"><svg class="ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="step" data-beat="2"><b>2. Rappel</b><p>Les bénévoles reçoivent un rappel au bon moment.</p></div>
-        <div class="arrow" data-beat="3">→</div>
+        <div class="arrow" data-beat="3"><svg class="ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="step" data-beat="3"><b>3. Confirmation</b><p>Le planning se remplit tout seul.</p></div>
       </div>
       <aside class="notes">
@@ -292,7 +295,7 @@ body.regie .p-next { display: none; }
       <button role="tab" aria-selected="false" data-tab="chrono">Chrono</button>
     </div>
     <span class="spacer"></span>
-    <button class="p-btn" id="btn-regie" title="Ouvrir le prompteur dans une 2e fenêtre">↗ 2e écran</button>
+    <button class="p-btn" id="btn-regie" title="Ouvrir le prompteur dans une 2e fenêtre"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 2e écran</button>
   </div>
   <div class="p-body" id="p-script"></div>
   <div class="p-body p-qa" id="p-qa" hidden></div>
@@ -306,6 +309,12 @@ body.regie .p-next { display: none; }
 
 <script>
 /* ===== Configuration : blocs et durées cibles (minutes) ===== */
+/* Icônes SVG (aucun emoji ni symbole typographique en guise d'icône) */
+const ICON = {
+  play: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7z" fill="currentColor"/></svg>',
+  pause: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>',
+  reset: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
 const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo': 5, 'Défense': 8 }, wordsPerMinute: 135 };
 
 (function () {
@@ -477,8 +486,8 @@ const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo'
   function renderChrono() {
     const st = stats();
     let h = '<div class="chrono-big">' + fmt(st.total) + '</div><p>';
-    h += '<button class="p-btn" id="c-play">' + (running ? '⏸ Pause' : '▶ Démarrer') + '</button> ';
-    h += '<button class="p-btn" id="c-reset">↺ Remettre à zéro</button> <button class="p-btn" id="c-copy">Copier le bilan</button></p>';
+    h += '<button class="p-btn" id="c-play">' + (running ? ICON.pause + ' Pause' : ICON.play + ' Démarrer') + '</button> ';
+    h += '<button class="p-btn" id="c-reset">' + ICON.reset + ' Remettre à zéro</button> <button class="p-btn" id="c-copy">Copier le bilan</button></p>';
     h += '<p class="p-sec">Blocs (réel / cible)</p>';
     Object.keys(DECK.blocks).forEach(n => {
       const t = st.blocks[n] || 0, target = DECK.blocks[n] * 60000, pct = Math.min(100, t / target * 100);

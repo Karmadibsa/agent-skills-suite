@@ -81,7 +81,8 @@ Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet),
 
 1. **Cadrer** : public, durée totale, blocs et leur durée cible, intervenants, message à retenir en une phrase, démo live ou non. Poser au plus trois questions si ces éléments manquent.
 2. **Écrire le fil** avant tout visuel (fiche `00`) : une liste de diapos, chacune avec son titre-assertion, sa preuve visuelle, son intervenant et sa phrase de transition. La faire valider.
-3. **Fixer la direction artistique** (fiche `01`, et `ux-art-direction` si installé) : palette de 3 à 4 couleurs et un accent, deux polices embarquées, 5 à 6 composants réutilisés partout.
+3. **Fixer la direction artistique** (fiche `01`, et `ux-art-direction` si installé) : palette de 3 à 4 couleurs et un accent, deux polices embarquées, une bibliothèque d'icônes SVG, 5 à 6 composants réutilisés partout.
+3b. **Maquette initiale** : monter d'abord 3 diapos types (la couverture, une diapo de contenu, une diapo de chiffres) et les faire valider avant de construire toute la présentation.
 4. **Monter les diapos** dans `starter.html` : contenu court à l'écran, détail dans les notes de l'orateur ; étapes d'animation (`data-beat`) calées sur le script.
 5. **Ajouter les outils de soutenance** (fiche `02`) : script par étapes, questions du jury, pense-bête, blocs chronométrés, annexes et plan B.
 6. **Vérifier** (fiche `03`) : syntaxe des scripts, parcours de toutes les diapos dans un navigateur à 1920 × 1080 et à 1280 × 720, zéro erreur console, zéro débordement, PDF de secours généré.
@@ -94,4 +95,5 @@ Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet),
 - Aucun chiffre inventé ni arrondi flatteur : les objectifs non atteints sont dits tels quels.
 - Rien de visible pour le public qui ne lui est destiné : mode présentateur, aide et boutons invisibles sur l'écran projeté.
 - Fonctionne sans réseau : aucune ressource externe.
+- Des icônes SVG d'une seule bibliothèque, jamais d'emoji ni de symbole typographique en guise d'icône.
 - `prefers-reduced-motion` respecté ; aucun clignotement de plus de trois fois par seconde (WCAG 2.3.1) [N1].

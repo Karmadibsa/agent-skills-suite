@@ -202,9 +202,9 @@ h3 { margin: 0; font-size: 1.0625rem; letter-spacing: -0.01em; }
 .code-body .prose { margin-top: var(--s3); }
 .flags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: var(--s3) var(--s5) var(--s4); list-style: none; }
 .flags li { padding: 3px 10px; border-radius: 999px; background: var(--bad-soft); color: var(--bad); font-size: 0.8125rem; font-weight: 600; }
-.flags li::before { content: "✕ "; }
+.flags li::before, .verdict-bad .verdict-n::before, .verdict-good .verdict-n::before { content: ""; display: inline-block; width: 0.85em; height: 0.85em; margin-right: 0.35em; vertical-align: -0.05em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat; }
 .flags-good li { background: var(--good-soft); color: var(--good); }
-.flags-good li::before { content: "✓ "; }
+.flags-good li::before, .verdict-good .verdict-n::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E"); }
 .ev { display: inline-block; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--text); font: 600 0.75rem/1.6 var(--mono); vertical-align: 1px; }
 .demo-note { margin: var(--s4) 0 0; color: var(--text-3); font-size: 0.8125rem; }
 

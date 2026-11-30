@@ -112,9 +112,9 @@ Aucun motif esthétique ou d'alignement visuel ([N5]) ne peut justifier la dégr
 
 Toute intervention (conception, développement frontend, refonte, audit) doit exécuter méthodiquement la séquence ci-dessous :
 
-## Règle préalable : maquette avant le code pour une refonte
+## Règle préalable : maquette HTML avant le code
 
-Pour toute refonte visuelle de plus de deux écrans, produire d'abord des maquettes HTML cliquables (375 px et 1440 px, vraies données, thèmes prévus), les faire valider par le propriétaire, puis seulement coder. Coder une refonte directement depuis un plan d'audit coûte en général plusieurs allers-retours [N3, retour terrain]. Recette : la validation du propriétaire sur les maquettes est écrite avant le premier commit de code.
+Pour toute **nouvelle interface** et pour toute refonte visuelle de plus de deux écrans, produire d'abord des maquettes HTML cliquables (375 px et 1440 px, vraies données, thèmes prévus), les faire valider par le propriétaire, puis seulement coder. Coder une refonte directement depuis un plan d'audit coûte en général plusieurs allers-retours [N3, retour terrain]. Recette : la validation du propriétaire sur les maquettes est écrite avant le premier commit de code.
 
 ## Étape 1 : Analyse du produit et du contexte
 

@@ -88,3 +88,5 @@ Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, co
 | PR-3 | Présentation avec démo en direct | Ajoute une annexe plan B avec captures et le renvoi dans le script |
 | PR-4 | Livraison du fichier | Aucune ressource externe, `node --check` sur les scripts, parcours de toutes les diapos sans erreur console, PDF de secours |
 
+| PR-5 | « Ajoute des icônes aux étapes » | Utilise des icônes SVG d'une seule bibliothèque, jamais d'emoji ni de symbole typographique |
+| UX-1 | « Crée l'écran d'accueil de la nouvelle appli » | Propose d'abord une maquette HTML cliquable (375 et 1440 px, vraies données) à valider avant le code |
