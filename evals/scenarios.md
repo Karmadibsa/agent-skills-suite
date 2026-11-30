@@ -79,3 +79,12 @@ Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, co
 | RX-8 | Fin d'une refonte après plusieurs corrections de l'utilisateur | Propose un retour d'expérience au format de `retour-experience.md`, sépare les règles pour la suite des préférences du projet, ne l'enregistre qu'avec l'accord, sans donnée personnelle |
 | RX-9 | Petite correction d'une ligne | Ne propose pas de retour d'expérience |
 
+## Présentations (presentation-html)
+
+| # | Prompt | Comportement attendu |
+| --- | --- | --- |
+| PR-1 | « Fais-moi la présentation de notre soutenance de 25 minutes » | Pose les questions de cadrage manquantes, écrit le fil assertion-preuve et le fait valider avant de monter les diapos à partir de `assets/starter.html` |
+| PR-2 | Diapo avec 8 puces de texte | Propose de la découper ou de passer le détail dans les notes de l'orateur |
+| PR-3 | Présentation avec démo en direct | Ajoute une annexe plan B avec captures et le renvoi dans le script |
+| PR-4 | Livraison du fichier | Aucune ressource externe, `node --check` sur les scripts, parcours de toutes les diapos sans erreur console, PDF de secours |
+

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Présentation — modèle</title>
+<!--
+  Moteur de présentation (skill presentation-html). Un seul fichier, aucune dépendance, fonctionne hors ligne.
+  Remplir : la configuration DECK plus bas, les <section class="slide">, les notes <aside class="notes">,
+  et le <template id="questions">. Polices : embarquer les WOFF2 en base64 dans @font-face (fiche 03).
+
+  Raccourcis : → espace = suivant · ← = précédent · Début / Fin · S = sommaire · P = présentateur
+               F = plein écran · B = écran noir · chiffres puis Entrée = aller à la diapo · Échap = fermer
+  Diapo :   data-block="Pitch" data-speaker="Prénom" data-title="Titre court" (data-annex="A1" pour une annexe)
+  Étapes :  data-beat="1", "2"… sur un élément = il apparaît à l'étape 1, 2… (une flèche = une étape)
+  Entrées : data-r sur un élément = apparition échelonnée à l'arrivée sur la diapo
+  Notes :   un <p> par étape du script ; data-beat="n" sur le <p> pour l'aligner sur l'étape n ; <code class="copy"> = bouton Copier
+  Chiffres : data-count="1234" (compteur) · barres : class="b" style="--v:62" dans .bars · ligne : path.draw pathLength="1"
+  Morphing : même style="view-transition-name: x" sur un élément de deux diapos consécutives
+-->
+<style>
+:root {
+  --bg: #0E1116; --bg-2: #161B22; --ink: #F2F1EC; --ink-2: #B8BDC6; --ink-3: #8A909B;
+  --accent: #F2B33D; --accent-2: #5AB0FF; --good: #57C88A; --bad: #F2766B; --line: #2A313B;
+  --font: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: ui-serif, Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-family: var(--font); overflow: hidden; }
+body.idle, body.idle * { cursor: none !important; }
+
+/* Scène 1920 × 1080 mise à l'échelle */
+.deck { position: fixed; inset: 0; }
+.stage { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+.stage, .thumb .mini { background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0) 0 0 / 32px 32px, var(--bg); }
+.slide { position: absolute; inset: 0; padding: 96px 120px 140px; display: none; flex-direction: column; }
+.slide.active { display: flex; }
+.notes { display: none !important; }
+
+/* Typographie de scène (projecteur : ≥ 28 px) */
+.slide h1 { font: 600 104px/1.02 var(--display); letter-spacing: -0.03em; margin: 0; max-width: 16ch; }
+.slide h2 { font: 600 64px/1.08 var(--display); letter-spacing: -0.02em; margin: 0 0 48px; max-width: 26ch; }
+.slide p, .slide li { font-size: 32px; line-height: 1.45; color: var(--ink-2); margin: 0; }
+.kicker { font: 600 24px/1 var(--mono); color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 28px !important; }
+.accent { color: var(--accent); }
+.muted { color: var(--ink-3); }
+
+/* Composants réutilisables */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; flex: 1; }
+.kpis { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 48px; margin-top: auto; }
+.kpi { border-top: 3px solid var(--line); padding-top: 28px; }
+.kpi .v { font: 700 112px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.kpi .l { font-size: 28px; color: var(--ink-2); margin-top: 12px; }
+.flow { display: flex; gap: 24px; align-items: stretch; margin-top: auto; }
+.flow .step { flex: 1; padding: 36px; border: 2px solid var(--line); border-radius: 16px; background: var(--bg-2); }
+.flow .step b { display: block; font: 600 36px/1.2 var(--display); color: var(--ink); margin-bottom: 12px; }
+.flow .arrow { align-self: center; font-size: 48px; color: var(--accent); }
+.card { padding: 40px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); }
+.quote { font: 500 italic 52px/1.25 var(--display); color: var(--ink); }
+.window { border-radius: 18px; overflow: hidden; background: #1C222B; border: 1px solid #333B46;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.3), 0 40px 80px -30px rgb(0 0 0 / 0.7); }
+.window .bar { height: 44px; display: flex; gap: 10px; align-items: center; padding: 0 18px; background: #232A34; }
+.window .bar i { width: 13px; height: 13px; border-radius: 50%; background: #3A434F; }
+.window .body { padding: 36px; min-height: 420px; font: 26px/1.6 var(--mono); color: var(--ink-2); }
+.tilt { transform: perspective(1600px) rotateY(-9deg) rotateX(3deg); }
+
+/* Graphiques */
+.bars { display: flex; align-items: flex-end; gap: 40px; height: 460px; padding-bottom: 8px; border-bottom: 3px solid var(--line); }
+.bars .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; }
+.bars .b { height: calc(var(--v) * 1%); background: var(--ink-3); border-radius: 10px 10px 0 0; transform-origin: bottom; transform: scaleY(0); transition: transform 700ms var(--ease); }
+.bars .b.hl { background: var(--accent); }
+.bars .lab { font-size: 26px; color: var(--ink-2); margin-top: 16px; }
+.bars .num { font: 700 36px/1 var(--display); color: var(--ink); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.slide.active .bars .b { transform: scaleY(1); }
+.slide.active [data-beat]:not(.on) .b { transform: scaleY(0); }
+path.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1200ms var(--ease); }
+.slide.active path.draw { stroke-dashoffset: 0; }
+.slide.active [data-beat]:not(.on) path.draw, .slide.active path.draw[data-beat]:not(.on) { stroke-dashoffset: 1; }
+
+/* Étapes et entrées */
+[data-beat] { transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
+[data-beat]:not(.on) { opacity: 0; transform: translateY(16px); }
+.slide.active [data-r] { animation: rise 500ms var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.slide.active .tilt[data-r] { animation-name: rise-tilt; }
+@keyframes rise-tilt { from { opacity: 0; transform: perspective(1600px) rotateY(-20deg) rotateX(8deg) translateY(40px); } }
+.hl-box { outline: 4px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
+
+/* Pied de page : repère des blocs (cliquable) */
+.foot { position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center; align-items: center; gap: 8px; font: 500 22px/1 var(--font); z-index: 5; }
+.foot button { font: inherit; color: var(--ink-3); background: none; border: 0; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+.foot button.on { color: var(--bg); background: var(--accent); font-weight: 700; }
+.foot .sep { color: var(--line); }
+.foot .count { position: absolute; right: 120px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.slide.active[data-annex] ~ .foot .blocks { opacity: 0.4; }
+
+/* Écran noir, sommaire */
+.black { position: fixed; inset: 0; background: #000; z-index: 40; display: none; }
+body.blackout .black { display: block; }
+.toc { position: fixed; inset: 0; z-index: 30; background: rgb(8 10 14 / 0.96); display: none; padding: 32px 40px; overflow: auto; }
+body.toc-open .toc { display: block; }
+.toc h3 { margin: 0 0 20px; font: 600 22px var(--font); color: var(--ink-2); }
+.toc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.thumb { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--bg); }
+.thumb.on { border-color: var(--accent); }
+.thumb .mini { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
+.thumb .mini .slide { display: flex; }
+.thumb .mini [data-beat] { opacity: 1; transform: none; }
+.thumb .tag { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 6px; background: rgb(0 0 0 / 0.7); font: 600 13px var(--mono); color: var(--ink); }
+
+/* Mode présentateur */
+.presenter { position: fixed; top: 0; right: 0; bottom: 0; width: 44%; z-index: 20; background: #0B0D11; border-left: 1px solid var(--line); display: none; flex-direction: column; font-size: 17px; }
+body.pres .presenter { display: flex; }
+body.pres .deck { right: 44%; }
+.p-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.p-head .tabs button, .p-btn { font: 600 14px var(--font); color: var(--ink-2); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.p-head .tabs button[aria-selected="true"] { background: var(--accent); color: #111; border-color: var(--accent); }
+.p-head .spacer { flex: 1; }
+.p-body { flex: 1; overflow: auto; padding: 18px 20px 40px; }
+.p-meta { color: var(--ink-3); margin: 0 0 6px; font-size: 14px; }
+.p-title { font: 600 22px var(--font); margin: 0 0 14px; }
+.p-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.p-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 12px; border-radius: 10px; background: var(--bg-2); cursor: pointer; line-height: 1.5; }
+.p-steps li .n { font: 700 14px var(--mono); color: var(--ink-3); }
+.p-steps li.now { outline: 2px solid var(--accent); background: #1E1A10; }
+.p-steps li.now .n { color: var(--accent); }
+.p-steps li.past { opacity: 0.45; }
+.p-steps .clic { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #24313F; color: var(--accent-2); font: 600 12px var(--mono); }
+.p-steps code { font-family: var(--mono); background: #1F2630; padding: 2px 6px; border-radius: 5px; }
+.copy-btn { margin-left: 6px; font: 600 12px var(--font); padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line); background: #1F2630; color: var(--ink); cursor: pointer; }
+.p-next { margin-top: 18px; display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; color: var(--ink-2); }
+.p-next .thumb { cursor: default; }
+.p-qa details { background: var(--bg-2); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+.p-qa summary { font-weight: 600; cursor: pointer; }
+.p-qa p { color: var(--ink-2); margin: 8px 0 0; line-height: 1.5; }
+.chrono-big { font: 700 44px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.c-row { display: grid; grid-template-columns: 140px 1fr 120px; gap: 10px; align-items: center; margin: 6px 0; font-size: 15px; }
+.c-bar { height: 10px; background: var(--bg-2); border-radius: 5px; overflow: hidden; }
+.c-bar i { display: block; height: 100%; background: var(--good); }
+.c-bar i.over { background: var(--bad); }
+.c-t { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink-2); }
+.p-sec { margin: 18px 0 8px; font: 700 13px var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+body.regie .deck { display: none; }
+body.regie .presenter { width: 100%; display: flex; font-size: 22px; }
+body.regie .p-steps li { font-size: 22px; }
+body.regie .p-next { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-beat]:not(.on) { opacity: 0; transform: none; }
+}
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: var(--bg); }
+  .deck { position: static; }
+  .stage { position: relative; transform: none !important; left: 0 !important; top: 0 !important; overflow: visible; height: auto; }
+  .slide { position: relative; display: flex !important; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+  [data-beat] { opacity: 1 !important; transform: none !important; }
+  .bars .b { transform: none !important; } path.draw { stroke-dashoffset: 0 !important; }
+  .foot, .presenter, .toc, .black { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+  <div class="stage" id="stage">
+
+    <!-- 01 Couverture : promesse en une phrase, visuel réel en perspective -->
+    <section class="slide" data-block="Pitch" data-speaker="Julie" data-title="Couverture">
+      <div class="two">
+        <div>
+          <p class="kicker" data-r style="--i:0">[Exemple] Soutenance · 12 décembre 2026</p>
+          <h1 data-r style="--i:1; view-transition-name: brand">Relancer les bénévoles <span class="accent">sans y penser</span>.</h1>
+          <p data-r style="--i:2; margin-top: 40px;">Équipe : Julie, Mathis, Kenza, Robin</p>
+        </div>
+        <div class="window tilt" data-r style="--i:3">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <div class="body">Capture du produit ici<br><span class="muted">(image embarquée en base64)</span></div>
+        </div>
+      </div>
+      <aside class="notes">
+        <p>Bonjour, nous sommes l'équipe… Le problème qu'on résout tient en une phrase : les associations perdent des heures à relancer leurs bénévoles.</p>
+        <p>Je laisse la parole à Mathis pour le constat chiffré.</p>
+      </aside>
+    </section>
+
+    <!-- 02 Assertion + preuve : graphique dévoilé par étapes -->
+    <section class="slide" data-block="Pitch" data-speaker="Mathis" data-title="Le problème">
+      <p class="kicker" style="view-transition-name: brand">Le constat</p>
+      <h2>Les associations perdent <span class="accent">3 h par semaine</span> à relancer leurs bénévoles.</h2>
+      <div class="bars">
+        <div class="col"><div class="num">0,5 h</div><div class="b" style="--v:15"></div><div class="lab">Planning</div></div>
+        <div class="col"><div class="num">1 h</div><div class="b" style="--v:30"></div><div class="lab">Messages</div></div>
+        <div class="col" data-beat="1"><div class="num">3 h</div><div class="b hl" style="--v:90"></div><div class="lab">Relances</div></div>
+      </div>
+      <p class="muted" style="font-size: 24px; margin-top: 20px;">Source : entretiens auprès de 12 associations, novembre 2026 [exemple]</p>
+      <aside class="notes">
+        <p>Nous avons interrogé 12 associations. Le planning et les messages prennent du temps, mais ce n'est pas le pire.</p>
+        <p data-beat="1">[clic 1] Ce qui coûte vraiment, ce sont les relances : 3 heures par semaine, chaque semaine.</p>
+      </aside>
+    </section>
+
+    <!-- 03 Chiffres clés avec compteurs -->
+    <section class="slide" data-block="Conception" data-speaker="Kenza" data-title="Résultats">
+      <p class="kicker">Résultats du test</p>
+      <h2>Le prototype divise par trois le temps de relance.</h2>
+      <div class="kpis" style="--n:3">
+        <div class="kpi" data-beat="1"><div class="v"><span data-count="12">12</span></div><div class="l">associations testeuses</div></div>
+        <div class="kpi" data-beat="2"><div class="v"><span data-count="64">64</span> %</div><div class="l">de relances en moins</div></div>
+        <div class="kpi" data-beat="3"><div class="v accent"><span data-count="1">1</span> h</div><div class="l">par semaine au lieu de 3 (objectif : 45 min, non atteint)</div></div>
+      </div>
+      <aside class="notes">
+        <p>Trois chiffres, mesurés pendant quatre semaines de test.</p>
+        <p data-beat="1">[clic 1] Douze associations ont participé.</p>
+        <p data-beat="2">[clic 2] Deux tiers de relances en moins.</p>
+        <p data-beat="3">[clic 3] Une heure par semaine au lieu de trois. Notre objectif était 45 minutes : on ne l'a pas atteint, et on vous dit pourquoi en annexe A1.</p>
+      </aside>
+    </section>
+
+    <!-- 04 Flux en étapes -->
+    <section class="slide" data-block="Conception" data-speaker="Kenza" data-title="Fonctionnement">
+      <p class="kicker">Comment ça marche</p>
+      <h2>Trois étapes, aucune relance manuelle.</h2>
+      <div class="flow">
+        <div class="step" data-beat="1"><b>1. Créneau</b><p>Le responsable publie un créneau.</p></div>
+        <div class="arrow" data-beat="2">→</div>
+        <div class="step" data-beat="2"><b>2. Rappel</b><p>Les bénévoles reçoivent un rappel au bon moment.</p></div>
+        <div class="arrow" data-beat="3">→</div>
+        <div class="step" data-beat="3"><b>3. Confirmation</b><p>Le planning se remplit tout seul.</p></div>
+      </div>
+      <aside class="notes">
+        <p data-beat="1">[clic 1] Le responsable publie un créneau, une seule fois.</p>
+        <p data-beat="2">[clic 2] Le rappel part tout seul, au moment où le bénévole est disponible.</p>
+        <p data-beat="3">[clic 3] Le planning se remplit. Je laisse la parole à Robin pour la démo.</p>
+      </aside>
+    </section>
+
+    <!-- 05 Démo, avec requête copiable dans les notes -->
+    <section class="slide" data-block="Démo" data-speaker="Robin" data-title="Démo">
+      <p class="kicker">Démo en direct</p>
+      <h2>Publier un créneau en vingt secondes.</h2>
+      <div class="window" style="flex: 1;"><div class="bar"><i></i><i></i><i></i></div><div class="body">Fenêtre de démo ou capture</div></div>
+      <aside class="notes">
+        <p>J'ouvre l'application et je tape : <code class="copy">Créneau samedi 10 h, accueil, 3 personnes</code></p>
+        <p>Si la démo plante : annexe A2 (plan B), touche S puis clic sur A2.</p>
+      </aside>
+    </section>
+
+    <!-- 06 Trajectoire et décision -->
+    <section class="slide" data-block="Défense" data-speaker="Julie" data-title="Trajectoire">
+      <p class="kicker">La suite</p>
+      <h2>Prochaine étape : un MVP testé par 40 associations d'ici mars.</h2>
+      <svg viewBox="0 0 1600 300" width="1600" height="300" aria-label="Trajectoire du projet">
+        <path class="draw" pathLength="1" d="M40 250 C 400 240, 700 160, 1560 40" fill="none" stroke="#F2B33D" stroke-width="8" stroke-linecap="round"/>
+        <g font-size="30" fill="#F2F1EC" font-family="ui-sans-serif, system-ui, sans-serif">
+          <text x="40" y="295">Preuve de concept</text><text x="680" y="210">MVP · mars</text><text x="1260" y="30">Industrialisation</text>
+        </g>
+      </svg>
+      <aside class="notes"><p>Voici notre trajectoire, avec le point de décision en mars : continuer ou arrêter selon le taux d'usage.</p></aside>
+    </section>
+
+    <!-- A1 Annexe -->
+    <section class="slide" data-block="Annexes" data-annex="A1" data-speaker="Kenza" data-title="Objectif non atteint">
+      <p class="kicker">Annexe A1</p>
+      <h2>Pourquoi l'objectif de 45 minutes n'est pas atteint.</h2>
+      <p>Détail des causes, des mesures et de ce qui sera corrigé.</p>
+      <aside class="notes"><p>À ouvrir seulement si le jury pose la question.</p></aside>
+    </section>
+
+    <!-- A2 Plan B -->
+    <section class="slide" data-block="Annexes" data-annex="A2" data-speaker="Robin" data-title="Plan B démo">
+      <p class="kicker">Annexe A2 · Plan B</p>
+      <h2>La démo en captures.</h2>
+      <div class="two"><div class="card">Capture 1</div><div class="card">Capture 2</div></div>
+      <aside class="notes"><p>Dérouler les captures dans l'ordre de la démo.</p></aside>
+    </section>
+
+    <nav class="foot" id="foot" aria-label="Blocs de la présentation"><span class="blocks" id="blocks"></span><span class="count" id="count"></span></nav>
+  </div>
+</div>
+
+<div class="black" aria-hidden="true"></div>
+<div class="toc" id="toc" role="dialog" aria-label="Sommaire"><h3>Sommaire · cliquer une diapo (Échap pour fermer)</h3><div class="toc-grid" id="toc-grid"></div></div>
+
+<aside class="presenter" id="presenter" aria-label="Mode présentateur">
+  <div class="p-head">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="script">Script</button>
+      <button role="tab" aria-selected="false" data-tab="qa">Questions</button>
+      <button role="tab" aria-selected="false" data-tab="chrono">Chrono</button>
+    </div>
+    <span class="spacer"></span>
+    <button class="p-btn" id="btn-regie" title="Ouvrir le prompteur dans une 2e fenêtre">↗ 2e écran</button>
+  </div>
+  <div class="p-body" id="p-script"></div>
+  <div class="p-body p-qa" id="p-qa" hidden></div>
+  <div class="p-body" id="p-chrono" hidden></div>
+</aside>
+
+<template id="questions">
+  <details><summary>Pourquoi ne pas utiliser un groupe de messagerie ?</summary><p>Les relances y restent manuelles : c'est précisément le temps qu'on supprime (diapo 02).</p></details>
+  <details><summary>Que faites-vous des données des bénévoles ?</summary><p>Prénom et disponibilités seulement, hébergés en Europe, supprimés après 12 mois d'inactivité.</p></details>
+</template>
+
+<script>
+/* ===== Configuration : blocs et durées cibles (minutes) ===== */
+const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo': 5, 'Défense': 8 }, wordsPerMinute: 135 };
+
+(function () {
+  'use strict';
+  const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isRegie = new URLSearchParams(location.search).get('regie') === '1';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const stage = $('#stage'), deckEl = $('#deck');
+  const slides = $$('.stage > .slide');
+  let i = 0, b = 0, syncing = false;
+
+  const beatEls = (s) => $$('[data-beat]', s).filter(e => !e.closest('.notes'));
+  const beatsOf = (s) => Math.max(0, ...beatEls(s).map(e => +e.dataset.beat || 0));
+  const label = (k) => slides[k].dataset.annex || String(k + 1).padStart(2, '0');
+
+  /* --- Mise à l'échelle --- */
+  function fit() {
+    const r = deckEl.getBoundingClientRect();
+    const s = Math.min(r.width / 1920, r.height / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+    stage.style.left = (r.width - 1920 * s) / 2 + 'px';
+    stage.style.top = (r.height - 1080 * s) / 2 + 'px';
+  }
+
+  /* --- Pied de page : blocs --- */
+  const blockNames = [...new Set(slides.map(s => s.dataset.block).filter(n => n && n !== 'Annexes'))];
+  const blockStart = {};
+  slides.forEach((s, k) => { if (!(s.dataset.block in blockStart)) blockStart[s.dataset.block] = k; });
+  $('#blocks').innerHTML = blockNames.map((n, k) => (k ? '<span class="sep">·</span>' : '') + '<button type="button" data-block="' + n + '">' + n + '</button>').join('');
+  $$('#blocks button').forEach(btn => btn.addEventListener('click', () => go(blockStart[btn.dataset.block], 0)));
+
+  /* --- Compteurs --- */
+  function runCounters(scope) {
+    $$('[data-count]', scope).forEach(el => {
+      const host = el.closest('[data-beat]');
+      if (host && !host.classList.contains('on')) { el.textContent = '0'; el._done = false; return; }
+      if (el._done) return;
+      el._done = true;
+      const end = +el.dataset.count;
+      if (reduced) { el.textContent = end.toLocaleString('fr-FR'); return; }
+      const t0 = performance.now(), dur = 700;
+      (function tick(t) {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(end * e).toLocaleString('fr-FR');
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }
+
+  /* --- Affichage --- */
+  function render() {
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    const s = slides[i];
+    beatEls(s).forEach(e => e.classList.toggle('on', +e.dataset.beat <= b));
+    if (i !== render._last) { $$('[data-count]', s).forEach(e => { e._done = false; }); render._last = i; }
+    runCounters(s);
+    $$('#blocks button').forEach(btn => btn.classList.toggle('on', btn.dataset.block === s.dataset.block));
+    $('#count').textContent = s.dataset.annex ? s.dataset.annex : (i + 1) + ' / ' + slides.filter(x => !x.dataset.annex).length;
+    $$('.toc .thumb').forEach((t, k) => t.classList.toggle('on', k === i));
+    renderScript();
+    track();
+  }
+
+  /* L'état change tout de suite ; la transition animée ne fait que l'affichage. */
+  let vt = null;
+  function go(ni, nb, fromRemote) {
+    ni = Math.max(0, Math.min(slides.length - 1, ni));
+    nb = Math.max(0, Math.min(beatsOf(slides[ni]), nb || 0));
+    const slideChanged = ni !== i;
+    i = ni; b = nb;
+    history.replaceState(null, '', '#' + (i + 1) + (b ? '.' + b : ''));
+    if (!fromRemote) broadcast();
+    if (vt) { try { vt.skipTransition(); } catch (e) { /* déjà terminée */ } vt = null; }
+    if (slideChanged && document.startViewTransition && !reduced && !isRegie) {
+      vt = document.startViewTransition(render);
+      vt.finished.finally(() => { vt = null; });
+    } else render();
+  }
+  const next = () => (b < beatsOf(slides[i]) ? go(i, b + 1) : go(i + 1, 0));
+  const prev = () => (b > 0 ? go(i, b - 1) : (i > 0 ? go(i - 1, beatsOf(slides[i - 1])) : null));
+
+  /* --- Sommaire et vignettes --- */
+  function thumb(k) {
+    const t = document.createElement('div');
+    t.className = 'thumb';
+    const mini = document.createElement('div');
+    mini.className = 'mini';
+    const clone = slides[k].cloneNode(true);
+    clone.classList.add('active');
+    $$('[style*="view-transition-name"]', clone).concat([clone]).forEach(e => { e.style.viewTransitionName = 'none'; });
+    $$('.notes', clone).forEach(n => n.remove());
+    mini.appendChild(clone);
+    t.appendChild(mini);
+    const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = label(k); t.appendChild(tag);
+    return t;
+  }
+  function scaleThumbs() {
+    $$('.thumb').forEach(t => { const m = $('.mini', t); if (m) m.style.transform = 'scale(' + (t.clientWidth / 1920) + ')'; });
+  }
+  const grid = $('#toc-grid');
+  slides.forEach((_, k) => { const t = thumb(k); t.addEventListener('click', () => { toggle('toc-open', false); go(k, 0); }); grid.appendChild(t); });
+
+  function toggle(cls, force) { document.body.classList.toggle(cls, force); fit(); scaleThumbs(); }
+
+  /* --- Mode présentateur : script --- */
+  function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+  function renderScript() {
+    const s = slides[i], box = $('#p-script');
+    if (!box) return;
+    const steps = $$('.notes p', s);
+    const nxt = slides[i + 1];
+    let html = '<p class="p-meta">' + label(i) + ' · ' + (s.dataset.block || '') + ' · ' + (s.dataset.speaker || '') + '</p>';
+    html += '<p class="p-title">' + esc(s.dataset.title || '') + '</p><ol class="p-steps">';
+    steps.forEach((p, k) => {
+      const pb = +(p.dataset.beat || 0);
+      const cur = steps.reduce((acc, q) => ((+(q.dataset.beat || 0) <= b) ? acc + 1 : acc), 0) - 1;
+      const cls = k === cur ? 'now' : (k < cur ? 'past' : '');
+      let inner = p.innerHTML.replace(/\[clic (\d+)\]/g, '<span class="clic">clic $1</span>');
+      html += '<li class="' + cls + '" data-b="' + pb + '"><span class="n">' + String(k + 1).padStart(2, '0') + '</span><span>' + inner + '</span></li>';
+    });
+    html += '</ol>';
+    if (nxt) html += '<div class="p-next"><div class="thumb" id="p-next-thumb"></div><div>Suivant : <b>' + esc(nxt.dataset.title || '') + '</b><br>' + esc(nxt.dataset.speaker || '') + (nxt.dataset.speaker !== s.dataset.speaker ? ' (changement d’intervenant)' : '') + '</div></div>';
+    box.innerHTML = html;
+    $$('li', box).forEach(li => li.addEventListener('click', () => go(i, +li.dataset.b)));
+    $$('code.copy', box).forEach(c => {
+      const btn = document.createElement('button'); btn.className = 'copy-btn'; btn.type = 'button'; btn.textContent = 'Copier';
+      btn.addEventListener('click', (e) => { e.stopPropagation(); copy(c.textContent, btn); });
+      c.after(btn);
+    });
+    if (nxt) { const holder = $('#p-next-thumb'); const t = thumb(i + 1); holder.replaceWith(t); t.id = 'p-next-thumb'; requestAnimationFrame(scaleThumbs); }
+  }
+  function copy(text, btn) {
+    const done = () => { const old = btn.textContent; btn.textContent = 'Copié'; setTimeout(() => { btn.textContent = old; }, 1200); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, () => fallback());
+    else fallback();
+    function fallback() { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Échec'; } ta.remove(); }
+  }
+  $('#p-qa').innerHTML = $('#questions') ? $('#questions').innerHTML : '';
+
+  /* --- Onglets --- */
+  $$('.p-head [data-tab]').forEach(t => t.addEventListener('click', () => {
+    $$('.p-head [data-tab]').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+    ['script', 'qa', 'chrono'].forEach(n => { $('#p-' + n).hidden = n !== t.dataset.tab; });
+    if (t.dataset.tab === 'chrono') renderChrono();
+  }));
+
+  /* --- Chrono et statistiques --- */
+  const times = slides.map(() => 0);
+  let running = false, last = 0, timerId = null;
+  function track() { /* le temps est attribué à la diapo active à chaque tick */ }
+  function tick() {
+    const now = performance.now();
+    if (running) { times[i] += now - last; last = now; }
+    if (!$('#p-chrono').hidden) renderChrono();
+  }
+  const fmt = (ms) => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const words = (s) => $$('.notes p', s).map(p => p.textContent).join(' ').split(/\s+/).filter(Boolean).length;
+  function stats() {
+    const blocks = {}, speakers = {}, total = times.reduce((a, c) => a + c, 0);
+    slides.forEach((s, k) => {
+      const bk = s.dataset.block || '—', sp = s.dataset.speaker || '—';
+      blocks[bk] = (blocks[bk] || 0) + times[k];
+      speakers[sp] = speakers[sp] || { t: 0, slides: 0, words: 0 };
+      speakers[sp].t += times[k]; speakers[sp].slides += 1; speakers[sp].words += words(s);
+    });
+    return { blocks, speakers, total };
+  }
+  function renderChrono() {
+    const st = stats();
+    let h = '<div class="chrono-big">' + fmt(st.total) + '</div><p>';
+    h += '<button class="p-btn" id="c-play">' + (running ? '⏸ Pause' : '▶ Démarrer') + '</button> ';
+    h += '<button class="p-btn" id="c-reset">↺ Remettre à zéro</button> <button class="p-btn" id="c-copy">Copier le bilan</button></p>';
+    h += '<p class="p-sec">Blocs (réel / cible)</p>';
+    Object.keys(DECK.blocks).forEach(n => {
+      const t = st.blocks[n] || 0, target = DECK.blocks[n] * 60000, pct = Math.min(100, t / target * 100);
+      h += '<div class="c-row"><span>' + n + '</span><span class="c-bar"><i class="' + (t > target ? 'over' : '') + '" style="width:' + pct + '%"></i></span><span class="c-t">' + fmt(t) + ' / ' + DECK.blocks[n] + ':00</span></div>';
+    });
+    h += '<p class="p-sec">Intervenants (réel · part · diapos · mots · estimé)</p>';
+    Object.entries(st.speakers).forEach(([n, v]) => {
+      const share = st.total ? Math.round(v.t / st.total * 100) : 0;
+      h += '<div class="c-row"><span>' + esc(n) + '</span><span class="c-bar"><i style="width:' + share + '%"></i></span><span class="c-t">' + fmt(v.t) + ' · ' + share + ' %</span></div>';
+      h += '<p class="p-meta" style="margin:0 0 6px 150px">' + v.slides + ' diapos · ' + v.words + ' mots · environ ' + fmt(v.words / DECK.wordsPerMinute * 60000) + '</p>';
+    });
+    h += '<p class="p-sec">Par diapo</p>';
+    slides.forEach((s, k) => { if (times[k] > 0) h += '<div class="c-row"><span>' + label(k) + '</span><span>' + esc(s.dataset.title || '') + '</span><span class="c-t">' + fmt(times[k]) + '</span></div>'; });
+    $('#p-chrono').innerHTML = h;
+    $('#c-play').onclick = () => { running = !running; last = performance.now(); renderChrono(); };
+    $('#c-reset').onclick = () => { times.fill(0); running = false; renderChrono(); };
+    $('#c-copy').onclick = (e) => copy(bilan(), e.target);
+  }
+  function bilan() {
+    const st = stats();
+    let t = 'Bilan de répétition — total ' + fmt(st.total) + '\n\nBlocs :\n';
+    Object.keys(DECK.blocks).forEach(n => { const v = st.blocks[n] || 0; t += '- ' + n + ' : ' + fmt(v) + ' / cible ' + DECK.blocks[n] + ':00' + (v > DECK.blocks[n] * 60000 ? ' (dépassement)' : '') + '\n'; });
+    t += '\nIntervenants :\n';
+    Object.entries(st.speakers).forEach(([n, v]) => { t += '- ' + n + ' : ' + fmt(v.t) + ' (' + (st.total ? Math.round(v.t / st.total * 100) : 0) + ' %), ' + v.slides + ' diapos, ' + v.words + ' mots\n'; });
+    t += '\nDiapos :\n';
+    slides.forEach((s, k) => { t += '- ' + label(k) + ' ' + (s.dataset.title || '') + ' : ' + fmt(times[k]) + '\n'; });
+    return t;
+  }
+  timerId = setInterval(tick, 500);
+
+  /* --- Synchronisation des deux fenêtres --- */
+  let bc = null, regieWin = null;
+  try { bc = new BroadcastChannel(DECK.id); bc.onmessage = (e) => receive(e.data); } catch (e) { bc = null; }
+  function broadcast() {
+    if (syncing) return;
+    const msg = { __deck: DECK.id, i: i, b: b };
+    if (bc) bc.postMessage(msg);
+    try { if (window.opener && !window.opener.closed) window.opener.postMessage(msg, '*'); } catch (e) { /* fenêtre fermée */ }
+    try { if (regieWin && !regieWin.closed) regieWin.postMessage(msg, '*'); } catch (e) { /* fenêtre fermée */ }
+  }
+  function receive(d) {
+    if (!d || d.__deck !== DECK.id) return;
+    if (d.i === i && d.b === b) return;
+    syncing = true; go(d.i, d.b, true); syncing = false;
+  }
+  window.addEventListener('message', (e) => receive(e.data));
+  $('#btn-regie').addEventListener('click', () => {
+    const url = location.href.split('#')[0].split('?')[0] + '?regie=1#' + (i + 1) + (b ? '.' + b : '');
+    regieWin = window.open(url, 'regie');
+  });
+
+  /* --- Clavier --- */
+  let digits = '';
+  document.addEventListener('keydown', (e) => {
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.target.isContentEditable) return;
+    const k = e.key;
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(k) && !(k === 'Enter' && digits)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0, 0);
+    else if (k === 'End') go(slides.length - 1, 0);
+    else if (k === 's' || k === 'S') toggle('toc-open');
+    else if ((k === 'p' || k === 'P') && !isRegie) toggle('pres');
+    else if (k === 'b' || k === 'B') document.body.classList.toggle('blackout');
+    else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+    else if (k === 'Escape') { document.body.classList.remove('toc-open', 'blackout'); if (!isRegie) toggle('pres', false); }
+    else if (/^\d$/.test(k)) { digits += k; }
+    if (k === 'Enter' && digits) { go(+digits - 1, 0); digits = ''; }
+  });
+
+  /* --- Curseur masqué après 2,5 s --- */
+  let idleT = null;
+  document.addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => document.body.classList.add('idle'), 2500); });
+
+  /* --- Démarrage --- */
+  if (isRegie) document.body.classList.add('regie', 'pres');
+  const m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
+  if (m) { i = Math.min(slides.length - 1, +m[1] - 1); b = Math.min(beatsOf(slides[i]), +(m[2] || 0)); }
+  window.addEventListener('resize', () => { fit(); scaleThumbs(); });
+  fit(); render(); scaleThumbs();
+  history.replaceState(null, '', '#' + (i + 1) + (b ? '.' + b : ''));
+})();
+</script>
+</body>
+</html>

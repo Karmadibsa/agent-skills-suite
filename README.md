@@ -41,7 +41,7 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 16 skills
+## Les 17 skills
 
 | Skill | À utiliser pour |
 | --- | --- |
@@ -60,6 +60,7 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 | [release-deployment](skills/release-deployment/SKILL.md) | Versions SemVer, builds reproductibles, déploiement et rollback |
 | [maintenance-incident](skills/maintenance-incident/SKILL.md) | Incidents, bugs en production, sauvegardes et restauration |
 | [oss-governance](skills/oss-governance/SKILL.md) | Licences, dépendances, SECURITY.md, CODEOWNERS |
+| [presentation-html](skills/presentation-html/SKILL.md) | Pitchs et soutenances en HTML : structure assertion-preuve, animations par étapes, mode présentateur, deuxième écran, chrono par intervenant, moteur prêt à l'emploi |
 | [legal-compliance](skills/legal-compliance/SKILL.md) | Mentions légales, RGPD et cookies, CGU, CGV : projets de documents sourcés et mise en place dans le site (ne remplace pas un avocat) |
 
 `start-here` s'appuie sur un index généré de toutes les fiches ([skills/start-here/references/index-fiches.md](skills/start-here/references/index-fiches.md)) pour désigner non seulement le skill, mais la fiche précise à charger. L'index cite aussi quelques skills externes facultatifs (animation, goût visuel), à installer seulement si besoin.
