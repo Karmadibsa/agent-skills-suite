@@ -1,14 +1,16 @@
 # Passation — Agent Skills Suite
 
-Mise à jour : 30 novembre 2026. À lire en premier par toute nouvelle session (autre compte, autre assistant) qui reprend le projet.
+Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (autre compte, autre assistant) qui reprend le projet.
 
 ## 1. Où on en est
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite, clone local dans `C:\Users\mompe\Desktop\ProjetCode\Outils\Agents-skill-suite\repo`.
-- **Branches** : on travaille sur `dev`, puis on avance `main` en avance rapide (`git merge --ff-only dev`) et on pousse les deux, **seulement quand le propriétaire le demande**. Dernier état poussé : `main` = `dev` = `c630ee3`.
+- **Branches** : on travaille sur `dev`, puis on avance `main` en avance rapide (`git merge --ff-only dev`) et on pousse les deux, **seulement quand le propriétaire le demande**. Dernier état poussé : `main` = `dev` = `d04ba8f`.
 - **18 skills**, 69 fichiers de référence (dont 4 copies synchronisées du registre 00B et un index généré), environ 110 000 mots.
 - **Installation locale** : les 18 skills sont copiés dans `~/.claude/skills/` et identiques au dépôt (mis à jour le 2 décembre 2026) (le skill `find-skills` du propriétaire y est aussi, ne pas y toucher). Codex n'a pas la suite.
 - **Site** : `website/` (statique), identité « éditoriale claire ». Domaine `agent-skills-suite.am-creative.fr` sur Netlify, **pas relié au dépôt** : le site en ligne montre une ancienne version (commit `0b4b293`). À relier côté Netlify par le propriétaire (voir section 6).
+- **Bibliothèque de composants** : `website/composants/` (page « Bibliothèque », hors menu et `noindex`), 20 composants prêts avec démo, code, prompt, lot de prompts et copie « Tout en un fichier ». Source unique : `catalog.js` (JSON strict), vérifié par `scripts/check_components.py`. En attente de la validation visuelle du propriétaire avant d'ajouter la page au menu.
+- **Module « Bug ou idée ? »** : `website/feedback/` sur l'accueil et la bibliothèque, actif seulement en local ou avec `?retours=1`. Les retours s'exportent en ZIP depuis « Mes retours ».
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
 
 ## 2. Les 18 skills
@@ -84,6 +86,7 @@ Mise à jour : 30 novembre 2026. À lire en premier par toute nouvelle session (
 | Priorité | Tâche | Détail |
 | --- | --- | --- |
 | Haute | Relier Netlify au dépôt (propriétaire) | Netlify > Site configuration > Build & deploy > Link repository > `Karmadibsa/agent-skills-suite`, branche `main`, publish `website`. Vérifier qu'aucun déploiement n'est verrouillé |
+| Haute | Valider la bibliothèque (propriétaire) | Parcourir les 20 démos en local (`start.bat`, puis `/composants/`), envoyer l'archive de « Mes retours ». Ensuite : ajouter la page au menu, retirer `noindex` |
 | Haute | Attendre le rapport ChatGPT corrigé | Prompt dans `docs/audit/prompt-veille-skills-correction.md`. Revérifier chaque citation et chiffre avant d'intégrer |
 | Haute | Combler les vrais manques | Fiche SEO et fiche TDD dans `qa-perf-observability`, méthode de débogage dans `maintenance-incident` |
 | Moyenne | Capitaliser les retours | Méthode inspirée de `learn-taste` (Emil Kowalski) : corrections → règles avec leur pourquoi dans le profil projet |
@@ -100,6 +103,7 @@ Mise à jour : 30 novembre 2026. À lire en premier par toute nouvelle session (
 - `docs/refonte-vitrine.md` : décisions et vérifications du site.
 - `docs/audit/` : prompts d'audit (Codex, Antigravity, audit complet d'un autre projet) et de veille.
 - `evals/scenarios.md` : scénarios de test manuels des skills.
+- `website/composants/catalog.js`, `skills/ux-component-library/` : bibliothèque de composants et son skill (format et pièges de recette dans la fiche 02).
 - Configuration d'aperçu local hors dépôt : `C:\Users\mompe\Desktop\ProjetCode\Outils\Agents-skill-suite\.claude\launch.json` (serveurs `vitrine` sur 8080 et `deck` sur 8091).
 
 ## 8. Prompt de reprise pour la nouvelle session

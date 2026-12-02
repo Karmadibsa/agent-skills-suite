@@ -34,18 +34,31 @@ Refusés par défaut, sauf justification écrite : halos et dégradés « aurore
 website/composants/<slug>/
   demo.html     page de démo autonome ; l'élément [data-snippet] est exactement le HTML à copier
   <nom>.css     styles du composant seul, couleurs en variables --<nom>-*
-  <nom>.js      comportement du composant seul, initialise chaque [data-<nom>]
+  <nom>.js      comportement du composant seul, initialise chaque [data-<nom>] (facultatif : un composant 100 % CSS n'en a pas)
 ```
+
+La démo charge aussi `../demo.css` (fond, texte d'aide, espaces de défilement communs à toutes les démos) : ces styles ne font pas partie du composant. La bibliothèque assemble le HTML, le CSS et le JS en un seul fichier HTML autonome (bouton « Tout en un fichier ») : le composant doit donc marcher sans rien d'autre que ces trois morceaux.
 
 Conventions de code :
 
 - Aucune dépendance, aucun appel réseau, aucune police ni image externe.
-- Couleurs en variables avec `light-dark(clair, sombre)` : le composant suit le `color-scheme` de la page.
+- Couleurs en variables avec `light-dark(clair, sombre)` : le composant suit le `color-scheme` de la page. Un composant sans couleur propre (il hérite du texte de la page) n'en a pas besoin.
 - La démo accepte `?theme=light|dark` pour que la bibliothèque lui passe le thème du site.
 - Le JS s'initialise sur un attribut `data-*` et lit ses options dans des attributs (`data-max`, `data-range`…).
-- Les éléments interactifs sont de vrais `<button>` ou `<a>` : l'intégrateur branche ses actions sur leurs événements habituels.
+- Les éléments interactifs sont de vrais `<button>` ou `<a>` : l'intégrateur branche ses actions sur leurs événements habituels, ou sur un événement personnalisé documenté (`deck:choice`, `swipe-action`, `pull-refresh`).
 - `prefers-reduced-motion` est lu en CSS ou en JS, et sa version est visible dans la démo.
+- Un élément déjà visible au chargement ne s'anime pas : on teste sa position au démarrage avant d'observer son entrée à l'écran.
 - Commentaires en français, sur le pourquoi.
+
+Pièges rencontrés en recette (à vérifier sur chaque composant) :
+
+- **`hidden` annulé par `display`** : un élément masqué avec l'attribut `hidden` reste visible si sa classe lui donne `display: grid` ou `flex`. Ajouter `.classe[hidden] { display: none; }`.
+- **`setPointerCapture` qui lève une erreur** quand le pointeur est déjà relâché : toujours l'entourer d'un `try { … } catch {}`.
+- **Geste vertical annulé par le navigateur** : pour « tirer vers le bas » dans une zone qui défile, les événements `pointer` reçoivent `pointercancel` dès que le navigateur décide de faire défiler. Utiliser `touchstart` / `touchmove` (avec `{ passive: false }` et `preventDefault()` seulement pendant le geste) et `overscroll-behavior: contain`.
+- **Gestes horizontaux** : `touch-action: pan-y` sur l'élément glissable, et décider une seule fois, après 8 px, si le geste est horizontal (pour nous) ou vertical (défilement de la page).
+- **View Transitions** : le `finished` d'une transition interrompue est rejeté ; l'attraper et ignorer les clics pendant une transition en cours.
+- **Cache du serveur local** : après modification, recharger sans cache, sinon on teste l'ancienne version.
+- **Panneau de navigateur masqué** : les images d'animation et l'`IntersectionObserver` peuvent s'y arrêter. Le noter « Simulé » au lieu de conclure à un bug.
 
 ## 4. Recette obligatoire
 
