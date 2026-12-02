@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Projecteur sur cartes</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="spotlight.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(760px,100%);display:grid;gap:20px">
+      <div class="spot-grid" data-spotlight data-snippet>
+        <article class="spot"><h3><a href="#offline">Hors ligne</a></h3><p>Vos notes restent lisibles et modifiables sans connexion.</p></article>
+        <article class="spot"><h3><a href="#sync">Synchronisation</a></h3><p>Elles se mettent à jour sur vos appareils dès le retour du réseau.</p></article>
+        <article class="spot"><h3><a href="#export">Export</a></h3><p>Markdown ou PDF, en un clic, sans format propriétaire.</p></article>
+      </div>
+      <p class="demo-hint">Promenez la souris sur la grille, ou appuyez du doigt sur une carte.</p>
+    </div>
+  </main>
+  <script src="spotlight.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Carte inclinée en 3D</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="tilt.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="display:grid;gap:24px;justify-items:center">
+      <div class="tilt-wrap" data-snippet>
+        <a class="tilt" href="#carte" data-tilt="8" aria-label="Carte de membre de Camille Martin, voir le détail">
+          <span class="tilt-brand">Club Atelier</span>
+          <span class="tilt-num" aria-hidden="true">•••• 4821</span>
+          <span class="tilt-name" aria-hidden="true">Camille Martin</span>
+        </a>
+      </div>
+      <p class="demo-hint">Promenez la souris sur la carte.</p>
+    </div>
+  </main>
+  <script src="tilt.js"></script>
+</body>
+</html>

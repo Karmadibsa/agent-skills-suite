@@ -1,0 +1,56 @@
+/* Projecteur sur cartes — une lumière douce suit le pointeur et éclaire la bordure des cartes voisines.
+   Chaque carte reçoit la position du pointeur dans ses propres coordonnées (--spot-x, --spot-y). */
+:root {
+  --spot-surface: light-dark(#ffffff, #1b1b1a);
+  --spot-border: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1));
+  --spot-light: light-dark(rgba(47, 111, 222, 0.55), rgba(109, 156, 240, 0.7));
+  --spot-glow: light-dark(rgba(47, 111, 222, 0.06), rgba(109, 156, 240, 0.08));
+  --spot-muted: light-dark(#5f5c56, #a3a09a);
+  --spot-focus: light-dark(#2f6fde, #6d9cf0);
+}
+.spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.spot {
+  position: relative;
+  padding: 22px;
+  border-radius: 12px;
+  background: var(--spot-surface);
+  isolation: isolate;
+}
+/* Bordure : un liseré neutre, plus un liseré lumineux visible seulement autour du pointeur */
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(260px circle at var(--spot-x, -999px) var(--spot-y, -999px), var(--spot-light), transparent 60%),
+    var(--spot-border);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+/* Halo très léger à l'intérieur de la carte survolée */
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--spot-x, -999px) var(--spot-y, -999px), var(--spot-glow), transparent 60%);
+  opacity: var(--spot-on, 0);
+  transition: opacity 200ms ease-out;
+}
+.spot:hover { --spot-on: 1; }
+.spot:focus-within { --spot-x: 50%; --spot-y: 0%; --spot-on: 1; } /* clavier : la carte focalisée reçoit l'éclairage complet */
+.spot h3 { margin: 0 0 6px; font-size: 1.0625rem; }
+.spot p { margin: 0; color: var(--spot-muted); font-size: 0.9375rem; }
+.spot a { color: inherit; text-decoration: none; }
+.spot a::after { content: ""; position: absolute; inset: 0; } /* toute la carte est cliquable */
+.spot a:focus-visible { outline: none; }
+.spot:has(a:focus-visible) { outline: 2px solid var(--spot-focus); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spot::after { transition: none; }
+}

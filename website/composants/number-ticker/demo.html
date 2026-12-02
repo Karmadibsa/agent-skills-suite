@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Compteur animé</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="ticker.css">
+</head>
+<body>
+  <div class="demo-spacer" style="min-height:100vh">Faites défiler ↓ (chiffres d'exemple)</div>
+  <main class="demo-center" style="min-height:70vh">
+    <dl class="tick-list" data-snippet style="width:min(760px,100%)">
+      <div class="tick-item"><dt class="tick-label">Associations accompagnées</dt><dd class="tick-value" data-ticker="148" style="margin:0">148</dd></div>
+      <div class="tick-item"><dt class="tick-label">Heures de bénévolat en 2025</dt><dd class="tick-value" data-ticker="12400" style="margin:0">12 400</dd></div>
+      <div class="tick-item"><dt class="tick-label">Satisfaction (sur 5)</dt><dd class="tick-value" data-ticker="4.6" data-decimals="1" style="margin:0">4,6</dd></div>
+    </dl>
+  </main>
+  <div class="demo-spacer">Fin de la démo</div>
+  <script src="ticker.js"></script>
+</body>
+</html>

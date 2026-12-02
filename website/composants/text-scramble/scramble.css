@@ -1,0 +1,12 @@
+/* Texte qui se décode — les lettres défilent au hasard puis se figent une à une sur le bon mot. */
+:root {
+  --scr-text: light-dark(#1c1b19, #ecebe7);
+  --scr-noise: light-dark(#2f6fde, #6d9cf0);
+}
+.scr { margin: 0; color: var(--scr-text); font: 700 clamp(2rem, 6vw, 3.75rem)/1.05 ui-monospace, "Cascadia Code", Menlo, monospace; letter-spacing: -0.02em; }
+.scr-noise { color: var(--scr-noise); }
+.scr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scr-noise { color: inherit; }
+}

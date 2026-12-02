@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Texte révélé mot à mot</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="text-reveal.css">
+</head>
+<body>
+  <div class="demo-spacer">Faites défiler ↓</div>
+  <div class="demo-prose">
+    <p class="txr" data-text-reveal data-snippet>Nous construisons des outils qui se font oublier : rapides, lisibles, et honnêtes sur ce qu'ils savent faire.</p>
+  </div>
+  <div class="demo-spacer">Fin de la démo</div>
+  <script src="text-reveal.js"></script>
+</body>
+</html>

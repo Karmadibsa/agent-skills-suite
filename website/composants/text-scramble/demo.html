@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Texte qui se décode</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="scramble.css">
+<style>.demo-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--demo-line); border-radius: 8px; background: var(--demo-surface); color: inherit; font: inherit; cursor: pointer; }</style>
+</head>
+<body>
+  <div class="demo-spacer">Faites défiler ↓</div>
+  <main class="demo-center" style="min-height:80vh">
+    <div style="display:grid;gap:20px;justify-items:center;text-align:center">
+      <h1 class="scr" data-scramble data-duration="900" data-snippet>Chiffrement de bout en bout</h1>
+      <button type="button" class="demo-btn" onclick="document.querySelector('.scr').replayScramble()">Rejouer</button>
+    </div>
+  </main>
+  <script src="scramble.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Apparition au défilement</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="reveal.css">
+<style>
+  /* Démo uniquement */
+  .steps { display: grid; gap: 16px; max-width: 640px; margin: 0 auto; padding: 0 24px 48px; }
+  .step { padding: 20px; border: 1px solid var(--demo-line); border-radius: 10px; background: var(--demo-surface); }
+  .step h3 { margin: 0 0 6px; font-size: 1.125rem; }
+  .step p { margin: 0; color: var(--demo-muted); }
+</style>
+</head>
+<body>
+  <div class="demo-prose">
+    <h2>Comment ça marche</h2>
+    <p>Ce paragraphe est visible dès le chargement : il ne s'anime pas. Faites défiler pour voir les étapes apparaître.</p>
+  </div>
+  <div class="demo-spacer">Faites défiler ↓</div>
+
+  <div class="steps" data-reveal-group data-snippet>
+    <article class="step" data-reveal><h3>1. Vous déposez votre dossier</h3><p>Une seule page, sans création de compte.</p></article>
+    <article class="step" data-reveal><h3>2. Nous le relisons sous 48 heures</h3><p>Un conseiller vous écrit s'il manque une pièce.</p></article>
+    <article class="step" data-reveal><h3>3. Vous recevez la réponse</h3><p>Par e-mail, avec le détail de la décision.</p></article>
+  </div>
+  <div class="demo-spacer">Fin de la démo</div>
+
+  <script src="reveal.js"></script>
+</body>
+</html>

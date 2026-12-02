@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Pile de cartes à balayer</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div class="deck" data-swipe-deck data-snippet>
+      <div class="deck-stack" tabindex="0" role="group" aria-label="Activités proposées. Flèche gauche pour passer, flèche droite pour garder.">
+        <article class="deck-card"><span class="deck-art" style="--deck-art: linear-gradient(135deg, #4a4e9c, #a29bfe)"></span><h3>Atelier poterie</h3><p>Samedi 10 h, 2 heures, 6 places.</p></article>
+        <article class="deck-card"><span class="deck-art" style="--deck-art: linear-gradient(135deg, #3c9d5d, #b5e48c)"></span><h3>Balade botanique</h3><p>Dimanche 9 h, 3 kilomètres, débutants.</p></article>
+        <article class="deck-card"><span class="deck-art" style="--deck-art: linear-gradient(135deg, #d9534f, #f0ad4e)"></span><h3>Cours de cuisine</h3><p>Jeudi 18 h 30, cuisine de saison.</p></article>
+      </div>
+      <div class="deck-actions">
+        <button type="button" data-deck="no">Passer</button>
+        <button type="button" data-deck="yes">Garder</button>
+      </div>
+      <p class="demo-hint" data-deck-status role="status">Glissez la carte, ou utilisez les boutons.</p>
+    </div>
+  </main>
+  <script src="deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+/* Texte révélé mot à mot — les mots passent d'une teinte atténuée à la couleur du texte au fil du défilement. */
+:root {
+  --txr-color: light-dark(#1c1b19, #ecebe7);
+}
+.txr { margin: 0; color: var(--txr-color); font-size: clamp(1.75rem, 4.4vw, 3rem); line-height: 1.2; font-weight: 650; letter-spacing: -0.02em; }
+.txr-word { opacity: 1; transition: opacity 120ms linear; }
+.txr-ready .txr-word:not(.is-lit) { opacity: 0.22; }
+.txr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .txr-ready .txr-word:not(.is-lit) { opacity: 1; }
+  .txr-word { transition: none; }
+}

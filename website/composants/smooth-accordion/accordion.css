@@ -1,0 +1,46 @@
+/* Accordéon fluide — details/summary natifs, hauteur animée par le navigateur (interpolate-size).
+   Navigateurs sans support : ouverture instantanée, tout reste utilisable. Aucun JS. */
+:root {
+  --acc-text: light-dark(#1c1b19, #ecebe7);
+  --acc-muted: light-dark(#5f5c56, #a3a09a);
+  --acc-line: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
+  --acc-focus: light-dark(#2f6fde, #6d9cf0);
+}
+.acc { interpolate-size: allow-keywords; border-top: 1px solid var(--acc-line); }
+.acc details { border-bottom: 1px solid var(--acc-line); }
+.acc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 4px;
+  color: var(--acc-text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary:focus-visible { outline: 2px solid var(--acc-focus); outline-offset: 2px; border-radius: 6px; }
+.acc summary::after { /* chevron */
+  content: "";
+  flex: none;
+  width: 9px; height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.acc details[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.acc details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 280ms cubic-bezier(0.23, 1, 0.32, 1), content-visibility 280ms allow-discrete;
+}
+.acc details[open]::details-content { block-size: auto; }
+.acc .acc-body { padding: 0 4px 18px; color: var(--acc-muted); }
+.acc .acc-body p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .acc details::details-content, .acc summary::after { transition: none; }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Section épinglée qui défile à l'horizontale</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="pinned.css">
+</head>
+<body>
+  <div class="demo-spacer">Faites défiler ↓</div>
+
+  <section class="pin" data-pinned data-snippet aria-labelledby="pin-title">
+    <div class="pin-sticky">
+      <div class="pin-head"><h2 id="pin-title">Un projet en cinq étapes</h2></div>
+      <div class="pin-track">
+        <article class="pin-panel" tabindex="0"><span class="pin-num">01</span><h3>Écoute</h3><p>Un entretien d'une heure pour comprendre le besoin réel.</p></article>
+        <article class="pin-panel" tabindex="0"><span class="pin-num">02</span><h3>Maquette</h3><p>Des écrans cliquables à valider avant toute ligne de code.</p></article>
+        <article class="pin-panel" tabindex="0"><span class="pin-num">03</span><h3>Construction</h3><p>Des livraisons courtes, testées à chaque étape.</p></article>
+        <article class="pin-panel" tabindex="0"><span class="pin-num">04</span><h3>Recette</h3><p>Vous testez avec vos utilisateurs, nous corrigeons.</p></article>
+        <article class="pin-panel" tabindex="0"><span class="pin-num">05</span><h3>Mise en ligne</h3><p>Déploiement, suivi et un mois de corrections offertes.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="demo-spacer">Fin de la démo</div>
+  <script src="pinned.js"></script>
+</body>
+</html>

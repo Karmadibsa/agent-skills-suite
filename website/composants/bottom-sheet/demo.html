@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Feuille du bas déplaçable</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="sheet.css">
+<style>.demo-btn { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: light-dark(#1c1b19, #ecebe7); color: light-dark(#f6f5f2, #1c1b19); font: 600 1rem/1 system-ui, sans-serif; cursor: pointer; }</style>
+</head>
+<body>
+  <main class="demo-center">
+    <div style="display:grid;gap:16px;justify-items:center">
+      <div data-snippet>
+        <button type="button" class="demo-btn" data-sheet-open="filters">Filtres</button>
+        <dialog class="sheet" id="filters" aria-labelledby="filters-title">
+          <button type="button" class="sheet-handle" aria-label="Poignée : flèche haut pour agrandir, flèche bas pour réduire ou fermer"></button>
+          <div class="sheet-head"><h2 id="filters-title">Filtres</h2><button type="button" class="sheet-close" data-sheet-close>Fermer</button></div>
+          <div class="sheet-body">
+            <fieldset style="border:0;padding:0;margin:0 0 16px;display:grid;gap:10px">
+              <legend style="font-weight:600;margin-bottom:8px">Distance</legend>
+              <label><input type="radio" name="d" checked> Moins de 5 km</label>
+              <label><input type="radio" name="d"> Moins de 20 km</label>
+              <label><input type="radio" name="d"> Toute la région</label>
+            </fieldset>
+            <label style="display:flex;gap:8px;align-items:center"><input type="checkbox"> Ouvert maintenant</label>
+          </div>
+        </dialog>
+      </div>
+      <p class="demo-hint">Sur téléphone : tirez la poignée vers le haut ou vers le bas.<br>Sur ordinateur : panneau latéral.</p>
+    </div>
+  </main>
+
+  <script src="sheet.js"></script>
+</body>
+</html>

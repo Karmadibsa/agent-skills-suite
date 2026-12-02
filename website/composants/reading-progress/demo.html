@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Barre de progression de lecture</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="progress.css">
+</head>
+<body>
+  <div class="rp" data-reading-progress data-snippet aria-hidden="true"></div>
+  <article class="demo-prose">
+    <h2>Pourquoi relire un contrat avant de le signer</h2>
+    <p>Faites défiler : la barre en haut de la fenêtre indique où vous en êtes dans l'article.</p>
+    <p>Un contrat engage les deux parties sur des points précis : la durée, le prix, les conditions de sortie. Les lire à tête reposée évite les mauvaises surprises.</p>
+    <p>Repérez d'abord les dates : début, fin, préavis. Elles décident de ce que vous pourrez faire plus tard.</p>
+    <p>Vérifiez ensuite le prix et ce qu'il comprend. Un tarif bas peut cacher des frais annexes.</p>
+    <p>Regardez enfin comment on en sort : résiliation, pénalités, reconduction tacite.</p>
+    <p>Notez vos questions dans la marge et posez-les avant de signer, pas après.</p>
+    <p>Une signature rapide fait gagner une heure ; une relecture attentive peut faire gagner une année.</p>
+    <p>Gardez une copie signée, datée, dans un endroit où vous la retrouverez.</p>
+    <p>Fin de l'article.</p>
+  </article>
+  <div class="demo-spacer">Fin de la démo</div>
+  <script src="progress.js"></script>
+</body>
+</html>

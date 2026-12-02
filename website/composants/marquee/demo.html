@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Défilement infini de logos</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="marquee.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(900px,100%);display:grid;gap:16px">
+      <p class="demo-hint">Ils nous font confiance (noms fictifs)</p>
+      <section class="mq" data-marquee data-speed="40" aria-label="Références clients" data-snippet>
+        <button type="button" class="mq-toggle" aria-pressed="false">Pause</button>
+        <div class="mq-viewport">
+          <div class="mq-track">
+            <ul class="mq-list">
+              <li>Atelier Brume</li>
+              <li>Coopérative Lin</li>
+              <li>Maison Ardoise</li>
+              <li>Studio Nord</li>
+              <li>Les Jardins Clos</li>
+              <li>Fabrique 27</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="marquee.js"></script>
+</body>
+</html>

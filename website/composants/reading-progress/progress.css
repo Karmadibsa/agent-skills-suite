@@ -1,0 +1,28 @@
+/* Barre de progression de lecture — une fine barre en haut de la fenêtre, de 0 à 100 % de la page.
+   Navigateurs récents : pilotée en CSS pur par le défilement (animation-timeline). Sinon : progress.js. */
+:root {
+  --rp-color: light-dark(#2f6fde, #6d9cf0);
+  --rp-height: 3px;
+}
+.rp {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: var(--rp-height);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--rp-progress, 0));
+  background: var(--rp-color);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .rp {
+    animation: rp-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes rp-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+/* La barre suit le défilement sans animation propre : rien à couper en mouvement réduit,
+   mais on désactive tout lissage éventuel. */
+@media (prefers-reduced-motion: reduce) {
+  .rp { transition: none; }
+}

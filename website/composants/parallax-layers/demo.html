@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Parallaxe multicouche</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="parallax.css">
+</head>
+<body>
+  <section class="plx" data-parallax data-snippet aria-labelledby="plx-title">
+    <div class="plx-layer" data-depth="0.9" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="var(--plx-far)" d="M0 220 L180 120 L330 200 L520 60 L700 190 L880 90 L1060 210 L1250 100 L1440 190 V320 H0Z"/></svg>
+    </div>
+    <div class="plx-layer" data-depth="0.6" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="var(--plx-mid)" d="M0 250 C200 170 360 270 560 210 S900 150 1100 230 S1340 200 1440 220 V320 H0Z"/></svg>
+    </div>
+    <div class="plx-content" data-depth="0.35">
+      <h1 id="plx-title">Les sommets du Vercors</h1>
+      <p>Trois jours de marche, deux refuges, un seul sac.</p>
+    </div>
+    <div class="plx-layer" data-depth="0" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="var(--plx-near)" d="M0 290 C240 250 420 300 640 270 S1080 240 1260 280 S1400 270 1440 275 V320 H0Z"/></svg>
+    </div>
+  </section>
+
+  <div class="demo-prose">
+    <h2>Faites défiler</h2>
+    <p>Le titre et les plans lointains avancent moins vite que la page : la scène prend de la profondeur. Sur téléphone, le mouvement est réduit de moitié ; en mouvement réduit, la scène reste immobile.</p>
+    <p>Le texte reste lisible à tout moment : seuls les décors bougent fort.</p>
+  </div>
+  <div class="demo-spacer">Fin de la démo</div>
+
+  <script src="parallax.js"></script>
+</body>
+</html>

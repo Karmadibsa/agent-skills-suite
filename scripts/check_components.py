@@ -9,7 +9,7 @@ Contrôles (format : skill ux-component-library, fiche 02) :
 - chaque fiche a ses champs texte non vides, un slug valide et unique, un statut connu,
   au moins un terme de recherche ;
 - chaque fiche « ready » a son dossier, une demo.html avec viewport et un seul [data-snippet],
-  ses fichiers CSS et JS, une note d'intégration, une gestion de prefers-reduced-motion,
+  son CSS (et son JS s'il en a un), une note d'intégration, une gestion de prefers-reduced-motion,
   et aucune ressource externe (police, script, image ou feuille de style servie par un autre site) ;
 - avertissement pour un dossier absent du catalogue ou un composant sans thème sombre.
 """
@@ -27,7 +27,7 @@ PREFIX = "window.COMPONENT_CATALOG ="
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 TEXT_FIELDS = ("slug", "family", "status", "name", "what", "use", "avoid", "phone", "reduced", "keyboard")
 STATUSES = {"idea", "ready"}
-LIB_FILES = {"index.html", "catalog.js", "library.js", "composants.css"}
+LIB_FILES = {"index.html", "catalog.js", "library.js", "composants.css", "demo.css"}
 EXTERNAL_RE = re.compile(
     r"""(?:\b(?:src|href)\s*=\s*["']\s*(?:https?:)?//)"""  # balise qui charge une ressource externe
     r"""|(?:url\(\s*["']?\s*(?:https?:)?//)"""           # image ou police externe en CSS
@@ -87,6 +87,8 @@ def check_ready(entry: dict, where: str, errors: list[str], warnings: list[str])
     sources = [demo_text]
     for kind in ("css", "js"):
         name = code.get(kind)
+        if kind == "js" and name is None:
+            continue  # composant 100 % CSS : le JS est facultatif
         if not isinstance(name, str) or not name:
             errors.append(f"{where} : code.{kind} absent")
             continue
@@ -108,7 +110,10 @@ def check_ready(entry: dict, where: str, errors: list[str], warnings: list[str])
         if m:
             errors.append(f"{where} : ressource externe interdite (« {m.group(0).strip()} »)")
             break
-    if "light-dark(" not in joined and "prefers-color-scheme" not in joined:
+    # Un composant sans couleur propre (il hérite de la page) n'a pas besoin de version sombre
+    css_text = sources[1] if len(sources) > 1 else ""
+    has_colors = re.search(r"#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|oklch\(", css_text)
+    if has_colors and "light-dark(" not in joined and "prefers-color-scheme" not in joined:
         warnings.append(f"{where} : pas de version sombre (light-dark() ou prefers-color-scheme)")
 
 

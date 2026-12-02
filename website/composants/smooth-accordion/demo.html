@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Accordéon fluide</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="accordion.css">
+</head>
+<body>
+  <main class="demo-prose">
+    <h2>Questions fréquentes</h2>
+    <div class="acc" data-snippet>
+      <details name="faq"><summary>Puis-je résilier à tout moment ?</summary><div class="acc-body"><p>Oui, depuis votre espace, en deux clics. L'abonnement s'arrête à la fin de la période payée.</p></div></details>
+      <details name="faq"><summary>Mes données sont-elles hébergées en France ?</summary><div class="acc-body"><p>Oui, chez un hébergeur situé en France, sans transfert hors de l'Union européenne.</p></div></details>
+      <details name="faq"><summary>Existe-t-il un tarif pour les associations ?</summary><div class="acc-body"><p>Oui : l'offre est gratuite pour les associations reconnues d'intérêt général.</p></div></details>
+    </div>
+  </main>
+</body>
+</html>

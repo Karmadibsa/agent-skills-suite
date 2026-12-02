@@ -1,0 +1,18 @@
+/* Compteur animé — les chiffres roulent jusqu'à leur valeur quand ils arrivent à l'écran. */
+:root {
+  --tick-text: light-dark(#1c1b19, #ecebe7);
+  --tick-muted: light-dark(#5f5c56, #a3a09a);
+  --tick-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+}
+.tick-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; margin: 0; }
+.tick-item { display: flex; flex-direction: column-reverse; padding: 16px 20px; border-left: 1px solid var(--tick-line); } /* valeur au-dessus, libellé dessous ; ordre de lecture : libellé puis valeur */
+.tick-item:first-child { border-left: 0; }
+.tick-value { margin: 0; color: var(--tick-text); font: 700 clamp(2rem, 5vw, 3rem)/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tick-label { margin: 8px 0 0; color: var(--tick-muted); font-size: 0.9375rem; }
+@media (max-width: 560px) {
+  .tick-item { border-left: 0; border-top: 1px solid var(--tick-line); }
+  .tick-item:first-child { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tick-value { transition: none; }
+}

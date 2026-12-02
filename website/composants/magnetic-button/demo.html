@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Bouton magnétique</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="magnetic.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="display:grid;gap:28px;justify-items:center">
+      <button type="button" class="mag" data-magnetic="0.35" data-radius="80" data-snippet><span class="mag-label">Prendre rendez-vous</span></button>
+      <p class="demo-hint" id="status" role="status">Approchez la souris du bouton.</p>
+    </div>
+  </main>
+  <script src="magnetic.js"></script>
+  <script>
+    document.querySelector('.mag').addEventListener('click', () => { document.getElementById('status').textContent = 'Bouton activé.'; });
+  </script>
+</body>
+</html>

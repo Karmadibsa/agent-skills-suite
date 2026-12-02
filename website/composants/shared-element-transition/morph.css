@@ -1,0 +1,30 @@
+/* Transition d'élément partagé — la vignette s'agrandit jusqu'à sa place dans la vue détaillée (View Transitions API).
+   Sans support de l'API : changement de vue immédiat. Mouvement réduit : simple fondu. */
+:root {
+  --morph-surface: light-dark(#ffffff, #1f1f1d);
+  --morph-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+  --morph-muted: light-dark(#5f5c56, #a3a09a);
+  --morph-focus: light-dark(#2f6fde, #6d9cf0);
+}
+.morph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.morph-grid[hidden] { display: none; }
+.morph-thumb { display: grid; gap: 8px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.morph-thumb:focus-visible { outline: 2px solid var(--morph-focus); outline-offset: 3px; border-radius: 10px; }
+.morph-thumb:active .morph-img { scale: 0.96; }
+.morph-img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--morph-art); }
+.morph-title { font-weight: 600; }
+.morph-detail { display: grid; gap: 16px; }
+.morph-detail[hidden] { display: none; }
+.morph-detail .morph-img { aspect-ratio: 16 / 9; border-radius: 14px; }
+.morph-detail h2 { margin: 0; font-size: 1.75rem; }
+.morph-detail h2:focus { outline: none; }
+.morph-detail p { margin: 0; color: var(--morph-muted); }
+.morph-back { justify-self: start; min-height: 44px; padding: 0 14px; border: 1px solid var(--morph-line); border-radius: 8px; background: var(--morph-surface); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.morph-back:focus-visible { outline: 2px solid var(--morph-focus); outline-offset: 2px; }
+
+/* Réglage de la transition */
+::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation: none; }           /* pas de déplacement */
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 200ms; } /* seulement le fondu */
+}

@@ -31,7 +31,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "magnetic-button",
     "family": "Pointeur",
-    "status": "idea",
+    "status": "ready",
     "name": "Bouton magnétique",
     "terms": [
       "magnetic button",
@@ -42,12 +42,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Boutons de formulaire, listes de boutons, interfaces denses.",
     "phone": "Désactivé : simple retour d'appui (échelle 0,96).",
     "reduced": "Désactivé : le bouton ne bouge pas.",
-    "keyboard": "Bouton natif, aucun déplacement au focus."
+    "keyboard": "Bouton natif, aucun déplacement au focus.",
+    "code": {
+      "css": "magnetic.css",
+      "js": "magnetic.js",
+      "note": "Ajoutez data-magnetic (force, 0.35 par défaut) et data-radius (zone d'attraction en px) sur un bouton ou un lien, avec le libellé dans .mag-label. Le déplacement est plafonné à 14 px."
+    }
   },
   {
     "slug": "tilt-card",
     "family": "Pointeur",
-    "status": "idea",
+    "status": "ready",
     "name": "Carte inclinée en 3D",
     "terms": [
       "3D tilt card",
@@ -57,14 +62,19 @@ window.COMPONENT_CATALOG = [
     "what": "La carte pivote de quelques degrés pour suivre le curseur, avec un reflet lumineux qui glisse à sa surface.",
     "use": "Visuel produit, carte de membre, couverture d'album.",
     "avoid": "Cartes qui contiennent du texte long ou des formulaires.",
-    "phone": "Carte fixe ; inclinaison au gyroscope seulement si l'utilisateur l'active.",
+    "phone": "Carte fixe : l'inclinaison au doigt gênerait le défilement.",
     "reduced": "Carte fixe, reflet statique.",
-    "keyboard": "Aucun effet au focus ; le contour de focus reste visible."
+    "keyboard": "Aucun effet au focus ; le contour de focus reste visible.",
+    "code": {
+      "css": "tilt.css",
+      "js": "tilt.js",
+      "note": "Placez la carte .tilt dans un .tilt-wrap (qui porte la perspective). data-tilt règle l'inclinaison maximale en degrés. Le contenu reste un vrai lien ou bouton."
+    }
   },
   {
     "slug": "spotlight-card",
     "family": "Pointeur",
-    "status": "idea",
+    "status": "ready",
     "name": "Projecteur sur cartes",
     "terms": [
       "spotlight card",
@@ -76,12 +86,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Fond de page entier, plusieurs grilles sur la même page.",
     "phone": "Lumière au point de contact pendant l'appui.",
     "reduced": "Bordure statique légèrement éclairée sur la carte survolée.",
-    "keyboard": "La carte focalisée reçoit l'éclairage complet."
+    "keyboard": "La carte focalisée reçoit l'éclairage complet.",
+    "code": {
+      "css": "spotlight.css",
+      "js": "spotlight.js",
+      "note": "Mettez data-spotlight sur la grille et la classe .spot sur chaque carte. La couleur de la lumière se règle avec --spot-light ; un lien dans le titre rend toute la carte cliquable."
+    }
   },
   {
     "slug": "parallax-layers",
     "family": "Défilement",
-    "status": "idea",
+    "status": "ready",
     "name": "Parallaxe multicouche",
     "terms": [
       "multi-layer parallax scrolling",
@@ -93,12 +108,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Pages de lecture ou d'outil, plus d'une scène par page.",
     "phone": "Amplitude réduite de moitié, pas de couche fixe.",
     "reduced": "Scène immobile, tous les plans à leur place finale.",
-    "keyboard": "Sans objet : décoratif, ne capte pas le focus."
+    "keyboard": "Sans objet : décoratif, ne capte pas le focus.",
+    "code": {
+      "css": "parallax.css",
+      "js": "parallax.js",
+      "note": "Dans la section [data-parallax], chaque couche porte data-depth : 0 suit la page, 0.9 est presque immobile. Gardez le texte sur une couche lente mais lisible ; les décors sont aria-hidden."
+    }
   },
   {
     "slug": "scroll-reveal",
     "family": "Défilement",
-    "status": "idea",
+    "status": "ready",
     "name": "Apparition au défilement",
     "terms": [
       "scroll reveal",
@@ -110,12 +130,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Contenu au-dessus de la ligne de flottaison, tableaux, texte qu'on relit.",
     "phone": "Identique, déplacement plus court.",
     "reduced": "Contenu visible directement, sans animation.",
-    "keyboard": "Le contenu reste lisible et focalisable avant son animation."
+    "keyboard": "Le contenu reste lisible et focalisable avant son animation.",
+    "code": {
+      "css": "reveal.css",
+      "js": "reveal.js",
+      "note": "Ajoutez data-reveal sur chaque bloc ; un parent data-reveal-group crée la cascade. Sans JS, tout reste visible."
+    }
   },
   {
     "slug": "scroll-text-reveal",
     "family": "Défilement",
-    "status": "idea",
+    "status": "ready",
     "name": "Texte révélé mot à mot",
     "terms": [
       "scroll-linked text reveal",
@@ -127,12 +152,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Texte d'information ou de lecture.",
     "phone": "Identique.",
     "reduced": "Texte entièrement visible.",
-    "keyboard": "Sans objet."
+    "keyboard": "Sans objet.",
+    "code": {
+      "css": "text-reveal.css",
+      "js": "text-reveal.js",
+      "note": "Mettez data-text-reveal sur un paragraphe court de texte simple (le balisage interne est remplacé). Le texte complet reste lu une seule fois par les lecteurs d'écran."
+    }
   },
   {
     "slug": "pinned-horizontal-scroll",
     "family": "Défilement",
-    "status": "idea",
+    "status": "ready",
     "name": "Section épinglée qui défile à l'horizontale",
     "terms": [
       "pinned horizontal scroll",
@@ -144,12 +174,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Contenu essentiel, plus d'une section de ce type par page.",
     "phone": "Carrousel natif au balayage (scroll-snap) au lieu de l'épinglage.",
     "reduced": "Liste verticale classique.",
-    "keyboard": "Chaque panneau est atteignable à la tabulation et se met à l'écran au focus."
+    "keyboard": "Chaque panneau est atteignable à la tabulation et se met à l'écran au focus.",
+    "code": {
+      "css": "pinned.css",
+      "js": "pinned.js",
+      "note": "Structure : [data-pinned] > .pin-sticky > .pin-track > .pin-panel. La hauteur de la section est calculée par le JS. Sur téléphone et en mouvement réduit, la piste devient un carrousel natif."
+    }
   },
   {
     "slug": "reading-progress",
     "family": "Défilement",
-    "status": "idea",
+    "status": "ready",
     "name": "Barre de progression de lecture",
     "terms": [
       "reading progress bar",
@@ -160,12 +195,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Pages courtes, pages sans lecture linéaire.",
     "phone": "Identique.",
     "reduced": "Identique : elle suit le défilement sans animation propre.",
-    "keyboard": "Sans objet : décorative."
+    "keyboard": "Sans objet : décorative.",
+    "code": {
+      "css": "progress.css",
+      "js": "progress.js",
+      "note": "Placez la barre une fois en haut du body. Les navigateurs récents la pilotent en CSS pur ; progress.js ne sert que de repli."
+    }
   },
   {
     "slug": "text-scramble",
     "family": "Texte et chiffres",
-    "status": "idea",
+    "status": "ready",
     "name": "Texte qui se décode",
     "terms": [
       "text scramble effect",
@@ -176,12 +216,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Texte long, texte que les lecteurs d'écran annoncent en boucle.",
     "phone": "Identique.",
     "reduced": "Texte final affiché directement.",
-    "keyboard": "Sans objet ; le texte final est dans le DOM dès le départ pour les lecteurs d'écran."
+    "keyboard": "Sans objet ; le texte final est dans le DOM dès le départ pour les lecteurs d'écran.",
+    "code": {
+      "css": "scramble.css",
+      "js": "scramble.js",
+      "note": "Ajoutez data-scramble sur un titre court (data-scramble=\"load\" pour le jouer au chargement). replayScramble() le rejoue. Préférez une police à chasse fixe pour éviter que le mot change de largeur."
+    }
   },
   {
     "slug": "number-ticker",
     "family": "Texte et chiffres",
-    "status": "idea",
+    "status": "ready",
     "name": "Compteur animé",
     "terms": [
       "number ticker",
@@ -193,12 +238,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Chiffres inventés, tableaux de données.",
     "phone": "Identique.",
     "reduced": "Valeur finale affichée directement.",
-    "keyboard": "Sans objet ; la valeur finale est annoncée aux lecteurs d'écran."
+    "keyboard": "Sans objet ; la valeur finale est annoncée aux lecteurs d'écran.",
+    "code": {
+      "css": "ticker.css",
+      "js": "ticker.js",
+      "note": "Écrivez la valeur finale dans le HTML et répétez-la dans data-ticker (data-decimals, data-prefix, data-suffix facultatifs). N'animez que des chiffres réels et sourcés."
+    }
   },
   {
     "slug": "sliding-tab-indicator",
     "family": "Transitions",
-    "status": "idea",
+    "status": "ready",
     "name": "Indicateur d'onglet qui glisse",
     "terms": [
       "sliding tab indicator",
@@ -210,12 +260,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Plus de sept onglets.",
     "phone": "Identique, onglets défilables à l'horizontale s'ils débordent.",
     "reduced": "Le soulignement change de place sans glisser.",
-    "keyboard": "Motif d'onglets ARIA : flèches pour changer d'onglet."
+    "keyboard": "Motif d'onglets ARIA : flèches, Début et Fin pour se déplacer, Entrée ou Espace pour activer.",
+    "code": {
+      "css": "tabs.css",
+      "js": "tabs.js",
+      "note": "Motif d'onglets ARIA complet (role=tablist, tab, tabpanel, aria-controls). L'indicateur est créé par le JS ; sa couleur vient de --tabs-accent."
+    }
   },
   {
     "slug": "shared-element-transition",
     "family": "Transitions",
-    "status": "idea",
+    "status": "ready",
     "name": "Transition d'élément partagé",
     "terms": [
       "shared element transition",
@@ -226,30 +281,39 @@ window.COMPONENT_CATALOG = [
     "use": "Galerie vers fiche, liste vers détail.",
     "avoid": "Navigation entre pages sans élément commun.",
     "phone": "Identique, c'est là qu'elle aide le plus à garder le fil.",
-    "reduced": "Simple fondu enchaîné.",
-    "keyboard": "Le focus arrive sur le titre de la nouvelle vue."
+    "reduced": "Simple fondu enchaîné, sans déplacement.",
+    "keyboard": "Le focus arrive sur le titre de la nouvelle vue.",
+    "code": {
+      "css": "morph.css",
+      "js": "morph.js",
+      "note": "Repose sur la View Transitions API (Chrome, Edge, Safari 18). Ailleurs, la vue change sans animation. Pour une navigation entre pages, utilisez @view-transition { navigation: auto } avec le même view-transition-name."
+    }
   },
   {
     "slug": "smooth-accordion",
     "family": "Transitions",
-    "status": "idea",
+    "status": "ready",
     "name": "Accordéon fluide",
     "terms": [
       "animated accordion",
       "interpolate-size",
       "details/summary height animation"
     ],
-    "what": "Le contenu se déplie avec une hauteur animée, sans saut, et la flèche pivote.",
+    "what": "Le contenu se déplie avec une hauteur animée par le navigateur, sans saut, et le chevron pivote. Un seul élément ouvert à la fois (attribut name).",
     "use": "FAQ, réglages avancés.",
     "avoid": "Contenu essentiel caché par défaut.",
     "phone": "Identique, zone d'appui sur toute la ligne.",
-    "reduced": "Ouverture instantanée.",
-    "keyboard": "details/summary natif : Entrée et Espace."
+    "reduced": "Ouverture instantanée, chevron sans rotation animée.",
+    "keyboard": "details/summary natif : Entrée et Espace.",
+    "code": {
+      "css": "accordion.css",
+      "note": "Aucun JS : details/summary natifs et interpolate-size. L'attribut name commun n'ouvre qu'un élément à la fois ; retirez-le pour en ouvrir plusieurs. Exception assumée : la hauteur est animée par le navigateur."
+    }
   },
   {
     "slug": "bottom-sheet",
     "family": "Pensés pour le doigt",
-    "status": "idea",
+    "status": "ready",
     "name": "Feuille du bas déplaçable",
     "terms": [
       "draggable bottom sheet",
@@ -261,12 +325,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Formulaires longs, contenu principal.",
     "phone": "Format natif.",
     "reduced": "Ouverture et fermeture sans glissement animé.",
-    "keyboard": "Bouton d'ouverture, Échap pour fermer, focus piégé dans le panneau et rendu à l'ouverture."
+    "keyboard": "Dialogue modal natif : focus piégé, Échap ferme, focus rendu au bouton d'ouverture. Poignée réglable aux flèches haut et bas.",
+    "code": {
+      "css": "sheet.css",
+      "js": "sheet.js",
+      "note": "Un bouton data-sheet-open=\"id\" ouvre le dialog.sheet correspondant. Les arrêts (mi-hauteur, plein écran) se règlent dans STOPS en haut du JS. Au-delà de 720 px, panneau latéral."
+    }
   },
   {
     "slug": "swipe-deck",
     "family": "Pensés pour le doigt",
-    "status": "idea",
+    "status": "ready",
     "name": "Pile de cartes à balayer",
     "terms": [
       "swipe deck",
@@ -277,12 +346,17 @@ window.COMPONENT_CATALOG = [
     "avoid": "Décisions importantes ou irréversibles.",
     "phone": "Format natif.",
     "reduced": "La carte disparaît sans s'envoler.",
-    "keyboard": "Deux boutons visibles et les flèches gauche et droite."
+    "keyboard": "Deux boutons visibles et les flèches gauche et droite.",
+    "code": {
+      "css": "deck.css",
+      "js": "deck.js",
+      "note": "Écoutez l'événement deck:choice sur [data-swipe-deck] pour enregistrer le choix. Les boutons et les flèches du clavier donnent le même résultat que le geste."
+    }
   },
   {
     "slug": "marquee",
     "family": "Ambiance",
-    "status": "idea",
+    "status": "ready",
     "name": "Défilement infini de logos",
     "terms": [
       "infinite marquee",
@@ -294,6 +368,11 @@ window.COMPONENT_CATALOG = [
     "avoid": "Logos sans autorisation, information à lire.",
     "phone": "Identique, pause au toucher.",
     "reduced": "Bande immobile, logos alignés.",
-    "keyboard": "Bouton pause visible (WCAG 2.2.2)."
+    "keyboard": "Bouton pause visible (WCAG 2.2.2).",
+    "code": {
+      "css": "marquee.css",
+      "js": "marquee.js",
+      "note": "Une seule liste dans le HTML : le JS crée la copie masquée pour la boucle. data-speed règle la vitesse en pixels par seconde. N'affichez que des références autorisées."
+    }
   }
 ];
