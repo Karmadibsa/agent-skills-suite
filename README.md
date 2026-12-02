@@ -41,7 +41,7 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 17 skills
+## Les 18 skills
 
 | Skill | À utiliser pour |
 | --- | --- |
@@ -53,6 +53,7 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 | [ux-dataviz-admin](skills/ux-dataviz-admin/SKILL.md) | Graphiques, dashboards, back-office, performance perçue |
 | [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, charte, refonte esthétique, briefs visuels |
 | [ux-feedback-module](skills/ux-feedback-module/SKILL.md) | Module de retours contextuels « Bug ou idée ? » |
+| [ux-component-library](skills/ux-component-library/SKILL.md) | Composants soignés : piocher dans la bibliothèque, reproduire un effet vu sur une capture, l'ajouter avec démo et prompt |
 | [api-data-architecture](skills/api-data-architecture/SKILL.md) | Schéma de données, migrations, contrats d'API, RGPD |
 | [clean-code-security](skills/clean-code-security/SKILL.md) | Écrire et sécuriser le code : architecture simple, OWASP, secrets, hygiène Git |
 | [qa-perf-observability](skills/qa-perf-observability/SKILL.md) | Tests, Core Web Vitals, sobriété, logs sans données personnelles |

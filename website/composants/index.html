@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliothèque de composants — Agent Skills Suite</title>
+  <meta name="description" content="Des effets d'interface soignés, testés à la souris, au doigt et au clavier, avec leur démo, leur code et un prompt prêt à donner à votre assistant IA.">
+  <!-- Page en construction : non indexée et absente du menu tant que la bibliothèque n'a pas une dizaine de composants prêts -->
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('ass-theme'); } catch (e) { /* stockage indisponible */ }
+      if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="composants.css">
+</head>
+<body>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a href="../" class="wordmark" translate="no" aria-label="Agent Skills Suite, accueil"><svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.75H4.75v16.5H8.5M15.5 3.75h3.75v16.5H15.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/><rect x="8.75" y="8.75" width="6.5" height="6.5" rx="1" fill="var(--brand)"/></svg><span>agent-skills<span class="wordmark-dim">/suite</span></span></a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="../">Accueil</a>
+        <a href="./" aria-current="page">Bibliothèque</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="https://github.com/Karmadibsa/agent-skills-suite">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="shell lib">
+    <header class="lib-head">
+      <h1>Bibliothèque de composants</h1>
+      <p class="lib-lead">Des effets d'interface qui donnent du caractère sans faire « généré par IA ». Chaque composant a son vrai nom, une démo testée à la souris, au doigt et au clavier, et un prompt prêt à donner à votre assistant.</p>
+    </header>
+
+    <div class="lib-tools">
+      <label class="lib-search">
+        <span class="visually-hidden">Rechercher un composant</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g></svg>
+        <input type="search" id="q" placeholder="Rechercher : parallax, dock, onglets…" autocomplete="off">
+      </label>
+      <div class="lib-chips" role="group" aria-label="Famille" id="families"></div>
+      <label class="lib-check"><input type="checkbox" id="ready-only"> Avec démo seulement</label>
+    </div>
+
+    <p class="lib-count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+  </main>
+
+  <div class="lot-bar" id="lot-bar" hidden>
+    <div class="shell lot-inner">
+      <p class="lot-text"><strong id="lot-count"></strong> <span id="lot-names" class="lot-names"></span></p>
+      <div class="lot-actions">
+        <button type="button" class="btn btn-ghost" id="lot-clear">Vider</button>
+        <button type="button" class="btn btn-primary" id="lot-copy">Copier le prompt du lot</button>
+      </div>
+    </div>
+  </div>
+  <p class="visually-hidden" id="announce" aria-live="polite"></p>
+
+  <script src="catalog.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

@@ -127,6 +127,16 @@ Direction artistique d'une interface sans slop — modèle de lumière et élév
 | --- | --- | --- |
 | `ux-art-direction/references/06-direction-artistique-logos-refs.md` | Ce qui fait une DA premium, lumière et élévation, bordures, ombres, typographie, logos, archétypes produits et matrice de brief | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
 
+## ux-component-library
+
+Bibliothèque de composants d'interface soignés (effets type dock avec magnification, parallaxe, bottom sheet, transitions) — choisir un composant de la bibliothèque pour un projet, reproduire un composant vu sur une capture d'écran ou une vidéo en le nommant…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `ux-component-library/references/01-capture-vers-composant.md` | Lire une capture ou une vidéo, décomposer l'effet, le nommer, écrire sa fiche, limites juridiques de la reproduction | Mode B ou C, dès qu'une capture, une vidéo ou une URL d'exemple est fournie |
+| `ux-component-library/references/02-format-et-recette.md` | Format d'une fiche et d'une démo, conventions de code, matrice de tests, modèle de prompt, filtre anti-slop | Mode C, et pour vérifier un composant réalisé en mode B |
+| `ux-component-library/references/03-lexique-effets.md` | Noms français et anglais des effets courants, mots-clés de recherche, pièges de confusion | Pour nommer un effet, en mode A, B ou C |
+
 ## ux-dataviz-admin
 
 Règles pour les graphiques, dashboards et interfaces d'administration — choix du graphique selon l'intention analytique (tendance, comparaison, répartition, distribution), différence entre dashboard opérationnel et analytique, tableaux denses, maîtrise du déf…

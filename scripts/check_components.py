@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Vérifie la bibliothèque de composants (website/composants/).
+
+Usage :
+    python scripts/check_components.py    # code de sortie 1 en cas d'erreur
+
+Contrôles (format : skill ux-component-library, fiche 02) :
+- catalog.js contient un tableau JSON strict après « window.COMPONENT_CATALOG = » ;
+- chaque fiche a ses champs texte non vides, un slug valide et unique, un statut connu,
+  au moins un terme de recherche ;
+- chaque fiche « ready » a son dossier, une demo.html avec viewport et un seul [data-snippet],
+  ses fichiers CSS et JS, une note d'intégration, une gestion de prefers-reduced-motion,
+  et aucune ressource externe (police, script, image ou feuille de style servie par un autre site) ;
+- avertissement pour un dossier absent du catalogue ou un composant sans thème sombre.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LIB = ROOT / "website" / "composants"
+CATALOG = LIB / "catalog.js"
+PREFIX = "window.COMPONENT_CATALOG ="
+SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+TEXT_FIELDS = ("slug", "family", "status", "name", "what", "use", "avoid", "phone", "reduced", "keyboard")
+STATUSES = {"idea", "ready"}
+LIB_FILES = {"index.html", "catalog.js", "library.js", "composants.css"}
+EXTERNAL_RE = re.compile(
+    r"""(?:\b(?:src|href)\s*=\s*["']\s*(?:https?:)?//)"""  # balise qui charge une ressource externe
+    r"""|(?:url\(\s*["']?\s*(?:https?:)?//)"""           # image ou police externe en CSS
+    r"""|(?:@import\b)"""                                # feuille de style importée
+    r"""|(?:\bimport\s*\(?\s*["']https?:)""",            # module JS distant
+    re.IGNORECASE,
+)
+
+
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8").replace("\r\n", "\n")
+
+
+def load_catalog(errors: list[str]) -> list[dict]:
+    if not CATALOG.exists():
+        errors.append(f"{CATALOG.relative_to(ROOT).as_posix()} introuvable")
+        return []
+    text = read(CATALOG)
+    start = text.find(PREFIX)
+    if start == -1:
+        errors.append(f"catalog.js : « {PREFIX} » introuvable")
+        return []
+    body = text[start + len(PREFIX):].strip()
+    if body.endswith(";"):
+        body = body[:-1]
+    try:
+        data = json.loads(body)
+    except json.JSONDecodeError as exc:
+        errors.append(f"catalog.js : JSON invalide ligne {exc.lineno} du tableau — {exc.msg} (guillemets doubles, pas de virgule finale)")
+        return []
+    if not isinstance(data, list):
+        errors.append("catalog.js : le catalogue doit être un tableau")
+        return []
+    return data
+
+
+def check_ready(entry: dict, where: str, errors: list[str], warnings: list[str]) -> None:
+    folder = LIB / entry["slug"]
+    if not folder.is_dir():
+        errors.append(f"{where} : dossier {folder.relative_to(ROOT).as_posix()}/ absent")
+        return
+    demo = folder / "demo.html"
+    if not demo.exists():
+        errors.append(f"{where} : demo.html absent")
+        return
+    demo_text = read(demo)
+    if 'name="viewport"' not in demo_text:
+        errors.append(f"{where} : demo.html sans balise meta viewport")
+    snippets = len(re.findall(r"\bdata-snippet\b", demo_text))
+    if snippets != 1:
+        errors.append(f"{where} : demo.html doit avoir exactement un élément [data-snippet] (trouvé : {snippets})")
+
+    code = entry.get("code")
+    if not isinstance(code, dict):
+        errors.append(f"{where} : champ « code » absent (css, js, note)")
+        return
+    sources = [demo_text]
+    for kind in ("css", "js"):
+        name = code.get(kind)
+        if not isinstance(name, str) or not name:
+            errors.append(f"{where} : code.{kind} absent")
+            continue
+        path = folder / name
+        if not path.exists():
+            errors.append(f"{where} : fichier {name} introuvable")
+            continue
+        sources.append(read(path))
+        if name not in demo_text:
+            errors.append(f"{where} : demo.html ne charge pas {name}")
+    if not str(code.get("note", "")).strip():
+        errors.append(f"{where} : code.note vide (comment intégrer et personnaliser le composant)")
+
+    joined = "\n".join(sources)
+    if "prefers-reduced-motion" not in joined:
+        errors.append(f"{where} : aucune gestion de prefers-reduced-motion dans la démo, le CSS ou le JS")
+    for src in sources:
+        m = EXTERNAL_RE.search(src)
+        if m:
+            errors.append(f"{where} : ressource externe interdite (« {m.group(0).strip()} »)")
+            break
+    if "light-dark(" not in joined and "prefers-color-scheme" not in joined:
+        warnings.append(f"{where} : pas de version sombre (light-dark() ou prefers-color-scheme)")
+
+
+def main() -> int:
+    errors: list[str] = []
+    warnings: list[str] = []
+    catalog = load_catalog(errors)
+    seen: set[str] = set()
+    for i, entry in enumerate(catalog):
+        if not isinstance(entry, dict):
+            errors.append(f"fiche n° {i + 1} : n'est pas un objet")
+            continue
+        where = f"fiche « {entry.get('slug') or f'n° {i + 1}'} »"
+        missing = [f for f in TEXT_FIELDS if not isinstance(entry.get(f), str) or not entry[f].strip()]
+        if missing:
+            errors.append(f"{where} : champs vides ou absents — {', '.join(missing)}")
+        slug = entry.get("slug", "")
+        if isinstance(slug, str) and slug:
+            if not SLUG_RE.match(slug):
+                errors.append(f"{where} : slug invalide (minuscules, chiffres et tirets)")
+            if slug in seen:
+                errors.append(f"{where} : slug en double")
+            seen.add(slug)
+        terms = entry.get("terms")
+        if not isinstance(terms, list) or not terms or not all(isinstance(t, str) and t.strip() for t in terms):
+            errors.append(f"{where} : « terms » doit lister au moins un nom, le nom de référence anglais en premier")
+        status = entry.get("status")
+        if status not in STATUSES:
+            errors.append(f"{where} : statut « {status} » inconnu ({', '.join(sorted(STATUSES))})")
+        elif status == "ready" and not missing:
+            check_ready(entry, where, errors, warnings)
+
+    if LIB.is_dir():
+        for child in sorted(LIB.iterdir()):
+            if child.is_dir() and child.name not in seen:
+                warnings.append(f"dossier {child.name}/ absent du catalogue")
+            elif child.is_file() and child.name not in LIB_FILES:
+                warnings.append(f"fichier inattendu : {child.name}")
+
+    for w in warnings:
+        print(f"avertissement : {w}")
+    for e in errors:
+        print(f"ERREUR : {e}")
+    ready = sum(1 for e in catalog if isinstance(e, dict) and e.get("status") == "ready")
+    print(f"{len(catalog)} composants vérifiés (dont {ready} prêt{'s' if ready > 1 else ''}), {len(errors)} erreur(s), {len(warnings)} avertissement(s).")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

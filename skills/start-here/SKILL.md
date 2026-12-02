@@ -115,6 +115,7 @@ Remplir `.agents/profile.md` à partir de `references/profile-template.md`.
 | Graphique, dashboard, back-office | `ux-dataviz-admin` | `qa-perf-observability` |
 | Identité visuelle, charte, refonte esthétique | `ux-art-direction` | `ux-ui-design` |
 | Module de retours « Bug ou idée ? » | `ux-feedback-module` | `qa-perf-observability` |
+| Effet ou composant « qui a du caractère », capture d'un composant à reproduire, bibliothèque de composants | `ux-component-library` | `ux-ui-design` |
 | Schéma de données, migration, API, RGPD | `api-data-architecture` | `clean-code-security` |
 | Écriture, refactorisation ou sécurisation de code | `clean-code-security` | `qa-perf-observability` |
 | Tests, performance, logs, recette | `qa-perf-observability` | `release-deployment` |

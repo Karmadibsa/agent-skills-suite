@@ -23,3 +23,7 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Captures d'autres sites à transformer en composants (skill ux-component-library) : jamais publiées
+inbox/*
+!inbox/README.md

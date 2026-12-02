@@ -1,0 +1,143 @@
+/* Dock avec magnification — styles.
+   Remplacez les variables --dock-* par les couleurs de votre projet.
+   Clair ou sombre selon le color-scheme de la page (light-dark : valeur claire, valeur sombre). */
+:root {
+  --dock-surface: light-dark(rgba(255, 255, 255, 0.62), rgba(40, 40, 38, 0.66));
+  --dock-border: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09));
+  --dock-tile: light-dark(#ffffff, #2b2b29);
+  --dock-tile-border: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07));
+  --dock-icon: light-dark(#2a2925, #e8e6e1);
+  --dock-accent: light-dark(#2f6fde, #6d9cf0);
+  --dock-dot: light-dark(#1c1b19, #ecebe7);
+  --dock-label-bg: light-dark(#1c1b19, #ecebe7);
+  --dock-label-text: light-dark(#f6f5f2, #1c1b19);
+  --dock-panel: light-dark(#ffffff, #1e1e1d);
+  --dock-panel-text: light-dark(#1c1b19, #ecebe7);
+}
+
+.dock-wrap {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+}
+.dock {
+  --dock-base: 48px;
+  --dock-gap: 8px;
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--dock-gap);
+  padding: 8px 10px 10px;
+  border-radius: 20px;
+  background: var(--dock-surface);
+  border: 1px solid var(--dock-border);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  touch-action: none; /* le doigt glisse le long du dock sans faire défiler la page */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.dock-item {
+  position: relative;
+  width: var(--dock-base);
+  height: var(--dock-base);
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--dock-icon);
+  -webkit-tap-highlight-color: transparent;
+  /* taille et soulèvement pilotés par dock.js : pas de transition CSS ici */
+}
+.dock-item[hidden] { display: none; }
+.dock-item:focus { outline: none; }
+.dock-item:focus-visible .dock-tile { outline: 2px solid var(--dock-accent); outline-offset: 3px; }
+
+.dock-tile {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  background: var(--dock-tile);
+  border: 1px solid var(--dock-tile-border);
+  border-radius: 24%;
+  transition: transform 120ms ease-out;
+}
+.dock-item:active .dock-tile { transform: scale(0.96); }
+.dock-tile svg { width: 46%; height: 46%; }
+
+/* point « ouvert » : mettre data-open="true" sur l'élément */
+.dock-item::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -7px;
+  width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%;
+  background: var(--dock-dot);
+  opacity: 0;
+}
+.dock-item[data-open="true"]::after { opacity: 0.7; }
+
+/* Mouvement réduit : pas de grossissement, un fond sous l'icône active */
+.dock[data-reduced="true"] .dock-item[data-active="true"] .dock-tile {
+  background: color-mix(in srgb, var(--dock-accent) 14%, var(--dock-tile));
+}
+
+.dock-label {
+  position: fixed;
+  left: 0; top: 0;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--dock-label-bg);
+  color: var(--dock-label-text);
+  font: 500 13px/1.4 system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -100%);
+  transition: opacity 100ms ease-out;
+  z-index: 12;
+}
+.dock-label[data-visible="true"] { opacity: 1; }
+
+/* Panneau « Plus » (téléphone) */
+.dock-panel {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: var(--dock-panel);
+  color: var(--dock-panel-text);
+  border: 1px solid rgba(127, 127, 127, 0.18);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  z-index: 11;
+}
+.dock-panel[hidden] { display: none; }
+.dock-panel-item {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-height: 76px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: 13px/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.dock-panel-item:focus-visible { outline: 2px solid var(--dock-accent); outline-offset: -2px; }
+.dock-panel-item:active { transform: scale(0.96); }
+.dock-panel-item .dock-tile { position: relative; width: 44px; height: 44px; }
+.dock-panel-item .dock-tile svg { width: 22px; height: 22px; }
