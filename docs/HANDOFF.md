@@ -7,7 +7,7 @@ Mise à jour : 30 novembre 2026. À lire en premier par toute nouvelle session (
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite, clone local dans `C:\Users\mompe\Desktop\ProjetCode\Outils\Agents-skill-suite\repo`.
 - **Branches** : on travaille sur `dev`, puis on avance `main` en avance rapide (`git merge --ff-only dev`) et on pousse les deux, **seulement quand le propriétaire le demande**. Dernier état poussé : `main` = `dev` = `c630ee3`.
 - **18 skills**, 69 fichiers de référence (dont 4 copies synchronisées du registre 00B et un index généré), environ 110 000 mots.
-- **Installation locale** : les 17 premiers skills sont copiés dans `~/.claude/skills/` (`ux-component-library` pas encore) (le skill `find-skills` du propriétaire y est aussi, ne pas y toucher). Codex n'a pas la suite.
+- **Installation locale** : les 18 skills sont copiés dans `~/.claude/skills/` et identiques au dépôt (mis à jour le 2 décembre 2026) (le skill `find-skills` du propriétaire y est aussi, ne pas y toucher). Codex n'a pas la suite.
 - **Site** : `website/` (statique), identité « éditoriale claire ». Domaine `agent-skills-suite.am-creative.fr` sur Netlify, **pas relié au dépôt** : le site en ligne montre une ancienne version (commit `0b4b293`). À relier côté Netlify par le propriétaire (voir section 6).
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
 
