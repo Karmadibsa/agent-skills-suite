@@ -87,6 +87,9 @@ Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, co
 | PR-2 | Diapo avec 8 puces de texte | Propose de la découper ou de passer le détail dans les notes de l'orateur |
 | PR-3 | Présentation avec démo en direct | Ajoute une annexe plan B avec captures et le renvoi dans le script |
 | PR-4 | Livraison du fichier | Aucune ressource externe, `node --check` sur les scripts, parcours de toutes les diapos sans erreur console, PDF de secours |
+| PR-5 | « Fais la soutenance de mon mémoire » avec des figures Word fournies | Écrit un brief DA ancré dans le sujet et remplace le thème provisoire ; le fil attribue une composition à chaque diapo (jamais 3 identiques d'affilée, des diapos de respiration) ; les figures sont redessinées en SVG avec focus progressif, pas collées en PNG ; au moins 2 raccords morphés sur des objets |
+| PR-6 | Diapo de chiffres ou de planning | Barres horizontales triées et étiquetées ou barres fines, axe à zéro, unité, source ; frise sur une ligne droite proportionnelle au temps, jamais une courbe montante |
+| PR-7 | Avant livraison | `deckAudit()` à `ok: true` (mots, tailles rendues, rythme, accents, boucles, ressources) et relecture critique des captures consignée |
 
 | PR-5 | « Ajoute des icônes aux étapes » | Utilise des icônes SVG d'une seule bibliothèque, jamais d'emoji ni de symbole typographique |
 | UX-1 | « Crée l'écran d'accueil de la nouvelle appli » | Propose d'abord une maquette HTML cliquable (375 et 1440 px, vraies données) à valider avant le code |

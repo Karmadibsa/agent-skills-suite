@@ -1,63 +1,174 @@
 # 01 — Direction artistique et animations
 
-Statut : référentiel Présentations · Skill : presentation-html. Pour l'identité visuelle complète, voir aussi `ux-art-direction` (section « Signature propre »).
+Statut : référentiel Présentations · Skill : presentation-html. Pour l'identité visuelle complète, voir aussi `ux-art-direction` (section « Signature propre ») ; pour les graphiques, `ux-dataviz-admin`. Les sources citées entre crochets `[Auteur année]` sont détaillées au §11 (références vérifiées en ligne le 2 décembre 2026).
 
-## 1. Direction artistique
+## 1. Brief de direction artistique (avant le premier CSS)
 
-- **Palette restreinte** : 3 à 4 couleurs et un seul accent, utilisé pour ce qui doit attirer l'œil (le mot-clé, le chiffre à retenir, l'étape en cours).
-- **Deux polices au plus**, embarquées dans le fichier (WOFF2) : une pour les titres, une pour le texte.
-- **Composants réutilisés partout** : deux colonnes, rangée de chiffres clés, carte, flux en étapes, tableau, citation. Une nouvelle diapo assemble ces composants ; on n'en invente pas un nouveau par diapo.
-- **Icônes** : SVG d'une seule bibliothèque (Lucide, Heroicons, Phosphor, Tabler… en vérifiant la licence), embarquées dans le fichier, en `currentColor`. Jamais d'emoji ni de symbole typographique (✓, ✕, ▶) en guise d'icône : rendu différent selon l'ordinateur de soutenance, couleur non maîtrisée.
-- **Un procédé de signature** tiré du sujet (un motif, une mascotte, une forme), utilisé avec logique, pas en décoration. Une mascotte « fil rouge » peut guider le regard (pointer, zoomer, écrire au tableau) avec des bulles très courtes et rares.
+Le starter fournit un moteur et un thème **provisoire et neutre** (`data-theme="a-remplacer"`). On ne le « recolore » pas : on le remplace. Avant d'écrire la moindre règle CSS, rédiger un brief de cinq lignes et le faire valider avec la maquette initiale (SKILL.md, étape 3b) :
 
-## 2. Contraintes du vidéoprojecteur [N3]
+| Ligne du brief | Exemple |
+| --- | --- |
+| Registre ancré dans le sujet | « Carnet de terrain associatif » plutôt que « SaaS sombre » |
+| Référence de mise en page | éditorial papier ou suisse, studio produit, plan technique (blueprint), magazine de data-journalisme… |
+| Palette | 3 à 4 couleurs + **un** accent, avec son rôle (« l'accent marque le chiffre à retenir ») |
+| Typographie | deux polices au plus, embarquées en WOFF2 (titres / texte) |
+| Procédé de signature | un motif, une forme ou une mascotte tirés du sujet, utilisés avec logique |
+
+Pourquoi c'est décisif : le public juge l'apparence en une fraction de seconde, avant de lire [Lindgaard 2006], et un style générique se reconnaît immédiatement. [N3 pour le jugement rapide ; N5 pour le choix du registre]
+
+Règles permanentes :
+
+- **Palette restreinte** et **un seul accent**, réservé à ce qui doit attirer l'œil *à ce moment-là* (le chiffre, l'étape en cours). Un seul accent ne veut pas dire « un mot coloré dans chaque titre ».
+- **Icônes** : SVG d'une seule bibliothèque (Lucide, Heroicons, Phosphor, Tabler… en vérifiant la licence), embarquées, en `currentColor`. Jamais d'emoji ni de symbole typographique (✓, ✕, ▶) en guise d'icône.
+- **Fond clair ou sombre : un choix de salle, pas un style.** À l'écran, le texte sombre sur fond clair se lit mieux [Piepenbrock 2013, N2]. Une salle très obscure peut justifier un fond sombre (moins d'éblouissement) : le décider après le test du projecteur, en le notant dans le brief [N5].
+- **Cohérence des styles de base, variété des compositions** : les couleurs, polices, espacements et composants restent les mêmes partout ; la composition spatiale, elle, change d'une diapo à l'autre (§3).
+
+## 2. Anti-slop : clichés interdits par défaut
+
+Ces procédés signalent un gabarit généré, sans servir l'idée. Le décor qui ne porte pas le propos dégrade la compréhension (principe de cohérence et « détails séduisants » [Mayer 2020 ; Harp & Mayer 1998, N2]), et les diaporamas courants enfreignent souvent des principes psychologiques de base que même un public attentif ne sait pas nommer [Kosslyn 2012, N2].
+
+| Interdit par défaut | À la place |
+| --- | --- |
+| Fond en grille de points, halos néon ou violets flous, dégradés décoratifs | Un fond uni ; une texture seulement si elle vient du sujet (papier, plan) |
+| Grilles 2×2 ou 3×2 de cartes identiques à coins arrondis, avec icône en pastille | Une liste typographique, un schéma, ou une diapo par élément |
+| Fausses fenêtres macOS (trois points colorés) autour des captures | La capture nue, cadrée et mise à l'échelle, ou dans un vrai cadre d'appareil si le support compte |
+| Étiquette en petites majuscules (« kicker ») au-dessus de chaque titre | Le titre-assertion seul ; un repère de section seulement s'il fait système (chapitres) |
+| Un mot du titre en couleur d'accent sur chaque diapo | **3 titres au plus par deck** contiennent un mot coloré [N6] |
+| Boutons, pilules et badges à reflet ou à halo | Rien : l'écran projeté n'a pas de bouton |
+| Animations en boucle (flottement, pulsation, rotation) sur le contenu | Un mouvement déclenché par l'orateur (§5) |
+
+Une exception se justifie dans le brief (« la grille de points évoque le papier millimétré de l'ingénieur »), jamais par défaut. [N5]
+
+## 3. Rythme spatial : varier les compositions
+
+Répéter la même structure sur toutes les diapos (étiquette + titre + grille dessous) produit l'effet « template ». Varier la composition aide aussi le public à repérer qu'on change d'idée (segmentation [Mayer 2020, N2]). Archétypes disponibles dans le starter :
+
+| Archétype | Usage | Exemple dans `starter.html` |
+| --- | --- | --- |
+| Titre + visuel à fond perdu | Couverture, mise en contexte | 01 |
+| Plein cadre (photo, capture produit) | Respiration, preuve par l'image | 02 |
+| Grand chiffre seul, sans boîte | Respiration, le chiffre à retenir | 03 |
+| Graphique pleine largeur | Comparaison, tendance | 04 |
+| Schéma natif à focus progressif | Fonctionnement, architecture | 05 |
+| Rangée de chiffres clés | Résultats | 06 |
+| Phrase seule centrée (« manifeste ») | Respiration, transition de chapitre, démo | 07 |
+| Frise proportionnelle au temps | Trajectoire, planning | 08 |
+| Deux visuels côte à côte | Avant / après, plan B | A2 |
+
+Règles [N6, seuils à valider à l'usage] :
+
+- Le plan visuel (colonne « Composition » du fil, fiche `00` §2) attribue un archétype à chaque diapo **avant** le montage.
+- **Jamais 3 diapos principales consécutives avec la même composition** (contrôlé par `deckAudit()`).
+- Au moins **4 compositions distinctes** et **2 diapos de respiration** (plein cadre, grand chiffre, phrase seule) par tranche de 10 diapos.
+
+## 4. Contraintes du vidéoprojecteur [N3]
 
 Un projecteur délave les couleurs et réduit le contraste :
 
-- texte courant d'au moins 28 px sur la scène 1920 × 1080, titres d'au moins 56 px, chiffres clés de 96 px et plus ;
+- texte courant d'au moins **28 px** sur la scène 1920 × 1080, légendes et sources d'au moins **24 px**, titres d'au moins 56 px, chiffres clés de 96 px et plus, **y compris dans les schémas SVG** (taille réellement rendue, contrôlée par `deckAudit()`) ;
 - contraste élevé (viser 7:1 pour le texte), éviter les gris clairs sur blanc et les graisses fines ;
-- marges de sécurité de 64 px : les bords sont parfois coupés ;
-- tester aussi en mode clair sur fond sombre et l'inverse, selon la salle.
+- marges de sécurité de 64 px : les bords sont parfois coupés (sauf visuel volontairement à fond perdu) ;
+- scène fixe **1920 × 1080 px** mise à l'échelle par le moteur : ce qui tient à cette taille tient sur tous les écrans.
 
-## 3. Scène fixe 16:9
+## 5. Animations au service de l'attention
 
-Concevoir toutes les diapos sur une scène de **1920 × 1080 px** mise à l'échelle de la fenêtre (le moteur le fait). Ce qui tient à 1920 × 1080 tient sur tous les écrans, sans recalcul par diapo.
-
-## 4. Animations au service de l'attention
+Une animation aide quand elle montre un changement que le public doit comprendre, et qu'elle reste assez simple pour être suivie ; sinon une image fixe fait aussi bien [Tversky 2002, N2]. D'où :
 
 | Type | Usage | Règle |
 | --- | --- | --- |
-| Apparition échelonnée à l'arrivée sur la diapo | Faire entrer les éléments dans l'ordre de lecture | Décalage de 40 à 80 ms entre éléments, 300 ms au plus chacun |
-| Étapes (`data-beat`) | Dévoiler un point, un écran, une étape au moment où l'orateur en parle (segmentation) | Une flèche ou un clic = une étape ; le script indique « [clic 2] » |
-| Signalement | Surligner, zoomer, pointer l'élément commenté | Un seul signal à la fois |
-| Transition qui morphe | Un même élément (logo, capture, chiffre) passe d'une diapo à la suivante en changeant de taille ou de place | API View Transitions avec `view-transition-name` identique sur les deux diapos ; repli en fondu simple |
-| Compteur | Un chiffre clé monte jusqu'à sa valeur | Déclenché par l'étape, pas en boucle ; chiffres tabulaires |
+| Étapes (`data-beat`) | Dévoiler un point au moment où l'orateur en parle (segmentation) | Une flèche = une étape ; le script indique « [clic 2] » |
+| Focus progressif (`.focus` + `data-f`) | Commenter un schéma nœud par nœud (signalement) | Le nœud commenté reste net, les autres passent à 25 % d'opacité ; une étape de plus rend la vue d'ensemble |
+| Apparition à l'arrivée (`data-r`) | Ordre de lecture d'une diapo dense | Décalage de 40 à 80 ms, 450 ms au plus ; l'échelonnement n'améliore pas le suivi des objets [Chevalier 2014, N2] : le garder court et rare |
+| Compteur (`data-count`) | Un chiffre clé monte jusqu'à sa valeur | Déclenché par une étape, jamais en boucle ; chiffres tabulaires |
+| Morphing (§6) | Un même objet change de place ou de taille entre deux diapos | Voir §6 |
 
-Courbes : sortie franche (`cubic-bezier(0.23, 1, 0.32, 1)`) pour les entrées, jamais `ease-in` pour une apparition. Aucune animation qui bloque la navigation : une flèche passe toujours à l'étape suivante, même si l'animation précédente n'est pas finie.
+Courbes : sortie franche (`cubic-bezier(0.23, 1, 0.32, 1)`) pour les entrées, jamais `ease-in` pour une apparition. Aucune animation ne bloque la navigation : une flèche passe toujours à l'étape suivante. **Aucune animation en boucle infinie sur le contenu** (contrôlé par `deckAudit()`).
 
-## 5. Graphiques animés honnêtes
+## 6. Transitions : morphing dans un bloc, coupe franche entre chapitres
 
-- Barres qui poussent depuis zéro, ligne qui se trace (`stroke-dashoffset`), part qui se remplit : l'animation suit l'ordre de lecture.
-- L'axe des barres part de zéro ; les unités et la source sont écrites ; un seul message par graphique, dit dans le titre.
-- Valeurs lisibles sans animation (si le mouvement est réduit, le graphique s'affiche directement dans son état final).
+Garder visible l'identité d'un objet pendant qu'il change (« constance d'objet ») aide le public à suivre ce qui se passe, à condition que la transition soit simple et assez lente pour être suivie [Heer & Robertson 2007, N2]. Le moteur applique deux régimes automatiquement :
+
+| Situation | Transition | Pourquoi |
+| --- | --- | --- |
+| Diapo suivante **du même bloc** | Fondu court (240 ms) + morphing des objets nommés (640 ms, courbe `--morph`) | Continuité : on développe la même idée |
+| **Changement de bloc** (ou `data-transition="cut"`) | Coupe franche, sans animation | Rupture voulue : nouveau chapitre ; un changement de registre (clair ↔ sombre, plein cadre) y est bienvenu |
+
+Patron de morphing (« Magic Move ») : donner le même `view-transition-name` à **un objet** présent sur deux diapos consécutives du même bloc.
+
+```html
+<!-- Diapo 03 : le chiffre seul, en très grand -->
+<p class="big"><span style="view-transition-name: chiffre">3 h</span></p>
+<!-- Diapo 04 : le même chiffre devient l'étiquette de la barre -->
+<span class="val" style="view-transition-name: chiffre">3 h</span>
+```
+
+Règles :
+
+- Morpher un **objet** : capture produit, chiffre clé, nœud de schéma, repère de section. Pas un titre vers un autre titre.
+- Un nom n'existe qu'une fois par diapo ; jamais de `data-r` sur un élément qui morphe (l'apparition masquerait le raccord).
+- Quand un objet persiste d'une diapo à la suivante, il morphe : viser au moins **2 raccords** dans un deck de 10 diapos ou plus [N6].
+- Repli : sans support de l'API View Transitions, ou avec `prefers-reduced-motion`, la diapo change sans animation. Vérifier sur le navigateur du PC de soutenance.
+
+## 7. Schémas : redessiner, jamais coller un PNG de document
+
+Une figure conçue pour une page A4 (Word, PDF, Mermaid exporté) est trop dense pour un projecteur, casse la cohérence graphique et ne peut pas être dévoilée par étapes.
+
+- **Redessiner nativement** en SVG ou HTML dans la scène 16:9, avec la typographie du deck (≥ 28 px dans les nœuds, ≥ 24 px pour les libellés secondaires).
+- **3 à 5 blocs** au plus par schéma : au-delà, le public ne les garde plus en tête en même temps [Cowan 2001, N2]. Un schéma plus riche se découpe en plusieurs diapos ou passe en annexe.
+- **Focus progressif** (`.focus` + `data-f`) : chaque étape éclaire le nœud commenté [Mayer 2020, signalement, N2].
+- Image matricielle réservée aux **captures réelles et photos**. Exception : quand la figure d'origine *est* la preuve (graphique d'un article cité, document scanné), la garder, recadrée sur la partie utile, avec sa source.
+- En PDF et avec le mouvement réduit, l'état final affiche tous les nœuds à pleine opacité.
+
+## 8. Graphiques honnêtes
+
+Le choix du graphique suit la précision de lecture : une position sur une échelle commune (barres, points) se compare mieux qu'une longueur sans base commune, un angle ou une surface (camembert, bulles) [Cleveland & McGill 1984, N2].
+
+| Donnée | Encodage | À éviter |
+| --- | --- | --- |
+| Catégories à comparer | **Barres horizontales** triées, étiquetées directement (libellés français souvent longs) [N4, convention de dataviz] ; ou barres verticales **fines** | Colonnes très larges en « blocs », 3D, camembert à plus de 3 parts |
+| Évolution d'une quantité | Ligne sur un axe du temps proportionnel | Barres pour une série longue |
+| Chronologie, jalons | **Ligne horizontale**, positions proportionnelles aux dates | Courbe montante : elle suggère une hausse qui n'existe pas |
+| Un chiffre clé | Le chiffre en grand, avec unité et source | Jauge ou compteur décoratif |
+
+Règles :
+
+- Axe des barres à zéro ; unité et source écrites ; **un seul message par graphique, dit dans le titre**.
+- Encre utile : retirer quadrillage lourd, bordures, ombres, légende séparée quand l'étiquetage direct suffit [Tufte 2001, N3]. Nuance : un habillage lié au sujet peut aider la mémorisation sans nuire à la lecture [Bateman 2010 ; Borkin 2013, N2] ; ce qui est interdit, c'est l'habillage qui **déforme** les données (pente décorative, perspective, axe tronqué).
+- L'animation suit l'ordre de lecture (barres qui poussent depuis zéro, ligne qui se trace) ; avec le mouvement réduit, l'état final s'affiche directement.
 - SVG ou HTML/CSS embarqués, sans bibliothèque externe.
 
-## 6. 3D légère
+## 9. 3D légère et écran propre
 
-- **3D en CSS** (aucune dépendance, fluide) : captures produit en perspective (`perspective(1600px) rotateY(-9deg) rotateX(3deg)`), éventail de fenêtres, ombres de profondeur, légère parallaxe.
-- **Objet 3D interactif** (Canvas, WebGL) seulement si le sujet s'y prête (produit physique, architecture), embarqué dans le fichier, en rotation lente, avec une image fixe de repli si le mouvement est réduit ou si l'ordinateur est modeste. Surveiller le poids du fichier et la fluidité sur le PC de soutenance.
-
-## 7. Mouvement réduit et écran propre
-
-- Avec `prefers-reduced-motion`, toutes les diapos s'affichent dans leur état final, sans transition ni compteur.
+- **3D en CSS** seulement si elle sert le sujet (produit physique, profondeur réelle) ; jamais comme effet par défaut sur une capture d'écran. Objet 3D interactif (Canvas, WebGL) embarqué, avec image fixe de repli.
+- Avec `prefers-reduced-motion`, toutes les diapos s'affichent dans leur état final.
 - Rien de parasite sur l'écran projeté : aucun bouton flottant, curseur masqué après 2,5 s d'inactivité.
 
-## 8. Critères de recette
+## 10. Critères de recette
 
 | Critère | Méthode |
 | --- | --- |
-| Texte projeté ≥ 28 px et contraste ≥ 7:1 | Inspection des styles et mesure |
-| Chaque animation correspond à une étape du script | Comparaison script / `data-beat` |
-| Navigation possible pendant une animation | Test en appuyant vite sur la flèche |
+| Le thème provisoire du starter est remplacé (`data-theme="a-remplacer"` retiré) | `deckAudit()` (avertissement) |
+| Aucun cliché du §2 sans justification écrite dans le brief | Relecture des captures (fiche `03` §3) |
+| Jamais 3 diapos principales consécutives de même composition ; ≤ 3 titres avec un mot coloré | `deckAudit()` |
+| Texte rendu ≥ 28 px, légendes ≥ 24 px, y compris dans les SVG | `deckAudit()` |
+| Au moins 2 raccords morphés sur des objets (deck ≥ 10 diapos) | Recherche de `view-transition-name` |
+| Chaque schéma est natif et réagit aux étapes | Inspection |
+| Graphiques : encodage adapté, axe à zéro, unité, source, aucune pente décorative | Inspection |
+| Navigation possible pendant une animation ; aucune boucle infinie | Test en appuyant vite sur la flèche ; `deckAudit()` |
 | État final complet avec mouvement réduit | Émulation de `prefers-reduced-motion` |
-| Graphiques : axe à zéro, unité, source | Inspection |
+
+## 11. Sources
+
+- Bateman, S. et al. (2010). Useful junk? The effects of visual embellishment on comprehension and memorability of charts. *Proc. CHI 2010*, 2573–2582.
+- Borkin, M. A. et al. (2013). What makes a visualization memorable? *IEEE TVCG*, 19(12), 2306–2315.
+- Chevalier, F., Dragicevic, P. & Franconeri, S. (2014). The not-so-staggering effect of staggered animated transitions on visual tracking. *IEEE TVCG*, 20(12), 2241–2250.
+- Cleveland, W. S. & McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. *JASA*, 79(387), 531–554.
+- Cowan, N. (2001). The magical number 4 in short-term memory. *Behavioral and Brain Sciences*, 24(1), 87–114.
+- Harp, S. F. & Mayer, R. E. (1998). How seductive details do their damage. *Journal of Educational Psychology*, 90(3), 414–434.
+- Heer, J. & Robertson, G. (2007). Animated transitions in statistical data graphics. *IEEE TVCG*, 13(6), 1240–1247.
+- Kosslyn, S. M., Kievit, R. A., Russell, A. G. & Shephard, J. M. (2012). PowerPoint presentation flaws and failures: a psychological analysis. *Frontiers in Psychology*, 3, 230.
+- Lindgaard, G., Fernandes, G., Dudek, C. & Brown, J. (2006). Attention web designers: You have 50 milliseconds to make a good first impression! *Behaviour & Information Technology*, 25(2), 115–126.
+- Mayer, R. E. (2020). *Multimedia Learning* (3e éd.). Cambridge University Press.
+- Piepenbrock, C., Mayr, S., Mund, I. & Buchner, A. (2013). Positive display polarity is advantageous for both younger and older adults. *Ergonomics*, 56(7). doi:10.1080/00140139.2013.790485
+- Tufte, E. R. (2001). *The Visual Display of Quantitative Information* (2e éd.). Graphics Press.
+- Tversky, B., Morrison, J. B. & Betrancourt, M. (2002). Animation: can it facilitate? *International Journal of Human-Computer Studies*, 57(4), 247–262.

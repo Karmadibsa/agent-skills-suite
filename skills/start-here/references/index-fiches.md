@@ -71,9 +71,9 @@ Création de présentations et soutenances en HTML qui impressionnent dès le pr
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | `presentation-html/references/00-narration-structure.md` | Structure assertion-preuve, principes de Mayer, une idée par diapo, blocs chronométrés, transitions entre intervenants, couverture, honnêteté des chiffres, annexes et plan B | Toujours, avant d'écrire la première diapo |
-| `presentation-html/references/01-direction-artistique-animations.md` | Direction artistique, composants réutilisables, contraintes du vidéoprojecteur, étapes d'animation, transitions qui morphent, graphiques animés, 3D CSS, mascotte, mouvement réduit | Dès qu'on conçoit le visuel ou les animations |
+| `presentation-html/references/01-direction-artistique-animations.md` | Brief DA, clichés « slop » interdits, rythme des compositions, projecteur, étapes et focus, morphing et coupes, schémas redessinés, graphiques honnêtes, sources | Dès qu'on conçoit le visuel ou les animations |
 | `presentation-html/references/02-mode-presentateur-regie.md` | Mode présentateur invisible, deuxième écran synchronisé, script par étapes, questions du jury, pense-bête, chrono et statistiques par intervenant, édition collaborative du script | Pour une présentation orale, une soutenance ou une répétition |
-| `presentation-html/references/03-technique-verification.md` | Fichier unique hors ligne, ressources embarquées, modifications par script avec empreintes, recalcul des index, vérifications, PDF de secours, checklist avant le jour J | À chaque modification du fichier et avant de livrer |
+| `presentation-html/references/03-technique-verification.md` | Fichier unique hors ligne, modifications par script avec empreintes, recette automatique `deckAudit()`, relecture des captures, PDF de secours, checklist du jour J | À chaque modification du fichier et avant de livrer |
 
 ## product-spec-docs
 

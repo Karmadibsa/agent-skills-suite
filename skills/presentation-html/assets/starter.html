@@ -1,31 +1,48 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="a-remplacer">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Présentation — modèle</title>
 <!--
-  Moteur de présentation (skill presentation-html). Un seul fichier, aucune dépendance, fonctionne hors ligne.
-  Remplir : la configuration DECK plus bas, les <section class="slide">, les notes <aside class="notes">,
-  et le <template id="questions">. Polices : embarquer les WOFF2 en base64 dans @font-face (fiche 03).
+  Moteur de présentation (skill presentation-html v1.1). Un seul fichier, aucune dépendance, fonctionne hors ligne.
+
+  CE FICHIER EST UN MOTEUR, PAS UN THÈME. Le bloc « THÈME » ci-dessous est volontairement neutre et provisoire :
+  le remplacer intégralement après le brief de direction artistique (fiche 01 §1), puis retirer data-theme="a-remplacer".
+  Les diapos d'exemple montrent des MÉCANIQUES et des COMPOSITIONS différentes, pas un style à recopier.
 
   Raccourcis : → espace = suivant · ← = précédent · Début / Fin · S = sommaire · P = présentateur
                F = plein écran · B = écran noir · chiffres puis Entrée = aller à la diapo · Échap = fermer
   Diapo :   data-block="Pitch" data-speaker="Prénom" data-title="Titre court" (data-annex="A1" pour une annexe)
+            data-bare = diapo de respiration, sans pied de page · data-transition="cut" = coupe franche forcée
   Étapes :  data-beat="1", "2"… sur un élément = il apparaît à l'étape 1, 2… (une flèche = une étape)
-  Entrées : data-r sur un élément = apparition échelonnée à l'arrivée sur la diapo
+  Focus :   class="focus" sur un schéma, data-f="n" sur ses nœuds = à l'étape n, ce nœud est mis en avant et les autres
+            atténués ; une étape au-delà du dernier data-f rend la vue d'ensemble
+  Entrées : data-r sur un élément = apparition échelonnée à l'arrivée (jamais sur un élément qui morphe)
   Notes :   un <p> par étape du script ; data-beat="n" sur le <p> pour l'aligner sur l'étape n ; <code class="copy"> = bouton Copier
-  Chiffres : data-count="1234" (compteur) · barres : class="b" style="--v:62" dans .bars · ligne : path.draw pathLength="1"
-  Morphing : même style="view-transition-name: x" sur un élément de deux diapos consécutives
+  Chiffres : data-count="1234" (compteur) · barres : .hbars > .row > .lab + .track > i.b style="--v:62" + .val
+             ligne ou axe qui se trace : path.draw pathLength="1"
+  Morphing : même style="view-transition-name: x" sur un OBJET (visuel, chiffre, nœud) de deux diapos consécutives
+             du même bloc. Changement de bloc = coupe franche automatique.
+  Recette : deckAudit() dans la console, ou ouvrir le fichier avec ?audit=1 (fiche 03)
 -->
 <style>
+/* ===== THÈME — provisoire et neutre, à remplacer intégralement après le brief DA ===== */
 :root {
-  --bg: #0E1116; --bg-2: #161B22; --ink: #F2F1EC; --ink-2: #B8BDC6; --ink-3: #8A909B;
-  --accent: #F2B33D; --accent-2: #5AB0FF; --good: #57C88A; --bad: #F2766B; --line: #2A313B;
+  --bg: #F7F6F3; --bg-2: #ECEAE4; --ink: #141417; --ink-2: #34343A; --ink-3: #4F4F56;
+  --accent: #C2410C; --line: #D5D2CA; --ph: #DEDBD3;
   --font: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  --display: ui-serif, Georgia, "Times New Roman", serif;
-  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --display: var(--font);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --morph: cubic-bezier(0.32, 0.72, 0, 1);
+}
+/* ===== Fin du thème ===== */
+
+/* Interface de l'orateur (jamais projetée) : couleurs propres, indépendantes du thème */
+:root {
+  --ui-bg: #0B0D11; --ui-bg-2: #161B22; --ui-ink: #F2F1EC; --ui-ink-2: #B8BDC6; --ui-ink-3: #8A909B;
+  --ui-line: #2A313B; --ui-accent: #F2B33D; --ui-accent-2: #5AB0FF; --ui-good: #57C88A; --ui-bad: #F2766B;
+  --ui-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-family: var(--font); overflow: hidden; }
@@ -33,118 +50,138 @@ body.idle, body.idle * { cursor: none !important; }
 
 /* Scène 1920 × 1080 mise à l'échelle */
 .deck { position: fixed; inset: 0; }
-.stage { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
-.stage, .thumb .mini { background: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.05) 1px, transparent 0) 0 0 / 32px 32px, var(--bg); }
-.slide { position: absolute; inset: 0; padding: 96px 120px 140px; display: none; flex-direction: column; }
+.stage { position: absolute; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--bg); }
+.slide { position: absolute; inset: 0; padding: 96px 120px 128px; display: none; flex-direction: column; }
 .slide.active { display: flex; }
 .notes { display: none !important; }
 
-/* Typographie de scène (projecteur : ≥ 28 px) */
-.slide h1 { font: 600 104px/1.02 var(--display); letter-spacing: -0.03em; margin: 0; max-width: 16ch; }
-.slide h2 { font: 600 64px/1.08 var(--display); letter-spacing: -0.02em; margin: 0 0 48px; max-width: 26ch; }
+/* Typographie de scène (projecteur : corps ≥ 28 px, légendes ≥ 24 px) */
+.slide h1 { font: 650 96px/1.04 var(--display); letter-spacing: -0.025em; margin: 0; max-width: 16ch; }
+.slide h2 { font: 650 60px/1.1 var(--display); letter-spacing: -0.015em; margin: 0 0 56px; max-width: 30ch; }
 .slide p, .slide li { font-size: 32px; line-height: 1.45; color: var(--ink-2); margin: 0; }
-.kicker { font: 600 24px/1 var(--mono); color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 28px !important; }
+.slide .src { font-size: 24px; color: var(--ink-3); margin-top: auto; }
 .accent { color: var(--accent); }
-.muted { color: var(--ink-3); }
 
-/* Composants réutilisables */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; flex: 1; }
-.kpis { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 48px; margin-top: auto; }
-.kpi { border-top: 3px solid var(--line); padding-top: 28px; }
-.kpi .v { font: 700 112px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
-.kpi .l { font-size: 28px; color: var(--ink-2); margin-top: 12px; }
-.flow { display: flex; gap: 24px; align-items: stretch; margin-top: auto; }
-.flow .step { flex: 1; padding: 36px; border: 2px solid var(--line); border-radius: 16px; background: var(--bg-2); }
-.flow .step b { display: block; font: 600 36px/1.2 var(--display); color: var(--ink); margin-bottom: 12px; }
-.flow .arrow { align-self: center; color: var(--accent); }
-.ic-arrow { width: 48px; height: 48px; display: block; }
-.ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
-.p-btn { display: inline-flex; align-items: center; gap: 4px; }
-.card { padding: 40px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); }
-.quote { font: 500 italic 52px/1.25 var(--display); color: var(--ink); }
-.window { border-radius: 18px; overflow: hidden; background: #1C222B; border: 1px solid #333B46;
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.3), 0 40px 80px -30px rgb(0 0 0 / 0.7); }
-.window .bar { height: 44px; display: flex; gap: 10px; align-items: center; padding: 0 18px; background: #232A34; }
-.window .bar i { width: 13px; height: 13px; border-radius: 50%; background: #3A434F; }
-.window .body { padding: 36px; min-height: 420px; font: 26px/1.6 var(--mono); color: var(--ink-2); }
-.tilt { transform: perspective(1600px) rotateY(-9deg) rotateX(3deg); }
+/* Briques de composition (mise en page seulement, aucun décor) */
+.split { display: grid; grid-template-columns: 7fr 6fr; gap: 96px; flex: 1; align-items: center; }
+.slide.bleed { padding: 0; }
+.slide.center { justify-content: center; align-items: center; text-align: center; }
+.ph { display: flex; align-items: center; justify-content: center; background: var(--ph); color: var(--ink-2); font-size: 28px; text-align: center; padding: 40px; }
+.cover-shot { align-self: stretch; margin: -96px -120px -128px 0; }
+.full { position: absolute; inset: 0; margin: 0; }
+.full .ph { position: absolute; inset: 0; }
+.full figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 32px 120px; background: var(--bg); font-size: 28px; color: var(--ink-2); }
+.big { font: 700 360px/0.9 var(--display) !important; letter-spacing: -0.04em; color: var(--accent) !important; margin: 0 0 40px !important; }
+.big span { display: inline-block; }
+.lead { font-size: 44px !important; line-height: 1.3 !important; color: var(--ink) !important; max-width: 28ch; }
+.statement { font: 650 76px/1.15 var(--display) !important; color: var(--ink) !important; max-width: 22ch; letter-spacing: -0.02em; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; flex: 1; }
+.pair figure { margin: 0; display: flex; flex-direction: column; gap: 20px; }
+.pair .ph { flex: 1; }
+.pair figcaption { font-size: 28px; color: var(--ink-2); }
+.kpis { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 64px; margin-top: auto; margin-bottom: auto; }
+.kpi { border-top: 2px solid var(--ink-3); padding-top: 28px; }
+.kpi .v { font: 700 120px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.kpi .l { font-size: 30px; color: var(--ink-2); margin-top: 16px; }
 
-/* Graphiques */
-.bars { display: flex; align-items: flex-end; gap: 40px; height: 460px; padding-bottom: 8px; border-bottom: 3px solid var(--line); }
-.bars .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; }
-.bars .b { height: calc(var(--v) * 1%); background: var(--ink-3); border-radius: 10px 10px 0 0; transform-origin: bottom; transform: scaleY(0); transition: transform 700ms var(--ease); }
-.bars .b.hl { background: var(--accent); }
-.bars .lab { font-size: 26px; color: var(--ink-2); margin-top: 16px; }
-.bars .num { font: 700 36px/1 var(--display); color: var(--ink); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
-.slide.active .bars .b { transform: scaleY(1); }
-.slide.active [data-beat]:not(.on) .b { transform: scaleY(0); }
+/* Schémas SVG natifs */
+.slide > svg { margin-block: auto; }
+.slide svg text { font-family: var(--font); fill: var(--ink); }
+.slide svg .n-t { font-size: 36px; font-weight: 650; }
+.slide svg .n-d { font-size: 28px; fill: var(--ink-2); }
+.node { fill: var(--bg-2); stroke: var(--ink-3); stroke-width: 2; transition: stroke 300ms var(--ease); }
+.edge { fill: none; stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.focus [data-f] { transition: opacity 300ms var(--ease); }
+.focus.focusing [data-f]:not(.is-focus) { opacity: 0.25; }
+.focus [data-f].is-focus .node { stroke: var(--accent); stroke-width: 4; }
+
+/* Graphiques honnêtes : barres horizontales étiquetées directement, axe à zéro */
+.hbars { display: grid; max-width: 1560px; margin-block: auto; }
+.hbars .row { display: grid; grid-template-columns: 280px 1fr; }
+.hbars .lab { align-self: center; font-size: 32px; color: var(--ink); }
+.hbars .track { display: flex; align-items: center; gap: 24px; padding: 16px 0; border-left: 2px solid var(--ink-3); }
+.hbars .b { flex: 0 0 calc(var(--v) * 1%); height: 48px; background: var(--ink-3); transform-origin: left; transform: scaleX(0); transition: transform 700ms var(--ease); }
+.hbars .b.hl { background: var(--accent); }
+.hbars .val { font-size: 32px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slide.active .hbars .b { transform: scaleX(1); }
+.slide.active [data-beat]:not(.on) .b { transform: scaleX(0); }
 path.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1200ms var(--ease); }
 .slide.active path.draw { stroke-dashoffset: 0; }
 .slide.active [data-beat]:not(.on) path.draw, .slide.active path.draw[data-beat]:not(.on) { stroke-dashoffset: 1; }
+.axis { fill: none; stroke: var(--ink-3); stroke-width: 3; }
+.ms circle { fill: var(--bg); stroke: var(--ink); stroke-width: 4; }
+.ms.now circle { fill: var(--accent); stroke: var(--accent); }
+.slide svg .ms .d { font-size: 28px; fill: var(--ink-2); }
+.slide svg .ms .t { font-size: 32px; font-weight: 650; }
 
 /* Étapes et entrées */
 [data-beat] { transition: opacity 300ms var(--ease), transform 300ms var(--ease); }
 [data-beat]:not(.on) { opacity: 0; transform: translateY(16px); }
-.slide.active [data-r] { animation: rise 500ms var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-.slide.active .tilt[data-r] { animation-name: rise-tilt; }
-@keyframes rise-tilt { from { opacity: 0; transform: perspective(1600px) rotateY(-20deg) rotateX(8deg) translateY(40px); } }
-.hl-box { outline: 4px solid var(--accent); outline-offset: 8px; border-radius: 12px; }
+.slide.active [data-r] { animation: rise 450ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 
-/* Pied de page : repère des blocs (cliquable) */
-.foot { position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center; align-items: center; gap: 8px; font: 500 22px/1 var(--font); z-index: 5; }
-.foot button { font: inherit; color: var(--ink-3); background: none; border: 0; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
-.foot button.on { color: var(--bg); background: var(--accent); font-weight: 700; }
-.foot .sep { color: var(--line); }
-.foot .count { position: absolute; right: 120px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+/* Transitions : morphing des objets nommés à l'intérieur d'un bloc (la coupe franche entre blocs est gérée par le script) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
+::view-transition-group(*) { animation-duration: 640ms; animation-timing-function: var(--morph); }
+::view-transition-group(root) { animation-duration: 240ms; }
+
+/* Pied de page : repère des blocs (cliquable), discret */
+.foot { position: absolute; left: 120px; right: 120px; bottom: 40px; display: flex; align-items: baseline; gap: 36px; font: 500 24px/1 var(--font); z-index: 5; }
+.foot .blocks { display: flex; gap: 36px; }
+.foot button { font: inherit; color: var(--ink-3); background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 0; cursor: pointer; }
+.foot button.on { color: var(--ink); border-bottom-color: currentColor; }
+.foot .count { margin-left: auto; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .slide.active[data-annex] ~ .foot .blocks { opacity: 0.4; }
+.slide.active[data-bare] ~ .foot { visibility: hidden; }
 
 /* Écran noir, sommaire */
 .black { position: fixed; inset: 0; background: #000; z-index: 40; display: none; }
 body.blackout .black { display: block; }
 .toc { position: fixed; inset: 0; z-index: 30; background: rgb(8 10 14 / 0.96); display: none; padding: 32px 40px; overflow: auto; }
 body.toc-open .toc { display: block; }
-.toc h3 { margin: 0 0 20px; font: 600 22px var(--font); color: var(--ink-2); }
+.toc h3 { margin: 0 0 20px; font: 600 22px var(--font); color: var(--ui-ink-2); }
 .toc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
-.thumb { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--bg); }
-.thumb.on { border-color: var(--accent); }
-.thumb .mini { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; }
+.thumb { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--ui-line); border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--bg); }
+.thumb.on { border-color: var(--ui-accent); }
+.thumb .mini { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; background: var(--bg); }
 .thumb .mini .slide { display: flex; }
 .thumb .mini [data-beat] { opacity: 1; transform: none; }
-.thumb .tag { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 6px; background: rgb(0 0 0 / 0.7); font: 600 13px var(--mono); color: var(--ink); }
+.thumb .mini .b { transform: none; } .thumb .mini path.draw { stroke-dashoffset: 0; }
+.thumb .tag { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 6px; background: rgb(0 0 0 / 0.7); font: 600 13px var(--ui-mono); color: var(--ui-ink); }
 
 /* Mode présentateur */
-.presenter { position: fixed; top: 0; right: 0; bottom: 0; width: 44%; z-index: 20; background: #0B0D11; border-left: 1px solid var(--line); display: none; flex-direction: column; font-size: 17px; }
+.presenter { position: fixed; top: 0; right: 0; bottom: 0; width: 44%; z-index: 20; background: var(--ui-bg); color: var(--ui-ink); border-left: 1px solid var(--ui-line); display: none; flex-direction: column; font-size: 17px; }
 body.pres .presenter { display: flex; }
 body.pres .deck { right: 44%; }
-.p-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.p-head .tabs button, .p-btn { font: 600 14px var(--font); color: var(--ink-2); background: var(--bg-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
-.p-head .tabs button[aria-selected="true"] { background: var(--accent); color: #111; border-color: var(--accent); }
+.ic { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+.p-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--ui-line); flex-wrap: wrap; }
+.p-head .tabs button, .p-btn { display: inline-flex; align-items: center; gap: 4px; font: 600 14px var(--font); color: var(--ui-ink-2); background: var(--ui-bg-2); border: 1px solid var(--ui-line); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.p-head .tabs button[aria-selected="true"] { background: var(--ui-accent); color: #111; border-color: var(--ui-accent); }
 .p-head .spacer { flex: 1; }
 .p-body { flex: 1; overflow: auto; padding: 18px 20px 40px; }
-.p-meta { color: var(--ink-3); margin: 0 0 6px; font-size: 14px; }
+.p-meta { color: var(--ui-ink-3); margin: 0 0 6px; font-size: 14px; }
 .p-title { font: 600 22px var(--font); margin: 0 0 14px; }
 .p-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.p-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 12px; border-radius: 10px; background: var(--bg-2); cursor: pointer; line-height: 1.5; }
-.p-steps li .n { font: 700 14px var(--mono); color: var(--ink-3); }
-.p-steps li.now { outline: 2px solid var(--accent); background: #1E1A10; }
-.p-steps li.now .n { color: var(--accent); }
+.p-steps li { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 12px; border-radius: 10px; background: var(--ui-bg-2); cursor: pointer; line-height: 1.5; }
+.p-steps li .n { font: 700 14px var(--ui-mono); color: var(--ui-ink-3); }
+.p-steps li.now { outline: 2px solid var(--ui-accent); background: #1E1A10; }
+.p-steps li.now .n { color: var(--ui-accent); }
 .p-steps li.past { opacity: 0.45; }
-.p-steps .clic { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #24313F; color: var(--accent-2); font: 600 12px var(--mono); }
-.p-steps code { font-family: var(--mono); background: #1F2630; padding: 2px 6px; border-radius: 5px; }
-.copy-btn { margin-left: 6px; font: 600 12px var(--font); padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line); background: #1F2630; color: var(--ink); cursor: pointer; }
-.p-next { margin-top: 18px; display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; color: var(--ink-2); }
+.p-steps .clic { display: inline-block; padding: 1px 6px; border-radius: 5px; background: #24313F; color: var(--ui-accent-2); font: 600 12px var(--ui-mono); }
+.p-steps code { font-family: var(--ui-mono); background: #1F2630; padding: 2px 6px; border-radius: 5px; }
+.copy-btn { margin-left: 6px; font: 600 12px var(--font); padding: 2px 8px; border-radius: 5px; border: 1px solid var(--ui-line); background: #1F2630; color: var(--ui-ink); cursor: pointer; }
+.p-next { margin-top: 18px; display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; color: var(--ui-ink-2); }
 .p-next .thumb { cursor: default; }
-.p-qa details { background: var(--bg-2); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+.p-qa details { background: var(--ui-bg-2); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
 .p-qa summary { font-weight: 600; cursor: pointer; }
-.p-qa p { color: var(--ink-2); margin: 8px 0 0; line-height: 1.5; }
-.chrono-big { font: 700 44px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.p-qa p { color: var(--ui-ink-2); margin: 8px 0 0; line-height: 1.5; }
+.chrono-big { font: 700 44px/1 var(--ui-mono); font-variant-numeric: tabular-nums; }
 .c-row { display: grid; grid-template-columns: 140px 1fr 120px; gap: 10px; align-items: center; margin: 6px 0; font-size: 15px; }
-.c-bar { height: 10px; background: var(--bg-2); border-radius: 5px; overflow: hidden; }
-.c-bar i { display: block; height: 100%; background: var(--good); }
-.c-bar i.over { background: var(--bad); }
-.c-t { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink-2); }
-.p-sec { margin: 18px 0 8px; font: 700 13px var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+.c-bar { height: 10px; background: var(--ui-bg-2); border-radius: 5px; overflow: hidden; }
+.c-bar i { display: block; height: 100%; background: var(--ui-good); }
+.c-bar i.over { background: var(--ui-bad); }
+.c-t { font-variant-numeric: tabular-nums; text-align: right; color: var(--ui-ink-2); }
+.p-sec { margin: 18px 0 8px; font: 700 13px var(--ui-mono); color: var(--ui-ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
 body.regie .deck { display: none; }
 body.regie .presenter { width: 100%; display: flex; font-size: 22px; }
 body.regie .p-steps li { font-size: 22px; }
@@ -161,7 +198,8 @@ body.regie .p-next { display: none; }
   .stage { position: relative; transform: none !important; left: 0 !important; top: 0 !important; overflow: visible; height: auto; }
   .slide { position: relative; display: flex !important; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
   [data-beat] { opacity: 1 !important; transform: none !important; }
-  .bars .b { transform: none !important; } path.draw { stroke-dashoffset: 0 !important; }
+  .focus [data-f] { opacity: 1 !important; }
+  .hbars .b { transform: none !important; } path.draw { stroke-dashoffset: 0 !important; }
   .foot, .presenter, .toc, .black { display: none !important; }
 }
 </style>
@@ -170,113 +208,130 @@ body.regie .p-next { display: none; }
 <div class="deck" id="deck">
   <div class="stage" id="stage">
 
-    <!-- 01 Couverture : promesse en une phrase, visuel réel en perspective -->
+    <!-- 01 · Composition « titre + visuel à fond perdu ». L'objet "produit" morphe vers la diapo 02. -->
     <section class="slide" data-block="Pitch" data-speaker="Julie" data-title="Couverture">
-      <div class="two">
+      <div class="split">
         <div>
-          <p class="kicker" data-r style="--i:0">[Exemple] Soutenance · 12 décembre 2026</p>
-          <h1 data-r style="--i:1; view-transition-name: brand">Relancer les bénévoles <span class="accent">sans y penser</span>.</h1>
-          <p data-r style="--i:2; margin-top: 40px;">Équipe : Julie, Mathis, Kenza, Robin</p>
+          <p data-r style="--i:0; margin-bottom: 40px;">Soutenance · 12 décembre 2026 [exemple]</p>
+          <h1 data-r style="--i:1">Relancer les bénévoles sans y penser.</h1>
+          <p data-r style="--i:2; margin-top: 48px;">Julie, Mathis, Kenza, Robin</p>
         </div>
-        <div class="window tilt" data-r style="--i:3">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <div class="body">Capture du produit ici<br><span class="muted">(image embarquée en base64)</span></div>
-        </div>
+        <figure class="cover-shot ph" style="view-transition-name: produit">Capture réelle du produit<br>(image embarquée en base64)</figure>
       </div>
       <aside class="notes">
         <p>Bonjour, nous sommes l'équipe… Le problème qu'on résout tient en une phrase : les associations perdent des heures à relancer leurs bénévoles.</p>
-        <p>Je laisse la parole à Mathis pour le constat chiffré.</p>
+        <p>Voici à quoi ressemble leur planning aujourd'hui.</p>
       </aside>
     </section>
 
-    <!-- 02 Assertion + preuve : graphique dévoilé par étapes -->
-    <section class="slide" data-block="Pitch" data-speaker="Mathis" data-title="Le problème">
-      <p class="kicker" style="view-transition-name: brand">Le constat</p>
-      <h2>Les associations perdent <span class="accent">3 h par semaine</span> à relancer leurs bénévoles.</h2>
-      <div class="bars">
-        <div class="col"><div class="num">0,5 h</div><div class="b" style="--v:15"></div><div class="lab">Planning</div></div>
-        <div class="col"><div class="num">1 h</div><div class="b" style="--v:30"></div><div class="lab">Messages</div></div>
-        <div class="col" data-beat="1"><div class="num">3 h</div><div class="b hl" style="--v:90"></div><div class="lab">Relances</div></div>
-      </div>
-      <p class="muted" style="font-size: 24px; margin-top: 20px;">Source : entretiens auprès de 12 associations, novembre 2026 [exemple]</p>
+    <!-- 02 · Respiration « plein cadre » : la capture de la couverture s'agrandit (morphing). -->
+    <section class="slide bleed" data-bare data-block="Pitch" data-speaker="Julie" data-title="Le planning aujourd'hui">
+      <figure class="full" style="view-transition-name: produit">
+        <div class="ph">Capture plein cadre du planning d'une association testeuse</div>
+        <figcaption>Un planning d'association testeuse, novembre 2026 [exemple]</figcaption>
+      </figure>
       <aside class="notes">
-        <p>Nous avons interrogé 12 associations. Le planning et les messages prennent du temps, mais ce n'est pas le pire.</p>
-        <p data-beat="1">[clic 1] Ce qui coûte vraiment, ce sont les relances : 3 heures par semaine, chaque semaine.</p>
+        <p>Chaque case vide de ce planning, c'est un message à envoyer et souvent à renvoyer. Je laisse la parole à Mathis pour le chiffrer.</p>
       </aside>
     </section>
 
-    <!-- 03 Chiffres clés avec compteurs -->
+    <!-- 03 · Respiration « grand chiffre seul ». Le chiffre "chiffre" morphe vers la barre de la diapo 04. -->
+    <section class="slide" data-block="Pitch" data-speaker="Mathis" data-title="Le constat">
+      <p class="big"><span style="view-transition-name: chiffre">3 h</span></p>
+      <p class="lead">par semaine : le temps qu'une association passe à relancer ses bénévoles.</p>
+      <p class="src">Médiane, entretiens auprès de 12 associations, novembre 2026 [exemple]</p>
+      <aside class="notes">
+        <p>Trois heures par semaine. C'est la médiane des douze associations que nous avons interrogées.</p>
+      </aside>
+    </section>
+
+    <!-- 04 · Graphique honnête : barres horizontales triées, étiquetées directement, axe à zéro. -->
+    <section class="slide" data-block="Pitch" data-speaker="Mathis" data-title="Comparaison">
+      <h2>Relancer coûte deux fois plus que planifier et écrire réunis.</h2>
+      <div class="hbars" role="img" aria-label="Heures par semaine : relances 3 h, messages 1 h, planning 0,5 h">
+        <div class="row"><span class="lab">Relances</span><span class="track"><i class="b hl" style="--v:80"></i><span class="val" style="view-transition-name: chiffre">3 h</span></span></div>
+        <div class="row" data-beat="1"><span class="lab">Messages</span><span class="track"><i class="b" style="--v:26.7"></i><span class="val">1 h</span></span></div>
+        <div class="row" data-beat="1"><span class="lab">Planning</span><span class="track"><i class="b" style="--v:13.3"></i><span class="val">0,5 h</span></span></div>
+      </div>
+      <p class="src">Heures par semaine, médianes, axe à zéro · même source [exemple]</p>
+      <aside class="notes">
+        <p>Ces trois heures, comparons-les au reste du travail de coordination.</p>
+        <p data-beat="1">[clic 1] Les messages prennent une heure, le planning une demi-heure : les relances coûtent deux fois plus que les deux réunis.</p>
+      </aside>
+    </section>
+
+    <!-- 05 · Schéma natif SVG avec focus progressif (pas de PNG exporté d'un document). -->
+    <section class="slide" data-block="Conception" data-speaker="Kenza" data-title="Fonctionnement">
+      <h2>Trois étapes, aucune relance manuelle.</h2>
+      <svg class="focus" viewBox="0 0 1680 420" width="1680" height="420" role="img" aria-label="Créneau publié, puis rappel automatique, puis confirmation">
+        <g data-f="1"><rect class="node" x="0" y="40" width="460" height="300" rx="6"/><text class="n-t" x="40" y="130">1. Créneau</text><text class="n-d" x="40" y="200">Le responsable</text><text class="n-d" x="40" y="242">publie une fois.</text></g>
+        <g data-f="2"><path class="edge" d="M480 190 H586 M566 172 L588 190 L566 208"/><rect class="node" x="610" y="40" width="460" height="300" rx="6"/><text class="n-t" x="650" y="130">2. Rappel</text><text class="n-d" x="650" y="200">Envoyé au moment</text><text class="n-d" x="650" y="242">où le bénévole est libre.</text></g>
+        <g data-f="3"><path class="edge" d="M1090 190 H1196 M1176 172 L1198 190 L1176 208"/><rect class="node" x="1220" y="40" width="460" height="300" rx="6"/><text class="n-t" x="1260" y="130">3. Confirmation</text><text class="n-d" x="1260" y="200">Le planning se</text><text class="n-d" x="1260" y="242">remplit tout seul.</text></g>
+      </svg>
+      <aside class="notes">
+        <p>Le fonctionnement tient en trois étapes.</p>
+        <p data-beat="1">[clic 1] Le responsable publie un créneau, une seule fois.</p>
+        <p data-beat="2">[clic 2] Le rappel part tout seul, au moment où le bénévole est disponible.</p>
+        <p data-beat="3">[clic 3] Le planning se remplit sans relance.</p>
+      </aside>
+    </section>
+
+    <!-- 06 · Rangée de chiffres clés, sans boîte, avec compteurs déclenchés par l'orateur. -->
     <section class="slide" data-block="Conception" data-speaker="Kenza" data-title="Résultats">
-      <p class="kicker">Résultats du test</p>
       <h2>Le prototype divise par trois le temps de relance.</h2>
       <div class="kpis" style="--n:3">
         <div class="kpi" data-beat="1"><div class="v"><span data-count="12">12</span></div><div class="l">associations testeuses</div></div>
         <div class="kpi" data-beat="2"><div class="v"><span data-count="64">64</span> %</div><div class="l">de relances en moins</div></div>
-        <div class="kpi" data-beat="3"><div class="v accent"><span data-count="1">1</span> h</div><div class="l">par semaine au lieu de 3 (objectif : 45 min, non atteint)</div></div>
+        <div class="kpi" data-beat="3"><div class="v"><span data-count="1">1</span> h</div><div class="l">par semaine au lieu de 3 (objectif 45 min, non atteint)</div></div>
       </div>
+      <p class="src">Test de quatre semaines, novembre 2026 [exemple]</p>
       <aside class="notes">
         <p>Trois chiffres, mesurés pendant quatre semaines de test.</p>
         <p data-beat="1">[clic 1] Douze associations ont participé.</p>
         <p data-beat="2">[clic 2] Deux tiers de relances en moins.</p>
-        <p data-beat="3">[clic 3] Une heure par semaine au lieu de trois. Notre objectif était 45 minutes : on ne l'a pas atteint, et on vous dit pourquoi en annexe A1.</p>
+        <p data-beat="3">[clic 3] Une heure par semaine au lieu de trois. Notre objectif était 45 minutes : on ne l'a pas atteint, et on vous dit pourquoi en annexe A1. Je laisse la parole à Robin pour la démo.</p>
       </aside>
     </section>
 
-    <!-- 04 Flux en étapes -->
-    <section class="slide" data-block="Conception" data-speaker="Kenza" data-title="Fonctionnement">
-      <p class="kicker">Comment ça marche</p>
-      <h2>Trois étapes, aucune relance manuelle.</h2>
-      <div class="flow">
-        <div class="step" data-beat="1"><b>1. Créneau</b><p>Le responsable publie un créneau.</p></div>
-        <div class="arrow" data-beat="2"><svg class="ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="step" data-beat="2"><b>2. Rappel</b><p>Les bénévoles reçoivent un rappel au bon moment.</p></div>
-        <div class="arrow" data-beat="3"><svg class="ic-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="step" data-beat="3"><b>3. Confirmation</b><p>Le planning se remplit tout seul.</p></div>
-      </div>
+    <!-- 07 · Respiration « phrase seule » ; changement de bloc = coupe franche. -->
+    <section class="slide center" data-bare data-block="Démo" data-speaker="Robin" data-title="Démo">
+      <p class="statement">Publier un créneau prend vingt secondes. Regardez.</p>
       <aside class="notes">
-        <p data-beat="1">[clic 1] Le responsable publie un créneau, une seule fois.</p>
-        <p data-beat="2">[clic 2] Le rappel part tout seul, au moment où le bénévole est disponible.</p>
-        <p data-beat="3">[clic 3] Le planning se remplit. Je laisse la parole à Robin pour la démo.</p>
-      </aside>
-    </section>
-
-    <!-- 05 Démo, avec requête copiable dans les notes -->
-    <section class="slide" data-block="Démo" data-speaker="Robin" data-title="Démo">
-      <p class="kicker">Démo en direct</p>
-      <h2>Publier un créneau en vingt secondes.</h2>
-      <div class="window" style="flex: 1;"><div class="bar"><i></i><i></i><i></i></div><div class="body">Fenêtre de démo ou capture</div></div>
-      <aside class="notes">
-        <p>J'ouvre l'application et je tape : <code class="copy">Créneau samedi 10 h, accueil, 3 personnes</code></p>
+        <p>Je bascule sur l'application et je tape : <code class="copy">Créneau samedi 10 h, accueil, 3 personnes</code></p>
         <p>Si la démo plante : annexe A2 (plan B), touche S puis clic sur A2.</p>
       </aside>
     </section>
 
-    <!-- 06 Trajectoire et décision -->
+    <!-- 08 · Frise honnête : ligne horizontale, positions proportionnelles au temps (déc. → mars = 3 mois, mars → sept. = 6 mois). -->
     <section class="slide" data-block="Défense" data-speaker="Julie" data-title="Trajectoire">
-      <p class="kicker">La suite</p>
       <h2>Prochaine étape : un MVP testé par 40 associations d'ici mars.</h2>
-      <svg viewBox="0 0 1600 300" width="1600" height="300" aria-label="Trajectoire du projet">
-        <path class="draw" pathLength="1" d="M40 250 C 400 240, 700 160, 1560 40" fill="none" stroke="#F2B33D" stroke-width="8" stroke-linecap="round"/>
-        <g font-size="30" fill="#F2F1EC" font-family="ui-sans-serif, system-ui, sans-serif">
-          <text x="40" y="295">Preuve de concept</text><text x="680" y="210">MVP · mars</text><text x="1260" y="30">Industrialisation</text>
-        </g>
+      <svg viewBox="0 0 1680 360" width="1680" height="360" role="img" aria-label="Frise : preuve de concept en décembre 2026, MVP en mars 2027, industrialisation en septembre 2027">
+        <path class="axis draw" pathLength="1" d="M90 180 H1590"/>
+        <g class="ms now"><circle cx="90" cy="180" r="14"/><text class="d" x="60" y="130">Déc. 2026</text><text class="t" x="60" y="250">Preuve de concept</text></g>
+        <g class="ms" data-beat="1"><circle cx="590" cy="180" r="14"/><text class="d" x="590" y="130" text-anchor="middle">Mars 2027 · décision</text><text class="t" x="590" y="250" text-anchor="middle">MVP · 40 associations</text></g>
+        <g class="ms" data-beat="2"><circle cx="1590" cy="180" r="14"/><text class="d" x="1620" y="130" text-anchor="end">Sept. 2027</text><text class="t" x="1620" y="250" text-anchor="end">Industrialisation</text></g>
       </svg>
-      <aside class="notes"><p>Voici notre trajectoire, avec le point de décision en mars : continuer ou arrêter selon le taux d'usage.</p></aside>
+      <aside class="notes">
+        <p>Nous sommes ici : la preuve de concept fonctionne.</p>
+        <p data-beat="1">[clic 1] En mars, un MVP testé par 40 associations, et un point de décision : continuer ou arrêter selon le taux d'usage.</p>
+        <p data-beat="2">[clic 2] Si le taux d'usage est là, l'industrialisation en septembre.</p>
+      </aside>
     </section>
 
     <!-- A1 Annexe -->
     <section class="slide" data-block="Annexes" data-annex="A1" data-speaker="Kenza" data-title="Objectif non atteint">
-      <p class="kicker">Annexe A1</p>
-      <h2>Pourquoi l'objectif de 45 minutes n'est pas atteint.</h2>
+      <h2>Annexe A1 · Pourquoi l'objectif de 45 minutes n'est pas atteint.</h2>
       <p>Détail des causes, des mesures et de ce qui sera corrigé.</p>
       <aside class="notes"><p>À ouvrir seulement si le jury pose la question.</p></aside>
     </section>
 
     <!-- A2 Plan B -->
     <section class="slide" data-block="Annexes" data-annex="A2" data-speaker="Robin" data-title="Plan B démo">
-      <p class="kicker">Annexe A2 · Plan B</p>
-      <h2>La démo en captures.</h2>
-      <div class="two"><div class="card">Capture 1</div><div class="card">Capture 2</div></div>
+      <h2>Annexe A2 · La démo en captures.</h2>
+      <div class="pair">
+        <figure><div class="ph">Capture 1</div><figcaption>1. Le responsable saisit le créneau.</figcaption></figure>
+        <figure><div class="ph">Capture 2</div><figcaption>2. Le planning confirmé.</figcaption></figure>
+      </div>
       <aside class="notes"><p>Dérouler les captures dans l'ordre de la démo.</p></aside>
     </section>
 
@@ -303,7 +358,7 @@ body.regie .p-next { display: none; }
 </aside>
 
 <template id="questions">
-  <details><summary>Pourquoi ne pas utiliser un groupe de messagerie ?</summary><p>Les relances y restent manuelles : c'est précisément le temps qu'on supprime (diapo 02).</p></details>
+  <details><summary>Pourquoi ne pas utiliser un groupe de messagerie ?</summary><p>Les relances y restent manuelles : c'est précisément le temps qu'on supprime (diapo 04).</p></details>
   <details><summary>Que faites-vous des données des bénévoles ?</summary><p>Prénom et disponibilités seulement, hébergés en Europe, supprimés après 12 mois d'inactivité.</p></details>
 </template>
 
@@ -316,25 +371,30 @@ const ICON = {
   reset: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo': 5, 'Défense': 8 }, wordsPerMinute: 135 };
+/* Seuils de la recette automatique (fiche 03) */
+const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captionMin: 24, accentTitlesMax: 3, sameLayoutRun: 3 };
 
 (function () {
   'use strict';
   const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isRegie = new URLSearchParams(location.search).get('regie') === '1';
+  const params = new URLSearchParams(location.search);
+  const isRegie = params.get('regie') === '1';
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const stage = $('#stage'), deckEl = $('#deck');
   const slides = $$('.stage > .slide');
-  let i = 0, b = 0, syncing = false;
+  let i = 0, b = 0, syncing = false, scaleNow = 1;
 
-  const beatEls = (s) => $$('[data-beat]', s).filter(e => !e.closest('.notes'));
-  const beatsOf = (s) => Math.max(0, ...beatEls(s).map(e => +e.dataset.beat || 0));
+  const live = (e) => !e.closest('.notes');
+  const beatEls = (s) => $$('[data-beat]', s).filter(live);
+  const beatsOf = (s) => Math.max(0, ...beatEls(s).map(e => +e.dataset.beat || 0), ...$$('[data-f]', s).filter(live).map(e => +e.dataset.f || 0));
   const label = (k) => slides[k].dataset.annex || String(k + 1).padStart(2, '0');
 
   /* --- Mise à l'échelle --- */
   function fit() {
     const r = deckEl.getBoundingClientRect();
-    const s = Math.min(r.width / 1920, r.height / 1080);
+    const s = Math.min(r.width / 1920, r.height / 1080) || 1;
+    scaleNow = s;
     stage.style.transform = 'scale(' + s + ')';
     stage.style.left = (r.width - 1920 * s) / 2 + 'px';
     stage.style.top = (r.height - 1080 * s) / 2 + 'px';
@@ -344,7 +404,7 @@ const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo'
   const blockNames = [...new Set(slides.map(s => s.dataset.block).filter(n => n && n !== 'Annexes'))];
   const blockStart = {};
   slides.forEach((s, k) => { if (!(s.dataset.block in blockStart)) blockStart[s.dataset.block] = k; });
-  $('#blocks').innerHTML = blockNames.map((n, k) => (k ? '<span class="sep">·</span>' : '') + '<button type="button" data-block="' + n + '">' + n + '</button>').join('');
+  $('#blocks').innerHTML = blockNames.map(n => '<button type="button" data-block="' + n + '">' + n + '</button>').join('');
   $$('#blocks button').forEach(btn => btn.addEventListener('click', () => go(blockStart[btn.dataset.block], 0)));
 
   /* --- Compteurs --- */
@@ -365,33 +425,50 @@ const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo'
     });
   }
 
+  /* --- Focus progressif sur les schémas --- */
+  function renderFocus(s) {
+    $$('.focus', s).forEach(f => {
+      const items = $$('[data-f]', f), nums = items.map(e => +e.dataset.f || 0);
+      const maxF = Math.max(0, ...nums);
+      const cur = Math.max(0, ...nums.filter(n => n <= b));
+      const on = cur > 0 && b <= maxF;
+      f.classList.toggle('focusing', on);
+      items.forEach(e => e.classList.toggle('is-focus', on && +e.dataset.f === cur));
+    });
+  }
+
   /* --- Affichage --- */
   function render() {
     slides.forEach((s, k) => s.classList.toggle('active', k === i));
     const s = slides[i];
     beatEls(s).forEach(e => e.classList.toggle('on', +e.dataset.beat <= b));
+    renderFocus(s);
     if (i !== render._last) { $$('[data-count]', s).forEach(e => { e._done = false; }); render._last = i; }
     runCounters(s);
     $$('#blocks button').forEach(btn => btn.classList.toggle('on', btn.dataset.block === s.dataset.block));
     $('#count').textContent = s.dataset.annex ? s.dataset.annex : (i + 1) + ' / ' + slides.filter(x => !x.dataset.annex).length;
     $$('.toc .thumb').forEach((t, k) => t.classList.toggle('on', k === i));
     renderScript();
-    track();
   }
 
-  /* L'état change tout de suite ; la transition animée ne fait que l'affichage. */
+  /* L'état change tout de suite ; la transition animée ne fait que l'affichage.
+     Même bloc = fondu court + morphing des objets nommés. Changement de bloc (ou data-transition="cut") = coupe franche. */
   let vt = null;
   function go(ni, nb, fromRemote) {
     ni = Math.max(0, Math.min(slides.length - 1, ni));
     nb = Math.max(0, Math.min(beatsOf(slides[ni]), nb || 0));
+    const from = slides[i], to = slides[ni];
     const slideChanged = ni !== i;
+    const cut = slideChanged && (to.dataset.block !== from.dataset.block || to.dataset.transition === 'cut');
     i = ni; b = nb;
-    history.replaceState(null, '', '#' + (i + 1) + (b ? '.' + b : ''));
+    history.replaceState(null, '', location.search + '#' + (i + 1) + (b ? '.' + b : ''));
     if (!fromRemote) broadcast();
     if (vt) { try { vt.skipTransition(); } catch (e) { /* déjà terminée */ } vt = null; }
-    if (slideChanged && document.startViewTransition && !reduced && !isRegie) {
-      vt = document.startViewTransition(render);
-      vt.finished.finally(() => { vt = null; });
+    if (slideChanged && !cut && document.startViewTransition && !reduced && !isRegie) {
+      const t = vt = document.startViewTransition(render);
+      /* Une transition sautée (flèche pressée vite) ou abandonnée rejette ces promesses : c'est normal, pas une erreur. */
+      t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {});
+      t.finished.catch(() => {}).then(() => { if (vt === t) vt = null; });
     } else render();
   }
   const next = () => (b < beatsOf(slides[i]) ? go(i, b + 1) : go(i + 1, 0));
@@ -429,11 +506,11 @@ const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo'
     const nxt = slides[i + 1];
     let html = '<p class="p-meta">' + label(i) + ' · ' + (s.dataset.block || '') + ' · ' + (s.dataset.speaker || '') + '</p>';
     html += '<p class="p-title">' + esc(s.dataset.title || '') + '</p><ol class="p-steps">';
+    const cur = steps.reduce((acc, q) => ((+(q.dataset.beat || 0) <= b) ? acc + 1 : acc), 0) - 1;
     steps.forEach((p, k) => {
       const pb = +(p.dataset.beat || 0);
-      const cur = steps.reduce((acc, q) => ((+(q.dataset.beat || 0) <= b) ? acc + 1 : acc), 0) - 1;
       const cls = k === cur ? 'now' : (k < cur ? 'past' : '');
-      let inner = p.innerHTML.replace(/\[clic (\d+)\]/g, '<span class="clic">clic $1</span>');
+      const inner = p.innerHTML.replace(/\[clic (\d+)\]/g, '<span class="clic">clic $1</span>');
       html += '<li class="' + cls + '" data-b="' + pb + '"><span class="n">' + String(k + 1).padStart(2, '0') + '</span><span>' + inner + '</span></li>';
     });
     html += '</ol>';
@@ -464,8 +541,7 @@ const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo'
 
   /* --- Chrono et statistiques --- */
   const times = slides.map(() => 0);
-  let running = false, last = 0, timerId = null;
-  function track() { /* le temps est attribué à la diapo active à chaque tick */ }
+  let running = false, last = 0;
   function tick() {
     const now = performance.now();
     if (running) { times[i] += now - last; last = now; }
@@ -516,7 +592,62 @@ const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo'
     slides.forEach((s, k) => { t += '- ' + label(k) + ' ' + (s.dataset.title || '') + ' : ' + fmt(times[k]) + '\n'; });
     return t;
   }
-  timerId = setInterval(tick, 500);
+  setInterval(tick, 500);
+
+  /* --- Recette automatique : densité, tailles rendues, rythme, clichés (fiche 03) --- */
+  window.deckAudit = function () {
+    const keep = [i, b], rows = [], errors = [], warns = [], sigs = [];
+    let accentTitles = 0;
+    const box = (e) => e.getBoundingClientRect();
+    slides.forEach((s, k) => {
+      i = k; b = beatsOf(s); render();
+      s.getAnimations({ subtree: true }).forEach(a => {
+        let loop = false; try { loop = a.effect.getComputedTiming().iterations === Infinity; } catch (e) { /* ignorée */ }
+        if (loop) errors.push(label(k) + ' : animation en boucle infinie (' + (a.animationName || 'transition') + ')');
+        else { try { a.finish(); } catch (e) { /* ignorée */ } }
+      });
+      const annex = !!s.dataset.annex;
+      let nWords = 0, minBody = Infinity, minCap = Infinity;
+      const walker = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const el = n.parentElement, t = n.textContent.trim();
+        if (!t || el.closest('.notes, [aria-hidden="true"]')) continue;
+        const cs = getComputedStyle(el);
+        let px = parseFloat(cs.fontSize);
+        if (el.closest('svg') && el.getScreenCTM) { const m = el.getScreenCTM(); if (m) px = px * Math.hypot(m.a, m.b) / scaleNow; }
+        px = Math.round(px * 10) / 10;
+        if (el.closest('.src, figcaption')) minCap = Math.min(minCap, px);
+        else { minBody = Math.min(minBody, px); nWords += t.split(/\s+/).filter(w => /\p{L}/u.test(w)).length; }
+      }
+      const sr = box(s);
+      const over = $$('*', s).filter(e => !e.closest('.notes')).some(e => { const r = box(e); return r.width > 0 && (r.left < sr.left - 2 || r.top < sr.top - 2 || r.right > sr.right + 2 || r.bottom > sr.bottom + 2); });
+      if ($$('h1 .accent, h2 .accent', s).length) accentTitles++;
+      if (!annex) sigs.push({ k, sig: [...s.classList].filter(c => c !== 'active').join('.') + '|' + [...s.children].filter(c => !c.matches('.notes')).map(c => c.tagName + '.' + [...c.classList].sort().join('.')).join('|') });
+      const L = label(k), maxW = annex ? AUDIT.wordsAnnex : AUDIT.wordsMax;
+      if (nWords > maxW) errors.push(L + ' : ' + nWords + ' mots projetés (max ' + maxW + ') — déplacer le détail dans les notes');
+      else if (!annex && nWords > AUDIT.wordsWarn) warns.push(L + ' : ' + nWords + ' mots projetés (cible ≤ ' + AUDIT.wordsWarn + ')');
+      if (minBody < AUDIT.bodyMin) errors.push(L + ' : texte rendu à ' + minBody + ' px (corps ≥ ' + AUDIT.bodyMin + ' px)');
+      if (minCap < AUDIT.captionMin) errors.push(L + ' : légende rendue à ' + minCap + ' px (≥ ' + AUDIT.captionMin + ' px)');
+      if (over) errors.push(L + ' : un élément déborde de la scène');
+      rows.push({ diapo: L, titre: s.dataset.title || '', mots: nWords, 'corps min (px)': minBody === Infinity ? '—' : minBody, 'légende min (px)': minCap === Infinity ? '—' : minCap, déborde: over ? 'oui' : 'non' });
+    });
+    for (let k = AUDIT.sameLayoutRun - 1; k < sigs.length; k++) {
+      const run = sigs.slice(k - AUDIT.sameLayoutRun + 1, k + 1);
+      if (run.every(x => x.sig === run[0].sig)) errors.push('Diapos ' + label(run[0].k) + ' à ' + label(sigs[k].k) + ' : ' + AUDIT.sameLayoutRun + ' compositions identiques d’affilée');
+    }
+    const layouts = new Set(sigs.map(x => x.sig)).size;
+    if (accentTitles > AUDIT.accentTitlesMax) errors.push(accentTitles + ' titres contiennent un mot en couleur d’accent (max ' + AUDIT.accentTitlesMax + ')');
+    if (document.documentElement.dataset.theme === 'a-remplacer') warns.push('Thème provisoire du starter encore en place : appliquer la direction artistique du projet');
+    const ext = performance.getEntriesByType('resource').map(r => r.name).filter(u => !/^(data|blob):/.test(u));
+    if (ext.length) errors.push('Ressources externes chargées : ' + ext.join(', '));
+    i = keep[0]; b = keep[1]; render();
+    console.table(rows);
+    console.log('Compositions distinctes : ' + layouts + ' sur ' + sigs.length + ' diapos principales · titres avec accent : ' + accentTitles);
+    warns.forEach(w => console.warn('[audit] ' + w));
+    errors.forEach(e => console.error('[audit] ' + e));
+    console.log(errors.length ? '[audit] ÉCHEC : ' + errors.length + ' erreur(s)' : '[audit] OK');
+    return { ok: !errors.length, errors, warns, layouts, accentTitles, rows };
+  };
 
   /* --- Synchronisation des deux fenêtres --- */
   let bc = null, regieWin = null;
@@ -567,7 +698,8 @@ const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo'
   if (m) { i = Math.min(slides.length - 1, +m[1] - 1); b = Math.min(beatsOf(slides[i]), +(m[2] || 0)); }
   window.addEventListener('resize', () => { fit(); scaleThumbs(); });
   fit(); render(); scaleThumbs();
-  history.replaceState(null, '', '#' + (i + 1) + (b ? '.' + b : ''));
+  history.replaceState(null, '', location.search + '#' + (i + 1) + (b ? '.' + b : ''));
+  if (params.get('audit') === '1') setTimeout(window.deckAudit, 600);
 })();
 </script>
 </body>

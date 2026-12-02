@@ -3,7 +3,7 @@ name: presentation-html
 description: Création de présentations et soutenances en HTML qui impressionnent dès le premier jet — structure assertion-preuve, une idée par diapo, direction artistique forte, animations utiles par étapes, transitions qui morphent, graphiques animés honnêtes, mode présentateur invisible, deuxième écran synchronisé, chrono par bloc et par intervenant, sommaire en vignettes, annexes et plan B, fichier unique hors ligne avec PDF de secours. Fournit un moteur prêt à l'emploi (assets/starter.html). À activer pour créer, refaire ou répéter un pitch, une soutenance, une démo produit ou une présentation d'équipe.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "presentation-html"
 ---
@@ -65,35 +65,39 @@ Les fiches `references/` précisent comment ces niveaux s'appliquent au domaine 
 
 Tu construis une présentation que le public comprend et retient, et que l'équipe peut présenter sereinement : chaque diapo défend une seule idée, l'animation montre ce dont l'orateur parle au moment où il en parle, et tout fonctionne hors ligne sur n'importe quel PC de soutenance.
 
-Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet), plutôt que de recoder un diaporama : il gère déjà la mise à l'échelle 16:9, les étapes d'animation, le sommaire, le mode présentateur, le deuxième écran, le chrono et l'impression PDF.
+Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet), plutôt que de recoder un diaporama : il gère déjà la mise à l'échelle 16:9, les étapes d'animation, le focus progressif sur les schémas, les transitions (morphing dans un bloc, coupe franche entre chapitres), le sommaire, le mode présentateur, le deuxième écran, le chrono, l'impression PDF et la recette automatique `deckAudit()`.
+
+**Le starter est un moteur, pas un thème.** Son bloc « THÈME » est volontairement neutre et provisoire : on le remplace entièrement par la direction artistique du projet, on ne le recolore pas. Ses diapos d'exemple montrent des mécaniques et des compositions variées, pas un gabarit à dupliquer.
 
 # 2. Table de routage (references/)
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
 | references/00-narration-structure.md | Structure assertion-preuve, principes de Mayer, une idée par diapo, blocs chronométrés, transitions entre intervenants, couverture, honnêteté des chiffres, annexes et plan B | Toujours, avant d'écrire la première diapo |
-| references/01-direction-artistique-animations.md | Direction artistique, composants réutilisables, contraintes du vidéoprojecteur, étapes d'animation, transitions qui morphent, graphiques animés, 3D CSS, mascotte, mouvement réduit | Dès qu'on conçoit le visuel ou les animations |
+| references/01-direction-artistique-animations.md | Brief DA, clichés « slop » interdits, rythme des compositions, projecteur, étapes et focus, morphing et coupes, schémas redessinés, graphiques honnêtes, sources | Dès qu'on conçoit le visuel ou les animations |
 | references/02-mode-presentateur-regie.md | Mode présentateur invisible, deuxième écran synchronisé, script par étapes, questions du jury, pense-bête, chrono et statistiques par intervenant, édition collaborative du script | Pour une présentation orale, une soutenance ou une répétition |
-| references/03-technique-verification.md | Fichier unique hors ligne, ressources embarquées, modifications par script avec empreintes, recalcul des index, vérifications, PDF de secours, checklist avant le jour J | À chaque modification du fichier et avant de livrer |
+| references/03-technique-verification.md | Fichier unique hors ligne, modifications par script avec empreintes, recette automatique `deckAudit()`, relecture des captures, PDF de secours, checklist du jour J | À chaque modification du fichier et avant de livrer |
 | assets/starter.html | Moteur prêt à l'emploi, à copier puis remplir | Au démarrage de toute nouvelle présentation |
 
 # 3. Workflow
 
 1. **Cadrer** : public, durée totale, blocs et leur durée cible, intervenants, message à retenir en une phrase, démo live ou non. Poser au plus trois questions si ces éléments manquent.
-2. **Écrire le fil** avant tout visuel (fiche `00`) : une liste de diapos, chacune avec son titre-assertion, sa preuve visuelle, son intervenant et sa phrase de transition. La faire valider.
-3. **Fixer la direction artistique** (fiche `01`, et `ux-art-direction` si installé) : palette de 3 à 4 couleurs et un accent, deux polices embarquées, une bibliothèque d'icônes SVG, 5 à 6 composants réutilisés partout.
-3b. **Maquette initiale** : monter d'abord 3 diapos types (la couverture, une diapo de contenu, une diapo de chiffres) et les faire valider avant de construire toute la présentation.
-4. **Monter les diapos** dans `starter.html` : contenu court à l'écran, détail dans les notes de l'orateur ; étapes d'animation (`data-beat`) calées sur le script.
+2. **Écrire le fil** avant tout visuel (fiche `00`) : une liste de diapos, chacune avec son titre-assertion, sa preuve visuelle, sa composition (archétype de la fiche `01` §3), son intervenant et sa phrase de transition. Y repérer les objets qui passent d'une diapo à la suivante (raccords morphés). La faire valider.
+3. **Écrire le brief de direction artistique** avant le premier CSS (fiche `01` §1, et `ux-art-direction` si installé) : registre ancré dans le sujet, référence de mise en page, palette de 3 à 4 couleurs et un accent avec son rôle, deux polices embarquées, procédé de signature. Remplacer le thème provisoire du starter.
+3b. **Maquette initiale** : monter d'abord 3 diapos de compositions différentes (la couverture, une diapo de respiration, une diapo de preuve : schéma ou graphique) et les faire valider avant de construire toute la présentation.
+4. **Monter les diapos** dans `starter.html` : contenu court à l'écran, détail dans les notes de l'orateur ; étapes d'animation (`data-beat`) et focus (`data-f`) calés sur le script ; schémas redessinés en SVG, jamais collés en PNG depuis un document.
 5. **Ajouter les outils de soutenance** (fiche `02`) : script par étapes, questions du jury, pense-bête, blocs chronométrés, annexes et plan B.
-6. **Vérifier** (fiche `03`) : syntaxe des scripts, parcours de toutes les diapos dans un navigateur à 1920 × 1080 et à 1280 × 720, zéro erreur console, zéro débordement, PDF de secours généré.
+6. **Vérifier** (fiche `03`) : syntaxe des scripts, `deckAudit()` à `ok: true`, parcours de toutes les diapos dans un navigateur à 1920 × 1080 et à 1280 × 720, zéro erreur console, PDF de secours généré, puis relecture critique des captures côte à côte (test du « slop »).
 7. **Faire répéter** : un filage chronométré, le bilan copié, puis les ajustements (qui coupe, qui développe).
 
 # 4. Règles qui ne se négocient pas
 
-- Une diapo, une idée : un titre qui affirme quelque chose, une preuve visuelle, pas de pavé.
+- Une diapo, une idée : un titre qui affirme quelque chose, une preuve visuelle, pas de pavé (au-delà de 45 mots projetés, la recette échoue).
 - Le texte projeté n'est pas lu à voix haute : le détail est dans les notes, pas à l'écran.
 - Aucun chiffre inventé ni arrondi flatteur : les objectifs non atteints sont dits tels quels.
 - Rien de visible pour le public qui ne lui est destiné : mode présentateur, aide et boutons invisibles sur l'écran projeté.
 - Fonctionne sans réseau : aucune ressource externe.
 - Des icônes SVG d'une seule bibliothèque, jamais d'emoji ni de symbole typographique en guise d'icône.
+- Aucun cliché de gabarit par défaut (grille de points, halos, grilles de cartes identiques, fausses fenêtres macOS, mot coloré dans chaque titre) et jamais 3 compositions identiques d'affilée (fiche `01` §2-3).
+- Un graphique encode fidèlement la donnée : axe à zéro, unité, source, et jamais de pente décorative (une chronologie se trace sur une ligne droite).
 - `prefers-reduced-motion` respecté ; aucun clignotement de plus de trois fois par seconde (WCAG 2.3.1) [N1].

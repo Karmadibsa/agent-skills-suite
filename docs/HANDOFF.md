@@ -77,6 +77,7 @@ Mise à jour : 30 novembre 2026. À lire en premier par toute nouvelle session (
 8. Site : identité éditoriale claire, polices Fraunces et Atkinson Hyperlegible hébergées, avant/après réel, logo « crochets ».
 9. Skill `legal-compliance`, découpage de `ux-ui-design` en 5 skills, index global.
 10. Corrections des audits Codex et Antigravity.
+11. `presentation-html` 1.1.0 (retour d'expérience « slop IA », 6 points) : starter réduit au moteur avec thème provisoire neutre, archétypes de composition, focus progressif `data-f`, morphing dans un bloc et coupe franche entre blocs, graphiques honnêtes, recette automatique `deckAudit()`, sources scientifiques vérifiées en ligne (fiche 01 §11). Rendu vérifié dans le navigateur.
 
 ## 6. Reste à faire
 
@@ -91,7 +92,6 @@ Mise à jour : 30 novembre 2026. À lire en premier par toute nouvelle session (
 | Basse | Fiche textes anti-slop, plans de page par type d'activité, une règle par fichier classée par impact | Idées tirées de taste-skill et Vercel |
 | Basse | Plus tard | E-mails transactionnels, IA intégrée au produit (RAG), migration de framework |
 | À vérifier | Fiches juridiques | Points marqués « à vérifier » (numérotation LCEN après la loi SREN, résiliation en trois clics, champ de l'accessibilité obligatoire) à contrôler sur Légifrance |
-| À vérifier | Rendu visuel de `presentation-html/assets/starter.html` | Testé par script uniquement ; l'ouvrir en double-clic dans Chrome |
 
 ## 7. Fichiers utiles
 
