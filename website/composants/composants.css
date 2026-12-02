@@ -55,6 +55,8 @@
 .code-tabs [role="tab"] { min-height: 32px; padding: 0 var(--s3); border: 0; border-radius: var(--r-sm); background: none; color: var(--code-dim); font: 600 0.8125rem/1 var(--mono); cursor: pointer; }
 .code-tabs [role="tab"][aria-selected="true"] { background: oklch(1 0 0 / 0.08); color: var(--code-text); }
 .code .btn-ghost { border-color: oklch(0.62 0.015 260); color: var(--code-text); min-height: 32px; }
+.code-bar { flex-wrap: wrap; }
+.code-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .code pre { margin: 0; max-height: 420px; overflow: auto; padding: var(--s4); font-size: 0.8125rem; line-height: 1.55; tab-size: 2; }
 .code-note { margin: 0; padding: var(--s3) var(--s4); color: var(--code-dim); font-size: 0.8125rem; border-top: 1px solid oklch(1 0 0 / 0.08); }
 

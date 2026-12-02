@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Actions au glissement</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="swipe-actions.css">
+</head>
+<body>
+  <main class="demo-prose" style="max-width:520px">
+    <h2>Messages</h2>
+    <ul class="swa-list" data-swipe-actions aria-label="Messages" data-snippet>
+      <li class="swa-row">
+        <div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div>
+        <div class="swa-content">
+          <div class="swa-text"><strong>Atelier poterie</strong><span>Il reste deux places samedi matin.</span></div>
+          <button type="button" class="swa-toggle" aria-label="Actions pour Atelier poterie" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+      </li>
+      <li class="swa-row">
+        <div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div>
+        <div class="swa-content">
+          <div class="swa-text"><strong>Mairie</strong><span>Votre dossier de salle est validé.</span></div>
+          <button type="button" class="swa-toggle" aria-label="Actions pour Mairie" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+      </li>
+      <li class="swa-row">
+        <div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div>
+        <div class="swa-content">
+          <div class="swa-text"><strong>Club de lecture</strong><span>Prochaine rencontre le 14, chez Lucie.</span></div>
+          <button type="button" class="swa-toggle" aria-label="Actions pour Club de lecture" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+      </li>
+    </ul>
+    <p class="demo-hint" id="status" role="status" style="margin-top:16px">Glissez une ligne vers la gauche, ou utilisez le bouton « … ».</p>
+  </main>
+  <script src="swipe-actions.js"></script>
+  <script>
+    // Démo uniquement : l'action retire la ligne
+    document.querySelector('[data-swipe-actions]').addEventListener('swipe-action', (e) => {
+      const { row, action } = e.detail;
+      document.getElementById('status').textContent = `${row.querySelector('strong').textContent} : ${action === 'delete' ? 'supprimé' : 'archivé'}.`;
+      row.classList.add('is-removing');
+      setTimeout(() => row.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200);
+    });
+  </script>
+</body>
+</html>

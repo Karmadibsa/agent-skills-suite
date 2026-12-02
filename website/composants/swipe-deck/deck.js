@@ -38,7 +38,7 @@
     stack.addEventListener('pointerdown', (e) => {
       const card = top();
       if (!card || !card.contains(e.target)) return;
-      card.setPointerCapture(e.pointerId);
+      try { card.setPointerCapture(e.pointerId); } catch { /* pointeur déjà relâché */ }
       drag = { card, x: e.clientX, y: e.clientY, dx: 0, t: performance.now() };
       card.classList.add('is-dragging');
     });

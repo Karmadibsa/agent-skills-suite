@@ -165,8 +165,21 @@
       }
       const copyBtn = el('button', { type: 'button', class: 'btn btn-ghost', text: 'Copier ce fichier',
         onclick: (e) => copy(files[current].text, e.currentTarget) });
+      // Un seul fichier HTML autonome (CSS et JS en ligne) : à coller dans un fichier .html et à ouvrir pour essayer
+      const single = () => {
+        const get = (n) => files.find((f) => f.name === n)?.text || '';
+        return [
+          '<!doctype html>', '<html lang="fr">', '<head>', '<meta charset="utf-8">',
+          '<meta name="viewport" content="width=device-width, initial-scale=1">', `<title>${c.name}</title>`,
+          '<style>', ':root { color-scheme: light dark; }', get('CSS'), '</style>', '</head>', '<body>',
+          get('HTML'), get('JS') ? `<script>\n${get('JS')}\n</script>` : '', '</body>', '</html>', '',
+        ].filter((l) => l !== '').join('\n');
+      };
+      const singleBtn = el('button', { type: 'button', class: 'btn btn-ghost', text: 'Tout en un fichier',
+        onclick: (e) => copy(single(), e.currentTarget, 'Fichier HTML copié') });
       panel.replaceChildren(
-        el('div', { class: 'code-bar' }, el('div', { class: 'code-tabs', role: 'tablist', 'aria-label': 'Fichiers' }, ...tabs), copyBtn),
+        el('div', { class: 'code-bar' }, el('div', { class: 'code-tabs', role: 'tablist', 'aria-label': 'Fichiers' }, ...tabs),
+          el('div', { class: 'code-actions' }, singleBtn, copyBtn)),
         pre,
         c.code.note ? el('p', { class: 'code-note', text: c.code.note }) : null,
       );

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Tirer pour actualiser</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="pull.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(420px,100%);display:grid;gap:12px">
+      <section class="ptr" data-pull-refresh aria-labelledby="ptr-title" data-snippet>
+        <div class="ptr-bar"><h2 id="ptr-title">Dernières annonces</h2><button type="button" class="ptr-refresh">Actualiser</button></div>
+        <div class="ptr-scroll">
+          <div class="ptr-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
+          <div class="ptr-content">
+            <ul class="ptr-list">
+              <li>Vide-grenier dimanche<small>Place du marché, de 8 h à 17 h</small></li>
+              <li>Travaux rue des Lilas<small>Circulation alternée jusqu'au 20</small></li>
+              <li>Collecte de jouets<small>À la médiathèque, tout le mois</small></li>
+              <li>Concert de la chorale<small>Église Saint-Pierre, samedi 20 h</small></li>
+              <li>Atelier vélo<small>Réparations gratuites, mercredi après-midi</small></li>
+            </ul>
+          </div>
+        </div>
+        <p class="demo-hint" data-ptr-status role="status" style="padding:8px">Au doigt : tirez la liste vers le bas depuis le haut.</p>
+      </section>
+    </div>
+  </main>
+  <script src="pull.js"></script>
+  <script>
+    // Démo uniquement : faux chargement d'une seconde qui ajoute une annonce
+    let n = 0;
+    document.querySelector('[data-pull-refresh]').addEventListener('pull-refresh', (e) => {
+      setTimeout(() => {
+        const li = document.createElement('li');
+        li.innerHTML = `Nouvelle annonce n° ${++n}<small>Ajoutée à l'instant</small>`;
+        document.querySelector('.ptr-list').prepend(li);
+        e.detail.done('Liste à jour : 1 nouvelle annonce.');
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

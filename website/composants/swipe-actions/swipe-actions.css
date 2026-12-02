@@ -1,0 +1,61 @@
+/* Actions au glissement — on glisse une ligne vers la gauche pour révéler ses actions.
+   Les mêmes actions restent accessibles sans geste : bouton « Actions » sur chaque ligne. */
+:root {
+  --swa-surface: light-dark(#ffffff, #1f1f1d);
+  --swa-text: light-dark(#1c1b19, #ecebe7);
+  --swa-muted: light-dark(#5f5c56, #a3a09a);
+  --swa-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+  --swa-archive: light-dark(#3b5b85, #4f6f99);
+  --swa-delete: light-dark(#b42318, #c0392b);
+  --swa-focus: light-dark(#2f6fde, #6d9cf0);
+}
+.swa-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--swa-line); }
+.swa-row { position: relative; overflow: hidden; border-bottom: 1px solid var(--swa-line); }
+.swa-actions { position: absolute; inset: 0 0 0 auto; display: flex; visibility: hidden; transition: visibility 0s 260ms; } /* cachées une fois la ligne refermée : pas de liseré coloré au bord */
+.swa-row.is-open .swa-actions, .swa-row.is-dragging .swa-actions { visibility: visible; transition: none; }
+.swa-actions button {
+  width: 88px;
+  border: 0;
+  color: #fff;
+  font: 600 0.875rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.swa-actions [data-action="archive"] { background: var(--swa-archive); }
+.swa-actions [data-action="delete"] { background: var(--swa-delete); }
+.swa-actions button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.swa-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 8px 10px 16px;
+  background: var(--swa-surface);
+  color: var(--swa-text);
+  transform: translateX(var(--swa-x, 0px));
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+  touch-action: pan-y; /* le geste vertical fait défiler la liste, l'horizontal ouvre la ligne */
+  user-select: none;
+}
+.swa-row.is-dragging .swa-content { transition: none; }
+.swa-text { flex: 1; min-width: 0; }
+.swa-text strong { display: block; font-weight: 600; }
+.swa-text span { display: block; color: var(--swa-muted); font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swa-toggle {
+  flex: none;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--swa-muted);
+  cursor: pointer;
+}
+.swa-toggle:hover { color: var(--swa-text); }
+.swa-toggle:focus-visible { outline: 2px solid var(--swa-focus); outline-offset: -2px; }
+.swa-toggle svg { width: 20px; height: 20px; }
+.swa-row.is-removing { transition: opacity 200ms ease-out; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .swa-content, .swa-row.is-removing { transition: none; }
+}

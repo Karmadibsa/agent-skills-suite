@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Mot qui change dans une phrase</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="rotating.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div data-snippet>
+      <h1 class="rot" data-rotate-sentence>Un site simple pour les <span data-rotate="artisans, associations, commerçants, indépendants" data-interval="2200">artisans</span></h1>
+      <button type="button" class="rot-pause" aria-pressed="false">Pause</button>
+    </div>
+  </main>
+  <script src="rotating.js"></script>
+</body>
+</html>

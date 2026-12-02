@@ -38,7 +38,7 @@
     let drag = null;
     handle?.addEventListener('pointerdown', (e) => {
       if (DESKTOP.matches) return;
-      handle.setPointerCapture(e.pointerId);
+      try { handle.setPointerCapture(e.pointerId); } catch { /* pointeur déjà relâché */ }
       drag = { y: e.clientY, t: performance.now(), base: STOPS[stop] * sheet.offsetHeight, moved: 0 };
       sheet.classList.add('is-dragging');
     });

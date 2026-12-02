@@ -246,6 +246,29 @@ window.COMPONENT_CATALOG = [
     }
   },
   {
+    "slug": "rotating-words",
+    "family": "Texte et chiffres",
+    "status": "ready",
+    "name": "Mot qui change dans une phrase",
+    "terms": [
+      "rotating words",
+      "text rotate",
+      "word carousel",
+      "animated headline"
+    ],
+    "what": "Dans une phrase fixe, un mot glisse vers le haut et laisse la place au suivant, en boucle toutes les 2,2 s. La largeur réservée est celle du mot le plus long : la phrase ne saute pas.",
+    "use": "Un titre qui s'adresse à plusieurs publics (3 à 5 mots courts).",
+    "avoid": "Information que l'utilisateur doit lire en entier, plus de 5 mots.",
+    "phone": "Identique ; la rotation s'arrête quand la phrase sort de l'écran.",
+    "reduced": "Aucune rotation : la phrase cite tous les mots (« artisans, associations et commerçants »).",
+    "keyboard": "Bouton pause visible (WCAG 2.2.2). Les lecteurs d'écran lisent une phrase fixe qui cite tous les mots.",
+    "code": {
+      "css": "rotating.css",
+      "js": "rotating.js",
+      "note": "Entourez le mot variable d'un span data-rotate=\"mot1, mot2, mot3\" dans un titre data-rotate-sentence, avec un bouton .rot-pause juste après. data-interval règle le rythme en ms."
+    }
+  },
+  {
     "slug": "sliding-tab-indicator",
     "family": "Transitions",
     "status": "ready",
@@ -351,6 +374,51 @@ window.COMPONENT_CATALOG = [
       "css": "deck.css",
       "js": "deck.js",
       "note": "Écoutez l'événement deck:choice sur [data-swipe-deck] pour enregistrer le choix. Les boutons et les flèches du clavier donnent le même résultat que le geste."
+    }
+  },
+  {
+    "slug": "swipe-actions",
+    "family": "Pensés pour le doigt",
+    "status": "ready",
+    "name": "Actions au glissement",
+    "terms": [
+      "swipe actions",
+      "swipe to delete",
+      "swipe row",
+      "leading and trailing swipe actions"
+    ],
+    "what": "On glisse une ligne de liste vers la gauche pour révéler ses actions (archiver, supprimer). Relâchée après la moitié, elle reste ouverte ; une seule ligne ouverte à la fois.",
+    "use": "Listes de messages, tâches ou fichiers avec deux actions fréquentes.",
+    "avoid": "Seul moyen d'accéder à une action, actions destructrices sans annulation possible.",
+    "phone": "Format natif ; le geste vertical continue de faire défiler la liste.",
+    "reduced": "La ligne s'ouvre et se ferme sans glisser.",
+    "keyboard": "Bouton « Actions » sur chaque ligne (aria-expanded), focus sur la première action, Échap referme. Actions fermées inertes.",
+    "code": {
+      "css": "swipe-actions.css",
+      "js": "swipe-actions.js",
+      "note": "Chaque .swa-row contient .swa-actions puis .swa-content avec son bouton .swa-toggle. Écoutez l'événement swipe-action sur la liste pour exécuter l'action ; prévoyez une annulation pour la suppression."
+    }
+  },
+  {
+    "slug": "pull-to-refresh",
+    "family": "Pensés pour le doigt",
+    "status": "ready",
+    "name": "Tirer pour actualiser",
+    "terms": [
+      "pull to refresh",
+      "pull-down refresh",
+      "elastic overscroll"
+    ],
+    "what": "Tout en haut d'une liste qui défile, on tire vers le bas : la liste descend avec de la résistance, une flèche tourne, et au-delà de 70 px la liste se recharge.",
+    "use": "Fils d'actualité, boîtes de réception, listes qui changent souvent.",
+    "avoid": "Page entière (le navigateur a déjà son propre geste), contenu qui ne change pas.",
+    "phone": "Format natif, dans une zone qui défile. Sur ordinateur : bouton « Actualiser ».",
+    "reduced": "Pas de glissement ni de rotation : la liste se recharge, l'état est annoncé en texte.",
+    "keyboard": "Bouton « Actualiser » visible, état annoncé par une zone role=status.",
+    "code": {
+      "css": "pull.css",
+      "js": "pull.js",
+      "note": "Écoutez l'événement pull-refresh sur [data-pull-refresh], chargez vos données, puis appelez event.detail.done() (avec un message facultatif). Un délai de sécurité de 10 s libère le composant si rien ne répond."
     }
   },
   {
