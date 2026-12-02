@@ -138,6 +138,20 @@ cp -r agent-skills-suite/skills/* mon-projet/.claude/skills/
 
 Télécharger un dossier de skill et garder `SKILL.md` avec son dossier `references/`. Créer une archive ZIP si l'outil l'exige.
 
+### Vérifier l'installation
+
+Un skill copié sans son dossier `references/` se charge, mais travaille à moitié. Après l'installation, compter les skills et leurs fiches (adapter le dossier à l'outil) :
+
+```bash
+for s in .claude/skills/*/SKILL.md; do echo "$(dirname "$s") : $(ls "$(dirname "$s")"/references/*.md 2>/dev/null | wc -l) fiche(s)"; done
+```
+
+```powershell
+Get-ChildItem .claude/skills -Directory | ForEach-Object { "{0} : {1} fiche(s)" -f $_.Name, (Get-ChildItem "$($_.FullName)/references/*.md" -ErrorAction SilentlyContinue).Count }
+```
+
+Chaque skill doit apparaître avec au moins une fiche. Pour un contrôle complet (fiches citées mais absentes, skill recommandé mais non installé), demander à l'assistant : « Utilise le skill start-here et vérifie l'installation. »
+
 ## Exemples de prompts
 
 - « Utilise le skill start-here. »

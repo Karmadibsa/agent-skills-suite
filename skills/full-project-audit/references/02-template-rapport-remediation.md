@@ -16,6 +16,18 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 - **Points forts :** [2 à 3 constats factuels]
 - **Priorités (`P0` / `P1`) :** [résumé court des blocages majeurs]
 - **Comptage :** `P0 : X` · `P1 : Y` · `P2 : Z` · `P3 : W`
+- **Fiches lues :** [references/00-…, references/01-…]
+## 1 bis. Couverture (obligatoire)
+Une ligne par contrôle du profil appliqué (noyau compris), même sans constat. Bloc G dès qu'il y a une navigation.
+| Contrôle | Statut | Preuve ou raison | Constats liés |
+| :--- | :--- | :--- | :--- |
+| `CHK-GOV-01` | Exécuté | `npm start` : serveur lancé sur le port 3000 | — |
+| `CHK-SEC-01` | Lu dans le code | `git grep -nE "api[_-]?key|secret"` : 0 résultat ; `.env` absent de l'historique | — |
+| `CHK-SEC-03` | Lu dans le code | `src/api/auth.ts:42` | `AUD-01` |
+| `CHK-QA-01` | Non fait | Aucune suite de tests dans le dépôt | `AUD-05` |
+| `CHK-UX-04` | Non fait | Pas de navigateur disponible ; à jouer à 375 px | — |
+Statuts : Exécuté (sortie de commande, valeur mesurée), Lu dans le code (`fichier:ligne`), Simulé, Non fait (raison).
+- **Reste à faire :** [chaque ligne Non fait ou Simulé, et ce qu'il faut pour la passer]
 ## 2. Constats
 | ID | Domaine | Gravité | Preuve | Localisation | Constat |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -46,6 +58,7 @@ Règles strictes :
 2. Sépare clairement ce que tu as réellement exécuté, ce que tu as lu dans le code (avec fichier:ligne), et ce qui reste non vérifié.
 3. N'invente aucun score CVSS ni résultat de test non lancé.
 4. Vérifie la sécurité, la cohérence du README.md, l'accessibilité/UX, les données et le principe KISS, puis termine par une Perspective Table Rase (avec comparaison coûts/risques) et un plan de remédiation par lots.
+5. Remplis la table « Couverture » : une ligne par contrôle CHK du profil appliqué, avec son statut (Exécuté, Lu dans le code, Simulé, Non fait) et sa preuve ou sa raison. Si une ligne manque, déclare l'audit « partiel ».
 ```
 
 ## 3. Règles pour les lots visuels (Retour terrain LunAndRun, novembre 2026)
