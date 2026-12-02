@@ -49,7 +49,13 @@ Conventions de code :
 
 ## 4. Recette obligatoire
 
-Chaque ligne est jouée, puis notée dans le compte rendu avec son statut : **Exécuté** (fait pour de vrai, avec la preuve : capture, sortie de commande, valeur mesurée), **Simulé** (par exemple des gestes tactiles envoyés par script) ou **Non fait** (avec la raison). Un composant n'est `ready` que si aucune ligne n'est « Non fait » ; les lignes « Simulé » sont signalées à l'utilisateur.
+Chaque ligne est jouée, puis notée dans le compte rendu avec un statut du bloc commun (section « Statut de chaque vérification » du `SKILL.md`) : **Exécuté** (avec la preuve : capture, sortie de commande, valeur mesurée), **Lu dans le code** (avec `fichier:ligne`), **Simulé** (par exemple des gestes tactiles envoyés par script) ou **Non fait** (avec la raison).
+
+Règles propres à la bibliothèque :
+
+- Les lignes 3 à 10 sont des comportements : « Lu dans le code » ne suffit pas pour elles, il faut au moins « Simulé ».
+- Un composant n'est `ready` que si aucune ligne n'est « Non fait ». Les lignes « Simulé » sont listées dans « Reste à faire » et signalées à l'utilisateur.
+- La ligne 7 (doigt) reste « Simulé » tant qu'elle n'a pas été jouée sur un vrai écran tactile : le dire, sans bloquer le passage en `ready`.
 
 | # | Test | Comment |
 | --- | --- | --- |
