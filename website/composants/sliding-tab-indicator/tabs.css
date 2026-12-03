@@ -6,6 +6,9 @@
   --tabs-line: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
   --tabs-accent: light-dark(#2f6fde, #6d9cf0);
 }
+/* Dans une grille ou un flex, un élément prend par défaut la largeur de son contenu (min-width: auto) :
+   sans cette ligne, une rangée d'onglets plus large que l'écran élargit toute la page au lieu de défiler. */
+[data-tabs] { min-width: 0; max-width: 100%; }
 .tabs-list {
   position: relative;
   display: flex;

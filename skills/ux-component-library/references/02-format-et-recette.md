@@ -53,6 +53,7 @@ Conventions de code :
 Pièges rencontrés en recette (à vérifier sur chaque composant) :
 
 - **`hidden` annulé par `display`** : un élément masqué avec l'attribut `hidden` reste visible si sa classe lui donne `display: grid` ou `flex`. Ajouter `.classe[hidden] { display: none; }`.
+- **Rangée défilante qui élargit la page** : dans une grille ou un flex, un élément prend la largeur de son contenu (`min-width: auto`). Une barre d'onglets ou un carrousel à `overflow-x: auto` doit avoir `min-width: 0` sur son conteneur, sinon il pousse toute la page. Tester aussi à 320 px : les polices de Linux sont plus larges que celles de Windows, la CI le voit avant vous.
 - **`setPointerCapture` qui lève une erreur** quand le pointeur est déjà relâché : toujours l'entourer d'un `try { … } catch {}`.
 - **Geste vertical annulé par le navigateur** : pour « tirer vers le bas » dans une zone qui défile, les événements `pointer` reçoivent `pointercancel` dès que le navigateur décide de faire défiler. Utiliser `touchstart` / `touchmove` (avec `{ passive: false }` et `preventDefault()` seulement pendant le geste) et `overscroll-behavior: contain`.
 - **Gestes horizontaux** : `touch-action: pan-y` sur l'élément glissable, et décider une seule fois, après 8 px, si le geste est horizontal (pour nous) ou vertical (défilement de la page).
