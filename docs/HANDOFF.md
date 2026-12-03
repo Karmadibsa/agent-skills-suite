@@ -8,7 +8,7 @@ Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (
 - **Branches** : on travaille sur `dev`, puis on avance `main` en avance rapide (`git merge --ff-only dev`) et on pousse les deux, **seulement quand le propriétaire le demande**. Dernier état poussé : `main` = `dev` = `d04ba8f`.
 - **19 skills**, 73 fichiers de référence (dont 4 copies synchronisées du registre 00B et un index généré), environ 110 000 mots.
 - **Installation locale** : les 19 skills sont copiés dans `~/.claude/skills/` et identiques au dépôt (mis à jour le 3 décembre 2026) (le skill `find-skills` du propriétaire y est aussi, ne pas y toucher). Codex n'a pas la suite.
-- **Site** : `website/` (statique), identité « éditoriale claire ». Domaine `agent-skills-suite.am-creative.fr` sur Netlify, **pas relié au dépôt** : le site en ligne montre une ancienne version (commit `0b4b293`). À relier côté Netlify par le propriétaire (voir section 6).
+- **Site** : `website/` (statique), identité « éditoriale claire ». Domaine `agent-skills-suite.am-creative.fr` sur Netlify. Le propriétaire a relié Netlify au dépôt le 3 décembre 2026, mais le site en ligne servait encore une ancienne version (« Seize skills ») : vérifier la branche publiée (`main`), l'absence de verrou de publication et le journal du dernier déploiement (voir section 6). Mentions légales : `website/mentions-legales.html` (éditeur particulier non professionnel, hébergeur Netlify).
 - **Bibliothèque de composants** : `website/composants/` (page « Bibliothèque », hors menu et `noindex`), 20 composants prêts avec démo, code, prompt, lot de prompts et copie « Tout en un fichier ». Source unique : `catalog.js` (JSON strict), vérifié par `scripts/check_components.py`. En attente de la validation visuelle du propriétaire avant d'ajouter la page au menu.
 - **Module « Bug ou idée ? »** : `website/feedback/` sur l'accueil et la bibliothèque, actif seulement en local ou avec `?retours=1`. Les retours s'exportent en ZIP depuis « Mes retours ».
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
@@ -86,7 +86,7 @@ Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (
 
 | Priorité | Tâche | Détail |
 | --- | --- | --- |
-| Haute | Relier Netlify au dépôt (propriétaire) | Netlify > Site configuration > Build & deploy > Link repository > `Karmadibsa/agent-skills-suite`, branche `main`, publish `website`. Vérifier qu'aucun déploiement n'est verrouillé |
+| Haute | Faire publier `main` par Netlify (propriétaire) | Dépôt relié, mais le site en ligne restait ancien le 3 décembre 2026. Netlify > Deploys : branche de production `main`, publication non verrouillée (« Stop auto publishing » désactivé), dernier déploiement réussi ; publish `website` (déjà dans `netlify.toml`) |
 | Haute | Valider la bibliothèque (propriétaire) | Parcourir les 20 démos en local (`start.bat`, puis `/composants/`), envoyer l'archive de « Mes retours ». Ensuite : ajouter la page au menu, retirer `noindex` |
 | Haute | Attendre le rapport ChatGPT corrigé | Prompt dans `docs/audit/prompt-veille-skills-correction.md`. Revérifier chaque citation et chiffre avant d'intégrer |
 | Haute | Combler les vrais manques | Fiche SEO et fiche TDD dans `qa-perf-observability`, méthode de débogage dans `maintenance-incident` |
