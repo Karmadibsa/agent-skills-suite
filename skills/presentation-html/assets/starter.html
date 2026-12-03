@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Présentation — modèle</title>
 <!--
-  Moteur de présentation (skill presentation-html v1.2). Un seul fichier, aucune dépendance, fonctionne hors ligne.
+  Moteur de présentation (skill presentation-html v1.3). Un seul fichier, aucune dépendance, fonctionne hors ligne.
 
   CE FICHIER EST UN MOTEUR, PAS UN THÈME. Le bloc « THÈME » ci-dessous est volontairement neutre et provisoire :
   le remplacer intégralement après le brief de direction artistique (fiche 01 §1), puis retirer data-theme="a-remplacer".
@@ -22,18 +22,24 @@
   Notes :   un <p> par étape du script ; data-beat="n" sur le <p> pour l'aligner sur l'étape n ; <code class="copy"> = bouton Copier
   Chiffres : data-count="1234" (compteur) · barres : .hbars > .row > .lab + .track > i.b style="--v:62" + .val
              ligne ou axe qui se trace : path.draw pathLength="1"
-  Morphing : même style="view-transition-name: x" sur un OBJET (visuel, chiffre, nœud) de deux diapos consécutives
-             du même bloc. Changement de bloc = coupe franche automatique.
+  Morphing : même data-morph="x" sur un OBJET (visuel, chiffre, nœud) de deux diapos consécutives du même bloc :
+             l'objet glisse de sa place à la nouvelle (FLIP). Ancienne écriture style="view-transition-name: x" acceptée.
+  Provisoire : <span class="fictif" data-slot="ca-2025">1,2 M€</span> = valeur à confirmer (pointillés + note automatique ;
+             deckAudit() liste les slots pour la fiche « données à compléter »).
   Recette : deckAudit() dans la console, ou ouvrir le fichier avec ?audit=1 (fiche 03)
 
-  STYLE (fiche 04) : <html data-motion="sobre"> par défaut ; data-motion="expressif" active la couche motion design :
+  REGISTRE (fiche 04) : <html data-motion="sobre"> (par défaut), "editorial" (motion maîtrisé, ex-« expressif ») ou
+    "spectaculaire". En editorial et spectaculaire, la couche motion design est active :
     data-split     titre dont les mots montent dans un masque (au chargement de la diapo, ou à son étape data-beat)
     data-mask      révélation par masque : data-mask="" (gauche vers droite), "up" (bas vers haut), "circle" (depuis le centre)
     data-depth="0.8"  entrée en profondeur : plus la valeur est grande, plus l'élément vient de loin
     style="--d: 200ms"  retard d'un effet, pour chorégraphier une diapo
     data-ambient   mouvement d'ambiance lent (animation définie dans le thème), seulement sur une diapo data-bare
-    Changement de bloc : balayage de chapitre au lieu de la coupe franche (data-transition="cut" garde la coupe)
-  Aucun de ces attributs n'a d'effet en mode sobre ; avec le mouvement réduit, tout s'affiche dans l'état final.
+    Changement de bloc : la diapo sortante s'estompe et recule au-dessus de la nouvelle (pas de balayage) ;
+    data-transition="cut" garde une coupe franche.
+  Aucun de ces attributs n'a d'effet en registre sobre ; avec le mouvement réduit, tout s'affiche dans l'état final.
+  Script en équipe : mode présentateur (P) > « Modifier ce script » ; « Copier mes retours » rassemble les diapos modifiées
+    (avant / après / questions) avec un prompt prêt pour l'IA (fiche 02).
 -->
 <style>
 /* ===== THÈME — provisoire et neutre, à remplacer intégralement après le brief DA ===== */
@@ -65,9 +71,9 @@ body.idle, body.idle * { cursor: none !important; }
 .notes { display: none !important; }
 
 /* Typographie de scène (projecteur : corps ≥ 28 px, légendes ≥ 24 px) */
-.slide h1 { font: 650 96px/1.04 var(--display); letter-spacing: -0.025em; margin: 0; max-width: 16ch; }
-.slide h2 { font: 650 60px/1.1 var(--display); letter-spacing: -0.015em; margin: 0 0 56px; max-width: 30ch; }
-.slide p, .slide li { font-size: 32px; line-height: 1.45; color: var(--ink-2); margin: 0; }
+:where(.slide) h1 { font: 650 96px/1.04 var(--display); letter-spacing: -0.025em; margin: 0; max-width: 16ch; }
+:where(.slide) h2 { font: 650 60px/1.1 var(--display); letter-spacing: -0.015em; margin: 0 0 56px; max-width: 30ch; }
+:where(.slide) :where(p, li) { font-size: 32px; line-height: 1.45; color: var(--ink-2); margin: 0; }
 .slide .src { font-size: 24px; color: var(--ink-3); margin-top: auto; }
 .accent { color: var(--accent); }
 
@@ -75,6 +81,7 @@ body.idle, body.idle * { cursor: none !important; }
 .split { display: grid; grid-template-columns: 7fr 6fr; gap: 96px; flex: 1; align-items: center; }
 .slide.bleed { padding: 0; }
 .slide.center { justify-content: center; align-items: center; text-align: center; }
+.slide.middle > :first-child { margin-top: auto !important; } /* grand chiffre : l'espace libre se partage au-dessus et sous le contenu (la source garde sa marge automatique) */
 .ph { display: flex; align-items: center; justify-content: center; background: var(--ph); color: var(--ink-2); font-size: 28px; text-align: center; padding: 40px; }
 .cover-shot { align-self: stretch; margin: -96px -120px -128px 0; }
 .full { position: absolute; inset: 0; margin: 0; }
@@ -134,30 +141,27 @@ path.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashof
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 [data-split] .w > span { display: inline-block; }
-html[data-motion="expressif"] .slide.active [data-split][data-r] { animation: none; }
-html[data-motion="expressif"] .slide.active [data-split]:not([data-beat]) .w > span,
-html[data-motion="expressif"] .slide.active [data-split][data-beat].on .w > span { animation: word-up 900ms var(--expo) both; animation-delay: calc(var(--d, 0ms) + var(--wi, 0) * 45ms); }
+html:is([data-motion="editorial"], [data-motion="expressif"], [data-motion="spectaculaire"]) .slide.active [data-split][data-r] { animation: none; }
+html:is([data-motion="editorial"], [data-motion="expressif"], [data-motion="spectaculaire"]) .slide.active [data-split]:not([data-beat]) .w > span,
+html:is([data-motion="editorial"], [data-motion="expressif"], [data-motion="spectaculaire"]) .slide.active [data-split][data-beat].on .w > span { animation: word-up 900ms var(--expo) both; animation-delay: calc(var(--d, 0ms) + var(--wi, 0) * 45ms); }
 @keyframes word-up { from { transform: translateY(110%); } }
 [data-mask="up"] { --mask-kf: mask-up; } [data-mask="circle"] { --mask-kf: mask-circle; }
-html[data-motion="expressif"] .slide.active [data-mask]:not([data-beat]),
-html[data-motion="expressif"] .slide.active [data-mask][data-beat].on { animation: var(--mask-kf, mask-left) 1000ms var(--expo) both; animation-delay: var(--d, 0ms); }
+html:is([data-motion="editorial"], [data-motion="expressif"], [data-motion="spectaculaire"]) .slide.active [data-mask]:not([data-beat]),
+html:is([data-motion="editorial"], [data-motion="expressif"], [data-motion="spectaculaire"]) .slide.active [data-mask][data-beat].on { animation: var(--mask-kf, mask-left) 1000ms var(--expo) both; animation-delay: var(--d, 0ms); }
 @keyframes mask-left { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes mask-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes mask-circle { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
-html[data-motion="expressif"] .slide.active [data-depth]:not([data-beat]),
-html[data-motion="expressif"] .slide.active [data-depth][data-beat].on { animation: depth-in 1400ms var(--expo) both; animation-delay: var(--d, 0ms); }
+html:is([data-motion="editorial"], [data-motion="expressif"], [data-motion="spectaculaire"]) .slide.active [data-depth]:not([data-beat]),
+html:is([data-motion="editorial"], [data-motion="expressif"], [data-motion="spectaculaire"]) .slide.active [data-depth][data-beat].on { animation: depth-in 1400ms var(--expo) both; animation-delay: var(--d, 0ms); }
 @keyframes depth-in { from { opacity: 0; transform: translate3d(calc(var(--depth, 0.5) * 160px), 0, 0) scale(calc(1 + var(--depth, 0.5) * 0.06)); } }
-html:not([data-motion="expressif"]) [data-ambient] { animation: none !important; }
-/* Balayage de chapitre : la nouvelle diapo se découvre de droite à gauche */
-html[data-vt="chapter"]::view-transition-old(root) { animation: none; }
-html[data-vt="chapter"]::view-transition-new(root) { animation: chapter-wipe 800ms var(--swing) both; }
-@keyframes chapter-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+html:not([data-motion="editorial"], [data-motion="expressif"], [data-motion="spectaculaire"]) [data-ambient] { animation: none !important; }
+/* Transition entre diapos : la sortante reste au-dessus et s'estompe (le fond de scène est toujours là : aucun flash noir) */
+.slide.leaving { display: flex; z-index: 2; pointer-events: none; }
+/* Valeurs provisoires : pointillés lisibles au projecteur, note ajoutée automatiquement en pied de diapo */
+.fictif { text-decoration: underline dotted 3px; text-underline-offset: 0.18em; }
+.slide .fictif-note { font-size: 24px; color: var(--ink-3); }
 .thumb .mini [data-split] .w > span, .thumb .mini [data-mask], .thumb .mini [data-depth], .thumb .mini [data-ambient] { animation: none !important; }
 
-/* Transitions : morphing des objets nommés à l'intérieur d'un bloc (la coupe franche entre blocs est gérée par le script) */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
-::view-transition-group(*) { animation-duration: 640ms; animation-timing-function: var(--morph); }
-::view-transition-group(root) { animation-duration: 240ms; }
 
 /* Pied de page : repère des blocs (cliquable), discret */
 .foot { position: absolute; left: 120px; right: 120px; bottom: 40px; display: flex; align-items: baseline; gap: 36px; font: 500 24px/1 var(--font); z-index: 5; }
@@ -171,10 +175,11 @@ html[data-vt="chapter"]::view-transition-new(root) { animation: chapter-wipe 800
 /* Écran noir, sommaire */
 .black { position: fixed; inset: 0; background: #000; z-index: 40; display: none; }
 body.blackout .black { display: block; }
-.toc { position: fixed; inset: 0; z-index: 30; background: rgb(8 10 14 / 0.96); display: none; padding: 32px 40px; overflow: auto; }
+.toc { position: fixed; inset: 0; z-index: 30; background: #080A0E; display: none; padding: 32px 40px; overflow: auto; }
 body.toc-open .toc { display: block; }
 .toc h3 { margin: 0 0 20px; font: 600 22px var(--font); color: var(--ui-ink-2); }
 .toc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+button.thumb { display: block; width: 100%; padding: 0; font: inherit; text-align: left; }
 .thumb { position: relative; aspect-ratio: 16 / 9; border: 2px solid var(--ui-line); border-radius: 8px; overflow: hidden; cursor: pointer; background: var(--bg); }
 .thumb.on { border-color: var(--ui-accent); }
 .thumb .mini { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none; background: var(--bg); }
@@ -206,6 +211,14 @@ body.pres .deck { right: 44%; }
 .copy-btn { margin-left: 6px; font: 600 12px var(--font); padding: 2px 8px; border-radius: 5px; border: 1px solid var(--ui-line); background: #1F2630; color: var(--ui-ink); cursor: pointer; }
 .p-next { margin-top: 18px; display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; color: var(--ui-ink-2); }
 .p-next .thumb { cursor: default; }
+.p-edit { display: grid; gap: 10px; margin: 0 0 16px; padding: 12px; border: 1px solid var(--ui-line); border-radius: 10px; background: var(--ui-bg-2); }
+.p-edit label { display: grid; gap: 4px; font-size: 14px; color: var(--ui-ink-2); }
+.p-edit input, .p-edit textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--ui-line); border-radius: 8px; background: var(--ui-bg); color: var(--ui-ink); font: 16px/1.5 var(--font); }
+.p-edit textarea { min-height: 120px; resize: vertical; }
+.p-edit .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.p-badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #3A2E0E; color: var(--ui-accent); font: 600 12px var(--ui-mono); }
+.p-retours { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; padding: 0 0 12px; border-bottom: 1px solid var(--ui-line); color: var(--ui-ink-2); font-size: 14px; }
+.p-retours input { width: 140px; padding: 6px 8px; border: 1px solid var(--ui-line); border-radius: 8px; background: var(--ui-bg); color: var(--ui-ink); font: inherit; }
 .p-qa details { background: var(--ui-bg-2); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
 .p-qa summary { font-weight: 600; cursor: pointer; }
 .p-qa p { color: var(--ui-ink-2); margin: 8px 0 0; line-height: 1.5; }
@@ -251,7 +264,7 @@ body.regie .p-next { display: none; }
           <h1 data-r data-split style="--i:1">Relancer les bénévoles sans y penser.</h1>
           <p data-r style="--i:2; margin-top: 48px;">Julie, Mathis, Kenza, Robin</p>
         </div>
-        <figure class="cover-shot ph" style="view-transition-name: produit">Capture réelle du produit<br>(image embarquée en base64)</figure>
+        <figure class="cover-shot ph" data-morph="produit">Capture réelle du produit<br>(image embarquée en base64)</figure>
       </div>
       <aside class="notes">
         <p>Bonjour, nous sommes l'équipe… Le problème qu'on résout tient en une phrase : les associations perdent des heures à relancer leurs bénévoles.</p>
@@ -261,7 +274,7 @@ body.regie .p-next { display: none; }
 
     <!-- 02 · Respiration « plein cadre » : la capture de la couverture s'agrandit (morphing). -->
     <section class="slide bleed" data-bare data-block="Pitch" data-speaker="Julie" data-title="Le planning aujourd'hui">
-      <figure class="full" style="view-transition-name: produit">
+      <figure class="full" data-morph="produit">
         <div class="ph">Capture plein cadre du planning d'une association testeuse</div>
         <figcaption>Un planning d'association testeuse, novembre 2026 [exemple]</figcaption>
       </figure>
@@ -271,8 +284,8 @@ body.regie .p-next { display: none; }
     </section>
 
     <!-- 03 · Respiration « grand chiffre seul ». Le chiffre "chiffre" morphe vers la barre de la diapo 04. -->
-    <section class="slide" data-block="Pitch" data-speaker="Mathis" data-title="Le constat">
-      <p class="big"><span style="view-transition-name: chiffre">3 h</span></p>
+    <section class="slide middle" data-block="Pitch" data-speaker="Mathis" data-title="Le constat">
+      <p class="big"><span data-morph="chiffre">3 h</span></p>
       <p class="lead">par semaine : le temps qu'une association passe à relancer ses bénévoles.</p>
       <p class="src">Médiane, entretiens auprès de 12 associations, novembre 2026 [exemple]</p>
       <aside class="notes">
@@ -284,7 +297,7 @@ body.regie .p-next { display: none; }
     <section class="slide" data-block="Pitch" data-speaker="Mathis" data-title="Comparaison">
       <h2>Relancer coûte deux fois plus que planifier et écrire réunis.</h2>
       <div class="hbars" role="img" aria-label="Heures par semaine : relances 3 h, messages 1 h, planning 0,5 h">
-        <div class="row"><span class="lab">Relances</span><span class="track"><i class="b hl" style="--v:80"></i><span class="val" style="view-transition-name: chiffre">3 h</span></span></div>
+        <div class="row"><span class="lab">Relances</span><span class="track"><i class="b hl" style="--v:80"></i><span class="val" data-morph="chiffre">3 h</span></span></div>
         <div class="row" data-beat="1"><span class="lab">Messages</span><span class="track"><i class="b" style="--v:26.7"></i><span class="val">1 h</span></span></div>
         <div class="row" data-beat="1"><span class="lab">Planning</span><span class="track"><i class="b" style="--v:13.3"></i><span class="val">0,5 h</span></span></div>
       </div>
@@ -405,9 +418,20 @@ const ICON = {
   pause: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>',
   reset: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
-const DECK = { id: 'deck-modele', blocks: { 'Pitch': 5, 'Conception': 7, 'Démo': 5, 'Défense': 8 }, wordsPerMinute: 135 };
+const DECK = {
+  id: 'deck-modele', title: 'Présentation modèle',
+  blocks: { 'Pitch': 5, 'Conception': 7, 'Démo': 5, 'Défense': 8 }, wordsPerMinute: 135,
+  /* Liste noire du public (fiche 00 §2.1) : cherchée dans les diapos, les notes et les questions anticipées */
+  forbidden: []
+};
 /* Seuils de la recette automatique (fiche 03) */
-const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captionMin: 24, accentTitlesMax: 3, sameLayoutRun: 3 };
+const AUDIT = {
+  wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captionMin: 24, accentTitlesMax: 3, sameLayoutRun: 3,
+  /* Libellés à 24 px légitimes (sources, légendes, en-têtes de tableau, graduations, dates) */
+  captionSelectors: '.src, figcaption, th, .tick, .axis-label, .lab, [data-caption]',
+  /* Diapo de contenu dont tout tient dans le haut : au-delà, alerte « blanc mort » */
+  fillMin: 0.6
+};
 
 (function () {
   'use strict';
@@ -421,7 +445,8 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
   let i = 0, b = 0, syncing = false, scaleNow = 1;
 
   /* --- Couche motion design (fiche 04) --- */
-  const MOTION = document.documentElement.dataset.motion === 'expressif';
+  const MODE = document.documentElement.dataset.motion || 'sobre';
+  const MOTION = ['editorial', 'expressif', 'spectaculaire'].includes(MODE);
   if (MOTION) {
     /* Les mots sont découpés pour l'animation ; le texte complet reste lu une fois (span .sr) et compté par la recette */
     $$('.stage [data-split]').forEach(el => {
@@ -430,6 +455,25 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
     });
     $$('.stage [data-depth]').forEach(el => el.style.setProperty('--depth', el.dataset.depth || 0.5));
   }
+
+  /* --- Valeurs provisoires : une note en pied de chaque diapo qui en contient --- */
+  slides.forEach(s => {
+    if (!$('.fictif', s) || $('.fictif-note', s)) return;
+    const n = document.createElement('p');
+    n.className = 'src fictif-note';
+    n.textContent = 'Valeurs soulignées en pointillés : provisoires, à confirmer.';
+    s.insertBefore(n, $('.notes', s));
+  });
+
+  /* --- Script modifié par l'équipe (fiche 02) : stocké dans ce navigateur, jamais envoyé --- */
+  const EDIT_KEY = 'deck-edits:' + DECK.id;
+  const loadEdits = () => { try { return JSON.parse(localStorage.getItem(EDIT_KEY)) || { author: '', slides: {} }; } catch (e) { return { author: '', slides: {} }; } };
+  let edits = loadEdits();
+  const saveEdits = () => { try { localStorage.setItem(EDIT_KEY, JSON.stringify(edits)); } catch (e) { /* stockage plein ou indisponible */ } };
+  const notesText = (s) => $$('.notes p', s).map(p => p.textContent.trim()).join('\n\n');
+  const speakerOf = (k) => (edits.slides[k] && edits.slides[k].speaker) || slides[k].dataset.speaker || '';
+  const scriptOf = (k) => (edits.slides[k] && edits.slides[k].text != null) ? edits.slides[k].text : notesText(slides[k]);
+  const isEdited = (k) => { const e = edits.slides[k]; return !!e && (e.text !== notesText(slides[k]) || (e.speaker || '') !== (slides[k].dataset.speaker || '') || !!(e.questions || '').trim()); };
 
   const live = (e) => !e.closest('.notes');
   const beatEls = (s) => $$('[data-beat]', s).filter(live);
@@ -497,42 +541,86 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
     renderScript();
   }
 
-  /* L'état change tout de suite ; la transition animée ne fait que l'affichage.
-     Même bloc = fondu court + morphing des objets nommés. Changement de bloc (ou data-transition="cut") = coupe franche. */
-  let vt = null;
+  /* L'état change tout de suite ; la transition ne fait que l'affichage (Web Animations, sans View Transitions :
+     pas de flash noir, pas de dépendance au navigateur de la salle).
+     - Même bloc : la sortante s'estompe (220 ms) au-dessus de la nouvelle ; les objets data-morph glissent (FLIP, 640 ms).
+     - Changement de bloc, registre sobre ou data-transition="cut" : coupe franche.
+     - Changement de bloc, registres editorial et spectaculaire : la sortante s'estompe et recule (420 ms), la nouvelle
+       est déjà en place dessous et joue ses entrées. Aucun balayage. */
+  let anims = [], hidden = [];
+  const morphKeys = (s) => {
+    const m = {};
+    $$('[data-morph], [style*="view-transition-name"]', s).forEach(e => { const k = e.dataset.morph || e.style.viewTransitionName; if (k && k !== 'none') m[k] = e; });
+    return m;
+  };
+  function settle() {
+    anims.forEach(a => { try { a.finish(); } catch (e) { /* déjà terminée */ } });
+    anims = [];
+    hidden.forEach(e => { e.style.visibility = ''; }); hidden = [];
+    slides.forEach(s => s.classList.remove('leaving'));
+  }
   function go(ni, nb, fromRemote) {
     ni = Math.max(0, Math.min(slides.length - 1, ni));
     nb = Math.max(0, Math.min(beatsOf(slides[ni]), nb || 0));
     const from = slides[i], to = slides[ni];
     const slideChanged = ni !== i;
-    const cut = slideChanged && (to.dataset.block !== from.dataset.block || to.dataset.transition === 'cut');
-    /* Mode expressif : un changement de bloc devient un balayage de chapitre, sauf data-transition="cut" */
-    const chapter = cut && MOTION && to.dataset.transition !== 'cut';
+    const newBlock = slideChanged && to.dataset.block !== from.dataset.block;
+    const hardCut = to.dataset.transition === 'cut' || (newBlock && !MOTION);
+    settle();
+    const before = {};
+    if (slideChanged && !newBlock && !hardCut) Object.entries(morphKeys(from)).forEach(([k, e]) => { before[k] = { el: e, r: e.getBoundingClientRect() }; });
     i = ni; b = nb;
     history.replaceState(null, '', location.search + '#' + (i + 1) + (b ? '.' + b : ''));
     if (!fromRemote) broadcast();
-    if (vt) { try { vt.skipTransition(); } catch (e) { /* déjà terminée */ } vt = null; }
-    if (slideChanged && (!cut || chapter) && document.startViewTransition && !reduced && !isRegie) {
-      if (chapter) document.documentElement.dataset.vt = 'chapter';
-      const t = vt = document.startViewTransition(render);
-      /* Une transition sautée (flèche pressée vite) ou abandonnée rejette ces promesses : c'est normal, pas une erreur. */
-      t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {});
-      t.finished.catch(() => {}).then(() => { if (vt === t) vt = null; if (!vt) document.documentElement.removeAttribute('data-vt'); });
-    } else render();
+    render();
+    if (!slideChanged || hardCut || reduced || isRegie || !from.animate) return;
+    from.classList.add('leaving');
+    const out = from.animate(newBlock
+      ? [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.965)' }]
+      : [{ opacity: 1 }, { opacity: 0 }],
+      { duration: newBlock ? 420 : 220, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
+    out.onfinish = () => { from.classList.remove('leaving'); try { out.cancel(); } catch (e) { /* ignorée */ } };
+    anims.push(out);
+    Object.entries(morphKeys(to)).forEach(([k, e]) => {
+      const a = before[k]; if (!a) return;
+      const r1 = e.getBoundingClientRect(); if (!r1.width || !a.r.width) return;
+      a.el.style.visibility = 'hidden'; hidden.push(a.el); /* une seule copie visible pendant le glissement */
+      const dx = (a.r.left - r1.left) / scaleNow, dy = (a.r.top - r1.top) / scaleNow;
+      anims.push(e.animate([
+        { transformOrigin: '0 0', transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + (a.r.width / r1.width) + ', ' + (a.r.height / r1.height) + ')' },
+        { transformOrigin: '0 0', transform: 'none' }
+      ], { duration: 640, easing: 'cubic-bezier(0.32, 0.72, 0, 1)' }));
+    });
   }
   const next = () => (b < beatsOf(slides[i]) ? go(i, b + 1) : go(i + 1, 0));
   const prev = () => (b > 0 ? go(i, b - 1) : (i > 0 ? go(i - 1, beatsOf(slides[i - 1])) : null));
 
   /* --- Sommaire et vignettes --- */
-  function thumb(k) {
-    const t = document.createElement('div');
+  /* Une vignette est une image de la diapo : aucun id en double, aucun contrôle actif, rien de lu par les lecteurs d'écran */
+  function thumb(k, clickable) {
+    const t = document.createElement(clickable ? 'button' : 'div');
     t.className = 'thumb';
+    if (clickable) { t.type = 'button'; t.setAttribute('aria-label', 'Aller à la diapo ' + label(k) + ' : ' + (slides[k].dataset.title || '')); }
     const mini = document.createElement('div');
     mini.className = 'mini';
+    mini.inert = true;
+    mini.setAttribute('aria-hidden', 'true');
     const clone = slides[k].cloneNode(true);
     clone.classList.add('active');
-    $$('[style*="view-transition-name"]', clone).concat([clone]).forEach(e => { e.style.viewTransitionName = 'none'; });
+    clone.classList.remove('leaving');
     $$('.notes', clone).forEach(n => n.remove());
+    [clone, ...$$('*', clone)].forEach(e => {
+      ['id', 'for', 'aria-controls', 'aria-labelledby', 'aria-describedby', 'data-morph'].forEach(a => e.removeAttribute(a));
+      if (e.style && e.style.viewTransitionName) e.style.viewTransitionName = 'none';
+    });
+    $$('a, button, input, select, textarea, [tabindex], [contenteditable]', clone).forEach(e => {
+      const sp = document.createElement('span');
+      sp.className = e.className; sp.setAttribute('style', e.getAttribute('style') || ''); sp.innerHTML = e.innerHTML;
+      e.replaceWith(sp);
+    });
+    /* Un canvas cloné est vide : on y copie l'image de l'original quand c'est possible */
+    const src = $$('canvas', slides[k]);
+    $$('canvas', clone).forEach((c, n) => { try { const img = document.createElement('img'); img.src = src[n].toDataURL(); img.style.cssText = c.getAttribute('style') || ''; img.className = c.className; c.replaceWith(img); } catch (e) { /* canvas protégé : laissé vide */ } });
     mini.appendChild(clone);
     t.appendChild(mini);
     const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = label(k); t.appendChild(tag);
@@ -542,27 +630,54 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
     $$('.thumb').forEach(t => { const m = $('.mini', t); if (m) m.style.transform = 'scale(' + (t.clientWidth / 1920) + ')'; });
   }
   const grid = $('#toc-grid');
-  slides.forEach((_, k) => { const t = thumb(k); t.addEventListener('click', () => { toggle('toc-open', false); go(k, 0); }); grid.appendChild(t); });
+  slides.forEach((_, k) => { const t = thumb(k, true); t.addEventListener('click', () => { toggle('toc-open', false); go(k, 0); }); grid.appendChild(t); });
 
   function toggle(cls, force) { document.body.classList.toggle(cls, force); fit(); scaleThumbs(); }
 
   /* --- Mode présentateur : script --- */
   function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+  /* Étapes du script : celles des notes, ou celles du texte modifié par l'équipe ([clic n] en tête = étape n) */
+  function stepsOf(k) {
+    if (edits.slides[k] && edits.slides[k].text != null) {
+      return edits.slides[k].text.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => {
+        const m = x.match(/^\[clic (\d+)\]/);
+        return { beat: m ? +m[1] : 0, html: esc(x).replace(/\[clic (\d+)\]/g, '<span class="clic">clic $1</span>') };
+      });
+    }
+    return $$('.notes p', slides[k]).map(p => ({ beat: +(p.dataset.beat || 0), html: p.innerHTML.replace(/\[clic (\d+)\]/g, '<span class="clic">clic $1</span>') }));
+  }
+  let editing = -1;
   function renderScript() {
     const s = slides[i], box = $('#p-script');
     if (!box) return;
-    const steps = $$('.notes p', s);
+    if (box.contains(document.activeElement) && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; /* ne pas couper une saisie */
+    const steps = stepsOf(i);
     const nxt = slides[i + 1];
-    let html = '<p class="p-meta">' + label(i) + ' · ' + (s.dataset.block || '') + ' · ' + (s.dataset.speaker || '') + '</p>';
-    html += '<p class="p-title">' + esc(s.dataset.title || '') + '</p><ol class="p-steps">';
-    const cur = steps.reduce((acc, q) => ((+(q.dataset.beat || 0) <= b) ? acc + 1 : acc), 0) - 1;
-    steps.forEach((p, k) => {
-      const pb = +(p.dataset.beat || 0);
+    const nEdited = slides.filter((_, k) => isEdited(k)).length;
+    let html = '<div class="p-retours"><label>Prénom <input id="ed-author" value="' + esc(edits.author || '') + '" placeholder="pour signer"></label>'
+      + '<span>' + nEdited + ' diapo' + (nEdited > 1 ? 's' : '') + ' modifiée' + (nEdited > 1 ? 's' : '') + '</span>'
+      + '<button class="p-btn" id="ed-copy" type="button"' + (nEdited ? '' : ' disabled') + '>Copier mes retours</button></div>';
+    html += '<p class="p-meta">' + label(i) + ' · ' + esc(s.dataset.block || '') + ' · ' + esc(speakerOf(i)) + (isEdited(i) ? '<span class="p-badge">modifié</span>' : '') + '</p>';
+    html += '<p class="p-title">' + esc(s.dataset.title || '') + '</p>';
+    if (editing === i) {
+      const e = edits.slides[i] || {};
+      html += '<div class="p-edit">'
+        + '<label>Intervenant <input id="ed-speaker" value="' + esc(speakerOf(i)) + '"></label>'
+        + '<label>Texte à dire (un paragraphe par étape, « [clic n] » en tête d\'une étape) <textarea id="ed-text">' + esc(scriptOf(i)) + '</textarea></label>'
+        + '<label>Questions ou consignes pour l\'équipe ou l\'IA <textarea id="ed-q" placeholder="Ex. je ne sais pas lire ce graphique ; trop long à dire">' + esc(e.questions || '') + '</textarea></label>'
+        + '<div class="row"><button class="p-btn" id="ed-close" type="button">Fermer</button><button class="p-btn" id="ed-reset" type="button">Revenir au texte d\'origine</button></div>'
+        + '<p class="p-meta">Enregistré automatiquement dans ce navigateur. Le visuel des diapos n\'est jamais modifié.</p></div>';
+    } else {
+      html += '<p><button class="p-btn" id="ed-open" type="button">Modifier ce script</button></p>';
+    }
+    html += '<ol class="p-steps">';
+    const cur = steps.reduce((acc, q) => ((q.beat <= b) ? acc + 1 : acc), 0) - 1;
+    steps.forEach((st, k) => {
       const cls = k === cur ? 'now' : (k < cur ? 'past' : '');
-      const inner = p.innerHTML.replace(/\[clic (\d+)\]/g, '<span class="clic">clic $1</span>');
-      html += '<li class="' + cls + '" data-b="' + pb + '"><span class="n">' + String(k + 1).padStart(2, '0') + '</span><span>' + inner + '</span></li>';
+      html += '<li class="' + cls + '" data-b="' + st.beat + '"><span class="n">' + String(k + 1).padStart(2, '0') + '</span><span>' + st.html + '</span></li>';
     });
     html += '</ol>';
+    if (edits.slides[i] && (edits.slides[i].questions || '').trim()) html += '<p class="p-sec">Questions posées</p><p class="p-meta">' + esc(edits.slides[i].questions) + '</p>';
     if (nxt) html += '<div class="p-next"><div class="thumb" id="p-next-thumb"></div><div>Suivant : <b>' + esc(nxt.dataset.title || '') + '</b><br>' + esc(nxt.dataset.speaker || '') + (nxt.dataset.speaker !== s.dataset.speaker ? ' (changement d’intervenant)' : '') + '</div></div>';
     box.innerHTML = html;
     $$('li', box).forEach(li => li.addEventListener('click', () => go(i, +li.dataset.b)));
@@ -571,7 +686,43 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
       btn.addEventListener('click', (e) => { e.stopPropagation(); copy(c.textContent, btn); });
       c.after(btn);
     });
-    if (nxt) { const holder = $('#p-next-thumb'); const t = thumb(i + 1); holder.replaceWith(t); t.id = 'p-next-thumb'; requestAnimationFrame(scaleThumbs); }
+    if (nxt) { const holder = $('#p-next-thumb'); const t = thumb(i + 1, false); holder.replaceWith(t); t.id = 'p-next-thumb'; requestAnimationFrame(scaleThumbs); }
+    wireEditor(box);
+  }
+  function wireEditor(box) {
+    const on = (id, ev, fn) => { const el = $('#' + id, box); if (el) el.addEventListener(ev, fn); };
+    let timer = 0;
+    const store = () => {
+      const k = i, e = edits.slides[k] || {};
+      e.text = $('#ed-text', box).value; e.speaker = $('#ed-speaker', box).value.trim(); e.questions = $('#ed-q', box).value; e.at = new Date().toISOString();
+      edits.slides[k] = e;
+      if (!isEdited(k)) delete edits.slides[k];
+      saveEdits();
+    };
+    on('ed-open', 'click', () => { editing = i; renderScript(); const ta = $('#ed-text', box); if (ta) ta.focus(); });
+    on('ed-close', 'click', () => { editing = -1; renderScript(); });
+    on('ed-reset', 'click', () => { if (!confirm('Revenir au texte d\'origine pour cette diapo ?')) return; delete edits.slides[i]; saveEdits(); editing = -1; renderScript(); });
+    ['ed-text', 'ed-speaker', 'ed-q'].forEach(id => on(id, 'input', () => { clearTimeout(timer); timer = setTimeout(store, 300); }));
+    on('ed-author', 'input', (e) => { edits.author = e.target.value.trim(); saveEdits(); });
+    on('ed-copy', 'click', (e) => copy(retours(), e.target));
+  }
+  /* Récapitulatif des seules diapos modifiées, avec le prompt pour l'IA qui fusionne les retours (fiche 02 §5) */
+  function retours() {
+    const who = edits.author || 'un membre de l\'équipe';
+    const blocs = Object.entries(DECK.blocks).map(([n, m]) => n + ' ' + m + ' min').join(', ');
+    let md = '# Retours sur le script : ' + (DECK.title || DECK.id) + '\n\nDe : ' + who + ' · ' + new Date().toLocaleString('fr-FR') + '\n\n';
+    md += '> Consigne pour l\'assistant : pour chaque diapo ci-dessous, réponds d\'abord aux questions posées, puis propose le texte final, naturel à dire à voix haute et fidèle aux faits (aucun chiffre nouveau, statut observé / simulé / supposé conservé). Vérifie que les transitions entre intervenants tiennent toujours et que la durée reste dans les blocs prévus (' + blocs + ', environ ' + DECK.wordsPerMinute + ' mots par minute). Rends le script final diapo par diapo, prêt à remplacer les notes de l\'orateur.\n';
+    slides.forEach((s, k) => {
+      if (!isEdited(k)) return;
+      const e = edits.slides[k], orig = notesText(s);
+      md += '\n## Diapo ' + label(k) + ' · ' + (s.dataset.title || '') + '\n\n';
+      const sp0 = s.dataset.speaker || '', sp1 = speakerOf(k);
+      md += '- Intervenant : ' + (sp0 === sp1 ? sp0 : sp0 + ' → ' + sp1) + '\n';
+      md += '- Mots : ' + orig.split(/\s+/).filter(Boolean).length + ' → ' + scriptOf(k).split(/\s+/).filter(Boolean).length + '\n\n';
+      if (e.text != null && e.text !== orig) md += '**Texte d\'origine**\n\n' + orig.split('\n').map(l => '> ' + l).join('\n') + '\n\n**Texte proposé**\n\n' + e.text.split('\n').map(l => '> ' + l).join('\n') + '\n\n';
+      if ((e.questions || '').trim()) md += '**Questions ou consignes**\n\n' + e.questions.trim() + '\n';
+    });
+    return md;
   }
   function copy(text, btn) {
     const done = () => { const old = btn.textContent; btn.textContent = 'Copié'; setTimeout(() => { btn.textContent = old; }, 1200); };
@@ -597,11 +748,11 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
     if (!$('#p-chrono').hidden) renderChrono();
   }
   const fmt = (ms) => { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const words = (s) => $$('.notes p', s).map(p => p.textContent).join(' ').split(/\s+/).filter(Boolean).length;
+  const words = (s) => scriptOf(slides.indexOf(s)).split(/\s+/).filter(Boolean).length;
   function stats() {
     const blocks = {}, speakers = {}, total = times.reduce((a, c) => a + c, 0);
     slides.forEach((s, k) => {
-      const bk = s.dataset.block || '—', sp = s.dataset.speaker || '—';
+      const bk = s.dataset.block || '—', sp = speakerOf(k) || '—';
       blocks[bk] = (blocks[bk] || 0) + times[k];
       speakers[sp] = speakers[sp] || { t: 0, slides: 0, words: 0 };
       speakers[sp].t += times[k]; speakers[sp].slides += 1; speakers[sp].words += words(s);
@@ -645,7 +796,7 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
 
   /* --- Recette automatique : densité, tailles rendues, rythme, clichés (fiche 03) --- */
   window.deckAudit = function () {
-    const keep = [i, b], rows = [], errors = [], warns = [], sigs = [];
+    const keep = [i, b], rows = [], errors = [], warns = [], sigs = [], kickers = [], glow = [];
     let accentTitles = 0;
     const box = (e) => e.getBoundingClientRect();
     slides.forEach((s, k) => {
@@ -671,10 +822,30 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
         let px = parseFloat(cs.fontSize);
         if (el.closest('svg') && el.getScreenCTM) { const m = el.getScreenCTM(); if (m) px = px * Math.hypot(m.a, m.b) / scaleNow; }
         px = Math.round(px * 10) / 10;
-        if (el.closest('.src, figcaption')) minCap = Math.min(minCap, px);
+        if (el.closest(AUDIT.captionSelectors)) minCap = Math.min(minCap, px);
         else { minBody = Math.min(minBody, px); nWords += t.split(/\s+/).filter(w => /\p{L}/u.test(w)).length; }
       }
       const sr = box(s);
+      /* Blanc mort : sur une diapo de contenu, tout le contenu tient dans le haut */
+      if (!annex && !s.hasAttribute('data-bare') && !s.classList.contains('center') && !s.classList.contains('bleed')) {
+        const content = [...s.children].filter(c => !c.matches('.notes, .src, .fictif-note') && box(c).height > 0);
+        const bottom = Math.max(0, ...content.map(c => box(c).bottom - sr.top));
+        if (sr.height && bottom / sr.height < AUDIT.fillMin) warns.push(label(k) + ' : contenu tassé dans le haut (' + Math.round((1 - bottom / sr.height) * 100) + ' % de la hauteur vide) — agrandir la preuve ou changer de composition');
+      }
+      /* Étiquette au-dessus du titre (kicker) */
+      const h = $('h1, h2', s), prevEl = h && h.previousElementSibling;
+      if (prevEl && !prevEl.matches('.notes')) {
+        const cs = getComputedStyle(prevEl), hs = getComputedStyle(h);
+        if (prevEl.textContent.trim().length < 40 && parseFloat(cs.fontSize) < parseFloat(hs.fontSize) * 0.5 && (cs.textTransform === 'uppercase' || parseFloat(cs.letterSpacing) > 1)) kickers.push(label(k));
+      }
+      /* Traits lumineux et halos décoratifs */
+      $$('*', s).filter(live).forEach(e => {
+        const cs = getComputedStyle(e), r = box(e);
+        if (/gradient/.test(cs.backgroundImage) && r.height > 0 && r.height <= 6 && r.width > 60) glow.push(label(k) + ' (trait dégradé)');
+        const blur = (cs.boxShadow.match(/(\d+(?:\.\d+)?)px\s+(?:\d+(?:\.\d+)?px\s+)?(?:rgba?|#)/g) || []).length && /\s(2\d|[3-9]\d|\d{3,})px/.test(cs.boxShadow);
+        if (blur && !/rgba?\(0, 0, 0/.test(cs.boxShadow)) glow.push(label(k) + ' (halo coloré)');
+      });
+      if ($('canvas', s)) warns.push(label(k) + ' : canvas présent, son texte n\'est pas contrôlé — vérifier sa lisibilité sur la capture (≥ 26 px en coordonnées de scène)');
       const over = $$('*', s).filter(e => !e.closest('.notes')).some(e => { const r = box(e); return r.width > 0 && (r.left < sr.left - 2 || r.top < sr.top - 2 || r.right > sr.right + 2 || r.bottom > sr.bottom + 2); });
       if ($$('h1 .accent, h2 .accent', s).length) accentTitles++;
       if (!annex) sigs.push({ k, sig: [...s.classList].filter(c => c !== 'active').join('.') + '|' + [...s.children].filter(c => !c.matches('.notes')).map(c => c.tagName + '.' + [...c.classList].sort().join('.')).join('|') });
@@ -691,6 +862,31 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
       if (run.every(x => x.sig === run[0].sig)) errors.push('Diapos ' + label(run[0].k) + ' à ' + label(sigs[k].k) + ' : ' + AUDIT.sameLayoutRun + ' compositions identiques d’affilée');
     }
     const layouts = new Set(sigs.map(x => x.sig)).size;
+    /* Kicker : accepté s'il fait système (presque toutes les diapos principales), signalé s'il est sporadique */
+    const mainCount = slides.filter(s => !s.dataset.annex && !s.hasAttribute('data-bare')).length;
+    if (kickers.length && kickers.length < mainCount * 0.7) warns.push('Étiquettes au-dessus des titres sur ' + kickers.length + ' diapos seulement (' + kickers.join(', ') + ') : en faire un système ou les retirer');
+    [...new Set(glow)].forEach(g => warns.push(g + ' : décor lumineux, à justifier dans le brief ou à retirer'));
+    /* Police : les titres en police système trahissent un thème non conçu */
+    const hf = slides.map(s => $('h1, h2', s)).filter(Boolean)[0];
+    if (hf && /^(system-ui|-apple-system|ui-sans-serif|"?segoe ui"?|roboto|arial|helvetica|sans-serif)/i.test(getComputedStyle(hf).fontFamily.trim())) warns.push('Titres en police système par défaut : choisir une police de titre (licence vérifiée, embarquée) dans le brief');
+    /* Liste noire du public : diapos, notes, questions anticipées */
+    if (DECK.forbidden && DECK.forbidden.length) {
+      const zones = slides.map((s, k) => ({ where: label(k), text: s.textContent + ' ' + scriptOf(k) }));
+      const qa = $('#questions'); if (qa) zones.push({ where: 'questions', text: qa.content ? qa.content.textContent : qa.textContent });
+      DECK.forbidden.forEach(w => {
+        const re = new RegExp('(^|[^\\p{L}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=$|[^\\p{L}])', 'iu');
+        zones.forEach(z => { if (re.test(z.text)) errors.push(z.where + ' : mot interdit pour ce public « ' + w + ' »'); });
+      });
+    }
+    /* Valeurs provisoires : chacune a son slot */
+    const slots = $$('.stage .fictif').map(e => ({ slot: e.dataset.slot || null, valeur: e.textContent.trim(), diapo: label(slides.indexOf(e.closest('.slide'))) }));
+    slots.filter(x => !x.slot).forEach(x => errors.push(x.diapo + ' : valeur provisoire « ' + x.valeur + ' » sans data-slot'));
+    /* Identifiants en double dans tout le document (sommaire compris) */
+    const ids = {}; $$('[id]').forEach(e => { ids[e.id] = (ids[e.id] || 0) + 1; });
+    Object.entries(ids).filter(([, n]) => n > 1).forEach(([id, n]) => errors.push('id « ' + id + ' » présent ' + n + ' fois'));
+    /* Fin : pas de « Merci » seul */
+    const lastMain = slides.filter(s => !s.dataset.annex).pop();
+    if (lastMain && /^\s*merci/i.test(lastMain.textContent.trim()) && lastMain.textContent.trim().split(/\s+/).length < 14) warns.push('Diapo de fin : « Merci » sans message clé (fiche 00 §6)');
     if (accentTitles > AUDIT.accentTitlesMax) errors.push(accentTitles + ' titres contiennent un mot en couleur d’accent (max ' + AUDIT.accentTitlesMax + ')');
     if (document.documentElement.dataset.theme === 'a-remplacer') warns.push('Thème provisoire du starter encore en place : appliquer la direction artistique du projet');
     const ext = performance.getEntriesByType('resource').map(r => r.name).filter(u => !/^(data|blob):/.test(u));
@@ -701,7 +897,7 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
     warns.forEach(w => console.warn('[audit] ' + w));
     errors.forEach(e => console.error('[audit] ' + e));
     console.log(errors.length ? '[audit] ÉCHEC : ' + errors.length + ' erreur(s)' : '[audit] OK');
-    return { ok: !errors.length, errors, warns, layouts, accentTitles, rows };
+    return { ok: !errors.length, errors, warns, layouts, accentTitles, rows, slots, kickers };
   };
 
   /* --- Synchronisation des deux fenêtres --- */
@@ -715,11 +911,12 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
     try { if (regieWin && !regieWin.closed) regieWin.postMessage(msg, '*'); } catch (e) { /* fenêtre fermée */ }
   }
   function receive(d) {
-    if (!d || d.__deck !== DECK.id) return;
+    if (!d || d.__deck !== DECK.id || !Number.isInteger(d.i) || !Number.isInteger(d.b)) return;
+    if (d.i < 0 || d.i >= slides.length || d.b < 0 || d.b > beatsOf(slides[d.i])) return;
     if (d.i === i && d.b === b) return;
     syncing = true; go(d.i, d.b, true); syncing = false;
   }
-  window.addEventListener('message', (e) => receive(e.data));
+  window.addEventListener('message', (e) => { if (e.source && (e.source === window.opener || e.source === regieWin)) receive(e.data); });
   $('#btn-regie').addEventListener('click', () => {
     const url = location.href.split('#')[0].split('?')[0] + '?regie=1#' + (i + 1) + (b ? '.' + b : '');
     regieWin = window.open(url, 'regie');

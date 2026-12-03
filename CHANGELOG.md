@@ -6,6 +6,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ### Ajouté
 
+- `presentation-html` 1.3.0 (deux retours d'expérience de soutenance et l'analyse de la meilleure présentation du propriétaire) :
+  - cadrage : fiche par public avec liste noire de mots, matrice « exigence → diapo », scène phare, décision demandée et fin sans « Merci » seul ;
+  - chiffres : statut observé / simulé / supposé, source unique, valeurs provisoires `.fictif` gérées par le moteur ;
+  - trois registres (sobre, éditorial motion, spectaculaire) et une identité tirée du sujet (palette, personnage, captures réelles) ;
+  - moteur : transitions en Web Animations sans View Transitions ni balayage (aucun flash noir), morphing FLIP `data-morph`, vignettes sans id ni contrôle actif, messages entre fenêtres vérifiés, sommaire opaque, règles de base à spécificité nulle ;
+  - script modifiable par toute l'équipe dans le prompteur, « Copier mes retours » avec consigne prête pour l'IA ;
+  - recette plus stricte (blanc mort, étiquettes sporadiques, halos, police système, canvas, liste noire, ids en double) et script `assets/recette.mjs` (captures, planche contact, transitions, mouvement réduit, mode présentateur, temps de parole sur toute la séance).
+- `ux-dataviz-admin` : fiche `10` de graphiques décisionnels (cascade, fourchette, sensibilité et point de bascule, rupture d'axe), générés depuis les données.
 - Skill `ux-motion-design` : principes et recettes du motion design pour le web et les présentations (courbes, durées, chorégraphie, défilement, transitions, typographie animée), avec garde-fous d'accessibilité et liste des clichés à éviter.
 - Test de fumée dans un navigateur (`scripts/smoke_site.mjs`, en CI) : accueil, bibliothèque et toutes les démos, à 1280 et 375 px, avec et sans mouvement réduit.
 - Menu mobile sur le site (sous 680 px), `robots.txt`, `sitemap.xml`, en-têtes de sécurité Netlify.

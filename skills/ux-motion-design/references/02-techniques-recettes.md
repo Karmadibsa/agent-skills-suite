@@ -72,12 +72,14 @@ Combiner avec un léger zoom inverse sur l'image (de `scale(1.15)` à `scale(1)`
 
 - **Même page** : `document.startViewTransition(() => mettreAJour())`, avec `view-transition-name` sur l'objet qui persiste (composant « Transition d'élément partagé »).
 - **Entre pages** : `@view-transition { navigation: auto; }` dans les deux pages, même `view-transition-name` de part et d'autre.
-- **Balayage de chapitre** (signature expressive) : animer la nouvelle vue par un masque.
+- **Changement de chapitre** : deux couches plutôt qu'un balayage. La vue sortante reste au-dessus, s'estompe et recule légèrement (`opacity` 1 → 0, `scale` 1 → 0,965, 400 ms environ) ; la vue entrante est déjà en place dessous, opaque, et joue ses propres entrées. Le fond ne disparaît jamais, donc aucun flash.
 
-```css
-::view-transition-new(root) { animation: reveal-left var(--dur-3) var(--ease-in-out); }
-::view-transition-old(root) { animation: none; }
+```js
+from.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.965)' }],
+  { duration: 420, easing: 'cubic-bezier(0.4, 0, 1, 1)', fill: 'forwards' });
 ```
+
+Retours d'usage [N5] : le balayage horizontal d'une vue entière fait « diaporama des années 2000 » et a été rejeté en soutenance ; les View Transitions ont provoqué des flashs noirs sur certains PC de salle. Pour une présentation, préférer les deux couches en Web Animations et le FLIP (§6) pour les objets qui persistent ; garder les View Transitions pour le web, après test sur les navigateurs visés.
 
 Toujours attraper les promesses d'une transition interrompue (`t.finished.catch(() => {})`) et ignorer les clics pendant une transition en cours.
 

@@ -23,6 +23,22 @@ Règles permanentes :
 - **Fond clair ou sombre : un choix de salle, pas un style.** À l'écran, le texte sombre sur fond clair se lit mieux [Piepenbrock 2013, N2]. Une salle très obscure peut justifier un fond sombre (moins d'éblouissement) : le décider après le test du projecteur, en le notant dans le brief [N5].
 - **Cohérence des styles de base, variété des compositions** : les couleurs, polices, espacements et composants restent les mêmes partout ; la composition spatiale, elle, change d'une diapo à l'autre (§3).
 
+## 1 bis. Une identité tirée du sujet (ce qui fait une présentation mémorable)
+
+Les présentations que leur équipe juge les meilleures partagent une chose : on ne pourrait pas les réutiliser pour un autre sujet. Leur identité sort du produit ou du terrain, pas d'un gabarit. Exemple observé sur un projet d'assistant budgétaire, jugé de loin la meilleure soutenance de son équipe [N5, retour terrain] :
+
+| Procédé | Dans l'exemple | Pourquoi ça marche |
+| --- | --- | --- |
+| **Palette du produit** | Les couleurs de l'application elle-même (vert profond, papier crème, un accent moutarde), reprises à l'identique | Le public voit le produit avant de le comprendre |
+| **Un personnage** | La mascotte du produit, présente sur la couverture, qui réapparaît aux moments clés et « répond » sur la diapo de démo | Un fil rouge visuel et une touche d'humour, sans décor |
+| **Du vrai, en grand** | Captures réelles de l'application, en perspective légère ou en plein cadre, jamais d'illustration générique | Crédibilité immédiate : la preuve est le visuel |
+| **Des personnes** | Trois profils de foyers avec une citation chacun (« Il me reste combien pour finir le mois ? ») | Le besoin devient concret en trois secondes |
+| **Une thèse en question / réponse** | La question posée au début, la réponse « Oui, avec des limites » à la fin, avec les chiffres mesurés | Le public sait où l'on va et se souvient de la conclusion |
+| **L'honnêteté comme style** | Objectifs non atteints affichés, une diapo « ce qu'il reste à prouver » | La confiance du jury monte au lieu de baisser |
+| **Un système de repères** | Petite étiquette de section sur chaque diapo, même place, même style | Un repère qui fait système n'est pas un cliché : c'est l'étiquette sporadique qui en est un |
+
+À faire au brief : lister ce que le sujet offre de **propre** (couleurs, formes, objets, personnages, matières, captures, lieux) et en tirer la palette, le motif de signature et les visuels. Si le sujet n'offre rien, le dire et choisir un registre éditorial assumé plutôt qu'un thème « tech » par défaut.
+
 ## 2. Anti-slop : clichés interdits par défaut
 
 Ces procédés signalent un gabarit généré, sans servir l'idée. Le décor qui ne porte pas le propos dégrade la compréhension (principe de cohérence et « détails séduisants » [Mayer 2020 ; Harp & Mayer 1998, N2]), et les diaporamas courants enfreignent souvent des principes psychologiques de base que même un public attentif ne sait pas nommer [Kosslyn 2012, N2].
@@ -35,7 +51,12 @@ Ces procédés signalent un gabarit généré, sans servir l'idée. Le décor qu
 | Étiquette en petites majuscules (« kicker ») au-dessus de chaque titre | Le titre-assertion seul ; un repère de section seulement s'il fait système (chapitres) |
 | Un mot du titre en couleur d'accent sur chaque diapo | **3 titres au plus par deck** contiennent un mot coloré [N6] |
 | Boutons, pilules et badges à reflet ou à halo | Rien : l'écran projeté n'a pas de bouton |
-| Animations en boucle (flottement, pulsation, rotation) sur le contenu | Un mouvement déclenché par l'orateur (§5) ; en style motion design, une ambiance lente seulement sur une diapo de respiration (fiche `04`) |
+| Animations en boucle (flottement, pulsation, rotation) sur le contenu | Un mouvement déclenché par l'orateur (§5) ; en registre éditorial ou spectaculaire, une ambiance lente seulement sur une diapo de respiration (fiche `04`) |
+| Illustrations génériques : 3D isométrique façon banque d'images, rayons et cartons « clipart », personnages vectoriels sans visage | Une capture réelle, une photo du terrain, ou une 3D qui représente le terrain lui-même (§9) |
+| Interface d'application posée sur une diapo : pastilles, curseurs, onglets de simulateur, tableaux denses | L'état qui compte, en image fixe et en grand ; le simulateur en annexe ou en démo |
+| Trait doré ou lumineux sous une phrase, filet dégradé décoratif | Rien, ou un filet uni qui délimite vraiment quelque chose |
+| Petit titre en haut à gauche et un grand blanc dessous | La preuve à l'échelle de la scène (§3) ; un blanc voulu se compose, il ne reste pas par défaut |
+| Diapo finale « Merci. Place à vos questions. » seule | Le message clé, les noms et l'accès aux annexes (fiche `00` §6) |
 
 Une exception se justifie dans le brief (« la grille de points évoque le papier millimétré de l'ingénieur »), jamais par défaut. [N5]
 
@@ -61,6 +82,10 @@ Règles [N6, seuils à valider à l'usage] :
 - **Jamais 3 diapos principales consécutives avec la même composition** (contrôlé par `deckAudit()`).
 - Au moins **4 compositions distinctes** et **2 diapos de respiration** (plein cadre, grand chiffre, phrase seule) par tranche de 10 diapos.
 
+### Échelle
+
+Une diapo se compose à l'échelle de la scène 1920 × 1080, pas comme une page web : la preuve (chiffre, capture, schéma) occupe la majeure partie de la surface, le titre-assertion se lit en un regard. Repères [N6, à valider à l'usage] : titres 60 à 96 px, chiffres clés 120 à 360 px, captures sur au moins la moitié de la largeur ; `deckAudit()` signale les diapos de contenu dont tout tient dans le haut.
+
 ## 4. Contraintes du vidéoprojecteur [N3]
 
 Un projecteur délave les couleurs et réduit le contraste :
@@ -82,24 +107,26 @@ Une animation aide quand elle montre un changement que le public doit comprendre
 | Compteur (`data-count`) | Un chiffre clé monte jusqu'à sa valeur | Déclenché par une étape, jamais en boucle ; chiffres tabulaires |
 | Morphing (§6) | Un même objet change de place ou de taille entre deux diapos | Voir §6 |
 
-Courbes : sortie franche (`cubic-bezier(0.23, 1, 0.32, 1)`) pour les entrées, jamais `ease-in` pour une apparition. En style motion design, le mode expressif du moteur ajoute titres animés, masques, profondeur et balayage de chapitre (fiche `04`). Aucune animation ne bloque la navigation : une flèche passe toujours à l'étape suivante. **Aucune animation en boucle infinie sur le contenu** (contrôlé par `deckAudit()`).
+Courbes : sortie franche (`cubic-bezier(0.23, 1, 0.32, 1)`) pour les entrées, jamais `ease-in` pour une apparition. En registre éditorial ou spectaculaire, le moteur ajoute titres animés, masques et profondeur (fiche `04`). Aucune animation ne bloque la navigation : une flèche passe toujours à l'étape suivante. **Aucune animation en boucle infinie sur le contenu** (contrôlé par `deckAudit()`).
 
 ## 6. Transitions : morphing dans un bloc, coupe franche entre chapitres
 
-Garder visible l'identité d'un objet pendant qu'il change (« constance d'objet ») aide le public à suivre ce qui se passe, à condition que la transition soit simple et assez lente pour être suivie [Heer & Robertson 2007, N2]. Le moteur applique deux régimes automatiquement :
+Garder visible l'identité d'un objet pendant qu'il change (« constance d'objet ») aide le public à suivre ce qui se passe, à condition que la transition soit simple et assez lente pour être suivie [Heer & Robertson 2007, N2]. Le moteur anime les transitions en Web Animations, sans View Transitions (qui ont provoqué des flashs noirs sur des PC de salle) : la diapo sortante reste au-dessus et s'estompe, la nouvelle est déjà en place dessous, le fond de scène ne disparaît jamais.
 
 | Situation | Transition | Pourquoi |
 | --- | --- | --- |
-| Diapo suivante **du même bloc** | Fondu court (240 ms) + morphing des objets nommés (640 ms, courbe `--morph`) | Continuité : on développe la même idée |
-| **Changement de bloc** (ou `data-transition="cut"`) | Coupe franche, sans animation | Rupture voulue : nouveau chapitre ; un changement de registre (clair ↔ sombre, plein cadre) y est bienvenu |
+| Diapo suivante **du même bloc** | La sortante s'estompe (220 ms) ; les objets `data-morph` glissent de leur ancienne place à la nouvelle (FLIP, 640 ms) | Continuité : on développe la même idée |
+| **Changement de bloc**, registre sobre | Coupe franche | Rupture voulue : nouveau chapitre |
+| **Changement de bloc**, registres éditorial et spectaculaire | La sortante s'estompe et recule légèrement (420 ms) pendant que la nouvelle joue ses entrées | Rupture lisible sans effet « diaporama » ; **aucun balayage horizontal** |
+| `data-transition="cut"` | Coupe franche, dans tous les registres | Changement de registre (clair ↔ sombre, plein cadre) |
 
-Patron de morphing (« Magic Move ») : donner le même `view-transition-name` à **un objet** présent sur deux diapos consécutives du même bloc.
+Patron de morphing (« Magic Move ») : donner le même `data-morph` à **un objet** présent sur deux diapos consécutives du même bloc (l'ancienne écriture `style="view-transition-name: …"` reste acceptée).
 
 ```html
 <!-- Diapo 03 : le chiffre seul, en très grand -->
-<p class="big"><span style="view-transition-name: chiffre">3 h</span></p>
+<p class="big"><span data-morph="chiffre">3 h</span></p>
 <!-- Diapo 04 : le même chiffre devient l'étiquette de la barre -->
-<span class="val" style="view-transition-name: chiffre">3 h</span>
+<span class="val" data-morph="chiffre">3 h</span>
 ```
 
 Règles :
@@ -107,7 +134,7 @@ Règles :
 - Morpher un **objet** : capture produit, chiffre clé, nœud de schéma, repère de section. Pas un titre vers un autre titre.
 - Un nom n'existe qu'une fois par diapo ; jamais de `data-r` sur un élément qui morphe (l'apparition masquerait le raccord).
 - Quand un objet persiste d'une diapo à la suivante, il morphe : viser au moins **2 raccords** dans un deck de 10 diapos ou plus [N6].
-- Repli : sans support de l'API View Transitions, ou avec `prefers-reduced-motion`, la diapo change sans animation. Vérifier sur le navigateur du PC de soutenance.
+- Avec `prefers-reduced-motion`, la diapo change sans animation. Le script de recette (fiche `03` §5) vérifie qu'aucune transition ne laisse l'écran vide ; les jouer aussi sur le PC de soutenance.
 
 ## 7. Schémas : redessiner, jamais coller un PNG de document
 
@@ -135,11 +162,27 @@ Règles :
 - Axe des barres à zéro ; unité et source écrites ; **un seul message par graphique, dit dans le titre**.
 - Encre utile : retirer quadrillage lourd, bordures, ombres, légende séparée quand l'étiquetage direct suffit [Tufte 2001, N3]. Nuance : un habillage lié au sujet peut aider la mémorisation sans nuire à la lecture [Bateman 2010 ; Borkin 2013, N2] ; ce qui est interdit, c'est l'habillage qui **déforme** les données (pente décorative, perspective, axe tronqué).
 - L'animation suit l'ordre de lecture (barres qui poussent depuis zéro, ligne qui se trace) ; avec le mouvement réduit, l'état final s'affiche directement.
-- SVG ou HTML/CSS embarqués, sans bibliothèque externe.
+- SVG ou HTML/CSS embarqués, sans bibliothèque externe, générés depuis les données par une seule fonction (même source que le titre et le simulateur).
+- Graphiques qui aident à décider (cascade, fourchette bas–central–haut, sensibilité avec point de bascule calculé, rupture d'axe datée) : recettes de `ux-dataviz-admin`, fiche `10`.
 
-## 9. 3D légère et écran propre
+## 9. 3D, Canvas et écran propre
 
-- **3D en CSS** seulement si elle sert le sujet (produit physique, profondeur réelle) ; jamais comme effet par défaut sur une capture d'écran. Objet 3D interactif (Canvas, WebGL) embarqué, avec image fixe de repli.
+### Quand la 3D a le droit d'exister [N2 perception ; N5]
+
+- **Pour une métaphore du terrain**, pas pour décorer : le rayon du magasin dont on parle, le produit physique, un bâtiment. Une même scène 3D ne se recycle pas pour trois idées différentes.
+- **Jamais pour une quantité** : une hauteur ou un volume en perspective se lit mal [Cleveland & McGill 1984]. Si la 3D montre des quantités, c'est un isotype avec son échelle écrite (« 1 emplacement rouge ≈ 5 000 unités »), et les montants restent à côté, en 2D, axe à zéro.
+- **3D en CSS** pour une carte ou un plan incliné ; jamais comme effet par défaut sur une capture d'écran.
+
+### Recette technique d'une scène Canvas hors ligne [N4]
+
+- Résolution du canvas = taille dans la scène × échelle de la scène × `devicePixelRatio`, sinon l'image est floue au projecteur.
+- Dessiner par couches (fond, structure, objets, avant-plan, étiquettes) plutôt que par profondeur seule : moins d'erreurs de recouvrement.
+- Fond transparent et fondu par masque sur les bords, pour ne pas créer une « carte » grise posée sur la diapo.
+- Texte dessiné dans le canvas ≥ 26 px en coordonnées de scène : `deckAudit()` ne le mesure pas, la planche contact le vérifie (fiche `03` §7).
+- Le canvas lit `prefers-reduced-motion` et saute à l'état final ; image fixe de repli si le contexte graphique échoue ; vignette du sommaire copiée par `toDataURL` (le moteur le fait).
+
+### Écran propre
+
 - Avec `prefers-reduced-motion`, toutes les diapos s'affichent dans leur état final.
 - Rien de parasite sur l'écran projeté : aucun bouton flottant, curseur masqué après 2,5 s d'inactivité.
 
@@ -151,7 +194,8 @@ Règles :
 | Aucun cliché du §2 sans justification écrite dans le brief | Relecture des captures (fiche `03` §3) |
 | Jamais 3 diapos principales consécutives de même composition ; ≤ 3 titres avec un mot coloré | `deckAudit()` |
 | Texte rendu ≥ 28 px, légendes ≥ 24 px, y compris dans les SVG | `deckAudit()` |
-| Au moins 2 raccords morphés sur des objets (deck ≥ 10 diapos) | Recherche de `view-transition-name` |
+| Au moins 2 raccords morphés sur des objets (deck ≥ 10 diapos) | Recherche de `data-morph` |
+| L'identité vient du sujet (palette, personnage, captures réelles) | Planche contact, question 1 (fiche `03` §7) |
 | Chaque schéma est natif et réagit aux étapes | Inspection |
 | Graphiques : encodage adapté, axe à zéro, unité, source, aucune pente décorative | Inspection |
 | Navigation possible pendant une animation ; aucune boucle infinie | Test en appuyant vite sur la flèche ; `deckAudit()` |

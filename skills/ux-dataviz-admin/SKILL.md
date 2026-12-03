@@ -86,6 +86,7 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 | --- | --- | --- |
 | references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Toujours, avant toute décision |
 | references/09-admin-dataviz-performance-scroll.md | Grammaire des graphiques (Cleveland & McGill), back-office et dashboards, limitation du scroll, Core Web Vitals, chargement progressif | Graphique, dashboard, tableau de données, back-office, performance perçue |
+| references/10-graphiques-decisionnels.md | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de sensibilité avec point de bascule calculé, série datée avec rupture d'axe | Graphique qui aide à décider (coût, options, incertitude, seuil), dans un tableau de bord ou une présentation |
 
 # 3. Workflow
 

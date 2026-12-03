@@ -1,9 +1,9 @@
 ---
 name: presentation-html
-description: Création de présentations et soutenances en HTML qui impressionnent dès le premier jet — au choix sobre et classique, ou start-up et motion design (titres animés, révélations par masque, profondeur, transitions de chapitre) — structure assertion-preuve, une idée par diapo, direction artistique forte, animations utiles par étapes, transitions qui morphent, graphiques animés honnêtes, mode présentateur invisible, deuxième écran synchronisé, chrono par bloc et par intervenant, sommaire en vignettes, annexes et plan B, fichier unique hors ligne avec PDF de secours. Fournit un moteur prêt à l'emploi (assets/starter.html). À activer pour créer, refaire ou répéter un pitch, une soutenance, une démo produit ou une présentation d'équipe.
+description: Création de présentations et soutenances en HTML qui impressionnent dès le premier jet — trois registres au choix (sobre, éditorial motion ou spectaculaire, avec titres animés, révélations par masque, profondeur, transitions sans balayage) — structure assertion-preuve, une idée par diapo, direction artistique forte, animations utiles par étapes, transitions qui morphent, graphiques animés honnêtes, mode présentateur invisible, deuxième écran synchronisé, chrono par bloc et par intervenant, sommaire en vignettes, annexes et plan B, fichier unique hors ligne avec PDF de secours, script modifiable par toute l'équipe depuis le prompteur avec retours prêts pour l'IA, recette automatique avec planche contact anti-slop. Fournit un moteur prêt à l'emploi (assets/starter.html) et un script de recette (assets/recette.mjs). À activer pour créer, refaire ou répéter un pitch, une soutenance, une démo produit ou une présentation d'équipe.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   standard: "agentskills.io"
   order: "presentation-html"
 ---
@@ -80,7 +80,9 @@ Tu construis une présentation que le public comprend et retient, et que l'équi
 
 Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet), plutôt que de recoder un diaporama : il gère déjà la mise à l'échelle 16:9, les étapes d'animation, le focus progressif sur les schémas, les transitions (morphing dans un bloc, coupe franche entre chapitres), le sommaire, le mode présentateur, le deuxième écran, le chrono, l'impression PDF et la recette automatique `deckAudit()`.
 
-**Deux styles, au choix du demandeur** (fiche `04`) : *sobre et classique*, où le mouvement aide à suivre et s'efface, ou *start-up et motion design*, où la mise en scène porte le propos (titres animés, révélations, profondeur, balayage de chapitre). Le moteur bascule de l'un à l'autre avec `data-motion` ; les règles de fond ne changent pas.
+**Trois registres, au choix du demandeur** (fiche `04`) : *sobre*, où le mouvement aide à suivre et s'efface ; *éditorial motion*, une mise en scène forte et maîtrisée (titres animés, révélations, profondeur, chiffres qui arrivent au bon moment) ; *spectaculaire*, façon keynote de lancement. Le moteur bascule avec `data-motion` ; les règles de fond ne changent pas.
+
+**Une identité tirée du sujet** (fiche `01` §1 bis) : la palette, le personnage, les captures réelles et les personnes du projet font une présentation mémorable ; un thème générique fait du « slop », quel que soit le registre.
 
 **Le starter est un moteur, pas un thème.** Son bloc « THÈME » est volontairement neutre et provisoire : on le remplace entièrement par la direction artistique du projet, on ne le recolore pas. Ses diapos d'exemple montrent des mécaniques et des compositions variées, pas un gabarit à dupliquer.
 
@@ -88,23 +90,24 @@ Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet),
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
-| references/00-narration-structure.md | Structure assertion-preuve, principes de Mayer, une idée par diapo, blocs chronométrés, transitions entre intervenants, couverture, honnêteté des chiffres, annexes et plan B | Toujours, avant d'écrire la première diapo |
-| references/01-direction-artistique-animations.md | Brief DA, clichés « slop » interdits, rythme des compositions, projecteur, étapes et focus, morphing et coupes, schémas redessinés, graphiques honnêtes, sources | Dès qu'on conçoit le visuel ou les animations |
-| references/02-mode-presentateur-regie.md | Mode présentateur invisible, deuxième écran synchronisé, script par étapes, questions du jury, pense-bête, chrono et statistiques par intervenant, édition collaborative du script | Pour une présentation orale, une soutenance ou une répétition |
-| references/03-technique-verification.md | Fichier unique hors ligne, modifications par script avec empreintes, recette automatique `deckAudit()`, relecture des captures, PDF de secours, checklist du jour J | À chaque modification du fichier et avant de livrer |
-| references/04-mode-motion-design.md | Question de style au démarrage (sobre ou start-up), effets du mode expressif (`data-split`, `data-mask`, `data-depth`, ambiance, balayage de chapitre), chorégraphie d'une diapo, direction artistique « start-up » sans slop, recette | Au cadrage (la question de style), puis dès que le style « start-up, motion design » est choisi |
+| references/00-narration-structure.md | Fiche par public et liste noire de mots, matrice « exigence → diapo », scène phare, structure assertion-preuve, principes de Mayer, chiffres observés / simulés / supposés et source unique, décision demandée et fin, annexes et plan B | Toujours, avant d'écrire la première diapo |
+| references/01-direction-artistique-animations.md | Brief DA, identité tirée du sujet, clichés « slop » interdits, rythme et échelle des compositions, projecteur, étapes et focus, transitions et morphing (FLIP), schémas redessinés, graphiques honnêtes, 3D et Canvas, sources | Dès qu'on conçoit le visuel ou les animations |
+| references/02-mode-presentateur-regie.md | Mode présentateur invisible, deuxième écran synchronisé et sécurisé, script par étapes, questions du jury, chrono, équilibre du temps de parole sur toute la séance, script modifié en équipe et retours prêts pour l'IA | Pour une présentation orale, une soutenance, une répétition, ou quand l'équipe doit relire son texte |
+| references/03-technique-verification.md | Fichier unique hors ligne, licences de polices, sauvegarde avant réécriture, plusieurs decks un seul moteur, valeurs provisoires, `deckAudit()`, script de recette et planche contact anti-slop, PDF de secours, jour J | À chaque modification du fichier et avant de livrer |
+| references/04-mode-motion-design.md | Question du registre au démarrage (sobre, éditorial motion, spectaculaire), effets des registres animés (`data-split`, `data-mask`, `data-depth`, ambiance, transitions sans balayage), chorégraphie et scène phare, direction artistique « start-up » sans slop, recette | Au cadrage (la question du registre), puis dès qu'un registre animé est choisi |
 | assets/starter.html | Moteur prêt à l'emploi, à copier puis remplir | Au démarrage de toute nouvelle présentation |
+| assets/recette.mjs | Script de recette Playwright : captures, planche contact, transitions, mouvement réduit, mode présentateur, temps de parole sur la séance | Avant chaque livraison, sur tous les decks de la séance |
 
 # 3. Workflow
 
-1. **Cadrer** : public, durée totale, blocs et leur durée cible, intervenants, message à retenir en une phrase, démo live ou non. Poser au plus trois questions si ces éléments manquent, **dont toujours celle du style** (fiche `04` §1) : sobre et classique, ou start-up et motion design.
-2. **Écrire le fil** avant tout visuel (fiche `00`) : une liste de diapos, chacune avec son titre-assertion, sa preuve visuelle, sa composition (archétype de la fiche `01` §3), son intervenant et sa phrase de transition ; en style motion design, ajouter une colonne « Mouvement » (l'effet majeur de la diapo et son ordre, fiche `04` §3). Y repérer les objets qui passent d'une diapo à la suivante (raccords morphés). La faire valider.
-3. **Écrire le brief de direction artistique** avant le premier CSS (fiche `01` §1, et `ux-art-direction` si installé) : registre ancré dans le sujet, référence de mise en page, palette de 3 à 4 couleurs et un accent avec son rôle, deux polices embarquées, procédé de signature. Remplacer le thème provisoire du starter.
+1. **Cadrer** (fiche `00` §2) : une fiche par public (décision attendue, objections, liste noire de mots), la matrice « exigence → diapo » si des consignes existent, durée et blocs, intervenants, message à retenir en une phrase, démo live ou non, et la **scène phare** à storyboarder en premier. Poser au plus trois questions si ces éléments manquent, **dont toujours celle du registre** (fiche `04` §1) : sobre, éditorial motion ou spectaculaire.
+2. **Écrire le fil** avant tout visuel (fiche `00`) : une liste de diapos, chacune avec son titre-assertion, sa preuve visuelle, sa composition (archétype de la fiche `01` §3), son intervenant et sa phrase de transition ; en style motion design, ajouter une colonne « Mouvement » (l'effet majeur de la diapo et son ordre, fiche `04` §3). Chaque chiffre porte son statut : observé, simulé ou supposé (fiche `00` §5). Y repérer les objets qui passent d'une diapo à la suivante (raccords morphés). La faire valider.
+3. **Écrire le brief de direction artistique** avant le premier CSS (fiche `01` §1 et §1 bis, et `ux-art-direction` si installé) : ce que le sujet offre de propre (couleurs, personnage, captures, personnes), registre ancré dans le sujet, référence de mise en page, palette de 3 à 4 couleurs et un accent avec son rôle, deux polices embarquées, procédé de signature. Remplacer le thème provisoire du starter.
 3b. **Maquette initiale** : monter d'abord 3 diapos de compositions différentes (la couverture, une diapo de respiration, une diapo de preuve : schéma ou graphique) et les faire valider avant de construire toute la présentation.
 4. **Monter les diapos** dans `starter.html` : contenu court à l'écran, détail dans les notes de l'orateur ; étapes d'animation (`data-beat`) et focus (`data-f`) calés sur le script ; schémas redessinés en SVG, jamais collés en PNG depuis un document.
 5. **Ajouter les outils de soutenance** (fiche `02`) : script par étapes, questions du jury, pense-bête, blocs chronométrés, annexes et plan B.
-6. **Vérifier** (fiche `03`) : syntaxe des scripts, `deckAudit()` à `ok: true`, parcours de toutes les diapos dans un navigateur à 1920 × 1080 et à 1280 × 720, zéro erreur console, PDF de secours généré, puis relecture critique des captures côte à côte (test du « slop »).
-7. **Faire répéter** : un filage chronométré, le bilan copié, puis les ajustements (qui coupe, qui développe).
+6. **Vérifier** (fiche `03`) : sauvegarde horodatée si le livrable n'est pas suivi par Git, syntaxe des scripts, `node assets/recette.mjs <decks>` sans point bloquant (`deckAudit()`, transitions, mouvement réduit, mode présentateur, temps de parole de la séance), PDF de secours généré, puis **relecture écrite de la planche contact** (fiche `03` §7) : aucune livraison tant qu'une réponse est négative sans justification.
+7. **Faire relire et répéter** (fiche `02` §5) : chaque membre relit son script dans le prompteur, le modifie ou pose ses questions, puis copie ses retours ; l'IA répond, fusionne et publie la nouvelle version (nouvelle clé `DECK.id`). Ensuite un filage chronométré, le bilan copié, et les ajustements.
 
 # 4. Règles qui ne se négocient pas
 
@@ -117,4 +120,7 @@ Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet),
 - Aucun cliché de gabarit par défaut (grille de points, halos, grilles de cartes identiques, fausses fenêtres macOS, mot coloré dans chaque titre) et jamais 3 compositions identiques d'affilée (fiche `01` §2-3).
 - Un graphique encode fidèlement la donnée : axe à zéro, unité, source, et jamais de pente décorative (une chronologie se trace sur une ligne droite).
 - `prefers-reduced-motion` respecté ; aucun clignotement de plus de trois fois par seconde (WCAG 2.3.1) [N1].
-- En style motion design : un effet majeur par diapo, aucun effet d'entrée sur un objet qui morphe, mouvement d'ambiance seulement sur une diapo de respiration (fiche `04`, contrôlé par `deckAudit()`). Plus de mouvement ne veut jamais dire moins de clarté.
+- En registre éditorial ou spectaculaire : un effet majeur par diapo, aucun effet d'entrée sur un objet qui morphe, mouvement d'ambiance seulement sur une diapo de respiration, aucun balayage horizontal (fiche `04`, contrôlé par `deckAudit()`). Plus de mouvement ne veut jamais dire moins de clarté.
+- Aucune illustration générique (3D isométrique de banque d'images, cliparts) ni interface d'application posée sur une diapo : du vrai, en grand, à l'échelle de la scène (fiche `01` §1 bis et §2).
+- Chaque chiffre porte son statut (observé, simulé, supposé) et vient d'une source unique ; aucune valeur provisoire le jour J (fiche `00` §5, fiche `03` §3).
+- Les outils de l'équipe (édition du script, « Bug ou idée ? ») n'apparaissent qu'en mode présentateur, jamais à l'écran projeté.

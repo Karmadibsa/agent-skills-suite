@@ -66,15 +66,15 @@ Pas de fiche listée dans la table de routage : lire le SKILL.md.
 
 ## presentation-html
 
-Création de présentations et soutenances en HTML qui impressionnent dès le premier jet — au choix sobre et classique, ou start-up et motion design (titres animés, révélations par masque, profondeur, transitions de chapitre) — structure assertion-preuve, une i…
+Création de présentations et soutenances en HTML qui impressionnent dès le premier jet — trois registres au choix (sobre, éditorial motion ou spectaculaire, avec titres animés, révélations par masque, profondeur, transitions sans balayage) — structure asserti…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `presentation-html/references/00-narration-structure.md` | Structure assertion-preuve, principes de Mayer, une idée par diapo, blocs chronométrés, transitions entre intervenants, couverture, honnêteté des chiffres, annexes et plan B | Toujours, avant d'écrire la première diapo |
-| `presentation-html/references/01-direction-artistique-animations.md` | Brief DA, clichés « slop » interdits, rythme des compositions, projecteur, étapes et focus, morphing et coupes, schémas redessinés, graphiques honnêtes, sources | Dès qu'on conçoit le visuel ou les animations |
-| `presentation-html/references/02-mode-presentateur-regie.md` | Mode présentateur invisible, deuxième écran synchronisé, script par étapes, questions du jury, pense-bête, chrono et statistiques par intervenant, édition collaborative du script | Pour une présentation orale, une soutenance ou une répétition |
-| `presentation-html/references/03-technique-verification.md` | Fichier unique hors ligne, modifications par script avec empreintes, recette automatique `deckAudit()`, relecture des captures, PDF de secours, checklist du jour J | À chaque modification du fichier et avant de livrer |
-| `presentation-html/references/04-mode-motion-design.md` | Question de style au démarrage (sobre ou start-up), effets du mode expressif (`data-split`, `data-mask`, `data-depth`, ambiance, balayage de chapitre), chorégraphie d'une diapo, d… | Au cadrage (la question de style), puis dès que le style « start-up, motion design » est choisi |
+| `presentation-html/references/00-narration-structure.md` | Fiche par public et liste noire de mots, matrice « exigence → diapo », scène phare, structure assertion-preuve, principes de Mayer, chiffres observés / simulés / supposés et sourc… | Toujours, avant d'écrire la première diapo |
+| `presentation-html/references/01-direction-artistique-animations.md` | Brief DA, identité tirée du sujet, clichés « slop » interdits, rythme et échelle des compositions, projecteur, étapes et focus, transitions et morphing (FLIP), schémas redessinés,… | Dès qu'on conçoit le visuel ou les animations |
+| `presentation-html/references/02-mode-presentateur-regie.md` | Mode présentateur invisible, deuxième écran synchronisé et sécurisé, script par étapes, questions du jury, chrono, équilibre du temps de parole sur toute la séance, script modifié… | Pour une présentation orale, une soutenance, une répétition, ou quand l'équipe doit relire son texte |
+| `presentation-html/references/03-technique-verification.md` | Fichier unique hors ligne, licences de polices, sauvegarde avant réécriture, plusieurs decks un seul moteur, valeurs provisoires, `deckAudit()`, script de recette et planche conta… | À chaque modification du fichier et avant de livrer |
+| `presentation-html/references/04-mode-motion-design.md` | Question du registre au démarrage (sobre, éditorial motion, spectaculaire), effets des registres animés (`data-split`, `data-mask`, `data-depth`, ambiance, transitions sans balaya… | Au cadrage (la question du registre), puis dès qu'un registre animé est choisi |
 
 ## product-spec-docs
 
@@ -145,6 +145,7 @@ Règles pour les graphiques, dashboards et interfaces d'administration — choix
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | `ux-dataviz-admin/references/09-admin-dataviz-performance-scroll.md` | Grammaire des graphiques (Cleveland & McGill), back-office et dashboards, limitation du scroll, Core Web Vitals, chargement progressif | Graphique, dashboard, tableau de données, back-office, performance perçue |
+| `ux-dataviz-admin/references/10-graphiques-decisionnels.md` | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de sensibilité avec point de bascule calculé, série datée avec rupture d'a… | Graphique qui aide à décider (coût, options, incertitude, seuil), dans un tableau de bord ou une présentation |
 
 ## ux-feedback-module
 

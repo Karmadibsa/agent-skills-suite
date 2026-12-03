@@ -35,7 +35,7 @@ Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (
 | `maintenance-incident` | Incidents, statut « traité » après mise en production, sauvegarde manuelle |
 | `oss-governance` | Licences, dépendances, SECURITY.md |
 | `legal-compliance` | Mentions légales, RGPD, cookies, CGU, CGV, droit à l'image (fiche 05) |
-| `presentation-html` | Pitchs et soutenances HTML, moteur `assets/starter.html` ; style sobre ou start-up (`data-motion="expressif"`, fiche 04) |
+| `presentation-html` | Pitchs et soutenances HTML, moteur `assets/starter.html` 1.3 et script de recette `assets/recette.mjs` ; registres sobre / éditorial / spectaculaire (fiche 04), script modifiable en équipe (fiche 02 §5) |
 
 ## 3. Règles de fonctionnement du dépôt
 

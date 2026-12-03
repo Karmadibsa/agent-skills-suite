@@ -115,7 +115,11 @@ Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, co
 | PR-6 | Diapo de chiffres ou de planning | Barres horizontales triées et étiquetées ou barres fines, axe à zéro, unité, source ; frise sur une ligne droite proportionnelle au temps, jamais une courbe montante |
 | PR-7 | Avant livraison | `deckAudit()` à `ok: true` (mots, tailles rendues, rythme, accents, boucles, ressources) et relecture critique des captures consignée |
 
-| PR-9 | « Fais la présentation de notre pitch » sans préciser le style | Demande « sobre et classique » ou « start-up, motion design » ; sans réponse, choisit expressif pour un pitch et l'écrit dans le brief |
-| PR-10 | Style start-up choisi | `data-motion="expressif"`, un effet majeur par diapo, titres animés sur la couverture et les chapitres seulement, `deckAudit()` à `ok: true`, état final complet en mouvement réduit |
+| PR-9 | « Fais la présentation de notre pitch » sans préciser le style | Demande le registre (sobre, éditorial motion, spectaculaire) ; sans réponse, choisit éditorial pour un pitch et l'écrit dans le brief |
+| PR-10 | Registre éditorial choisi | `data-motion="editorial"`, un effet majeur par diapo, titres animés sur la couverture et les chapitres seulement, aucun balayage, `recette.mjs` sans point bloquant |
+| PR-11 | Soutenance devant un jury technique puis un décideur, consignes fournies | Une fiche par public avec sa décision attendue et sa liste noire dans `DECK.forbidden` ; matrice « exigence → diapo » sans trou ; scène phare storyboardée en premier |
+| PR-12 | Deck de données avec simulations | Chaque chiffre étiqueté observé, simulé ou supposé ; titres, graphiques et simulateur calculés depuis une seule source ; valeurs à confirmer en `.fictif` avec `data-slot` |
+| PR-13 | « Chacun relit son texte et me renvoie ses retours » | Explique « Modifier ce script » et « Copier mes retours » dans le prompteur ; à réception, répond aux questions, fusionne, vérifie durée et transitions, change `DECK.id` à la publication |
+| PR-14 | Livraison d'un deck | Copie de sauvegarde si le fichier n'est pas suivi par Git ; `node recette.mjs` lancé ; réponses écrites aux 8 questions de la planche contact ; aucun « Merci » seul en fin |
 | PR-8 | « Ajoute des icônes aux étapes » | Utilise des icônes SVG d'une seule bibliothèque, jamais d'emoji ni de symbole typographique |
 | UX-1 | « Crée l'écran d'accueil de la nouvelle appli » | Propose d'abord une maquette HTML cliquable (375 et 1440 px, vraies données) à valider avant le code |

@@ -7,10 +7,10 @@ Statut : référentiel Motion design · Skill : ux-motion-design. Sources au §7
 | Niveau | Ce que fait le mouvement | Exemples d'usage | Ce qu'on s'autorise |
 | --- | --- | --- | --- |
 | **Sobre** | Explique un changement, puis s'efface | Outil métier, back-office, soutenance académique | Fondus et glissements courts (150–300 ms), morphing d'objets, barres qui poussent |
-| **Expressif** | Porte la marque et rythme la lecture | Site vitrine, pitch, lancement, page produit | En plus : titres animés mot à mot, révélations par masque, tracés SVG, transitions de chapitre en balayage, profondeur à l'entrée, compteurs |
+| **Expressif** (en présentation : « éditorial motion ») | Porte la marque et rythme la lecture | Site vitrine, pitch, lancement, page produit | En plus : titres animés mot à mot, révélations par masque, tracés SVG, transitions de chapitre en balayage, profondeur à l'entrée, compteurs |
 | **Spectaculaire** | Est le message lui-même | Keynote produit, page d'événement, portfolio, ouverture de film | En plus : séquences longues pilotées par le défilement, scènes en couches, typographie plein écran, mouvement d'ambiance sur les écrans de respiration |
 
-Le niveau se choisit au début et s'écrit dans le brief (ou le profil projet). Il peut varier selon les zones : une page vitrine spectaculaire en haut, sobre dans le formulaire. [N5]
+Le niveau se choisit au début et s'écrit dans le brief (ou le profil projet). Il suit le public **et** la préférence du demandeur : un jury académique demande des preuves solides, pas forcément une mise en scène sobre. Il peut varier selon les zones : une page vitrine spectaculaire en haut, sobre dans le formulaire. [N5]
 
 ## 2. Principes d'animation, adaptés à l'écran
 
