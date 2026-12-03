@@ -88,9 +88,23 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
     await context.close();
   }
 }
+
+// Largeurs intermédiaires : la barre du haut et la mise en page tiennent de 320 px (WCAG 1.4.10) à l'écran large
+const sitePages = pages.filter((p) => !p.includes('/demo.html'));
+const sweep = [320, 600, 768, 901, 1024, 1180];
+for (const width of sweep) {
+  const page = await browser.newPage({ viewport: { width, height: 800 } });
+  for (const path of sitePages) {
+    await page.goto(base + path, { waitUntil: 'load' });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 1) failures.push(`${path} @${width}px : débordement horizontal de ${overflow} px`);
+    runs++;
+  }
+  await page.close();
+}
 await browser.close();
 server.close();
 
 for (const f of failures) console.log(`ÉCHEC : ${f}`);
-console.log(`${runs} chargements (${pages.length} pages × 2 largeurs × 2 réglages de mouvement), ${failures.length} échec(s).`);
+console.log(`${runs} chargements (${pages.length} pages × 2 largeurs × 2 réglages de mouvement, puis ${sitePages.length} pages × ${sweep.length} largeurs), ${failures.length} échec(s).`);
 process.exit(failures.length ? 1 : 0);

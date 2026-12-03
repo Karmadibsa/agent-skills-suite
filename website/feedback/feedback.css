@@ -74,13 +74,15 @@ html.fbk-selecting, html.fbk-selecting * { cursor: crosshair !important; }
   /* Bottom sheet sur mobile */
   .fbk-dialog, .fbk-dialog.fbk-wide { inset: auto 0 0 0; width: 100%; max-width: 100%; max-height: 85vh; border-radius: 14px 14px 0 0; border-bottom: 0; }
 }
-/* Barre du haut sur téléphone : boutons en icônes, logo réduit au symbole — audit AUD-02 */
-@media (max-width: 680px) {
+/* Barre du haut : boutons en icônes dès que la place manque (mode recette seulement) — audit AUD-02 */
+@media (max-width: 1180px) {
   .fbk-entry { gap: 2px; }
   .fbk-entry .btn { position: relative; width: 40px; padding: 0; }
   .fbk-entry .fbk-ic { display: block; }
   .fbk-entry .fbk-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .fbk-entry .fbk-count { position: absolute; top: -4px; right: -4px; margin: 0; min-width: 18px; line-height: 18px; font-size: 0.6875rem; }
+}
+@media (max-width: 680px) {
   html.fbk-on .wordmark > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* mode recette : symbole seul, le nom reste lu */
 }
 @media (prefers-reduced-motion: reduce) {
