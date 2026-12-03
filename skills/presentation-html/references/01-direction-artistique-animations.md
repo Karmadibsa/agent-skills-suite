@@ -35,7 +35,7 @@ Ces procédés signalent un gabarit généré, sans servir l'idée. Le décor qu
 | Étiquette en petites majuscules (« kicker ») au-dessus de chaque titre | Le titre-assertion seul ; un repère de section seulement s'il fait système (chapitres) |
 | Un mot du titre en couleur d'accent sur chaque diapo | **3 titres au plus par deck** contiennent un mot coloré [N6] |
 | Boutons, pilules et badges à reflet ou à halo | Rien : l'écran projeté n'a pas de bouton |
-| Animations en boucle (flottement, pulsation, rotation) sur le contenu | Un mouvement déclenché par l'orateur (§5) |
+| Animations en boucle (flottement, pulsation, rotation) sur le contenu | Un mouvement déclenché par l'orateur (§5) ; en style motion design, une ambiance lente seulement sur une diapo de respiration (fiche `04`) |
 
 Une exception se justifie dans le brief (« la grille de points évoque le papier millimétré de l'ingénieur »), jamais par défaut. [N5]
 
@@ -82,7 +82,7 @@ Une animation aide quand elle montre un changement que le public doit comprendre
 | Compteur (`data-count`) | Un chiffre clé monte jusqu'à sa valeur | Déclenché par une étape, jamais en boucle ; chiffres tabulaires |
 | Morphing (§6) | Un même objet change de place ou de taille entre deux diapos | Voir §6 |
 
-Courbes : sortie franche (`cubic-bezier(0.23, 1, 0.32, 1)`) pour les entrées, jamais `ease-in` pour une apparition. Aucune animation ne bloque la navigation : une flèche passe toujours à l'étape suivante. **Aucune animation en boucle infinie sur le contenu** (contrôlé par `deckAudit()`).
+Courbes : sortie franche (`cubic-bezier(0.23, 1, 0.32, 1)`) pour les entrées, jamais `ease-in` pour une apparition. En style motion design, le mode expressif du moteur ajoute titres animés, masques, profondeur et balayage de chapitre (fiche `04`). Aucune animation ne bloque la navigation : une flèche passe toujours à l'étape suivante. **Aucune animation en boucle infinie sur le contenu** (contrôlé par `deckAudit()`).
 
 ## 6. Transitions : morphing dans un bloc, coupe franche entre chapitres
 

@@ -41,7 +41,7 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 18 skills
+## Les 19 skills
 
 | Skill | À utiliser pour |
 | --- | --- |
@@ -54,6 +54,7 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 | [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, charte, refonte esthétique, briefs visuels |
 | [ux-feedback-module](skills/ux-feedback-module/SKILL.md) | Module de retours contextuels « Bug ou idée ? » |
 | [ux-component-library](skills/ux-component-library/SKILL.md) | Composants soignés : piocher dans la bibliothèque, reproduire un effet vu sur une capture, l'ajouter avec démo et prompt |
+| [ux-motion-design](skills/ux-motion-design/SKILL.md) | Motion design : niveau d'intensité (sobre, expressif, spectaculaire), système de mouvement, effets « start-up » sans dépendance, accessibilité et fluidité |
 | [api-data-architecture](skills/api-data-architecture/SKILL.md) | Schéma de données, migrations, contrats d'API, RGPD |
 | [clean-code-security](skills/clean-code-security/SKILL.md) | Écrire et sécuriser le code : architecture simple, OWASP, secrets, hygiène Git |
 | [qa-perf-observability](skills/qa-perf-observability/SKILL.md) | Tests, Core Web Vitals, sobriété, logs sans données personnelles |
@@ -166,10 +167,14 @@ Chaque skill doit apparaître avec au moins une fiche. Pour un contrôle complet
 agent-skills-suite/
 ├── skills/<nom>/        # SKILL.md + references/*.md, un dossier par skill
 ├── shared/              # bloc commun recopié dans chaque SKILL.md, compléments externes de l'index
-├── scripts/             # check_skills.py : vérification de la suite
+├── scripts/             # check_skills.py (suite), check_components.py (bibliothèque), smoke_site.mjs (test navigateur)
 ├── evals/               # scénarios de test manuels
-├── docs/                # architecture, synthèse, notes de refonte
+├── docs/                # architecture, audits, passation (HANDOFF.md)
 ├── website/             # vitrine statique publiée par Netlify sur agent-skills-suite.am-creative.fr
+│   ├── composants/      # bibliothèque de composants (catalog.js + un dossier par composant)
+│   └── feedback/        # module « Bug ou idée ? », actif seulement en local ou avec ?retours=1
+├── inbox/               # captures à transformer en composants (ignoré par Git, sauf son README)
+├── CHANGELOG.md         # historique des versions
 ├── start.bat            # aperçu local de la vitrine sous Windows (http://localhost:8080)
 ├── .github/workflows/   # vérification automatique à chaque push et PR
 ├── LICENSE              # MIT (scripts et code du site)
@@ -187,7 +192,22 @@ agent-skills-suite/
    ```
 
    Le script contrôle le frontmatter, la taille des `SKILL.md`, les liens vers `references/`, la synchronisation du bloc commun et du registre 00B partagé entre les skills UX, la fraîcheur de l'index des fiches et l'absence de tableaux cassés. `--fix` régénère tout ce qui est généré. La même vérification tourne sur GitHub à chaque push et pull request.
-3. Jouer les scénarios concernés de [evals/scenarios.md](evals/scenarios.md) et noter le résultat dans la PR.
+3. Pour la bibliothèque de composants (`website/composants/`) :
+
+   ```bash
+   python scripts/check_components.py
+   ```
+
+   Il vérifie chaque fiche du catalogue, la démo, le CSS et le JS, la gestion du mouvement réduit et l'absence de ressource externe.
+4. Pour le site, le test de fumée charge chaque page dans un navigateur, à 1280 et 375 px, avec et sans mouvement réduit :
+
+   ```bash
+   npm install --no-save --no-package-lock playwright@1.65.2
+   npx playwright install chromium
+   node scripts/smoke_site.mjs
+   ```
+
+5. Jouer les scénarios concernés de [evals/scenarios.md](evals/scenarios.md) et noter le résultat dans la PR, puis compléter [CHANGELOG.md](CHANGELOG.md).
 
 **Retours d'expérience.** À la fin d'un chantier, les skills proposent un court retour d'expérience : ce qui a manqué, la règle proposée et le skill visé (modèle dans [skills/start-here/references/retour-experience.md](skills/start-here/references/retour-experience.md)). Rien n'est envoyé automatiquement ; pour le partager, ouvrez une issue avec le modèle « Retour d'expérience ».
 

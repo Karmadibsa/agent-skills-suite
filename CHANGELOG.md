@@ -1,0 +1,65 @@
+# Historique des versions
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La suite n'a pas encore de version globale publiée : chaque skill porte sa propre version dans `metadata.version` (SemVer), et les entrées sont regroupées par date. Détail complet : `git log`.
+
+## Non publié
+
+### Ajouté
+
+- Skill `ux-motion-design` : principes et recettes du motion design pour le web et les présentations (courbes, durées, chorégraphie, défilement, transitions, typographie animée), avec garde-fous d'accessibilité et liste des clichés à éviter.
+- Test de fumée dans un navigateur (`scripts/smoke_site.mjs`, en CI) : accueil, bibliothèque et toutes les démos, à 1280 et 375 px, avec et sans mouvement réduit.
+- Menu mobile sur le site (sous 680 px), `robots.txt`, `sitemap.xml`, en-têtes de sécurité Netlify.
+- Ce fichier.
+
+### Modifié
+
+- `presentation-html` : choix de style au démarrage (sobre et classique, ou start-up et motion design) et mode « motion » appuyé sur `ux-motion-design`.
+- Module « Bug ou idée ? » : boutons en icônes sur téléphone, `?retours=0` pour voir le site comme le public, liste « Mes retours » construite sans HTML interpolé.
+- README : structure du dépôt, bibliothèque de composants et vérifications.
+
+### Corrigé
+
+- Débordement horizontal de la barre du haut à 375 px.
+
+## 2026-12-02
+
+### Ajouté
+
+- Skill `ux-component-library` 1.0.0 et bibliothèque de composants (`website/composants/`) : 20 composants avec démo, code, prompt, lot de prompts et copie en un seul fichier ; `scripts/check_components.py` et ses tests.
+- Module « Bug ou idée ? » sur le site, actif seulement en local.
+- Statut obligatoire de chaque vérification (Exécuté, Lu dans le code, Simulé, Non fait) dans le bloc commun ; vérification de l'installation dans `start-here` 1.2.0 ; table de couverture dans `full-project-audit` 2.3.0 ; porte de sortie dans `qa-perf-observability` 2.1.0.
+- Scénarios de test pour ces règles et pour la bibliothèque (`evals/scenarios.md`).
+- Rapport d'audit complet (`docs/audit/2026-12-02-rapport.md`).
+
+### Modifié
+
+- `presentation-html` 1.1.0 : moteur sans thème imposé, règles anti-slop, recette automatique `deckAudit()`.
+- `release-deployment` 1.1.0 : Markdown réparé, aucun tag poussé sans accord.
+
+## 2026-11-30
+
+### Ajouté
+
+- Skill `presentation-html` avec son moteur de présentation prêt à l'emploi.
+- Retour d'expérience de fin de chantier sur les skills.
+- Icônes SVG à la place des emoji ; maquette HTML avant toute nouvelle interface.
+
+## 2026-11-29
+
+### Ajouté
+
+- Fiches SOLID et ACID ; retours terrain LunAndRun appliqués (6 lots).
+- Prompts de veille et de correction pour l'étude des skills populaires.
+
+## 2026-11-26
+
+### Ajouté
+
+- Import des skills depuis Drive, point d'entrée `start-here`, bloc commun partagé, index généré des fiches.
+- Skill `legal-compliance` ; découpage de `ux-ui-design` en cinq skills.
+- Vitrine : identité éditoriale claire, polices hébergées, démo avant/après réelle, prompt par skill, `start.bat`.
+- CI : vérificateur des skills, scénarios de test manuels.
+
+### Modifié
+
+- Licence des contenus : CC BY-NC-SA 4.0, licence commerciale sur demande.

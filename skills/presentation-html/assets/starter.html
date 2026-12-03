@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="a-remplacer">
+<html lang="fr" data-theme="a-remplacer" data-motion="sobre">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Présentation — modèle</title>
 <!--
-  Moteur de présentation (skill presentation-html v1.1). Un seul fichier, aucune dépendance, fonctionne hors ligne.
+  Moteur de présentation (skill presentation-html v1.2). Un seul fichier, aucune dépendance, fonctionne hors ligne.
 
   CE FICHIER EST UN MOTEUR, PAS UN THÈME. Le bloc « THÈME » ci-dessous est volontairement neutre et provisoire :
   le remplacer intégralement après le brief de direction artistique (fiche 01 §1), puis retirer data-theme="a-remplacer".
@@ -25,6 +25,15 @@
   Morphing : même style="view-transition-name: x" sur un OBJET (visuel, chiffre, nœud) de deux diapos consécutives
              du même bloc. Changement de bloc = coupe franche automatique.
   Recette : deckAudit() dans la console, ou ouvrir le fichier avec ?audit=1 (fiche 03)
+
+  STYLE (fiche 04) : <html data-motion="sobre"> par défaut ; data-motion="expressif" active la couche motion design :
+    data-split     titre dont les mots montent dans un masque (au chargement de la diapo, ou à son étape data-beat)
+    data-mask      révélation par masque : data-mask="" (gauche vers droite), "up" (bas vers haut), "circle" (depuis le centre)
+    data-depth="0.8"  entrée en profondeur : plus la valeur est grande, plus l'élément vient de loin
+    style="--d: 200ms"  retard d'un effet, pour chorégraphier une diapo
+    data-ambient   mouvement d'ambiance lent (animation définie dans le thème), seulement sur une diapo data-bare
+    Changement de bloc : balayage de chapitre au lieu de la coupe franche (data-transition="cut" garde la coupe)
+  Aucun de ces attributs n'a d'effet en mode sobre ; avec le mouvement réduit, tout s'affiche dans l'état final.
 -->
 <style>
 /* ===== THÈME — provisoire et neutre, à remplacer intégralement après le brief DA ===== */
@@ -120,6 +129,31 @@ path.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashof
 .slide.active [data-r] { animation: rise 450ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
 
+/* ===== Couche motion design (fiche 04) : active seulement avec <html data-motion="expressif"> ===== */
+:root { --expo: cubic-bezier(0.16, 1, 0.3, 1); --swing: cubic-bezier(0.65, 0, 0.35, 1); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+[data-split] .w > span { display: inline-block; }
+html[data-motion="expressif"] .slide.active [data-split][data-r] { animation: none; }
+html[data-motion="expressif"] .slide.active [data-split]:not([data-beat]) .w > span,
+html[data-motion="expressif"] .slide.active [data-split][data-beat].on .w > span { animation: word-up 900ms var(--expo) both; animation-delay: calc(var(--d, 0ms) + var(--wi, 0) * 45ms); }
+@keyframes word-up { from { transform: translateY(110%); } }
+[data-mask="up"] { --mask-kf: mask-up; } [data-mask="circle"] { --mask-kf: mask-circle; }
+html[data-motion="expressif"] .slide.active [data-mask]:not([data-beat]),
+html[data-motion="expressif"] .slide.active [data-mask][data-beat].on { animation: var(--mask-kf, mask-left) 1000ms var(--expo) both; animation-delay: var(--d, 0ms); }
+@keyframes mask-left { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes mask-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes mask-circle { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+html[data-motion="expressif"] .slide.active [data-depth]:not([data-beat]),
+html[data-motion="expressif"] .slide.active [data-depth][data-beat].on { animation: depth-in 1400ms var(--expo) both; animation-delay: var(--d, 0ms); }
+@keyframes depth-in { from { opacity: 0; transform: translate3d(calc(var(--depth, 0.5) * 160px), 0, 0) scale(calc(1 + var(--depth, 0.5) * 0.06)); } }
+html:not([data-motion="expressif"]) [data-ambient] { animation: none !important; }
+/* Balayage de chapitre : la nouvelle diapo se découvre de droite à gauche */
+html[data-vt="chapter"]::view-transition-old(root) { animation: none; }
+html[data-vt="chapter"]::view-transition-new(root) { animation: chapter-wipe 800ms var(--swing) both; }
+@keyframes chapter-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+.thumb .mini [data-split] .w > span, .thumb .mini [data-mask], .thumb .mini [data-depth], .thumb .mini [data-ambient] { animation: none !important; }
+
 /* Transitions : morphing des objets nommés à l'intérieur d'un bloc (la coupe franche entre blocs est gérée par le script) */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; }
 ::view-transition-group(*) { animation-duration: 640ms; animation-timing-function: var(--morph); }
@@ -200,6 +234,7 @@ body.regie .p-next { display: none; }
   [data-beat] { opacity: 1 !important; transform: none !important; }
   .focus [data-f] { opacity: 1 !important; }
   .hbars .b { transform: none !important; } path.draw { stroke-dashoffset: 0 !important; }
+  [data-split] .w > span, [data-mask], [data-depth], [data-ambient] { animation: none !important; }
   .foot, .presenter, .toc, .black { display: none !important; }
 }
 </style>
@@ -213,7 +248,7 @@ body.regie .p-next { display: none; }
       <div class="split">
         <div>
           <p data-r style="--i:0; margin-bottom: 40px;">Soutenance · 12 décembre 2026 [exemple]</p>
-          <h1 data-r style="--i:1">Relancer les bénévoles sans y penser.</h1>
+          <h1 data-r data-split style="--i:1">Relancer les bénévoles sans y penser.</h1>
           <p data-r style="--i:2; margin-top: 48px;">Julie, Mathis, Kenza, Robin</p>
         </div>
         <figure class="cover-shot ph" style="view-transition-name: produit">Capture réelle du produit<br>(image embarquée en base64)</figure>
@@ -295,7 +330,7 @@ body.regie .p-next { display: none; }
 
     <!-- 07 · Respiration « phrase seule » ; changement de bloc = coupe franche. -->
     <section class="slide center" data-bare data-block="Démo" data-speaker="Robin" data-title="Démo">
-      <p class="statement">Publier un créneau prend vingt secondes. Regardez.</p>
+      <p class="statement" data-split>Publier un créneau prend vingt secondes. Regardez.</p>
       <aside class="notes">
         <p>Je bascule sur l'application et je tape : <code class="copy">Créneau samedi 10 h, accueil, 3 personnes</code></p>
         <p>Si la démo plante : annexe A2 (plan B), touche S puis clic sur A2.</p>
@@ -385,6 +420,17 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
   const slides = $$('.stage > .slide');
   let i = 0, b = 0, syncing = false, scaleNow = 1;
 
+  /* --- Couche motion design (fiche 04) --- */
+  const MOTION = document.documentElement.dataset.motion === 'expressif';
+  if (MOTION) {
+    /* Les mots sont découpés pour l'animation ; le texte complet reste lu une fois (span .sr) et compté par la recette */
+    $$('.stage [data-split]').forEach(el => {
+      const text = el.textContent.trim().replace(/\s+/g, ' ');
+      el.innerHTML = '<span class="sr">' + esc(text) + '</span>' + text.split(' ').map((w, k) => '<span class="w" aria-hidden="true"><span style="--wi:' + k + '">' + esc(w) + '</span></span>').join(' ');
+    });
+    $$('.stage [data-depth]').forEach(el => el.style.setProperty('--depth', el.dataset.depth || 0.5));
+  }
+
   const live = (e) => !e.closest('.notes');
   const beatEls = (s) => $$('[data-beat]', s).filter(live);
   const beatsOf = (s) => Math.max(0, ...beatEls(s).map(e => +e.dataset.beat || 0), ...$$('[data-f]', s).filter(live).map(e => +e.dataset.f || 0));
@@ -460,15 +506,18 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
     const from = slides[i], to = slides[ni];
     const slideChanged = ni !== i;
     const cut = slideChanged && (to.dataset.block !== from.dataset.block || to.dataset.transition === 'cut');
+    /* Mode expressif : un changement de bloc devient un balayage de chapitre, sauf data-transition="cut" */
+    const chapter = cut && MOTION && to.dataset.transition !== 'cut';
     i = ni; b = nb;
     history.replaceState(null, '', location.search + '#' + (i + 1) + (b ? '.' + b : ''));
     if (!fromRemote) broadcast();
     if (vt) { try { vt.skipTransition(); } catch (e) { /* déjà terminée */ } vt = null; }
-    if (slideChanged && !cut && document.startViewTransition && !reduced && !isRegie) {
+    if (slideChanged && (!cut || chapter) && document.startViewTransition && !reduced && !isRegie) {
+      if (chapter) document.documentElement.dataset.vt = 'chapter';
       const t = vt = document.startViewTransition(render);
       /* Une transition sautée (flèche pressée vite) ou abandonnée rejette ces promesses : c'est normal, pas une erreur. */
       t.ready.catch(() => {}); t.updateCallbackDone.catch(() => {});
-      t.finished.catch(() => {}).then(() => { if (vt === t) vt = null; });
+      t.finished.catch(() => {}).then(() => { if (vt === t) vt = null; if (!vt) document.documentElement.removeAttribute('data-vt'); });
     } else render();
   }
   const next = () => (b < beatsOf(slides[i]) ? go(i, b + 1) : go(i + 1, 0));
@@ -603,10 +652,16 @@ const AUDIT = { wordsWarn: 30, wordsMax: 45, wordsAnnex: 60, bodyMin: 28, captio
       i = k; b = beatsOf(s); render();
       s.getAnimations({ subtree: true }).forEach(a => {
         let loop = false; try { loop = a.effect.getComputedTiming().iterations === Infinity; } catch (e) { /* ignorée */ }
-        if (loop) errors.push(label(k) + ' : animation en boucle infinie (' + (a.animationName || 'transition') + ')');
+        const ambient = a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('[data-ambient]');
+        if (loop && ambient) { /* ambiance autorisée : contrôlée plus bas */ }
+        else if (loop) errors.push(label(k) + ' : animation en boucle infinie (' + (a.animationName || 'transition') + ')');
         else { try { a.finish(); } catch (e) { /* ignorée */ } }
       });
       const annex = !!s.dataset.annex;
+      const amb = $$('[data-ambient]', s).length;
+      if (amb && !s.hasAttribute('data-bare')) errors.push(label(k) + ' : mouvement d’ambiance sur une diapo de contenu (réservé aux diapos data-bare)');
+      if (amb > 1) errors.push(label(k) + ' : ' + amb + ' mouvements d’ambiance (un seul par diapo)');
+      $$('[data-split]', s).forEach(e => { const n = (e.querySelector('.sr') || e).textContent.trim().split(/\s+/).length; if (n > 14) warns.push(label(k) + ' : titre animé de ' + n + ' mots (cible ≤ 14)'); });
       let nWords = 0, minBody = Infinity, minCap = Infinity;
       const walker = document.createTreeWalker(s, NodeFilter.SHOW_TEXT);
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {

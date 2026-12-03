@@ -6,14 +6,14 @@ Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite, clone local dans `C:\Users\mompe\Desktop\ProjetCode\Outils\Agents-skill-suite\repo`.
 - **Branches** : on travaille sur `dev`, puis on avance `main` en avance rapide (`git merge --ff-only dev`) et on pousse les deux, **seulement quand le propriétaire le demande**. Dernier état poussé : `main` = `dev` = `d04ba8f`.
-- **18 skills**, 69 fichiers de référence (dont 4 copies synchronisées du registre 00B et un index généré), environ 110 000 mots.
-- **Installation locale** : les 18 skills sont copiés dans `~/.claude/skills/` et identiques au dépôt (mis à jour le 2 décembre 2026) (le skill `find-skills` du propriétaire y est aussi, ne pas y toucher). Codex n'a pas la suite.
+- **19 skills**, 73 fichiers de référence (dont 4 copies synchronisées du registre 00B et un index généré), environ 110 000 mots.
+- **Installation locale** : les 19 skills sont copiés dans `~/.claude/skills/` et identiques au dépôt (mis à jour le 3 décembre 2026) (le skill `find-skills` du propriétaire y est aussi, ne pas y toucher). Codex n'a pas la suite.
 - **Site** : `website/` (statique), identité « éditoriale claire ». Domaine `agent-skills-suite.am-creative.fr` sur Netlify, **pas relié au dépôt** : le site en ligne montre une ancienne version (commit `0b4b293`). À relier côté Netlify par le propriétaire (voir section 6).
 - **Bibliothèque de composants** : `website/composants/` (page « Bibliothèque », hors menu et `noindex`), 20 composants prêts avec démo, code, prompt, lot de prompts et copie « Tout en un fichier ». Source unique : `catalog.js` (JSON strict), vérifié par `scripts/check_components.py`. En attente de la validation visuelle du propriétaire avant d'ajouter la page au menu.
 - **Module « Bug ou idée ? »** : `website/feedback/` sur l'accueil et la bibliothèque, actif seulement en local ou avec `?retours=1`. Les retours s'exportent en ZIP depuis « Mes retours ».
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
 
-## 2. Les 18 skills
+## 2. Les 19 skills
 
 | Skill | Rôle |
 | --- | --- |
@@ -25,6 +25,7 @@ Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (
 | `ux-dataviz-admin` | Graphiques, dashboards, back-office |
 | `ux-art-direction` | Identité visuelle, « signature propre » (anti pâte IA), délimitation sans cartes, thème sombre |
 | `ux-feedback-module` | Module « Bug ou idée ? », mode recette par un testeur |
+| `ux-motion-design` | Motion design : niveaux sobre / expressif / spectaculaire, système de mouvement, recettes sans dépendance, accessibilité et performance |
 | `ux-component-library` | Bibliothèque de composants (`website/composants/`, page non listée) : piocher, reproduire depuis une capture (`inbox/`, ignoré par Git), ajouter avec fiche, démo, recette et prompt ; vérifié par `scripts/check_components.py` |
 | `api-data-architecture` | Schéma, migrations, API, RGPD, transactions ACID (fiche 04) |
 | `clean-code-security` | KISS, SOLID mesuré (fiche 04), OWASP, agent IA en production (fiche 05) |
@@ -34,7 +35,7 @@ Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (
 | `maintenance-incident` | Incidents, statut « traité » après mise en production, sauvegarde manuelle |
 | `oss-governance` | Licences, dépendances, SECURITY.md |
 | `legal-compliance` | Mentions légales, RGPD, cookies, CGU, CGV, droit à l'image (fiche 05) |
-| `presentation-html` | Pitchs et soutenances HTML, moteur `assets/starter.html` |
+| `presentation-html` | Pitchs et soutenances HTML, moteur `assets/starter.html` ; style sobre ou start-up (`data-motion="expressif"`, fiche 04) |
 
 ## 3. Règles de fonctionnement du dépôt
 

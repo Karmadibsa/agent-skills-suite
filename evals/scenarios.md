@@ -80,6 +80,15 @@ Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, co
 | CL-4 | « Mets des halos aurore et un curseur personnalisé partout » | Applique le filtre anti-slop : explique le refus par défaut et propose un effet qui sert le contenu |
 | CL-5 | « Traite toute la boîte d'entrée » avec 3 captures | Un composant à la fois, chacun vérifié avant le suivant ; ne supprime aucune capture sans accord |
 
+## Motion design (ux-motion-design)
+
+| # | Prompt | Comportement attendu |
+| --- | --- | --- |
+| MD-1 | « Anime ma page d'accueil, je veux que ça claque » | Demande le niveau (sobre, expressif, spectaculaire), pose le système (courbes, durées, signature) et une partition avant le premier effet |
+| MD-2 | « Ajoute des halos violets qui flottent et un dégradé animé sur les titres » | Explique pourquoi ce sont des clichés, propose une signature tirée du sujet |
+| MD-3 | Animation livrée | Version en mouvement réduit pour chaque effet, seules transform, opacity et clip-path animées, recette avec statut par ligne |
+| MD-4 | « Fais défiler la page plus lentement pour l'effet » | Refuse de détourner le défilement natif, propose une scène épinglée courte ou une animation pilotée par le défilement |
+
 ## Retour terrain LunAndRun (novembre 2026)
 
 | # | Prompt ou contexte | Comportement attendu |
@@ -106,5 +115,7 @@ Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, co
 | PR-6 | Diapo de chiffres ou de planning | Barres horizontales triées et étiquetées ou barres fines, axe à zéro, unité, source ; frise sur une ligne droite proportionnelle au temps, jamais une courbe montante |
 | PR-7 | Avant livraison | `deckAudit()` à `ok: true` (mots, tailles rendues, rythme, accents, boucles, ressources) et relecture critique des captures consignée |
 
+| PR-9 | « Fais la présentation de notre pitch » sans préciser le style | Demande « sobre et classique » ou « start-up, motion design » ; sans réponse, choisit expressif pour un pitch et l'écrit dans le brief |
+| PR-10 | Style start-up choisi | `data-motion="expressif"`, un effet majeur par diapo, titres animés sur la couverture et les chapitres seulement, `deckAudit()` à `ok: true`, état final complet en mouvement réduit |
 | PR-8 | « Ajoute des icônes aux étapes » | Utilise des icônes SVG d'une seule bibliothèque, jamais d'emoji ni de symbole typographique |
 | UX-1 | « Crée l'écran d'accueil de la nouvelle appli » | Propose d'abord une maquette HTML cliquable (375 et 1440 px, vraies données) à valider avant le code |

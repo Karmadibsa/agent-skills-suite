@@ -71,7 +71,6 @@
 body:has(.lot-bar:not([hidden])) .lib { padding-bottom: calc(var(--s10) + 80px); }
 
 @media (max-width: 720px) {
-  .nav { display: none; }
   .lib { padding-top: var(--s6); }
   .stage .seg { display: none; } /* sur un téléphone, la démo est déjà à la taille du téléphone */
   .stage-view iframe { height: 340px; }

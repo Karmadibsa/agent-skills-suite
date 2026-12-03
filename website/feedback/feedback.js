@@ -1,6 +1,6 @@
 /* Module « Bug ou idée ? » — skill ux-feedback-module, fiche 08 (mode A : stockage local et export ZIP).
    Sans dépendance. Actif seulement en local (localhost, 127.0.0.1) ou après ?retours=1 (désactiver : ?retours=0),
-   pour que les visiteurs du site en ligne ne le voient pas.
+   pour que les visiteurs du site en ligne ne le voient pas. ?retours=0 le coupe aussi en local, le temps de la page.
    Écarts assumés avec la fiche : pas de détection des noms propres (une expression régulière ne sait pas le faire
    de façon fiable), pas de zoom à la molette (Alt + flèches à la place), pas de traversée du Shadow DOM. */
 (() => {
@@ -17,7 +17,8 @@
   let flagged = false;
   try { flagged = localStorage.getItem(FLAG) === '1'; } catch { /* stockage indisponible */ }
   const local = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
-  if (!local && !flagged) return;
+  // ?retours=0 coupe aussi le module en local pour la page en cours : utile pour voir le site tel que le public le voit
+  if (params.get('retours') === '0' || (!local && !flagged)) return;
 
   // ---------- Diagnostic auto-collecté (60 dernières secondes, 5 entrées max) ----------
   const diag = { errors: [], net: [], crumbs: [] };
@@ -148,10 +149,12 @@
   const ICON_X = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
 
+  // Sur téléphone, les deux boutons passent en icônes (le texte reste lu par les lecteurs d'écran)
   const entry = h(`<span class="fbk-entry" data-fbk>
-      <button type="button" class="btn btn-ghost" id="fbk-start">Bug ou idée<span class="fbk-label-long">&nbsp;?</span></button>
-      <button type="button" class="btn btn-ghost" id="fbk-mine" aria-label="Mes retours">Mes retours<span class="fbk-count" id="fbk-count" hidden></span></button>
+      <button type="button" class="btn btn-ghost" id="fbk-start" aria-label="Bug ou idée ?">${ICON_BUG.replace('<svg', '<svg class="fbk-ic"')}<span class="fbk-text">Bug ou idée ?</span></button>
+      <button type="button" class="btn btn-ghost" id="fbk-mine" aria-label="Mes retours"><svg class="fbk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M6 5h12l2 8v6H4v-6z"/></svg><span class="fbk-text">Mes retours</span><span class="fbk-count" id="fbk-count" hidden></span></button>
     </span>`);
+  document.documentElement.classList.add('fbk-on');
   const host = document.querySelector('.topbar-actions');
   if (host) host.prepend(entry);
   else { entry.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:50'; document.body.append(entry); }
@@ -598,7 +601,14 @@
       ul.replaceChildren();
       if (!items.length) { ul.append(h('<li><p class="fbk-empty">Aucun retour pour le moment. Utilisez « Bug ou idée ? » sur n\'importe quel élément de la page.</p></li>')); return; }
       for (const it of items) {
-        const li = h(`<li><div class="fbk-meta"><span class="fbk-kind" data-kind="${it.kind}">${it.kind === 'bug' ? 'Bug' : 'Idée'}</span><strong></strong><small></small></div><p style="margin:0"></p><div class="fbk-actions"><button type="button" class="fbk-btn fbk-small" data-copy="${it.id}">Copier</button><button type="button" class="fbk-btn fbk-small fbk-danger" data-del="${it.id}">Supprimer</button></div></li>`);
+        // Gabarit fixe, valeurs posées ensuite avec dataset et textContent : rien du stockage n'est interprété comme du HTML
+        const li = h('<li><div class="fbk-meta"><span class="fbk-kind"></span><strong></strong><small></small></div><p style="margin:0"></p><div class="fbk-actions"><button type="button" class="fbk-btn fbk-small">Copier</button><button type="button" class="fbk-btn fbk-small fbk-danger">Supprimer</button></div></li>');
+        const kind = li.querySelector('.fbk-kind');
+        kind.dataset.kind = it.kind === 'bug' ? 'bug' : 'idee';
+        kind.textContent = it.kind === 'bug' ? 'Bug' : 'Idée';
+        const [copyB, delB] = li.querySelectorAll('.fbk-actions button');
+        copyB.dataset.copy = it.id;
+        delB.dataset.del = it.id;
         li.querySelector('strong').textContent = it.title || it.body.slice(0, 60);
         li.querySelector('small').textContent = `${it.id} · ${new Date(it.at).toLocaleString('fr-FR')}${it.hasShot ? ' · avec capture' : ''}`;
         li.querySelector('p').textContent = it.target ? it.target.crumbs.join(' › ') : 'Page entière';

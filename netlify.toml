@@ -1,2 +1,13 @@
 [build]
   publish = "website"
+
+# En-têtes de sécurité (rapport d'audit 2026-12-02, AUD-06).
+# Pas encore de Content-Security-Policy stricte : les pages ont de petits scripts en ligne
+# (thème, démos) qu'il faudrait d'abord sortir dans des fichiers ou déclarer par empreinte.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), display-capture=(self)"

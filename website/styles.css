@@ -547,8 +547,15 @@ h3 { font-weight: 600; }
   .track summary::after { grid-column: 2; grid-row: 1 / span 2; }
   .section { padding: var(--s9) 0; }
 }
+/* Menu mobile (menu.js) : bouton visible seulement sous 680 px */
+.nav-toggle { display: none; }
 @media (max-width: 680px) {
   .nav { display: none; }
+  .nav-toggle { display: inline-grid; }
+  .topbar-actions > a.btn[href*="github.com"] { display: none; } /* place pour le menu ; GitHub reste dans le pied de page */
+  .nav.is-open { position: absolute; top: 100%; left: 0; right: 0; display: flex; flex-direction: column; gap: 0; margin: 0; padding: var(--s2) 16px var(--s4); background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08); }
+  .nav.is-open a { display: flex; align-items: center; min-height: 48px; padding: 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .nav.is-open a:last-child { border-bottom: 0; }
   .topbar-actions { margin-left: auto; }
   .hero { padding: var(--s7) 0 var(--s9); }
   .hero-lead { font-size: 1.0625rem; }

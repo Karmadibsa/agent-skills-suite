@@ -66,7 +66,7 @@ Pas de fiche listée dans la table de routage : lire le SKILL.md.
 
 ## presentation-html
 
-Création de présentations et soutenances en HTML qui impressionnent dès le premier jet — structure assertion-preuve, une idée par diapo, direction artistique forte, animations utiles par étapes, transitions qui morphent, graphiques animés honnêtes, mode prése…
+Création de présentations et soutenances en HTML qui impressionnent dès le premier jet — au choix sobre et classique, ou start-up et motion design (titres animés, révélations par masque, profondeur, transitions de chapitre) — structure assertion-preuve, une i…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -74,6 +74,7 @@ Création de présentations et soutenances en HTML qui impressionnent dès le pr
 | `presentation-html/references/01-direction-artistique-animations.md` | Brief DA, clichés « slop » interdits, rythme des compositions, projecteur, étapes et focus, morphing et coupes, schémas redessinés, graphiques honnêtes, sources | Dès qu'on conçoit le visuel ou les animations |
 | `presentation-html/references/02-mode-presentateur-regie.md` | Mode présentateur invisible, deuxième écran synchronisé, script par étapes, questions du jury, pense-bête, chrono et statistiques par intervenant, édition collaborative du script | Pour une présentation orale, une soutenance ou une répétition |
 | `presentation-html/references/03-technique-verification.md` | Fichier unique hors ligne, modifications par script avec empreintes, recette automatique `deckAudit()`, relecture des captures, PDF de secours, checklist du jour J | À chaque modification du fichier et avant de livrer |
+| `presentation-html/references/04-mode-motion-design.md` | Question de style au démarrage (sobre ou start-up), effets du mode expressif (`data-split`, `data-mask`, `data-depth`, ambiance, balayage de chapitre), chorégraphie d'une diapo, d… | Au cadrage (la question de style), puis dès que le style « start-up, motion design » est choisi |
 
 ## product-spec-docs
 
@@ -162,6 +163,16 @@ Règles d'ergonomie pour les formulaires, modales, navigation, listes, kanban, s
 | `ux-forms-navigation/references/05-desktop-et-mobile-une-main.md` | Zone du pouce, cibles tactiles, navigation basse sur mobile ; densité, raccourcis clavier et focus sur desktop | Dès que l'écran doit fonctionner sur mobile, desktop ou les deux |
 | `ux-forms-navigation/references/10-navigation-listes-kanban-statuts.md` | Sidebar ou topbar, éviter les écrans dans les écrans, listes et kanban accessibles, statuts triple-codés, interfaces pour non-informaticiens | Navigation d'application, vues de gestion, listes, tableaux, statuts |
 | `ux-forms-navigation/references/11-formulaires-modales-espace.md` | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigations hybrides, zone utile | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
+
+## ux-motion-design
+
+Motion design pour le web, les interfaces et les présentations — choisir le niveau d'intensité (sobre, expressif, spectaculaire), poser un système de mouvement (courbes, durées, chorégraphie), réaliser des effets « start-up » sans dépendance (typographie anim…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `ux-motion-design/references/01-principes-systeme-choregraphie.md` | Les trois niveaux d'intensité, principes d'animation adaptés à l'écran, jetons de courbes et de durées, chorégraphie (décalage, chevauchement, hiérarchie), clichés à éviter | Toujours, avant le premier effet : choisir le niveau et poser le système |
+| `ux-motion-design/references/02-techniques-recettes.md` | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (View Transitions), FLIP, défilement piloté, profondeur, compteurs, mouvement d'ambiance, quand uti… | Au moment de réaliser un effet |
+| `ux-motion-design/references/03-accessibilite-performance-recette.md` | Mouvement réduit, troubles vestibulaires, WCAG 2.2.2 / 2.3.1 / 2.3.3, propriétés qui ne coûtent rien au navigateur, budget d'images, grille de recette | Avant de livrer, et pour auditer des animations existantes |
 
 ## ux-ui-design
 

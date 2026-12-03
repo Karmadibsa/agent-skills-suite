@@ -23,7 +23,7 @@ Pour chaque diapo, écrire une ligne avant de concevoir quoi que ce soit :
 | --- | --- | --- | --- | --- | --- | --- |
 | 03 | Pitch | Mathis | « Les associations perdent 3 h par semaine à relancer leurs bénévoles » | Le chiffre, mesuré auprès de 12 associations | Grand chiffre seul (morphe vers la barre de la 04) | « Comparons-les au reste du travail. » |
 
-La colonne **Composition** reprend un archétype de la fiche `01` §3 ; le plan complet doit respecter le rythme spatial (jamais 3 compositions identiques d'affilée, des diapos de respiration). Les objets qui passent d'une diapo à la suivante y sont notés : ce sont les raccords morphés.
+En style motion design (fiche `04`), ajouter une colonne **Mouvement** : l'effet majeur de la diapo, son ordre et sa raison. La colonne **Composition** reprend un archétype de la fiche `01` §3 ; le plan complet doit respecter le rythme spatial (jamais 3 compositions identiques d'affilée, des diapos de respiration). Les objets qui passent d'une diapo à la suivante y sont notés : ce sont les raccords morphés.
 
 Règles :
 

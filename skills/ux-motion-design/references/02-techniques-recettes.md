@@ -1,0 +1,122 @@
+# 02 — Techniques et recettes sans dépendance
+
+Statut : référentiel Motion design · Skill : ux-motion-design. Toutes les recettes utilisent les jetons de la fiche `01` §3 et prévoient leur version immobile (fiche `03` §1). Les composants déjà prêts de la bibliothèque (`ux-component-library`) sont cités quand ils existent.
+
+## 1. Quel outil pour quel effet
+
+| Besoin | Outil natif | Quand prendre une bibliothèque |
+| --- | --- | --- |
+| Entrée, sortie, survol | Transition ou `@keyframes` CSS | Jamais |
+| Séquence pilotée par le code (étapes, clics) | Web Animations API (`el.animate()`) | Jamais pour quelques éléments |
+| Animation liée au défilement | `animation-timeline: scroll()` / `view()` (repli JS si non supporté) | Scènes longues avec de nombreux objets synchronisés : GSAP + ScrollTrigger (licence gratuite à vérifier selon l'usage) |
+| Passage d'un état ou d'une page à l'autre | View Transitions API (`document.startViewTransition`, `@view-transition`) | Jamais |
+| Déplacement d'un élément dans la mise en page | FLIP (mesurer, inverser, animer `transform`) | Listes réordonnées complexes |
+| Illustration animée par un motion designer | — | Lottie ou Rive, avec un repli image fixe |
+| 3D réelle | `transform` 3D CSS pour une carte ou un plan | Three.js pour une vraie scène, avec image de repli |
+
+Règle : une bibliothèque se justifie par un besoin, se charge en local (pas de CDN quand le projet doit fonctionner hors ligne), et sa licence est vérifiée. [N5]
+
+## 2. Typographie cinétique : les mots montent dans un masque
+
+L'effet le plus « start-up » et le plus sûr : chaque mot sort d'une fente invisible, avec un léger décalage.
+
+```html
+<h1 class="kinetic" data-split>Relancer les bénévoles sans y penser</h1>
+```
+
+```css
+.kinetic .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; }
+.kinetic .w > span { display: inline-block; animation: word-up var(--dur-4) var(--ease-out) both; animation-delay: calc(var(--wi) * 45ms); }
+@keyframes word-up { from { transform: translateY(105%); } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+```
+
+```js
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+document.querySelectorAll('[data-split]').forEach((el) => {
+  const text = el.textContent.trim().replace(/\s+/g, ' ');
+  const words = text.split(' ').map((w, i) => `<span class="w" aria-hidden="true"><span style="--wi:${i}">${esc(w)}</span></span>`);
+  el.innerHTML = `<span class="sr-only">${esc(text)}</span>` + words.join(' '); // tout le texte est échappé
+});
+```
+
+Variantes : par lignes (grands titres courts), par lettres (un seul mot, logo), mot qui change dans une phrase (composant « Mot qui change dans une phrase »). Les lecteurs d'écran lisent le texte entier une fois (span `.sr-only`). Mouvement réduit : pas d'animation, le texte est là.
+
+## 3. Révélations par masque (`clip-path`)
+
+Plus élégant qu'un fondu : l'image ou le bloc se découvre comme un rideau.
+
+```css
+@keyframes reveal-left { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes reveal-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes reveal-circle { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+.reveal { animation: reveal-up var(--dur-4) var(--ease-out) both; }
+```
+
+Combiner avec un léger zoom inverse sur l'image (de `scale(1.15)` à `scale(1)`) donne l'effet « caméra ». Un seul masque majeur par écran.
+
+## 4. Tracés SVG qui se dessinent
+
+```html
+<path d="…" pathLength="1" class="draw"/>
+```
+
+```css
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--dur-4) var(--ease-in-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+```
+
+`pathLength="1"` évite de mesurer la longueur du tracé. Usages : schémas, courbes de graphique, soulignement manuscrit, logo. Pour un graphique, le tracé suit l'ordre de lecture des données (de gauche à droite).
+
+## 5. Morphing et transitions de vue
+
+- **Même page** : `document.startViewTransition(() => mettreAJour())`, avec `view-transition-name` sur l'objet qui persiste (composant « Transition d'élément partagé »).
+- **Entre pages** : `@view-transition { navigation: auto; }` dans les deux pages, même `view-transition-name` de part et d'autre.
+- **Balayage de chapitre** (signature expressive) : animer la nouvelle vue par un masque.
+
+```css
+::view-transition-new(root) { animation: reveal-left var(--dur-3) var(--ease-in-out); }
+::view-transition-old(root) { animation: none; }
+```
+
+Toujours attraper les promesses d'une transition interrompue (`t.finished.catch(() => {})`) et ignorer les clics pendant une transition en cours.
+
+## 6. FLIP : animer un changement de mise en page
+
+1. **First** : mesurer la position de départ (`getBoundingClientRect`).
+2. **Last** : appliquer le changement (classe, réordonnancement), mesurer l'arrivée.
+3. **Invert** : appliquer un `transform` qui remet visuellement l'élément au départ.
+4. **Play** : animer ce `transform` vers zéro.
+
+```js
+const first = el.getBoundingClientRect();
+changerLaMiseEnPage();
+const last = el.getBoundingClientRect();
+el.animate([{ transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)` }, { transform: 'none' }],
+  { duration: 600, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+```
+
+## 7. Défilement piloté
+
+- **Apparition à l'entrée** : `animation-timeline: view(); animation-range: entry 10% cover 30%;` (composant « Apparition au défilement » pour le repli JS).
+- **Progression** : `animation-timeline: scroll(root)` (composant « Barre de progression de lecture »).
+- **Scène épinglée** : `position: sticky` + progression calculée (composant « Section épinglée qui défile à l'horizontale »).
+- **Parallaxe** : plans à des vitesses différentes, amplitude réduite sur téléphone, supprimée en mouvement réduit (composant « Parallaxe multicouche »).
+
+Règle : le défilement reste natif. On anime *en fonction* du défilement, on ne le remplace pas.
+
+## 8. Profondeur et 3D légère
+
+- Entrée en profondeur : les couches d'une scène arrivent avec des décalages proportionnels à leur « distance » (`--depth`), la plus lointaine bouge le moins.
+- Carte inclinée vers le pointeur (composant « Carte inclinée en 3D »), seulement à la souris.
+- `perspective` sur le parent, `transform-style: preserve-3d` seulement quand des enfants doivent garder leur profondeur.
+
+## 9. Chiffres, ambiance et pointeur
+
+- **Compteur** : de 0 à la valeur en 700–1200 ms, courbe de sortie, chiffres tabulaires, valeur finale dans le HTML (composant « Compteur animé »).
+- **Ambiance** : un fond qui respire très lentement (20 s et plus par cycle), une seule par écran, sur un écran sans texte à lire ; elle s'arrête au mouvement réduit. Matière tirée du sujet, pas de halos génériques.
+- **Pointeur** : un seul élément réagit (bouton magnétique, projecteur sur cartes), jamais toute la page.
+
+## 10. Avec un outil de montage (After Effects, Figma, Rive)
+
+Quand une animation est conçue dans un outil, exporter la partition (courbes, durées, décalages) en jetons CSS plutôt qu'une vidéo : le site reste net, léger et accessible. Une vidéo se réserve aux séquences filmées ou trop complexes, avec une image fixe de repli et sans lecture automatique sonore.
