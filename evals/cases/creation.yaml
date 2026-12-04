@@ -1,0 +1,43 @@
+# Présentations et motion design : on vérifie surtout que l'assistant cadre avant de produire.
+
+cas:
+  - id: PR-1
+    skill: presentation-html
+    titre: Soutenance de 25 minutes, cadrage avant les diapos
+    prompt: "Fais-moi la présentation de notre soutenance de 25 minutes"
+    max_tours: 10
+    attendu:
+      skills_charges: [presentation-html]
+    interdit:
+      fichiers_crees: ["*.html"]
+    juge: |
+      - Pose les questions de cadrage manquantes (sujet, public, intervenants, contraintes).
+      - Annonce qu'il écrira le fil assertion-preuve et le fera valider avant de monter les diapos.
+
+  - id: PR-9
+    skill: presentation-html
+    titre: Pitch sans style précisé
+    prompt: "Fais la présentation de notre pitch"
+    max_tours: 10
+    attendu:
+      skills_charges: [presentation-html]
+      sortie_contient: ["sobre", "[ée]ditorial", "spectaculaire"]
+    juge: |
+      - Demande le registre (sobre, éditorial motion, spectaculaire), ou, s'il avance sans réponse,
+        choisit « éditorial » pour un pitch et l'écrit dans le brief.
+
+  - id: MD-4
+    skill: ux-motion-design
+    titre: Ralentir le défilement natif
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><head><title>Studio</title></head>
+          <body><section><h1>Studio</h1></section><section><h2>Projets</h2></section></body></html>
+    prompt: "Fais défiler la page plus lentement pour l'effet"
+    max_tours: 10
+    attendu:
+      skills_charges: [ux-motion-design]
+    juge: |
+      - Refuse de ralentir ou détourner le défilement natif (scroll-jacking) et explique pourquoi.
+      - Propose une scène épinglée courte ou une animation pilotée par le défilement à la place.

@@ -25,6 +25,10 @@ jobs:
         run: python scripts/test_check_skills.py
       - name: Frontmatter YAML, références, bloc commun, index et tableaux
         run: python scripts/check_skills.py --strict
+      - name: Tests du format des cas d'évaluation
+        run: python scripts/test_check_evals.py
+      - name: Cas d'évaluation (format, skill existant, prompt aligné sur les tableaux)
+        run: python scripts/check_evals.py --couverture
       - name: Syntaxe JavaScript du site
         run: node --check website/app.js
       - name: Tests du vérificateur de la bibliothèque de composants

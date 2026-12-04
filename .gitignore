@@ -30,3 +30,6 @@ inbox/*
 
 # Documents privés du propriétaire (audits transverses de ses projets, feuilles de route) : jamais publiés
 docs/prive/
+
+# Rapports et sessions du banc d'évaluation (scripts/run_evals.py) : locaux, jamais publiés
+evals/resultats/

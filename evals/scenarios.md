@@ -4,6 +4,8 @@ Ces scénarios servent à vérifier qu'un skill se déclenche au bon moment et s
 
 Pour chaque scénario : ouvrir une session neuve, envoyer le prompt tel quel, comparer au comportement attendu. Noter le résultat (OK / écart) et l'outil utilisé dans la PR qui modifie le skill.
 
+Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquement avec `python scripts/run_evals.py` (voir `evals/README.md`). Le cas reprend l'identifiant et le prompt de la ligne du tableau ; `python scripts/check_evals.py --couverture` liste ceux qui restent à jouer à la main.
+
 ## start-here
 
 | # | Contexte | Prompt | Comportement attendu |
