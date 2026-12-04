@@ -27,3 +27,6 @@ Thumbs.db
 # Captures d'autres sites à transformer en composants (skill ux-component-library) : jamais publiées
 inbox/*
 !inbox/README.md
+
+# Documents privés du propriétaire (audits transverses de ses projets, feuilles de route) : jamais publiés
+docs/prive/
