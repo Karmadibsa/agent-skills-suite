@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Démo — Invite d'installation d'une PWA</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="install.css">
+<style>.demo-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--demo-line); border-radius: 10px; background: var(--demo-surface); color: inherit; font: inherit; cursor: pointer; }</style>
+</head>
+<body>
+  <main class="demo-center">
+    <div style="display:grid;gap:16px;justify-items:center;text-align:center;max-width:460px">
+      <p class="demo-hint">Dans une vraie appli, l'invite n'apparaît qu'à la deuxième visite, quand le navigateur propose l'installation. Ici, on la simule.</p>
+      <button type="button" class="demo-btn" id="simuler">Simuler l'invite</button>
+      <p class="demo-hint" id="status" role="status"></p>
+    </div>
+  </main>
+
+  <aside class="pi" data-pwa-install data-after-visits="2" aria-label="Installer l'application" hidden data-snippet>
+    <span class="pi-icon" aria-hidden="true"></span>
+    <strong>Installer Carnet de courses</strong>
+    <p>Accès en un geste depuis l'écran d'accueil, même hors connexion.</p>
+    <p class="pi-ios" hidden>Touchez <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager" role="img"><path d="M12 3v12M8 7l4-4 4 4M5 13v6h14v-6"/></svg>, puis « Sur l'écran d'accueil ».</p>
+    <div class="pi-actions">
+      <button type="button" class="pi-later">Plus tard</button>
+      <button type="button" class="pi-install">Installer</button>
+    </div>
+  </aside>
+
+  <script src="install.js"></script>
+  <script>
+    // Démo uniquement : un faux événement d'installation, pour voir l'invite sans manifeste ni HTTPS
+    const box = document.querySelector('[data-pwa-install]');
+    document.getElementById('simuler').addEventListener('click', () => {
+      try { localStorage.removeItem('pwa-install'); } catch (e) {}
+      box.hidden = true;
+      box.showInstall({ prompt() {}, userChoice: Promise.resolve({ outcome: 'accepted' }) });
+    });
+    box.addEventListener('pwa:installed', () => { document.getElementById('status').textContent = 'Application installée (simulation).'; });
+  </script>
+</body>
+</html>

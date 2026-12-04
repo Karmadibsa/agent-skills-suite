@@ -442,5 +442,205 @@ window.COMPONENT_CATALOG = [
       "js": "marquee.js",
       "note": "Une seule liste dans le HTML : le JS crée la copie masquée pour la boucle. data-speed règle la vitesse en pixels par seconde. N'affichez que des références autorisées."
     }
+  },
+  {
+    "slug": "bottom-tab-bar",
+    "family": "Mobile et PWA",
+    "status": "ready",
+    "name": "Barre d'onglets du bas",
+    "terms": [
+      "bottom tab bar",
+      "bottom navigation bar",
+      "tab bar"
+    ],
+    "what": "La navigation principale d'une application mobile : trois à cinq destinations en bas de l'écran, à portée de pouce, avec l'onglet courant marqué et un badge de compteur.",
+    "use": "PWA ou site mobile avec trois à cinq sections de même niveau consultées souvent.",
+    "avoid": "Plus de cinq destinations, actions (créer, supprimer), parcours linéaire.",
+    "phone": "Format natif : la barre respecte la zone de sécurité du bas (encoche, barre de geste).",
+    "reduced": "Aucune animation.",
+    "keyboard": "Liens ordinaires dans un nav nommé ; aria-current=\"page\" sur l'onglet courant, badge lu avec son libellé.",
+    "code": {
+      "css": "tabbar.css",
+      "note": "Réglez le nombre d'onglets avec --tb-n sur le nav et ajoutez la classe has-tabbar au body pour que le contenu ne passe pas dessous. data-hide-desktop masque la barre au-delà de 900 px, quand une barre latérale prend le relais. Pensez à viewport-fit=cover dans la balise meta viewport."
+    }
+  },
+  {
+    "slug": "hide-on-scroll-header",
+    "family": "Mobile et PWA",
+    "status": "ready",
+    "name": "En-tête qui se cache au défilement",
+    "terms": [
+      "hide on scroll header",
+      "auto-hiding header",
+      "headroom"
+    ],
+    "what": "L'en-tête disparaît quand on descend pour laisser la place au contenu, et revient dès qu'on remonte un peu.",
+    "use": "Pages de lecture longues sur mobile, listes à faire défiler.",
+    "avoid": "En-tête qui porte une action indispensable en permanence (panier d'achat, recherche active), pages courtes.",
+    "phone": "Format natif : le gain de hauteur compte surtout sur téléphone.",
+    "reduced": "L'en-tête reste affiché en permanence.",
+    "keyboard": "Revient dès qu'un de ses éléments reçoit le focus ; jamais caché près du haut de la page.",
+    "code": {
+      "css": "header.css",
+      "js": "header.js",
+      "note": "Ajoutez data-hide-on-scroll sur l'en-tête .hd. Les seuils (12 px vers le bas pour cacher, 6 px vers le haut pour montrer) sont en haut du JS."
+    }
+  },
+  {
+    "slug": "pwa-install-prompt",
+    "family": "Mobile et PWA",
+    "status": "ready",
+    "name": "Invitation à installer l'application",
+    "terms": [
+      "PWA install prompt",
+      "add to home screen",
+      "beforeinstallprompt"
+    ],
+    "what": "Un encart discret propose d'installer l'application sur l'écran d'accueil, au bon moment (après quelques visites), avec les instructions adaptées sur iPhone.",
+    "use": "PWA utilisée régulièrement : outil interne, application de suivi, carnet.",
+    "avoid": "Première visite, site vitrine, fenêtre modale qui bloque la page.",
+    "phone": "Format natif ; sur iPhone, explique le geste « Partager, puis Sur l'écran d'accueil » puisque le navigateur n'offre pas de bouton.",
+    "reduced": "Apparition sans glissement.",
+    "keyboard": "Région nommée avec deux vrais boutons (Installer, Plus tard) ; jamais affichée une fois l'application installée.",
+    "code": {
+      "css": "install.css",
+      "js": "install.js",
+      "note": "Placez l'aside data-pwa-install dans la page ; data-after-visits règle le nombre de visites avant l'invitation. « Plus tard » la repousse de 30 jours. L'événement pwa:installed signale l'installation. Il faut un manifeste et un service worker pour que le navigateur propose l'installation."
+    }
+  },
+  {
+    "slug": "offline-banner",
+    "family": "Mobile et PWA",
+    "status": "ready",
+    "name": "Bandeau hors ligne",
+    "terms": [
+      "offline indicator",
+      "connectivity banner",
+      "offline-first status"
+    ],
+    "what": "Un bandeau dit clairement que la connexion est perdue, combien d'actions attendent d'être envoyées, puis confirme le retour en ligne.",
+    "use": "PWA qui fonctionne hors ligne, formulaires de terrain, applications de saisie.",
+    "avoid": "Pages entièrement statiques, alerte rouge alarmiste pour une simple coupure.",
+    "phone": "Format natif, collé en haut sous l'en-tête.",
+    "reduced": "Apparition sans glissement.",
+    "keyboard": "Annoncé par role=\"status\" ; le bouton « Réessayer » est un vrai bouton.",
+    "code": {
+      "css": "offline.css",
+      "js": "offline.js",
+      "note": "Placez l'élément data-offline-banner ; il suit navigator.onLine. Appelez element.queue(n) pour afficher le nombre d'actions en attente ; l'événement offline:back est émis au retour de la connexion."
+    }
+  },
+  {
+    "slug": "snackbar-undo",
+    "family": "Mobile et PWA",
+    "status": "ready",
+    "name": "Message éphémère avec annulation",
+    "terms": [
+      "snackbar with undo",
+      "toast with action",
+      "undo pattern"
+    ],
+    "what": "Après une action, un court message en bas de l'écran confirme ce qui s'est passé et propose « Annuler » pendant quelques secondes.",
+    "use": "Suppression, archivage, déplacement : remplace la fenêtre « Êtes-vous sûr ? ».",
+    "avoid": "Erreurs qui demandent une décision, actions irréversibles, plusieurs messages empilés.",
+    "phone": "Pleine largeur au-dessus de la barre d'onglets, à portée de pouce.",
+    "reduced": "Apparition sans glissement.",
+    "keyboard": "Annoncé par role=\"status\" ; le minuteur s'arrête au survol et au focus pour laisser le temps d'agir.",
+    "code": {
+      "css": "snackbar.css",
+      "js": "snackbar.js",
+      "note": "Placez la région data-snackbar une fois dans la page, puis appelez window.snackbar({ message, action: 'Annuler', onAction, onTimeout, duration }). Ne supprimez réellement qu'au onTimeout."
+    }
+  },
+  {
+    "slug": "indexed-list",
+    "family": "Mobile et PWA",
+    "status": "ready",
+    "name": "Liste avec index alphabétique",
+    "terms": [
+      "indexed list",
+      "alphabet scrubber",
+      "section index",
+      "sticky section headers"
+    ],
+    "what": "Une longue liste triée avec des en-têtes de lettre collants et une colonne A–Z sur le côté : on glisse le pouce dessus pour sauter à la lettre voulue.",
+    "use": "Contacts, membres, catalogue triés par nom, plus d'une cinquantaine d'éléments.",
+    "avoid": "Liste courte, liste non triée par nom, recherche plus rapide que le défilement.",
+    "phone": "Format natif : la colonne se parcourt au pouce et une bulle affiche la lettre courante.",
+    "reduced": "Sauts instantanés, sans défilement animé.",
+    "keyboard": "Chaque lettre est un bouton ; les lettres absentes sont désactivées. La zone de défilement est focalisable.",
+    "code": {
+      "css": "indexed.css",
+      "js": "indexed.js",
+      "note": "Regroupez les éléments dans des section data-letter avec un h3 ; le JS construit la colonne de lettres. Réglez la hauteur avec --ix-height."
+    }
+  },
+  {
+    "slug": "collapsible-sidebar",
+    "family": "Navigation",
+    "status": "ready",
+    "name": "Barre latérale repliable",
+    "terms": [
+      "collapsible sidebar",
+      "side navigation",
+      "navigation rail",
+      "mini variant drawer"
+    ],
+    "what": "La navigation d'un outil sur le côté, en sections nommées, avec la page courante visible ; repliée, elle ne garde que les icônes. Sur téléphone, elle s'ouvre par-dessus le contenu.",
+    "use": "Outils métier, back-offices, applications à plus de cinq sections.",
+    "avoid": "Site vitrine, application de trois écrans (préférez une barre d'onglets).",
+    "phone": "Panneau fermé par défaut, ouvert par un bouton menu ; un lien ou Échap le referme.",
+    "reduced": "Repli et ouverture sans animation.",
+    "keyboard": "Bouton de repli avec aria-expanded ; repliée, chaque lien garde son nom accessible et une infobulle. Échap ferme le panneau sur téléphone et rend le focus au bouton menu.",
+    "code": {
+      "css": "sidebar.css",
+      "js": "sidebar.js",
+      "note": "Le choix replié ou déplié est gardé dans le navigateur (clé sidebar-collapsed:<id>). Marquez la page courante avec aria-current=\"page\". Le passage en panneau se fait sous 760 px."
+    }
+  },
+  {
+    "slug": "stepper",
+    "family": "Navigation",
+    "status": "ready",
+    "name": "Indicateur d'étapes",
+    "terms": [
+      "stepper",
+      "progress steps",
+      "wizard steps",
+      "multi-step progress indicator"
+    ],
+    "what": "Une rangée de pastilles numérotées montre où l'on en est dans un parcours : étapes faites (cochées), étape en cours, étapes à venir.",
+    "use": "Commande, inscription, formulaire en plusieurs pages, trois à six étapes.",
+    "avoid": "Plus de six étapes, parcours non linéaire, une seule page.",
+    "phone": "Pastilles seules avec la ligne « Étape 2 sur 4 · Livraison » au-dessus ; les étapes faites restent touchables.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Liste ordonnée dans un nav nommé ; aria-current=\"step\" sur l'étape en cours, « (terminée) » lu sur les étapes faites, qui sont des liens pour revenir.",
+    "code": {
+      "css": "stepper.css",
+      "note": "Pas de JS : marquez les étapes faites avec data-state=\"done\" et l'étape en cours avec aria-current=\"step\". Mettez à jour la ligne .st-compact côté serveur ou dans votre code."
+    }
+  },
+  {
+    "slug": "command-palette",
+    "family": "Navigation",
+    "status": "ready",
+    "name": "Palette de commandes",
+    "terms": [
+      "command palette",
+      "command menu",
+      "cmd+k",
+      "quick switcher"
+    ],
+    "what": "Ctrl + K ouvre une boîte de recherche qui liste pages et actions ; on tape quelques lettres, on choisit aux flèches et Entrée lance.",
+    "use": "Outils riches utilisés tous les jours : aller vite sans quitter le clavier.",
+    "avoid": "Seul moyen d'accéder à une fonction, public qui découvre l'outil, site vitrine.",
+    "phone": "Ouverte par le bouton de recherche visible, en haut de l'écran ; le pied qui liste les raccourcis est masqué.",
+    "reduced": "Ouverture sans zoom.",
+    "keyboard": "Dialogue modal natif ; champ en combobox avec aria-activedescendant ; flèches, Entrée, Échap ; le focus revient où il était. Filtre insensible aux accents.",
+    "code": {
+      "css": "palette.css",
+      "js": "palette.js",
+      "note": "Chaque commande est un li.cp-item avec un .cp-label, un data-group et soit data-href, soit data-action (émet palette:action). data-keywords ajoute des synonymes. Tout bouton data-open-palette ouvre la palette."
+    }
   }
 ];

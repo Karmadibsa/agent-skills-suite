@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Indicateur d'étapes</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="stepper.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(720px,100%)">
+      <nav aria-label="Étapes de la commande" data-snippet>
+        <p class="st-compact" aria-hidden="true">Étape 2 sur 4 · <span>Livraison</span></p>
+        <ol class="st">
+          <li data-state="done"><span class="st-dot" aria-hidden="true"></span><a class="st-label" href="#panier">Panier <span class="visually-hidden">(terminée)</span></a></li>
+          <li aria-current="step"><span class="st-dot" aria-hidden="true"></span><span class="st-label">Livraison</span></li>
+          <li><span class="st-dot" aria-hidden="true"></span><span class="st-label">Paiement</span></li>
+          <li><span class="st-dot" aria-hidden="true"></span><span class="st-label">Confirmation</span></li>
+        </ol>
+      </nav>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:32px">
+        <button type="button" class="demo-btn" id="prev">Étape précédente</button>
+        <button type="button" class="demo-btn" id="next">Étape suivante</button>
+      </div>
+      <p class="demo-hint">Les étapes terminées restent cliquables pour revenir en arrière ; sur téléphone, seules les pastilles restent, avec « Étape 2 sur 4 » au-dessus.</p>
+    </div>
+  </main>
+  <script>
+    // Démo uniquement : avancer et reculer dans le parcours
+    const list = document.querySelector('.st');
+    const items = [...list.children];
+    const compact = document.querySelector('.st-compact');
+    let current = 1;
+    const render = () => {
+      items.forEach((li, i) => {
+        const name = li.querySelector('.st-label').textContent.replace('(terminée)', '').trim();
+        li.removeAttribute('aria-current'); li.removeAttribute('data-state');
+        const labelHtml = i < current
+          ? `<a class="st-label" href="#">${name} <span class="visually-hidden">(terminée)</span></a>`
+          : `<span class="st-label">${name}</span>`;
+        li.innerHTML = '<span class="st-dot" aria-hidden="true"></span>' + labelHtml;
+        if (i < current) li.dataset.state = 'done';
+        if (i === current) li.setAttribute('aria-current', 'step');
+      });
+      compact.innerHTML = `Étape ${current + 1} sur ${items.length} · <span>${items[current].querySelector('.st-label').textContent.trim()}</span>`;
+      document.getElementById('prev').disabled = current === 0;
+      document.getElementById('next').disabled = current === items.length - 1;
+    };
+    document.getElementById('prev').onclick = () => { current--; render(); };
+    document.getElementById('next').onclick = () => { current++; render(); };
+    list.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); current = items.indexOf(a.closest('li')); render(); });
+    render();
+  </script>
+</body>
+</html>

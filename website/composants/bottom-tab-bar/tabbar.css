@@ -1,0 +1,67 @@
+/* Barre d'onglets du bas — 3 à 5 destinations principales d'une appli mobile, toujours à portée de pouce. */
+:root {
+  --tb-surface: light-dark(rgba(255, 255, 255, 0.92), rgba(28, 28, 27, 0.92));
+  --tb-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+  --tb-muted: light-dark(#5f5c56, #a3a09a);
+  --tb-active: light-dark(#1c1b19, #ecebe7);
+  --tb-accent: light-dark(#2f6fde, #6d9cf0);
+  --tb-badge: light-dark(#b42318, #f08a7a);
+}
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(var(--tb-n, 4), 1fr);
+  padding-bottom: env(safe-area-inset-bottom); /* au-dessus de la barre de geste des téléphones */
+  background: var(--tb-surface);
+  border-top: 1px solid var(--tb-line);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+.tabbar a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 4px;
+  color: var(--tb-muted);
+  font: 600 0.75rem/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tabbar svg { width: 24px; height: 24px; transition: transform 150ms ease-out; }
+.tabbar a[aria-current="page"] { color: var(--tb-active); }
+.tabbar a[aria-current="page"]::before { /* repère au-dessus de l'onglet actif, en plus de la couleur */
+  content: "";
+  position: absolute;
+  top: 0; left: 30%; right: 30%;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--tb-accent);
+}
+.tabbar a:active svg { transform: scale(0.92); }
+.tabbar a:focus-visible { outline: 2px solid var(--tb-accent); outline-offset: -4px; border-radius: 10px; }
+.tabbar .tb-badge {
+  position: absolute;
+  top: 6px; left: calc(50% + 6px);
+  min-width: 18px; padding: 0 5px;
+  border-radius: 999px;
+  background: var(--tb-badge);
+  color: #fff;
+  font: 700 0.6875rem/18px system-ui, sans-serif;
+  text-align: center;
+}
+/* Le contenu de la page ne passe jamais sous la barre */
+.has-tabbar { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+/* Sur grand écran, la barre du bas n'a plus de sens : la navigation passe en barre latérale ou en en-tête */
+@media (min-width: 900px) {
+  .tabbar[data-hide-desktop] { display: none; }
+  .has-tabbar[data-hide-desktop] { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tabbar svg { transition: none; }
+}

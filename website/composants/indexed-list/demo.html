@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Démo — Liste avec index alphabétique</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="indexed.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(420px,100%)">
+      <div class="ix" data-indexed-list style="--ix-height: 70vh" data-snippet>
+        <div class="ix-scroll" tabindex="0" aria-label="Contacts (noms fictifs)">
+          <section data-letter="A"><h3>A</h3><ul><li>Amandine Robert<small>Bénévole · accueil</small></li><li>Antoine Garnier<small>Trésorier</small></li></ul></section>
+          <section data-letter="B"><h3>B</h3><ul><li>Bastien Morel<small>Logistique</small></li><li>Bérénice Faure<small>Communication</small></li></ul></section>
+          <section data-letter="C"><h3>C</h3><ul><li>Camille Lefèvre<small>Présidente</small></li><li>Chloé André<small>Bénévole · cuisine</small></li><li>Clément Roux<small>Bénévole · montage</small></li></ul></section>
+          <section data-letter="E"><h3>E</h3><ul><li>Élodie Mercier<small>Bénévole · accueil</small></li></ul></section>
+          <section data-letter="F"><h3>F</h3><ul><li>Fanny Blanc<small>Secrétaire</small></li></ul></section>
+          <section data-letter="J"><h3>J</h3><ul><li>Julien Chevalier<small>Bénévole · buvette</small></li><li>Justine Girard<small>Bénévole · billetterie</small></li></ul></section>
+          <section data-letter="L"><h3>L</h3><ul><li>Léa Fontaine<small>Bénévole · accueil</small></li><li>Louis Bonnet<small>Logistique</small></li></ul></section>
+          <section data-letter="M"><h3>M</h3><ul><li>Manon Perrin<small>Communication</small></li><li>Maxime Dupuis<small>Bénévole · montage</small></li></ul></section>
+          <section data-letter="N"><h3>N</h3><ul><li>Nathan Lambert<small>Bénévole · buvette</small></li></ul></section>
+          <section data-letter="P"><h3>P</h3><ul><li>Pauline Henry<small>Bénévole · cuisine</small></li></ul></section>
+          <section data-letter="S"><h3>S</h3><ul><li>Sarah Gauthier<small>Vice-présidente</small></li><li>Simon Rey<small>Bénévole · montage</small></li></ul></section>
+          <section data-letter="T"><h3>T</h3><ul><li>Thomas Caron<small>Bénévole · accueil</small></li></ul></section>
+          <section data-letter="Y"><h3>Y</h3><ul><li>Yanis Collet<small>Bénévole · billetterie</small></li></ul></section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="indexed.js"></script>
+</body>
+</html>

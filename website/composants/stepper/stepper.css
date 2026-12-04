@@ -1,0 +1,38 @@
+/* Indicateur d'étapes — où j'en suis, ce qui est fait, ce qui reste. Complet sur ordinateur, compact sur téléphone. */
+:root {
+  --st-text: light-dark(#1c1b19, #ecebe7);
+  --st-muted: light-dark(#5f5c56, #a3a09a);
+  --st-line: light-dark(#d6d4cf, #3a3936);
+  --st-done: light-dark(#1f7a4d, #4cc38a);
+  --st-accent: light-dark(#2f6fde, #6d9cf0);
+  --st-surface: light-dark(#ffffff, #1f1f1d);
+}
+.st { margin: 0; padding: 0; list-style: none; display: flex; color: var(--st-text); font: 500 0.875rem/1.3 system-ui, sans-serif; counter-reset: st; }
+.st li { counter-increment: st; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; text-align: center; color: var(--st-muted); }
+/* Le trait relie le centre de chaque pastille à la suivante */
+.st li:not(:last-child)::after { content: ""; position: absolute; top: 15px; left: calc(50% + 20px); right: calc(-50% + 20px); height: 2px; border-radius: 2px; background: var(--st-line); }
+.st li[data-state="done"]:not(:last-child)::after { background: var(--st-done); }
+.st-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--st-line); border-radius: 50%; background: var(--st-surface); font: 700 0.8125rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.st-dot::before { content: counter(st); }
+.st li[data-state="done"] .st-dot { border-color: var(--st-done); background: var(--st-done); color: var(--st-surface); }
+.st li[data-state="done"] .st-dot::before { content: ""; width: 12px; height: 7px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: translateY(-2px) rotate(-45deg); }
+.st li[aria-current="step"] { color: var(--st-text); font-weight: 650; }
+.st li[aria-current="step"] .st-dot { border-color: var(--st-accent); color: var(--st-accent); box-shadow: 0 0 0 4px light-dark(rgba(47, 111, 222, 0.15), rgba(109, 156, 240, 0.2)); }
+.st a { color: inherit; text-decoration: underline; text-decoration-color: var(--st-line); text-underline-offset: 3px; }
+.st a:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 2px; border-radius: 4px; }
+.st-label { max-width: 14ch; overflow-wrap: anywhere; }
+.st .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.st-compact { display: none; margin: 0 0 8px; color: var(--st-text); font: 650 0.9375rem/1.3 system-ui, sans-serif; }
+.st-compact span { color: var(--st-muted); font-weight: 500; }
+
+/* Téléphone : pastilles seules plus la ligne « Étape 2 sur 4 · Livraison » au-dessus */
+@media (max-width: 560px) {
+  .st-compact { display: block; }
+  .st .st-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .st li:not(:last-child)::after { left: calc(50% + 18px); right: calc(-50% + 18px); }
+  /* Une étape terminée reste un lien : sa zone cliquable recouvre la pastille (44 px) */
+  .st a.st-label { clip: auto; top: -6px; left: 50%; width: 44px; height: 44px; transform: translateX(-50%); color: transparent; text-decoration: none; border-radius: 50%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-dot, .st li:not(:last-child)::after { transition: background-color 200ms ease, border-color 200ms ease; }
+}

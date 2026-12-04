@@ -14,3 +14,7 @@ body { margin: 0; background: var(--demo-bg); color: var(--demo-text); font: 16p
 .demo-prose { max-width: 640px; margin: 0 auto; padding: 48px 24px; }
 .demo-prose h2 { margin: 0 0 12px; font-size: 1.5rem; }
 .demo-prose p { margin: 0 0 16px; color: var(--demo-muted); }
+.demo-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--demo-line); border-radius: 10px; background: var(--demo-surface); color: inherit; font: 600 0.9375rem/1 system-ui, sans-serif; cursor: pointer; }
+.demo-btn:hover:not(:disabled) { border-color: var(--demo-muted); }
+.demo-btn:disabled { opacity: 0.45; cursor: default; }
+.demo-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
