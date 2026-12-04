@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/foyers-fictifs.json",
+  "title": "Jeu foyer/budget fictif (generer_foyers.py)",
+  "description": "Forme du jeu produit par assets/generer_foyers.py. Les invariants (soldes, dates, clés) sont vérifiés par le script, pas par ce schéma.",
+  "type": "object",
+  "required": ["meta", "categories", "foyers", "membres", "comptes", "echeances", "operations"],
+  "additionalProperties": false,
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "centimes": { "type": "integer" }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["source", "avertissement", "generateur", "python", "graine", "date_debut", "date_ref", "cas_limites"],
+      "properties": {
+        "source": { "const": "synthetique" },
+        "avertissement": { "type": "string", "minLength": 1 },
+        "generateur": { "type": "string" },
+        "python": { "type": "string" },
+        "graine": { "type": "integer" },
+        "date_debut": { "$ref": "#/$defs/date" },
+        "date_ref": { "$ref": "#/$defs/date" },
+        "cas_limites": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "libelle", "sens"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^CAT-[A-Z]{3}$" },
+          "libelle": { "type": "string", "minLength": 1 },
+          "sens": { "enum": ["revenu", "depense", "transfert"] }
+        }
+      }
+    },
+    "foyers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "libelle", "composition"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^F-\\d{3}$" },
+          "libelle": { "type": "string", "pattern": "fictif" },
+          "composition": { "enum": ["seul", "couple", "couple_enfants", "monoparental", "colocation"] }
+        }
+      }
+    },
+    "membres": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "foyer_id", "prenom", "nom", "annee_naissance", "titulaire", "email"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "foyer_id": { "type": "string" },
+          "prenom": { "type": "string", "minLength": 1 },
+          "nom": { "type": "string", "minLength": 1 },
+          "annee_naissance": { "type": "integer", "minimum": 1900 },
+          "titulaire": { "type": "boolean" },
+          "email": { "type": ["string", "null"], "pattern": "@example\\.org$" }
+        }
+      }
+    },
+    "comptes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "foyer_id", "type", "iban", "solde_initial_centimes", "solde_final_centimes"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "foyer_id": { "type": "string" },
+          "type": { "enum": ["courant", "livret", "joint"] },
+          "iban": { "type": "string", "pattern": "^FR00\\d{23}$" },
+          "solde_initial_centimes": { "$ref": "#/$defs/centimes" },
+          "solde_final_centimes": { "$ref": "#/$defs/centimes" }
+        }
+      }
+    },
+    "echeances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "compte_id", "libelle", "montant_centimes", "jour", "categorie_id", "debut", "fin"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "compte_id": { "type": "string" },
+          "libelle": { "type": "string" },
+          "montant_centimes": { "$ref": "#/$defs/centimes" },
+          "jour": { "oneOf": [ { "type": "integer", "minimum": 1, "maximum": 28 }, { "const": "fin_mois" } ] },
+          "categorie_id": { "type": "string" },
+          "debut": { "$ref": "#/$defs/date" },
+          "fin": { "oneOf": [ { "$ref": "#/$defs/date" }, { "type": "null" } ] }
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "compte_id", "date", "libelle", "montant_centimes", "categorie_id", "echeance_id", "pointee"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^OP-\\d{6}$" },
+          "compte_id": { "type": "string" },
+          "date": { "$ref": "#/$defs/date" },
+          "libelle": { "type": "string", "minLength": 1 },
+          "montant_centimes": { "$ref": "#/$defs/centimes", "not": { "const": 0 } },
+          "categorie_id": { "type": "string" },
+          "echeance_id": { "type": ["string", "null"] },
+          "pointee": { "type": "boolean" },
+          "virement_id": { "type": "string" },
+          "cas_limite": { "enum": ["libelle_long_accentue", "montant_extreme", "doublon_voulu"] }
+        }
+      }
+    }
+  }
+}
