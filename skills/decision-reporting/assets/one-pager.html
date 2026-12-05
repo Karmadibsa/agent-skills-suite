@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mémo de décision — pilote Atlas</title>
+<!--
+  Gabarit « une page A4 » du skill decision-reporting (Agent Skills Suite).
+  Mode d'emploi :
+  1. Remplacer le bloc DATA (en bas du fichier) : chaque nombre une seule fois, avec son statut et sa source.
+  2. Réécrire les textes marqués « à remplacer » ; les nombres s'y insèrent via <span data-n="clé">.
+  3. Ouvrir dans un navigateur : la barre du haut signale un dépassement de page, un mot de la liste noire
+     ou un chiffre sans statut. Imprimer (Ctrl+P, A4, marges « aucune ») ou lancer la recette Playwright
+     de la fiche 04.
+  Aucune dépendance, aucune requête réseau. Données d'exemple fictives.
+-->
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #1b1d21;
+    --ink-2: #4a4f57;
+    --line: #d5d8dd;
+    --tint: #f3f4f6;
+    --accent: #1f5fbf;
+    --accent-tint: #e8f0fc;
+    --desk: #e9ebee;
+    --warn: #8a4b00;
+    --warn-tint: #fff3e0;
+    --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17191d; --ink: #e9ebef; --ink-2: #a9aeb7; --line: #343841; --tint: #20232a;
+      --accent: #7fb0ff; --accent-tint: #1b2a42; --desk: #0e0f12; --warn: #ffc27a; --warn-tint: #3a2a14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #17191d; --ink: #e9ebef; --ink-2: #a9aeb7; --line: #343841; --tint: #20232a;
+    --accent: #7fb0ff; --accent-tint: #1b2a42; --desk: #0e0f12; --warn: #ffc27a; --warn-tint: #3a2a14;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--desk); color: var(--ink); font: 9.6pt/1.38 var(--font); }
+
+  /* Barre d'outils : écran seulement */
+  .toolbar { position: sticky; top: 0; z-index: 2; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    padding: 8px 16px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: 9.5pt; }
+  .toolbar button { font: inherit; color: var(--ink); background: var(--tint); border: 1px solid var(--line);
+    border-radius: 6px; padding: 6px 12px; min-height: 32px; cursor: pointer; }
+  .toolbar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .audit { margin-left: auto; color: var(--ink-2); }
+  .audit.bad { color: var(--warn); background: var(--warn-tint); padding: 4px 8px; border-radius: 6px; }
+
+  /* La page */
+  .page { width: 210mm; min-height: 297mm; margin: 16px auto; padding: 11mm 15mm 9mm; background: var(--paper);
+    box-shadow: 0 1px 3px rgb(0 0 0 / .12); display: flex; flex-direction: column; }
+  .meta { display: flex; justify-content: space-between; gap: 8mm; color: var(--ink-2); font-size: 8.5pt;
+    border-bottom: 1px solid var(--line); padding-bottom: 2mm; }
+  h1 { font-size: 15.5pt; line-height: 1.2; margin: 3.5mm 0 3mm; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+  h2 { font-size: 10.5pt; margin: 0 0 1.2mm; }
+  p { margin: 0 0 2mm; }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  abbr[data-status] { text-decoration: none; color: var(--ink-2); font-size: 0.82em; margin-left: 0.15em; }
+
+  /* Bloc décision : le seul fond coloré de la page */
+  .decision { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 2.5mm 4mm; margin-bottom: 3.5mm;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5mm 5mm; }
+  .decision .label { display: block; font-size: 8pt; color: var(--ink-2); }
+  .decision .value { font-weight: 600; }
+  .decision .wide { grid-column: span 3; }
+  .decision h2 { grid-column: span 3; margin: 0; font-size: 11pt; }
+
+  section { margin-bottom: 3mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; line-height: 1.3; }
+  th, td { text-align: left; vertical-align: top; padding: 1mm 2mm; border-bottom: 1px solid var(--line); }
+  thead th { font-weight: 600; color: var(--ink-2); border-bottom: 1.5px solid var(--ink-2); }
+  tbody th { font-weight: 600; width: 24%; }
+  td.reco, th.reco { background: var(--tint); }
+  td { font-variant-numeric: tabular-nums; }
+
+  .chart figcaption { font-size: 8pt; color: var(--ink-2); margin-top: 1mm; }
+  .chart svg { width: 100%; height: auto; display: block; color: var(--ink); }
+  .chart .axis { stroke: var(--ink-2); stroke-width: 1; }
+  .chart .grid { stroke: var(--line); stroke-width: 1; }
+  .chart .range { stroke: var(--ink-2); stroke-width: 6; stroke-linecap: butt; opacity: .45; }
+  .chart .range.reco { stroke: var(--accent); opacity: .55; }
+  .chart .mid { fill: var(--ink); }
+  .chart .mid.reco { fill: var(--accent); }
+  .chart text { fill: currentColor; font: 11px var(--font); }
+  .chart .tick { fill: var(--ink-2); font-size: 10px; }
+  .chart .val { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  ol { margin: 0; padding-left: 4.5mm; }
+  ol li { margin-bottom: 1.5mm; }
+  ol li strong { font-weight: 600; }
+
+  footer { margin-top: auto; padding-top: 2mm; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 7.6pt; line-height: 1.35; }
+  footer p { margin: 0 0 0.8mm; }
+
+  @media screen and (max-width: 840px) {
+    .page { width: auto; min-height: 0; margin: 0; padding: 20px 16px; box-shadow: none; }
+    .decision, .cols { grid-template-columns: 1fr; }
+    .decision .wide, .decision h2 { grid-column: auto; }
+  }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    :root, :root:not([data-print]), :root[data-theme] {
+      --paper: #fff; --ink: #000; --ink-2: #3d4148; --line: #c4c8ce; --tint: #f1f2f4;
+      --accent: #1f5fbf; --accent-tint: #e8f0fc; color-scheme: light;
+    }
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { margin: 0; box-shadow: none; width: 210mm; min-height: 296mm; }
+    .decision, td.reco, th.reco { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar" role="toolbar" aria-label="Outils du gabarit (masqués à l'impression)">
+  <button type="button" id="theme">Thème : automatique</button>
+  <button type="button" onclick="window.print()">Imprimer ou PDF</button>
+  <span class="audit" id="audit" role="status" aria-live="polite">Vérification…</span>
+</div>
+
+<main class="page" id="page">
+  <div class="meta">
+    <span>Mémo de décision · Pour : comité de direction · 4 décembre 2026</span>
+    <span>Rédigé par : équipe Opérations · Données d'exemple fictives</span>
+  </div>
+
+  <!-- Titre-assertion : la recommandation, son coût, son échéance (à remplacer) -->
+  <h1>Lancer en janvier un pilote du nouvel outil de commande sur deux entrepôts, pour <span data-n="pilot"></span> : l'option la moins chère sur trois ans</h1>
+
+  <div class="decision" aria-labelledby="decision-title">
+    <h2 id="decision-title">Décision demandée</h2>
+    <div><span class="label">Qui décide</span><span class="value">Comité de direction</span></div>
+    <div><span class="label">Quoi</span><span class="value">Valider le budget du pilote</span></div>
+    <div><span class="label">Avant le</span><span class="value">15 décembre 2026</span></div>
+    <div><span class="label">Coût de la décision</span><span class="value" data-n="pilot"></span></div>
+    <div><span class="label">Sur 3 ans : option B</span><span class="value" data-n="opt.B"></span></div>
+    <div><span class="label">Sur 3 ans : ne rien faire</span><span class="value" data-n="opt.statu"></span></div>
+    <div class="wide"><span class="label">Critère d'arrêt</span><span class="value">Bilan à 12 semaines : on arrête si les incidents de commande ne baissent pas d'au moins <span data-n="stop"></span> sur les deux sites pilotes.</span></div>
+  </div>
+
+  <section>
+    <h2>L'outil actuel ne sera plus maintenu en juin 2027 et ses pannes coûtent déjà cher</h2>
+    <p>Les deux entrepôts traitent <span data-n="orders"></span> avec le même outil depuis 2019. L'éditeur arrête sa maintenance en juin 2027 et les incidents sont passés de <span data-n="inc0"></span> à <span data-n="inc1"></span> par mois en six mois. Faut-il remplacer l'outil sans risquer l'activité ? Oui : un pilote de 12 semaines, puis le déploiement si le critère d'arrêt est tenu.</p>
+  </section>
+
+  <section>
+    <h2>Trois options, dont ne rien faire</h2>
+    <table id="options">
+      <thead><tr><th scope="col"></th><th scope="col">Statu quo</th><th scope="col">A. Remplacement complet</th><th scope="col" class="reco">B. Pilote puis déploiement (recommandée)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Coût sur 3 ans</th><td data-n="opt.statu"></td><td data-n="opt.A"></td><td class="reco" data-n="opt.B"></td></tr>
+        <tr><th scope="row">Bénéfice attendu</th><td>Aucun ; incidents en hausse</td><td>Incidents −<span data-n="gainA"></span>, dans 9 mois</td><td class="reco">Incidents −<span data-n="gainB"></span>, mesuré à 12 semaines</td></tr>
+        <tr><th scope="row">Principal risque</th><td>Panne longue après juin 2027 (probable)</td><td>Bascule ratée sur deux sites à la fois (peu probable, impact fort)</td><td class="reco">Pilote non concluant (aussi probable qu'improbable), perte limitée au pilote</td></tr>
+        <tr><th scope="row">Réversible</th><td>Oui, jusqu'en juin 2027</td><td>Non, contrat de 3 ans</td><td class="reco">Oui, jusqu'à la fin du pilote</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chart">
+    <h2>L'option B coûte le moins dans tous les scénarios, sauf si le pilote dépasse <span data-n="tipping"></span></h2>
+    <figure style="margin:0">
+      <div id="chart"></div>
+      <figcaption>Coût sur 3 ans en k€ : barre du scénario bas au haut, repère au central, axe à zéro. Simulé (S) d'après les devis du 2 décembre, annexe A.</figcaption>
+    </figure>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2>Pourquoi l'option B</h2>
+      <ol>
+        <li><strong>Elle limite la perte.</strong> Un échec coûte au plus <span data-n="pilotHigh"></span> ; l'option A engage un contrat de 3 ans.</li>
+        <li><strong>Elle prouve avant d'engager.</strong> Le bilan mesure les incidents sur deux sites réels.</li>
+        <li><strong>Elle tient l'échéance.</strong> Pilote fini fin mars, déploiement avant juin 2027.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Ce qui ferait changer la recommandation</h2>
+      <p>Un pilote facturé plus de <span data-n="tipping"></span> : le statu quo redeviendrait comparable. Équipe pilote indisponible en janvier (peu probable) : deux personnes sont déjà réservées (annexe B).</p>
+    </section>
+  </div>
+
+  <footer>
+    <p><strong>Statut des chiffres</strong> : (O) observé, (S) simulé, (H) supposé. <strong>Probabilités</strong> : probable 60–90&nbsp;%, aussi probable qu'improbable 40–60&nbsp;%, peu probable 10–40&nbsp;%.</p>
+    <p id="sources"></p>
+    <p>Annexes : A — hypothèses de coût · B — organisation du pilote · C — détail des incidents. Présentation associée : même titre, mêmes nombres.</p>
+  </footer>
+</main>
+
+<script>
+/* ===== DATA : la seule source des nombres de la page =====
+   status : 'observé' | 'simulé' | 'supposé' | 'à confirmer' ; source : d'où vient le nombre. */
+const DATA = {
+  unit: 'k€',
+  forbidden: ['API', 'refactoring', 'dette technique', 'backlog', 'sprint', 'stack', 'MVP', 'scalabilité', 'innovant', 'robuste', 'il convient de'],
+  numbers: {
+    pilot:     { low: 38, mid: 42, high: 46, unit: 'k€', status: 'supposé', source: 'devis du 2 décembre' },
+    pilotHigh: { value: 46, unit: 'k€', status: 'supposé', source: 'devis du 2 décembre' },
+    stop:      { value: 20, unit: '%', status: 'supposé', source: 'seuil fixé par les Opérations' },
+    orders:    { value: 1200, unit: 'commandes par jour', status: 'observé', source: 'export de l\'outil, juin–nov. 2026' },
+    inc0:      { value: 26, unit: '', status: 'observé', source: 'registre des incidents' },
+    inc1:      { value: 52, unit: '', status: 'observé', source: 'registre des incidents' },
+    gainA:     { low: 30, high: 45, unit: '%', status: 'supposé', source: 'annonce de l\'éditeur A' },
+    gainB:     { low: 20, high: 40, unit: '%', status: 'simulé', source: 'rejeu de 3 mois d\'incidents (annexe C)' },
+    tipping:   { value: 55, unit: 'k€', status: 'simulé', source: 'calculs de coûts (annexe A)' }
+  },
+  options: [
+    { key: 'statu', label: 'Statu quo', low: 120, mid: 140, high: 165, status: 'simulé', source: 'calculs de coûts (annexe A)' },
+    { key: 'A', label: 'A. Remplacement complet', low: 95, mid: 118, high: 150, status: 'simulé', source: 'calculs de coûts (annexe A)' },
+    { key: 'B', label: 'B. Pilote puis déploiement', low: 78, mid: 92, high: 112, status: 'simulé', source: 'calculs de coûts (annexe A)', reco: true }
+  ]
+};
+
+/* ===== Rendu ===== */
+const STATUS = { 'observé': 'O', 'simulé': 'S', 'supposé': 'H', 'à confirmer': '?' };
+const fmt = (v) => v.toLocaleString('fr-FR');
+function render(n) {
+  const u = n.unit ? (n.unit === '%' ? ' %' : ' ' + n.unit) : '';
+  let txt;
+  if (n.low != null) txt = n.mid != null ? `${fmt(n.low)} à ${fmt(n.high)}${u} (central ${fmt(n.mid)})` : `${fmt(n.low)} à ${fmt(n.high)}${u}`;
+  else txt = fmt(n.value) + u;
+  const s = STATUS[n.status] || '?';
+  return `<span class="num">${txt}<abbr data-status="${s}" title="${n.status} — ${n.source}">(${s})</abbr></span>`;
+}
+function lookup(key) {
+  if (key.startsWith('opt.')) return { ...DATA.options.find((o) => o.key === key.slice(4)), unit: DATA.unit };
+  return DATA.numbers[key];
+}
+document.querySelectorAll('[data-n]').forEach((el) => {
+  const n = lookup(el.dataset.n);
+  el.innerHTML = n ? render(n) : '<mark>clé inconnue</mark>';
+});
+
+/* Barres de fourchette, d'après la recette ux-dataviz-admin fiche 10 §2 (axe commun à zéro) */
+function ranges(rows, { width = 680, rowH = 22, left = 150, right = 130 } = {}) {
+  const max = Math.ceil(Math.max(...rows.map((r) => r.high)) / 50) * 50;
+  const x = (v) => left + (v / max) * (width - left - right);
+  const h = rows.length * rowH + 22;
+  const ticks = []; for (let t = 0; t <= max; t += 50) ticks.push(t);
+  const label = rows.map((r) => `${r.label} : de ${r.low} à ${r.high} ${DATA.unit}, central ${r.mid}`).join(' ; ');
+  return `<svg viewBox="0 0 ${width} ${h}" role="img" aria-label="${label}">
+    ${ticks.map((t) => `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="0" y2="${rows.length * rowH}"/><text class="tick" x="${x(t)}" y="${h - 4}" text-anchor="middle">${t}</text>`).join('')}
+    <line class="axis" x1="${x(0)}" x2="${x(0)}" y1="0" y2="${rows.length * rowH}"/>
+    ${rows.map((r, i) => { const cy = i * rowH + rowH / 2; const c = r.reco ? ' reco' : ''; return `
+      <text x="0" y="${cy + 4}"${r.reco ? ' font-weight="600"' : ''}>${r.label}</text>
+      <line class="range${c}" x1="${x(r.low)}" x2="${x(r.high)}" y1="${cy}" y2="${cy}"/>
+      <rect class="mid${c}" x="${x(r.mid) - 1.5}" y="${cy - 7}" width="3" height="14"/>
+      <text class="val" x="${x(r.high) + 8}" y="${cy + 4}">${r.low}–${r.high} (central ${r.mid})</text>`; }).join('')}
+  </svg>`;
+}
+document.getElementById('chart').innerHTML = ranges(DATA.options);
+
+/* Sources : générées depuis DATA, donc toujours complètes */
+const srcs = [...Object.values(DATA.numbers), ...DATA.options].map((n) => n.source);
+document.getElementById('sources').innerHTML = '<strong>Sources</strong> : ' + [...new Set(srcs)].join(' ; ') + '.';
+
+/* ===== Garde-fous : une page, liste noire, statut de chaque chiffre ===== */
+function onePagerAudit() {
+  const page = document.getElementById('page');
+  const mm = page.getBoundingClientRect().width / 210;
+  /* Hauteur naturelle : on retire un instant la hauteur minimale A4 et la marge automatique du pied de page */
+  const foot = page.querySelector('footer'), keep = [page.style.minHeight, foot.style.marginTop];
+  page.style.minHeight = '0'; foot.style.marginTop = '4mm';
+  const contentMm = page.getBoundingClientRect().height / mm;
+  [page.style.minHeight, foot.style.marginTop] = keep;
+  const text = page.innerText;
+  const forbiddenFound = DATA.forbidden.filter((w) => new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\p{L}])`, 'iu').test(text));
+  const unsourced = [...Object.entries(DATA.numbers), ...DATA.options.map((o) => [o.key, o])]
+    .filter(([, n]) => !STATUS[n.status] || n.status === 'à confirmer' || !n.source).map(([k]) => k);
+  const unknownKeys = page.querySelectorAll('mark').length;
+  return { contentMm: Math.round(contentMm), fitsOnePage: contentMm <= 294, forbiddenFound, unsourced, unknownKeys };
+}
+window.onePagerAudit = onePagerAudit;
+function showAudit() {
+  const a = onePagerAudit(), el = document.getElementById('audit'), pbs = [];
+  if (!a.fitsOnePage) pbs.push(`dépasse la page : ${a.contentMm} mm pour 294 utiles`);
+  if (a.forbiddenFound.length) pbs.push('liste noire : ' + a.forbiddenFound.join(', '));
+  if (a.unsourced.length) pbs.push('chiffres sans statut ou source : ' + a.unsourced.join(', '));
+  if (a.unknownKeys) pbs.push(`${a.unknownKeys} clé(s) inconnue(s)`);
+  el.textContent = pbs.length ? 'À corriger — ' + pbs.join(' · ') : `Une page tenue (${a.contentMm} mm sur 297, marge de sécurité 3 mm), aucun mot de la liste noire, chaque chiffre a son statut et sa source.`;
+  el.classList.toggle('bad', pbs.length > 0);
+  if (pbs.length) console.warn('[one-pager]', pbs.join(' | '));
+}
+/* La mesure se fait à la largeur A4 : sur petit écran, elle n'est indicative que dans la recette */
+window.addEventListener('load', showAudit);
+
+/* Thème : automatique → clair → sombre */
+const themes = ['auto', 'light', 'dark'], names = { auto: 'automatique', light: 'clair', dark: 'sombre' };
+let ti = 0;
+document.getElementById('theme').addEventListener('click', (e) => {
+  ti = (ti + 1) % 3;
+  const t = themes[ti];
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+  e.currentTarget.textContent = 'Thème : ' + names[t];
+});
+</script>
+</body>
+</html>
