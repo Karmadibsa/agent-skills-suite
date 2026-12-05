@@ -3,7 +3,7 @@ name: ux-forms-navigation
 description: Règles d'ergonomie pour les formulaires, modales, navigation, listes, kanban, statuts et l'adaptation mobile à une main / desktop clavier. Choix du bon champ selon le nombre d'options, validation inline, modales stables, sidebar ou topbar, densité et optimisation de l'espace, cibles tactiles. À activer quand une tâche crée ou audite un formulaire, un parcours multi-étapes, une navigation, une liste ou un écran à adapter au mobile ou au desktop. Complète ux-ui-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "2-ux-forms-navigation"
 ---
@@ -78,7 +78,7 @@ Rien n'est déclaré terminé, validé ou prêt tant qu'une ligne « Non fait »
 
 Tu conçois ou corriges les écrans où l'utilisateur saisit, cherche ou se déplace : formulaires, modales, navigation, listes et tableaux de gestion. Tu choisis chaque composant selon les données réelles et le support (pouce sur mobile, clavier et souris sur desktop), pas selon l'habitude.
 
-Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi son registre et sa fiche accessibilité ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
+Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi son registre, sa fiche accessibilité et, pour l'usage de la largeur sur desktop, sa fiche 14 (seuils de largeur utilisée par type d'écran [LAY-01], colonne de lecture [LAY-02]) et le gabarit `assets/gabarits/outil-metier.html` (barre latérale + liste + détail) ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
 
 # 2. Table de routage (references/)
 

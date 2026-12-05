@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="slop-check:type" content="lecture">
+<title>Pourquoi un livre cousu s'ouvre à plat — article</title>
+<!--
+  GABARIT : page de lecture (article, documentation) (skill ux-ui-design, fiche 16).
+  Ici la colonne étroite est LÉGITIME : le texte courant est limité à 68 caractères par ligne.
+  Ce qui évite l'effet « colonne perdue au milieu » : les marges travaillent.
+
+  Règles d'adaptation
+  - ≥ 1280 px : sommaire collant à gauche (220 px) | texte 68ch | notes en marge à droite (260 px).
+    Les figures larges débordent sur la colonne de notes (« image débordante »).
+  - 900–1279 px : sommaire masqué derrière un lien en tête, notes sous le paragraphe concerné.
+  - < 900 px : une colonne, figures bord à bord.
+  - Corps 1.1875rem (19 px) en police de texte à empattements, interlignage 1.65.
+-->
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: oklch(98% 0.006 90);
+  --ink: oklch(22% 0.012 70);
+  --ink-2: oklch(43% 0.012 70);
+  --line: oklch(86% 0.01 85);
+  --accent: oklch(45% 0.12 30);
+  --ph: oklch(84% 0.03 80);
+  --gutter: clamp(16px, 4vw, 64px);
+  --font-text: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: oklch(18.5% 0.01 70); --ink: oklch(93% 0.006 85); --ink-2: oklch(75% 0.01 85); --line: oklch(33% 0.01 70); --accent: oklch(76% 0.11 40); --ph: oklch(34% 0.03 80); }
+}
+:root[data-theme="dark"] { --bg: oklch(18.5% 0.01 70); --ink: oklch(93% 0.006 85); --ink-2: oklch(75% 0.01 85); --line: oklch(33% 0.01 70); --accent: oklch(76% 0.11 40); --ph: oklch(34% 0.03 80); }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.1875rem/1.65 var(--font-text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+.bar { display: flex; align-items: center; gap: 16px; padding: 12px var(--gutter); border-bottom: 1px solid var(--line); font: 400 0.9375rem/1.4 var(--font-ui); }
+.bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.bar button { margin-left: auto; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+
+.layout { display: grid; grid-template-columns: [toc] 220px [text] minmax(0, 68ch) [notes] 260px; column-gap: 56px; justify-content: center; padding: 48px var(--gutter) 96px; }
+.toc { grid-column: toc; grid-row: 1 / span 20; align-self: start; position: sticky; top: 24px; font: 400 0.9375rem/1.45 var(--font-ui); }
+.toc h2 { font: 600 0.875rem/1.4 var(--font-ui); color: var(--ink-2); margin: 0 0 8px; }
+.toc ol { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+article { display: contents; }
+.text { grid-column: text; }
+h1 { grid-column: text / notes-end; font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.08; margin: 0 0 16px; max-width: 20ch; }
+.dek { grid-column: text; font-size: 1.3125rem; color: var(--ink-2); margin: 0 0 8px; }
+.byline { grid-column: text; font: 400 0.9375rem/1.4 var(--font-ui); color: var(--ink-2); margin: 0 0 40px; }
+h2 { grid-column: text; font-size: 1.625rem; line-height: 1.2; margin: 40px 0 12px; }
+p { grid-column: text; margin: 0 0 20px; text-wrap: pretty; }
+.note { grid-column: notes; font: 400 0.875rem/1.5 var(--font-ui); color: var(--ink-2); margin: 4px 0 20px; border-top: 1px solid var(--line); padding-top: 8px; }
+figure { grid-column: text / notes-end; margin: 24px 0 32px; }
+figure .ph { background: var(--ph); aspect-ratio: 21 / 9; }
+figcaption { font: 400 0.875rem/1.5 var(--font-ui); color: var(--ink-2); margin-top: 8px; max-width: 68ch; }
+
+@media (max-width: 1279px) {
+  .layout { grid-template-columns: [text] minmax(0, 68ch); }
+  .toc { display: none; }
+  h1, figure { grid-column: text; }
+  .note { grid-column: text; }
+}
+@media (max-width: 900px) {
+  figure { margin-inline: calc(-1 * var(--gutter)); }
+  figcaption { padding-inline: var(--gutter); }
+}
+</style>
+</head>
+<body>
+<header class="bar"><a href="#">Carnets d'atelier</a><span>Article</span><button type="button" data-theme-toggle aria-label="Basculer le thème clair ou sombre">Thème</button></header>
+<main class="layout">
+  <nav class="toc" aria-labelledby="t-toc"><h2 id="t-toc">Dans cet article</h2><ol><li><a href="#s1">Le problème du dos collé</a></li><li><a href="#s2">Ce que change la couture</a></li><li><a href="#s3">Choisir selon l'usage</a></li></ol></nav>
+  <article>
+    <h1>Pourquoi un livre cousu s'ouvre à plat</h1>
+    <p class="dek">La différence entre un carnet qui se referme tout seul et un carnet qui reste ouvert tient à la façon dont les pages sont tenues ensemble.</p>
+    <p class="byline">Texte d'exemple · 6 minutes de lecture</p>
+
+    <h2 id="s1">Le problème du dos collé</h2>
+    <p>Dans une reliure collée, les feuillets sont coupés au dos puis noyés dans une couche de colle. Cette couche est raide : pour ouvrir le livre, il faut la plier, et elle cherche toujours à reprendre sa forme. Le livre se referme dès qu'on le lâche, et les pages proches du dos restent difficiles à lire.</p>
+    <aside class="note">Les colles souples récentes réduisent cet effet sans le supprimer.</aside>
+    <p>Avec le temps, la colle sèche et casse. Les pages se détachent par paquets, souvent au milieu du livre, là où l'ouverture a été la plus fréquente. C'est la panne la plus courante sur les livres de poche anciens.</p>
+
+    <figure><div class="ph" role="img" aria-label="Photo à remplacer : comparaison d'un dos collé et d'un dos cousu ouverts"></div><figcaption>Photo à remplacer : à gauche un dos collé ouvert à 90°, à droite un dos cousu ouvert à plat.</figcaption></figure>
+
+    <h2 id="s2">Ce que change la couture</h2>
+    <p>Dans une reliure cousue, les feuilles sont pliées en cahiers et un fil passe dans le pli de chaque cahier. Le dos n'est plus une plaque rigide mais une suite de charnières. Chaque cahier pivote autour de son fil : le livre peut s'ouvrir complètement sans forcer.</p>
+    <aside class="note">La couture copte laisse le fil visible au dos ; c'est elle qui donne l'ouverture la plus franche.</aside>
+    <p>La couture répartit aussi l'effort. Quand on tire sur une page, c'est le pli du cahier qui travaille, pas une ligne de colle. Un livre cousu peut perdre sa couverture et garder ses pages ; l'inverse est rare.</p>
+
+    <h2 id="s3">Choisir selon l'usage</h2>
+    <p>Pour un carnet de croquis ou un livre de cuisine posé sur un plan de travail, l'ouverture à plat compte plus que tout : la couture copte s'impose. Pour un livre qu'on lit tenu en main, une couture sur rubans avec un dos arrondi donne un bel objet qui dure, même s'il s'ouvre un peu moins.</p>
+    <p>Le collage garde sa place pour les tirages en grand nombre, où le coût d'une couture main n'a pas de sens. Il suffit de savoir ce qu'on achète, et de ne pas forcer l'ouverture d'un livre collé ancien.</p>
+  </article>
+</main>
+<script>
+(() => {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

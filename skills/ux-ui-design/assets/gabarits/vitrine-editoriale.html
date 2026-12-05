@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="slop-check:type" content="vitrine">
+<title>Atelier Lisière — reliure et restauration</title>
+<!--
+  GABARIT : vitrine éditoriale pleine largeur (skill ux-ui-design, fiche 16).
+  Contenu fictif (« Atelier Lisière ») : remplacer par le vrai sujet, ses vraies photos et ses vrais prix.
+  Aucun témoignage ni chiffre de preuve : n'en ajouter que s'ils sont réels et sourcés (fiche 15, S13).
+
+  Règles d'adaptation
+  - Conteneur : min(100% - 2 × gouttière, 1680px). Gouttière clamp(16px, 4vw, 64px).
+    Part de largeur utilisée : ≈ 92 % à 1280 et 1440 px, ≈ 87 % à 1920 px.
+  - Grille 12 colonnes à partir de 900 px. Le texte courant reste limité à 66 caractères (--measure)
+    à l'intérieur de sa colonne ; la page, elle, occupe toute la grille.
+  - Hero asymétrique 7/5, image qui déborde jusqu'au bord droit de l'écran.
+  - Bandes à fond perdu (fond teinté bord à bord) avec contenu aligné sur la grille.
+  - Sous 900 px : une colonne, image sous le texte, tableau défilant dans son propre cadre.
+  - Thème : clair / sombre selon le système, bouton pour forcer (data-theme sur <html>).
+  - Polices sans dépendance : titres en Palatino/Iowan (choix éditorial), texte en police système.
+    Pour une marque réelle, auto-héberger sa police (@font-face, woff2) et remplacer --font-display.
+-->
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: oklch(97.6% 0.007 85);
+  --tint: oklch(93.5% 0.014 80);
+  --surface: oklch(99.4% 0.003 85);
+  --ink: oklch(23% 0.016 60);
+  --ink-2: oklch(42% 0.016 60);
+  --line: oklch(85% 0.014 80);
+  --accent: oklch(47% 0.135 38);
+  --on-accent: oklch(99% 0 0);
+  --ph-1: oklch(78% 0.04 70);
+  --ph-2: oklch(64% 0.05 50);
+  --ph-3: oklch(52% 0.04 160);
+  --gutter: clamp(16px, 4vw, 64px);
+  --max: 1680px;
+  --measure: 66ch;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(19% 0.012 70); --tint: oklch(23.5% 0.016 70); --surface: oklch(21.5% 0.012 70);
+    --ink: oklch(94% 0.008 85); --ink-2: oklch(76% 0.012 85); --line: oklch(34% 0.014 70);
+    --accent: oklch(74% 0.12 50); --on-accent: oklch(20% 0.02 50);
+    --ph-1: oklch(40% 0.03 70); --ph-2: oklch(34% 0.04 50); --ph-3: oklch(32% 0.03 160);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: oklch(19% 0.012 70); --tint: oklch(23.5% 0.016 70); --surface: oklch(21.5% 0.012 70);
+  --ink: oklch(94% 0.008 85); --ink-2: oklch(76% 0.012 85); --line: oklch(34% 0.014 70);
+  --accent: oklch(74% 0.12 50); --on-accent: oklch(20% 0.02 50);
+  --ph-1: oklch(40% 0.03 70); --ph-2: oklch(34% 0.04 50); --ph-3: oklch(32% 0.03 160);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--font-text); }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.2vw, 40px); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--gutter); top: 8px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+
+/* En-tête compact : une ligne, pas de bandeau géant */
+.site { border-bottom: 1px solid var(--line); }
+.site .wrap { display: flex; align-items: center; gap: 32px; min-height: 64px; }
+.wordmark { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; text-decoration: none; }
+.site nav { margin-left: auto; display: flex; gap: 24px; }
+.site nav a { text-decoration: none; color: var(--ink-2); }
+.site nav a:hover { color: var(--ink); text-decoration: underline; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 6px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 600 1rem/1 var(--font-text); text-decoration: none; cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:active { transform: scale(0.97); }
+.theme { min-height: 40px; min-width: 40px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 6px; cursor: pointer; }
+
+/* Hero asymétrique : texte 7 colonnes, image 5 colonnes qui déborde à droite */
+.hero { padding-block: clamp(40px, 7vw, 104px) clamp(48px, 6vw, 96px); align-items: end; }
+.hero-text { grid-column: 1 / span 7; }
+.hero h1 { font-size: clamp(2.5rem, 5.4vw, 5.25rem); letter-spacing: -0.015em; max-width: 16ch; }
+.hero .lead { margin-top: 28px; font-size: 1.25rem; color: var(--ink-2); max-width: 52ch; }
+.hero .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+.hero .note { color: var(--ink-2); font-size: 0.9375rem; }
+.hero-fig { grid-column: 8 / -1; margin: 0 calc(-1 * var(--gutter)) 0 0; }
+@media (min-width: 1808px) { .hero-fig { margin-right: calc((100vw - var(--max)) / -2); } }
+.ph { position: relative; background: var(--ph-1); aspect-ratio: 4 / 5; overflow: hidden; }
+.ph svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--ink-2); }
+
+/* Bande à fond perdu : services en liste, pas en cartes */
+.band { background: var(--tint); padding-block: clamp(56px, 7vw, 112px); }
+.band-head { grid-column: 1 / span 4; align-self: start; position: sticky; top: 24px; }
+.band-head h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+.band-head p { margin-top: 16px; color: var(--ink-2); max-width: 36ch; }
+.services { grid-column: 6 / -1; margin: 0; }
+.services > div { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto; gap: 8px 32px; padding-block: 24px; border-top: 1px solid var(--line); }
+.services > div:last-child { border-bottom: 1px solid var(--line); }
+.services dt { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; }
+.services dd { margin: 0; color: var(--ink-2); max-width: var(--measure); }
+.services .price { color: var(--ink); white-space: nowrap; text-align: right; }
+
+/* Étapes : une vraie séquence, sur toute la largeur */
+.steps { padding-block: clamp(56px, 7vw, 112px); }
+.steps h2 { grid-column: 1 / -1; font-size: clamp(2rem, 3.2vw, 3rem); margin-bottom: 40px; }
+.steps ol { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(16px, 2.2vw, 40px); counter-reset: s; }
+.steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 16px; }
+.steps li::before { content: counter(s); font-family: var(--font-display); font-size: 2.25rem; line-height: 1; display: block; margin-bottom: 12px; color: var(--accent); }
+.steps h3 { font-family: var(--font-text); font-size: 1.125rem; margin-bottom: 8px; }
+.steps p { color: var(--ink-2); }
+
+/* Bandeau d'images bord à bord, tailles inégales */
+.strip { display: grid; grid-template-columns: 5fr 3fr 4fr; gap: 8px; }
+.strip .ph { aspect-ratio: auto; height: clamp(220px, 28vw, 520px); }
+.strip .ph:nth-child(2) { background: var(--ph-2); }
+.strip .ph:nth-child(3) { background: var(--ph-3); }
+
+/* Tarifs : tableau pleine largeur de grille */
+.prices { padding-block: clamp(56px, 7vw, 112px); }
+.prices h2 { grid-column: 1 / span 4; font-size: clamp(2rem, 3.2vw, 3rem); }
+.prices .intro { grid-column: 1 / span 4; margin-top: 16px; color: var(--ink-2); }
+.table-wrap { grid-column: 6 / -1; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+th, td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 0.9375rem; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-right: 0; }
+
+/* Contact : coordonnées + formulaire, le formulaire garde une largeur de lecture */
+.contact { background: var(--tint); padding-block: clamp(56px, 7vw, 112px); }
+.contact-info { grid-column: 1 / span 5; }
+.contact-info h2 { font-size: clamp(2rem, 3.2vw, 3rem); }
+.contact-info dl { margin: 32px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; }
+.contact-info dt { color: var(--ink-2); }
+.contact-info dd { margin: 0; }
+form { grid-column: 7 / span 6; display: grid; gap: 20px; max-width: 640px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9375rem; }
+input, select, textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--surface); border: 1px solid var(--ink-2); border-radius: 6px; padding: 10px 12px; min-height: 44px; }
+textarea { min-height: 140px; resize: vertical; }
+.hint { font-weight: 400; color: var(--ink-2); font-size: 0.875rem; }
+
+.foot { padding-block: 40px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.9375rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; }
+
+@media (max-width: 1100px) {
+  .services > div { grid-template-columns: 1fr auto; }
+  .services dd:not(.price) { grid-column: 1 / -1; grid-row: 2; }
+  .steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > * { grid-column: 1 / -1 !important; }
+  .hero-fig { margin: 40px calc(-1 * var(--gutter)) 0; }
+  .ph { aspect-ratio: 4 / 3; }
+  .band-head { position: static; margin-bottom: 32px; }
+  .strip { grid-template-columns: 1fr 1fr; }
+  .strip .ph:first-child { grid-column: 1 / -1; }
+  .table-wrap, form { margin-top: 32px; }
+  .site nav { display: none; }
+}
+@media (max-width: 560px) {
+  .steps ol { grid-template-columns: minmax(0, 1fr); }
+  .site .btn.primary { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#">Atelier Lisière</a>
+    <nav aria-label="Principale">
+      <a href="#services">Services</a>
+      <a href="#methode">Méthode</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary" href="#contact">Demander un devis</a>
+    <button class="theme" type="button" data-theme-toggle aria-label="Basculer le thème clair ou sombre">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenu">
+  <section class="wrap grid hero" aria-labelledby="titre">
+    <div class="hero-text">
+      <h1 id="titre">Relier, restaurer et transmettre les livres qui comptent.</h1>
+      <p class="lead">Reliure main, restauration de livres anciens et boîtes de conservation, dans un atelier de quartier. Devis gratuit sur photo, sous deux jours ouvrés.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact">Envoyer des photos</a>
+        <a class="btn" href="#tarifs">Voir les tarifs</a>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <div class="ph" role="img" aria-label="Photo à remplacer : un livre ancien ouvert sur l'établi">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"><path d="M60 420 200 360 340 420"/><path d="M60 400 200 340 340 400"/><path d="M200 340V120"/><path d="M60 400V160l140-40 140 40v240"/></g></svg>
+      </div>
+      <figcaption>Photo à remplacer : une vraie pièce de l'atelier, cadrée serré.</figcaption>
+    </figure>
+  </section>
+
+  <section class="band" id="services" aria-labelledby="t-services">
+    <div class="wrap grid">
+      <div class="band-head">
+        <h2 id="t-services">Ce que fait l'atelier</h2>
+        <p>Quatre prestations, chacune avec un délai et un prix de départ. Le devis précise le reste.</p>
+      </div>
+      <dl class="services">
+        <div><dt>Reliure neuve</dt><dd>Cahiers cousus, couverture toile ou cuir, titrage à chaud.</dd><dd class="price">dès 85 €</dd></div>
+        <div><dt>Restauration</dt><dd>Consolidation de la couture, reprise des mors, comblement des manques du papier.</dd><dd class="price">sur devis</dd></div>
+        <div><dt>Boîte de conservation</dt><dd>Boîte sur mesure en carton neutre, pour les volumes trop fragiles pour être manipulés.</dd><dd class="price">dès 60 €</dd></div>
+        <div><dt>Atelier découverte</dt><dd>Une matinée pour coudre et couvrir un carnet, six personnes au plus.</dd><dd class="price">45 €</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="wrap grid steps" id="methode" aria-labelledby="t-methode">
+    <h2 id="t-methode">Comment se passe une commande</h2>
+    <ol>
+      <li><h3>Vous envoyez des photos</h3><p>Le dos, la tranche et une page intérieure suffisent pour un premier avis.</p></li>
+      <li><h3>Vous recevez un devis</h3><p>Prix ferme, délai et options possibles, sous deux jours ouvrés.</p></li>
+      <li><h3>L'atelier travaille</h3><p>Chaque étape est photographiée ; vous pouvez suivre l'avancement.</p></li>
+      <li><h3>Vous récupérez le livre</h3><p>Sur place ou par envoi assuré, avec une fiche des interventions.</p></li>
+    </ol>
+  </section>
+
+  <div class="strip" aria-label="Photos de l'atelier (à remplacer)">
+    <div class="ph" role="img" aria-label="Photo à remplacer : couture sur cousoir"></div>
+    <div class="ph" role="img" aria-label="Photo à remplacer : outils de dorure"></div>
+    <div class="ph" role="img" aria-label="Photo à remplacer : rangée de dos restaurés"></div>
+  </div>
+
+  <section class="wrap grid prices" id="tarifs" aria-labelledby="t-tarifs">
+    <h2 id="t-tarifs">Tarifs indicatifs</h2>
+    <p class="intro">Prix TTC pour un format jusqu'au A4. Les formats plus grands et les reprises lourdes sont chiffrés au devis.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="skip">Tarifs indicatifs par prestation</caption>
+        <thead><tr><th scope="col">Prestation</th><th scope="col">Matériaux</th><th scope="col" class="num">Délai</th><th scope="col" class="num">Prix</th></tr></thead>
+        <tbody>
+          <tr><td>Reliure toile</td><td>Toile de lin, papier de garde neutre</td><td class="num">3 semaines</td><td class="num">85 €</td></tr>
+          <tr><td>Reliure demi-cuir</td><td>Cuir de chèvre, plats papier marbré</td><td class="num">5 semaines</td><td class="num">160 €</td></tr>
+          <tr><td>Reprise de couture</td><td>Fil de lin, ruban coton</td><td class="num">2 semaines</td><td class="num">dès 70 €</td></tr>
+          <tr><td>Boîte de conservation</td><td>Carton neutre, toile</td><td class="num">10 jours</td><td class="num">dès 60 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="t-contact">
+    <div class="wrap grid">
+      <div class="contact-info">
+        <h2 id="t-contact">Demander un devis</h2>
+        <dl>
+          <dt>Adresse</dt><dd>Adresse fictive à remplacer</dd>
+          <dt>Horaires</dt><dd>Du mardi au samedi, 10 h – 18 h</dd>
+          <dt>Réponse</dt><dd>Sous deux jours ouvrés</dd>
+        </dl>
+      </div>
+      <form>
+        <label>Nom <input name="nom" autocomplete="name" required></label>
+        <label>Adresse e-mail <input name="email" type="email" autocomplete="email" required></label>
+        <label>Prestation
+          <select name="prestation"><option>Reliure neuve</option><option>Restauration</option><option>Boîte de conservation</option><option>Atelier découverte</option></select>
+        </label>
+        <label>Votre livre <span class="hint">Titre, date, état, ce que vous souhaitez.</span>
+          <textarea name="message"></textarea>
+        </label>
+        <div><button class="btn primary" type="submit">Envoyer la demande</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>Atelier Lisière — contenu d'exemple</span><a href="#">Mentions légales</a></div>
+</footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

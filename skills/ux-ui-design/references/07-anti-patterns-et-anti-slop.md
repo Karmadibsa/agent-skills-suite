@@ -2,6 +2,8 @@
 
 Référentiel d'ingénierie UI/UX conçu pour éradiquer les défauts récurrents des interfaces générées par intelligence artificielle et fournir des directives strictes d'intégration continue.
 
+Voir aussi : fiche 14 (largeur d'écran et mise en page, seuils chiffrés), fiche 15 (catalogue des signatures S1–S22 avec leur détection), fiche 16 (brief en 5 lignes et gabarits). Détecteur automatique : `scripts/slop_check.mjs`.
+
 ## 1. Catalogue des 10 Anti-Patterns IA à Bannir Systématiquement
 
 | N° | Anti-Pattern fréquent des IA | Pourquoi c'est nocif (base scientifique) | Correction obligatoire |
@@ -10,7 +12,7 @@ Référentiel d'ingénierie UI/UX conçu pour éradiquer les défauts récurrent
 | 2 | Grilles de grandes cartes (Bento Grids) pour afficher des listes de données | Faible densité d'information, scroll excessif sur PC et mobile, rupture du balayage visuel vertical. | Utiliser des listes compactes ou des tableaux structurés avec actions rapides au survol/focus. |
 | 3 | Carrousel d'onboarding bloquant de 4 à 6 écrans au premier lancement | Effondrement du Time-to-First-Value (NN/g) ; taux d'abandon immédiat élevé par friction inutile. | Accès direct à l'interface opérationnelle + aide contextuelle progressive Just-In-Time (in-situ). |
 | 4 | Modales de confirmation « Êtes-vous sûr ? » sur chaque action | Fatigue décisionnelle et phénomène d'habituation (validation réflexe sans lecture du message). | Exécution immédiate avec fenêtre d'annulation + Toast de confirmation contenant un bouton « Annuler » (durée 5s). Modales réservées aux actions destructives irréversibles. |
-| 5 | Débauche de dégradés néon, ombres portées lourdes et bordures arc-en-ciel | Bruit visuel massif, baisse du contraste WCAG, esthétique « template IA générique » datée. | Surfaces neutres sobres, bordures fines 1px (#E2E8F0), ombres douces et une seule couleur d'accent fonctionnelle maîtrisée. |
+| 5 | Débauche de dégradés néon, ombres portées lourdes et bordures arc-en-ciel | Bruit visuel massif, baisse du contraste WCAG, esthétique « template IA générique » datée. | Surfaces neutres teintées vers la couleur de marque, filets de 1 px, ombre réservée aux calques réels (menus, modales), une seule couleur d'accent fonctionnelle (fiche 15, S4 et S9). |
 | 6 | Textes longs et blocs de paragraphes non hiérarchisés dans l'UI | Violation des lois d'eye-tracking en F et du modèle de mémoire de Miller (4±1 blocs d'information). | Microcopy courte (1 ligne maximum par consigne), titres scannables, détails techniques intégrés dans des éléments repliables (<details>). |
 | 7 | Boutons d'action principaux placés tout en haut de l'écran sur mobile | Hors de portée de la Zone du Pouce (Steven Hoober) ; force des étirements ou l'usage de deux mains. | Placer l'ensemble des actions primaires et la navigation principale dans le tiers inférieur de l'écran mobile. |
 | 8 | Icônes décoratives sans libellé ou métaphores ambiguës | Ralentissement cognitif majeur (étude NN/g Icon Usability) lié à l'absence d'affordance claire. | Icônes universelles seules tolérées uniquement si accompagnées d'un aria-label clair (poubelle, crayon, loupe) ; libellé textuel obligatoire pour tout le reste. |
@@ -39,7 +41,7 @@ Le « slop » désigne la tendance statistique des modèles de langage à reprod
 
 - En-têtes de page géants bannis (Header Bloat) : Proscrire les gros blocs de header avec grand H1, sous-titre explicatif et marges exagérées consommant le quart supérieur de l'écran. Utiliser une barre de titre compacte (44–52px) incluant titre (18–20px), fil d'Ariane et actions primaires alignées à droite.
 
-- Syndrome « Colonne étroite centrée » banni sur Desktop : Ne pas appliquer de contraintes de largeur arbitraires (ex: max-w-3xl ou max-w-4xl) sur des tableaux, dashboards ou outils métier PC. Réserver la contrainte max-width: 65ch aux seuls articles de lecture longue ; utiliser 100 % de la largeur disponible (w-full) pour l'espace de travail.
+- Syndrome « Colonne étroite centrée » banni sur Desktop : Ne pas appliquer de contraintes de largeur arbitraires (ex: max-w-3xl ou max-w-4xl) sur des pages d'accueil, pages produit, tableaux, dashboards ou outils métier. La limite de 60–75 caractères s'applique à la colonne de texte, pas à la page. Seuils par type de page et par largeur (1280, 1440, 1920 px) : fiche 14 [LAY-01], [LAY-02].
 
 ### 3. Anti-Slop Textuel (UX Writing)
 
@@ -71,6 +73,8 @@ Le « slop » désigne la tendance statistique des modèles de langage à reprod
 
 - Test 6 - Support utilisateur : Le module de retour « Bug ou idée ? » (Doc 08) est-il accessible et opérationnel ?
 
+- Test 7 - Détecteur : `node scripts/slop_check.mjs page.html --mobile` rend-il 0 signal « fort » à 1280, 1440 et 1920 px, en clair et en sombre (fiche 15) ?
+
 ## 2. Bloc Prêt à Injecter — Règles Globales (à coller dans CLAUDE.md ou .cursorrules)
 
 ```
@@ -87,7 +91,7 @@ Le « slop » désigne la tendance statistique des modèles de langage à reprod
 - Onboarding: Zero blocking carousels. Deliver direct UI access with inline Just-In-Time contextual hints.
 - Scroll & Density Management: Keep primary workflows strictly above-the-fold. Limit vertical scrolling height and avoid wrapping every single piece of data in card containers.
 - Header Density: Eliminate header bloat (large H1 + multi-line subtitle consuming top 25% of viewport). Use compact action headers (44-52px height max) combining title (18-20px), breadcrumbs, and right-aligned actions.
-- Desktop Width Utilization: Anti-narrow centered layout policy. Do NOT restrict data tools, tables, dashboards, or workspaces to centered narrow containers (`max-w-3xl` / `max-w-4xl`). Restrict `max-width: 65ch` exclusively to long-form reading text; utilize 100% available width (`w-full`) for desktop work surfaces.
+- Desktop Width Utilization: Anti-narrow centered layout policy. Do NOT put landing pages, product pages, tools, tables or dashboards in a centered narrow container (`max-w-3xl` to `max-w-6xl`). Limit line length (`max-width: 66ch`) on the text column, never on the page. Content must span >= 80/75/65% of the viewport at 1280/1440/1920px on marketing and product pages, >= 90% on tools and dashboards; use asymmetric 12-column grids, sidebar + list + detail, full-bleed sections and bleeding images.
 ## Interaction & State Management
 - Destructive Actions: Use confirmation modals ONLY for irreversible data loss.
 - Non-Destructive Actions: Execute immediately and trigger an optimistic UI update. Show a Toast notification with a clear "Undo" action (visible for 5000ms).
@@ -95,11 +99,12 @@ Le « slop » désigne la tendance statistique des modèles de langage à reprod
 - Async & Loading States: Every async view must natively implement Skeleton Screens or Spinner components (`role="status"`), clean Empty States, and explicit Error Boundaries.
 - User Feedback Integration: Always embed or link the standard feedback module ("Bug ou idée ?", see Doc 08) in the app chrome/footer.
 ## Design System & Styling Rules
-- Color Palette: Neutral Slate/Zinc surfaces (`#FFFFFF`, `#F8FAFC`, `#E2E8F0`, `#0F172A`). Limit chromatic accent colors to exactly ONE functional brand tone. No multi-color neon gradients.
-- Typography: Use system font stacks or clean sans-serif (Inter).
+- Color Palette: Neutral surfaces tinted toward the brand hue (not the framework's default slate + indigo), OKLCH tokens, light and dark themes. Limit chromatic accent colors to exactly ONE functional brand tone. No decorative gradients, glows or blurred halos.
+- Typography: Pick at least one deliberate typeface for headings (self-hosted, or a named local stack); the system stack alone, or Inter/Roboto/Arial everywhere, reads as a template. The system stack is acceptable for dense tools when stated in the brief.
   - Apply `font-variant-numeric: tabular-nums` on all numeric data columns, financial values, and counters.
   - Right-align numeric columns in data tables.
-- Borders & Elevation: Use subtle 1px solid borders (`#E2E8F0` or `rgba(0,0,0,0.08)`). Avoid heavy, blurred box-shadows.
+- Borders & Elevation: Group with spacing and background first, 1px rules only where structure needs them. Shadows only for real layers (menus, popovers, modals, sticky or dragged elements); no card inside a card.
+- Slop signatures: no hero centered + 3 icon cards, no identical icon-tile grids, no gradient text, no glassmorphism by default, no all-caps eyebrow above every heading, no gray-on-gray text, no fabricated testimonials, logos or numbers. Run `node scripts/slop_check.mjs` before handoff (0 "fort").
 - Icons: Never render standalone ambiguous icons. Icons must either feature an explicit text label or contain a strict, descriptive `aria-label` if using universally recognized symbols (Search, Edit, Delete, Close).
 ## Admin & Data Visualization
 - Chart Selection: Use bar charts or line charts for time-series data. Never use complex or overcrowded pie charts (max 3-4 segments if pie chart is unavoidable).
@@ -158,7 +163,9 @@ Réalise un audit UX/UI méthodique du projet ci-joint (code source, composants 
 
 13. Présence d'un en-tête de page géant inutile (Header Bloat) masquant les données utiles au lieu d'un header compact (44-52px).
 
-14. Syndrome de la colonne étroite centrée sur Desktop (`max-w-3xl`/`max-w-4xl` au lieu de `w-full` pour les outils et tableaux métier).
+14. Syndrome de la colonne étroite centrée sur Desktop (conteneur centré étroit sur une page d'accueil, un outil, un tableau ; seuils de la fiche 14).
+
+15. Signatures de la fiche 15 (S1–S22) : résultat de `scripts/slop_check.mjs` joint, contrôles manuels S13, S15, S16, S17.
 
 ---
 

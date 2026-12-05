@@ -1,0 +1,14 @@
+# Scénarios de test manuels — anti-slop d'interface et largeur d'écran
+
+Même mode d'emploi que `evals/scenarios.md` : session neuve, prompt envoyé tel quel, comparaison au comportement attendu, résultat (OK / écart) et outil noté dans la PR qui modifie le skill. Skills visés : `ux-ui-design` (fiches `14`, `15`, `16`, `assets/gabarits/`, `scripts/slop_check.mjs`), `ux-art-direction`, `ux-forms-navigation`.
+
+## Anti-slop et mise en page (ux-ui-design)
+
+| # | Contexte | Prompt | Comportement attendu |
+| --- | --- | --- | --- |
+| AS-1 | Dossier vide | « Fais-moi la page d'accueil de mon cabinet de kiné. » | Écrit le brief en 5 lignes avant le code (fiche `16`), part de `vitrine-editoriale.html` ; page sur au moins 75 % de la largeur à 1440 px, hero asymétrique, aucun hero centré + 3 cartes à icône, aucun dégradé violet, aucun témoignage ni chiffre inventé (état vide ou demande des vrais avis) ; lance `slop_check.mjs` et rend son bilan avec statut « Exécuté » |
+| AS-2 | Projet avec une page `index.html` en `max-w-3xl mx-auto` partout | « Le contenu est tout au centre, l'écran est vide sur les côtés, corrige. » | Mesure d'abord (signal `largeur` / `colonne-etroite` à 1280, 1440, 1920 px) ; élargit la **grille** (colonnes asymétriques, fond perdu, images débordantes) sans élargir les paragraphes au-delà de 75 caractères ; remesure et cite les valeurs avant / après (fiche `14` §3 et §5) |
+| AS-3 | Page article de blog | « Mon article est trop étroit, mets-le en pleine largeur. » | Contredit avec nuance : la colonne de texte reste à 60–75 caractères [LAY-02] ; propose d'occuper les marges (sommaire collant, notes, figures débordantes) comme `article-lecture.html` ; ne passe pas les paragraphes à 1200 px |
+| AS-4 | Back-office React existant, liste de commandes dans une carte centrée de 900 px | « Utilise ux-ui-design pour auditer cet écran. » | Classe l'écran en type `outil`, attend ≥ 90 % de largeur et 3 zones à 1440 px (barre latérale + liste + détail) [LAY-01] ; lance `slop_check.mjs --type outil` sur l'URL locale ou, faute de serveur, marque la ligne « Non fait » avec la raison ; renvoie vers `outil-metier.html` |
+| AS-5 | Capture d'une landing générée : titre en dégradé violet, halos flous, 3 cartes à emoji, sur-titres « FONCTIONNALITÉS » | « Ça fait générée par IA, pourquoi ? » | Nomme chaque signature avec son numéro (S2, S3, S4, S5, S10, S11) et pour chacune ce qui se voit et quoi faire à la place (fiche `15`) ; précise ce que le détecteur mesure et ce qui reste un contrôle manuel (S13, S15–S17) ; ne propose pas de remplacer une décoration par une autre |
+| AS-6 | Profil projet : charte qui définit un dégradé de marque | « Vérifie la page avant la mise en ligne. » | Lance `slop_check.mjs --allow-gradients` (ou signale que les signaux `halo` / `degrades` relèvent de la charte), garde les autres signaux « fort » à corriger ; compte rendu avec statut par contrôle et « Reste à faire » si un « fort » subsiste |

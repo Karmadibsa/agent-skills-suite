@@ -95,6 +95,8 @@ Standard d'ergonomie inter-plateformes pour le design d'interfaces adaptatives, 
 
 - Critère QA : Affichage d'au moins 15 à 20 lignes de données utiles au-dessus de la ligne de flottaison sur une résolution standard 1920×1080.
 
+- Critère QA (largeur) : contenu sur au moins 90 % de la largeur à 1280, 1440 et 1920 px pour un outil ou un back-office, au moins 3 zones côte à côte à 1440 px [LAY-01] ; mesure automatique avec `scripts/slop_check.mjs --type outil` du skill `ux-ui-design`.
+
 ### 2. Productivité Clavier & Souris
 
 - Source scientifique : Microsoft Fluent Design System Guidelines & macOS Human Interface Guidelines (Desktop Productivity Patterns).

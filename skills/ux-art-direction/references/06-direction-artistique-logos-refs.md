@@ -35,6 +35,8 @@ La typographie premium orchestre l'espace au moyen d'ajustements micro-typograph
 
 ### 1.4 Directives Anti-Slop Visuel (Règles d'Exclusion)
 
+Catalogue vérifiable et détecteur : fiche 15 et `scripts/slop_check.mjs` du skill `ux-ui-design` [SLOP-02].
+
 Pour préserver une esthétique professionnelle et éviter l'effet « modèle générique d'IA » ou « template bon marché », les choix graphiques suivants sont formellement proscrits :
 
 - Bannissement des illustrations 3D en plastique brillant : Rejet des personnages ou objets 3D génériques en résine translucide sans lien direct avec le produit.

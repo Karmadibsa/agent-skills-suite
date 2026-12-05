@@ -1,0 +1,61 @@
+# 15 — Signatures d'interface « générée par IA » : catalogue vérifiable
+
+Règle [SLOP-02] du registre 00B. Complète la fiche 07 (anti-patterns d'ergonomie) : ici, chaque signature a un **critère de détection** — automatique avec `scripts/slop_check.mjs` (identifiant entre crochets), ou manuel avec un geste précis.
+
+Principe de tri, avant tout le reste : la structure (espace, typographie, alignement) porte la hiérarchie ; un cadre, une ombre, une pastille, un dégradé ou une icône ne s'ajoute que s'il porte une information, un état ou une limite d'interaction, ou si la charte du projet le définit. Test manuel : retirer l'élément ; si rien n'est perdu, c'est du slop. Remplacer une décoration par une autre (une bordure par une ombre fine, une carte par un fond teinté) ne corrige rien.
+
+Une signature n'est pas interdite si elle est **un choix écrit de la charte** du projet (profil `.agents/profile.md` ou brief de la fiche 16) ; le détecteur ne le sait pas, d'où l'option `--allow-gradients` et la mention « sauf style défini par la charte ».
+
+## 1. Catalogue
+
+| N° | Signature | Pourquoi ça se voit | À la place | Détection |
+| --- | --- | --- | --- | --- |
+| S1 | Colonne centrée étroite partout (conteneur 640–1200 px sur toutes les pages) | Toutes les pages ont la même silhouette, l'écran est à moitié vide à 1440 px et plus | Grille large, colonnes asymétriques, texte limité à 66 caractères dans sa colonne (fiche 14) | Auto `[largeur]`, `[colonne-etroite]` |
+| S2 | Hero centré (titre, sous-titre, deux boutons) suivi de 3 cartes de fonctionnalités | C'est le gabarit statistiquement le plus fréquent des landing pages ; il ne dit rien du sujet | Hero asymétrique avec une vraie image ou une preuve du produit ; fonctionnalités en liste hiérarchisée ou démontrées | Auto `[hero-3-cartes]` |
+| S3 | Grille de cartes identiques avec une icône dans un carré ou un rond coloré | Donne le même poids à tout, l'icône n'apporte rien au texte | Liste avec titres et une phrase, ou une fonctionnalité mise en avant et les autres en dessous ; icônes seulement si elles portent un sens défini | Auto `[grille-icones]` (fort), `[grille-uniforme]` (à vérifier). Exceptions : tarifs, options réellement équivalentes, étapes numérotées (`<ol>`) |
+| S4 | Dégradés violet-indigo-cyan, halos flous en fond, lueurs colorées sous les cartes | Signature des gabarits SaaS génériques ; baisse le contraste | Fond uni ou matière tirée du sujet (photo, papier, plan, donnée) ; une couleur d'accent fonctionnelle | Auto `[halo]`, `[lueur]`, `[violet]`, `[degrades]` |
+| S5 | Titre en dégradé (`background-clip: text`) | Effet sans propos, illisible en mode contraste élevé | Couleur pleine ; le caractère vient de la typographie | Auto `[titre-degrade]` |
+| S6 | Verre dépoli (`backdrop-filter: blur`) sur cartes, barres et modales | Coûteux, réduit le contraste, ne sert que sur un vrai fond photographique | Surface opaque ; verre réservé à une barre posée sur une image | Auto `[verre]` (≥ 3 à vérifier, ≥ 6 fort) |
+| S7 | Texte gris sur gris, descriptions systématiquement « atténuées » | Échoue WCAG 1.4.3 ; tout le secondaire devient illisible | Texte secondaire réservé aux métadonnées, à 4,5:1 au moins ; sur fond coloré, blanc ou noir avec opacité, jamais un gris | Auto `[contraste]` (dont « gris sur gris ») |
+| S8 | Pilules et badges partout (« Nouveau », « IA », « Beta », tags décoratifs) | Bruit ; un badge qui ne signale pas un état n'informe pas | Badge seulement pour un état réel (statut, nombre non lu) | Auto `[pilules]` (≥ 10 à vérifier) |
+| S9 | Ombre molle sur toutes les cartes et sections | Une ombre signale un calque au-dessus ; mise partout, elle ne signale plus rien | Filet de 1 px ou changement de fond ; ombre réservée aux menus, popovers, modales, éléments collants ou glissés | Auto `[ombres]` (≥ 50 % des surfaces) |
+| S10 | Emoji en icônes (boutons, titres, listes, navigation, statuts) | Rendu différent selon le système, ne suit ni la couleur ni la taille du thème, lu à voix haute par le lecteur d'écran | Icônes SVG d'un seul jeu, même trait que le texte voisin ; emoji gardés pour le contenu (messages, réactions) | Auto `[emoji-icone]` |
+| S11 | Sur-titre en capitales espacées au-dessus de chaque titre (« FONCTIONNALITÉS », « 01 / TARIFS ») | Répété partout, il devient un tic de gabarit | Titre seul ; un sur-titre seulement s'il est un style défini de la charte ou s'il marque une vraie séquence | Auto `[kicker]` (2 à vérifier, ≥ 3 fort) |
+| S12 | Sections toutes construites pareil (titre centré, sous-titre, grille) | Rythme plat, rien ne ressort | Varier la composition selon le contenu : liste, tableau, image pleine largeur, citation, démonstration | Auto `[sections-identiques]` (≥ 3 consécutives) |
+| S13 | Faux témoignages, logos clients, notes et chiffres inventés (« +10 000 équipes », « 99,9 % », « 4,9/5 ») | Malhonnête ; le lecteur le sent, et c'est une pratique commerciale trompeuse | Preuve réelle et sourcée, ou rien ; dans un gabarit, un état vide explicite (« aucun avis vérifié ») | Manuel : chaque chiffre, avis ou logo a une source écrite ; sinon le retirer |
+| S14 | Police système ou Inter/Roboto/Arial partout, sans choix | Rien ne distingue la page d'un gabarit | Une famille choisie au moins pour les titres (auto-hébergée, ou pile locale assumée) ; la police système reste un choix valable pour un outil dense s'il est écrit dans le brief | Auto `[police-defaut]` (fort sur vitrine et produit, à vérifier ailleurs) |
+| S15 | Logo inventé : une lettre blanche dans un carré coloré arrondi | Marque factice, reconnue comme placeholder | Le vrai logo, ou le nom composé en texte | Manuel : chaque logo a un fichier source de la marque |
+| S16 | Étincelle, baguette magique ou pastille « IA » en dégradé pour une fonction d'IA | Dit seulement « il y a de l'IA », pas ce qui va se passer | Libellé d'action : « Résumer le fil », « Expliquer l'échec » | Manuel : lire chaque bouton d'IA icône masquée |
+| S17 | Accroches creuses (« Votre espace intelligent », « Libérez votre potentiel », « Gérez facilement ») | Applicables à n'importe quel produit | Une phrase qui dit ce que fait le produit pour qui, avec un mot du métier | Manuel : la phrase reste-t-elle vraie pour un concurrent ? Si oui, la réécrire |
+| S18 | Tout dans des cartes, cartes dans des cartes | Cadres redondants, densité faible | Deux niveaux de surface au plus (fiche 07, compléments) ; carte réservée à un objet qu'on manipule | Manuel ; `[ombres]` donne un indice |
+| S19 | Tout apparaît en fondu vers le haut, au même délai, à chaque chargement | Animation sans hiérarchie | Pas d'animation d'entrée par défaut ; une partition si l'entrée est voulue (skill `ux-motion-design` §5) | Manuel (le détecteur tourne en mouvement réduit) |
+| S20 | Palette par défaut du framework (gris ardoise + indigo 500) | Reconnaissable entre mille | Neutres teintés par la couleur de marque, un accent choisi pour le sujet | Manuel ; `[violet]` couvre le cas des dégradés |
+| S21 | Tout centré (titres, paragraphes, listes) | Lecture en zigzag, aucune ligne d'alignement | Aligné à gauche ; centrage réservé aux messages courts isolés | Indice : `[colonne-etroite]` ; manuel sinon |
+| S22 | Chasse fixe (monospace) pour des libellés, des chiffres ou des titres | Effet « technique » plaqué | Chasse fixe réservée au code et aux commandes | Manuel |
+
+## 2. Utilisation pendant la génération
+
+1. Avant de coder : remplir le brief (fiche 16) et partir du gabarit le plus proche (`assets/gabarits/`).
+2. Pendant : pour chaque élément décoratif ajouté, se demander quelle information il porte.
+3. Avant de livrer : lancer le détecteur, puis faire les contrôles manuels S13, S15, S16, S17.
+
+```bash
+node scripts/slop_check.mjs index.html --mobile            # chemins relatifs au dossier du skill
+node scripts/slop_check.mjs http://localhost:5173/ --type outil --json slop.json --shots captures/
+```
+
+Lecture du résultat : **fort** = à corriger, ou à justifier par écrit dans le compte rendu (charte, contrainte) ; **à vérifier** = un humain regarde la capture. Le code de sortie vaut 1 s'il reste un « fort » : on peut le brancher en intégration continue.
+
+## 3. Limites du détecteur (à dire dans le compte rendu)
+
+- Heuristiques calibrées sur les gabarits de ce skill et une page témoin : seuils [N5]/[N6], à ajuster par projet.
+- Contraste : mesuré sur la couleur de fond calculée ; un texte posé sur une image ou un dégradé est compté « non mesurable », pas validé.
+- Police : détecte la famille réellement disponible dans le navigateur de test, pas celle des visiteurs.
+- Ne juge ni le contenu (S13, S16, S17), ni le mouvement (S19), ni la pertinence d'une icône.
+- Résultat = statut « Exécuté » pour ce qui est mesuré, « Lu dans le code » ou « Non fait » pour les contrôles manuels.
+
+## 4. Sources
+
+- Registre 00B : [SLOP-01], [SLOP-02], [LAY-01], [LAY-02], [ACC-01].
+- Retours terrain de la suite (recette de `presentation-html`, filtre de `ux-component-library`, fiche `ux-motion-design` §5).
+- Inspiré, sans reprise du texte, du canon public UNSLOP (Oleg.Design, CC-BY-4.0), notamment les règles « structure avant décoration », « cartes », « ombres », « texte atténué », « sur-titres », « grilles d'icônes », « dégradés » et « emoji ».

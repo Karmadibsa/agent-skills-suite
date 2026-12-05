@@ -1,9 +1,9 @@
 ---
 name: ux-ui-design
-description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA, IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés.
+description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA (catalogue vérifiable, usage de toute la largeur de l'écran, détecteur automatique, gabarits prêts à l'emploi), IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   standard: "agentskills.io"
 ---
 
@@ -95,6 +95,9 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/07-anti-patterns-et-anti-slop.md | Liste noire des anti-patterns d'interfaces IA, règles strictes d'éradication du slop visuel/structurel/textuel/code, grille et prompt d'audit pré-livraison. | Avant toute génération de code frontend ou revue de conception |
 | references/12-coga-humain-ia-ethique-i18n.md | Recommandations cognitives W3C COGA, guidage des interactions Humain-IA, prévention des Dark Patterns, internationalisation (LTR/RTL) & gestion de l'état déconnecté. | Interfaces intégrant de l'IA, applications internationales ou public spécifique |
 | references/13-conventions-icones-visionneuse.md | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de visionneuse photo accessible | Dès qu'un écran utilise des actions en icône ou affiche des photos en grand |
+| references/14-largeur-et-mise-en-page.md | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit est légitime, grilles asymétriques, fond perdu, images débordantes | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
+| references/15-signatures-slop-detectables.md | Catalogue S1–S22 des signatures d'interface générée par IA : pourquoi ça se voit, quoi faire à la place, comment le détecter (automatique ou manuel) ; limites du détecteur | Avant toute génération d'interface et avant livraison ; audit « ça fait IA » |
+| references/16-brief-et-gabarits.md | Brief de direction en 5 lignes à remplir avant de coder, gabarits HTML/CSS prêts à l'emploi (vitrine, outil métier, dashboard, produit, article) et leur mode d'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
 
 ## Skills spécialisés de la même famille
 
@@ -106,6 +109,15 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | `ux-feedback-module` | Spécification complète du module « Bug ou idée ? » | Ajout ou maintenance du module de retours contextuels |
 
 Si le skill spécialisé n'est pas installé, le signaler et appliquer le socle de ce skill sans inventer les règles manquantes.
+
+## Outils fournis
+
+| Fichier | Rôle | Usage |
+| --- | --- | --- |
+| `assets/gabarits/*.html` | Cinq gabarits sans dépendance, clair et sombre, adaptatifs (fiche 16) | Copier le plus proche du type de page, remplacer jetons et contenu |
+| `scripts/slop_check.mjs` | Détecteur Playwright : largeur utilisée, colonne centrée, longueur de ligne, grilles d'icônes, dégradés, halos, verre, emoji, police par défaut, contrastes, sur-titres, débordement (fiches 14 et 15) | `node scripts/slop_check.mjs page.html [--type outil] [--mobile] [--json r.json] [--shots dossier]` ; code 1 s'il reste un signal « fort » |
+
+Prérequis du détecteur : Node 18+ et Playwright (`npm i -D playwright`) ; il utilise Chrome installé s'il existe, sinon `npx playwright install chromium`. S'il ne peut pas tourner, faire les contrôles de la fiche 15 à la main et marquer la ligne « Non fait » avec la raison.
 
 # 3. Hiérarchie de résolution des conflits
 
@@ -132,6 +144,8 @@ Pour toute **nouvelle interface** et pour toute refonte visuelle de plus de deux
 ## Étape 1 : Analyse du produit et du contexte
 
 Identifier la typologie d'application, le profil d'utilisateurs (expert métier vs grand public), le mode d'usage (bureau, mobilité à une main) et le niveau de sensibilité des données traitées (médical, bancaire, RGPD standard).
+
+Pour toute page ou tout écran à produire : écrire le brief de direction en 5 lignes (fiche 16) avant le code, et partir du gabarit le plus proche de `assets/gabarits/`.
 
 ## Étape 2 : Cartographie des parcours et états limites
 
@@ -180,6 +194,8 @@ Activer le module « Bug ou idée ? » (skill `ux-feedback-module`) selon le ré
 ## Étape 8 : Vérification et audit
 
 Vérifier l'accessibilité aux contrastes (outils WCAG), la manipulation exclusive au clavier, le comportement responsive (breakpoints), la stabilité visuelle (absence de CLS) et exécuter les scripts d'audit automatisés le cas échéant.
+
+Pour une page web : lancer `scripts/slop_check.mjs` (1280, 1440, 1920 px, thème sombre, `--mobile`) et rendre son bilan dans le compte rendu, avec les contrôles manuels S13, S15, S16, S17 de la fiche 15. Objectif : 0 signal « fort », ou chaque signal restant justifié par écrit.
 
 ## Étape 9 : Correction des dérives
 

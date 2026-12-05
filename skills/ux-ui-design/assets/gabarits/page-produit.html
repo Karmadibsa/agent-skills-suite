@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="slop-check:type" content="produit">
+<title>Carnet cousu main A5 — Atelier Lisière</title>
+<!--
+  GABARIT : page produit (skill ux-ui-design, fiche 16).
+  Contenu fictif. Pas d'avis client inventé : la zone « Avis » affiche l'état vide tant qu'il n'y a pas
+  d'avis vérifiés (fiche 15, S13). Les photos sont des emplacements à remplacer.
+
+  Règles d'adaptation
+  - Conteneur min(100% - 2 × gouttière, 1680px) ; la galerie déborde jusqu'au bord gauche de l'écran.
+  - ≥ 1100 px : galerie 7 colonnes | panneau d'achat 5 colonnes, collant (sticky) pendant le défilement.
+  - Galerie : une grande image puis une grille 2 colonnes de vues secondaires (pas de carrousel caché).
+  - Caractéristiques en liste de définitions sur 2 colonnes, pleine largeur de grille.
+  - < 1100 px : une colonne ; le bouton d'achat reste visible en bas d'écran (barre collante).
+  - Texte descriptif limité à 62 caractères par ligne dans le panneau.
+-->
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: oklch(97.8% 0.005 95);
+  --tint: oklch(94% 0.012 95);
+  --ink: oklch(22% 0.014 70);
+  --ink-2: oklch(43% 0.014 70);
+  --line: oklch(86% 0.012 90);
+  --accent: oklch(36% 0.06 160);
+  --on-accent: oklch(98% 0 0);
+  --ph-1: oklch(83% 0.03 85); --ph-2: oklch(72% 0.04 60); --ph-3: oklch(66% 0.03 160); --ph-4: oklch(76% 0.02 250);
+  --gutter: clamp(16px, 4vw, 64px);
+  --max: 1680px;
+  --font-display: "Charter", "Bitstream Charter", "Sitka Heading", Cambria, Georgia, serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(18.5% 0.01 80); --tint: oklch(23% 0.014 80); --ink: oklch(94% 0.006 90); --ink-2: oklch(76% 0.01 90);
+    --line: oklch(33% 0.012 80); --accent: oklch(78% 0.08 160); --on-accent: oklch(18% 0.02 160);
+    --ph-1: oklch(38% 0.03 85); --ph-2: oklch(34% 0.03 60); --ph-3: oklch(32% 0.03 160); --ph-4: oklch(34% 0.02 250);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: oklch(18.5% 0.01 80); --tint: oklch(23% 0.014 80); --ink: oklch(94% 0.006 90); --ink-2: oklch(76% 0.01 90);
+  --line: oklch(33% 0.012 80); --accent: oklch(78% 0.08 160); --on-accent: oklch(18% 0.02 160);
+  --ph-1: oklch(38% 0.03 85); --ph-2: oklch(34% 0.03 60); --ph-3: oklch(32% 0.03 160); --ph-4: oklch(34% 0.02 250);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 var(--font-text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a { color: inherit; text-underline-offset: 0.2em; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 48px); }
+
+.site { border-bottom: 1px solid var(--line); }
+.site .wrap { display: flex; align-items: center; gap: 24px; min-height: 60px; }
+.wordmark { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; text-decoration: none; }
+.site nav { margin-left: auto; display: flex; gap: 20px; }
+.site nav a { text-decoration: none; color: var(--ink-2); }
+.theme { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; font: inherit; }
+.crumbs { padding-block: 16px; color: var(--ink-2); font-size: 0.875rem; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.crumbs li + li::before { content: "/"; margin-right: 8px; }
+
+.buy-area { align-items: start; }
+.gallery { grid-column: 1 / span 7; margin-left: calc(-1 * var(--gutter)); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media (min-width: 1808px) { .gallery { margin-left: calc((100vw - var(--max)) / -2); } }
+.ph { background: var(--ph-1); aspect-ratio: 4 / 3; margin: 0; }
+.ph.main { grid-column: 1 / -1; aspect-ratio: 16 / 11; }
+.ph:nth-child(2) { background: var(--ph-2); }
+.ph:nth-child(3) { background: var(--ph-3); }
+.ph:nth-child(4) { background: var(--ph-4); }
+.ph:nth-child(5) { background: var(--ph-2); }
+
+.panel { grid-column: 8 / -1; position: sticky; top: 24px; padding-top: 8px; }
+.panel h1 { font-size: clamp(2rem, 3vw, 2.75rem); }
+.panel .price { margin-top: 12px; font-size: 1.5rem; font-weight: 600; }
+.panel .price small { font-size: 0.875rem; font-weight: 400; color: var(--ink-2); }
+.panel .desc { margin-top: 20px; max-width: 62ch; color: var(--ink-2); }
+fieldset { border: 0; padding: 0; margin: 28px 0 0; }
+legend { font-weight: 600; margin-bottom: 10px; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.choices input { accent-color: var(--accent); }
+.choices label:has(input:checked) { border-color: var(--ink); }
+.qty { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+.qty input { width: 72px; min-height: 44px; font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--ink-2); border-radius: 6px; padding: 0 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); font: 600 1.0625rem/1 var(--font-text); cursor: pointer; width: 100%; max-width: 420px; margin-top: 24px; }
+.btn:active { transform: scale(0.98); }
+.facts { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.facts li span:first-child { color: var(--ink-2); }
+
+.specs { padding-block: clamp(56px, 7vw, 104px); }
+.specs h2, .reviews h2 { grid-column: 1 / span 4; font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
+.specs dl { grid-column: 5 / -1; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(16px, 2.4vw, 48px); }
+.specs dl div { display: grid; grid-template-columns: 12ch 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.specs dt { color: var(--ink-2); }
+.specs dd { margin: 0; }
+.reviews { background: var(--tint); padding-block: clamp(48px, 6vw, 88px); }
+.reviews .empty { grid-column: 5 / -1; max-width: 62ch; }
+.reviews .empty p { margin: 0 0 12px; color: var(--ink-2); }
+.related { padding-block: clamp(48px, 6vw, 88px); }
+.related h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); margin-bottom: 24px; }
+.related ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px clamp(16px, 2.4vw, 48px); }
+.related a { text-decoration: none; display: grid; gap: 8px; }
+.related .ph { aspect-ratio: 1; }
+.related strong { font-weight: 600; }
+.related span { color: var(--ink-2); }
+.sticky-buy { display: none; }
+.foot { padding-block: 32px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.875rem; }
+
+@media (max-width: 1099px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > * { grid-column: 1 / -1 !important; }
+  .gallery { margin-inline: calc(-1 * var(--gutter)); }
+  .panel { position: static; margin-top: 32px; }
+  .specs dl, .reviews .empty { margin-top: 24px; }
+  .related ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sticky-buy { display: flex; position: sticky; bottom: 0; gap: 12px; align-items: center; justify-content: space-between; padding: 10px var(--gutter); background: var(--bg); border-top: 1px solid var(--line); }
+  .sticky-buy .btn { margin: 0; width: auto; min-height: 48px; }
+}
+@media (max-width: 640px) {
+  .specs dl { grid-template-columns: minmax(0, 1fr); }
+  .site nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#">Atelier Lisière</a>
+    <nav aria-label="Principale"><a href="#">Boutique</a><a href="#">Ateliers</a><a href="#">Panier (0)</a></nav>
+    <button class="theme" type="button" data-theme-toggle aria-label="Basculer le thème clair ou sombre">Thème</button>
+  </div>
+</header>
+<main>
+  <nav class="wrap crumbs" aria-label="Fil d'Ariane"><ol><li><a href="#">Boutique</a></li><li><a href="#">Carnets</a></li><li aria-current="page">Carnet cousu main A5</li></ol></nav>
+  <section class="wrap grid buy-area">
+    <div class="gallery" aria-label="Photos du produit (à remplacer)">
+      <figure class="ph main" role="img" aria-label="Photo à remplacer : carnet fermé, vue de trois quarts"></figure>
+      <figure class="ph" role="img" aria-label="Photo à remplacer : dos et couture apparente"></figure>
+      <figure class="ph" role="img" aria-label="Photo à remplacer : pages ouvertes à plat"></figure>
+      <figure class="ph" role="img" aria-label="Photo à remplacer : détail du papier"></figure>
+      <figure class="ph" role="img" aria-label="Photo à remplacer : carnet en main, pour l'échelle"></figure>
+    </div>
+    <div class="panel">
+      <h1>Carnet cousu main A5</h1>
+      <p class="price">38 € <small>TTC, livraison en sus</small></p>
+      <p class="desc">Couture copte apparente : le carnet s'ouvre complètement à plat. 96 pages de papier 120 g sans acide, couverture en carton gris recouvert de toile de lin.</p>
+      <form>
+        <fieldset><legend>Couleur de toile</legend>
+          <div class="choices">
+            <label><input type="radio" name="toile" checked> Lin naturel</label>
+            <label><input type="radio" name="toile"> Vert sapin</label>
+            <label><input type="radio" name="toile"> Brique</label>
+          </div>
+        </fieldset>
+        <fieldset><legend>Papier</legend>
+          <div class="choices">
+            <label><input type="radio" name="papier" checked> Uni</label>
+            <label><input type="radio" name="papier"> Pointillé 5 mm</label>
+          </div>
+        </fieldset>
+        <div class="qty"><label for="q">Quantité</label><input id="q" type="number" min="1" max="20" value="1"></div>
+        <button class="btn" type="submit">Ajouter au panier</button>
+      </form>
+      <ul class="facts">
+        <li><span>Expédition</span><span>sous 3 jours ouvrés</span></li>
+        <li><span>Retour</span><span>14 jours, carnet non utilisé</span></li>
+        <li><span>Fabrication</span><span>à l'atelier, à la commande</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap grid specs" aria-labelledby="t-specs">
+    <h2 id="t-specs">Caractéristiques</h2>
+    <dl>
+      <div><dt>Format</dt><dd>148 × 210 mm</dd></div>
+      <div><dt>Pages</dt><dd>96 (6 cahiers de 16)</dd></div>
+      <div><dt>Papier</dt><dd>120 g, sans acide, ivoire</dd></div>
+      <div><dt>Couture</dt><dd>Copte, fil de lin ciré</dd></div>
+      <div><dt>Couverture</dt><dd>Carton 2 mm, toile de lin</dd></div>
+      <div><dt>Poids</dt><dd>310 g</dd></div>
+    </dl>
+  </section>
+
+  <section class="reviews" aria-labelledby="t-avis">
+    <div class="wrap grid">
+      <h2 id="t-avis">Avis</h2>
+      <div class="empty">
+        <p>Aucun avis vérifié pour ce carnet pour l'instant.</p>
+        <p>Les avis sont publiés seulement après un achat confirmé.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap related" aria-labelledby="t-related">
+    <h2 id="t-related">Du même atelier</h2>
+    <ul>
+      <li><a href="#"><span class="ph" role="img" aria-label="Photo à remplacer"></span><strong>Carnet A6 de poche</strong><span>24 €</span></a></li>
+      <li><a href="#"><span class="ph" role="img" aria-label="Photo à remplacer"></span><strong>Album photo à soufflets</strong><span>64 €</span></a></li>
+      <li><a href="#"><span class="ph" role="img" aria-label="Photo à remplacer"></span><strong>Boîte d'archives A4</strong><span>48 €</span></a></li>
+      <li><a href="#"><span class="ph" role="img" aria-label="Photo à remplacer"></span><strong>Atelier découverte</strong><span>45 €</span></a></li>
+    </ul>
+  </section>
+</main>
+<div class="sticky-buy"><span><strong>Carnet cousu main A5</strong> · 38 €</span><button class="btn" type="button">Ajouter au panier</button></div>
+<footer class="foot"><div class="wrap">Contenu d'exemple — Atelier Lisière est fictif.</div></footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

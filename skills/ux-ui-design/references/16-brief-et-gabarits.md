@@ -1,0 +1,58 @@
+# 16 — Faire vite et bien : brief en 5 lignes et gabarits
+
+Objectif : sortir une première version qui ne fait pas « générée », sans partir d'une page blanche. Ordre : brief → gabarit → contenu réel → détecteur → corrections.
+
+## 1. Le brief de direction (à remplir avant de coder)
+
+Cinq lignes, écrites dans la réponse ou dans `docs/spec/`, avant la première ligne de code. Si une ligne reste vide, la poser comme question (au plus 3 questions), sinon choisir et l'annoncer.
+
+```text
+1. Type et tâche n° 1 : <vitrine | produit | outil | dashboard | lecture | formulaire> — l'utilisateur vient pour <action principale>.
+2. Matière du sujet : <ce qui est propre à ce produit : photos réelles, données, vocabulaire du métier, objet physique> → la signature visuelle vient de là.
+3. Grille à 1440 px : <ex. 12 colonnes, conteneur 1680 px, hero 7/5 | nav 240 + liste 380 + détail fluide> ; part de largeur visée <≥ 75 % | ≥ 90 %>.
+4. Typo et couleur : titres <famille>, texte <famille>, accent <une couleur, son rôle>, neutres teintés, clair + sombre.
+5. Interdits et preuves : <signatures S1–S22 à éviter en priorité> ; preuves disponibles <réelles et sourcées, ou aucune> ; recette : slop_check 0 « fort » à 1280/1440/1920 + contrôles manuels S13, S15–S17.
+```
+
+Exemple rempli :
+
+```text
+1. Outil — le technicien traite la demande la plus urgente sans quitter la liste.
+2. Matière : vocabulaire de l'atelier (cahiers, couture, devis), photos des pièces jointes aux demandes.
+3. Grille : nav 232 | liste 380 | détail fluide | infos 300 à partir de 1600 px ; ≥ 90 % de largeur.
+4. Titres Bahnschrift (pile locale), texte police système assumée ; accent vert sapin = action et sélection ; clair + sombre.
+5. Éviter S3, S8, S9, S18 ; aucune donnée inventée (étiquette « données d'exemple ») ; recette slop_check + clavier.
+```
+
+## 2. Gabarits prêts à l'emploi (`assets/gabarits/`)
+
+HTML et CSS sans dépendance, un fichier par gabarit, thème clair et sombre (préférence système + bouton qui force `data-theme`), adaptatifs de 320 à 1920 px et au-delà. Les règles d'adaptation sont écrites en tête de chaque fichier. Contenu fictif et photos à remplacer, aucun témoignage ni chiffre de preuve inventé.
+
+| Gabarit | Type déclaré | Structure à 1440 px | Largeur mesurée (1280 / 1440 / 1920) |
+| --- | --- | --- | --- |
+| `vitrine-editoriale.html` | vitrine | Hero 7/5 avec image débordante, services en liste sous titre collant, étapes sur 4 colonnes, bandeau d'images bord à bord, tableau de tarifs, contact + formulaire | 92 % / 91 % / 88 % |
+| `outil-metier.html` | outil | Navigation 232 + liste 380 + détail fluide (+ panneau d'infos 300 dès 1600 px) ; liste seule + onglets en bas sous 760 px | 99 % / 93 % / 100 % |
+| `dashboard.html` | dashboard | Résumé sur une ligne d'en-tête, « à traiter » 4 + tendance 8, répartition, tableau pleine largeur ; 3 zones sur une rangée dès 1680 px | 96 % / 96 % / 97 % |
+| `page-produit.html` | produit | Galerie 7 colonnes qui déborde à gauche + panneau d'achat collant 5 colonnes, caractéristiques sur 2 colonnes, avis en état vide, produits liés | 90 % / 88 % / 73 % |
+| `article-lecture.html` | lecture | Sommaire collant 220 + texte 68 caractères + notes en marge 260, figures qui débordent sur les notes | 66 % / 68 % / 56 % (légitime : type lecture) |
+
+Résultat du détecteur sur ces gabarits (Exécuté, décembre 2026) : 0 signal « fort », 0 « à vérifier », en clair et en sombre, avec passe mobile à 390 px.
+
+## 3. Utiliser un gabarit
+
+1. Copier le fichier le plus proche du type de page (ligne 1 du brief).
+2. Remplacer les jetons `:root` : neutres teintés vers la couleur de marque, un accent, les deux piles de polices (ligne 4). Garder la structure clair/sombre.
+3. Remplacer le contenu par le vrai : textes du métier, vraies photos, vraies données. Garder les états vides tant qu'une donnée manque.
+4. Adapter la grille (ligne 3) sans repasser sous les seuils de la fiche 14.
+5. Supprimer ce qui ne sert pas plutôt que d'ajouter ; ne pas rajouter de cartes, d'ombres, de badges ou d'icônes décoratives.
+6. Lancer `node scripts/slop_check.mjs page.html --mobile` puis les contrôles manuels de la fiche 15.
+7. Dans un framework (React, Vue, Svelte…), reprendre les jetons et la grille dans le système existant du projet ; ne pas importer le fichier tel quel.
+
+## 4. Règles communes aux gabarits
+
+- Jetons de couleur en OKLCH sur `:root`, redéfinis pour le sombre sous `@media (prefers-color-scheme: dark)` (garde `:root:not([data-theme="light"])`) et sous `:root[data-theme="dark"]`.
+- Deux niveaux de surface au plus ; filets de 1 px ; aucune ombre hors calque réel.
+- Contraste texte ≥ 4,5:1 dans les deux thèmes (vérifié par le détecteur).
+- Cibles d'au moins 40–44 px, focus visible 2 px, lien d'évitement, régions nommées.
+- `font-variant-numeric: tabular-nums` seulement dans les colonnes de chiffres et les heures alignées, pas dans le texte courant.
+- Pas d'animation d'entrée ; retour d'appui `scale(0.97)` désactivé en mouvement réduit.

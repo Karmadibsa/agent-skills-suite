@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="slop-check:type" content="outil">
+<title>Demandes clients — outil métier</title>
+<!--
+  GABARIT : outil métier « barre latérale + liste + détail (+ panneau) » (skill ux-ui-design, fiche 16).
+  Contenu fictif (support client d'un atelier) : remplacer par les vrais objets métier.
+
+  Règles d'adaptation
+  - Pleine largeur, aucun conteneur centré : l'outil occupe 100 % de la fenêtre.
+  - ≥ 1600 px : 4 zones — navigation 232 px | liste 380 px | détail fluide | panneau d'infos 300 px.
+  - 1100–1599 px : 3 zones — le panneau d'infos passe sous l'en-tête du détail.
+  - 760–1099 px : navigation réduite aux icônes (64 px) + liste + détail.
+  - < 760 px : liste seule ; le détail s'ouvre à la place de la liste (bouton retour), barre d'onglets en bas.
+  - Texte du détail limité à 72 caractères par ligne, mais la zone de détail, elle, prend la place restante.
+  - Une ligne de liste = 2 lignes de texte (objet + méta) ; la ligne active est marquée par la couleur ET une barre.
+  - Surfaces : deux niveaux seulement (fond de page, fond des zones), séparés par des filets de 1 px.
+  - Icônes : un seul jeu, trait 1,75 px (symboles ci-dessous) ; remplacer par le jeu d'icônes du projet.
+-->
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: oklch(96.8% 0.004 250);
+  --panel: oklch(99.4% 0.002 250);
+  --hover: oklch(94.5% 0.008 250);
+  --active: oklch(92.5% 0.03 165);
+  --ink: oklch(22% 0.012 250);
+  --ink-2: oklch(44% 0.012 250);
+  --line: oklch(88% 0.006 250);
+  --accent: oklch(46% 0.11 165);
+  --on-accent: oklch(99% 0 0);
+  --warn: oklch(48% 0.13 55);
+  --danger: oklch(50% 0.17 25);
+  --font-text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: oklch(17.5% 0.008 250); --panel: oklch(20.5% 0.008 250); --hover: oklch(24% 0.01 250); --active: oklch(29% 0.04 165);
+    --ink: oklch(94% 0.004 250); --ink-2: oklch(75% 0.008 250); --line: oklch(31% 0.008 250);
+    --accent: oklch(76% 0.11 165); --on-accent: oklch(18% 0.02 165); --warn: oklch(80% 0.12 70); --danger: oklch(74% 0.14 25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: oklch(17.5% 0.008 250); --panel: oklch(20.5% 0.008 250); --hover: oklch(24% 0.01 250); --active: oklch(29% 0.04 165);
+  --ink: oklch(94% 0.004 250); --ink-2: oklch(75% 0.008 250); --line: oklch(31% 0.008 250);
+  --accent: oklch(76% 0.11 165); --on-accent: oklch(18% 0.02 165); --warn: oklch(80% 0.12 70); --danger: oklch(74% 0.14 25);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 0.9375rem/1.5 var(--font-text); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app { display: grid; height: 100vh; grid-template-columns: 232px 380px minmax(0, 1fr) 300px; grid-template-rows: 52px minmax(0, 1fr); }
+.top { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.product { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; width: 200px; white-space: nowrap; }
+@media (max-width: 759px) { .product { width: auto; font-size: 1rem; } .search { min-width: 0; } }
+.search { flex: 1; max-width: 560px; display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink-2); }
+.search input { flex: 1; border: 0; background: transparent; font: inherit; color: var(--ink); outline: none; }
+.search:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+kbd { font: 0.75rem/1 var(--font-text); padding: 3px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink-2); }
+.top .spacer { flex: 1; }
+.iconbtn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid transparent; border-radius: 6px; background: transparent; cursor: pointer; }
+.iconbtn:hover { background: var(--hover); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:active { transform: scale(0.97); }
+
+/* Navigation latérale */
+.nav { background: var(--panel); border-right: 1px solid var(--line); padding: 12px 8px; overflow-y: auto; }
+.nav h2 { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin: 16px 8px 6px; }
+.nav a { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px; border-radius: 6px; color: var(--ink); text-decoration: none; }
+.nav a:hover { background: var(--hover); }
+.nav a[aria-current="page"] { background: var(--active); font-weight: 600; }
+.nav .count { margin-left: auto; color: var(--ink-2); font-size: 0.8125rem; }
+
+/* Liste */
+.list { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.list-head { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--line); }
+.list-head h1 { font-family: var(--font-display); font-size: 1.125rem; font-weight: 600; margin: 0; }
+.list-head .meta { color: var(--ink-2); font-size: 0.8125rem; }
+.list-head .iconbtn { margin-left: auto; }
+.rows { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+.rows li { border-bottom: 1px solid var(--line); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; padding: 12px 16px; text-align: left; background: transparent; border: 0; border-left: 3px solid transparent; cursor: pointer; }
+.row:hover { background: var(--hover); }
+.row[aria-current="true"] { background: var(--active); border-left-color: var(--accent); }
+.row .subject { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .when { color: var(--ink-2); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.row .who { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8125rem; color: var(--ink-2); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status.open { color: var(--warn); }
+.status.late { color: var(--danger); }
+.status.done { color: var(--accent); }
+
+/* Détail */
+.detail { overflow-y: auto; min-width: 0; }
+.detail-head { position: sticky; top: 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 56px; padding: 10px 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.detail-head h2 { font-family: var(--font-display); font-size: 1.375rem; font-weight: 600; margin: 0; }
+.detail-head .actions { margin-left: auto; display: flex; gap: 8px; }
+.back { display: none; }
+.thread { padding: 24px; display: grid; gap: 24px; }
+.msg { display: grid; grid-template-columns: 36px minmax(0, 72ch); gap: 12px; }
+.avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--hover); font-weight: 600; font-size: 0.8125rem; }
+.msg header { display: flex; gap: 10px; align-items: baseline; }
+.msg header span { color: var(--ink-2); font-size: 0.8125rem; }
+.msg p { margin: 6px 0 0; }
+.reply { margin: 0 24px 24px; display: grid; gap: 8px; max-width: calc(72ch + 48px); }
+.reply label { font-weight: 600; }
+.reply textarea { min-height: 120px; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--ink-2); border-radius: 6px; padding: 10px 12px; resize: vertical; }
+.reply .bar { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* Panneau d'infos */
+.info { background: var(--panel); border-left: 1px solid var(--line); padding: 16px 20px; overflow-y: auto; }
+.info h3 { font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); margin: 20px 0 8px; }
+.info h3:first-child { margin-top: 0; }
+.info > section + section { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.info dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+.info dt { color: var(--ink-2); }
+.info dd { margin: 0; text-align: right; }
+.info ol { margin: 0; padding-left: 18px; color: var(--ink-2); }
+.tabs { display: none; }
+
+@media (max-width: 1599px) {
+  .app { grid-template-columns: 232px 360px minmax(0, 1fr); }
+  .info { grid-column: 3; border-left: 0; border-top: 1px solid var(--line); }
+  .app { grid-template-rows: 52px minmax(0, 1fr) auto; }
+  .nav, .list { grid-row: 2 / span 2; }
+  .detail { grid-row: 2; }
+  .info { grid-row: 3; max-height: 34vh; }
+  .info { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+  .info > section h3 { margin-top: 0; }
+  .info > section + section { margin-top: 0; padding-top: 0; border-top: 0; }
+}
+@media (max-width: 1099px) {
+  .app { grid-template-columns: 64px 320px minmax(0, 1fr); }
+  .product { width: auto; }
+  .nav h2, .nav .label, .nav .count { display: none; }
+  .nav a { justify-content: center; }
+  .info { grid-template-columns: 1fr 1fr; }
+  .info > section:last-child { display: none; }
+}
+@media (max-width: 759px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52px minmax(0, 1fr) 60px; }
+  .nav, .info, .search kbd, .top .btn { display: none; }
+  .list { grid-row: 2; border-right: 0; }
+  .detail { display: none; grid-row: 2; }
+  .app.show-detail .list { display: none; }
+  .app.show-detail .detail { display: block; }
+  .back { display: inline-grid; }
+  .detail-head { padding: 8px 12px; }
+  .detail-head .actions { width: 100%; margin-left: 0; }
+  .thread { padding: 16px; }
+  .msg { grid-template-columns: 32px minmax(0, 1fr); }
+  .reply { margin: 0 16px 16px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); grid-row: 3; background: var(--panel); border-top: 1px solid var(--line); }
+  .tabs a { display: grid; place-items: center; gap: 2px; padding-top: 8px; color: var(--ink-2); text-decoration: none; font-size: 0.75rem; }
+  .tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></symbol>
+</svg>
+<div class="app" id="app">
+  <header class="top">
+    <span class="product">Atelier — support</span>
+    <label class="search"><svg class="ico"><use href="#i-search"/></svg><span class="sr">Rechercher une demande</span><input type="search" placeholder="Rechercher une demande, un client…"><kbd>Ctrl K</kbd></label>
+    <span class="spacer"></span>
+    <button class="btn primary" type="button">Nouvelle demande</button>
+    <button class="iconbtn" type="button" data-theme-toggle aria-label="Basculer le thème clair ou sombre"><svg class="ico"><use href="#i-theme"/></svg></button>
+  </header>
+
+  <nav class="nav" aria-label="Files de demandes">
+    <h2>Files</h2>
+    <a href="#" aria-current="page"><svg class="ico"><use href="#i-inbox"/></svg><span class="label">À traiter</span><span class="count">12</span></a>
+    <a href="#"><svg class="ico"><use href="#i-clock"/></svg><span class="label">En retard</span><span class="count">3</span></a>
+    <a href="#"><svg class="ico"><use href="#i-user"/></svg><span class="label">Assignées à moi</span><span class="count">5</span></a>
+    <a href="#"><svg class="ico"><use href="#i-check"/></svg><span class="label">Résolues</span><span class="count">48</span></a>
+    <h2>Vues enregistrées</h2>
+    <a href="#"><svg class="ico"><use href="#i-filter"/></svg><span class="label">Restaurations en attente</span></a>
+    <a href="#"><svg class="ico"><use href="#i-filter"/></svg><span class="label">Devis à relancer</span></a>
+  </nav>
+
+  <section class="list" aria-labelledby="t-liste">
+    <div class="list-head"><h1 id="t-liste">À traiter</h1><span class="meta">12 demandes · données d'exemple</span><button class="iconbtn" type="button" aria-label="Filtrer"><svg class="ico"><use href="#i-filter"/></svg></button></div>
+    <ul class="rows">
+      <li><button class="row" type="button" aria-current="true"><span class="subject">Missel du XIXe : couture cassée</span><span class="when">09:42</span><span class="who"><span class="status late">En retard</span> · Claire M. · Restauration</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Devis reliure demi-cuir pour une thèse</span><span class="when">09:15</span><span class="who"><span class="status open">Ouverte</span> · Malik B. · Reliure neuve</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Boîte pour un atlas grand format</span><span class="when">Hier</span><span class="who"><span class="status open">Ouverte</span> · Archives municipales · Conservation</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Atelier découverte : deux places samedi ?</span><span class="when">Hier</span><span class="who"><span class="status open">Ouverte</span> · Inès R. · Atelier</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Envoi assuré vers Lyon : délai</span><span class="when">Mar.</span><span class="who"><span class="status done">Répondue</span> · Paul D. · Livraison</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Titrage à chaud : quelles polices ?</span><span class="when">Mar.</span><span class="who"><span class="status open">Ouverte</span> · Sonia K. · Reliure neuve</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Taches d'humidité sur un herbier</span><span class="when">Lun.</span><span class="who"><span class="status late">En retard</span> · Musée local · Restauration</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Facture à refaire au nom de l'association</span><span class="when">Lun.</span><span class="who"><span class="status open">Ouverte</span> · Les Amis du livre · Facturation</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Reliure de six numéros de revue</span><span class="when">28/11</span><span class="who"><span class="status open">Ouverte</span> · Hugo T. · Reliure neuve</span></button></li>
+      <li><button class="row" type="button"><span class="subject">Photos de suivi non reçues</span><span class="when">27/11</span><span class="who"><span class="status late">En retard</span> · Claire M. · Restauration</span></button></li>
+    </ul>
+  </section>
+
+  <main class="detail" aria-labelledby="t-detail">
+    <div class="detail-head">
+      <button class="iconbtn back" type="button" aria-label="Retour à la liste" data-back><svg class="ico"><use href="#i-back"/></svg></button>
+      <h2 id="t-detail">Missel du XIXe : couture cassée</h2>
+      <span class="status late">En retard de 2 jours</span>
+      <div class="actions"><button class="btn" type="button">Assigner</button><button class="btn" type="button">Envoyer le devis</button><button class="btn primary" type="button">Marquer résolue</button></div>
+    </div>
+    <div class="thread">
+      <article class="msg"><span class="avatar" aria-hidden="true">CM</span><div><header><strong>Claire M.</strong><span>28 novembre, 18:04</span></header><p>Bonjour, le missel de ma grand-mère a la couture cassée au milieu : une vingtaine de pages se détachent. La couverture en cuir est frottée mais entière. Je joins trois photos. Est-il possible de le consolider sans changer la couverture ?</p></div></article>
+      <article class="msg"><span class="avatar" aria-hidden="true">AL</span><div><header><strong>Atelier</strong><span>29 novembre, 10:12</span></header><p>Bonjour Claire, oui : on peut reprendre la couture sur les cahiers concernés et garder la couverture d'origine. Il faudra déposer le livre à l'atelier pour vérifier l'état des nerfs. Le devis suit dès l'examen.</p></div></article>
+      <article class="msg"><span class="avatar" aria-hidden="true">CM</span><div><header><strong>Claire M.</strong><span>Aujourd'hui, 09:42</span></header><p>Je l'ai déposé lundi. Avez-vous pu l'examiner ? Je n'ai pas encore reçu le devis ni les photos de suivi.</p></div></article>
+    </div>
+    <form class="reply"><label for="rep">Répondre à Claire M.</label><textarea id="rep" placeholder="Votre réponse…"></textarea><div class="bar"><button class="btn" type="button">Joindre des photos</button><button class="btn primary" type="submit">Envoyer</button></div></form>
+  </main>
+
+  <aside class="info" aria-label="Informations sur la demande">
+    <section><h3>Demande</h3><dl><dt>Numéro</dt><dd>D-2026-0412</dd><dt>Prestation</dt><dd>Restauration</dd><dt>Ouverte le</dt><dd>28/11/2026</dd><dt>Assignée à</dt><dd>Personne</dd></dl></section>
+    <section><h3>Client</h3><dl><dt>Nom</dt><dd>Claire M.</dd><dt>Demandes</dt><dd>3</dd><dt>Dernier achat</dt><dd>Boîte de conservation</dd></dl></section>
+    <section><h3>Historique</h3><ol><li>Dépôt du livre à l'atelier</li><li>Réponse de l'atelier</li><li>Demande créée</li></ol></section>
+  </aside>
+
+  <nav class="tabs" aria-label="Navigation principale">
+    <a href="#" aria-current="page"><svg class="ico"><use href="#i-inbox"/></svg>À traiter</a>
+    <a href="#"><svg class="ico"><use href="#i-clock"/></svg>Retard</a>
+    <a href="#"><svg class="ico"><use href="#i-user"/></svg>Moi</a>
+    <a href="#"><svg class="ico"><use href="#i-search"/></svg>Chercher</a>
+  </nav>
+</div>
+<script>
+(() => {
+  const root = document.documentElement, app = document.getElementById('app');
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+  document.querySelectorAll('.row').forEach(r => r.addEventListener('click', () => {
+    document.querySelectorAll('.row').forEach(x => x.removeAttribute('aria-current'));
+    r.setAttribute('aria-current', 'true');
+    document.getElementById('t-detail').textContent = r.querySelector('.subject').textContent;
+    app.classList.add('show-detail');
+  }));
+  document.querySelector('[data-back]')?.addEventListener('click', () => app.classList.remove('show-detail'));
+})();
+</script>
+</body>
+</html>
