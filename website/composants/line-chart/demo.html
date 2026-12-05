@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Courbe</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="line.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(860px,100%)">
+      <figure class="line" data-line-chart data-snippet>
+        <figcaption>
+          <p class="line-title">Les inscriptions de 2026 dépassent 2025 depuis le printemps</p>
+          <p class="line-sub">Inscriptions par mois, données d'exemple</p>
+        </figcaption>
+        <div class="line-plot"></div>
+        <script type="application/json" class="line-json">
+          {
+            "unit": "",
+            "zero": true,
+            "labels": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+            "series": [
+              { "name": "2026", "values": [118, 124, 131, 162, 188, 204, 176, 142, 236, 251, 239, 228] },
+              { "name": "2025", "values": [121, 129, 127, 139, 151, 160, 148, 117, 182, 194, 186, 171] }
+            ]
+          }
+        </script>
+      </figure>
+      <p class="demo-hint" style="margin-top:20px">Survolez, touchez la courbe ou utilisez les flèches du clavier après avoir mis le focus dessus.</p>
+    </div>
+  </main>
+  <script src="line.js"></script>
+</body>
+</html>

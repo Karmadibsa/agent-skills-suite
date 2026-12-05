@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Diagramme en barres</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="bars.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(760px,100%)">
+      <figure class="bars" data-snippet>
+        <figcaption>
+          <p class="bars-title">Le frais pèse deux fois plus que l'épicerie dans les ventes d'octobre</p>
+          <p class="bars-sub">Ventes par rayon, octobre 2026, en milliers d'euros (données d'exemple)</p>
+        </figcaption>
+        <ol class="bars-list" style="--bars-max: 312">
+          <li class="is-focus" style="--v: 312"><span class="bars-label">Frais</span><span class="bars-track"><span class="bars-bar"></span></span><span class="bars-value">312</span></li>
+          <li style="--v: 184"><span class="bars-label">Épicerie</span><span class="bars-track"><span class="bars-bar"></span></span><span class="bars-value">184</span></li>
+          <li style="--v: 131"><span class="bars-label">Boissons</span><span class="bars-track"><span class="bars-bar"></span></span><span class="bars-value">131</span></li>
+          <li style="--v: 97"><span class="bars-label">Hygiène</span><span class="bars-track"><span class="bars-bar"></span></span><span class="bars-value">97</span></li>
+          <li style="--v: 64"><span class="bars-label">Entretien</span><span class="bars-track"><span class="bars-bar"></span></span><span class="bars-value">64</span></li>
+          <li style="--v: 22"><span class="bars-label">Saisonnier</span><span class="bars-track"><span class="bars-bar"></span></span><span class="bars-value">22</span></li>
+        </ol>
+        <p class="bars-note">Source : export de caisse fictif. Rayons triés du plus grand au plus petit.</p>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

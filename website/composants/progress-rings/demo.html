@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Anneaux de progression</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="rings.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="display:grid;gap:28px;justify-items:center">
+      <figure class="rings" data-rings data-snippet>
+        <svg class="rings-svg"></svg>
+        <figcaption class="visually-hidden">Objectifs du jour (valeurs d'exemple)</figcaption>
+        <ul class="rings-legend">
+          <li style="--ring: var(--rings-1)" data-value="6400" data-goal="8000" data-unit="pas"><span class="rings-name">Marche</span><span class="rings-val">6 400 / 8 000 pas · 80 %</span></li>
+          <li style="--ring: var(--rings-2)" data-value="38" data-goal="30" data-unit="min"><span class="rings-name">Sport</span><span class="rings-val">38 / 30 min · 127 %</span></li>
+          <li style="--ring: var(--rings-3)" data-value="5" data-goal="8" data-unit="verres"><span class="rings-name">Eau</span><span class="rings-val">5 / 8 verres · 63 %</span></li>
+        </ul>
+      </figure>
+      <button type="button" class="demo-btn" id="hasard">Changer les valeurs</button>
+      <p class="demo-hint">Au-delà de l'objectif, l'anneau fait un deuxième tour. Les chiffres restent écrits à côté : l'anneau ne porte jamais seul l'information.</p>
+    </div>
+  </main>
+  <script src="rings.js"></script>
+  <script>
+    // Démo uniquement : valeurs au hasard
+    const fig = document.querySelector('[data-rings]');
+    document.getElementById('hasard').onclick = () => fig.update([Math.round(Math.random() * 11000), Math.round(Math.random() * 55), Math.round(Math.random() * 10)]);
+  </script>
+</body>
+</html>

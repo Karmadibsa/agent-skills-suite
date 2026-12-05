@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<title>Démo — Interface de conversation</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <div class="chat" data-chat data-snippet>
+    <aside class="chat-side" aria-label="Conversations">
+      <div class="chat-side-head">
+        <button type="button" class="chat-new"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nouvelle conversation</button>
+        <button type="button" class="chat-icon-btn" data-chat-toggle-side aria-label="Masquer l'historique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+      </div>
+      <nav class="chat-history" aria-label="Historique des conversations">
+        <p class="chat-group">Aujourd'hui</p>
+        <a href="#c1" aria-current="page">Plan du mémoire sur la mobilité douce</a>
+        <a href="#c2">Relire le mail au bailleur</a>
+        <p class="chat-group">Hier</p>
+        <a href="#c3">Requête SQL des ventes par semaine</a>
+        <a href="#c4">Idées de menus pour la semaine</a>
+        <p class="chat-group">7 derniers jours</p>
+        <a href="#c5">Corriger le débordement du tableau en mobile</a>
+        <a href="#c6">Comparer deux offres de box internet</a>
+        <a href="#c7">Résumé de la réunion d'équipe</a>
+      </nav>
+    </aside>
+    <div class="chat-main">
+      <header class="chat-top">
+        <button type="button" class="chat-icon-btn" data-chat-toggle-side aria-label="Afficher l'historique"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+        <h1 class="chat-title">Plan du mémoire sur la mobilité douce</h1>
+      </header>
+      <div class="chat-thread" role="log" aria-label="Messages" tabindex="0">
+        <div class="chat-col">
+          <div class="msg msg-user"><span class="visually-hidden">Vous : </span>Je dois rendre un mémoire sur la mobilité douce en ville moyenne. Tu peux me proposer un plan ?</div>
+          <div class="msg msg-ai"><span class="visually-hidden">Assistant : </span>Voici une première trame en trois parties, à ajuster selon votre grille d'évaluation :
+
+1. Constat : part du vélo et de la marche dans les trajets courts, freins observés (sécurité, stationnement, relief).
+2. Leviers : aménagements, stationnement sécurisé, aides à l'achat, communication.
+3. Étude de cas : une ville comparable, ce qui a marché et ce qui n'a pas marché, avec des chiffres sourcés.
+
+Voulez-vous que je détaille la problématique avant le plan ?</div>
+          <div class="msg msg-user"><span class="visually-hidden">Vous : </span>Oui, et propose deux formulations possibles.</div>
+          <div class="msg msg-ai"><span class="visually-hidden">Assistant : </span>Deux pistes :
+
+— Dans quelle mesure les aménagements cyclables suffisent-ils à faire changer les habitudes dans une ville de moins de 100 000 habitants ?
+— Quels freins non matériels expliquent qu'une ville équipée reste peu cyclable ?
+
+La première se prête mieux à une étude chiffrée, la seconde à des entretiens.</div>
+        </div>
+      </div>
+      <button type="button" class="chat-jump" aria-label="Aller aux derniers messages" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+      <form class="chat-composer">
+        <div class="chat-box">
+          <textarea class="chat-input" rows="1" placeholder="Écrire un message…" aria-label="Message"></textarea>
+          <button type="submit" class="chat-send" aria-label="Envoyer" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+        <p class="chat-note">Entrée pour envoyer, Maj + Entrée pour aller à la ligne. Réponses de démonstration.</p>
+      </form>
+    </div>
+  </div>
+  <script src="chat.js"></script>
+  <script>
+    // Démo uniquement : une réponse factice écrite progressivement
+    const chat = document.querySelector('[data-chat]');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    chat.addEventListener('chat:send', (e) => {
+      const reply = `Réponse de démonstration à « ${e.detail.text.slice(0, 60)} ». Branchez l'événement chat:send sur votre modèle pour obtenir une vraie réponse.`;
+      const el = chat.addMessage('ai', '');
+      chat.setPending(el, true);
+      const text = el.lastChild;
+      let i = 0;
+      const step = () => {
+        i = reduced ? reply.length : i + 3;
+        text.textContent = reply.slice(0, i);
+        const th = chat.querySelector('.chat-thread');
+        if (th.scrollHeight - th.scrollTop - th.clientHeight < 120) th.scrollTop = th.scrollHeight;
+        if (i < reply.length) setTimeout(step, 24); else chat.setPending(el, false);
+      };
+      setTimeout(step, reduced ? 0 : 400);
+    });
+  </script>
+</body>
+</html>

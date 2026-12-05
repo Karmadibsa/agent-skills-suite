@@ -642,5 +642,118 @@ window.COMPONENT_CATALOG = [
       "js": "palette.js",
       "note": "Chaque commande est un li.cp-item avec un .cp-label, un data-group et soit data-href, soit data-action (émet palette:action). data-keywords ajoute des synonymes. Tout bouton data-open-palette ouvre la palette."
     }
+  },
+  {
+    "slug": "progress-rings",
+    "family": "Graphiques",
+    "status": "ready",
+    "name": "Anneaux de progression concentriques",
+    "terms": [
+      "concentric progress rings",
+      "activity rings",
+      "radial progress",
+      "multi-ring progress chart"
+    ],
+    "what": "Deux à quatre anneaux emboîtés montrent l'avancement de plusieurs objectifs du jour d'un seul coup d'œil ; au-delà de l'objectif, l'anneau fait un deuxième tour. Les chiffres restent écrits à côté.",
+    "use": "Objectifs quotidiens ou hebdomadaires : activité, habitudes, quotas, budget consommé.",
+    "avoid": "Comparer des valeurs entre elles (une barre est plus lisible), plus de quatre objectifs, valeurs sans objectif.",
+    "phone": "Format natif : anneaux au-dessus de la légende.",
+    "reduced": "Anneaux remplis directement, sans animation.",
+    "keyboard": "Les anneaux sont décoratifs pour les lecteurs d'écran : la légende porte le texte (valeur, objectif, pourcentage).",
+    "code": {
+      "css": "rings.css",
+      "js": "rings.js",
+      "note": "Un anneau par li de .rings-legend, de l'extérieur vers l'intérieur : data-value, data-goal, data-unit et --ring pour la couleur. element.update([v1, v2, v3]) change les valeurs. Épaisseur et écart avec data-stroke et data-gap."
+    }
+  },
+  {
+    "slug": "chat-layout",
+    "family": "Écrans complets",
+    "status": "ready",
+    "name": "Interface de conversation",
+    "terms": [
+      "chat interface layout",
+      "AI chat UI",
+      "conversation sidebar",
+      "sticky message composer"
+    ],
+    "what": "La mise en page d'un assistant conversationnel : historique des conversations à gauche, fil au centre sur une colonne de lecture, champ de saisie collé en bas et aligné sur le fil.",
+    "use": "Assistant IA, messagerie, support client, tout outil où l'on échange par messages.",
+    "avoid": "Formulaire déguisé en conversation, page de contenu.",
+    "phone": "L'historique s'ouvre par-dessus ; le champ reste en bas, au-dessus du clavier et de la barre de geste.",
+    "reduced": "Ouverture de l'historique et réponses sans animation.",
+    "keyboard": "Entrée envoie, Maj + Entrée va à la ligne (respecte la saisie IME). Fil en role=log annoncé poliment ; Échap ferme l'historique sur téléphone ; bouton pour revenir aux derniers messages.",
+    "code": {
+      "css": "chat.css",
+      "js": "chat.js",
+      "note": "Branchez l'événement chat:send (detail.text) sur votre modèle, puis element.addMessage('ai', texte) et element.setPending(nœud, false). Le texte est inséré sans HTML. La largeur de lecture se règle avec --chat-col."
+    }
+  },
+  {
+    "slug": "bar-chart",
+    "family": "Graphiques",
+    "status": "ready",
+    "name": "Diagramme en barres",
+    "terms": [
+      "horizontal bar chart",
+      "ranked bar chart",
+      "highlighted bar chart"
+    ],
+    "what": "Des barres horizontales triées, chaque libellé et chaque valeur écrits, une seule barre mise en avant et un titre qui dit ce qu'il faut retenir.",
+    "use": "Comparer des catégories : ventes par rayon, temps par étape, répartition d'un budget.",
+    "avoid": "Évolution dans le temps (préférez la courbe), plus d'une quinzaine de catégories, valeurs négatives.",
+    "phone": "Le libellé passe au-dessus de sa barre pour lui laisser toute la largeur.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Liste ordonnée lue dans l'ordre, valeurs en texte : rien n'est porté par la seule couleur.",
+    "code": {
+      "css": "bars.css",
+      "note": "Sans JS : --bars-max sur la liste (plus grande valeur), --v sur chaque li, classe is-focus sur la barre à mettre en avant. Triez les données avant de les écrire."
+    }
+  },
+  {
+    "slug": "line-chart",
+    "family": "Graphiques",
+    "status": "ready",
+    "name": "Courbe",
+    "terms": [
+      "line chart",
+      "time series chart",
+      "direct-labeled line chart",
+      "interactive line chart with crosshair"
+    ],
+    "what": "L'évolution d'une à trois séries dans le temps, libellées au bout des lignes ; on lit chaque point au survol, au doigt ou au clavier, et le tableau des données est sous le graphique.",
+    "use": "Tendances mensuelles, comparaison avec l'année précédente, suivi d'un indicateur.",
+    "avoid": "Catégories sans ordre (préférez les barres), plus de trois séries, deux échelles différentes.",
+    "phone": "Les mois s'espacent automatiquement ; lecture d'un point au doigt.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Graphique focalisable : flèches gauche et droite, Début, Fin ; la valeur lue est annoncée. Tableau des données dans un details.",
+    "code": {
+      "css": "line.css",
+      "js": "line.js",
+      "note": "Les données sont dans le script JSON .line-json (unit, zero, labels, series). La première série est mise en avant, les autres en retrait. Hauteur avec --line-height ; redessinée quand la largeur change."
+    }
+  },
+  {
+    "slug": "sankey-diagram",
+    "family": "Graphiques",
+    "status": "ready",
+    "name": "Diagramme de Sankey",
+    "terms": [
+      "Sankey diagram",
+      "flow diagram",
+      "alluvial diagram",
+      "budget flow chart"
+    ],
+    "what": "D'où vient un flux et où il va : des bandes dont l'épaisseur suit la quantité relient les sources aux destinations, par étapes.",
+    "use": "Budget (revenus vers dépenses), parcours d'utilisateurs, flux d'énergie ou de matière, répartition d'un financement.",
+    "avoid": "Moins de trois flux (une barre suffit), boucles, plus d'une vingtaine de nœuds.",
+    "phone": "Le diagramme garde une largeur lisible et défile horizontalement dans son cadre.",
+    "reduced": "Mise en avant des flux sans transition.",
+    "keyboard": "Chaque nœud est focalisable avec son nom et son total ; le focus met ses flux en avant. Tableau des flux dans un details.",
+    "code": {
+      "css": "sankey.css",
+      "js": "sankey.js",
+      "note": "Données dans le script JSON .sankey-json (unit, nodes, links). Les colonnes se déduisent des liens. Un flux prend la couleur de sa source, sauf si elle est neutre (color 5). Mettez la couleur de votre fond dans --sk-bg pour le halo des libellés."
+    }
   }
 ];

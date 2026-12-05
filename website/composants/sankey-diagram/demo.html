@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Diagramme de Sankey</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="sankey.css">
+<style>.sankey { --sk-bg: var(--demo-bg); } /* démo : halo des libellés = fond de la page */</style>
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(980px,100%);min-width:0">
+      <figure class="sankey" data-sankey data-snippet>
+        <figcaption>
+          <p class="sankey-title">Le logement absorbe un tiers des revenus du foyer</p>
+          <p class="sankey-sub">Budget mensuel d'un foyer fictif, en euros</p>
+        </figcaption>
+        <div class="sankey-plot"></div>
+        <script type="application/json" class="sankey-json">
+          {
+            "unit": "€",
+            "nodes": [
+              { "id": "salaire1", "label": "Salaire 1", "color": 1 },
+              { "id": "salaire2", "label": "Salaire 2", "color": 1 },
+              { "id": "aides", "label": "Aides", "color": 1 },
+              { "id": "revenus", "label": "Revenus", "color": 5 },
+              { "id": "fixes", "label": "Dépenses fixes", "color": 3 },
+              { "id": "courant", "label": "Vie courante", "color": 4 },
+              { "id": "epargne", "label": "Épargne", "color": 2 },
+              { "id": "loyer", "label": "Loyer et charges", "color": 3 },
+              { "id": "energie", "label": "Énergie", "color": 3 },
+              { "id": "assur", "label": "Assurances", "color": 3 },
+              { "id": "courses", "label": "Courses", "color": 4 },
+              { "id": "transport", "label": "Transport", "color": 4 },
+              { "id": "loisirs", "label": "Loisirs", "color": 4 },
+              { "id": "livret", "label": "Livret", "color": 2 }
+            ],
+            "links": [
+              { "source": "salaire1", "target": "revenus", "value": 2100 },
+              { "source": "salaire2", "target": "revenus", "value": 1650 },
+              { "source": "aides", "target": "revenus", "value": 250 },
+              { "source": "revenus", "target": "fixes", "value": 1640 },
+              { "source": "revenus", "target": "courant", "value": 1760 },
+              { "source": "revenus", "target": "epargne", "value": 600 },
+              { "source": "fixes", "target": "loyer", "value": 1320 },
+              { "source": "fixes", "target": "energie", "value": 170 },
+              { "source": "fixes", "target": "assur", "value": 150 },
+              { "source": "courant", "target": "courses", "value": 980 },
+              { "source": "courant", "target": "transport", "value": 430 },
+              { "source": "courant", "target": "loisirs", "value": 350 },
+              { "source": "epargne", "target": "livret", "value": 600 }
+            ]
+          }
+        </script>
+      </figure>
+      <p class="demo-hint" style="margin-top:20px">Survolez un poste, ou parcourez-les avec Tab : ses flux ressortent.</p>
+    </div>
+  </main>
+  <script src="sankey.js"></script>
+</body>
+</html>

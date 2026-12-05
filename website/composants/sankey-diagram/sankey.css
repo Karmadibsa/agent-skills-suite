@@ -1,0 +1,33 @@
+/* Diagramme de Sankey — d'où vient l'argent (ou le flux) et où il va. Épaisseur des bandes = quantité. */
+:root {
+  --sk-text: light-dark(#1c1b19, #ecebe7);
+  --sk-muted: light-dark(#5f5c56, #a3a09a);
+  --sk-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+  --sk-1: light-dark(#2f6fde, #6d9cf0);
+  --sk-2: light-dark(#1f8a5b, #4cc38a);
+  --sk-3: light-dark(#c2620e, #f0a25c);
+  --sk-4: light-dark(#8a5cc2, #b392f0);
+  --sk-5: light-dark(#7a776f, #9a978f);
+  --sk-bg: Canvas; /* fond derrière les libellés posés sur les flux : mettez la couleur de votre page */
+}
+.sankey { min-width: 0; max-width: 100%; margin: 0; color: var(--sk-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.sankey-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.sankey-sub { margin: 0 0 12px; color: var(--sk-muted); font-size: 0.875rem; }
+/* Sous 560 px, le diagramme garde une largeur lisible et défile horizontalement */
+.sankey-plot { height: var(--sankey-height, 380px); overflow-x: auto; overscroll-behavior-x: contain; }
+.sankey-plot svg { display: block; min-width: 560px; width: 100%; height: 100%; }
+.sankey-link { fill: none; stroke-opacity: 0.32; transition: stroke-opacity 150ms ease; }
+.sankey-node rect { shape-rendering: crispEdges; }
+.sankey-label { fill: var(--sk-text); font: 600 12.5px/1 system-ui, sans-serif; paint-order: stroke; stroke: var(--sk-bg); stroke-width: 4px; stroke-linejoin: round; }
+.sankey-label tspan { fill: var(--sk-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+/* Survol ou focus d'un nœud : ses flux ressortent, les autres s'effacent */
+.sankey-plot.is-dim .sankey-link { stroke-opacity: 0.08; }
+.sankey-plot.is-dim .sankey-link.is-on { stroke-opacity: 0.6; }
+.sankey-node:focus { outline: none; }
+.sankey-node:focus-visible rect { stroke: var(--sk-text); stroke-width: 2; }
+.sankey-data { margin-top: 12px; color: var(--sk-muted); font-size: 0.875rem; }
+.sankey-data summary { cursor: pointer; }
+.sankey-data table { margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sankey-data th, .sankey-data td { padding: 4px 12px 4px 0; border-bottom: 1px solid var(--sk-line); text-align: left; }
+.sankey-data td:last-child { text-align: right; }
+@media (prefers-reduced-motion: reduce) { .sankey-link { transition: none; } }
