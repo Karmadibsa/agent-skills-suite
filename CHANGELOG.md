@@ -9,6 +9,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 - Skill `decision-reporting` : documents pour un décideur (note d'une page, mémo de décision, rapport d'avancement, version direction d'un audit), gabarit A4 imprimable et recette.
 - Skill `academic-writing` : mémoires et livrables académiques (consignes, plan, sources vérifiées, APA 7, gabarit Word, script de vérification du livrable, intégrité).
 - Skill `synthetic-data` : fausses données cohérentes et reproductibles, générateur foyers et budget qui vérifie ses invariants.
+- `ux-ui-design` 3.1.0 : anti-slop vérifiable. Fiches 14 (usage de la largeur d'écran), 15 (22 signatures « générée par IA » et leur détection), 16 (brief et gabarits), cinq gabarits sans dépendance (vitrine, outil métier, dashboard, produit, article) et détecteur `scripts/slop_check.mjs` à 1280, 1440 et 1920 px.
 - Banc d'évaluation automatique (`evals/cases/`, `scripts/run_evals.py`) : contrôle de format gratuit en CI, lancement réel à la main.
 - Bibliothèque de composants : neuf composants mobile, PWA et navigation (barre d'onglets, palette de commandes, indicateur d'étapes…).
 - `presentation-html` 1.3.0 (deux retours d'expérience de soutenance et l'analyse de la meilleure présentation du propriétaire) :
