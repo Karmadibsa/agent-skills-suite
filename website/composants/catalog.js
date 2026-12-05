@@ -7,7 +7,7 @@
 window.COMPONENT_CATALOG = [
   {
     "slug": "dock-magnification",
-    "family": "Pointeur",
+    "family": "Saisir et agir",
     "status": "ready",
     "name": "Dock avec magnification",
     "terms": [
@@ -30,7 +30,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "magnetic-button",
-    "family": "Pointeur",
+    "family": "Saisir et agir",
     "status": "ready",
     "name": "Bouton magnétique",
     "terms": [
@@ -51,7 +51,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "tilt-card",
-    "family": "Pointeur",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Carte inclinée en 3D",
     "terms": [
@@ -73,7 +73,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "spotlight-card",
-    "family": "Pointeur",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Projecteur sur cartes",
     "terms": [
@@ -95,7 +95,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "parallax-layers",
-    "family": "Défilement",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Parallaxe multicouche",
     "terms": [
@@ -117,7 +117,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "scroll-reveal",
-    "family": "Défilement",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Apparition au défilement",
     "terms": [
@@ -139,7 +139,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "scroll-text-reveal",
-    "family": "Défilement",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Texte révélé mot à mot",
     "terms": [
@@ -161,7 +161,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "pinned-horizontal-scroll",
-    "family": "Défilement",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Section épinglée qui défile à l'horizontale",
     "terms": [
@@ -183,7 +183,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "reading-progress",
-    "family": "Défilement",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Barre de progression de lecture",
     "terms": [
@@ -204,7 +204,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "text-scramble",
-    "family": "Texte et chiffres",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Texte qui se décode",
     "terms": [
@@ -225,7 +225,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "number-ticker",
-    "family": "Texte et chiffres",
+    "family": "Comprendre une donnée",
     "status": "ready",
     "name": "Compteur animé",
     "terms": [
@@ -247,7 +247,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "rotating-words",
-    "family": "Texte et chiffres",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Mot qui change dans une phrase",
     "terms": [
@@ -270,7 +270,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "sliding-tab-indicator",
-    "family": "Transitions",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Indicateur d'onglet qui glisse",
     "terms": [
@@ -292,7 +292,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "shared-element-transition",
-    "family": "Transitions",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Transition d'élément partagé",
     "terms": [
@@ -314,7 +314,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "smooth-accordion",
-    "family": "Transitions",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Accordéon fluide",
     "terms": [
@@ -335,7 +335,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "bottom-sheet",
-    "family": "Pensés pour le doigt",
+    "family": "Saisir et agir",
     "status": "ready",
     "name": "Feuille du bas déplaçable",
     "terms": [
@@ -357,7 +357,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "swipe-deck",
-    "family": "Pensés pour le doigt",
+    "family": "Saisir et agir",
     "status": "ready",
     "name": "Pile de cartes à balayer",
     "terms": [
@@ -378,7 +378,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "swipe-actions",
-    "family": "Pensés pour le doigt",
+    "family": "Saisir et agir",
     "status": "ready",
     "name": "Actions au glissement",
     "terms": [
@@ -401,7 +401,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "pull-to-refresh",
-    "family": "Pensés pour le doigt",
+    "family": "Saisir et agir",
     "status": "ready",
     "name": "Tirer pour actualiser",
     "terms": [
@@ -423,7 +423,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "marquee",
-    "family": "Ambiance",
+    "family": "Donner du caractère",
     "status": "ready",
     "name": "Défilement infini de logos",
     "terms": [
@@ -445,7 +445,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "bottom-tab-bar",
-    "family": "Mobile et PWA",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Barre d'onglets du bas",
     "terms": [
@@ -466,7 +466,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "hide-on-scroll-header",
-    "family": "Mobile et PWA",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "En-tête qui se cache au défilement",
     "terms": [
@@ -488,7 +488,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "pwa-install-prompt",
-    "family": "Mobile et PWA",
+    "family": "Informer d'un état",
     "status": "ready",
     "name": "Invitation à installer l'application",
     "terms": [
@@ -510,7 +510,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "offline-banner",
-    "family": "Mobile et PWA",
+    "family": "Informer d'un état",
     "status": "ready",
     "name": "Bandeau hors ligne",
     "terms": [
@@ -532,7 +532,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "snackbar-undo",
-    "family": "Mobile et PWA",
+    "family": "Informer d'un état",
     "status": "ready",
     "name": "Message éphémère avec annulation",
     "terms": [
@@ -554,7 +554,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "indexed-list",
-    "family": "Mobile et PWA",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Liste avec index alphabétique",
     "terms": [
@@ -577,7 +577,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "collapsible-sidebar",
-    "family": "Navigation",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Barre latérale repliable",
     "terms": [
@@ -600,7 +600,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "stepper",
-    "family": "Navigation",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Indicateur d'étapes",
     "terms": [
@@ -622,7 +622,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "command-palette",
-    "family": "Navigation",
+    "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Palette de commandes",
     "terms": [
@@ -645,7 +645,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "progress-rings",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "ready",
     "name": "Anneaux de progression concentriques",
     "terms": [
@@ -691,7 +691,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "bar-chart",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "ready",
     "name": "Diagramme en barres",
     "terms": [
@@ -712,7 +712,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "line-chart",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "ready",
     "name": "Courbe",
     "terms": [
@@ -735,7 +735,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "sankey-diagram",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "ready",
     "name": "Diagramme de Sankey",
     "terms": [
@@ -758,7 +758,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "kpi-tile",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Tuile d'indicateur avec mini-courbe et écart",
     "terms": [
@@ -766,6 +766,7 @@ window.COMPONENT_CATALOG = [
       "stat card with delta",
       "metric card"
     ],
+    "question": "Ce chiffre est-il bon, par rapport à avant ?",
     "what": "Une tuile qui donne un chiffre clé, son écart par rapport à la période précédente (avec le sens : hausse bonne ou mauvaise) et une mini-courbe des dernières semaines. Inspiration : le tableau de bord de Stripe (principe repris, pas l'apparence).",
     "use": "Haut d'un tableau de bord, 3 à 6 indicateurs.",
     "avoid": "Plus de 6 tuiles, écart sans période de référence, couleur verte pour une hausse qui est une mauvaise nouvelle.",
@@ -777,7 +778,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "calendar-heatmap",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Calendrier de chaleur",
     "terms": [
@@ -785,6 +786,7 @@ window.COMPONENT_CATALOG = [
       "contribution graph",
       "activity calendar"
     ],
+    "question": "Quels jours ai-je été régulier, et quand ai-je décroché ?",
     "what": "Une grille de jours sur un an ou un trimestre, chaque case teintée selon l'activité du jour. Inspiration : le calendrier de contributions de GitHub (principe repris, pas l'apparence).",
     "use": "Régularité d'une habitude, d'une activité, de ventes quotidiennes.",
     "avoid": "Comparer des valeurs précises, données hebdomadaires ou mensuelles.",
@@ -796,7 +798,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "range-bar",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Barre de fourchette mini–maxi",
     "terms": [
@@ -804,6 +806,7 @@ window.COMPONENT_CATALOG = [
       "min-max chart",
       "dumbbell chart"
     ],
+    "question": "Entre quoi et quoi ça varie, et où suis-je dans cet intervalle ?",
     "what": "Pour chaque ligne, une barre qui va du minimum au maximum sur une échelle commune, avec un repère pour la valeur actuelle ou médiane. Inspiration : les températures de la semaine d'Apple Météo (principe repris, pas l'apparence).",
     "use": "Prévisions, fourchettes de prix ou de salaires, estimations basse–haute.",
     "avoid": "Une seule valeur par ligne (préférer les barres).",
@@ -815,7 +818,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "stacked-bars",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Barres empilées par période et catégorie",
     "terms": [
@@ -823,6 +826,7 @@ window.COMPONENT_CATALOG = [
       "stacked column chart by category",
       "daily breakdown chart"
     ],
+    "question": "Comment se répartit chaque période, et qu'est-ce qui grossit ?",
     "what": "Une barre par jour (ou semaine), découpée par catégorie, avec le total au-dessus et une légende cliquable qui isole une catégorie. Inspiration : l'écran Temps d'écran d'Apple (principe repris, pas l'apparence).",
     "use": "Où passe le temps ou l'argent jour après jour.",
     "avoid": "Plus de 5 catégories (regrouper en « Autres »), comparer précisément une catégorie du milieu.",
@@ -834,7 +838,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "bullet-chart",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Barre-objectif (bullet chart)",
     "terms": [
@@ -842,6 +846,7 @@ window.COMPONENT_CATALOG = [
       "progress against target",
       "target bar"
     ],
+    "question": "Suis-je au-dessus ou en dessous de l'objectif ?",
     "what": "Une barre fine pour la valeur, posée sur des bandes de qualité (insuffisant, correct, bon), avec un trait pour l'objectif. Inspiration : le bullet chart de Stephen Few (principe repris, pas l'apparence).",
     "use": "Indicateur face à sa cible dans un tableau de bord : plus précis et plus compact qu'une jauge.",
     "avoid": "Pas d'objectif défini.",
@@ -853,7 +858,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "funnel-chart",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Entonnoir de conversion",
     "terms": [
@@ -861,6 +866,7 @@ window.COMPONENT_CATALOG = [
       "conversion funnel",
       "drop-off chart"
     ],
+    "question": "À quelle étape perd-on le plus de monde ?",
     "what": "Les étapes d'un parcours en barres décroissantes, avec le taux de passage entre chaque étape et la perte en nombre. Inspiration : les entonnoirs de Mixpanel et Amplitude (principe repris, pas l'apparence).",
     "use": "Inscription, achat, adoption d'une fonctionnalité.",
     "avoid": "Étapes non séquentielles.",
@@ -872,7 +878,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "waterfall-chart",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Cascade",
     "terms": [
@@ -880,6 +886,7 @@ window.COMPONENT_CATALOG = [
       "bridge chart",
       "cascade chart"
     ],
+    "question": "Qu'est-ce qui fait passer du chiffre de départ au chiffre d'arrivée ?",
     "what": "Passer d'un chiffre de départ à un chiffre d'arrivée en montrant chaque hausse et chaque baisse intermédiaire. Inspiration : les ponts de résultat des rapports financiers (principe repris, pas l'apparence).",
     "use": "Évolution d'un budget, d'un résultat, d'un effectif.",
     "avoid": "Plus de 8 étapes, étapes sans lien de causalité.",
@@ -891,7 +898,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "intensity-zones",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Zones d'intensité",
     "terms": [
@@ -899,6 +906,7 @@ window.COMPONENT_CATALOG = [
       "heart rate zones",
       "segmented progress bar by threshold"
     ],
+    "question": "Combien de temps ai-je passé dans chaque zone d'effort ?",
     "what": "Une barre horizontale découpée en zones (de facile à maximal) avec le temps passé dans chacune. Inspiration : les zones de fréquence cardiaque de Strava et d'Apple Forme (principe repris, pas l'apparence).",
     "use": "Sport, charge de travail, niveaux de priorité, répartition par seuil.",
     "avoid": "Zones sans ordre naturel.",
@@ -910,7 +918,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "project-timeline",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Frise de projet",
     "terms": [
@@ -918,6 +926,7 @@ window.COMPONENT_CATALOG = [
       "roadmap timeline",
       "simple Gantt chart"
     ],
+    "question": "Qu'est-ce qui se passe quand, et qu'est-ce qui est en retard ?",
     "what": "Des barres de tâches ou de jalons sur un axe de temps, groupées par équipe ou par thème, avec la date du jour marquée. Inspiration : la feuille de route de Linear (principe repris, pas l'apparence).",
     "use": "Planning, roadmap, jalons d'un projet.",
     "avoid": "Dépendances complexes (outil de Gantt complet).",
@@ -929,7 +938,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "slope-chart",
-    "family": "Graphiques",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Avant / après (slope chart)",
     "terms": [
@@ -937,6 +946,7 @@ window.COMPONENT_CATALOG = [
       "before and after chart",
       "slopegraph"
     ],
+    "question": "Qui a monté, qui a baissé, entre ces deux moments ?",
     "what": "Deux colonnes (deux dates) reliées par une ligne par élément : on voit d'un coup qui monte, qui baisse et qui dépasse qui. Inspiration : la presse économique (principe repris, pas l'apparence).",
     "use": "Comparer deux moments pour 3 à 12 éléments.",
     "avoid": "Plus de deux dates (préférer la courbe).",
@@ -948,7 +958,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "live-activity-pill",
-    "family": "Mobile et PWA",
+    "family": "Informer d'un état",
     "status": "idea",
     "name": "Pastille d'activité en cours",
     "terms": [
@@ -956,6 +966,7 @@ window.COMPONENT_CATALOG = [
       "dynamic island style status",
       "expanding status pill"
     ],
+    "question": "Où en est ce qui se passe en ce moment, sans ouvrir l'application ?",
     "what": "Une pastille compacte en haut de l'écran qui suit une tâche en cours (minuteur, envoi, livraison) et s'agrandit au toucher pour montrer le détail et les actions. Inspiration : la Dynamic Island d'Apple (principe repris, pas l'apparence).",
     "use": "Tâche longue qu'on veut suivre en continuant à naviguer.",
     "avoid": "Notifications ponctuelles (préférer le message éphémère), plusieurs tâches à la fois.",
@@ -967,7 +978,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "segmented-control",
-    "family": "Navigation",
+    "family": "Se repérer et naviguer",
     "status": "idea",
     "name": "Contrôle segmenté",
     "terms": [
@@ -975,6 +986,7 @@ window.COMPONENT_CATALOG = [
       "segmented button group",
       "view switcher"
     ],
+    "question": "Quelle vue est affichée, et quelles sont les autres ?",
     "what": "2 à 4 options côte à côte dans une même pastille, la sélection glisse de l'une à l'autre. Inspiration : le contrôle segmenté d'iOS (principe repris, pas l'apparence).",
     "use": "Changer de vue sur un même contenu (jour, semaine, mois ; liste, carte).",
     "avoid": "Plus de 4 options, navigation entre pages (préférer des onglets).",
@@ -986,7 +998,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "toast-stack",
-    "family": "Mobile et PWA",
+    "family": "Informer d'un état",
     "status": "idea",
     "name": "Pile de notifications éphémères",
     "terms": [
@@ -994,6 +1006,7 @@ window.COMPONENT_CATALOG = [
       "stacked notifications",
       "sonner style toasts"
     ],
+    "question": "Qu'est-ce qui vient de se passer, et puis-je revenir en arrière ?",
     "what": "Les confirmations s'empilent en bas, les plus anciennes se tassent derrière ; survoler déplie la pile. Inspiration : Sonner, la bibliothèque de Vercel (principe repris, pas l'apparence).",
     "use": "Plusieurs confirmations rapprochées (envois, copies, enregistrements).",
     "avoid": "Erreurs qui demandent une décision.",
@@ -1005,7 +1018,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "data-table",
-    "family": "Données et saisie",
+    "family": "Comprendre une donnée",
     "status": "idea",
     "name": "Tableau de données dense",
     "terms": [
@@ -1013,6 +1026,7 @@ window.COMPONENT_CATALOG = [
       "data grid",
       "sortable table with sticky header"
     ],
+    "question": "Quelles lignes comptent, et comment les comparer ?",
     "what": "Un tableau pour travailler : en-tête et première colonne figés, tri, densité réglable, sélection de lignes avec barre d'actions, colonnes redimensionnables. Inspiration : Airtable et les listes de Linear (principe repris, pas l'apparence).",
     "use": "Back-office, listes de clients, commandes, tickets.",
     "avoid": "Moins de 10 lignes ou données de lecture (préférer une liste).",
@@ -1024,7 +1038,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "filter-chips",
-    "family": "Données et saisie",
+    "family": "Saisir et agir",
     "status": "idea",
     "name": "Filtres en pastilles et vues enregistrées",
     "terms": [
@@ -1032,6 +1046,7 @@ window.COMPONENT_CATALOG = [
       "filter bar with saved views",
       "faceted filters"
     ],
+    "question": "Qu'est-ce que je suis en train de filtrer, et combien de résultats restent ?",
     "what": "Chaque filtre actif est une pastille (« Statut est Ouvert ») modifiable ou supprimable ; la combinaison s'enregistre comme vue nommée. Inspiration : les filtres de Linear (principe repris, pas l'apparence).",
     "use": "Listes et tableaux qu'on filtre souvent de la même façon.",
     "avoid": "Un seul filtre possible.",
@@ -1043,7 +1058,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "date-range-picker",
-    "family": "Données et saisie",
+    "family": "Saisir et agir",
     "status": "idea",
     "name": "Sélecteur de période avec raccourcis",
     "terms": [
@@ -1051,6 +1066,7 @@ window.COMPONENT_CATALOG = [
       "date range selector",
       "calendar range picker"
     ],
+    "question": "Sur quelle période est-ce que je regarde ?",
     "what": "Des raccourcis (« 7 derniers jours », « Ce mois-ci », « Mois dernier ») à côté d'un calendrier deux mois pour une période sur mesure. Inspiration : le sélecteur de dates de Stripe (principe repris, pas l'apparence).",
     "use": "Tableaux de bord, exports, rapports.",
     "avoid": "Saisie d'une date de naissance (préférer des champs).",
@@ -1062,7 +1078,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "kanban-board",
-    "family": "Données et saisie",
+    "family": "Saisir et agir",
     "status": "idea",
     "name": "Kanban à glisser-déposer",
     "terms": [
@@ -1070,6 +1086,7 @@ window.COMPONENT_CATALOG = [
       "drag and drop board",
       "task board"
     ],
+    "question": "Où en est chaque tâche, et où ça bloque ?",
     "what": "Des colonnes de statut avec des cartes qu'on déplace au glisser, au doigt ou au clavier. Inspiration : Trello et Linear (principe repris, pas l'apparence).",
     "use": "Suivi de tâches, candidatures, commandes par statut.",
     "avoid": "Plus de 7 colonnes, données sans statut.",
@@ -1081,7 +1098,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "notification-inbox",
-    "family": "Écrans complets",
+    "family": "Informer d'un état",
     "status": "idea",
     "name": "Boîte de réception de notifications",
     "terms": [
@@ -1089,6 +1106,7 @@ window.COMPONENT_CATALOG = [
       "activity inbox",
       "notification center"
     ],
+    "question": "Qu'est-ce qui demande mon attention, et qu'ai-je déjà vu ?",
     "what": "Tout ce qui demande l'attention de l'utilisateur, groupé par jour, avec lu / non lu, archivage et action directe. Inspiration : la boîte de réception de Linear (principe repris, pas l'apparence).",
     "use": "Applications collaboratives, outils métier.",
     "avoid": "Fil d'actualité ou historique complet.",
@@ -1100,7 +1118,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "onboarding-checklist",
-    "family": "Écrans complets",
+    "family": "Informer d'un état",
     "status": "idea",
     "name": "Liste de démarrage",
     "terms": [
@@ -1108,6 +1126,7 @@ window.COMPONENT_CATALOG = [
       "getting started checklist",
       "setup guide"
     ],
+    "question": "Que me reste-t-il à faire pour bien démarrer ?",
     "what": "Une courte liste des premières actions à faire, avec la progression et un lien direct vers chaque action. Inspiration : les listes de démarrage de Notion et Linear (principe repris, pas l'apparence).",
     "use": "Premiers jours d'un nouvel utilisateur.",
     "avoid": "Tutoriel imposé en surimpression.",
@@ -1119,7 +1138,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "skeleton-empty-states",
-    "family": "Données et saisie",
+    "family": "Informer d'un état",
     "status": "idea",
     "name": "Squelettes de chargement et états vides",
     "terms": [
@@ -1127,6 +1146,7 @@ window.COMPONENT_CATALOG = [
       "empty state",
       "error state"
     ],
+    "question": "Ça charge, c'est vide, ou il y a une erreur ?",
     "what": "Les trois états qui manquent toujours : chargement (squelette à la forme du contenu), vide (explication et action) et erreur (cause et réessai). Inspiration : toutes les bonnes applications : c'est ce que les IA oublient le plus (principe repris, pas l'apparence).",
     "use": "Toute liste, tout tableau, tout graphique alimenté par des données.",
     "avoid": "Animation de chargement plein écran, état vide sans action.",
@@ -1146,6 +1166,7 @@ window.COMPONENT_CATALOG = [
       "account settings",
       "preferences page"
     ],
+    "question": "Où se règle ceci, et qu'est-ce qui a changé ?",
     "what": "Un menu de sections à gauche, des réglages groupés en blocs avec leur explication, l'enregistrement par bloc et une zone de danger séparée. Inspiration : les réglages de Vercel et de GitHub (principe repris, pas l'apparence).",
     "use": "Compte, organisation, préférences d'une application.",
     "avoid": "Un formulaire unique interminable avec un seul bouton tout en bas.",
@@ -1165,6 +1186,7 @@ window.COMPONENT_CATALOG = [
       "search results with map",
       "map list layout"
     ],
+    "question": "Qu'est-ce qui est près de moi, et lequel choisir ?",
     "what": "Une liste de résultats à gauche et la carte à droite ; survoler un résultat le montre sur la carte, déplacer la carte met la liste à jour. Inspiration : la recherche d'Airbnb (principe repris, pas l'apparence).",
     "use": "Recherche de lieux, de logements, de points de retrait.",
     "avoid": "Résultats sans position.",
@@ -1176,7 +1198,7 @@ window.COMPONENT_CATALOG = [
   },
   {
     "slug": "mega-menu",
-    "family": "Navigation",
+    "family": "Se repérer et naviguer",
     "status": "idea",
     "name": "Méga-menu",
     "terms": [
@@ -1184,6 +1206,7 @@ window.COMPONENT_CATALOG = [
       "large dropdown navigation",
       "navigation panel"
     ],
+    "question": "Où se trouve ce que je cherche dans un grand site ?",
     "what": "Un menu d'en-tête qui s'ouvre sur un grand panneau organisé en colonnes, avec descriptions courtes. Inspiration : le menu de Stripe (principe repris, pas l'apparence).",
     "use": "Site vitrine avec beaucoup de produits ou de ressources.",
     "avoid": "Application (préférer la barre latérale), moins de 8 liens.",
@@ -1192,5 +1215,341 @@ window.COMPONENT_CATALOG = [
     "keyboard": "Ouverture au clic et au clavier, Échap ferme, focus rendu au bouton.",
     "note": "Comportement attendu : Ouverture au clic et au clavier (pas seulement au survol), délai de tolérance quand la souris passe en diagonale, Échap ferme, sur téléphone en accordéon.",
     "issue": 31
+  },
+  {
+    "slug": "inline-sparkline",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Mini-courbe dans la phrase",
+    "terms": [
+      "inline sparkline",
+      "word-sized graphics",
+      "sparkline in text"
+    ],
+    "question": "Ce chiffre monte ou descend, et depuis quand ?",
+    "twist": "La tendance vit dans la phrase, à la taille d'un mot, au lieu d'un graphique à part qu'il faut aller lire.",
+    "what": "Un chiffre dans un texte courant suivi d'une mini-courbe de la hauteur d'une ligne (inspiration : les « sparklines » d'Edward Tufte). Le dernier point est marqué, le minimum et le maximum aussi si utile.",
+    "use": "Rapports, résumés, cartes de synthèse, fils d'actualité chiffrés : partout où un chiffre seul ne dit pas s'il est bon.",
+    "avoid": "Plus de deux mini-courbes par phrase, séries de moins de 5 points, axes ou légendes (ce n'est plus une mini-courbe).",
+    "phone": "Même rendu ; un toucher sur la courbe ouvre une petite feuille avec la série en tableau.",
+    "reduced": "Aucune animation : la courbe est dessinée d'emblée.",
+    "keyboard": "La courbe est un bouton qui ouvre le détail ; son nom accessible résume la tendance (« en hausse de 12 % sur 8 semaines »).",
+    "note": "Comportement attendu : SVG en ligne, hauteur 1em, couleur héritée du texte ; données dans data-values ; résumé textuel généré (hausse, baisse, stable) ; tableau des valeurs dans la feuille ou l'infobulle.",
+    "issue": 37
+  },
+  {
+    "slug": "what-if-slider",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Simulateur à curseur",
+    "terms": [
+      "what-if slider",
+      "scenario simulator",
+      "interactive projection"
+    ],
+    "question": "Que se passe-t-il si je change ce paramètre ?",
+    "twist": "On ne montre pas un résultat figé : on laisse bouger l'hypothèse et le graphique, le chiffre clé et la phrase d'explication se mettent à jour ensemble.",
+    "what": "Un ou deux curseurs (épargne par mois, prix, taux) pilotent une courbe de projection et un chiffre clé écrit en phrase (« Objectif atteint en mars 2028, 7 mois plus tôt »). La situation actuelle reste en pointillé pour comparer.",
+    "use": "Simulateurs de budget, d'épargne, de prix, de charge de travail ; aide à la décision.",
+    "avoid": "Plus de deux curseurs visibles à la fois ; projection présentée comme certaine (toujours écrire l'hypothèse).",
+    "phone": "Curseur pleine largeur, grosse poignée de 44 px, chiffre clé collé au-dessus ; graphique sous le curseur pour que le pouce ne le cache pas.",
+    "reduced": "La courbe saute à sa nouvelle forme sans transition.",
+    "keyboard": "Curseurs natifs (input range) : flèches, Pas, Origine, Fin ; la phrase de résultat est annoncée (aria-live poli, après une pause de saisie).",
+    "note": "Comportement attendu : fonction de calcul séparée et testable ; écart avec la situation actuelle écrit en texte ; bouton « Revenir à ma situation » ; hypothèses listées sous le graphique.",
+    "issue": 38
+  },
+  {
+    "slug": "waffle-chart",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Gaufre de proportions",
+    "terms": [
+      "waffle chart",
+      "unit chart",
+      "10x10 grid"
+    ],
+    "question": "Quelle part du tout, concrètement ?",
+    "twist": "100 carrés comptables à l'œil remplacent l'angle d'un camembert, que personne ne lit correctement.",
+    "what": "Une grille de 10 × 10 carrés où chaque carré vaut 1 %. Les catégories remplissent la grille dans l'ordre ; le pourcentage et le libellé sont écrits à côté.",
+    "use": "Une proportion à rendre tangible (« 37 personnes sur 100 »), 1 à 4 catégories.",
+    "avoid": "Plus de 4 catégories, valeurs à la décimale près, comparaison de plusieurs gaufres très proches.",
+    "phone": "Grille de 10 × 10 sur toute la largeur, légende en liste dessous.",
+    "reduced": "Pas de remplissage carré par carré : la grille s'affiche remplie.",
+    "keyboard": "La figure a un résumé textuel ; la légende est une liste ; survoler ou focaliser une catégorie met ses carrés en avant.",
+    "note": "Comportement attendu : construite depuis une liste [libellé, valeur] ; arrondi qui garde un total de 100 (plus fort reste) ; motifs ou libellés directs en plus de la couleur.",
+    "issue": 39
+  },
+  {
+    "slug": "diverging-bars",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Barres divergentes",
+    "terms": [
+      "diverging bar chart",
+      "variance bars",
+      "deviation chart"
+    ],
+    "question": "Qui est au-dessus ou en dessous de la référence, et de combien ?",
+    "twist": "L'axe zéro est au centre : les écarts positifs et négatifs se lisent d'un coup d'œil, au lieu de deux couleurs mélangées dans des barres classiques.",
+    "what": "Des barres horizontales qui partent d'un axe central (objectif, moyenne, budget) vers la droite ou la gauche, triées par écart, avec la valeur écrite au bout.",
+    "use": "Écarts au budget, à l'objectif, à la moyenne ; enquêtes d'accord/désaccord.",
+    "avoid": "Référence non écrite ; couleurs rouge/vert sans texte ni signe.",
+    "phone": "Libellés au-dessus des barres, axe central gardé ; valeurs avec signe (+ ou −).",
+    "reduced": "Barres affichées à leur longueur finale.",
+    "keyboard": "Liste sémantique (une ligne par élément) ; valeur et sens lus en texte (« 12 % au-dessus du budget »).",
+    "note": "Comportement attendu : CSS seul possible (variables --v et --max) ; référence nommée au-dessus de l'axe ; tri par écart avec option par ordre d'origine.",
+    "issue": 40
+  },
+  {
+    "slug": "quota-forecast",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Jauge avec projection",
+    "terms": [
+      "usage meter with forecast",
+      "quota bar with projection",
+      "burn rate meter"
+    ],
+    "question": "Est-ce que je vais dépasser, et quand ?",
+    "twist": "La jauge ne dit pas seulement « 62 % utilisés » : elle prolonge en pointillé au rythme actuel et écrit la date de dépassement.",
+    "what": "Une barre de consommation (stockage, budget, forfait) avec la part utilisée, un prolongement pointillé jusqu'à la fin de la période au rythme actuel et une phrase : « Au rythme actuel, plein le 14 décembre ».",
+    "use": "Forfaits, quotas, budgets mensuels, crédits d'API, congés.",
+    "avoid": "Projection sur moins de trois jours de données ; alarme rouge pour une projection lointaine.",
+    "phone": "Même composant pleine largeur ; la phrase passe sous la barre.",
+    "reduced": "Pas d'animation de remplissage.",
+    "keyboard": "Élément meter ou rôle progressbar avec valeur textuelle ; la projection est dans le texte, pas seulement dans le pointillé.",
+    "note": "Comportement attendu : calcul du rythme sur une fenêtre glissante paramétrable ; trois états (dans les clous, à surveiller, dépassement prévu) écrits en mots ; marqueur de « aujourd'hui ».",
+    "issue": 41
+  },
+  {
+    "slug": "total-breakdown",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Total décomposable",
+    "terms": [
+      "drill-down total",
+      "number breakdown popover",
+      "explainable number"
+    ],
+    "question": "D'où vient ce total ?",
+    "twist": "Chaque grand chiffre peut s'ouvrir sur place pour montrer de quoi il est fait, sans changer de page.",
+    "what": "Un chiffre clé souligné en pointillé. Au clic (ou au toucher), une petite fenêtre montre sa décomposition : lignes triées avec mini-barres, total rappelé, lien vers le détail complet.",
+    "use": "Totaux de facture, de budget, de score, de délai ; tout chiffre dont on se demande « pourquoi ce nombre ».",
+    "avoid": "Décomposition de plus de 7 lignes (regrouper en « Autres ») ; chiffre qui n'est pas une somme.",
+    "phone": "La décomposition s'ouvre en feuille du bas, poignée de fermeture, lignes de 48 px.",
+    "reduced": "Ouverture sans glissement ni agrandissement.",
+    "keyboard": "Le chiffre est un bouton avec aria-expanded ; Échap referme et rend le focus ; la décomposition est un tableau.",
+    "note": "Comportement attendu : popover natif (attribut popover) sur ordinateur, feuille sur téléphone ; somme vérifiée (écart d'arrondi affiché s'il y en a un).",
+    "issue": 42
+  },
+  {
+    "slug": "percentile-strip",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Où je me situe",
+    "terms": [
+      "percentile strip",
+      "strip plot with you marker",
+      "beeswarm position"
+    ],
+    "question": "Est-ce normal, par rapport aux autres ?",
+    "twist": "Au lieu d'une moyenne seule, on voit toute la distribution en points, avec « vous » marqué dedans.",
+    "what": "Une bande horizontale de points (un par personne, magasin ou mois), une zone « habituelle » (du 25e au 75e centile) et le point de l'utilisateur mis en avant avec une phrase : « Plus élevé que 82 % des foyers comparables ».",
+    "use": "Comparer une valeur à un groupe : consommation, prix, performance, délai.",
+    "avoid": "Groupe de moins de 20 valeurs ; comparaison à un groupe non comparable (le dire).",
+    "phone": "Bande pleine largeur ; la phrase au-dessus ; toucher un point affiche sa valeur.",
+    "reduced": "Points placés d'emblée, sans regroupement animé.",
+    "keyboard": "Résumé textuel ; flèches pour passer de point en point si l'exploration est utile.",
+    "note": "Comportement attendu : points empilés sans chevauchement (essaim simple) ; centiles calculés et écrits ; jamais de donnée personnelle d'autrui affichée.",
+    "issue": 43
+  },
+  {
+    "slug": "status-history",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Historique d'état en barrettes",
+    "terms": [
+      "uptime bars",
+      "status history strip",
+      "incident timeline bars"
+    ],
+    "question": "Est-ce que ça marche, et est-ce que ça a bien marché ces derniers temps ?",
+    "twist": "90 barrettes d'un jour chacune résument trois mois d'un coup d'œil, et chaque incident se retrouve en un survol.",
+    "what": "Une rangée de barrettes verticales, une par jour, colorées selon l'état (normal, dégradé, panne), avec le taux de disponibilité écrit à droite et le détail d'un jour au survol ou au toucher.",
+    "use": "Pages d'état, suivi de tâches récurrentes, habitudes, sauvegardes, livraisons.",
+    "avoid": "Plus de 90 barrettes à l'écran ; état porté par la couleur seule.",
+    "phone": "30 derniers jours par défaut, bouton pour passer à 90 ; détail en feuille du bas.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Les barrettes forment une liste parcourable aux flèches ; chaque barrette annonce date et état en texte.",
+    "note": "Comportement attendu : motif (hachures) en plus de la couleur pour les jours dégradés ; résumé en tête (« 2 incidents en 90 jours »).",
+    "issue": 44
+  },
+  {
+    "slug": "overview-detail",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Vue d'ensemble et détail",
+    "terms": [
+      "overview + detail chart",
+      "brush and zoom",
+      "range selector"
+    ],
+    "question": "À quoi ressemble cette période, replacée dans le temps long ?",
+    "twist": "Une mini-frise de toute l'histoire sert de télécommande : on y glisse une fenêtre et le graphique principal zoome dessus.",
+    "what": "Un graphique principal et, dessous, une mini-version de toute la série avec une fenêtre déplaçable et redimensionnable qui choisit la période affichée au-dessus.",
+    "use": "Longues séries temporelles : cours, températures, trafic, consommation.",
+    "avoid": "Séries courtes (un graphique simple suffit) ; fenêtre impossible à attraper au doigt.",
+    "phone": "Boutons de période (1 S, 1 M, 1 A, Tout) au-dessus et fenêtre aux poignées larges ; glisser la fenêtre, pas le graphique.",
+    "reduced": "Le graphique change de période sans glissement.",
+    "keyboard": "Fenêtre pilotable aux flèches (déplacer) et Maj + flèches (redimensionner) ; période choisie annoncée en texte.",
+    "note": "Comportement attendu : réutilise la courbe de la bibliothèque (line-chart) ; période en dates lisibles ; l'URL garde la période choisie.",
+    "issue": 45
+  },
+  {
+    "slug": "small-multiples",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Petits multiples synchronisés",
+    "terms": [
+      "small multiples",
+      "trellis chart",
+      "synchronized crosshair"
+    ],
+    "question": "Comment ces séries se comparent, sans les empiler dans un seul graphique illisible ?",
+    "twist": "Un graphique par série, même échelle, et le curseur se déplace en même temps dans tous : la comparaison se fait toute seule.",
+    "what": "Une grille de petits graphiques identiques (un par région, produit ou personne), même axe, même échelle. Survoler l'un place le curseur au même moment dans tous et affiche les valeurs.",
+    "use": "4 à 12 séries comparables, quand une courbe à 8 couleurs serait illisible.",
+    "avoid": "Échelles différentes sans le dire ; plus de 12 cases.",
+    "phone": "Une colonne, cases plus basses ; le curseur suit le doigt et reste synchronisé.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Flèches gauche et droite déplacent le curseur commun ; les valeurs du moment sont annoncées pour la case focalisée.",
+    "note": "Comportement attendu : échelle commune par défaut, option « échelle propre » signalée ; cases triées par une valeur utile, pas par ordre alphabétique.",
+    "issue": 46
+  },
+  {
+    "slug": "annotated-story",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Graphique raconté pas à pas",
+    "terms": [
+      "guided chart walkthrough",
+      "annotated chart steps",
+      "scrollytelling chart"
+    ],
+    "question": "Que faut-il retenir de ce graphique ?",
+    "twist": "Le graphique arrive avec sa lecture : trois ou quatre étapes surlignent chacune un passage et l'expliquent en une phrase.",
+    "what": "Un graphique avec des étapes numérotées. Chaque étape met en avant une zone (pic, rupture, comparaison) et affiche une annotation courte. Sur ordinateur, les étapes défilent à côté ; sur téléphone, on les passe avec des boutons.",
+    "use": "Rapports, pages publiques, présentations, onboarding d'un tableau de bord.",
+    "avoid": "Défilement détourné ; étapes obligatoires pour voir le graphique entier.",
+    "phone": "Graphique fixe en haut, carte d'étape en bas avec « Précédent » et « Suivant », tout visible sans défilement piégé.",
+    "reduced": "Les mises en avant changent sans transition.",
+    "keyboard": "Étapes en liste de boutons ; l'annotation courante est annoncée ; « Tout voir » enlève les mises en avant.",
+    "note": "Comportement attendu : annotations écrites dans le HTML (lisibles sans JS) ; IntersectionObserver sur ordinateur, sans bloquer le défilement.",
+    "issue": 47
+  },
+  {
+    "slug": "treemap-drill",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Carte proportionnelle navigable",
+    "terms": [
+      "zoomable treemap",
+      "drill-down treemap",
+      "hierarchical treemap"
+    ],
+    "question": "Qu'est-ce qui pèse le plus, et à l'intérieur de quoi ?",
+    "twist": "On entre dans une case pour voir ce qu'elle contient, avec un fil d'Ariane pour remonter ; sur téléphone, elle devient une liste à barres.",
+    "what": "Des rectangles proportionnels à leur poids (dépenses, stockage, temps). Un clic sur un rectangle le fait remplir le cadre et montre ses sous-parties ; un fil d'Ariane permet de remonter.",
+    "use": "Données hiérarchiques à 2 ou 3 niveaux : budget, disque, portefeuille, temps passé.",
+    "avoid": "Plus de 3 niveaux, comparaisons fines entre rectangles proches.",
+    "phone": "Liste triée avec barres proportionnelles ; toucher une ligne descend d'un niveau.",
+    "reduced": "Changement de niveau sans zoom animé.",
+    "keyboard": "Les rectangles sont des boutons dans l'ordre de taille ; Entrée descend, Retour arrière remonte ; le fil d'Ariane est une nav.",
+    "note": "Comportement attendu : algorithme « squarified » maison, sans bibliothèque ; libellés seulement s'ils tiennent, sinon au survol ; même données que la liste mobile.",
+    "issue": 48
+  },
+  {
+    "slug": "semantic-zoom-timeline",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Frise à zoom sémantique",
+    "terms": [
+      "semantic zoom timeline",
+      "zoomable timeline",
+      "multi-scale timeline"
+    ],
+    "question": "Que s'est-il passé, à l'échelle des années comme à celle des jours ?",
+    "twist": "En zoomant, la frise ne grossit pas seulement : elle change de niveau de détail (années, puis mois, puis événements).",
+    "what": "Une frise horizontale qui regroupe les événements par année quand on est loin, puis par mois, puis les montre un par un en se rapprochant. Les groupes affichent leur nombre d'événements.",
+    "use": "Historique d'un projet, d'un dossier, d'un compte, d'une personne.",
+    "avoid": "Moins de 30 événements (une liste suffit).",
+    "phone": "Frise verticale, pincer ou boutons + / − ; un toucher sur un groupe zoome dessus.",
+    "reduced": "Changement de niveau sans zoom animé.",
+    "keyboard": "+ et − zooment, flèches déplacent, Entrée ouvre un groupe ; le niveau courant est annoncé.",
+    "note": "Comportement attendu : niveaux calculés depuis la densité ; lien direct vers une date (URL) ; liste textuelle équivalente.",
+    "issue": 49
+  },
+  {
+    "slug": "version-diff",
+    "family": "Comprendre une donnée",
+    "status": "idea",
+    "name": "Comparateur de versions",
+    "terms": [
+      "diff view",
+      "side-by-side diff",
+      "change comparison"
+    ],
+    "question": "Qu'est-ce qui a changé entre les deux versions ?",
+    "twist": "Pas seulement du code : textes, paramètres ou contrats, avec un résumé en tête (« 3 ajouts, 1 suppression ») et une navigation de changement en changement.",
+    "what": "Deux versions côte à côte (ordinateur) ou fusionnées (téléphone), ajouts et suppressions marqués par un fond et un signe, avec le résumé des changements en tête et des boutons « changement suivant / précédent ».",
+    "use": "Historique d'un document, comparaison de paramètres, relecture de contrat ou de prix.",
+    "avoid": "Couleur seule pour marquer un changement.",
+    "phone": "Vue fusionnée unique, changements dépliables, navigation par boutons en bas.",
+    "reduced": "Défilement vers le changement sans glissement doux.",
+    "keyboard": "N et P passent au changement suivant et précédent ; chaque changement est annoncé (« ajouté : … »).",
+    "note": "Comportement attendu : diff par mots pour le texte, par lignes pour les paramètres ; signes + et − en plus des couleurs ; contenu inséré en textContent.",
+    "issue": 50
+  },
+  {
+    "slug": "data-freshness",
+    "family": "Informer d'un état",
+    "status": "idea",
+    "name": "Badge de fraîcheur des données",
+    "terms": [
+      "data freshness indicator",
+      "last updated badge",
+      "stale data warning"
+    ],
+    "question": "Est-ce que je peux me fier à ce chiffre en ce moment ?",
+    "twist": "Un tableau de bord ne ment plus en silence : le badge dit l'âge des données et change d'état quand elles deviennent périmées.",
+    "what": "Un petit libellé « Mis à jour il y a 3 min » à côté d'un titre de tableau de bord ou de graphique, qui passe en état « à vérifier » au-delà d'un seuil et propose « Actualiser ».",
+    "use": "Tableaux de bord, données synchronisées, applications hors ligne.",
+    "avoid": "Horodatage brut ; badge qui clignote.",
+    "phone": "Même badge, action « Actualiser » dans le menu de l'écran si la place manque.",
+    "reduced": "Aucun clignotement ; changement d'état sans animation.",
+    "keyboard": "Texte lisible par le lecteur d'écran ; changement d'état annoncé une fois (aria-live poli) ; date exacte au survol et au focus.",
+    "note": "Comportement attendu : Intl.RelativeTimeFormat en français ; trois états (frais, à vérifier, périmé) écrits en mots ; seuils réglables par graphique.",
+    "issue": 51
+  },
+  {
+    "slug": "reading-map",
+    "family": "Se repérer et naviguer",
+    "status": "idea",
+    "name": "Sommaire qui suit la lecture",
+    "terms": [
+      "scrollspy table of contents",
+      "reading progress outline",
+      "toc with section progress"
+    ],
+    "question": "Où suis-je dans ce long document, et que reste-t-il ?",
+    "twist": "Chaque entrée du sommaire montre sa propre progression de lecture et son temps estimé, pas seulement la section active.",
+    "what": "Un sommaire collant à côté d'un long texte. La section en cours est mise en avant, chaque entrée a une fine barre de progression et le temps de lecture restant.",
+    "use": "Documentation, articles longs, rapports, CGU, fiches de la suite.",
+    "avoid": "Plus de 12 entrées de premier niveau ; sommaire qui cache le texte sur petit écran.",
+    "phone": "Bouton « Sommaire » en bas qui ouvre une feuille ; la progression générale reste visible dans la barre.",
+    "reduced": "Pas de défilement doux vers la section.",
+    "keyboard": "Sommaire en nav avec aria-current sur la section active ; liens d'ancre standards.",
+    "note": "Comportement attendu : construit depuis les h2 et h3 de la page ; IntersectionObserver ; temps de lecture calculé sur 230 mots par minute.",
+    "issue": 52
   }
 ];

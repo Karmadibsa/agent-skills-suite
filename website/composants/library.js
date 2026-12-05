@@ -4,10 +4,7 @@
   const LOT_KEY = 'ass-component-lot';
 
   const $ = (id) => document.getElementById(id);
-  const list = $('list');
-  const q = $('q');
-  const readyOnly = $('ready-only');
-  const familiesEl = $('families');
+  const view = $('view');
   const announce = $('announce');
 
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -36,6 +33,8 @@
     const others = c.terms.slice(1);
     return [
       `${indent}Nom de référence : ${c.terms[0]}${others.length ? ` (aussi appelé : ${others.join(', ')})` : ''}.`,
+      c.question ? `${indent}Question à laquelle il répond : « ${c.question} »` : '',
+      c.twist ? `${indent}Ce qu'il a de différent : ${c.twist}` : '',
       `${indent}Comportement attendu : ${c.what}`,
       `${indent}À utiliser pour : ${c.use}`,
       `${indent}À éviter : ${c.avoid}`,
@@ -212,95 +211,169 @@
     return s;
   }
 
-  // ---------- Fiche ----------
-  function entry(c) {
+  // ---------- Intentions (familles) ----------
+  const INTENTS = [
+    ['Comprendre une donnée', 'Graphiques et chiffres qui répondent à une question : où j\'en suis, est-ce bien, qu\'est-ce qui a changé.'],
+    ['Se repérer et naviguer', 'Savoir où l\'on est, aller ailleurs, retrouver quelque chose.'],
+    ['Saisir et agir', 'Choisir, filtrer, trier, valider, d\'un geste ou d\'un clic.'],
+    ["Informer d'un état", 'Dire ce qui se passe : hors ligne, enregistré, annulable, à jour ou non.'],
+    ['Donner du caractère', 'Des effets qui servent un contenu réel, sans faire « généré ».'],
+    ['Écrans complets', 'Des mises en page entières, prêtes à adapter.'],
+  ];
+  const intentOf = (name) => INTENTS.findIndex(([n]) => n === name);
+  const slugOf = (name) => norm(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const byIntent = INTENTS.map(([n]) => CATALOG.filter((c) => c.family === n)
+    .sort((a, b) => (a.status === 'ready' ? 0 : 1) - (b.status === 'ready' ? 0 : 1)));
+
+  // ---------- Carte de l'index ----------
+  function card(c) {
     const ready = c.status === 'ready';
-    const art = el('article', { class: 'entry', id: c.slug, 'aria-labelledby': `${c.slug}-title` });
-    const terms = el('p', { class: 'entry-terms' }, el('b', { text: c.terms[0] }), c.terms.length > 1 ? ` · ${c.terms.slice(1).join(' · ')}` : '');
+    const a = el('a', { class: `card${ready ? '' : ' card-idea'}`, href: `#${c.slug}` });
+    const visual = el('div', { class: 'card-visual', 'aria-hidden': 'true' });
+    if (ready) visual.append(el('img', { src: `${c.slug}/preview.jpg`, alt: '', loading: 'lazy', decoding: 'async', width: '640', height: '400' }));
+    else visual.append(el('p', { class: 'card-question', text: c.question ? `« ${c.question} »` : c.terms[0] }));
+    a.append(visual,
+      el('div', { class: 'card-body' },
+        el('h3', { class: 'card-title', text: c.name }),
+        el('p', { class: 'card-meta' },
+          el('span', { class: `badge${ready ? ' badge-ready' : ''}`, text: ready ? 'Démo' : 'À venir' }),
+          el('span', { text: c.terms[0] }))));
+    return a;
+  }
+
+  // ---------- Index ----------
+  const indexView = el('div', { class: 'lib-index' });
+  const sections = INTENTS.map(([name, desc], i) => {
+    const grid = el('div', { class: 'card-grid' });
+    const cards = byIntent[i].map((c) => { const k = card(c); k.dataset.slug = c.slug; grid.append(k); return k; });
+    const count = el('span', { class: 'sec-count' });
+    const sec = el('section', { class: 'lib-sec', id: `famille-${slugOf(name)}`, 'aria-labelledby': `h-${slugOf(name)}` },
+      el('header', { class: 'sec-head' },
+        el('h2', { id: `h-${slugOf(name)}` }, document.createTextNode(name + ' '), count),
+        el('p', { text: desc })),
+      grid);
+    return { sec, cards, count, i };
+  });
+  const empty = el('p', { class: 'empty', hidden: '', text: 'Aucun composant ne correspond. Essayez le nom anglais, par exemple « parallax » ou « tabs ».' });
+
+  // Barre d'outils : recherche, intentions, démo seulement
+  const q = el('input', { type: 'search', id: 'q', placeholder: 'Rechercher : courbe, onglets, swipe…', autocomplete: 'off' });
+  const readyOnly = el('input', { type: 'checkbox', id: 'ready-only' });
+  const jump = el('nav', { class: 'lib-jump', 'aria-label': 'Intentions' },
+    ...INTENTS.map(([n], i) => el('a', { href: `#famille-${slugOf(n)}` }, document.createTextNode(n + ' '), el('span', { text: String(byIntent[i].length) }))));
+  const countEl = el('p', { class: 'lib-count', 'aria-live': 'polite' });
+  indexView.append(
+    el('div', { class: 'lib-tools' },
+      el('label', { class: 'lib-search' }, el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
+      el('label', { class: 'lib-check' }, readyOnly, document.createTextNode(' Avec démo seulement'))),
+    jump, countEl, ...sections.map((s) => s.sec), empty);
+
+  function filter() {
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const s of sections) {
+      let n = 0;
+      s.cards.forEach((k) => {
+        const c = CATALOG.find((x) => x.slug === k.dataset.slug);
+        const hay = norm([c.name, c.family, c.what, c.question || '', ...c.terms].join(' '));
+        const ok = (!readyOnly.checked || c.status === 'ready') && words.every((w) => hay.includes(w));
+        k.hidden = !ok; if (ok) n++;
+      });
+      s.sec.hidden = n === 0;
+      s.count.textContent = String(n);
+      shown += n;
+    }
+    empty.hidden = shown > 0;
+    const ready = CATALOG.filter((c) => c.status === 'ready').length;
+    countEl.textContent = shown === CATALOG.length
+      ? `${CATALOG.length} composants, dont ${ready} avec démo. Les autres sont décrits et suivis, prêts à être construits.`
+      : `${shown} sur ${CATALOG.length} composants`;
+  }
+  q.addEventListener('input', filter);
+  readyOnly.addEventListener('change', filter);
+
+  // ---------- Détail ----------
+  function detail(c) {
+    const ready = c.status === 'ready';
+    const i = intentOf(c.family);
+    const sib = byIntent[i];
+    const k = sib.indexOf(c);
+    const prev = sib[k - 1], next = sib[k + 1];
+    const art = el('article', { class: 'detail', 'aria-labelledby': 'd-title' });
     art.append(
-      el('div', { class: 'entry-head' },
-        el('h2', { id: `${c.slug}-title`, text: c.name }),
-        el('span', { class: `badge${ready ? ' badge-ready' : ''}`, text: ready ? 'Démo prête' : 'Idée, sans démo' }),
-        el('span', { class: 'entry-family', text: c.family })),
-      terms,
-      el('p', { class: 'entry-what', text: c.what }),
+      el('nav', { class: 'crumbs', 'aria-label': "Fil d'Ariane" },
+        el('a', { href: '#', text: 'Tous les composants' }), el('span', { 'aria-hidden': 'true', text: ' / ' }),
+        el('a', { href: `#famille-${slugOf(c.family)}`, text: c.family })),
+      el('header', { class: 'detail-head' },
+        el('h1', { id: 'd-title', tabindex: '-1', text: c.name }),
+        el('p', { class: 'entry-terms' }, el('b', { text: c.terms[0] }), c.terms.length > 1 ? ` · ${c.terms.slice(1).join(' · ')}` : ''),
+        el('span', { class: `badge${ready ? ' badge-ready' : ''}`, text: ready ? 'Démo testée' : 'À venir : fiche et prompt prêts' })),
     );
+    if (c.question || c.twist) {
+      art.append(el('div', { class: 'pitch' },
+        c.question ? el('p', { class: 'pitch-q' }, el('span', { text: 'Répond à ' }), el('strong', { text: `« ${c.question} »` })) : null,
+        c.twist ? el('p', { class: 'pitch-t' }, el('span', { text: 'Ce qu\'il a de différent ' }), document.createTextNode(c.twist)) : null));
+    }
     if (ready) art.append(stage(c));
 
+    // Ordinateur et téléphone côte à côte : même information, deux dispositions
+    art.append(el('div', { class: 'devices' },
+      el('section', {}, el('h2', { text: 'Sur ordinateur' }), el('p', { text: c.what })),
+      el('section', {}, el('h2', { text: 'Sur téléphone' }), el('p', { text: c.phone }))));
     const facts = el('dl', { class: 'facts' });
-    for (const [k, v] of [['À utiliser pour', c.use], ['À éviter', c.avoid], ['Sur téléphone', c.phone], ['Mouvement réduit', c.reduced], ['Clavier', c.keyboard]]) {
-      facts.append(el('div', {}, el('dt', { text: k }), el('dd', { text: v })));
+    for (const [t, v] of [['À utiliser pour', c.use], ['À éviter', c.avoid], ['Clavier et lecteur d\'écran', c.keyboard], ['Mouvement réduit', c.reduced]]) {
+      facts.append(el('div', {}, el('dt', { text: t }), el('dd', { text: v })));
     }
     art.append(facts);
-    // Idée pas encore construite : comportement attendu et issue de suivi
-    if (!ready && c.note) art.append(el('p', { class: 'code-note', text: c.note }));
-    if (!ready && c.issue) art.append(el('p', { class: 'code-note' }, el('a', { href: `https://github.com/Karmadibsa/agent-skills-suite/issues/${c.issue}`, text: `Suivi : issue n° ${c.issue}` })));
+    if (!ready && c.note) art.append(el('p', { class: 'idea-note', text: c.note }));
 
     const actions = el('div', { class: 'entry-actions' },
       el('button', { type: 'button', class: 'btn btn-primary', text: 'Copier le prompt', onclick: (e) => copy(promptFor(c), e.currentTarget, 'Prompt copié') }),
-      el('button', { type: 'button', class: 'btn btn-ghost btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', text: 'Ajouter au lot', onclick: () => toggleLot(c.slug) }),
-    );
+      el('button', { type: 'button', class: 'btn btn-ghost btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', text: 'Ajouter au lot', onclick: () => toggleLot(c.slug) }));
+    if (!ready && c.issue) actions.append(el('a', { class: 'btn btn-ghost', href: `https://github.com/Karmadibsa/agent-skills-suite/issues/${c.issue}`, text: `Suivi : issue n° ${c.issue}` }));
     art.append(actions);
-
     if (ready && c.code) {
-      const panelId = `${c.slug}-code`;
-      const panel = codePanel(c, panelId);
+      const panel = codePanel(c, `${c.slug}-code`);
       const toggle = el('button', {
-        type: 'button', class: 'btn btn-ghost', 'aria-expanded': 'false', 'aria-controls': panelId, text: 'Voir le code',
+        type: 'button', class: 'btn btn-ghost', 'aria-expanded': 'false', 'aria-controls': `${c.slug}-code`, text: 'Voir le code',
         onclick: () => {
           const open = panel.hidden;
-          panel.hidden = !open;
-          toggle.setAttribute('aria-expanded', open);
+          panel.hidden = !open; toggle.setAttribute('aria-expanded', open);
           toggle.textContent = open ? 'Masquer le code' : 'Voir le code';
           if (open) panel.load();
         },
       });
-      actions.insertBefore(toggle, actions.lastChild);
+      actions.insertBefore(toggle, actions.children[1]);
       art.append(panel);
     }
+    art.append(el('nav', { class: 'pager', 'aria-label': `Autres composants : ${c.family}` },
+      prev ? el('a', { href: `#${prev.slug}`, class: 'pager-prev' }, el('span', { text: 'Précédent' }), el('strong', { text: prev.name })) : el('span'),
+      next ? el('a', { href: `#${next.slug}`, class: 'pager-next' }, el('span', { text: 'Suivant' }), el('strong', { text: next.name })) : el('span')));
     return art;
   }
 
-  // ---------- Filtres ----------
-  const families = ['Toutes', ...new Set(CATALOG.map((c) => c.family))];
-  let family = 'Toutes';
-  families.forEach((f) => familiesEl.append(el('button', {
-    type: 'button', 'aria-pressed': f === family, text: f,
-    onclick: (e) => {
-      family = f;
-      familiesEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === e.currentTarget));
-      render();
-    },
-  })));
-
-  // Les fiches sont construites une fois puis montrées ou cachées : les démos déjà chargées restent en place.
-  const nodes = new Map(CATALOG.map((c) => [c.slug, entry(c)]));
-  // Les fiches prêtes d'abord, puis les idées, dans l'ordre du catalogue
-  const ordered = [...CATALOG].sort((a, b) => (a.status === 'ready' ? 0 : 1) - (b.status === 'ready' ? 0 : 1));
-  list.append(...ordered.map((c) => nodes.get(c.slug)));
-  const empty = el('p', { class: 'empty', hidden: '', text: 'Aucun composant ne correspond. Essayez le nom anglais, par exemple « parallax » ou « tabs ».' });
-  list.append(empty);
-
-  function render() {
-    const words = norm(q.value).split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const c of ordered) {
-      const hay = norm([c.name, c.family, c.what, ...c.terms].join(' '));
-      const ok = (family === 'Toutes' || c.family === family)
-        && (!readyOnly.checked || c.status === 'ready')
-        && words.every((w) => hay.includes(w));
-      nodes.get(c.slug).hidden = !ok;
-      if (ok) shown++;
+  // ---------- Routage par l'ancre ----------
+  const head = document.querySelector('.lib-head');
+  let lastIndexScroll = 0;
+  function route() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const c = CATALOG.find((x) => x.slug === id);
+    if (c) {
+      if (view.firstChild === indexView) lastIndexScroll = scrollY;
+      head.hidden = true;
+      view.replaceChildren(detail(c));
+      document.title = `${c.name} — Bibliothèque de composants`;
+      scrollTo(0, 0);
+      $('d-title').focus({ preventScroll: true });
+    } else {
+      head.hidden = false;
+      document.title = 'Bibliothèque de composants — Agent Skills Suite';
+      if (view.firstChild !== indexView) { view.replaceChildren(indexView); scrollTo(0, id ? 0 : lastIndexScroll); }
+      if (id) document.getElementById(id)?.scrollIntoView();
     }
-    empty.hidden = shown > 0;
-    const ready = CATALOG.filter((c) => c.status === 'ready').length;
-    $('count').textContent = shown === CATALOG.length
-      ? `${CATALOG.length} composants, dont ${ready} avec démo`
-      : `${shown} sur ${CATALOG.length} composants`;
+    saveLot();
   }
-  q.addEventListener('input', render);
-  readyOnly.addEventListener('change', render);
-
-  render();
-  saveLot();
+  addEventListener('hashchange', route);
+  filter();
+  route();
 })();

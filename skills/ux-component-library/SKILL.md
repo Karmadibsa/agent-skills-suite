@@ -114,7 +114,7 @@ La bibliothèque publique de la suite se trouve sur le site, page `/composants/`
 1. Les captures arrivent dans `inbox/` à la racine du dépôt (dossier ignoré par Git : on n'y publie jamais les images d'un autre site). Traiter **une capture à la fois**, dans l'ordre demandé ; pour un lot, finir et vérifier chaque composant avant le suivant.
 2. Vérifier dans `catalog.js` que le composant n'existe pas déjà, y compris sous un autre nom. S'il existe comme idée, le faire passer en « prêt » au lieu d'en créer un second.
 3. Faire les étapes du mode B, puis livrer au format de la fiche `02` : dossier `website/composants/<slug>/` avec `demo.html` (élément `[data-snippet]`), CSS et JS séparés, et l'entrée dans `catalog.js`.
-4. Lancer `python scripts/check_components.py`, puis vérifier dans un navigateur, sur ordinateur et à 375 px de large, avec le serveur local (`start.bat`).
+4. Générer l'aperçu de l'index (`node scripts/component_previews.mjs <slug>`, fichier `preview.jpg`), lancer `python scripts/check_components.py`, puis vérifier dans un navigateur, sur ordinateur et à 375 px de large, avec le serveur local (`start.bat`).
 5. Mettre `status: "ready"` seulement quand toute la matrice est passée. Sinon, laisser `"idea"` et lister ce qui manque.
 6. Dire à l'utilisateur quelle capture de `inbox/` a été traitée ; ne pas la supprimer sans son accord.
 

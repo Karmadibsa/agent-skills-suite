@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ### Ajouté
 
+- Bibliothèque de composants refaite : index rangé par intention (comprendre une donnée, se repérer, agir, état, caractère, écrans), cartes avec aperçu ou question à laquelle le composant répond, page détaillée par composant avec versions ordinateur et téléphone côte à côte ; 16 composants innovants ajoutés en idée (issues n° 37 à 52) ; critères d'un très bon composant sourcés (Cleveland et McGill, Borkin et al., Shneiderman, loi de Jakob, WCAG 1.4.10) dans `ux-component-library` fiche 02 ; script `scripts/component_previews.mjs`.
 - `ux-ui-design` 3.2.0 : audit du code d'interface (issue n° 3). Fiche 17 (méthode « système de design d'abord », détecteur puis jugement puis contre-vérification, plans de correction exécutables par un autre agent avec drapeaux DÉCISION et TOUCHE-DS, contrôles manuels) et détecteur sans dépendance `scripts/code_check.mjs` (26 contrôles K1–K26 sur CSS, HTML, JSX, Vue, Svelte). Méthode et règles adaptées d'UNSLOP par Oleg.Design (CC BY 4.0), reformulées ; code écrit pour la suite. Scénarios AS-7 et AS-8.
 - Bibliothèque de composants : anneaux de progression, interface de conversation, barres, courbe, diagramme de Sankey ; 23 composants et graphiques à venir listés dans le catalogue, chacun suivi par une issue GitHub.
 - Skill `decision-reporting` : documents pour un décideur (note d'une page, mémo de décision, rapport d'avancement, version direction d'un audit), gabarit A4 imprimable et recette.

@@ -8,6 +8,21 @@ Un effet entre dans la bibliothèque s'il répond oui aux trois questions :
 2. **Il reste lisible** : le texte et les actions restent accessibles pendant et après l'effet.
 3. **Il tient partout** : il a une version au doigt et une version en mouvement réduit qui gardent l'information.
 
+Pour viser un **très bon** composant (ce que la bibliothèque cherche, au-delà du minimum), quatre questions de plus. Elles partent de l'avis du propriétaire de la suite, confronté à la recherche ; le niveau de preuve est donné pour chacune.
+
+4. **Il porte une information.** Il répond à une question précise du lecteur (« où j'en suis ? », « c'est bien ou mal ? », « qu'est-ce qui a changé ? », « d'où vient ce total ? »), écrite dans le champ `question` de la fiche, et il dit sa réponse en mots, pas seulement en forme ou en couleur. Pour une donnée chiffrée, il code les valeurs avec ce que l'œil compare le plus exactement : position sur une échelle commune, puis longueur, bien avant l'angle, l'aire ou la teinte [N2, Cleveland et McGill 1984]. Un titre qui énonce la conclusion et une annotation qui la répète font mieux retenir le message [N2, Borkin et al. 2015]. Nuance : un composant de navigation ou d'état porte aussi une information (où je suis, ce qui se passe) ; la règle ne réserve pas la bibliothèque aux graphiques.
+5. **Même information sur téléphone et sur ordinateur.** Rien n'est retiré au téléphone ; seule la disposition change (empilé au lieu de côte à côte, feuille au lieu d'infobulle, toucher au lieu de survoler). La fiche décrit les deux versions. Appuis : contenu identique quel que soit l'appareil [N3, web.dev « Multi-device content » ; Google indexe d'abord la version mobile], et contenu lisible sans défilement horizontal à 320 px de large [N1, WCAG 2.2, critère 1.4.10]. Nuance : « proches » veut dire même contenu et même logique, pas même interaction (le survol n'existe pas au doigt).
+6. **Un pas de côté dans ce qu'il fait comprendre, pas dans la façon de s'en servir.** Le composant peut avoir été vu ailleurs, mais il apporte une lecture moins courante : comparaison intégrée, projection, décomposition sur place, contexte d'un groupe. Ce pas de côté s'écrit en une phrase dans le champ `twist`. Limite : les gens attendent que ce qu'ils utilisent fonctionne comme ailleurs, et une manipulation inventée coûte en général plus qu'elle ne rapporte [N3, loi de Jakob, Nielsen Norman Group]. Donc conventions gardées (bouton, curseur, feuille, liste), originalité dans le contenu. Ce critère reste un choix éditorial de la suite [N5].
+7. **L'essentiel se lit d'un coup d'œil, le détail à la demande.** Vue d'ensemble d'abord, puis zoom et filtre, puis détails sur demande [N2, Shneiderman 1996, « Visual Information Seeking Mantra »] : aucune interaction n'est nécessaire pour la réponse principale, l'interaction approfondit. Recette : test des cinq secondes (montrer le composant cinq secondes, demander ce qu'on a retenu). Ce délai est une méthode de test usuelle, pas un seuil scientifique [N5].
+
+Sources de ces critères :
+- Cleveland, W. S., et McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. *Journal of the American Statistical Association*, 79(387), 531–554. Classement repris et discuté depuis (Heer et Bostock, 2010) : les écarts sont parfois faibles ; il guide un choix, il ne l'impose pas.
+- Borkin, M. A., et al. (2015). Beyond memorability: Visualization recognition and recall. *IEEE Transactions on Visualization and Computer Graphics*, 22(1). https://vcg.seas.harvard.edu/publications/20150101-beyond-memorability-visualization-recognition-and-recall
+- Shneiderman, B. (1996). The eyes have it: A task by data type taxonomy for information visualizations. *IEEE Symposium on Visual Languages*.
+- Nielsen, J. Jakob's Law of Internet User Experience. Nielsen Norman Group. https://www.nngroup.com/videos/jakobs-law-internet-ux/
+- web.dev, « Multi-device content ». https://web.dev/articles/multi-device-content
+- W3C, WCAG 2.2, critère 1.4.10 « Redistribution » (Reflow).
+
 Refusés par défaut, sauf justification écrite : halos et dégradés « aurore » en fond, lueurs sur tous les éléments, verre dépoli partout, curseur personnalisé, défilement détourné (scroll-jacking), grilles de cartes identiques avec une icône dans un carré, texte qui s'écrit tout seul sur un paragraphe entier. Voir aussi la section anti-slop de `ux-ui-design` et la « signature propre » de `ux-art-direction`.
 
 ## 2. Une fiche dans `catalog.js`
@@ -17,10 +32,12 @@ Refusés par défaut, sauf justification écrite : halos et dégradés « aurore
 | Champ | Contenu |
 | --- | --- |
 | `slug` | Identifiant en minuscules et tirets, nom du dossier |
-| `family` | Pointeur, Défilement, Texte et chiffres, Transitions, Pensés pour le doigt, Ambiance (en créer une seulement si aucune ne convient) |
+| `family` | L'intention, ce que le composant fait pour la personne : Comprendre une donnée, Se repérer et naviguer, Saisir et agir, Informer d'un état, Donner du caractère, Écrans complets (en créer une seulement si aucune ne convient) |
 | `status` | `idea` (fiche et prompt seulement) ou `ready` (démo testée) |
 | `name` | Nom français descriptif, sans marque |
 | `terms` | Nom de référence anglais en premier, puis les autres noms |
+| `question` | La question du lecteur à laquelle il répond (« d'où vient ce total ? »), critère 4 |
+| `twist` | Son pas de côté en une phrase, critère 6 |
 | `what` | Comportement : déclencheur, ce qui change, loi de variation, valeurs de départ |
 | `use` / `avoid` | Quand l'utiliser, quand l'éviter |
 | `phone` | Comportement au doigt et sur petit écran |

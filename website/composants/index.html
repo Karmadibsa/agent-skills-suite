@@ -41,21 +41,16 @@
   <main id="contenu" class="shell lib">
     <header class="lib-head">
       <h1>Bibliothèque de composants</h1>
-      <p class="lib-lead">Des effets d'interface qui donnent du caractère sans faire « généré par IA ». Chaque composant a son vrai nom, une démo testée à la souris, au doigt et au clavier, et un prompt prêt à donner à votre assistant.</p>
+      <p class="lib-lead">Des composants qui font comprendre quelque chose, rangés par ce qu'ils font pour la personne. Chacun a son vrai nom, une version ordinateur et une version téléphone, une démo testée à la souris, au doigt et au clavier, et un prompt prêt à donner à votre assistant.</p>
+      <ol class="lib-criteria" aria-label="Ce qu'on attend d'un composant">
+        <li><strong>Il porte une information</strong> Il répond à une question précise du lecteur, et le dit en mots.</li>
+        <li><strong>Téléphone et ordinateur</strong> La même information sur les deux, seule la disposition change.</li>
+        <li><strong>Un pas de côté</strong> Dans ce qu'il fait comprendre, pas dans la façon de s'en servir.</li>
+        <li><strong>D'un coup d'œil</strong> L'essentiel se lit sans rien toucher, le détail vient à la demande.</li>
+      </ol>
     </header>
 
-    <div class="lib-tools">
-      <label class="lib-search">
-        <span class="visually-hidden">Rechercher un composant</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g></svg>
-        <input type="search" id="q" placeholder="Rechercher : parallax, dock, onglets…" autocomplete="off">
-      </label>
-      <div class="lib-chips" role="group" aria-label="Famille" id="families"></div>
-      <label class="lib-check"><input type="checkbox" id="ready-only"> Avec démo seulement</label>
-    </div>
-
-    <p class="lib-count" id="count" aria-live="polite"></p>
-    <div id="list"></div>
+    <div id="view"></div>
   </main>
 
   <footer class="footer">
