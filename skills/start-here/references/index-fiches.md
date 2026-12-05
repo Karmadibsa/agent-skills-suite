@@ -4,6 +4,19 @@
 
 Utilisation : repérer la ligne qui correspond à la tâche, charger le SKILL.md du skill indiqué, puis seulement la fiche citée. Les chemins sont relatifs au dossier où les skills sont installés. Si le skill n'est pas installé, le signaler à l'utilisateur.
 
+## academic-writing
+
+Accompagnement d'un écrit académique (mémoire, rapport de recherche, dossier de projet, livrable noté d'école ou d'université) — matrice des consignes et de la grille d'évaluation, problématique et plan, revue de littérature avec références toutes vérifiées (…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `academic-writing/references/01-cadrage-consignes-plan.md` | Matrice « exigence → section » tirée des consignes et de la grille, types d'écrits, problématique, question de recherche, plan, rétroplanning jusqu'au dépôt | Toujours, au démarrage d'un écrit ou à la reprise d'un brouillon |
+| `academic-writing/references/02-recherche-litterature-sources.md` | Où chercher (Google Scholar, HAL, Cairn, Persée, OpenEdition, theses.fr, bases de l'école), équation de recherche, évaluer une source, vérifier chaque référence (DOI, ISBN, URL),… | Avant d'écrire l'état de l'art, et à chaque nouvelle source citée |
+| `academic-writing/references/03-citations-bibliographie-apa7.md` | APA 7 en français (citations dans le texte, bibliographie par type de document), citation directe ou paraphrase, autres normes à la demande, outils de gestion | À chaque citation, et à la relecture de la bibliographie |
+| `academic-writing/references/04-gabarit-word-verification.md` | Gabarit Word ou équivalent (styles, sommaire, pagination par sections, légendes et renvois, annexes, export PDF) et script de vérification `assets/verifier_livrable.py` | À la mise en forme, et avant chaque envoi au tuteur ou dépôt |
+| `academic-writing/references/05-retours-versions-groupe.md` | Tableau de suivi des retours du tuteur, versions datées, travail de groupe (répartition, traçabilité des contributions), préparation de la défense individuelle et de la soutenance | Dès qu'un retour arrive, qu'une version part, ou que l'écrit est collectif |
+| `academic-writing/references/06-integrite-ia-chiffres.md` | Plagiat et auto-plagiat, détecteurs de similarité et leurs limites, reformulation honnête, déclaration d'usage de l'IA, statut observé / simulé / supposé de chaque chiffre | Toujours avant un dépôt ; dès qu'un chiffre, un extrait réutilisé ou une aide de l'IA entre dans le texte |
+
 ## api-data-architecture
 
 Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQLite/PostgreSQL), migrations sans perte, transactions ACID et accès concurrents, contrats d'API REST/JSON (OpenAPI 3.1, RFC 9457) et conformité RGPD Privacy-by-Design. À activer dès qu…
@@ -28,6 +41,18 @@ Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation
 | `clean-code-security/references/03-hygiene-git-nettoyage-scripts-locaux.md` | Propreté du dépôt (absence de fichiers *_old, *_backup, *_v2 ou de code commenté), configuration strict du .gitignore, commits atomiques (Conventional Commits), versionnement SemV… | Création de dépôt, fin de lot ou phase de nettoyage |
 | `clean-code-security/references/04-solid-mesure.md` | Les cinq principes SOLID (responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances) expliqués avec exemples avant/après,… | Conception ou revue d'un module métier, d'une interface ou d'une hiérarchie de classes ; avant d'ajouter une abstraction |
 | `clean-code-security/references/05-agent-ia-en-production.md` | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes du public marqués non fiables, validation humaine des actions irrévers… | Dès qu'un assistant IA reçoit un accès à une application en production |
+
+## decision-reporting
+
+Rédaction de documents pour un décideur (COMEX, direction, jury décideur, client) où la décision se trouve en 30 secondes — conclusion d'abord (pyramide de Minto, SCQA), titres qui affirment, un message par paragraphe. Modèles prêts à l'emploi (note de synthè…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `decision-reporting/references/00-structure-pyramide-scqa.md` | Conclusion d'abord, principe de la pyramide (Minto), SCQA, titres qui affirment, un message par paragraphe, fiche lecteur, test des 30 secondes | Toujours, avant d'écrire la première ligne |
+| `decision-reporting/references/01-formats-modeles.md` | Modèles prêts à remplir : note de synthèse d'une page, mémo de décision (options, coûts, risques, décision demandée, critère d'arrêt), rapport d'avancement vert / orange / rouge,… | Dès que le format du document est connu |
+| `decision-reporting/references/02-chiffres-preuves-graphiques.md` | Statut observé / simulé / supposé, fourchettes plutôt que valeurs uniques, probabilités en mots calibrés, une seule source pour les nombres, graphiques de décision (renvoi à `ux-d… | Dès qu'un chiffre, un coût ou un graphique entre dans le document |
+| `decision-reporting/references/03-langage-anti-slop.md` | Liste noire de jargon par public, phrases courtes, verbes d'action, remplissage à supprimer (superlatifs creux, puces sans hiérarchie, conclusions molles), réécritures avant / apr… | Pendant la rédaction et à chaque relecture |
+| `decision-reporting/references/04-sorties-recette.md` | Sorties HTML A4, Word et PDF, cohérence avec la présentation (`presentation-html`), recette complète avec statuts, script Playwright de vérification d'impression | Avant de livrer |
 
 ## full-project-audit
 
@@ -119,6 +144,18 @@ Référentiel d'assurance qualité logicielle (Pyramide des tests, tests E2E Pla
 Référentiel de mise en version (SemVer 2.0.0), de builds reproductibles, de publication de releases et de déploiement à 0 €/mois (Netlify, Vercel, Cloudflare Pages, GitHub Pages, GitHub Actions) avec plan de rollback. À activer lors de la préparation d'une ve…
 
 Pas de fiche listée dans la table de routage : lire le SKILL.md.
+
+## synthetic-data
+
+Règles et recettes pour créer des fausses données cohérentes, sans aucune vraie personne — démos, captures d'écran, tests, formation, présentations et jeux d'évaluation d'une IA. Distributions plausibles (montants log-normaux, saisonnalité, calendrier françai…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `synthetic-data/references/01-principes-coherence-reproductibilite.md` | Plausibilité (lois log-normale, Poisson, Zipf, saisonnalité, jours de semaine, heures ouvrées, calendrier français), cohérence interne (invariants), graine et reproductibilité, vo… | Toujours, avant de générer la première ligne |
+| `synthetic-data/references/02-identite-vie-privee.md` | Aucune vraie personne, pseudonymiser n'est pas anonymiser (RGPD considérant 26, avis 05/2014), réidentification, valeurs de test publiées ou volontairement invalides (IBAN, cartes… | Toujours ; obligatoire dès qu'on part de données réelles ou qu'on génère des identités |
+| `synthetic-data/references/03-outils-validation.md` | Faker `fr_FR`, Mimesis, génération maison sans dépendance, synthèse depuis des données réelles (SDV) et ses risques, JSON Schema, tests d'invariants et tests par propriétés | Au choix de l'outil, puis avant de livrer le jeu |
+| `synthetic-data/references/04-recettes-domaines.md` | Recettes complètes : foyers et budget, commerce (clients, commandes, lignes, retours, stocks), ventes de magasin en séries temporelles avec ruptures, utilisateurs et comptes SaaS | Dès que le domaine correspond à une recette |
+| `synthetic-data/references/05-jeu-evaluation-ia.md` | Jeu de questions étiqueté pour évaluer un assistant IA : couverture, réponses attendues figées avant la mesure, versions, fuites, notation | Pour construire ou auditer un jeu d'évaluation |
 
 ## ux-art-direction
 

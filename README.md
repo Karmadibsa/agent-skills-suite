@@ -41,7 +41,7 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 19 skills
+## Les 22 skills
 
 | Skill | À utiliser pour |
 | --- | --- |
@@ -63,6 +63,9 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 | [maintenance-incident](skills/maintenance-incident/SKILL.md) | Incidents, bugs en production, sauvegardes et restauration |
 | [oss-governance](skills/oss-governance/SKILL.md) | Licences, dépendances, SECURITY.md, CODEOWNERS |
 | [presentation-html](skills/presentation-html/SKILL.md) | Pitchs et soutenances en HTML : structure assertion-preuve, animations par étapes, mode présentateur, deuxième écran, chrono par intervenant, moteur prêt à l'emploi |
+| [decision-reporting](skills/decision-reporting/SKILL.md) | Documents pour un décideur (COMEX, direction, client) : conclusion d'abord, mémo de décision, rapport d'avancement, version direction d'un audit, gabarit A4 imprimable |
+| [academic-writing](skills/academic-writing/SKILL.md) | Mémoires, rapports et livrables notés : consignes et grille, plan, sources vérifiées, APA 7, gabarit Word et vérification avant dépôt, intégrité |
+| [synthetic-data](skills/synthetic-data/SKILL.md) | Fausses données cohérentes et reproductibles pour démos, tests, captures et jeux d'évaluation, sans aucune vraie personne |
 | [legal-compliance](skills/legal-compliance/SKILL.md) | Mentions légales, RGPD et cookies, CGU, CGV : projets de documents sourcés et mise en place dans le site (ne remplace pas un avocat) |
 
 `start-here` s'appuie sur un index généré de toutes les fiches ([skills/start-here/references/index-fiches.md](skills/start-here/references/index-fiches.md)) pour désigner non seulement le skill, mais la fiche précise à charger. L'index cite aussi quelques skills externes facultatifs (animation, goût visuel), à installer seulement si besoin.

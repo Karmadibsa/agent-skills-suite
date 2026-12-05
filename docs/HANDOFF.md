@@ -6,14 +6,14 @@ Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite, clone local dans `C:\Users\mompe\Desktop\ProjetCode\Outils\Agents-skill-suite\repo`.
 - **Branches** : on travaille sur `dev`, puis on avance `main` en avance rapide (`git merge --ff-only dev`) et on pousse les deux, **seulement quand le propriétaire le demande**. Dernier état poussé : `main` = `dev` = `d04ba8f`.
-- **19 skills**, 73 fichiers de référence (dont 4 copies synchronisées du registre 00B et un index généré), environ 110 000 mots.
-- **Installation locale** : les 19 skills sont copiés dans `~/.claude/skills/` et identiques au dépôt (mis à jour le 3 décembre 2026) (le skill `find-skills` du propriétaire y est aussi, ne pas y toucher). Codex n'a pas la suite.
+- **22 skills**, 90 fichiers de référence (dont 4 copies synchronisées du registre 00B et un index généré), environ 110 000 mots.
+- **Installation locale** : les 22 skills sont copiés dans `~/.claude/skills/` et identiques au dépôt (mis à jour le 3 décembre 2026) (le skill `find-skills` du propriétaire y est aussi, ne pas y toucher). Codex n'a pas la suite.
 - **Site** : `website/` (statique), identité « éditoriale claire ». Domaine `agent-skills-suite.am-creative.fr` sur Netlify. Le propriétaire a relié Netlify au dépôt le 3 décembre 2026, mais le site en ligne servait encore une ancienne version (« Seize skills ») : vérifier la branche publiée (`main`), l'absence de verrou de publication et le journal du dernier déploiement (voir section 6). Mentions légales : `website/mentions-legales.html` (éditeur particulier non professionnel, hébergeur Netlify).
 - **Bibliothèque de composants** : `website/composants/` (page « Bibliothèque », hors menu et `noindex`), 20 composants prêts avec démo, code, prompt, lot de prompts et copie « Tout en un fichier ». Source unique : `catalog.js` (JSON strict), vérifié par `scripts/check_components.py`. En attente de la validation visuelle du propriétaire avant d'ajouter la page au menu.
 - **Module « Bug ou idée ? »** : `website/feedback/` sur l'accueil et la bibliothèque, actif seulement en local ou avec `?retours=1`. Les retours s'exportent en ZIP depuis « Mes retours ».
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
 
-## 2. Les 19 skills
+## 2. Les 22 skills
 
 | Skill | Rôle |
 | --- | --- |
@@ -36,6 +36,9 @@ Mise à jour : 2 décembre 2026. À lire en premier par toute nouvelle session (
 | `oss-governance` | Licences, dépendances, SECURITY.md |
 | `legal-compliance` | Mentions légales, RGPD, cookies, CGU, CGV, droit à l'image (fiche 05) |
 | `presentation-html` | Pitchs et soutenances HTML, moteur `assets/starter.html` 1.3 et script de recette `assets/recette.mjs` ; registres sobre / éditorial / spectaculaire (fiche 04), script modifiable en équipe (fiche 02 §5) |
+| `decision-reporting` | Documents pour décideur : Minto et SCQA, mémo de décision, rapport vert / orange / rouge, version direction d'un audit ; gabarit `assets/one-pager.html` et sa recette d'impression |
+| `academic-writing` | Écrits académiques : matrice des consignes, sources vérifiées, APA 7, gabarit Word, script `assets/verifier_livrable.py`, retours du tuteur, intégrité et usage de l'IA |
+| `synthetic-data` | Fausses données cohérentes : distributions, invariants, graine reproductible, formats de test publiés, étiquette « fictif » ; générateur `assets/generer_foyers.py` |
 
 ## 3. Règles de fonctionnement du dépôt
 

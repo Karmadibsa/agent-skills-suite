@@ -56,7 +56,7 @@
         <div class="hero-copy">
           <p class="hero-kicker">Gratuit pour un usage non commercial · fonctionne avec Claude Code, Cursor, Codex, Gemini CLI, ChatGPT…</p>
           <h1 id="hero-title">Votre assistant IA code vite.<span class="accent"> Ces skills le font <span class="br-word">réfléchir</span> avant.</span></h1>
-          <p class="hero-lead">Dix-neuf skills qui apprennent à votre assistant à challenger une idée avant de la coder, à concevoir des écrans accessibles, à sécuriser le code et à dire honnêtement ce qu'il a vérifié.</p>
+          <p class="hero-lead">Vingt-deux skills qui apprennent à votre assistant à challenger une idée avant de la coder, à concevoir des écrans accessibles, à sécuriser le code et à dire honnêtement ce qu'il a vérifié.</p>
           <div class="hero-actions">
             <div class="cmd">
               <span class="cmd-prompt" aria-hidden="true">$</span>
@@ -100,8 +100,8 @@
 
     <section class="facts" aria-label="La suite en chiffres">
       <ul class="shell facts-list">
-        <li><span class="fact-num">19</span><span class="fact-label">skills autonomes</span></li>
-        <li><span class="fact-num">60</span><span class="fact-label">fiches de référence</span></li>
+        <li><span class="fact-num">22</span><span class="fact-label">skills autonomes</span></li>
+        <li><span class="fact-num">76</span><span class="fact-label">fiches de référence</span></li>
         <li><span class="fact-num">6</span><span class="fact-label">niveaux de preuve</span></li>
         <li><span class="fact-num">0</span><span class="fact-label">dépendance à installer</span></li>
       </ul>
@@ -379,7 +379,7 @@ Quand tu recommandes un autre skill, lis son SKILL.md dans le même dépôt (dos
             </li>
             <li>
               <span class="layer-num">03</span>
-              <div><h3>Il lit une seule fiche</h3><p>Celle qui traite des formulaires, et pas les 59 autres.</p></div>
+              <div><h3>Il lit une seule fiche</h3><p>Celle qui traite des formulaires, et pas les 75 autres.</p></div>
               <span class="layer-cost">3 471 mots</span>
             </li>
           </ol>
@@ -429,7 +429,7 @@ Accessibilité : <span class="v">WCAG 2.2 AA</span></code></pre>
         <div class="section-head reveal">
           <div class="head-title">
             <p class="kicker" aria-hidden="true">[06] Skills et prompts</p>
-            <h2 id="skills-title">Dix-neuf skills. <span class="dim">Un prompt prêt pour chacun.</span></h2>
+            <h2 id="skills-title">Vingt-deux skills. <span class="dim">Un prompt prêt pour chacun.</span></h2>
           </div>
           <p>Ouvrez un skill, copiez le prompt, remplacez les crochets et collez-le dans votre assistant. Chaque skill fonctionne seul ; l'ordre ci-dessous est un parcours conseillé.</p>
         </div>
@@ -665,6 +665,51 @@ Style : [sobre et classique, ou start-up et motion design]
 
 Pars du moteur assets/starter.html, mais remplace son thème provisoire par une direction artistique ancrée dans mon sujet. Écris d'abord le fil (une ligne par diapo : titre-assertion, preuve visuelle, composition, intervenant, transition) et fais-le moi valider, puis monte les diapos avec les notes de l'orateur, les étapes d'animation, les questions du jury, les annexes et le plan B. Avant de me le livrer : deckAudit() sans erreur et relecture critique des captures.</pre>
                 <div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-pres" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/presentation-html/SKILL.md">Lire le SKILL.md</a></div>
+              </div>
+            </details>
+          </li>
+          <li class="track-item reveal">
+            <details>
+              <summary><span class="t-name" translate="no">decision-reporting</span><span class="t-desc">Notes, mémos et rapports pour un décideur, lisibles en 30 secondes</span></summary>
+              <div class="t-more">
+                <p>Conclusion d'abord, titres qui affirment, options chiffrées et décision demandée. Note d'une page, mémo de décision, rapport d'avancement vert / orange / rouge, version direction d'un audit. Gabarit A4 imprimable.</p>
+<pre class="prompt-full" id="p-decision">Utilise le skill decision-reporting.
+Lecteur : [ex. COMEX, direction, client, jury]
+Décision attendue : [ce qu'il doit trancher, et pour quand]
+Matière : [rapport, audit, chiffres, notes à joindre]
+
+Écris d'abord la conclusion en une phrase, puis un document qui se lit en 30 secondes : titres qui affirment, options chiffrées avec leur coût et leur risque, décision demandée. Donne un statut à chaque chiffre (observé, simulé, supposé) avec sa source, retire le jargon et le remplissage, et sors-le sur une page A4 imprimable.</pre>
+                <div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-decision" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/decision-reporting/SKILL.md">Lire le SKILL.md</a></div>
+              </div>
+            </details>
+          </li>
+          <li class="track-item reveal">
+            <details>
+              <summary><span class="t-name" translate="no">academic-writing</span><span class="t-desc">Mémoires, rapports et livrables notés, du cadrage au dépôt</span></summary>
+              <div class="t-more">
+                <p>Matrice des consignes et de la grille, problématique et plan, références toutes vérifiées, citations APA 7, gabarit Word et vérification du livrable, retours du tuteur, intégrité et usage de l'IA déclaré.</p>
+<pre class="prompt-full" id="p-academic">Utilise le skill academic-writing.
+Livrable : [ex. mémoire de fin d'études, rapport de projet, dossier noté]
+Consignes et grille : [colle-les ou indique le fichier]
+Échéance et volume : [date, nombre de pages]
+
+Construis d'abord la matrice consignes et grille, puis la problématique et le plan. Ne cite que des sources que tu as vérifiées (DOI, ISBN ou URL), en APA 7. Signale tout chiffre sans source, et avant le dépôt vérifie le fichier Word (styles, sommaire, légendes, bibliographie).</pre>
+                <div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-academic" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/academic-writing/SKILL.md">Lire le SKILL.md</a></div>
+              </div>
+            </details>
+          </li>
+          <li class="track-item reveal">
+            <details>
+              <summary><span class="t-name" translate="no">synthetic-data</span><span class="t-desc">Fausses données cohérentes pour démos, tests et captures</span></summary>
+              <div class="t-more">
+                <p>Distributions plausibles, soldes et dates qui tombent juste, graine reproductible, cas limites voulus, formats de test publiés pour les numéros sensibles, étiquette « fictif » visible. Aucune vraie personne.</p>
+<pre class="prompt-full" id="p-synthetic">Utilise le skill synthetic-data.
+Usage : [démo, base de test, capture, présentation, évaluation d'une IA]
+Domaine : [ex. budget de foyers, commandes, ventes de magasin, comptes SaaS]
+Volume : [nombre d'enregistrements, période]
+
+Décris d'abord les règles de cohérence (distributions, invariants, liens entre tables), puis écris un générateur à graine fixe qui les vérifie. Ajoute quelques cas limites voulus, n'utilise que des formats de test publiés pour les numéros sensibles et marque les données comme fictives là où elles s'affichent.</pre>
+                <div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-synthetic" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/synthetic-data/SKILL.md">Lire le SKILL.md</a></div>
               </div>
             </details>
           </li>
