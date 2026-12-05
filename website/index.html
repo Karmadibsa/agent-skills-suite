@@ -55,7 +55,7 @@
       <div class="shell hero-inner">
         <div class="hero-copy">
           <p class="hero-kicker">Gratuit pour un usage non commercial · fonctionne avec Claude Code, Cursor, Codex, Gemini CLI, ChatGPT…</p>
-          <h1 id="hero-title">Votre assistant IA code vite.<span class="accent"> Ces skills le font <span class="br-word">réfléchir</span> avant.</span></h1>
+          <h1 id="hero-title" class="kinetic"><span class="kl"><span>Votre assistant</span></span> <span class="kl"><span>IA code vite.</span></span><span class="accent"> <span class="kl"><span>Ces skills le font</span></span> <span class="kl"><span><span class="br-word">réfléchir</span> avant.</span></span></span></h1>
           <p class="hero-lead">Vingt-deux skills qui apprennent à votre assistant à challenger une idée avant de la coder, à concevoir des écrans accessibles, à sécuriser le code et à dire honnêtement ce qu'il a vérifié.</p>
           <div class="hero-actions">
             <div class="cmd">
@@ -100,9 +100,9 @@
 
     <section class="facts" aria-label="La suite en chiffres">
       <ul class="shell facts-list">
-        <li><span class="fact-num">22</span><span class="fact-label">skills autonomes</span></li>
-        <li><span class="fact-num">80</span><span class="fact-label">fiches de référence</span></li>
-        <li><span class="fact-num">6</span><span class="fact-label">niveaux de preuve</span></li>
+        <li><span class="fact-num" data-count="22">22</span><span class="fact-label">skills autonomes</span></li>
+        <li><span class="fact-num" data-count="80">80</span><span class="fact-label">fiches de référence</span></li>
+        <li><span class="fact-num" data-count="73">73</span><span class="fact-label">composants, dont 34 en démo</span></li>
         <li><span class="fact-num">0</span><span class="fact-label">dépendance à installer</span></li>
       </ul>
     </section>
@@ -304,9 +304,32 @@ Quand tu recommandes un autre skill, lis son SKILL.md dans le même dépôt (dos
       </div>
     </section>
 
+    <!-- Bibliothèque : galerie horizontale épinglée au défilement (ordinateur), défilement au doigt (téléphone) -->
+    <section id="composants" class="gallery" aria-labelledby="gallery-title">
+      <div class="gallery-sticky">
+        <div class="shell gallery-head">
+          <h2 id="gallery-title">Des composants qui font comprendre. <span class="dim">Pas qui décorent.</span></h2>
+          <p>Chaque composant répond à une question précise, existe en version téléphone et ordinateur, et se copie avec son prompt. Rangés par ce qu'ils font pour la personne.</p>
+        </div>
+        <div class="gallery-track" tabindex="0" role="region" aria-label="Exemples de composants, défilement horizontal">
+          <ul class="gallery-list">
+          <li><a class="g-card" href="composants/#sankey-diagram"><img src="composants/sankey-diagram/preview.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="g-q">« D'où vient l'argent, et où va-t-il ? »</span><span class="g-name">Diagramme de Sankey</span></a></li>
+          <li><a class="g-card" href="composants/#line-chart"><img src="composants/line-chart/preview.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="g-q">« Comment ça évolue, et qui décroche ? »</span><span class="g-name">Courbe</span></a></li>
+          <li><a class="g-card" href="composants/#progress-rings"><img src="composants/progress-rings/preview.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="g-q">« Où j'en suis de mes objectifs du jour ? »</span><span class="g-name">Anneaux de progression</span></a></li>
+          <li><a class="g-card" href="composants/#bar-chart"><img src="composants/bar-chart/preview.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="g-q">« Qu'est-ce qui pèse le plus ? »</span><span class="g-name">Diagramme en barres</span></a></li>
+          <li><a class="g-card" href="composants/#chat-layout"><img src="composants/chat-layout/preview.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="g-q">« Comment échanger avec un assistant ? »</span><span class="g-name">Interface de conversation</span></a></li>
+          <li><a class="g-card" href="composants/#command-palette"><img src="composants/command-palette/preview.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="g-q">« Comment aller partout, au clavier ? »</span><span class="g-name">Palette de commandes</span></a></li>
+          <li><a class="g-card" href="composants/#stepper"><img src="composants/stepper/preview.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="g-q">« Où en suis-je dans ce parcours ? »</span><span class="g-name">Indicateur d'étapes</span></a></li>
+          <li><a class="g-card" href="composants/#swipe-actions"><img src="composants/swipe-actions/preview.jpg" alt="" width="640" height="400" loading="lazy" decoding="async"><span class="g-q">« Comment agir vite, au pouce ? »</span><span class="g-name">Actions au glissé</span></a></li>
+          <li><a class="g-card g-more" href="composants/"><span class="g-more-num">73</span><span class="g-name">composants, 34 en démo, les autres prêts à construire <span aria-hidden="true">→</span></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="manifesto" aria-labelledby="manifesto-title">
       <div class="shell">
-        <h2 id="manifesto-title" class="manifesto-title">Une IA qui répond «&nbsp;Excellente idée&nbsp;!&nbsp;» à&nbsp;tout ne vous aide pas.</h2>
+        <h2 id="manifesto-title" class="manifesto-title" data-words>Une IA qui répond «&nbsp;Excellente idée&nbsp;!&nbsp;» à&nbsp;tout ne vous aide pas.</h2>
         <ol class="manifesto-list">
           <li><span class="m-num">[1]</span><strong>Contredire avant de coder.</strong> Chaque fonctionnalité passe un contre-argument et une alternative plus simple.</li>
           <li><span class="m-num">[2]</span><strong>Prouver ce qu'on affirme.</strong> Chaque règle porte son niveau de preuve, de la loi à la simple hypothèse.</li>

@@ -371,3 +371,92 @@
     Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-in'); });
   }
 })();
+
+/* ===================== Mouvement « lancement » de l'accueil ===================== */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Chiffres : comptent jusqu'à leur valeur quand ils entrent à l'écran (valeur finale écrite dans le HTML). */
+  var nums = document.querySelectorAll('[data-count]');
+  if (!reduce && 'IntersectionObserver' in window && nums.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, to = +el.getAttribute('data-count'), t0 = performance.now();
+        el.setAttribute('aria-label', String(to));
+        (function step(t) {
+          var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = String(Math.round(to * e));
+          if (k < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(nums, function (n) { n.textContent = '0'; io.observe(n); });
+  }
+
+  /* Galerie : le défilement vertical fait glisser la rangée de composants (écran large, mouvement accepté). */
+  var gal = document.querySelector('.gallery');
+  if (gal) {
+    var list = gal.querySelector('.gallery-list'), track = gal.querySelector('.gallery-track');
+    var wide = window.matchMedia('(min-width: 900px)');
+    var dist = 0;
+    var measure = function () {
+      var on = wide.matches && !reduce;
+      gal.classList.toggle('is-pinned', on);
+      if (!on) { gal.style.removeProperty('--g-h'); return; }
+      dist = Math.max(0, list.scrollWidth - document.documentElement.clientWidth);
+      gal.style.setProperty('--g-h', (window.innerHeight + dist) + 'px');
+      update();
+    };
+    var update = function () {
+      if (!gal.classList.contains('is-pinned')) return;
+      var top = gal.getBoundingClientRect().top;
+      var p = Math.min(1, Math.max(0, -top / Math.max(1, dist)));
+      gal.style.setProperty('--g-x', (-p * dist).toFixed(1) + 'px');
+    };
+    /* Au clavier : amener la carte focalisée à l'écran en déplaçant la page, pas la rangée */
+    track.addEventListener('focusin', function (e) {
+      if (!gal.classList.contains('is-pinned')) return;
+      var li = e.target.closest('li'); if (!li) return;
+      var x = li.offsetLeft - (document.documentElement.clientWidth - li.offsetWidth) / 2;
+      var p = Math.min(1, Math.max(0, x / Math.max(1, dist)));
+      window.scrollTo(0, window.scrollY + gal.getBoundingClientRect().top + p * dist);
+    });
+    window.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', measure);
+    if (wide.addEventListener) wide.addEventListener('change', measure);
+    window.addEventListener('load', measure);
+    measure();
+  }
+
+  /* Manifeste : chaque mot passe de pâle à plein à mesure que le titre traverse l'écran. */
+  var title = document.querySelector('[data-words]');
+  if (title && !reduce) {
+    var words = [];
+    var walk = function (node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span'); w.className = 'w'; w.textContent = part; words.push(w); frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    };
+    walk(title);
+    var paint = function () {
+      var r = title.getBoundingClientRect(), vh = window.innerHeight;
+      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.5)));
+      words.forEach(function (w, i) {
+        var k = Math.min(1, Math.max(0, p * words.length - i));
+        w.style.setProperty('--wo', (0.22 + 0.78 * k).toFixed(2));
+      });
+    };
+    window.addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true });
+    paint();
+  }
+})();
