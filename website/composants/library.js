@@ -42,6 +42,7 @@
       `${indent}Sur téléphone : ${c.phone}`,
       `${indent}Mouvement réduit : ${c.reduced}`,
       `${indent}Clavier et accessibilité : ${c.keyboard}`,
+      c.status !== 'ready' && c.note ? `${indent}${c.note}` : '',
       c.status === 'ready' ? `${indent}Démo et code de référence : ${demoUrl(c)}` : '',
     ].filter(Boolean).join('\n');
   }
@@ -231,6 +232,9 @@
       facts.append(el('div', {}, el('dt', { text: k }), el('dd', { text: v })));
     }
     art.append(facts);
+    // Idée pas encore construite : comportement attendu et issue de suivi
+    if (!ready && c.note) art.append(el('p', { class: 'code-note', text: c.note }));
+    if (!ready && c.issue) art.append(el('p', { class: 'code-note' }, el('a', { href: `https://github.com/Karmadibsa/agent-skills-suite/issues/${c.issue}`, text: `Suivi : issue n° ${c.issue}` })));
 
     const actions = el('div', { class: 'entry-actions' },
       el('button', { type: 'button', class: 'btn btn-primary', text: 'Copier le prompt', onclick: (e) => copy(promptFor(c), e.currentTarget, 'Prompt copié') }),

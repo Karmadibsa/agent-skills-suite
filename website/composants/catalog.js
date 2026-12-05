@@ -755,5 +755,442 @@ window.COMPONENT_CATALOG = [
       "js": "sankey.js",
       "note": "Données dans le script JSON .sankey-json (unit, nodes, links). Les colonnes se déduisent des liens. Un flux prend la couleur de sa source, sauf si elle est neutre (color 5). Mettez la couleur de votre fond dans --sk-bg pour le halo des libellés."
     }
+  },
+  {
+    "slug": "kpi-tile",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Tuile d'indicateur avec mini-courbe et écart",
+    "terms": [
+      "KPI tile with sparkline",
+      "stat card with delta",
+      "metric card"
+    ],
+    "what": "Une tuile qui donne un chiffre clé, son écart par rapport à la période précédente (avec le sens : hausse bonne ou mauvaise) et une mini-courbe des dernières semaines. Inspiration : le tableau de bord de Stripe (principe repris, pas l'apparence).",
+    "use": "Haut d'un tableau de bord, 3 à 6 indicateurs.",
+    "avoid": "Plus de 6 tuiles, écart sans période de référence, couleur verte pour une hausse qui est une mauvaise nouvelle.",
+    "phone": "Tuiles en grille de deux colonnes, chiffre toujours lisible.",
+    "reduced": "Aucune animation du chiffre ni de la courbe.",
+    "keyboard": "Tuile focalisable ; écart lu en texte, la couleur ne porte jamais seule le sens.",
+    "note": "Comportement attendu : Chiffre en tabular-nums, écart avec flèche et texte (« +12 % vs octobre »), mini-courbe décorative avec valeur lisible au survol ou au focus ; état de chargement en squelette ; tuile cliquable vers le détail.",
+    "issue": 9
+  },
+  {
+    "slug": "calendar-heatmap",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Calendrier de chaleur",
+    "terms": [
+      "calendar heatmap",
+      "contribution graph",
+      "activity calendar"
+    ],
+    "what": "Une grille de jours sur un an ou un trimestre, chaque case teintée selon l'activité du jour. Inspiration : le calendrier de contributions de GitHub (principe repris, pas l'apparence).",
+    "use": "Régularité d'une habitude, d'une activité, de ventes quotidiennes.",
+    "avoid": "Comparer des valeurs précises, données hebdomadaires ou mensuelles.",
+    "phone": "Trimestre plutôt qu'année, ou défilement horizontal dans le cadre.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Flèches dans la grille, date et valeur annoncées ; tableau des données accessible.",
+    "note": "Comportement attendu : Échelle de 5 niveaux expliquée sous la grille, valeur et date au survol, au doigt et au clavier (flèches dans la grille), semaines qui commencent le lundi, mois en français ; sur téléphone, défilement horizontal limité au cadre ou passage au trimestre.",
+    "issue": 10
+  },
+  {
+    "slug": "range-bar",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Barre de fourchette mini–maxi",
+    "terms": [
+      "range bar chart",
+      "min-max chart",
+      "dumbbell chart"
+    ],
+    "what": "Pour chaque ligne, une barre qui va du minimum au maximum sur une échelle commune, avec un repère pour la valeur actuelle ou médiane. Inspiration : les températures de la semaine d'Apple Météo (principe repris, pas l'apparence).",
+    "use": "Prévisions, fourchettes de prix ou de salaires, estimations basse–haute.",
+    "avoid": "Une seule valeur par ligne (préférer les barres).",
+    "phone": "Échelle commune conservée, valeurs mini et maxi au-dessus de la barre.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Lecture ligne par ligne au clavier, valeurs en texte.",
+    "note": "Comportement attendu : Échelle commune à toutes les lignes, valeurs mini et maxi écrites, dégradé seulement s'il encode la valeur (froid–chaud) ; lecture clavier ligne par ligne.",
+    "issue": 11
+  },
+  {
+    "slug": "stacked-bars",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Barres empilées par période et catégorie",
+    "terms": [
+      "stacked bar chart",
+      "stacked column chart by category",
+      "daily breakdown chart"
+    ],
+    "what": "Une barre par jour (ou semaine), découpée par catégorie, avec le total au-dessus et une légende cliquable qui isole une catégorie. Inspiration : l'écran Temps d'écran d'Apple (principe repris, pas l'apparence).",
+    "use": "Où passe le temps ou l'argent jour après jour.",
+    "avoid": "Plus de 5 catégories (regrouper en « Autres »), comparer précisément une catégorie du milieu.",
+    "phone": "Barres plus fines, détail du jour en dessous au toucher.",
+    "reduced": "Sélection sans transition.",
+    "keyboard": "Barres focalisables, détail annoncé ; légende en boutons qui isolent une catégorie.",
+    "note": "Comportement attendu : Catégorie principale en bas (base commune), couleurs du socle, sélection d'une barre qui affiche le détail, tableau des données accessible.",
+    "issue": 12
+  },
+  {
+    "slug": "bullet-chart",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Barre-objectif (bullet chart)",
+    "terms": [
+      "bullet chart",
+      "progress against target",
+      "target bar"
+    ],
+    "what": "Une barre fine pour la valeur, posée sur des bandes de qualité (insuffisant, correct, bon), avec un trait pour l'objectif. Inspiration : le bullet chart de Stephen Few (principe repris, pas l'apparence).",
+    "use": "Indicateur face à sa cible dans un tableau de bord : plus précis et plus compact qu'une jauge.",
+    "avoid": "Pas d'objectif défini.",
+    "phone": "Une ligne par indicateur, pleine largeur.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Valeur, objectif et niveau écrits en texte.",
+    "note": "Comportement attendu : Valeur et objectif écrits, bandes en niveaux de gris, une ligne par indicateur alignée sur une même échelle quand c'est possible.",
+    "issue": 13
+  },
+  {
+    "slug": "funnel-chart",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Entonnoir de conversion",
+    "terms": [
+      "funnel chart",
+      "conversion funnel",
+      "drop-off chart"
+    ],
+    "what": "Les étapes d'un parcours en barres décroissantes, avec le taux de passage entre chaque étape et la perte en nombre. Inspiration : les entonnoirs de Mixpanel et Amplitude (principe repris, pas l'apparence).",
+    "use": "Inscription, achat, adoption d'une fonctionnalité.",
+    "avoid": "Étapes non séquentielles.",
+    "phone": "Barres pleine largeur, pourcentages sous chaque étape.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Liste ordonnée des étapes avec nombres et taux écrits.",
+    "note": "Comportement attendu : Barres horizontales alignées à gauche (pas de trapèzes), pourcentage depuis le départ et depuis l'étape précédente, plus grosse perte mise en avant.",
+    "issue": 14
+  },
+  {
+    "slug": "waterfall-chart",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Cascade",
+    "terms": [
+      "waterfall chart",
+      "bridge chart",
+      "cascade chart"
+    ],
+    "what": "Passer d'un chiffre de départ à un chiffre d'arrivée en montrant chaque hausse et chaque baisse intermédiaire. Inspiration : les ponts de résultat des rapports financiers (principe repris, pas l'apparence).",
+    "use": "Évolution d'un budget, d'un résultat, d'un effectif.",
+    "avoid": "Plus de 8 étapes, étapes sans lien de causalité.",
+    "phone": "Barres horizontales empilées de haut en bas si la largeur manque.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Chaque étape lue avec son signe et son cumul ; tableau des données.",
+    "note": "Comportement attendu : Totaux en couleur neutre, hausses et baisses distinguées aussi par le signe écrit, traits de liaison entre barres ; cohérent avec la fiche 10 de `ux-dataviz-admin`.",
+    "issue": 15
+  },
+  {
+    "slug": "intensity-zones",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Zones d'intensité",
+    "terms": [
+      "intensity zones chart",
+      "heart rate zones",
+      "segmented progress bar by threshold"
+    ],
+    "what": "Une barre horizontale découpée en zones (de facile à maximal) avec le temps passé dans chacune. Inspiration : les zones de fréquence cardiaque de Strava et d'Apple Forme (principe repris, pas l'apparence).",
+    "use": "Sport, charge de travail, niveaux de priorité, répartition par seuil.",
+    "avoid": "Zones sans ordre naturel.",
+    "phone": "Barre pleine largeur, légende des zones en liste dessous.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Durée et part de chaque zone écrites ; aucune information portée par la seule couleur.",
+    "note": "Comportement attendu : Zones ordonnées, couleurs en progression, durée et part écrites pour chaque zone.",
+    "issue": 16
+  },
+  {
+    "slug": "project-timeline",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Frise de projet",
+    "terms": [
+      "project timeline",
+      "roadmap timeline",
+      "simple Gantt chart"
+    ],
+    "what": "Des barres de tâches ou de jalons sur un axe de temps, groupées par équipe ou par thème, avec la date du jour marquée. Inspiration : la feuille de route de Linear (principe repris, pas l'apparence).",
+    "use": "Planning, roadmap, jalons d'un projet.",
+    "avoid": "Dépendances complexes (outil de Gantt complet).",
+    "phone": "Vue mois par défaut, défilement horizontal au doigt dans le cadre.",
+    "reduced": "Zoom et défilement sans animation.",
+    "keyboard": "Jalons et tâches au clavier, dates annoncées ; liste équivalente disponible.",
+    "note": "Comportement attendu : Zoom semaine, mois, trimestre ; défilement horizontal au doigt ; jalons au clavier ; libellés jamais coupés sans infobulle.",
+    "issue": 17
+  },
+  {
+    "slug": "slope-chart",
+    "family": "Graphiques",
+    "status": "idea",
+    "name": "Avant / après (slope chart)",
+    "terms": [
+      "slope chart",
+      "before and after chart",
+      "slopegraph"
+    ],
+    "what": "Deux colonnes (deux dates) reliées par une ligne par élément : on voit d'un coup qui monte, qui baisse et qui dépasse qui. Inspiration : la presse économique (principe repris, pas l'apparence).",
+    "use": "Comparer deux moments pour 3 à 12 éléments.",
+    "avoid": "Plus de deux dates (préférer la courbe).",
+    "phone": "Libellés raccourcis, survol remplacé par le toucher.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Chaque ligne lue avec ses deux valeurs et l'écart.",
+    "note": "Comportement attendu : Libellés et valeurs aux deux bouts, éléments qui se croisent mis en avant, survol qui isole une ligne.",
+    "issue": 18
+  },
+  {
+    "slug": "live-activity-pill",
+    "family": "Mobile et PWA",
+    "status": "idea",
+    "name": "Pastille d'activité en cours",
+    "terms": [
+      "live activity pill",
+      "dynamic island style status",
+      "expanding status pill"
+    ],
+    "what": "Une pastille compacte en haut de l'écran qui suit une tâche en cours (minuteur, envoi, livraison) et s'agrandit au toucher pour montrer le détail et les actions. Inspiration : la Dynamic Island d'Apple (principe repris, pas l'apparence).",
+    "use": "Tâche longue qu'on veut suivre en continuant à naviguer.",
+    "avoid": "Notifications ponctuelles (préférer le message éphémère), plusieurs tâches à la fois.",
+    "phone": "Format natif, en haut sous la zone de sécurité.",
+    "reduced": "Passage compact / étendu sans morphing.",
+    "keyboard": "Bouton qui déplie le détail (aria-expanded) ; fin de tâche annoncée.",
+    "note": "Comportement attendu : État compact et état étendu, transition qui morphe la forme (pas de fondu), annonce de la fin par une région live, mouvement réduit sans morphing.",
+    "issue": 19
+  },
+  {
+    "slug": "segmented-control",
+    "family": "Navigation",
+    "status": "idea",
+    "name": "Contrôle segmenté",
+    "terms": [
+      "segmented control",
+      "segmented button group",
+      "view switcher"
+    ],
+    "what": "2 à 4 options côte à côte dans une même pastille, la sélection glisse de l'une à l'autre. Inspiration : le contrôle segmenté d'iOS (principe repris, pas l'apparence).",
+    "use": "Changer de vue sur un même contenu (jour, semaine, mois ; liste, carte).",
+    "avoid": "Plus de 4 options, navigation entre pages (préférer des onglets).",
+    "phone": "Pleine largeur, segments égaux.",
+    "reduced": "L'indicateur saute au lieu de glisser.",
+    "keyboard": "Groupe radio, flèches gauche et droite.",
+    "note": "Comportement attendu : Groupe de boutons radio, flèches gauche et droite, indicateur qui glisse en transform, largeur égale des segments.",
+    "issue": 20
+  },
+  {
+    "slug": "toast-stack",
+    "family": "Mobile et PWA",
+    "status": "idea",
+    "name": "Pile de notifications éphémères",
+    "terms": [
+      "toast stack",
+      "stacked notifications",
+      "sonner style toasts"
+    ],
+    "what": "Les confirmations s'empilent en bas, les plus anciennes se tassent derrière ; survoler déplie la pile. Inspiration : Sonner, la bibliothèque de Vercel (principe repris, pas l'apparence).",
+    "use": "Plusieurs confirmations rapprochées (envois, copies, enregistrements).",
+    "avoid": "Erreurs qui demandent une décision.",
+    "phone": "Pleine largeur au-dessus de la barre d'onglets, glisser pour fermer.",
+    "reduced": "Empilement sans animation.",
+    "keyboard": "Région live polie ; pause au focus ; raccourci pour atteindre la pile.",
+    "note": "Comportement attendu : Région live polie, pause au survol et au focus, glisser pour fermer au doigt, plafond de 3 visibles, mouvement réduit sans empilement animé.",
+    "issue": 21
+  },
+  {
+    "slug": "data-table",
+    "family": "Données et saisie",
+    "status": "idea",
+    "name": "Tableau de données dense",
+    "terms": [
+      "data table",
+      "data grid",
+      "sortable table with sticky header"
+    ],
+    "what": "Un tableau pour travailler : en-tête et première colonne figés, tri, densité réglable, sélection de lignes avec barre d'actions, colonnes redimensionnables. Inspiration : Airtable et les listes de Linear (principe repris, pas l'apparence).",
+    "use": "Back-office, listes de clients, commandes, tickets.",
+    "avoid": "Moins de 10 lignes ou données de lecture (préférer une liste).",
+    "phone": "Colonnes prioritaires, détail d'une ligne en feuille du bas.",
+    "reduced": "Tri et redimensionnement sans animation.",
+    "keyboard": "Vrai tableau, aria-sort, navigation dans les cellules, sélection à l'espace.",
+    "note": "Comportement attendu : Vrai `table` avec `aria-sort`, navigation au clavier dans les cellules, nombres alignés à droite en tabular-nums, état vide, chargement et erreur ; sur téléphone, colonnes prioritaires puis détail en feuille du bas.",
+    "issue": 22
+  },
+  {
+    "slug": "filter-chips",
+    "family": "Données et saisie",
+    "status": "idea",
+    "name": "Filtres en pastilles et vues enregistrées",
+    "terms": [
+      "filter chips",
+      "filter bar with saved views",
+      "faceted filters"
+    ],
+    "what": "Chaque filtre actif est une pastille (« Statut est Ouvert ») modifiable ou supprimable ; la combinaison s'enregistre comme vue nommée. Inspiration : les filtres de Linear (principe repris, pas l'apparence).",
+    "use": "Listes et tableaux qu'on filtre souvent de la même façon.",
+    "avoid": "Un seul filtre possible.",
+    "phone": "Pastilles en défilement horizontal, ajout en feuille du bas.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Pastilles focalisables et supprimables au clavier ; nombre de résultats annoncé.",
+    "note": "Comportement attendu : Ajout par menu avec recherche, pastilles au clavier, nombre de résultats annoncé, filtres reflétés dans l'URL, « Tout effacer ».",
+    "issue": 23
+  },
+  {
+    "slug": "date-range-picker",
+    "family": "Données et saisie",
+    "status": "idea",
+    "name": "Sélecteur de période avec raccourcis",
+    "terms": [
+      "date range picker with presets",
+      "date range selector",
+      "calendar range picker"
+    ],
+    "what": "Des raccourcis (« 7 derniers jours », « Ce mois-ci », « Mois dernier ») à côté d'un calendrier deux mois pour une période sur mesure. Inspiration : le sélecteur de dates de Stripe (principe repris, pas l'apparence).",
+    "use": "Tableaux de bord, exports, rapports.",
+    "avoid": "Saisie d'une date de naissance (préférer des champs).",
+    "phone": "Raccourcis d'abord, calendrier dans une feuille du bas.",
+    "reduced": "Changement de mois sans glissement.",
+    "keyboard": "Grille de dates au clavier, saisie directe possible.",
+    "note": "Comportement attendu : Semaine qui commence le lundi, dates au format français, saisie clavier possible, comparaison avec la période précédente en option ; sur téléphone, en feuille du bas.",
+    "issue": 24
+  },
+  {
+    "slug": "kanban-board",
+    "family": "Données et saisie",
+    "status": "idea",
+    "name": "Kanban à glisser-déposer",
+    "terms": [
+      "kanban board",
+      "drag and drop board",
+      "task board"
+    ],
+    "what": "Des colonnes de statut avec des cartes qu'on déplace au glisser, au doigt ou au clavier. Inspiration : Trello et Linear (principe repris, pas l'apparence).",
+    "use": "Suivi de tâches, candidatures, commandes par statut.",
+    "avoid": "Plus de 7 colonnes, données sans statut.",
+    "phone": "Une colonne à la fois avec défilement horizontal aimanté.",
+    "reduced": "Déplacement sans animation.",
+    "keyboard": "Prendre une carte, la déplacer aux flèches, la poser ; chaque étape annoncée.",
+    "note": "Comportement attendu : Déplacement clavier (prendre, flèches, poser) annoncé, limite par colonne visible, défilement horizontal au doigt, compteur par colonne.",
+    "issue": 25
+  },
+  {
+    "slug": "notification-inbox",
+    "family": "Écrans complets",
+    "status": "idea",
+    "name": "Boîte de réception de notifications",
+    "terms": [
+      "notification inbox",
+      "activity inbox",
+      "notification center"
+    ],
+    "what": "Tout ce qui demande l'attention de l'utilisateur, groupé par jour, avec lu / non lu, archivage et action directe. Inspiration : la boîte de réception de Linear (principe repris, pas l'apparence).",
+    "use": "Applications collaboratives, outils métier.",
+    "avoid": "Fil d'actualité ou historique complet.",
+    "phone": "Glisser pour archiver ou marquer lu.",
+    "reduced": "Archivage sans glissement.",
+    "keyboard": "Raccourcis (archiver, lu), liste navigable aux flèches.",
+    "note": "Comportement attendu : Raccourcis clavier (archiver, marquer lu), compteur non lus, état vide encourageant, glisser pour archiver au doigt.",
+    "issue": 26
+  },
+  {
+    "slug": "onboarding-checklist",
+    "family": "Écrans complets",
+    "status": "idea",
+    "name": "Liste de démarrage",
+    "terms": [
+      "onboarding checklist",
+      "getting started checklist",
+      "setup guide"
+    ],
+    "what": "Une courte liste des premières actions à faire, avec la progression et un lien direct vers chaque action. Inspiration : les listes de démarrage de Notion et Linear (principe repris, pas l'apparence).",
+    "use": "Premiers jours d'un nouvel utilisateur.",
+    "avoid": "Tutoriel imposé en surimpression.",
+    "phone": "Carte repliable en haut de l'accueil.",
+    "reduced": "Coche sans animation.",
+    "keyboard": "Liste de cases à cocher ou de liens ; progression annoncée.",
+    "note": "Comportement attendu : 3 à 6 étapes, coche automatique quand l'action est faite, masquable, progression lue par les lecteurs d'écran.",
+    "issue": 27
+  },
+  {
+    "slug": "skeleton-empty-states",
+    "family": "Données et saisie",
+    "status": "idea",
+    "name": "Squelettes de chargement et états vides",
+    "terms": [
+      "skeleton loading",
+      "empty state",
+      "error state"
+    ],
+    "what": "Les trois états qui manquent toujours : chargement (squelette à la forme du contenu), vide (explication et action) et erreur (cause et réessai). Inspiration : toutes les bonnes applications : c'est ce que les IA oublient le plus (principe repris, pas l'apparence).",
+    "use": "Toute liste, tout tableau, tout graphique alimenté par des données.",
+    "avoid": "Animation de chargement plein écran, état vide sans action.",
+    "phone": "Squelettes à la forme exacte du contenu mobile.",
+    "reduced": "Squelette fixe, sans scintillement.",
+    "keyboard": "aria-busy pendant le chargement ; état vide et erreur avec bouton d'action.",
+    "note": "Comportement attendu : Squelette sans scintillement en mouvement réduit, `aria-busy`, texte d'état vide qui dit quoi faire, erreur avec bouton Réessayer.",
+    "issue": 28
+  },
+  {
+    "slug": "settings-page",
+    "family": "Écrans complets",
+    "status": "idea",
+    "name": "Page de réglages",
+    "terms": [
+      "settings page layout",
+      "account settings",
+      "preferences page"
+    ],
+    "what": "Un menu de sections à gauche, des réglages groupés en blocs avec leur explication, l'enregistrement par bloc et une zone de danger séparée. Inspiration : les réglages de Vercel et de GitHub (principe repris, pas l'apparence).",
+    "use": "Compte, organisation, préférences d'une application.",
+    "avoid": "Un formulaire unique interminable avec un seul bouton tout en bas.",
+    "phone": "Menu des sections en liste, puis page par section.",
+    "reduced": "Défilement vers une section sans animation.",
+    "keyboard": "Menu de sections qui suit, formulaires étiquetés, confirmation d'enregistrement annoncée.",
+    "note": "Comportement attendu : Menu qui suit le défilement, enregistrement clair par bloc avec confirmation, modifications non enregistrées signalées, zone de danger avec confirmation par saisie.",
+    "issue": 29
+  },
+  {
+    "slug": "map-list-split",
+    "family": "Écrans complets",
+    "status": "idea",
+    "name": "Carte et liste côte à côte",
+    "terms": [
+      "map and list split view",
+      "search results with map",
+      "map list layout"
+    ],
+    "what": "Une liste de résultats à gauche et la carte à droite ; survoler un résultat le montre sur la carte, déplacer la carte met la liste à jour. Inspiration : la recherche d'Airbnb (principe repris, pas l'apparence).",
+    "use": "Recherche de lieux, de logements, de points de retrait.",
+    "avoid": "Résultats sans position.",
+    "phone": "Bascule liste / carte et feuille du bas.",
+    "reduced": "Déplacements de carte sans animation.",
+    "keyboard": "La liste reste l'accès principal au clavier ; la carte est un complément.",
+    "note": "Comportement attendu : Sur téléphone, bascule liste / carte et feuille du bas ; carte sans dépendance lourde (image ou SVG dans la démo), liste toujours accessible au clavier.",
+    "issue": 30
+  },
+  {
+    "slug": "mega-menu",
+    "family": "Navigation",
+    "status": "idea",
+    "name": "Méga-menu",
+    "terms": [
+      "mega menu",
+      "large dropdown navigation",
+      "navigation panel"
+    ],
+    "what": "Un menu d'en-tête qui s'ouvre sur un grand panneau organisé en colonnes, avec descriptions courtes. Inspiration : le menu de Stripe (principe repris, pas l'apparence).",
+    "use": "Site vitrine avec beaucoup de produits ou de ressources.",
+    "avoid": "Application (préférer la barre latérale), moins de 8 liens.",
+    "phone": "Devient un accordéon dans un panneau.",
+    "reduced": "Ouverture sans fondu.",
+    "keyboard": "Ouverture au clic et au clavier, Échap ferme, focus rendu au bouton.",
+    "note": "Comportement attendu : Ouverture au clic et au clavier (pas seulement au survol), délai de tolérance quand la souris passe en diagonale, Échap ferme, sur téléphone en accordéon.",
+    "issue": 31
   }
 ];

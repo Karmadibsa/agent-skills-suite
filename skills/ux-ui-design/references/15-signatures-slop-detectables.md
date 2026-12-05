@@ -38,6 +38,7 @@ Une signature n'est pas interdite si elle est **un choix écrit de la charte** d
 1. Avant de coder : remplir le brief (fiche 16) et partir du gabarit le plus proche (`assets/gabarits/`).
 2. Pendant : pour chaque élément décoratif ajouté, se demander quelle information il porte.
 3. Avant de livrer : lancer le détecteur, puis faire les contrôles manuels S13, S15, S16, S17.
+4. Pour le code lui-même (couleurs et ombres en dur, mouvement, focus, tailles de texte, textes de remplissage) : `scripts/code_check.mjs` et les contrôles manuels de la fiche 17, qui donne aussi le format des plans de correction.
 
 ```bash
 node scripts/slop_check.mjs index.html --mobile            # chemins relatifs au dossier du skill
@@ -58,4 +59,4 @@ Lecture du résultat : **fort** = à corriger, ou à justifier par écrit dans l
 
 - Registre 00B : [SLOP-01], [SLOP-02], [LAY-01], [LAY-02], [ACC-01].
 - Retours terrain de la suite (recette de `presentation-html`, filtre de `ux-component-library`, fiche `ux-motion-design` §5).
-- Inspiré, sans reprise du texte, du canon public UNSLOP (Oleg.Design, CC-BY-4.0), notamment les règles « structure avant décoration », « cartes », « ombres », « texte atténué », « sur-titres », « grilles d'icônes », « dégradés » et « emoji ».
+- Inspiré, sans reprise du texte, du canon public UNSLOP par Oleg.Design (https://oleg.design/unslop, CC BY 4.0 ; crédits complets en fiche 17 §6), notamment les règles « structure avant décoration », « cartes », « ombres », « texte atténué », « sur-titres », « grilles d'icônes », « dégradés » et « emoji ».

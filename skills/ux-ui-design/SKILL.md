@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA (catalogue vérifiable, usage de toute la largeur de l'écran, détecteur automatique, gabarits prêts à l'emploi), IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   standard: "agentskills.io"
 ---
 
@@ -98,6 +98,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/14-largeur-et-mise-en-page.md | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit est légitime, grilles asymétriques, fond perdu, images débordantes | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
 | references/15-signatures-slop-detectables.md | Catalogue S1–S22 des signatures d'interface générée par IA : pourquoi ça se voit, quoi faire à la place, comment le détecter (automatique ou manuel) ; limites du détecteur | Avant toute génération d'interface et avant livraison ; audit « ça fait IA » |
 | references/16-brief-et-gabarits.md | Brief de direction en 5 lignes à remplir avant de coder, gabarits HTML/CSS prêts à l'emploi (vitrine, outil métier, dashboard, produit, article) et leur mode d'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
+| references/17-audit-code-et-plans.md | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécutables par un autre agent (drapeaux DÉCISION et TOUCHE-DS), contrôles K1–K26 du détecteur de code, contrôles manuels, crédits UNSLOP | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 
 ## Skills spécialisés de la même famille
 
@@ -116,6 +117,7 @@ Si le skill spécialisé n'est pas installé, le signaler et appliquer le socle 
 | --- | --- | --- |
 | `assets/gabarits/*.html` | Cinq gabarits sans dépendance, clair et sombre, adaptatifs (fiche 16) | Copier le plus proche du type de page, remplacer jetons et contenu |
 | `scripts/slop_check.mjs` | Détecteur Playwright : largeur utilisée, colonne centrée, longueur de ligne, grilles d'icônes, dégradés, halos, verre, emoji, police par défaut, contrastes, sur-titres, débordement (fiches 14 et 15) | `node scripts/slop_check.mjs page.html [--type outil] [--mobile] [--json r.json] [--shots dossier]` ; code 1 s'il reste un signal « fort » |
+| `scripts/code_check.mjs` | Détecteur sans dépendance qui lit le code (CSS, HTML, JSX, Vue, Svelte) : couleurs et ombres en dur, mouvement (`ease-in`, durées, `transition: all`, mouvement réduit absent), focus retiré, petits textes, interlignes, textes de remplissage, images sans `alt`, emoji en icône, dates machine (fiche 17) | `node scripts/code_check.mjs src/ [--json] [--only K4,K5]` ; code 1 s'il reste un constat « fort » ; exception déclarée dans le code avec `slop-ok: raison` |
 
 Prérequis du détecteur : Node 18+ et Playwright (`npm i -D playwright`) ; il utilise Chrome installé s'il existe, sinon `npx playwright install chromium`. S'il ne peut pas tourner, faire les contrôles de la fiche 15 à la main et marquer la ligne « Non fait » avec la raison.
 
@@ -196,6 +198,8 @@ Activer le module « Bug ou idée ? » (skill `ux-feedback-module`) selon le ré
 Vérifier l'accessibilité aux contrastes (outils WCAG), la manipulation exclusive au clavier, le comportement responsive (breakpoints), la stabilité visuelle (absence de CLS) et exécuter les scripts d'audit automatisés le cas échéant.
 
 Pour une page web : lancer `scripts/slop_check.mjs` (1280, 1440, 1920 px, thème sombre, `--mobile`) et rendre son bilan dans le compte rendu, avec les contrôles manuels S13, S15, S16, S17 de la fiche 15. Objectif : 0 signal « fort », ou chaque signal restant justifié par écrit.
+
+Pour le code (toute tâche frontend) : lancer `scripts/code_check.mjs` sur les fichiers touchés et faire les contrôles manuels de la fiche 17 §4. Pour un audit de dépôt existant, suivre la méthode de la fiche 17 et rendre des plans de correction plutôt que des corrections directes.
 
 ## Étape 9 : Correction des dérives
 

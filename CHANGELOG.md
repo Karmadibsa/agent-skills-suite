@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ### Ajouté
 
+- `ux-ui-design` 3.2.0 : audit du code d'interface (issue n° 3). Fiche 17 (méthode « système de design d'abord », détecteur puis jugement puis contre-vérification, plans de correction exécutables par un autre agent avec drapeaux DÉCISION et TOUCHE-DS, contrôles manuels) et détecteur sans dépendance `scripts/code_check.mjs` (26 contrôles K1–K26 sur CSS, HTML, JSX, Vue, Svelte). Méthode et règles adaptées d'UNSLOP par Oleg.Design (CC BY 4.0), reformulées ; code écrit pour la suite. Scénarios AS-7 et AS-8.
+- Bibliothèque de composants : anneaux de progression, interface de conversation, barres, courbe, diagramme de Sankey ; 23 composants et graphiques à venir listés dans le catalogue, chacun suivi par une issue GitHub.
 - Skill `decision-reporting` : documents pour un décideur (note d'une page, mémo de décision, rapport d'avancement, version direction d'un audit), gabarit A4 imprimable et recette.
 - Skill `academic-writing` : mémoires et livrables académiques (consignes, plan, sources vérifiées, APA 7, gabarit Word, script de vérification du livrable, intégrité).
 - Skill `synthetic-data` : fausses données cohérentes et reproductibles, générateur foyers et budget qui vérifie ses invariants.

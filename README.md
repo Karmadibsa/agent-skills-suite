@@ -48,7 +48,7 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 | [start-here](skills/start-here/SKILL.md) | Point d'entrée : diagnostic du projet, profil, choix du skill suivant |
 | [project-discovery-validation](skills/project-discovery-validation/SKILL.md) | Challenger une idée ou une fonctionnalité, analyser l'existant, construire la roadmap |
 | [product-spec-docs](skills/product-spec-docs/SKILL.md) | Cahier des charges exécutable : règles métier, user stories, Gherkin, ADR, lots |
-| [ux-ui-design](skills/ux-ui-design/SKILL.md) | Socle de toute interface : workflow, registre des règles, cognition, accessibilité WCAG 2.2, anti-slop vérifiable (détecteur `scripts/slop_check.mjs`), usage de toute la largeur, gabarits prêts |
+| [ux-ui-design](skills/ux-ui-design/SKILL.md) | Socle de toute interface : workflow, registre des règles, cognition, accessibilité WCAG 2.2, anti-slop vérifiable (détecteurs de page `scripts/slop_check.mjs` et de code `scripts/code_check.mjs`, plans de correction), usage de toute la largeur, gabarits prêts |
 | [ux-forms-navigation](skills/ux-forms-navigation/SKILL.md) | Formulaires, modales, navigation, listes, kanban, adaptation mobile et desktop |
 | [ux-dataviz-admin](skills/ux-dataviz-admin/SKILL.md) | Graphiques, dashboards, back-office, performance perçue |
 | [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, charte, refonte esthétique, briefs visuels |

@@ -229,6 +229,7 @@ Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobil
 | `ux-ui-design/references/14-largeur-et-mise-en-page.md` | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit… | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
 | `ux-ui-design/references/15-signatures-slop-detectables.md` | Catalogue S1–S22 des signatures d'interface générée par IA : pourquoi ça se voit, quoi faire à la place, comment le détecter (automatique ou manuel) ; limites du détecteur | Avant toute génération d'interface et avant livraison ; audit « ça fait IA » |
 | `ux-ui-design/references/16-brief-et-gabarits.md` | Brief de direction en 5 lignes à remplir avant de coder, gabarits HTML/CSS prêts à l'emploi (vitrine, outil métier, dashboard, produit, article) et leur mode d'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
+| `ux-ui-design/references/17-audit-code-et-plans.md` | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécuta… | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 
 ## Compléments externes (facultatifs)
 

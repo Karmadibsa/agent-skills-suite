@@ -1,0 +1,198 @@
+#!/usr/bin/env node
+/**
+ * code_check.mjs — détecteur de slop dans le CODE d'une interface (skill ux-ui-design, fiche 17).
+ *
+ * Complète slop_check.mjs, qui regarde la page RENDUE dans un navigateur. Ici, on lit les fichiers :
+ * CSS, HTML (blocs <style> et attributs style compris), JSX, TSX, Vue, Svelte. Aucune dépendance, aucun réseau.
+ *
+ * Contrôles (détail et raison : fiche 17 §3) :
+ *   CSS  K1 couleur en dur hors variables · K2 ombre hors échelle · K3 trait + grande ombre sur la même surface
+ *        K4 ease-in · K5 durée > 300 ms · K6 transition: all · K7 animation de la mise en page (width, top…)
+ *        K8 scale(0) · K9 aucun prefers-reduced-motion · K10 focus retiré sans remplacement
+ *        K11 texte < 14 px · K12 interligne < 1,3 sur du texte courant · K13 interlettrage abusif · K14 texte en dégradé
+ *   HTML K20 saut de niveau de titre · K21 texte de remplissage · K22 image sans alt · K23 image de banque factice
+ *        K24 emoji en icône · K25 fausse urgence · K26 date ou horodatage machine affiché tel quel
+ *
+ * Une exception voulue se déclare dans le code, avec sa raison, sur la ligne ou celle du dessus :
+ *   transition: stroke-dashoffset 1100ms …; /* slop-ok: le remplissage raconte la progression *\/
+ *
+ * Usage : node code_check.mjs <fichier|dossier> [autre…] [--json] [--only K4,K5]
+ * Code de sortie : 0 sans constat « fort », 1 sinon, 2 erreur d'usage.
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, extname, relative } from 'node:path';
+
+const args = process.argv.slice(2);
+if (!args.length || args.includes('--help')) {
+  console.log('Usage : node code_check.mjs <fichier|dossier> [autre…] [--json] [--only K4,K5]');
+  process.exit(args.length ? 0 : 2);
+}
+const JSON_OUT = args.includes('--json');
+const onlyIdx = args.indexOf('--only');
+const ONLY = onlyIdx >= 0 ? new Set(args[onlyIdx + 1].split(',')) : null;
+const targets = args.filter((a, i) => !a.startsWith('--') && !(onlyIdx >= 0 && i === onlyIdx + 1));
+
+const EXT = new Set(['.css', '.scss', '.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte']);
+const SKIP = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'out', 'coverage', 'vendor']);
+const files = [];
+const walk = (p) => {
+  const st = statSync(p);
+  if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f)) walk(join(p, f)); }
+  else if (EXT.has(extname(p).toLowerCase())) files.push(p);
+};
+targets.forEach(walk);
+
+const findings = [];
+const add = (id, sev, file, line, excerpt, msg, raw) => {
+  if (ONLY && !ONLY.has(id)) return;
+  const lines = raw.split('\n');
+  if (/slop-ok/i.test(lines[line - 1] || '') || /slop-ok/i.test(lines[line - 2] || '')) return;
+  findings.push({ id, severity: sev, file: relative(process.cwd(), file), line, excerpt: excerpt.trim().slice(0, 110), message: msg });
+};
+
+const ms = (v) => (/ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000);
+const px = (v) => { const n = parseFloat(v); if (/rem$|em$/.test(v)) return n * 16; if (/px$/.test(v)) return n; return NaN; };
+const TEXT_SEL = /(^|[\s,>+~])(body|p|li|dd|td|th|blockquote|figcaption|label)(?![\w-])(?![^,]*::?(before|after|marker))/;
+let motionSeen = null, reducedSeen = false;
+
+/** Parcourt un CSS : appelle visit(selector, prop, value, line, atRules, blockDecls) pour chaque déclaration. */
+function walkCss(css, lineOffset, visit, onBlock) {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
+  const stack = []; let buf = ''; let bufLine = 1; let line = 1;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (ch === '{') {
+      const sel = buf.trim(); stack.push({ sel, decls: [], line: line + lineOffset }); buf = ''; bufLine = line;
+    } else if (ch === ';' || ch === '}') {
+      const d = buf.trim(); const top = stack[stack.length - 1];
+      if (d && top && !top.sel.startsWith('@') && d.includes(':')) {
+        const k = d.indexOf(':'); const prop = d.slice(0, k).trim().toLowerCase(); const value = d.slice(k + 1).trim();
+        const at = stack.filter((s) => s.sel.startsWith('@')).map((s) => s.sel);
+        const declLine = bufLine + lineOffset + (buf.slice(0, buf.indexOf(d)).match(/\n/g) || []).length;
+        top.decls.push({ prop, value });
+        visit(top.sel, prop, value, declLine, at);
+      }
+      buf = ''; bufLine = line;
+      if (ch === '}') { const b = stack.pop(); if (b && onBlock) onBlock(b); }
+    } else { if (!buf.trim() && ch !== '\n') bufLine = line; buf += ch; }
+    if (ch === '\n') line++;
+  }
+}
+
+function checkCss(css, file, raw, lineOffset = 0) {
+  const usesVars = /var\(--/.test(css);
+  const hasFocusVisible = /:focus-visible/.test(css);
+  if (/prefers-reduced-motion/.test(css)) reducedSeen = true;
+  walkCss(css, lineOffset, (sel, prop, value, line, at) => {
+    const ex = `${prop}: ${value}`;
+    const isDef = prop.startsWith('--');
+    // K1 : couleur littérale dans un fichier qui a déjà des variables (les définitions de variables sont la source)
+    if (usesVars && !isDef && /#[0-9a-f]{3,8}\b|rgba?\(\s*\d|hsla?\(\s*\d/i.test(value) && !/var\(--/.test(value) && !/^(box-shadow|text-shadow|filter)$/.test(prop)) {
+      add('K1', 'à vérifier', file, line, ex, 'Couleur en dur alors que le fichier utilise des variables : passer par la variable de sens (ou en créer une à la source).', raw);
+    }
+    // K2 : ombre hors échelle
+    if (!isDef && prop === 'box-shadow' && !/var\(--|^none$|^inherit$|inset/.test(value) && !/^0 0 0 \d+px/.test(value)) {
+      add('K2', 'à vérifier', file, line, ex, "Ombre improvisée : utiliser l'échelle d'élévation du projet (posé, flottant, au-dessus de tout).", raw);
+    }
+    // K4 : ease-in seul
+    if (/^(transition|animation)(-timing-function)?$/.test(prop) && /(^|[\s,])ease-in(?!-)/.test(value)) {
+      add('K4', 'fort', file, line, ex, 'ease-in fait démarrer lentement : une interface doit répondre tout de suite (ease-out, ou ease-in-out pour un déplacement).', raw);
+    }
+    // K5 : durée > 300 ms
+    if (/^(transition|animation)(-duration)?$/.test(prop)) {
+      const durs = (value.match(/(\d*\.?\d+)(ms|s)\b/g) || []).map(ms);
+      const d = prop.endsWith('-duration') || prop === 'animation' ? Math.max(0, ...durs) : Math.max(0, ...value.split(',').map((t) => { const m = t.match(/(\d*\.?\d+)(ms|s)\b/); return m ? ms(m[0]) : 0; }));
+      if (d > 300) add('K5', 'à vérifier', file, line, ex, `Durée de ${d} ms : au-delà de 300 ms, un geste paraît lent. Raccourcir, ou justifier avec « slop-ok: raison ».`, raw);
+      if (motionSeen === null && d > 0) motionSeen = { file, line };
+    }
+    // K6 : transition: all
+    if ((prop === 'transition' && /(^|,)\s*all\b/.test(value)) || (prop === 'transition-property' && /\ball\b/.test(value))) {
+      add('K6', 'fort', file, line, ex, 'transition: all anime aussi ce qui ne devrait pas bouger et coûte cher : nommer les propriétés.', raw);
+    }
+    // K7 : animer la mise en page
+    if ((prop === 'transition' || prop === 'transition-property') && /(^|[\s,])(width|height|top|left|right|bottom|margin[\w-]*|padding[\w-]*|max-height|max-width)\b/.test(value)) {
+      add('K7', 'à vérifier', file, line, ex, 'Animer width, height ou la position recalcule la mise en page à chaque image : passer par transform (scale, translate).', raw);
+    }
+    // K8 : scale(0)
+    if (/scale\(\s*0(\.0+)?\s*\)/.test(value)) add('K8', 'à vérifier', file, line, ex, "Rien n'apparaît de nulle part : partir de scale(0.9 à 0.97) avec un fondu.", raw);
+    // K10 : focus retiré
+    if (prop === 'outline' && /^(none|0)\b/.test(value) && !hasFocusVisible) {
+      add('K10', 'fort', file, line, `${sel} { ${ex} }`, 'Focus retiré sans :focus-visible de remplacement dans ce fichier : le clavier perd sa position.', raw);
+    }
+    // K11 : texte trop petit
+    if (prop === 'font-size') { const v = px(value); if (v && v < 14 && !/kbd|badge|axis|axe|tick|legend|caption|small|label|tag|count/i.test(sel)) add('K11', 'à vérifier', file, line, `${sel} { ${ex} }`, `Texte à ${v} px : 14 px minimum pour du texte qu'on lit (12–13 px seulement pour étiquettes et axes).`, raw); }
+    if (prop === 'font' && /\b(\d*\.?\d+)(px|rem)\b/.test(value)) { const m = value.match(/\b(\d*\.?\d+)(px|rem)\b/); const v = px(m[0]); if (v < 14 && TEXT_SEL.test(sel)) add('K11', 'à vérifier', file, line, `${sel} { ${ex} }`, `Texte courant à ${v} px : 14 px minimum.`, raw); }
+    // K12 : interligne serré sur du texte courant
+    if (prop === 'line-height' && /^\d*\.?\d+$/.test(value) && parseFloat(value) < 1.3 && TEXT_SEL.test(sel)) {
+      add('K12', 'à vérifier', file, line, `${sel} { ${ex} }`, 'Interligne sous 1,3 sur du texte courant : viser 1,4 à 1,6.', raw);
+    }
+    // K13 : interlettrage
+    if (prop === 'letter-spacing') {
+      const em = /em$/.test(value) ? parseFloat(value) : NaN;
+      if (em > 0.05 && TEXT_SEL.test(sel)) add('K13', 'à vérifier', file, line, `${sel} { ${ex} }`, 'Interlettrage large sur du texte courant : gêne la lecture (réservé aux capitales courtes).', raw);
+      if (em < -0.03) add('K13', 'à vérifier', file, line, `${sel} { ${ex} }`, "Lettres écrasées : au-delà de -0,03 em, les grands titres se touchent ; vérifier à l'œil.", raw);
+    }
+    // K14 : texte en dégradé
+    if (/^(-webkit-)?background-clip$/.test(prop) && /text/.test(value)) add('K14', 'fort', file, line, ex, 'Texte en dégradé : effet sans propos, illisible en contraste élevé (signature S5).', raw);
+  }, (block) => {
+    // K3 : trait fin + grande ombre diffuse sur la même surface
+    const border = block.decls.find((d) => /^border(-width)?$/.test(d.prop) && /\b1px\b/.test(d.value));
+    const shadow = block.decls.find((d) => { const m = d.prop === 'box-shadow' && d.value.match(/-?\d*\.?\d+(?:px)?\s+-?\d*\.?\d+(?:px)?\s+(\d*\.?\d+)px/); return m && parseFloat(m[1]) >= 16; });
+    if (border && shadow) add('K3', 'à vérifier', file, block.line, `${block.sel} { border… ; box-shadow: ${shadow.value} }`, 'Trait fin et grande ombre sur la même surface : choisir. Ombre pour un calque qui flotte, trait pour une limite ou un état.', raw);
+  });
+}
+
+const EMOJI = /\p{Extended_Pictographic}/u;
+function checkMarkup(src, file) {
+  const lineAt = (idx) => src.slice(0, idx).split('\n').length;
+  // CSS embarqué
+  for (const m of src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) checkCss(m[1], file, src, lineAt(m.index) - 1);
+  for (const m of src.matchAll(/\sstyle="([^"]*)"/g)) checkCss(`x{${m[1]}}`, file, src, lineAt(m.index) - 1);
+  const text = src.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, (s) => s.replace(/[^\n]/g, ' '));
+  // K20 : saut de niveau de titre
+  let prev = 0;
+  for (const m of text.matchAll(/<h([1-6])\b/gi)) {
+    const lv = +m[1];
+    if (prev && lv > prev + 1) add('K20', 'à vérifier', file, lineAt(m.index), m[0], `Titre h${lv} juste après un h${prev} : les niveaux ne se sautent pas (lecteurs d'écran, plan du document).`, src);
+    prev = lv;
+  }
+  const rules = [
+    ['K23', 'fort', /\b(images\.unsplash\.com|picsum\.photos|placehold\.(co|it)|via\.placeholder\.com|dummyimage\.com|placekitten\.com|loremflickr\.com)/gi, 'Image de banque ou factice chargée depuis un service tiers : utiliser une vraie image du projet, hébergée avec lui.'],
+    ['K25', 'à vérifier', /\b(plus que \d+|offre limitée|dernière chance|ne ratez pas|expire dans|derniers? exemplaires?|only \d+ left|limited time)\b/gi, "Urgence fabriquée : ne l'écrire que si elle est vraie et vérifiable."],
+    ['K26', 'à vérifier', />[^<]*\b(\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?|\d{10,13})\b[^<]*</g, 'Format machine affiché tel quel : écrire la date pour un humain (« 5 déc. 2026 », « il y a 2 h »).'],
+  ];
+  for (const [id, sev, re, msg] of rules) for (const m of text.matchAll(re)) add(id, sev, file, lineAt(m.index), m[0], msg, src);
+  // K21 : texte de remplissage, cherché seulement dans le texte visible (pas dans les classes ni les attributs)
+  for (const t of text.matchAll(/>([^<]+)</g)) {
+    const m = t[1].match(/\b(lorem ipsum|dolor sit amet|votre texte ici|your text here|texte à remplacer|placeholder text)\b/i) || t[1].match(/\b(TODO|TBD|FIXME)\b/);
+    if (m) add('K21', 'fort', file, lineAt(t.index + 1 + m.index), m[0], 'Texte de remplissage livré : écrire le vrai contenu, ou marquer clairement le provisoire hors de la page.', src);
+  }
+  // K22 : image sans alt
+  for (const m of text.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/gi)) add('K22', 'fort', file, lineAt(m.index), m[0], 'Image sans attribut alt : alt="" si décorative, sinon ce que montre l\'image.', src);
+  // K24 : emoji en icône dans un bouton, un lien, un titre ou un début d'élément de liste
+  for (const m of text.matchAll(/<(button|a|h[1-6]|li)\b[^>]*>\s*([^<]{0,6})/gi)) {
+    if (EMOJI.test(m[2])) add('K24', 'à vérifier', file, lineAt(m.index), m[0], "Emoji utilisé comme icône d'interface : rendu variable selon le système ; prendre une icône du jeu choisi (signature S10).", src);
+  }
+}
+
+for (const f of files) {
+  const raw = readFileSync(f, 'utf8');
+  const ext = extname(f).toLowerCase();
+  if (ext === '.css' || ext === '.scss') checkCss(raw, f, raw);
+  else checkMarkup(raw, f);
+}
+if (motionSeen && !reducedSeen) add('K9', 'fort', motionSeen.file, motionSeen.line, 'transition / animation', 'Le projet anime mais ne gère prefers-reduced-motion nulle part.', '');
+
+const order = { fort: 0, 'à vérifier': 1 };
+findings.sort((a, b) => order[a.severity] - order[b.severity] || a.file.localeCompare(b.file) || a.line - b.line);
+if (JSON_OUT) console.log(JSON.stringify({ files: files.length, findings }, null, 1));
+else {
+  let cur = '';
+  for (const x of findings) {
+    if (x.file !== cur) { cur = x.file; console.log('\n■ ' + cur); }
+    console.log(`  ${x.severity === 'fort' ? 'FORT      ' : 'À VÉRIFIER'} ${x.id.padEnd(3)} l.${String(x.line).padEnd(4)} ${x.excerpt}\n             → ${x.message}`);
+  }
+  const strong = findings.filter((x) => x.severity === 'fort').length;
+  console.log(`\n${files.length} fichier(s) lus · ${strong} fort · ${findings.length - strong} à vérifier. Fiche 17 pour le détail et le format des plans de correction.`);
+}
+process.exit(findings.some((x) => x.severity === 'fort') ? 1 : 0);
