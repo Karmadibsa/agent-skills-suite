@@ -33,3 +33,4 @@ docs/prive/
 
 # Rapports et sessions du banc d'évaluation (scripts/run_evals.py) : locaux, jamais publiés
 evals/resultats/
+evals/comparaison/
