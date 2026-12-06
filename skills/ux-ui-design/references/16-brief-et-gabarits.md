@@ -24,6 +24,16 @@ Exemple rempli :
 5. Éviter S3, S8, S9, S18 ; aucune donnée inventée (étiquette « données d'exemple ») ; recette slop_check + clavier.
 ```
 
+### 1.1 Relire le brief avant de coder : le test du choix par défaut
+
+Une comparaison menée en décembre 2026 (même demande, avec et sans skill de design) a montré qu'un brief rempli trop vite donne une page propre mais interchangeable. Avant de coder, relire chaque ligne du brief et se demander : « aurais-je écrit la même chose pour n'importe quel produit du même type ? » Si oui, la remplacer par un choix tiré de la ligne 2 (matière du sujet), et dire dans la réponse ce qui a changé.
+
+Trois règles pour que la page ait un caractère :
+
+- **Ouvrir par la chose la plus parlante du sujet.** Le haut de la page montre ce qui n'appartient qu'à ce produit : un petit simulateur, une donnée réelle, un objet du métier. Exemples : pour un service de vélos en libre-service, la disponibilité des stations les plus proches ; pour un outil de devis, un devis qui se calcule pendant qu'on tape. Plutôt qu'un gros chiffre et une grille de cartes de fonctionnalités.
+- **Une seule audace.** Un seul élément mémorable (typographie, couleur franche, interaction) ; tout le reste discret.
+- **Se méfier des styles « IA à la mode ».** En plus des signatures de la fiche 15, les rendus générés se regroupent aujourd'hui autour de quelques looks : fond crème + titre à empattements + accent terre cuite ; fond presque noir + un seul accent vert acide ou vermillon ; mise en page façon journal à filets fins ; kit de cartes SaaS identiques à ombre grise ; étiquette en capitales espacées au-dessus de chaque titre. Chacun peut convenir à un brief qui le demande ; il ne doit jamais être un choix par défaut.
+
 ## 2. Gabarits prêts à l'emploi (`assets/gabarits/`)
 
 HTML et CSS sans dépendance, un fichier par gabarit, thème clair et sombre (préférence système + bouton qui force `data-theme`), adaptatifs de 320 à 1920 px et au-delà. Les règles d'adaptation sont écrites en tête de chaque fichier. Contenu fictif et photos à remplacer, aucun témoignage ni chiffre de preuve inventé.
@@ -56,3 +66,8 @@ Résultat du détecteur sur ces gabarits (Exécuté, décembre 2026) : 0 signal 
 - Cibles d'au moins 40–44 px, focus visible 2 px, lien d'évitement, régions nommées.
 - `font-variant-numeric: tabular-nums` seulement dans les colonnes de chiffres et les heures alignées, pas dans le texte courant.
 - Pas d'animation d'entrée ; retour d'appui `scale(0.97)` désactivé en mouvement réduit.
+
+## Sources et crédits
+
+- §1.1 inspiré du skill `frontend-design` d'Anthropic (dépôt public `anthropics/skills`, licence Apache 2.0) : relecture du plan contre le choix par défaut, ouverture par l'élément caractéristique du sujet, une seule audace, liste des looks générés fréquents. Idées reformulées en français, aucun texte repris.
+- Principe du simulateur en haut de page observé dans une page produite avec le skill Impeccable (Paul Bakaus, https://github.com/pbakaus/impeccable, licence Apache 2.0) lors de la même comparaison.

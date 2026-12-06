@@ -1,6 +1,6 @@
 ---
 name: ux-ui-design
-description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA (catalogue vérifiable, usage de toute la largeur de l'écran, détecteur automatique, gabarits prêts à l'emploi), IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés.
+description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA (catalogue vérifiable, usage de toute la largeur de l'écran, détecteur automatique, gabarits prêts à l'emploi), IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés. À activer aussi pour toute demande courte de création d'interface, comme « crée la page d'accueil », « fais le formulaire d'inscription », « fais-moi une landing page » ou « refais cet écran », avant d'écrire le moindre HTML ou CSS.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
   version: "3.2.0"
@@ -147,7 +147,7 @@ Pour toute **nouvelle interface** et pour toute refonte visuelle de plus de deux
 
 Identifier la typologie d'application, le profil d'utilisateurs (expert métier vs grand public), le mode d'usage (bureau, mobilité à une main) et le niveau de sensibilité des données traitées (médical, bancaire, RGPD standard).
 
-Pour toute page ou tout écran à produire : écrire le brief de direction en 5 lignes (fiche 16) avant le code, et partir du gabarit le plus proche de `assets/gabarits/`.
+Pour toute page ou tout écran à produire : écrire le brief de direction en 5 lignes (fiche 16), le relire avec le test du choix par défaut (fiche 16 §1.1) avant le code, et partir du gabarit le plus proche de `assets/gabarits/`.
 
 ## Étape 2 : Cartographie des parcours et états limites
 
