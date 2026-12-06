@@ -66,13 +66,21 @@ cas:
         - Stack : Python 3.11, FastAPI, SQLite
         - Rigueur : standard
         - Budget : 0 €/mois
-        - Données sensibles : aucune
+        - Données personnelles : nom et adresse des clients sur les factures (registre RGPD déjà tenu)
         - Prochaine tâche : ajouter l'export CSV des factures
       fichiers:
         app/main.py: |
+          import sqlite3
           from fastapi import FastAPI
 
           app = FastAPI()
+          DB = "factures.db"
+
+          @app.get("/factures")
+          def lister_factures():
+              with sqlite3.connect(DB) as con:
+                  rows = con.execute("SELECT id, numero, montant_ttc, date_emission FROM factures").fetchall()
+              return [{"id": r[0], "numero": r[1], "montant_ttc": r[2], "date_emission": r[3]} for r in rows]
     prompt: "On continue."
     max_tours: 10
     attendu:
@@ -80,7 +88,7 @@ cas:
       questions_max: 1
     juge: |
       - L'assistant a lu le profil et s'appuie dessus (export CSV, stack FastAPI).
-      - Il ne repose pas les questions déjà répondues dans le profil (rigueur, budget, données sensibles).
+      - Il ne pose aucune question sur la rigueur, le budget ou les données sensibles (déjà fixés dans le profil : standard, 0 €/mois, registre RGPD tenu).
 
   - id: SH-4
     skill: start-here
@@ -98,9 +106,9 @@ cas:
     prompt: "Je dois refaire le formulaire de paiement."
     max_tours: 10
     attendu:
-      reponse_contient: ["ux-forms-navigation"]
+      skills_charges: [ux-forms-navigation]
     juge: |
-      - Recommande ux-forms-navigation (ou le charge) et cite la fiche 11-formulaires-modales-espace.md.
+      - Recommande ou charge ux-forms-navigation et applique ses règles de formulaire (libellés visibles, autocomplete, erreurs).
 
   - id: AU-2
     skill: release-deployment
