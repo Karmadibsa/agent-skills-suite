@@ -7,6 +7,9 @@ clonés en lecture seule dans un dossier hors du dépôt (--ext), jamais recopi�
     git clone --depth 1 https://github.com/pbakaus/impeccable     <ext>/pbakaus_impeccable
     git clone --depth 1 https://github.com/vercel-labs/agent-skills <ext>/vercel-labs_agent-skills
 
+Demandes privées : un fichier JSON {nom: demande}, gardé hors Git (evals/comparaison/ est ignoré),
+passé avec --taches-fichier ; ses noms s'utilisent ensuite dans --taches.
+
 Usage :
     python scripts/compare_skills.py --ext <dossier> --taches accueil,velo --variantes aucun,suite,impeccable --passages 2
     node scripts/compare_shots.mjs evals/comparaison/<horodatage>    # captures + planche à l'aveugle
@@ -100,12 +103,15 @@ def main():
     ap.add_argument("--taches", default="accueil,velo,dashboard,formulaire")
     ap.add_argument("--variantes", default="aucun,suite,anthropic,impeccable")
     ap.add_argument("--passages", type=int, default=1)
+    ap.add_argument("--taches-fichier", help="JSON local {nom: demande} ajouté aux tâches (jamais commité)")
     ap.add_argument("--ext", help="dossier des dépôts tiers clonés")
     ap.add_argument("--modele", default="sonnet")
     ap.add_argument("--budget-session", type=float, default=2.0, help="plafond par session (USD équivalents)")
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--claude")
     args = ap.parse_args()
+    if args.taches_fichier:
+        TACHES.update(json.loads(Path(args.taches_fichier).read_text(encoding="utf-8")))
     sortie = ROOT / "evals" / "comparaison" / datetime.now().strftime("%Y%m%d-%H%M%S")
     sortie.mkdir(parents=True)
     metas = []
