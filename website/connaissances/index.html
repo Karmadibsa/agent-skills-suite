@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Connaissances — Atelier visuel | Agent Skills Suite</title>
-  <meta name="description" content="Comprendre en 5 secondes par l'exemple visuel et interactif : cognition, WCAG, anti-slop, moodboards, KPI, précision numérique — chaque principe prouvé par un composant réel.">
+  <title>Connaissances — Agent Skills Suite</title>
+  <meta name="description" content="Douze principes concrets d'interface, de données et de méthode, reliés chacun à un vrai composant interactif à tester sur place.">
   <meta name="color-scheme" content="dark light">
   <script>
     (function () {
@@ -43,30 +43,28 @@
 
   <main id="contenu" class="shell know">
     <header class="know-head">
-      <h1>Voir, comprendre, prouver.</h1>
-      <p class="know-lead">Zéro long discours : chaque carte montre concrètement l'erreur et la solution en action, puis renvoie vers les composants qui la prouvent.</p>
+      <h1>Connaissances</h1>
+      <p class="know-lead">Un index simple : parcourez les principes, dépliez celui qui vous intéresse pour lire l'explication complète et tester le vrai composant qui l'illustre.</p>
     </header>
 
-    <div class="know-tools">
+    <search class="know-tools">
       <label class="know-search">
-        <span class="visually-hidden">Rechercher (français ou anglais)</span>
-        <input type="search" id="know-q" placeholder="Filtrer : contraste, Fitts, KPI, float, moodboard…" autocomplete="off">
+        <span class="visually-hidden">Filtrer les principes</span>
+        <input type="search" id="know-q" placeholder="Filtrer : Fitts, latence, cascade, filtre…" autocomplete="off">
       </label>
-      <div class="know-filters" role="group" aria-label="Filtrer par besoin" id="know-filters"></div>
-    </div>
+      <div class="know-filters" role="group" aria-label="Filtrer par domaine" id="know-filters"></div>
+    </search>
 
     <p class="know-count" id="know-count" aria-live="polite"></p>
-    <div class="know-grid" id="know-grid"></div>
-    <p class="know-empty" id="know-empty" hidden>Aucune carte ne correspond. Essayez un mot simple (« contraste », « KPI », « float »).</p>
+    <div class="know-list" id="know-list"></div>
   </main>
 
   <footer class="footer">
     <div class="shell footer-inner">
-      <p>Contenus sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> · Scripts et site sous MIT</p>
+      <p>Contenus sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> · Sources vérifiées selon notre <a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/references/gouvernance-connaissances.md">charte des connaissances</a></p>
       <nav class="footer-links" aria-label="Liens du pied de page">
         <a href="../">Accueil</a>
         <a href="../composants/">Composants</a>
-        <a href="https://github.com/Karmadibsa/agent-skills-suite">GitHub</a>
         <a href="../mentions-legales.html">Mentions légales</a>
       </nav>
     </div>

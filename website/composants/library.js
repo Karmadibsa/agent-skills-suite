@@ -338,46 +338,79 @@
   q.addEventListener('input', filter);
   readyOnly.addEventListener('change', filter);
 
-  // ---------- Détail ----------
-  function detail(c) {
+  // ---------- Panneau de détail (dialog + transition d'élément partagé) ----------
+  const dialog = $('comp-dialog');
+  let activeSlug = null;
+
+  const isReducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isInViewport = (elNode) => {
+    if (!elNode || elNode.hidden) return false;
+    const r = elNode.getBoundingClientRect();
+    return r.bottom > 0 && r.top < innerHeight;
+  };
+  const cardFor = (slug) => indexView.querySelector(`.card[data-slug="${CSS.escape(slug)}"]`);
+
+  function renderDetailContent(c) {
     const ready = c.status === 'ready';
     const i = intentOf(c.family);
     const sib = byIntent[i];
     const k = sib.indexOf(c);
     const prev = sib[k - 1], next = sib[k + 1];
-    const art = el('article', { class: 'detail', 'aria-labelledby': 'd-title' });
-    art.append(
-      el('nav', { class: 'crumbs', 'aria-label': "Fil d'Ariane" },
-        el('a', { href: '#', text: 'Tous les composants' }), el('span', { 'aria-hidden': 'true', text: ' / ' }),
-        el('a', { href: `#famille-${slugOf(c.family)}`, text: c.family })),
+
+    const closeBtn = el('button', {
+      type: 'button', class: 'btn btn-ghost dialog-close', 'aria-label': 'Fermer le panneau', text: 'Fermer',
+      onclick: () => closeDialog(),
+    });
+    const crumbs = el('nav', { class: 'crumbs', 'aria-label': "Fil d'Ariane" },
+      el('a', {
+        href: '#', text: 'Tous les composants',
+        onclick: (e) => { e.preventDefault(); closeDialog(); },
+      }),
+      el('span', { 'aria-hidden': 'true', text: ' / ' }),
+      el('a', {
+        href: `#famille-${slugOf(c.family)}`, text: c.family,
+        onclick: (e) => {
+          e.preventDefault();
+          const famId = `famille-${slugOf(c.family)}`;
+          closeDialog(() => {
+            history.replaceState(null, '', `#${famId}`);
+            document.getElementById(famId)?.scrollIntoView();
+          });
+        },
+      }));
+
+    const topBar = el('div', { class: 'dialog-top' }, crumbs, closeBtn);
+    const body = el('div', { class: 'dialog-body' });
+
+    body.append(
       el('header', { class: 'detail-head' },
         el('h1', { id: 'd-title', tabindex: '-1', text: c.name }),
         el('p', { class: 'entry-terms' }, el('b', { text: c.terms[0] }), c.terms.length > 1 ? ` · ${c.terms.slice(1).join(' · ')}` : ''),
         el('span', { class: `badge${ready ? ' badge-ready' : ''}`, text: ready ? 'Démo testée' : 'À venir : fiche et prompt prêts' })),
     );
     if (c.question || c.twist) {
-      art.append(el('div', { class: 'pitch' },
+      body.append(el('div', { class: 'pitch' },
         c.question ? el('p', { class: 'pitch-q' }, el('span', { text: 'Répond à ' }), el('strong', { text: `« ${c.question} »` })) : null,
         c.twist ? el('p', { class: 'pitch-t' }, el('span', { text: 'Ce qu\'il a de différent ' }), document.createTextNode(c.twist)) : null));
     }
-    if (ready) art.append(stage(c));
+    if (ready) body.append(stage(c));
 
     // Ordinateur et téléphone côte à côte : même information, deux dispositions
-    art.append(el('div', { class: 'devices' },
+    body.append(el('div', { class: 'devices' },
       el('section', {}, el('h2', { text: 'Sur ordinateur' }), el('p', { text: c.what })),
       el('section', {}, el('h2', { text: 'Sur téléphone' }), el('p', { text: c.phone }))));
     const facts = el('dl', { class: 'facts' });
     for (const [t, v] of [['À utiliser pour', c.use], ['À éviter', c.avoid], ['Clavier et lecteur d\'écran', c.keyboard], ['Mouvement réduit', c.reduced]]) {
       facts.append(el('div', {}, el('dt', { text: t }), el('dd', { text: v })));
     }
-    art.append(facts);
-    if (!ready && c.note) art.append(el('p', { class: 'idea-note', text: c.note }));
+    body.append(facts);
+    if (!ready && c.note) body.append(el('p', { class: 'idea-note', text: c.note }));
 
     const actions = el('div', { class: 'entry-actions' },
       el('button', { type: 'button', class: 'btn btn-primary', text: 'Copier le prompt', onclick: (e) => copy(promptFor(c), e.currentTarget, 'Prompt copié') }),
       el('button', { type: 'button', class: 'btn btn-ghost btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', text: 'Ajouter au lot', onclick: () => toggleLot(c.slug) }));
     if (!ready && c.issue) actions.append(el('a', { class: 'btn btn-ghost', href: `https://github.com/Karmadibsa/agent-skills-suite/issues/${c.issue}`, text: `Suivi : issue n° ${c.issue}` }));
-    art.append(actions);
+    body.append(actions);
     if (ready && c.code) {
       const panel = codePanel(c, `${c.slug}-code`);
       const toggle = el('button', {
@@ -390,31 +423,116 @@
         },
       });
       actions.insertBefore(toggle, actions.children[1]);
-      art.append(panel);
+      body.append(panel);
     }
-    art.append(el('nav', { class: 'pager', 'aria-label': `Autres composants : ${c.family}` },
+    body.append(el('nav', { class: 'pager', 'aria-label': `Autres composants : ${c.family}` },
       prev ? el('a', { href: `#${prev.slug}`, class: 'pager-prev' }, el('span', { text: 'Précédent' }), el('strong', { text: prev.name })) : el('span'),
       next ? el('a', { href: `#${next.slug}`, class: 'pager-next' }, el('span', { text: 'Suivant' }), el('strong', { text: next.name })) : el('span')));
-    return art;
+
+    dialog.replaceChildren(topBar, body);
+    saveLot();
+  }
+
+  let busy = false;
+  async function openDialog(c) {
+    if (busy) return;
+    const wasOpen = dialog.open;
+    const srcCard = !wasOpen ? cardFor(c.slug) : null;
+    const canMorph = !wasOpen && !isReducedMotion() && document.startViewTransition && document.visibilityState === 'visible' && isInViewport(srcCard);
+
+    activeSlug = c.slug;
+    document.title = `${c.name} — Bibliothèque de composants`;
+
+    if (canMorph) {
+      busy = true;
+      srcCard.style.viewTransitionName = 'comp-morph';
+      try {
+        await document.startViewTransition(() => {
+          srcCard.style.viewTransitionName = '';
+          dialog.style.viewTransitionName = 'comp-morph';
+          renderDetailContent(c);
+          if (!dialog.open) dialog.showModal();
+        }).finished.catch(() => {});
+      } finally {
+        dialog.style.viewTransitionName = '';
+        srcCard.style.viewTransitionName = '';
+        busy = false;
+      }
+    } else {
+      renderDetailContent(c);
+      if (!dialog.open) dialog.showModal();
+    }
+    dialog.scrollTop = 0;
+    $('d-title')?.focus({ preventScroll: true });
+  }
+
+  function clearHashIfComponent() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (CATALOG.some((x) => x.slug === id)) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+
+  async function closeDialog(after) {
+    if (!dialog.open || busy) { if (after) after(); return; }
+    const slug = activeSlug;
+    activeSlug = null;
+    document.title = 'Bibliothèque de composants — Agent Skills Suite';
+    clearHashIfComponent();
+
+    const targetCard = slug ? cardFor(slug) : null;
+    const canMorph = !isReducedMotion() && document.startViewTransition && document.visibilityState === 'visible' && isInViewport(targetCard);
+    if (canMorph) {
+      busy = true;
+      dialog.style.viewTransitionName = 'comp-morph';
+      try {
+        await document.startViewTransition(() => {
+          dialog.style.viewTransitionName = '';
+          targetCard.style.viewTransitionName = 'comp-morph';
+          dialog.close();
+        }).finished.catch(() => {});
+      } finally {
+        dialog.style.viewTransitionName = '';
+        targetCard.style.viewTransitionName = '';
+        busy = false;
+      }
+    } else {
+      dialog.close();
+    }
+    if (after) after();
+  }
+
+  dialog.addEventListener('close', () => {
+    dialog.style.viewTransitionName = '';
+    if (activeSlug) {
+      activeSlug = null;
+      document.title = 'Bibliothèque de composants — Agent Skills Suite';
+      clearHashIfComponent();
+    }
+  });
+
+  // Secours pour light-dismiss (closedby="any") quand le navigateur ne le gère pas encore nativement
+  if (!('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+    dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e)) closeDialog(); });
   }
 
   // ---------- Routage par l'ancre ----------
-  const head = document.querySelector('.lib-head');
-  let lastIndexScroll = 0;
+  view.replaceChildren(indexView);
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
     const c = CATALOG.find((x) => x.slug === id);
     if (c) {
-      if (view.firstChild === indexView) lastIndexScroll = scrollY;
-      head.hidden = true;
-      view.replaceChildren(detail(c));
-      document.title = `${c.name} — Bibliothèque de composants`;
-      scrollTo(0, 0);
-      $('d-title').focus({ preventScroll: true });
+      openDialog(c);
     } else {
-      head.hidden = false;
+      if (dialog.open) dialog.close();
+      activeSlug = null;
       document.title = 'Bibliothèque de composants — Agent Skills Suite';
-      if (view.firstChild !== indexView) { view.replaceChildren(indexView); scrollTo(0, id ? 0 : lastIndexScroll); }
       if (id) document.getElementById(id)?.scrollIntoView();
     }
     saveLot();

@@ -150,3 +150,62 @@ body:has(.lot-bar:not([hidden])) .lib { padding-bottom: calc(var(--s10) + 80px);
 @media (max-width: 420px) {
   .card-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Panneau natif (transition d'élément partagé) ---------- */
+.comp-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.comp-dialog:modal {
+  overscroll-behavior: contain;
+  width: min(1040px, calc(100vw - 32px));
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  color: var(--text);
+  overflow: auto;
+}
+.comp-dialog::backdrop {
+  background: color-mix(in srgb, var(--text) 45%, transparent);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.dialog-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s5);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.dialog-close { flex: none; }
+.dialog-body { padding: var(--s5) var(--s6) var(--s7); }
+.dialog-body .detail-head { margin-top: 0; }
+.dialog-body .detail-head h1 { font-size: clamp(1.875rem, 3.8vw, 2.75rem); }
+
+@media (max-width: 720px) {
+  .comp-dialog:modal {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .dialog-top { padding: var(--s2) var(--s4); }
+  .dialog-body { padding: var(--s4) var(--s4) var(--s6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,231 +1,157 @@
-/* Atelier visuel des connaissances : rendu interactif des mini-démos et liens vers ../composants/. */
+/* Connaissances : index éditorial simple. Déplier une ligne charge la démo réelle du composant associé. */
 (() => {
-  const CARDS = window.KNOWLEDGE_CARDS || [];
-  const grid = document.getElementById('know-grid');
-  const filtersEl = document.getElementById('know-filters');
+  const FICHES = window.CONNAISSANCES_FICHES || [];
+  const DOMAINES = ['Tous', 'Interface', 'Données', 'Méthode'];
   const qEl = document.getElementById('know-q');
+  const filtersEl = document.getElementById('know-filters');
   const countEl = document.getElementById('know-count');
-  const emptyEl = document.getElementById('know-empty');
+  const listEl = document.getElementById('know-list');
+  const themeBtn = document.getElementById('theme-toggle');
 
+  let activeDomain = 'Tous';
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
   const el = (tag, props = {}, ...children) => {
-    const n = document.createElement(tag);
+    const node = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) {
-      if (k === 'class') n.className = v;
-      else if (k === 'text') n.textContent = v;
-      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
-      else n.setAttribute(k, v);
+      if (k === 'class') node.className = v;
+      else if (k === 'text') node.textContent = v;
+      else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v);
     }
-    n.append(...children.filter(Boolean));
-    return n;
+    node.append(...children.filter(Boolean));
+    return node;
   };
 
-  // Thème clair/sombre partagé
-  const themeBtn = document.getElementById('theme-toggle');
+  function syncOpenFrames() {
+    const theme = currentTheme();
+    listEl.querySelectorAll('iframe[data-slug]').forEach((frame) => {
+      const target = `../composants/${frame.dataset.slug}/demo.html?theme=${theme}`;
+      if (frame.getAttribute('src') !== target) frame.setAttribute('src', target);
+    });
+  }
+
+  // Bascule thème clair/sombre + synchronisation des démos déjà ouvertes
   if (themeBtn) {
-    const cur = () => document.documentElement.getAttribute('data-theme') || 'light';
-    const sync = () => {
-      const m = cur();
+    const refreshTheme = () => {
+      const m = currentTheme();
       themeBtn.setAttribute('data-mode', m);
       themeBtn.setAttribute('aria-label', m === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
     };
     themeBtn.addEventListener('click', () => {
-      const next = cur() === 'dark' ? 'light' : 'dark';
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('ass-theme', next); } catch { /* stockage indisponible */ }
-      sync();
+      refreshTheme();
+      syncOpenFrames();
     });
     themeBtn.hidden = false;
-    sync();
+    refreshTheme();
   }
 
-  // Mini-laboratoires visuels / interactifs par carte
-  function buildLab(type) {
-    const lab = el('div', { class: 'lab' });
-    if (type === 'fitts') {
-      const seg = el('div', { class: 'lab-seg', role: 'radiogroup', 'aria-label': 'Choix groupés' });
-      ['Jour', 'Semaine', 'Mois'].forEach((lbl, i) => {
-        const b = el('button', { type: 'button', role: 'radio', 'aria-checked': i === 0, text: lbl,
-          onclick: () => seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-checked', x === b)) });
-        seg.append(b);
-      });
-      lab.append(el('div', { class: 'lab-split' },
-        el('div', { class: 'lab-col is-bad' },
-          el('span', { class: 'lab-tag', text: '9 choix en vrac (Hick)' }),
-          el('div', { class: 'lab-mini-dots' }, ...['1h', '6h', '12h', '1j', '3j', '7j', '14j', '1m', '1a'].map((t) => el('span', { text: t })))),
-        el('div', { class: 'lab-col is-good' },
-          el('span', { class: 'lab-tag', text: '3 choix ciblés (cliquer)' }),
-          seg)));
-    } else if (type === 'wcag') {
-      lab.append(el('div', { class: 'lab-split' },
-        el('div', { class: 'lab-col is-bad' },
-          el('span', { class: 'lab-tag', text: 'Contraste faible (~1,6:1)' }),
-          el('div', { class: 'lab-contrast-bad', text: 'Action principale peu lisible' })),
-        el('div', { class: 'lab-col is-good' },
-          el('span', { class: 'lab-tag', text: 'Contraste net (≥ 4,5:1)' }),
-          el('div', { class: 'lab-contrast-good', text: 'Action principale lisible' }))));
-    } else if (type === 'layout') {
-      lab.append(el('div', { class: 'lab-split' },
-        el('div', { class: 'lab-col is-bad' },
-          el('span', { class: 'lab-tag', text: 'Colonne étroite + 3 cartes' }),
-          el('div', { class: 'lab-wf-center', text: '52 % utile' })),
-        el('div', { class: 'lab-col is-good' },
-          el('span', { class: 'lab-tag', text: 'Grille large + démo directe' }),
-          el('div', { class: 'lab-wf-wide' }, el('span', { text: 'Titre' }), el('span', { text: 'Simulateur' })))));
-    } else if (type === 'moodboard') {
-      const box = el('div', { class: 'lab-mood', 'data-mood': 'papier' },
-        el('strong', { text: 'Carnet de terrain — Aperçu en direct' }),
-        el('button', { type: 'button', class: 'lab-mood-btn', text: 'Démarrer' }));
-      const row = el('div', { class: 'lab-row' });
-      [['papier', 'Papier'], ['tech', 'Technique'], ['nuit', 'Nocturne']].forEach(([m, lbl], i) => {
-        const b = el('button', { type: 'button', class: 'lab-btn', 'aria-pressed': i === 0, text: lbl,
-          onclick: () => {
-            box.dataset.mood = m;
-            row.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-          } });
-        row.append(b);
-      });
-      lab.append(row, box);
-    } else if (type === 'principles') {
-      const DATA = [
-        ['Purpose', 'Chaque bloc sert l’action n° 1 de la page.'],
-        ['Agency', 'Annuler / confirmer avant toute suppression.'],
-        ['Responsibility', 'Zéro fausse urgence, données minimales.'],
-        ['Familiarity', 'Commandes connues (Ctrl+K, Échap, Tab).'],
-        ['Flexibility', '320 à 1920 px, clavier et mouvement réduit.'],
-        ['Simplicity', 'Essentiel dégagé, détails à la demande.'],
-        ['Craft', 'États vide/erreur soignés, zéro texte coupé.'],
-        ['Delight', 'Réponse tactile nette ≤ 200 ms, zéro confetti.'],
-      ];
-      const out = el('p', { class: 'lab-out', text: `${DATA[0][0]} : ${DATA[0][1]}` });
-      const row = el('div', { class: 'lab-row' });
-      DATA.forEach(([k, v], i) => {
-        const b = el('button', { type: 'button', class: 'lab-btn', 'aria-pressed': i === 0, text: k,
-          onclick: () => {
-            out.textContent = `${k} : ${v}`;
-            row.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-          } });
-        row.append(b);
-      });
-      lab.append(row, out);
-    } else if (type === 'logoTest') {
-      lab.append(el('div', { class: 'lab-split' },
-        el('div', { class: 'lab-col is-bad' },
-          el('span', { class: 'lab-tag', text: 'Logo masqué = générique' }),
-          el('span', { text: '« Boostez votre espace IA » + 3 icônes carrées.' })),
-        el('div', { class: 'lab-col is-good' },
-          el('span', { class: 'lab-tag', text: 'Reconnaissable sans logo' }),
-          el('span', { text: 'Crochets [N1–N6] et vocabulaire du produit.' }))));
-    } else if (type === 'kpiBullet') {
-      lab.append(el('div', { class: 'lab-split' },
-        el('div', { class: 'lab-col is-bad' },
-          el('span', { class: 'lab-tag', text: 'Moyenne trompeuse' }),
-          el('span', { text: 'Note 3,4 / 5 (sans effectif ni action).' })),
-        el('div', { class: 'lab-col is-good' },
-          el('span', { class: 'lab-tag', text: 'Cible + décision (n=142)' }),
-          el('span', { text: '78 % / obj. 80 % → renforcer support.' }))));
-    } else if (type === 'freshness') {
-      const strip = el('div', { class: 'lab-bars14', 'aria-label': '14 jours de disponibilité' });
-      for (let i = 0; i < 14; i++) strip.append(el('i', { class: i === 4 ? 'w' : i === 10 ? 'd' : '' }));
-      const badge = el('p', { class: 'lab-out is-good', text: 'État : À jour · il y a 2 min' });
-      const btn = el('button', { type: 'button', class: 'lab-btn', text: 'Simuler donnée périmée',
-        onclick: () => {
-          const stale = badge.classList.toggle('is-bad');
-          badge.classList.toggle('is-good', !stale);
-          badge.textContent = stale ? 'État : Périmé (il y a 4 h) — Actualiser' : 'État : À jour · il y a 2 min';
-          btn.textContent = stale ? 'Actualiser maintenant' : 'Simuler donnée périmée';
-        } });
-      lab.append(strip, el('div', { class: 'lab-row' }, badge, btn));
-    } else if (type === 'floatState') {
-      const out = el('p', { class: 'lab-out', text: 'Cliquez pour tester 0,10 € + 0,20 € et une transition d’état' });
-      lab.append(
-        el('div', { class: 'lab-row' },
-          el('button', { type: 'button', class: 'lab-btn', text: 'Calcul Float JS',
-            onclick: () => { out.className = 'lab-out is-bad'; out.textContent = `Float IEEE 754 : 0.1 + 0.2 = ${0.1 + 0.2} €`; } }),
-          el('button', { type: 'button', class: 'lab-btn', text: 'Calcul Centimes',
-            onclick: () => { out.className = 'lab-out is-good'; out.textContent = `Entiers : 10 + 20 = ${10 + 20} centimes = 0,30 €`; } }),
-          el('button', { type: 'button', class: 'lab-btn', text: 'Saut illégal Brouillon→Expédiée',
-            onclick: () => { out.className = 'lab-out is-bad'; out.textContent = '409 Conflict : transition interdite avant paiement'; } })),
-        out);
-    } else if (type === 'acid') {
-      lab.append(el('div', { class: 'lab-split' },
-        el('div', { class: 'lab-col is-bad' },
-          el('span', { class: 'lab-tag', text: 'Sans transaction ACID' }),
-          el('span', { text: 'Débit écrit, crash avant crédit : 50 € perdus.' })),
-        el('div', { class: 'lab-col is-good' },
-          el('span', { class: 'lab-tag', text: 'Transaction atomique' }),
-          el('span', { text: 'Tout est validé ensemble ou tout annulé.' }))));
-    } else if (type === 'audit') {
-      lab.append(el('div', { class: 'lab-split' },
-        el('div', { class: 'lab-col is-bad' },
-          el('span', { class: 'lab-tag', text: '3 / 40 fichiers lus (7 %)' }),
-          el('span', { text: 'Annoncé « Audit complet 100 % ».' })),
-        el('div', { class: 'lab-col is-good' },
-          el('span', { class: 'lab-tag', text: 'Matrice honnête' }),
-          el('span', { text: 'Exécuté vs Lu vs Non fait, rien caché.' }))));
-    } else if (type === 'contextProof') {
-      const meter = el('div', { class: 'lab-meter', role: 'img', 'aria-label': '5 % du corpus chargés pour une tâche' }, el('span', { class: 'lab-meter-fill' }));
-      lab.append(meter, el('div', { class: 'lab-row' },
-        el('span', { class: 'know-proof', text: '[N1] Loi' }),
-        el('span', { class: 'know-proof', text: '[N2] Science' }),
-        el('span', { class: 'know-proof', text: '[N4] Ingénierie' }),
-        el('span', { class: 'know-proof', text: '[N5] Choix' }),
-        el('span', { class: 'know-proof', text: '[N6] À tester' })));
-    }
-    return lab;
+  function buildItem(f) {
+    const details = el('details', { class: 'know-item', id: f.id });
+    const summary = el('summary', { class: 'know-row' },
+      el('span', { class: 'know-num', text: f.num }),
+      el('span', { class: 'know-main' },
+        el('span', { class: 'know-title', text: f.titre }),
+        el('span', { class: 'know-summary', text: f.resume })),
+      el('span', { class: 'know-tags' },
+        el('span', { class: 'know-domain', text: f.domaine }),
+        el('span', { class: 'know-proof', text: f.niveau })),
+      el('span', { class: 'know-cue', 'aria-hidden': 'true' },
+        el('span', { class: 'cue-open', text: 'Lire' }),
+        el('span', { class: 'cue-close', text: 'Fermer' })));
+
+    const articleCol = el('div', { class: 'know-article' },
+      ...f.article.map((sec) => el('section', { class: 'know-sec' },
+        el('h2', { text: sec.h }),
+        el('p', { text: sec.p }))),
+      el('p', { class: 'know-src' },
+        el('strong', { text: 'Source : ' }),
+        document.createTextNode(f.source),
+        document.createTextNode(' · '),
+        el('a', { href: f.skill.url, text: f.skill.label })));
+
+    const frameSlot = el('div', { class: 'know-frame-wrap' });
+    const demoCol = el('aside', { class: 'know-demo', 'aria-label': `Composant de démonstration : ${f.composant.nom}` },
+      el('div', { class: 'know-demo-head' },
+        el('p', { class: 'know-demo-name' }, el('span', { text: 'Composant réel : ' }), el('strong', { text: f.composant.nom })),
+        el('p', { class: 'know-demo-cap', text: f.composant.legende })),
+      frameSlot,
+      el('p', { class: 'know-demo-link' },
+        el('a', { href: `../composants/#${f.composant.slug}`, text: 'Voir la fiche complète et le code →' })));
+
+    let loaded = false;
+    details.addEventListener('toggle', () => {
+      if (!details.open || loaded) return;
+      loaded = true;
+      frameSlot.replaceChildren(el('iframe', {
+        class: 'know-frame',
+        'data-slug': f.composant.slug,
+        title: `Démo : ${f.composant.nom}`,
+        loading: 'lazy',
+        src: `../composants/${f.composant.slug}/demo.html?theme=${currentTheme()}`,
+      }));
+    });
+
+    details.append(summary, el('div', { class: 'know-panel' }, articleCol, demoCol));
+    return details;
   }
 
-  const besoins = ['Tous', ...Array.from(new Set(CARDS.map((c) => c.besoin)))];
-  let activeBesoin = 'Tous';
+  const items = FICHES.map((f) => {
+    const node = buildItem(f);
+    listEl.append(node);
+    return { f, node };
+  });
 
-  besoins.forEach((b) => {
-    filtersEl.append(el('button', {
+  // Filtres domaine
+  DOMAINES.forEach((dom) => {
+    const btn = el('button', {
       type: 'button',
       class: 'know-pill',
-      'aria-pressed': b === activeBesoin,
-      text: b,
+      'aria-pressed': String(dom === activeDomain),
+      text: dom,
       onclick: () => {
-        activeBesoin = b;
-        filtersEl.querySelectorAll('.know-pill').forEach((p) => p.setAttribute('aria-pressed', p.textContent === activeBesoin));
-        render();
+        activeDomain = dom;
+        filtersEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === activeDomain)));
+        applyFilter();
       },
-    }));
+    });
+    filtersEl.append(btn);
   });
 
-  const nodes = CARDS.map((c) => {
-    const compLinks = (c.composants || []).map(([slug, label]) =>
-      el('a', { class: 'know-comp-link', href: `../composants/#${slug}`, text: `Preuve : ${label} →` }));
-    const card = el('article', { class: 'know-card', id: c.slug },
-      el('div', { class: 'know-card-top' },
-        el('span', { text: c.besoin }),
-        el('span', { class: 'know-proof', text: c.niveau })),
-      el('h2', { text: c.titre }),
-      buildLab(c.demoType),
-      el('p', { class: 'know-short', text: c.essentiel }),
-      el('p', { class: 'know-limit' }, el('strong', { text: 'Limite : ' }), c.limite),
-      el('div', { class: 'know-proofs' },
-        ...compLinks,
-        el('span', { class: 'know-src', text: c.skill })));
-    grid.append(card);
-    return { c, card, hay: norm([c.titre, c.besoin, c.essentiel, c.limite, c.skill, ...c.termes, ...(c.composants || []).flat()].join(' ')) };
-  });
-
-  function render() {
+  function applyFilter() {
     const words = norm(qEl.value).split(/\s+/).filter(Boolean);
     let shown = 0;
-    for (const item of nodes) {
-      const okBesoin = activeBesoin === 'Tous' || item.c.besoin === activeBesoin;
-      const okWords = words.every((w) => item.hay.includes(w));
-      const ok = okBesoin && okWords;
-      item.card.hidden = !ok;
+    items.forEach(({ f, node }) => {
+      const hay = norm([f.titre, f.resume, f.domaine, f.composant.nom, f.source, ...f.article.map((a) => `${a.h} ${a.p}`)].join(' '));
+      const matchDomain = activeDomain === 'Tous' || f.domaine === activeDomain;
+      const matchWords = words.every((w) => hay.includes(w));
+      const ok = matchDomain && matchWords;
+      node.hidden = !ok;
       if (ok) shown++;
-    }
-    emptyEl.hidden = shown > 0;
-    countEl.textContent = shown === CARDS.length
-      ? `${CARDS.length} démonstrations visuelles reliées aux composants de la bibliothèque`
-      : `${shown} démonstration${shown > 1 ? 's' : ''} sur ${CARDS.length}`;
+    });
+    countEl.textContent = shown === FICHES.length
+      ? `${FICHES.length} principes · cliquez sur une ligne pour lire l'explication et essayer le composant associé.`
+      : `${shown} sur ${FICHES.length} principes`;
   }
 
-  qEl.addEventListener('input', render);
-  render();
+  qEl.addEventListener('input', applyFilter);
+  applyFilter();
+
+  // Ouvrir automatiquement la fiche ciblée par l'ancre URL
+  function openFromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (target && target.classList.contains('know-item')) {
+      target.hidden = false;
+      target.open = true;
+      target.scrollIntoView();
+    }
+  }
+  addEventListener('hashchange', openFromHash);
+  openFromHash();
 })();
