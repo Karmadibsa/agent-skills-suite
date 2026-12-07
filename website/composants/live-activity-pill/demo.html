@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Pastille d'activité en cours</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="pill.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div class="lap-shell" data-activity-pill data-snippet>
+      <div class="lap-pill" data-expanded="false">
+        <button type="button" class="lap-trigger" aria-expanded="false" aria-controls="lap-panel">
+          <span class="lap-dot" aria-hidden="true"></span>
+          <span class="lap-summary">Export du rapport · <strong data-pct>64 %</strong></span>
+          <span class="lap-chev" aria-hidden="true">Détails</span>
+        </button>
+        <div class="lap-panel" id="lap-panel" hidden>
+          <p class="lap-desc">Compilation des 12 annexes PDF en cours. Vous pouvez continuer à travailler.</p>
+          <div class="lap-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-label="Avancement de l'export">
+            <span class="lap-fill" style="--lap-p: 0.64"></span>
+          </div>
+          <div class="lap-actions">
+            <button type="button" class="lap-btn" data-toggle-run>Mettre en pause</button>
+            <button type="button" class="lap-btn lap-btn-primary" data-finish>Terminer maintenant</button>
+          </div>
+        </div>
+      </div>
+      <p class="lap-live" aria-live="polite">Tâche en cours : 64 % effectués.</p>
+    </div>
+  </main>
+  <script src="pill.js"></script>
+</body>
+</html>

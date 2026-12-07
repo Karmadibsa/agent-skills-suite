@@ -1,0 +1,47 @@
+/* Graphique avant / après (slope chart) — isole une série au survol ou au focus. */
+:root {
+  --sl-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --sl-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --sl-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --sl-line: var(--ui-line, rgba(0, 0, 0, 0.12));
+  --sl-accent: var(--ui-accent, light-dark(#a8441a, #f07a2e));
+  --sl-up: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --sl-down: var(--ui-danger, light-dark(#b42318, #f08a7a));
+}
+
+.sl-card {
+  width: min(600px, 100%);
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--sl-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--sl-surface);
+  color: var(--sl-text);
+  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+}
+
+.sl-head { display: grid; gap: 2px; margin-bottom: 12px; }
+.sl-sub { color: var(--sl-muted); font-size: 0.875rem; }
+
+.sl-svg { width: 100%; height: auto; overflow: visible; }
+.sl-axis { stroke: var(--sl-line); stroke-width: 1; }
+.sl-col { fill: var(--sl-muted); font: 600 0.875rem/1.2 system-ui, sans-serif; text-anchor: middle; }
+
+.sl-row { cursor: pointer; transition: opacity var(--ui-dur-fast, 120ms); }
+.sl-row:focus-visible { outline: 2px solid var(--sl-accent); outline-offset: 3px; }
+.sl-stroke { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.sl-dot { stroke: var(--sl-surface); stroke-width: 2; }
+.sl-row.is-up .sl-stroke, .sl-row.is-up .sl-dot { stroke: var(--sl-up); fill: var(--sl-up); }
+.sl-row.is-down .sl-stroke, .sl-row.is-down .sl-dot { stroke: var(--sl-down); fill: var(--sl-down); }
+.sl-row.is-up .sl-dot { stroke: var(--sl-surface); }
+.sl-row.is-down .sl-dot { stroke: var(--sl-surface); }
+.sl-row.is-dim { opacity: 0.25; }
+.sl-row.is-active .sl-stroke { stroke-width: 3.5; }
+
+.sl-txt { fill: var(--sl-text); font: 500 0.875rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.sl-readout { margin: 12px 0 0; color: var(--sl-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.sl-readout strong { color: var(--sl-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-row { transition: none; }
+}

@@ -889,7 +889,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "waterfall-chart",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Cascade",
     "terms": [
       "waterfall chart",
@@ -904,7 +904,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Chaque étape lue avec son signe et son cumul ; tableau des données.",
     "note": "Comportement attendu : Totaux en couleur neutre, hausses et baisses distinguées aussi par le signe écrit, traits de liaison entre barres ; cohérent avec la fiche 10 de `ux-dataviz-admin`.",
-    "issue": 15
+    "issue": 15,
+    "code": {
+      "css": "waterfall.css",
+      "js": "waterfall.js",
+      "note": "Renseignez les étapes de variation (+/−) et les totaux dans STEPS ; les barres pointent le cumul à chaque point."
+    }
   },
   {
     "slug": "intensity-zones",
@@ -949,7 +954,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "slope-chart",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Avant / après (slope chart)",
     "terms": [
       "slope chart",
@@ -964,12 +969,17 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Chaque ligne lue avec ses deux valeurs et l'écart.",
     "note": "Comportement attendu : Libellés et valeurs aux deux bouts, éléments qui se croisent mis en avant, survol qui isole une ligne.",
-    "issue": 18
+    "issue": 18,
+    "code": {
+      "css": "slope.css",
+      "js": "slope.js",
+      "note": "Chaque série de DATA comporte deux mesures avant/après ; le survol ou le focus isole une ligne et affiche l'écart."
+    }
   },
   {
     "slug": "live-activity-pill",
     "family": "Informer d'un état",
-    "status": "idea",
+    "status": "ready",
     "name": "Pastille d'activité en cours",
     "terms": [
       "live activity pill",
@@ -984,7 +994,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Passage compact / étendu sans morphing.",
     "keyboard": "Bouton qui déplie le détail (aria-expanded) ; fin de tâche annoncée.",
     "note": "Comportement attendu : État compact et état étendu, transition qui morphe la forme (pas de fondu), annonce de la fin par une région live, mouvement réduit sans morphing.",
-    "issue": 19
+    "issue": 19,
+    "code": {
+      "css": "pill.css",
+      "js": "pill.js",
+      "note": "La pastille bascule son attribut aria-expanded et son panneau #lap-panel ; la région aria-live annonce les changements d'état."
+    }
   },
   {
     "slug": "segmented-control",
@@ -1014,7 +1029,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "toast-stack",
     "family": "Informer d'un état",
-    "status": "idea",
+    "status": "ready",
     "name": "Pile de notifications éphémères",
     "terms": [
       "toast stack",
@@ -1029,7 +1044,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Empilement sans animation.",
     "keyboard": "Région live polie ; pause au focus ; raccourci pour atteindre la pile.",
     "note": "Comportement attendu : Région live polie, pause au survol et au focus, glisser pour fermer au doigt, plafond de 3 visibles, mouvement réduit sans empilement animé.",
-    "issue": 21
+    "issue": 21,
+    "code": {
+      "css": "toast.css",
+      "js": "toast.js",
+      "note": "Utilisez push(msg) pour empiler jusqu'à 3 notifications visibles ; le survol et le focus mettent automatiquement la minuterie en pause."
+    }
   },
   {
     "slug": "data-table",
@@ -1054,7 +1074,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "filter-chips",
     "family": "Saisir et agir",
-    "status": "idea",
+    "status": "ready",
     "name": "Filtres en pastilles et vues enregistrées",
     "terms": [
       "filter chips",
@@ -1069,7 +1089,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Pastilles focalisables et supprimables au clavier ; nombre de résultats annoncé.",
     "note": "Comportement attendu : Ajout par menu avec recherche, pastilles au clavier, nombre de résultats annoncé, filtres reflétés dans l'URL, « Tout effacer ».",
-    "issue": 23
+    "issue": 23,
+    "code": {
+      "css": "filters.css",
+      "js": "filters.js",
+      "note": "Chaque pastille active se retire individuellement au clavier ; les vues enregistrées appliquent un jeu complet en un clic."
+    }
   },
   {
     "slug": "date-range-picker",
@@ -1154,7 +1179,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "skeleton-empty-states",
     "family": "Informer d'un état",
-    "status": "idea",
+    "status": "ready",
     "name": "Squelettes de chargement et états vides",
     "terms": [
       "skeleton loading",
@@ -1169,7 +1194,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Squelette fixe, sans scintillement.",
     "keyboard": "aria-busy pendant le chargement ; état vide et erreur avec bouton d'action.",
     "note": "Comportement attendu : Squelette sans scintillement en mouvement réduit, `aria-busy`, texte d'état vide qui dit quoi faire, erreur avec bouton Réessayer.",
-    "issue": 28
+    "issue": 28,
+    "code": {
+      "css": "states.css",
+      "js": "states.js",
+      "note": "Conservez une hauteur minimale constante sur le conteneur .st-body pour éviter tout décalage lors de la transition chargement -> données."
+    }
   },
   {
     "slug": "settings-page",

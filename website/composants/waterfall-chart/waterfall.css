@@ -1,0 +1,43 @@
+/* Graphique en cascade — lecture de l'écart étape par étape. */
+:root {
+  --wf-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --wf-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --wf-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --wf-line: var(--ui-line, rgba(0, 0, 0, 0.12));
+  --wf-up: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --wf-down: var(--ui-danger, light-dark(#b42318, #f08a7a));
+  --wf-total: var(--ui-chart-neutral, light-dark(#8c887f, #75726b));
+  --wf-accent: var(--ui-accent, light-dark(#a8441a, #f07a2e));
+}
+
+.wf-card {
+  width: min(640px, 100%);
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--wf-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--wf-surface);
+  color: var(--wf-text);
+  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+}
+
+.wf-head { display: grid; gap: 2px; margin-bottom: 12px; }
+.wf-sub { color: var(--wf-muted); font-size: 0.875rem; }
+
+.wf-svg { width: 100%; height: auto; overflow: visible; }
+.wf-grid { stroke: var(--wf-line); stroke-width: 1; }
+.wf-link { stroke: var(--wf-muted); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.65; }
+.wf-bar { cursor: pointer; transition: opacity var(--ui-dur-fast, 120ms); }
+.wf-bar.is-total { fill: var(--wf-total); }
+.wf-bar.is-up { fill: var(--wf-up); }
+.wf-bar.is-down { fill: var(--wf-down); }
+.wf-bar:focus-visible { outline: 2px solid var(--wf-accent); outline-offset: 2px; }
+
+.wf-lbl { fill: var(--wf-muted); font: 500 12px/1.2 system-ui, sans-serif; text-anchor: middle; }
+.wf-val { fill: var(--wf-text); font: 600 12px/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; text-anchor: middle; }
+.wf-readout { margin: 12px 0 0; color: var(--wf-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.wf-readout strong { color: var(--wf-text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-bar { transition: none; }
+}

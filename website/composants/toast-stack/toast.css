@@ -1,0 +1,76 @@
+/* Pile de notifications éphémères (max 3 visibles, tassement et dépliage au survol/focus). */
+:root {
+  --ts-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --ts-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --ts-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --ts-line: var(--ui-line, rgba(0, 0, 0, 0.12));
+  --ts-accent: var(--ui-accent, light-dark(#a8441a, #f07a2e));
+  --ts-accent-text: var(--ui-accent-text, light-dark(#fbf9f4, #14171c));
+}
+
+.ts-demo {
+  width: min(480px, 100%);
+  min-height: 290px;
+  display: grid;
+  align-content: space-between;
+  gap: 16px;
+  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  color: var(--ts-text);
+}
+
+.ts-triggers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ts-triggers button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--ts-line);
+  border-radius: var(--ui-radius-s, 6px);
+  background: var(--ts-surface);
+  color: var(--ts-text);
+  font: 600 0.875rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.ts-hint { margin: 0; text-align: center; color: var(--ts-muted); font-size: 0.875rem; }
+
+.ts-stack {
+  position: relative;
+  min-height: 156px;
+  display: grid;
+  align-content: end;
+  gap: 8px;
+}
+
+.ts-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--ts-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--ts-surface);
+  transform: translateY(var(--ts-y, 0px)) scale(var(--ts-s, 1));
+  transition: transform var(--ui-dur, 200ms) var(--ui-ease-out, ease-out), opacity var(--ui-dur-fast, 120ms);
+}
+
+.ts-toast[data-idx="1"] { --ts-y: 12px; --ts-s: 0.96; }
+.ts-toast[data-idx="2"] { --ts-y: 24px; --ts-s: 0.92; }
+.ts-stack:hover .ts-toast,
+.ts-stack:focus-within .ts-toast { --ts-y: 0px; --ts-s: 1; }
+
+.ts-actions { display: flex; gap: 6px; flex: none; }
+.ts-act, .ts-close {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--ts-line);
+  border-radius: var(--ui-radius-s, 6px);
+  background: transparent;
+  color: var(--ts-text);
+  font: 500 0.875rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.ts-act { border-color: var(--ts-accent); color: var(--ts-accent); }
+.ts-demo button:focus-visible { outline: 2px solid var(--ts-accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-toast { transition: none; --ts-y: 0px; --ts-s: 1; }
+}

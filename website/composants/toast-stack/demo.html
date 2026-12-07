@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Pile de notifications éphémères</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="toast.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="ts-demo" data-toast-stack data-snippet aria-label="Démo pile de notifications">
+      <div class="ts-triggers">
+        <button type="button" data-push="Brouillon enregistré">Enregistrer</button>
+        <button type="button" data-push="Élément archivé">Archiver</button>
+        <button type="button" data-push="Lien copié dans le presse-papiers">Copier le lien</button>
+      </div>
+      <p class="ts-hint">Plafond à 3 visibles · survoler ou tabuler déplie la pile et met la minuterie en pause.</p>
+      <div class="ts-stack" data-stack role="region" aria-label="Notifications" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="toast.js"></script>
+</body>
+</html>

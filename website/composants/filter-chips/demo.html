@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Filtres en pastilles et vues enregistrées</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="filters.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="fc-wrap" data-filters data-snippet aria-label="Filtres de tâches">
+      <div class="fc-views" role="group" aria-label="Vues enregistrées">
+        <button type="button" data-view="all" aria-pressed="false">Tout</button>
+        <button type="button" data-view="urgent" aria-pressed="true">Urgents ouverts</button>
+        <button type="button" data-view="review" aria-pressed="false">À relire</button>
+      </div>
+
+      <div class="fc-bar">
+        <div class="fc-chips" data-chips aria-label="Filtres actifs"></div>
+        <div class="fc-controls">
+          <label class="fc-add">
+            <span class="visually-hidden">Ajouter un filtre</span>
+            <select data-add-select>
+              <option value="">+ Ajouter un filtre</option>
+              <option value="statut:Ouvert">Statut : Ouvert</option>
+              <option value="statut:À relire">Statut : À relire</option>
+              <option value="priorite:Haute">Priorité : Haute</option>
+              <option value="zone:Mobile">Zone : Mobile</option>
+            </select>
+          </label>
+          <button type="button" class="fc-clear" data-clear>Tout effacer</button>
+        </div>
+      </div>
+
+      <p class="fc-count" data-count aria-live="polite"></p>
+      <ul class="fc-list" data-list></ul>
+    </section>
+  </main>
+  <script src="filters.js"></script>
+</body>
+</html>

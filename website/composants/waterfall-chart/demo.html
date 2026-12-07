@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Cascade (waterfall chart)</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="waterfall.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="wf-card" data-waterfall data-snippet aria-labelledby="wf-title">
+      <figcaption id="wf-title" class="wf-head">
+        <strong>Trésorerie du mois : de 4 200 € à 3 370 €</strong>
+        <span class="wf-sub">Chaque barre part là où la précédente s'arrête.</span>
+      </figcaption>
+      <svg class="wf-svg" viewBox="0 0 600 260" role="img" aria-label="Diagramme en cascade montrant la variation de trésorerie de 4 200 € à 3 370 €"></svg>
+      <p class="wf-readout" aria-live="polite">Survolez ou sélectionnez une étape pour lire son détail cumulé.</p>
+    </figure>
+  </main>
+  <script src="waterfall.js"></script>
+</body>
+</html>

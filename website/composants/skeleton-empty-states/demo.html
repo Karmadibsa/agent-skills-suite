@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Squelettes de chargement et états vides</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="states.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="st-wrap" data-states data-snippet aria-labelledby="st-title">
+      <header class="st-head">
+        <div>
+          <h2 id="st-title">Factures du mois</h2>
+          <p class="st-sub">Basculer d'un état à l'autre pour vérifier la tenue de mise en page.</p>
+        </div>
+        <div class="st-tabs" role="group" aria-label="État simulé">
+          <button type="button" data-mode="loading" aria-pressed="true">Chargement</button>
+          <button type="button" data-mode="empty" aria-pressed="false">Vide</button>
+          <button type="button" data-mode="error" aria-pressed="false">Erreur</button>
+          <button type="button" data-mode="ready" aria-pressed="false">Données</button>
+        </div>
+      </header>
+
+      <div class="st-body" data-stage aria-busy="true">
+        <ul class="st-skel" aria-label="Chargement en cours">
+          <li><span class="st-line st-w70"></span><span class="st-line st-w35"></span></li>
+          <li><span class="st-line st-w55"></span><span class="st-line st-w30"></span></li>
+          <li><span class="st-line st-w65"></span><span class="st-line st-w25"></span></li>
+        </ul>
+      </div>
+      <p class="st-live" aria-live="polite">Chargement des factures en cours…</p>
+    </section>
+  </main>
+  <script src="states.js"></script>
+</body>
+</html>

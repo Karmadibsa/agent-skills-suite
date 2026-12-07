@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Avant / après (slope chart)</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="slope.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="sl-card" data-slope data-snippet aria-labelledby="sl-title">
+      <figcaption id="sl-title" class="sl-head">
+        <strong>Temps de chargement médian par canal (T1 → T4)</strong>
+        <span class="sl-sub">Cliquer ou focaliser une ligne pour l'isoler.</span>
+      </figcaption>
+      <svg class="sl-svg" viewBox="0 0 560 280" role="img" aria-label="Graphique avant-après comparant 5 canaux entre T1 et T4"></svg>
+      <p class="sl-readout" aria-live="polite">Survolez ou tabulez sur un canal pour comparer ses deux mesures.</p>
+    </figure>
+  </main>
+  <script src="slope.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+/* Pastille d'activité en cours — forme compacte qui s'ouvre vers un panneau d'actions. */
+:root {
+  --lap-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --lap-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --lap-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --lap-line: var(--ui-line, rgba(0, 0, 0, 0.12));
+  --lap-accent: var(--ui-accent, light-dark(#a8441a, #f07a2e));
+  --lap-accent-text: var(--ui-accent-text, light-dark(#fbf9f4, #14171c));
+  --lap-good: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+}
+
+.lap-shell { width: min(440px, 100%); display: grid; justify-items: center; gap: 14px; font: 400 0.9375rem/1.45 system-ui, sans-serif; color: var(--lap-text); }
+
+.lap-pill {
+  width: 100%;
+  max-width: 310px;
+  border: 1px solid var(--lap-line);
+  border-radius: 999px;
+  background: var(--lap-surface);
+  overflow: hidden;
+  transition: transform var(--ui-dur, 200ms) var(--ui-ease-out, ease-out);
+}
+.lap-pill[data-expanded="true"] {
+  max-width: 440px;
+  border-radius: var(--ui-radius-l, 16px);
+}
+
+.lap-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.lap-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--lap-accent);
+  flex: none;
+}
+.lap-pill.is-done .lap-dot { background: var(--lap-good); }
+.lap-summary { flex: 1; text-align: left; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lap-chev { color: var(--lap-muted); font-size: 0.875rem; font-weight: 600; }
+
+.lap-panel { padding: 4px 16px 16px; display: grid; gap: 12px; border-top: 1px solid var(--lap-line); }
+.lap-panel[hidden] { display: none; }
+.lap-desc { margin: 8px 0 0; color: var(--lap-muted); font-size: 0.875rem; }
+
+.lap-track { height: 8px; border-radius: 999px; background: var(--lap-line); overflow: hidden; }
+.lap-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--lap-accent);
+  transform-origin: left;
+  transform: scaleX(var(--lap-p, 0));
+  transition: transform var(--ui-dur, 200ms) linear;
+}
+.lap-pill.is-done .lap-fill { background: var(--lap-good); }
+
+.lap-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lap-btn {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--lap-line);
+  border-radius: var(--ui-radius-s, 6px);
+  background: transparent;
+  color: var(--lap-text);
+  font: 500 0.875rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.lap-btn-primary { border-color: var(--lap-accent); background: var(--lap-accent); color: var(--lap-accent-text); }
+.lap-live { margin: 0; color: var(--lap-muted); font-size: 0.875rem; text-align: center; }
+.lap-shell button:focus-visible { outline: 2px solid var(--lap-accent); outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lap-pill, .lap-fill { transition: none; }
+}
