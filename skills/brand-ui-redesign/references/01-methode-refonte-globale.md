@@ -1,0 +1,24 @@
+---
+title: Méthode de refonte globale en 6 portes
+---
+
+# Protocole de refonte globale de zéro
+
+Une refonte globale échoue quand on commence par modifier les fichiers CSS de l'application avant d'avoir arrêté l'identité, les planches et les maquettes. Ces 6 portes cadrent la progression sans tunnel ni refonte cassante.
+
+## Tableau des 6 portes et critères de passage
+
+| Porte | Livrable principal | Critère d'acceptation | Garde-fou |
+|---|---|---|---|
+| **1. Table rase raisonnée** | Note courte (`docs/da/diagnostic-refonte.md`) | Liste claire « on garde (métier/données) » vs « on refait de zéro (DA/UI) » + ornière nommée | Ne pas réinventer les routes ni casser les données existantes |
+| **2. Marque, sémiotique & logo** | Plateforme + `docs/da/logo/` (`.svg`) + table des signes | Logo lisible à `16 px` et `48 px`, clair/sombre/mono, grammaire d'icônes et d'états fixée | Zéro lettre blanche dans un carré arrondi (`S15`), zéro point final factice (`S24`) |
+| **3. Planches d'ambiance** | `docs/da/planches.html` (3 directions distinctes) | 3 univers non interchangeables avec palette OKLCH, typos, logo, titre et 1 composant réel chacun | L'utilisateur choisit ou combine avant la porte 4 (en mode auto, motiver le choix) |
+| **4. Design system** | `docs/da/design-system.md` + `tokens.css` | Jetons nommés par rôle, contrastes WCAG >= 4,5:1, règle 1 carte max (`S18`), divulgation progressive | Pas d'effet verre/ombre gratuite, icônes SVG utilitaires (`S27`) |
+| **5. Maquettes HTML** | 2 à 4 fichiers dans `docs/da/maquettes/*.html` | Rendu `1440 px` et `375 px` vérifié (0 débordement, `100dvh` d'action si mobile), `0` fort `code_check` | Ne toucher aucun composant applicatif avant validation des maquettes |
+| **6. Migration par lots** | Plan `docs/da/migration-lots.md` + lots appliqués | Lot 1 jetons → Lot 2 coquille/nav → Lot 3 écrans → Lot 4 revue `design-excellence-review` | Chaque lot garde l'application compilable et testable |
+
+## Règles de migration sans casse
+
+- **Séparer les chantiers** : ne jamais mélanger refonte de schéma de données et refonte graphique dans le même lot.
+- **Basculer par couche** : installer d'abord les nouveaux tokens en parallèle si l'ancien style reste actif sur les routes non migrées, puis retirer l'ancien CSS route par route.
+- **Vérifier après chaque lot** : test visuel `1440` + `375 px` + parcours clavier complet.

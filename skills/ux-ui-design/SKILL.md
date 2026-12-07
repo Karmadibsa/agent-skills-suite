@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA (catalogue vérifiable, usage de toute la largeur de l'écran, détecteur automatique, gabarits prêts à l'emploi), IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés. À activer aussi pour toute demande courte de création d'interface, comme « crée la page d'accueil », « fais le formulaire d'inscription », « fais-moi une landing page » ou « refais cet écran », avant d'écrire le moindre HTML ou CSS.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "3.5.0"
+  version: "3.6.0"
   standard: "agentskills.io"
 ---
 
@@ -104,6 +104,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/18-socle-excellence-et-actions.md | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
 | references/19-profils-sectoriels-socle.md | Architecture 4 couches et packs sectoriels pilotes (santé/finance #84, sport/objets connectés #85) | Dès que le projet touche la santé, la finance, les paiements, le sport ou des objets connectés |
 | references/20-perception-gestalt-typo-latence.md | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`55–75ch`, `tabular-nums`) et seuils de latence de Nielsen (`<= 100 ms`, `1 s`, `10 s`) | Travail fin sur le groupement visuel, la lecture longue, les chiffres ou les états d'attente |
+| references/21-semiotique-et-affordances.md | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation progressive en 3 étages | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque la surcharge dès le 1er niveau |
 
 ## Skills spécialisés de la même famille
 
@@ -112,6 +113,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | `ux-forms-navigation` | Mobile à une main et desktop, navigation, listes, kanban, statuts, formulaires, modales, optimisation de l'espace | La tâche touche un formulaire, une navigation, une liste ou l'adaptation mobile/desktop |
 | `ux-dataviz-admin` | Choix des graphiques, back-office, dashboards, Core Web Vitals côté interface, défilement | Dashboard, graphique, écran d'administration ou performance perçue |
 | `ux-art-direction` | Direction artistique, monde visuel hors cliché, lumière et élévation, typographie de marque, logos, archétypes produits | Obligatoire sur toute interface ou page neuve sans charte existante ; identité visuelle, charte, refonte esthétique |
+| `brand-ui-redesign` | Refonte globale de zéro : diagnostic, plateforme de marque, logo SVG, moodboards, design system, maquettes HTML et migration | Refonte complète de la DA et de l'interface en repartant de zéro |
 | `ux-feedback-module` | Spécification complète du module « Bug ou idée ? » | Ajout ou maintenance du module de retours contextuels |
 
 Si le skill spécialisé n'est pas installé, le signaler et appliquer le socle de ce skill sans inventer les règles manquantes.
@@ -187,6 +189,8 @@ Sélectionner les composants et motifs d'interaction adaptés aux données réel
 - **Mobile d'action dans `100dvh`** : sur une vue active mobile (chronomètre, lecteur, suivi temps réel), l'en-tête compact, l'indicateur principal et les commandes du bas tiennent ensemble dans `100dvh` sans scroll obligatoire à `375×812 px`.
 - **Icônes SVG sur contrôles utilitaires (`S27`)** : pour les bascules d'en-tête (son, thème, réglages, fermer) et les commandes de transport (pause, lecture, suivant), utiliser une icône SVG inline propre (`stroke="currentColor"`, `aria-label` explicite + `aria-pressed` si bascule) plutôt qu'une pilule textuelle longue.
 - **Zéro débordement à `375 px`** : `box-sizing: border-box`, `overflow-x: clip` sur `body`, `min-width: 0` sur les enfants flex/grid, aucune largeur fixe dépassant `100%`.
+- **Divulgation progressive par défaut (`[COG-02]`)** : n'exposer au 1er niveau que l'essentiel pour agir (<= 5 choix/blocs majeurs visibles) ; ranger options secondaires, filtres avancés et explications longues dans `<details>`, panneau ou tiroir à la demande.
+- **Sémiotique et affordances (`fiche 21`)** : un signe = un sens unique ; ce qui est cliquable le montre sans survol, et une étiquette informative ne mime jamais un bouton.
 
 ## Étape 6 : Implémentation technique rigoureuse
 

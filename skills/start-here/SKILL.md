@@ -157,6 +157,7 @@ Remplir `.agents/profile.md` à partir de `references/profile-template.md`.
 | Formulaire, navigation, liste, adaptation mobile ou desktop | `ux-forms-navigation` | `ux-ui-design` pour le socle |
 | Graphique, dashboard, back-office | `ux-dataviz-admin` | `qa-perf-observability` |
 | Identité visuelle, charte, refonte esthétique | `ux-art-direction` | `ux-ui-design` |
+| Refonte globale de zéro (image de marque, logo, moodboard, design system et maquettes) | `brand-ui-redesign` | `design-excellence-review` |
 | Module de retours « Bug ou idée ? » | `ux-feedback-module` | `qa-perf-observability` |
 | Effet ou composant « qui a du caractère », capture d'un composant à reproduire, bibliothèque de composants | `ux-component-library` | `ux-ui-design` |
 | Animations, motion design, site ou pitch « qui impressionne », style start-up | `ux-motion-design` | `ux-art-direction` |

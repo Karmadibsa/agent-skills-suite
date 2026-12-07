@@ -11,7 +11,7 @@ Principe retenu : **un skill = une mission autonome distincte** avec déclencheu
 | `design-excellence-review` (#80) | **Créé (23e skill)** | Mission autonome claire (revue positive en lecture seule des principes maison + rendu), distincte de la création (`ux-ui-design`) et de l'audit sécurité/backend (`full-project-audit`) |
 | `ux-research-validation` (#77/#111) | **Enrichir existant d'abord** | Couvrir protocole utilisateur / tests dans `project-discovery-validation` ; scinder plus tard seulement si besoin autonome prouvé |
 | `project-memory-context` (#53/#54) | **Intégré dans l'existant** | Porté par `product-spec-docs` (fiche `03`) + `start-here` (`sessions-en-parallele.md`) + `check_skills.py --budget` |
-| `brand-identity-design` (#72/#112) | **Enrichir `ux-art-direction`** | Monde visuel et planches d'ambiance intégrés en fiche `07` ; pas de double entrée concurrente |
+| `brand-identity-design` / `brand-ui-redesign` (#72/#112) | **Créé (24e skill `brand-ui-redesign`)** | Mission autonome bout-en-bout demandée : refonte globale de zéro (image de marque, sémiotique, logo SVG, planches, design system, maquettes et migration par lots), en lien avec `ux-art-direction` et `ux-ui-design` |
 | `knowledge-research-validation` (#97) | **Intégré en fiche transverse** | Porté par `start-here/references/gouvernance-connaissances.md` + contrôle IDs dans `check_skills.py` |
 | `creative-production` (#55/#73) | **Différé (enrichir existant)** | `ux-art-direction`, `ux-motion-design` et `presentation-html` couvrent le besoin actuel |
 | `product-analytics` (#122) | **Différé** | Relier à `ux-dataviz-admin` (fiche `11`) et `project-discovery-validation` tant qu'aucun workflow autonome n'est requis |

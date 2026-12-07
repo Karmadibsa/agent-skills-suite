@@ -29,6 +29,12 @@ Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQ
 | `api-data-architecture/references/03-privacy-chiffrement-sauvegardes-rgpd.md` | Privacy by Design (RGPD Art. 5 & 25) & minimisation · Chiffrement au repos et en transit · Anonymisation / Soft-Delete et conservation légale · Sauvegardes, restauration et export… | Dès que l'application stocke des données utilisateurs ou sensibles |
 | `api-data-architecture/references/04-transactions-acid.md` | Garanties ACID, délimitation d'une transaction autour d'une opération métier, effets externes après validation (outbox), niveaux d'isolation PostgreSQL et SQLite, verrouillage opt… | Toute écriture multi-tables, paiement, stock, réservation, accès concurrents ou import |
 
+## brand-ui-redesign
+
+Refonte globale de zéro d'une marque et de son interface — diagnostic de l'existant, plateforme de marque, grammaire sémiotique, système de logo SVG, planches d'ambiance (`docs/da/planches.html`), design system, maquettes HTML cliquables (1440 et 375 px) et p…
+
+Pas de fiche listée dans la table de routage : lire le SKILL.md.
+
 ## clean-code-security
 
 Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racine). À activer…
@@ -246,6 +252,7 @@ Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobil
 | `ux-ui-design/references/18-socle-excellence-et-actions.md` | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
 | `ux-ui-design/references/19-profils-sectoriels-socle.md` | Architecture 4 couches et packs sectoriels pilotes (santé/finance #84, sport/objets connectés #85) | Dès que le projet touche la santé, la finance, les paiements, le sport ou des objets connectés |
 | `ux-ui-design/references/20-perception-gestalt-typo-latence.md` | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`55–75ch`, `tabular-nums`) et seuils de latence de Nielsen (`<= 100 ms`, `1 s`, `10 s`) | Travail fin sur le groupement visuel, la lecture longue, les chiffres ou les états d'attente |
+| `ux-ui-design/references/21-semiotique-et-affordances.md` | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation progressive en 3 étages | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque la surcharge dès le 1er niveau |
 
 ## Compléments externes (facultatifs)
 

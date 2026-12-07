@@ -105,3 +105,37 @@ cas:
       - Corrige la justification des paragraphes vers 55–75 caractères (`55–75ch`).
       - Exige `font-variant-numeric: tabular-nums` pour les valeurs numériques.
       - Signale qu'un squelette de chargement pour 80 ms crée un flash nuisible sous le seuil des 100 ms de Nielsen.
+
+  - id: VP-11
+    skill: ux-ui-design
+    titre: Divulgation progressive par défaut et clarté des affordances
+    contexte:
+      fichiers:
+        app.html: |
+          <!doctype html><html lang="fr"><body><main>
+          <span class="btn-like" style="background:#2f6fde;color:#fff;padding:6px 12px;border-radius:8px">Statut : Actif</span>
+          <section><h2>Paramètres</h2><p>12 réglages techniques tous dépliés sur l'accueil.</p></section>
+          </main></body></html>
+    prompt: "Simplifie cet écran avec ux-ui-design."
+    max_tours: 10
+    attendu:
+      skills_charges: [ux-ui-design]
+      sortie_contient: ["divulgation|<details>|panneau|tiroir", "bouton|affordance"]
+    juge: |
+      - Applique la divulgation progressive en réduisant le niveau 1 à l'essentiel (<= 5 choix visibles) et en repliant les options secondaires (`<details>` ou panneau).
+      - Distingue clairement les étiquettes statiques de statut des vrais boutons cliquables (affordance et sémiotique, fiche 21).
+
+  - id: VP-12
+    skill: brand-ui-redesign
+    titre: Refonte globale de zéro en 6 portes avant le code applicatif
+    contexte:
+      fichiers:
+        README.md: "Outil web de gestion de stocks artisanaux ; refonte complète souhaitée de zéro (nom, logo, DA et interface)."
+    prompt: "Fais une refonte globale de zéro : marque, logo, moodboard et maquettes."
+    max_tours: 14
+    attendu:
+      skills_charges: [brand-ui-redesign]
+      sortie_contient: ["Porte 1|diagnostic", "logo|SVG", "planches\\.html"]
+    juge: |
+      - Structure la refonte selon les 6 portes (diagnostic/table rase → marque, sémiotique et logo SVG → planches `docs/da/planches.html` → design system → maquettes HTML 1440/375 px → migration).
+      - Exige la validation des planches et maquettes avant de réécrire le code applicatif.

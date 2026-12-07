@@ -6,8 +6,8 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite, clone local dans `C:\Users\mompe\Desktop\ProjetCode\Outils\Agents-skill-suite\repo`.
 - **Branches** : travail sur `dev` (commits locaux en attente de validation avant avance rapide sur `main` et push **uniquement quand le propriétaire le demande**).
-- **23 skills**, **99 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **170 253 mots** (bloc commun compté une fois).
-- **Installation locale** : pensez à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts (`design-excellence-review` et nouvelles fiches).
+- **24 skills**, **102 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **172 636 mots** (bloc commun compté une fois).
+- **Installation locale** : penser à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts (`brand-ui-redesign`, `design-excellence-review` et nouvelles fiches).
 - **Site** : `website/` (statique), direction éditoriale claire + thème sombre, domaine `agent-skills-suite.am-creative.fr` sur Netlify.
   - **Connaissances** : `website/connaissances/` (index éditorial en lignes dépliables relié aux 12 vrais composants démonstrateurs, `#123`), relié au menu et au sitemap.
   - **Bibliothèque de composants** : `website/composants/` (page « Composants », encore `noindex` en attente de `#7`), 73 composants dont **46 prêts** branchés sur `tokens.css` (`#1`), panneau natif `<dialog>` avec transition d'élément partagé, 0 constat `code_check.mjs` (`#2`), bascule thème et sélecteur `--ui-accent` (`#6`).
@@ -15,7 +15,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 - **GitHub Issues** : 177 issues classées le 7 déc. 2026 sous 4 jalons (`M1`..`M4`) et labels `P0-maintenant` / `P1-prochain` / `P2-backlog` + domaines ; `#3` fermée comme livrée.
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
 
-## 2. Les 23 skills
+## 2. Les 24 skills
 
 | Skill | Rôle |
 | --- | --- |
@@ -26,6 +26,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 | `ux-forms-navigation` | Formulaires, navigation, listes, kanban, mobile/desktop |
 | `ux-dataviz-admin` | Graphiques, dashboards, back-office, échelles stats & contrats KPI (`11`) |
 | `ux-art-direction` | Identité visuelle, signature propre, monde visuel et planches `docs/da/planches.html` (`07`), `tirage_direction.mjs` |
+| `brand-ui-redesign` | Refonte globale de zéro en 6 portes : diagnostic, plateforme de marque, logo SVG, sémiotique, planches, design system, maquettes HTML et migration |
 | `design-excellence-review` | Revue positive indépendante en lecture seule : 8 principes maison (`DER-01..08`), originalité (`ORI-01`) et rendu réel |
 | `ux-feedback-module` | Module « Bug ou idée ? », mode recette par un testeur |
 | `ux-motion-design` | Motion design : niveaux sobre / expressif / spectaculaire, recettes sans dépendance |
