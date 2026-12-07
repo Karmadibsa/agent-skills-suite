@@ -102,6 +102,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/16-brief-et-gabarits.md | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lire`, `exposer`), gabarits HTML/CSS prêts à l'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
 | references/17-audit-code-et-plans.md | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécutables par un autre agent (drapeaux DÉCISION et TOUCHE-DS), contrôles K1–K30 du détecteur de code, contrôles manuels, crédits UNSLOP | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 | references/18-socle-excellence-et-actions.md | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
+| references/19-profils-sectoriels-socle.md | Architecture 4 couches et packs sectoriels pilotes (santé/finance #84, sport/objets connectés #85) | Dès que le projet touche la santé, la finance, les paiements, le sport ou des objets connectés |
 
 ## Skills spécialisés de la même famille
 

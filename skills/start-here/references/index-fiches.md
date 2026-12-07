@@ -40,7 +40,8 @@ Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation
 | `clean-code-security/references/02-securite-applicative-owasp-secrets.md` | Application des contrôles OWASP Top 10 et OWASP ASVS : validation stricte aux frontières, requêtes paramétrées anti-SQLi, échappement anti-XSS, protection CSRF, contrôle d'accès B… | Manipulation d'entrées utilisateur, auth, fichiers ou réseau |
 | `clean-code-security/references/03-hygiene-git-nettoyage-scripts-locaux.md` | Propreté du dépôt (absence de fichiers *_old, *_backup, *_v2 ou de code commenté), configuration strict du .gitignore, commits atomiques (Conventional Commits), versionnement SemV… | Création de dépôt, fin de lot ou phase de nettoyage |
 | `clean-code-security/references/04-solid-mesure.md` | Les cinq principes SOLID (responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances) expliqués avec exemples avant/après,… | Conception ou revue d'un module métier, d'une interface ou d'une hiérarchie de classes ; avant d'ajouter une abstraction |
-| `clean-code-security/references/05-agent-ia-en-production.md` | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes du public marqués non fiables, validation humaine des actions irrévers… | Dès qu'un assistant IA reçoit un accès à une application en production |
+| `clean-code-security/references/05-agent-ia-en-production.md` | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes du public marqués non fiables, validation humaine des actions irrévers… | Dès qu'un assistant IA reçoit un accès à une application en production ou pilote un workflow |
+| `clean-code-security/references/06-etats-metier-et-precision-numerique.md` | Machines à états finis, transitions interdites, idempotence (#150) ; précision numérique, monnaie sans float binaire, arrondis, unités et fuseaux horaires (#152) | Statuts métier critiques, paiements, facturation, mesures physiques, dates/fuseaux |
 
 ## decision-reporting
 
@@ -192,6 +193,7 @@ Règles pour les graphiques, dashboards et interfaces d'administration — choix
 | --- | --- | --- |
 | `ux-dataviz-admin/references/09-admin-dataviz-performance-scroll.md` | Grammaire des graphiques (Cleveland & McGill), back-office et dashboards, limitation du scroll, Core Web Vitals, chargement progressif | Graphique, dashboard, tableau de données, back-office, performance perçue |
 | `ux-dataviz-admin/references/10-graphiques-decisionnels.md` | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de sensibilité avec point de bascule calculé, série datée avec rupture d'a… | Graphique qui aide à décider (coût, options, incertitude, seuil), dans un tableau de bord ou une présentation |
+| `ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md` | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..03]), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
 
 ## ux-feedback-module
 
@@ -240,6 +242,7 @@ Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobil
 | `ux-ui-design/references/16-brief-et-gabarits.md` | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lire`, `exposer`), gabarits HTML/CSS prêts à l'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
 | `ux-ui-design/references/17-audit-code-et-plans.md` | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécuta… | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 | `ux-ui-design/references/18-socle-excellence-et-actions.md` | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
+| `ux-ui-design/references/19-profils-sectoriels-socle.md` | Architecture 4 couches et packs sectoriels pilotes (santé/finance #84, sport/objets connectés #85) | Dès que le projet touche la santé, la finance, les paiements, le sport ou des objets connectés |
 
 ## Compléments externes (facultatifs)
 

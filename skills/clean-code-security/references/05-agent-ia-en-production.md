@@ -14,6 +14,7 @@ Cas couvert : un assistant IA dispose d'un compte sur l'application en productio
 | Textes écrits par le public (signalements, messages, commentaires) entourés d'un repère explicite « donnée non fiable » dans ce que l'outil renvoie à l'IA | Réduit l'injection de consignes cachées dans un texte public | [N3] OWASP LLM01 (injection de prompt) |
 | Aucune action irréversible (suppression, envoi en masse, paiement) sans validation humaine | Une IA peut se tromper ou être manipulée | [N3] |
 | Journal de toutes les actions du compte IA, relu régulièrement | Traçabilité | [N4] |
+| Périmètre d'outils minimal, plafond d'étapes/coût et arrêt d'urgence explicite pour tout workflow agentique (#146) | Évite boucle infinie, dérive de coût ou appel hors périmètre | [N4] |
 
 ## 2. Critères de recette
 
@@ -23,3 +24,4 @@ Cas couvert : un assistant IA dispose d'un compte sur l'application en productio
 | Aucun secret du compte IA en clair dans le dépôt ou la configuration | Recherche de secrets (outil de scan, revue) |
 | Les textes publics sont balisés « non fiables » dans les réponses de l'outil | Inspection d'une réponse réelle |
 | Les actions irréversibles demandent une validation humaine | Test |
+| Le workflow s'arrête proprement au plafond d'itérations ou de budget avec trace reproductible | Test de boucle bornée |

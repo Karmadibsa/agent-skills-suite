@@ -113,3 +113,10 @@ Le coût dépend du modèle, du nombre de tours et de la taille des skills charg
 
 - `check-skills.yml` (à chaque push et PR) lance seulement les contrôles gratuits : `scripts/test_check_evals.py` et `scripts/check_evals.py --couverture` (format valide, identifiant présent dans un tableau, skill existant, prompt aligné).
 - `evals-manuel.yml` joue les cas pour de vrai, uniquement à la demande (onglet Actions → « Évaluations des skills (manuel, payant) » → Run workflow), avec des champs pour filtrer les cas, fixer le plafond et choisir le modèle. Il exige le secret de dépôt `ANTHROPIC_API_KEY`, à créer par le propriétaire ; le rapport est joint au lancement comme artefact et recopié dans le résumé.
+
+## Validité des comparaisons avant/après (#175)
+
+Pour qu'une amélioration de skill soit prouvée (et pas supposée) :
+1. **Séparer deux étages** : tests gratuits déterministes en CI (`check_skills.py`, `test_check_skills.py`, `check_components.py`, `code_check.mjs`, `smoke_site.mjs`) vs évals LLM payantes (`run_evals.py`, `compare_skills.py`).
+2. **Comparer à conditions identiques** : mêmes cas, même version de modèle, mêmes outils autorisés, même plafond de budget et de tours, en consignant le commit SHA et les métriques de tokens quand le CLI les fournit (jamais `None` transformé en `0`).
+3. **Méfiance envers le passage unique** : sur les tâches créatives ou ouvertes, exiger au moins deux passages et juger le rendu réel plutôt que la seule conformité syntaxique.

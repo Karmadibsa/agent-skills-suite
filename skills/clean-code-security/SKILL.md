@@ -3,7 +3,7 @@ name: clean-code-security
 description: Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racine). À activer dès qu'on écrit, refactorise ou sécurise du code source.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   standard: "agentskills.io"
   order: "4-code-security"
 ---
@@ -115,7 +115,8 @@ Les fichiers de référence du dossier references/ doivent être consultés selo
 | references/02-securite-applicative-owasp-secrets.md | Application des contrôles OWASP Top 10 et OWASP ASVS : validation stricte aux frontières, requêtes paramétrées anti-SQLi, échappement anti-XSS, protection CSRF, contrôle d'accès BOLA/IDOR, zéro secret en dur, et audit des dépendances. | Manipulation d'entrées utilisateur, auth, fichiers ou réseau |
 | references/03-hygiene-git-nettoyage-scripts-locaux.md | Propreté du dépôt (absence de fichiers *_old, *_backup, *_v2 ou de code commenté), configuration strict du .gitignore, commits atomiques (Conventional Commits), versionnement SemVer, et scripts de lancement racine (start.bat / start.sh). | Création de dépôt, fin de lot ou phase de nettoyage |
 | references/04-solid-mesure.md | Les cinq principes SOLID (responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances) expliqués avec exemples avant/après, quand ils deviennent de la sur-ingénierie, proportionnalité selon la rigueur du profil, checklist de revue | Conception ou revue d'un module métier, d'une interface ou d'une hiérarchie de classes ; avant d'ajouter une abstraction |
-| references/05-agent-ia-en-production.md | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes du public marqués non fiables, validation humaine des actions irréversibles | Dès qu'un assistant IA reçoit un accès à une application en production |
+| references/05-agent-ia-en-production.md | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes du public marqués non fiables, validation humaine des actions irréversibles, budget/bornes d'autonomie (#146) | Dès qu'un assistant IA reçoit un accès à une application en production ou pilote un workflow |
+| references/06-etats-metier-et-precision-numerique.md | Machines à états finis, transitions interdites, idempotence (#150) ; précision numérique, monnaie sans float binaire, arrondis, unités et fuseaux horaires (#152) | Statuts métier critiques, paiements, facturation, mesures physiques, dates/fuseaux |
 
 # 3. Workflow Obligatoire en 6 Étapes (Definition of Done)
 
