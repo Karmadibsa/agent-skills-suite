@@ -32,6 +32,10 @@ Une signature n'est pas interdite si elle est **un choix écrit de la charte** d
 | S20 | Palette par défaut du framework (gris ardoise + indigo 500) | Reconnaissable entre mille | Neutres teintés par la couleur de marque, un accent choisi pour le sujet | Manuel ; `[violet]` couvre le cas des dégradés |
 | S21 | Tout centré (titres, paragraphes, listes) | Lecture en zigzag, aucune ligne d'alignement | Aligné à gauche ; centrage réservé aux messages courts isolés | Indice : `[colonne-etroite]` ; manuel sinon |
 | S22 | Chasse fixe (monospace) pour des libellés, des chiffres ou des titres | Effet « technique » plaqué | Chasse fixe réservée au code et aux commandes | Manuel |
+| S23 | Gabarit « titre à gauche + carte arrondie à droite » dans le hero | Silhouette répétitive dès qu'on demande une vitrine avec démo | Intégrer l'objet du produit dans la composition (bandeau plein bord, simulateur ancré, asymétrie assumée) | Manuel ; indice si une seule carte isolée flotte à côté du `<h1>` |
+| S24 | Logo inventé terminé par un point final (« Reste. », « Flow. ») | Tic de marque générée par IA | Vrai logo de la marque ou nom sans ponctuation décorative | Auto `[K29]` (dans `code_check.mjs`) |
+| S25 | Couleur attendue de la catégorie choisie par automatisme (vert pour finance/écologie, bleu hôpital pour santé…) | Aucun monde propre ; la page se confond avec n'importe quel modèle | Construire le monde visuel du produit (skill `ux-art-direction`, fiche `07`) | Manuel + tirage `scripts/tirage_direction.mjs` |
+| S26 | Police système sur les titres en mode `persuader` ou `exposer` | Manque de voix typographique sur une vitrine ou un portfolio | Une police de titre choisie pour le ton du produit (auto-hébergée) ; la police système reste valable en mode `opérer` dense si écrite dans le brief | Auto `[police-defaut]`, `[K28]` |
 
 ## 2. Utilisation pendant la génération
 

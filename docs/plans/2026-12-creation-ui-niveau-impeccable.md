@@ -1,6 +1,6 @@
 # Plan : des pages créées au niveau d'Impeccable
 
-Statut : **prêt, en attente du feu vert du propriétaire.** Rien n'est lancé tant qu'il ne l'a pas dit.
+Statut : **lots 1 à 6 implémentés dans les skills le 7 décembre 2026 ; en attente du passage du banc de comparaison (`scripts/compare_skills.py`) avec Claude Code.**
 
 ## 1. Point de départ (comparaison du 6 décembre 2026)
 

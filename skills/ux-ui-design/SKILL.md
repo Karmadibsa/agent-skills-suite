@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA (catalogue vérifiable, usage de toute la largeur de l'écran, détecteur automatique, gabarits prêts à l'emploi), IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés. À activer aussi pour toute demande courte de création d'interface, comme « crée la page d'accueil », « fais le formulaire d'inscription », « fais-moi une landing page » ou « refais cet écran », avant d'écrire le moindre HTML ou CSS.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
   standard: "agentskills.io"
 ---
 
@@ -97,8 +97,9 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/13-conventions-icones-visionneuse.md | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de visionneuse photo accessible | Dès qu'un écran utilise des actions en icône ou affiche des photos en grand |
 | references/14-largeur-et-mise-en-page.md | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit est légitime, grilles asymétriques, fond perdu, images débordantes | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
 | references/15-signatures-slop-detectables.md | Catalogue S1–S22 des signatures d'interface générée par IA : pourquoi ça se voit, quoi faire à la place, comment le détecter (automatique ou manuel) ; limites du détecteur | Avant toute génération d'interface et avant livraison ; audit « ça fait IA » |
-| references/16-brief-et-gabarits.md | Brief de direction en 5 lignes à remplir avant de coder, gabarits HTML/CSS prêts à l'emploi (vitrine, outil métier, dashboard, produit, article) et leur mode d'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
-| references/17-audit-code-et-plans.md | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécutables par un autre agent (drapeaux DÉCISION et TOUCHE-DS), contrôles K1–K26 du détecteur de code, contrôles manuels, crédits UNSLOP | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
+| references/16-brief-et-gabarits.md | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lire`, `exposer`), gabarits HTML/CSS prêts à l'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
+| references/17-audit-code-et-plans.md | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécutables par un autre agent (drapeaux DÉCISION et TOUCHE-DS), contrôles K1–K30 du détecteur de code, contrôles manuels, crédits UNSLOP | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
+| references/18-socle-excellence-et-actions.md | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
 
 ## Skills spécialisés de la même famille
 
@@ -197,9 +198,9 @@ Activer le module « Bug ou idée ? » (skill `ux-feedback-module`) selon le ré
 
 Vérifier l'accessibilité aux contrastes (outils WCAG), la manipulation exclusive au clavier, le comportement responsive (breakpoints), la stabilité visuelle (absence de CLS) et exécuter les scripts d'audit automatisés le cas échéant.
 
-Pour une page web : lancer `scripts/slop_check.mjs` (1280, 1440, 1920 px, thème sombre, `--mobile`) et rendre son bilan dans le compte rendu, avec les contrôles manuels S13, S15, S16, S17 de la fiche 15. Objectif : 0 signal « fort », ou chaque signal restant justifié par écrit.
+Pour une page web : quand un navigateur est disponible (`slop_check.mjs --shots` ou outil de capture), prendre une capture à **1440 px et 375 px**, formuler une critique visuelle en 3 points, corriger, puis refaire une capture de contrôle (sinon marquer la ligne « Non fait » avec la raison). Lancer `scripts/slop_check.mjs` (1280, 1440, 1920 px, thème sombre, `--mobile`) et rendre son bilan dans le compte rendu, avec les contrôles manuels S13, S15, S16, S17 de la fiche 15. Objectif : 0 signal « fort », ou chaque signal restant justifié par écrit.
 
-Pour le code (toute tâche frontend) : lancer `scripts/code_check.mjs` sur les fichiers touchés et faire les contrôles manuels de la fiche 17 §4. Pour un audit de dépôt existant, suivre la méthode de la fiche 17 et rendre des plans de correction plutôt que des corrections directes.
+Pour le code (toute tâche frontend) : lancer `scripts/code_check.mjs` sur les fichiers touchés et faire les contrôles manuels de la fiche 17 §4. Pour un audit de dépôt existant, suivre la méthode de la fiche 17 et rendre des plans de correction plutôt que des corrections directes. Pour une retouche ciblée (« plus audacieux », « plus calme », « épurer », « finition »), appliquer la fiche 18 §3.
 
 ## Étape 9 : Correction des dérives
 

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planches d'ambiance — Comparaison de directions artistiques</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f4f2ee;
+      color: #171717;
+      line-height: 1.5;
+      padding: 24px;
+    }
+    header { max-width: 1440px; margin: 0 auto 24px; border-bottom: 1px solid #d4d0c8; padding-bottom: 16px; }
+    header h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+    header p { margin: 0; color: #52504a; max-width: 72ch; }
+    .boards {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 980px) { .boards { grid-template-columns: 1fr; } }
+    .board {
+      background: var(--b-bg, #ffffff);
+      color: var(--b-ink, #171717);
+      border: 1px solid var(--b-line, #d4d0c8);
+      border-radius: var(--b-radius, 8px);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--b-line); padding-bottom: 12px; }
+    .board-tag { font-size: 0.875rem; font-weight: 600; color: var(--b-muted); }
+    .board-words { margin: 0; font-size: 0.9375rem; color: var(--b-muted); }
+    .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .swatch { height: 40px; border-radius: 6px; border: 1px solid rgba(128,128,128,0.28); }
+    .specimen-title { margin: 0; font-family: var(--b-display); font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; }
+    .specimen-body { margin: 0; font-family: var(--b-body); font-size: 0.95rem; color: var(--b-muted); }
+    .specimen-card {
+      background: var(--b-surface);
+      border: 1px solid var(--b-line);
+      border-radius: var(--b-radius, 8px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .specimen-btn {
+      align-self: flex-start;
+      border: 0;
+      border-radius: var(--b-radius-btn, 6px);
+      padding: 10px 16px;
+      font: 600 0.9375rem/1.2 var(--b-body);
+      background: var(--b-accent);
+      color: var(--b-accent-ink);
+      cursor: pointer;
+    }
+    .specimen-btn:focus-visible { outline: 2px solid var(--b-accent); outline-offset: 3px; }
+    .board-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--b-line); font-size: 0.875rem; color: var(--b-muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Planches d'ambiance — [Nom du projet]</h1>
+    <p>Trois directions distinctes tirées de la matière du produit. Choisir une planche, ou combiner des éléments précis (couleurs de A, typographie de B…) avant de coder les écrans.</p>
+  </header>
+
+  <main class="boards">
+    <!-- Planche A : exemple papier éditorial (remplacer par les 3 univers du projet) -->
+    <section class="board" style="--b-bg:#F6F2EA; --b-surface:#FCFBF7; --b-ink:#171614; --b-muted:#57524A; --b-line:#DCD5C7; --b-accent:#9E3E16; --b-accent-ink:#FCFBF7; --b-display:Georgia,serif; --b-body:system-ui,sans-serif; --b-radius:4px; --b-radius-btn:4px;">
+      <div class="board-head">
+        <strong>Planche A — [Nom de l'univers A]</strong>
+        <span class="board-tag">Claire / éditoriale</span>
+      </div>
+      <p class="board-words">[Mot 1] · [Mot 2] · [Mot 3]</p>
+      <div class="swatches" aria-label="Palette">
+        <div class="swatch" style="background:#F6F2EA" title="Fond"></div>
+        <div class="swatch" style="background:#FCFBF7" title="Surface"></div>
+        <div class="swatch" style="background:#171614" title="Encre"></div>
+        <div class="swatch" style="background:#DCD5C7" title="Filet"></div>
+        <div class="swatch" style="background:#9E3E16" title="Accent"></div>
+      </div>
+      <div class="specimen-card">
+        <h2 class="specimen-title">Titre réel du produit dans cet univers</h2>
+        <p class="specimen-body">Courte phrase concrète dans le vocabulaire du métier pour juger le couple typographique et le contraste.</p>
+        <button type="button" class="specimen-btn">Action principale</button>
+      </div>
+      <p class="board-meta"><strong>Références du public :</strong> [3 objets, lieux ou supports réels]. <strong>Évite :</strong> [ornière de la catégorie].</p>
+    </section>
+
+    <!-- Planche B : exemple technique froid haute précision -->
+    <section class="board" style="--b-bg:#EEF2F6; --b-surface:#FFFFFF; --b-ink:#101828; --b-muted:#475467; --b-line:#CBD5E1; --b-accent:#1D4ED8; --b-accent-ink:#FFFFFF; --b-display:system-ui,sans-serif; --b-body:system-ui,sans-serif; --b-radius:8px; --b-radius-btn:6px;">
+      <div class="board-head">
+        <strong>Planche B — [Nom de l'univers B]</strong>
+        <span class="board-tag">Instrumentale</span>
+      </div>
+      <p class="board-words">[Mot 1] · [Mot 2] · [Mot 3]</p>
+      <div class="swatches" aria-label="Palette">
+        <div class="swatch" style="background:#EEF2F6" title="Fond"></div>
+        <div class="swatch" style="background:#FFFFFF" title="Surface"></div>
+        <div class="swatch" style="background:#101828" title="Encre"></div>
+        <div class="swatch" style="background:#CBD5E1" title="Filet"></div>
+        <div class="swatch" style="background:#1D4ED8" title="Accent"></div>
+      </div>
+      <div class="specimen-card">
+        <h2 class="specimen-title">Titre réel du produit dans cet univers</h2>
+        <p class="specimen-body">Courte phrase concrète dans le vocabulaire du métier pour juger le couple typographique et le contraste.</p>
+        <button type="button" class="specimen-btn">Action principale</button>
+      </div>
+      <p class="board-meta"><strong>Références du public :</strong> [3 objets, lieux ou supports réels]. <strong>Évite :</strong> [ornière de la catégorie].</p>
+    </section>
+
+    <!-- Planche C : exemple sombre haute densité -->
+    <section class="board" style="--b-bg:#141619; --b-surface:#1E2228; --b-ink:#F3F4F6; --b-muted:#A8B0BD; --b-line:#2E3440; --b-accent:#E07A38; --b-accent-ink:#141619; --b-display:Georgia,serif; --b-body:system-ui,sans-serif; --b-radius:10px; --b-radius-btn:999px;">
+      <div class="board-head">
+        <strong>Planche C — [Nom de l'univers C]</strong>
+        <span class="board-tag">Sombre / contrastée</span>
+      </div>
+      <p class="board-words">[Mot 1] · [Mot 2] · [Mot 3]</p>
+      <div class="swatches" aria-label="Palette">
+        <div class="swatch" style="background:#141619" title="Fond"></div>
+        <div class="swatch" style="background:#1E2228" title="Surface"></div>
+        <div class="swatch" style="background:#F3F4F6" title="Encre"></div>
+        <div class="swatch" style="background:#2E3440" title="Filet"></div>
+        <div class="swatch" style="background:#E07A38" title="Accent"></div>
+      </div>
+      <div class="specimen-card">
+        <h2 class="specimen-title">Titre réel du produit dans cet univers</h2>
+        <p class="specimen-body">Courte phrase concrète dans le vocabulaire du métier pour juger le couple typographique et le contraste.</p>
+        <button type="button" class="specimen-btn">Action principale</button>
+      </div>
+      <p class="board-meta"><strong>Références du public :</strong> [3 objets, lieux ou supports réels]. <strong>Évite :</strong> [ornière de la catégorie].</p>
+    </section>
+  </main>
+</body>
+</html>

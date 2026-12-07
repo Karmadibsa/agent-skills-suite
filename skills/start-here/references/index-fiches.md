@@ -164,6 +164,7 @@ Direction artistique d'une interface sans slop — modèle de lumière et élév
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | `ux-art-direction/references/06-direction-artistique-logos-refs.md` | Ce qui fait une DA premium, lumière et élévation, bordures, ombres, typographie, logos, archétypes produits et matrice de brief | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
+| `ux-art-direction/references/07-monde-visuel-et-planches.md` | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copie ([MB-01], [ORI-01]), outil `scripts/tirage_direction.mjs` | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
 
 ## ux-component-library
 
@@ -228,8 +229,9 @@ Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobil
 | `ux-ui-design/references/13-conventions-icones-visionneuse.md` | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de visionneuse photo accessible | Dès qu'un écran utilise des actions en icône ou affiche des photos en grand |
 | `ux-ui-design/references/14-largeur-et-mise-en-page.md` | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit… | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
 | `ux-ui-design/references/15-signatures-slop-detectables.md` | Catalogue S1–S22 des signatures d'interface générée par IA : pourquoi ça se voit, quoi faire à la place, comment le détecter (automatique ou manuel) ; limites du détecteur | Avant toute génération d'interface et avant livraison ; audit « ça fait IA » |
-| `ux-ui-design/references/16-brief-et-gabarits.md` | Brief de direction en 5 lignes à remplir avant de coder, gabarits HTML/CSS prêts à l'emploi (vitrine, outil métier, dashboard, produit, article) et leur mode d'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
+| `ux-ui-design/references/16-brief-et-gabarits.md` | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lire`, `exposer`), gabarits HTML/CSS prêts à l'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
 | `ux-ui-design/references/17-audit-code-et-plans.md` | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécuta… | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
+| `ux-ui-design/references/18-socle-excellence-et-actions.md` | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
 
 ## Compléments externes (facultatifs)
 

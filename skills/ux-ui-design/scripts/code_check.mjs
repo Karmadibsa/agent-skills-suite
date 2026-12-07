@@ -10,8 +10,10 @@
  *        K4 ease-in · K5 durée > 300 ms · K6 transition: all · K7 animation de la mise en page (width, top…)
  *        K8 scale(0) · K9 aucun prefers-reduced-motion · K10 focus retiré sans remplacement
  *        K11 texte < 14 px · K12 interligne < 1,3 sur du texte courant · K13 interlettrage abusif · K14 texte en dégradé
+ *        K27 sur-titre uppercase répété · K28 police système en titre
  *   HTML K20 saut de niveau de titre · K21 texte de remplissage · K22 image sans alt · K23 image de banque factice
  *        K24 emoji en icône · K25 fausse urgence · K26 date ou horodatage machine affiché tel quel
+ *        K29 logo terminé par un point final · K30 sur-titre isolé juste avant le titre principal <h1>
  *
  * Une exception voulue se déclare dans le code, avec sa raison, sur la ligne ou celle du dessus :
  *   transition: stroke-dashoffset 1100ms …; /* slop-ok: le remplissage raconte la progression *\/
@@ -134,6 +136,14 @@ function checkCss(css, file, raw, lineOffset = 0) {
     }
     // K14 : texte en dégradé
     if (/^(-webkit-)?background-clip$/.test(prop) && /text/.test(value)) add('K14', 'fort', file, line, ex, 'Texte en dégradé : effet sans propos, illisible en contraste élevé (signature S5).', raw);
+    // K27 : classe de sur-titre en capitales
+    if (prop === 'text-transform' && /uppercase/i.test(value) && /eyebrow|kicker|overline|surtitre|sur-titre/i.test(sel)) {
+      add('K27', 'à vérifier', file, line, `${sel} { ${ex} }`, 'Sur-titre en capitales (signature S11) : vérifier qu’il marque une vraie séquence voulue par la charte.', raw);
+    }
+    // K28 : police système par défaut sur un titre principal
+    if ((prop === 'font-family' || prop === 'font') && /(^|[\s,])(h1|h2|\.hero-title|\.display)\b/i.test(sel) && /^\s*(?:[\d.]+\w*\s+)?["']?(system-ui|-apple-system|Segoe UI|Arial|Roboto|Inter)\b/i.test(value)) {
+      add('K28', 'à vérifier', file, line, `${sel} { ${ex} }`, 'Police système ou générique sur un titre : envisager une voix typographique propre en mode persuader/exposer (S26) ou justifier avec slop-ok.', raw);
+    }
   }, (block) => {
     // K3 : trait fin + grande ombre diffuse sur la même surface
     const border = block.decls.find((d) => /^border(-width)?$/.test(d.prop) && /\b1px\b/.test(d.value));
@@ -172,6 +182,14 @@ function checkMarkup(src, file) {
   // K24 : emoji en icône dans un bouton, un lien, un titre ou un début d'élément de liste
   for (const m of text.matchAll(/<(button|a|h[1-6]|li)\b[^>]*>\s*([^<]{0,6})/gi)) {
     if (EMOJI.test(m[2])) add('K24', 'à vérifier', file, lineAt(m.index), m[0], "Emoji utilisé comme icône d'interface : rendu variable selon le système ; prendre une icône du jeu choisi (signature S10).", src);
+  }
+  // K29 : logo / wordmark terminé par un point final généré (S24)
+  for (const m of text.matchAll(/class="[^"]*\b(?:logo|brand|wordmark)\b[^"]*"[^>]*>\s*[A-Za-zÀ-ÿ0-9_-]{2,24}\.\s*</gi)) {
+    add('K29', 'à vérifier', file, lineAt(m.index), m[0], 'Nom de marque terminé par un point final (signature S24) : tic fréquent des logos générés ; retirer le point sauf vraie marque déposée.', src);
+  }
+  // K30 : sur-titre / eyebrow juste avant un <h1> (S11)
+  for (const m of text.matchAll(/<(?:span|p|div)\b[^>]*class="[^"]*(?:eyebrow|kicker|overline)[^"]*"[^>]*>[^<]{2,50}<\/(?:span|p|div)>\s*<h1\b/gi)) {
+    add('K30', 'à vérifier', file, lineAt(m.index), m[0].slice(0, 90), 'Sur-titre juste au-dessus du <h1> (signature S11) : laisser le titre parler seul ou justifier.', src);
   }
 }
 

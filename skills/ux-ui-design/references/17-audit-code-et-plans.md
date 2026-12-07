@@ -86,6 +86,10 @@ Exécution : un plan à la fois, sur une branche dédiée ou dans un arbre de tr
 | K24 | Emoji en icône dans un bouton, un lien, un titre, une puce | à vérifier | Signature S10 : rendu variable, lu à voix haute | Une icône du jeu choisi, même trait que le texte |
 | K25 | Fausse urgence (« plus que 3 », « offre limitée ») | à vérifier | Pratique trompeuse si ce n'est pas vrai | L'écrire seulement si c'est vrai et vérifiable |
 | K26 | Date ISO ou horodatage brut affiché | à vérifier | Format machine montré à un humain | « 5 déc. 2026 », « il y a 2 h » |
+| K27 | Sur-titre en capitales CSS (`eyebrow`, `kicker` + `uppercase`) | à vérifier | Tic de gabarit (S11) s'il ne marque pas une vraie séquence | Retirer ou réserver aux séquences numérotées |
+| K28 | Police système ou générique sur un titre (`h1`, `h2`) | à vérifier | Manque de caractère sur vitrine/portfolio (S26) | Police choisie pour le ton, ou `slop-ok` sur outil dense |
+| K29 | Logo/marque terminé par un point final isolé (`Nom.`) | à vérifier | Tic de nom de marque généré (S24) | Retirer le point sauf vraie marque existante |
+| K30 | Sur-titre HTML placé juste avant `<h1>` | à vérifier | Sur-titre systématique au-dessus du titre principal (S11) | Ouvrir directement sur le `<h1>` et l'objet du produit |
 
 Limites : lecture par expressions régulières, pas d'analyse complète du CSS ni de la cascade. Les classes utilitaires (Tailwind) ne sont pas résolues : relire les valeurs arbitraires `[…]` à la main. Les seuils sont des choix [N5] à régler par projet ; une exception se déclare dans le code avec `slop-ok` et sa raison.
 

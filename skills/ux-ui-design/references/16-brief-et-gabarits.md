@@ -1,13 +1,26 @@
 # 16 — Faire vite et bien : brief en 5 lignes et gabarits
 
-Objectif : sortir une première version qui ne fait pas « générée », sans partir d'une page blanche. Ordre : brief → gabarit → contenu réel → détecteur → corrections.
+Objectif : sortir une première version qui ne fait pas « générée », sans partir d'une page blanche. Ordre : mode → monde/brief → gabarit → contenu réel → détecteur → corrections.
+
+## 0. Quatre modes selon la surface
+
+Avant d'écrire le brief, fixer le mode dominant de l'écran : il détermine le niveau d'audace visuel autorisé [N5] :
+
+| Mode | Surfaces | Audace attendue | Priorité |
+| --- | --- | --- | --- |
+| `persuader` | Vitrine, accueil, tarifs, lancement | **Franche** : monde visuel assumé, démonstration en ouverture, contraste fort, une seule audace mémorable | Faire comprendre et ressentir la singularité du produit |
+| `opérer` | Outil métier, dashboard, back-office, éditeur | **Retenue et précision** : densité utile, repères stables, zéro distraction gratuite, hiérarchie par alignement et filets | Vitesse et sûreté d'exécution sur des tâches répétées |
+| `lire` | Documentation, article, mémoire, rapport | **Calme typographique** : 45–75 car./ligne, marges actives (sommaire, notes), contraste confortable | Confort et continuité de lecture |
+| `exposer` | Portfolio, galerie, étude de cas, vitrine éditoriale | **Franche et rythmée** : composition asymétrique, place aux pièces montrées, texte minimal et exact | Mettre l'œuvre au premier plan sans bruit de décor |
+
+Sur une même application, l'accueil est souvent en mode `persuader` et l'espace connecté en mode `opérer` : ne jamais appliquer le niveau d'audace d'une vitrine à un formulaire critique ni l'austérité d'un tableau à une page d'accueil.
 
 ## 1. Le brief de direction (à remplir avant de coder)
 
 Cinq lignes, écrites dans la réponse ou dans `docs/spec/`, avant la première ligne de code. Si une ligne reste vide, la poser comme question (au plus 3 questions), sinon choisir et l'annoncer.
 
 ```text
-1. Type et tâche n° 1 : <vitrine | produit | outil | dashboard | lecture | formulaire> — l'utilisateur vient pour <action principale>.
+1. Mode et tâche n° 1 : <persuader | opérer | lire | exposer> (<vitrine | produit | outil | dashboard | lecture | formulaire>) — l'utilisateur vient pour <action principale>.
 2. Matière du sujet : <ce qui est propre à ce produit : photos réelles, données, vocabulaire du métier, objet physique> → la signature visuelle vient de là.
 3. Grille à 1440 px : <ex. 12 colonnes, conteneur 1680 px, hero 7/5 | nav 240 + liste 380 + détail fluide> ; part de largeur visée <≥ 75 % | ≥ 90 %>.
 4. Typo et couleur : titres <famille>, texte <famille>, accent <une couleur, son rôle>, neutres teintés, clair + sombre.
@@ -17,7 +30,7 @@ Cinq lignes, écrites dans la réponse ou dans `docs/spec/`, avant la première 
 Exemple rempli :
 
 ```text
-1. Outil — le technicien traite la demande la plus urgente sans quitter la liste.
+1. Opérer (outil) — le technicien traite la demande la plus urgente sans quitter la liste.
 2. Matière : vocabulaire de l'atelier (cahiers, couture, devis), photos des pièces jointes aux demandes.
 3. Grille : nav 232 | liste 380 | détail fluide | infos 300 à partir de 1600 px ; ≥ 90 % de largeur.
 4. Titres Bahnschrift (pile locale), texte police système assumée ; accent vert sapin = action et sélection ; clair + sombre.
@@ -69,5 +82,5 @@ Résultat du détecteur sur ces gabarits (Exécuté, décembre 2026) : 0 signal 
 
 ## Sources et crédits
 
-- §1.1 inspiré du skill `frontend-design` d'Anthropic (dépôt public `anthropics/skills`, licence Apache 2.0) : relecture du plan contre le choix par défaut, ouverture par l'élément caractéristique du sujet, une seule audace, liste des looks générés fréquents. Idées reformulées en français, aucun texte repris.
-- Principe du simulateur en haut de page observé dans une page produite avec le skill Impeccable (Paul Bakaus, https://github.com/pbakaus/impeccable, licence Apache 2.0) lors de la même comparaison.
+- §0 (quatre modes de surface) et principe du simulateur en haut de page : idées reformulées d'Impeccable (Paul Bakaus, https://github.com/pbakaus/impeccable, licence Apache 2.0) lors de la comparaison du 6 décembre 2026 ; aucun texte ni code repris.
+- §1.1 : inspiré du skill `frontend-design` d'Anthropic (dépôt public `anthropics/skills`, licence Apache 2.0) : relecture du plan contre le choix par défaut, ouverture par l'élément caractéristique du sujet, une seule audace, liste des looks générés fréquents. Idées reformulées en français, aucun texte repris.
