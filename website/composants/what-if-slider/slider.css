@@ -1,0 +1,42 @@
+/* Simulateur à curseur — une hypothèse manipulable met à jour projection, phrase clé et courbe. */
+:root {
+  --wi-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --wi-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --wi-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --wi-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14)));
+  --wi-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+}
+.whatif {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--wi-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--wi-surface);
+  color: var(--wi-text);
+  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+}
+.wi-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.wi-head h2 { margin: 0 0 4px; font: 650 1.125rem/1.3 system-ui, sans-serif; }
+.wi-summary { margin: 0; color: var(--wi-muted); }
+.wi-summary strong { color: var(--wi-text); font-variant-numeric: tabular-nums; }
+.wi-reset { min-height: 40px; padding: 0 12px; border: 1px solid var(--wi-line); border-radius: var(--ui-radius-s, 6px); background: none; color: var(--wi-text); font: 600 0.875rem/1 system-ui, sans-serif; cursor: pointer; }
+.wi-reset[hidden] { display: none; }
+.wi-reset:focus-visible { outline: 2px solid var(--wi-accent); outline-offset: 2px; }
+
+.wi-control { display: grid; gap: 8px; }
+.wi-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; }
+.wi-label-row output { color: var(--wi-accent); font-variant-numeric: tabular-nums; }
+.wi-control input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--wi-accent); cursor: pointer; }
+.wi-control input[type="range"]:focus-visible { outline: 2px solid var(--wi-accent); outline-offset: 4px; border-radius: 4px; }
+
+.wi-chart { border-top: 1px solid var(--wi-line); padding-top: 12px; }
+.wi-chart svg { display: block; width: 100%; height: 150px; }
+.wi-goal-line { stroke: var(--wi-line); stroke-width: 1; stroke-dasharray: 4 4; }
+.wi-base-path { fill: none; stroke: var(--wi-muted); stroke-width: 2; stroke-dasharray: 5 5; }
+.wi-sim-path { fill: none; stroke: var(--wi-accent); stroke-width: 3; stroke-linecap: round; transition: d var(--ui-dur-fast, 120ms) ease-out; }
+.wi-note { margin: 0; color: var(--wi-muted); font-size: 0.875rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wi-sim-path { transition: none; }
+}

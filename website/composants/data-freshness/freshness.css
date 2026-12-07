@@ -1,0 +1,55 @@
+/* Badge de fraîcheur des données — trois états explicites (À jour / À vérifier / Périmé) sans clignotement. */
+:root {
+  --fr-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --fr-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --fr-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --fr-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14)));
+  --fr-ok: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --fr-warn: var(--ui-chart-2, light-dark(#9a4d09, #f0a25c));
+  --fr-stale: var(--ui-danger, light-dark(#b42318, #f08a7a));
+  --fr-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+}
+.fresh-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--fr-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--fr-surface);
+  color: var(--fr-text);
+  font: 400 0.9375rem/1.4 system-ui, sans-serif;
+}
+.fresh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.fresh-badge[data-state="fresh"] { color: var(--fr-ok); }
+.fresh-badge[data-state="aging"] { color: var(--fr-warn); }
+.fresh-badge[data-state="stale"] { color: var(--fr-stale); }
+.fresh-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--fr-line);
+  border-radius: var(--ui-radius-s, 6px);
+  background: none;
+  color: var(--fr-text);
+  font: 600 0.875rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color var(--ui-dur-fast, 120ms) ease-out;
+}
+.fresh-btn:hover { border-color: var(--fr-accent); }
+.fresh-btn:focus-visible { outline: 2px solid var(--fr-accent); outline-offset: 2px; }
+.fresh-bar .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fresh-btn { transition: none; }
+}

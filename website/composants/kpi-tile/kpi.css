@@ -1,0 +1,42 @@
+/* Tuile d'indicateur avec mini-courbe et écart — chiffre clé, période comparée, sens bon/mauvais et décision associée. */
+:root {
+  --kpi-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --kpi-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --kpi-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --kpi-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --kpi-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --kpi-good: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --kpi-bad: var(--ui-danger, light-dark(#b42318, #f08a7a));
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.kpi-card {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--kpi-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--kpi-surface);
+  color: var(--kpi-text);
+  text-decoration: none;
+  font: 400 0.9375rem/1.4 system-ui, sans-serif;
+  transition: border-color var(--ui-dur-fast, 120ms) ease-out;
+}
+.kpi-card:hover { border-color: var(--kpi-accent); }
+.kpi-card:focus-visible { outline: 2px solid var(--kpi-accent); outline-offset: 2px; }
+.kpi-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.kpi-name { color: var(--kpi-muted); font-weight: 600; font-size: 0.875rem; }
+.kpi-delta { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.kpi-good { color: var(--kpi-good); }
+.kpi-bad { color: var(--kpi-bad); }
+.kpi-val { margin: 0; font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.1 system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.kpi-spark { display: block; width: 100%; height: 32px; color: var(--kpi-accent); }
+.kpi-card:has(.kpi-bad) .kpi-spark { color: var(--kpi-bad); }
+.kpi-decision { margin: 0; padding-top: 8px; border-top: 1px solid var(--kpi-line); color: var(--kpi-muted); font-size: 0.875rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi-card { transition: none; }
+}

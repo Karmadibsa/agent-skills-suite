@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Barre-objectif (bullet chart)</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="bullet.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(760px,100%)">
+      <figure class="bullet" data-snippet>
+        <figcaption>
+          <p class="bullet-title">Deux équipes sur trois dépassent l'objectif trimestriel ; le support reste sous le seuil</p>
+          <p class="bullet-sub">Taux d'atteinte sur 100 % (plages : &lt; 60 % faible · 60–85 % correct · &gt; 85 % bon · données d'exemple)</p>
+        </figcaption>
+        <ul class="bullet-list">
+          <li style="--low: 60%; --mid: 85%; --val: 92; --target: 85%;">
+            <span class="bullet-label">Livraison</span>
+            <div class="bullet-track" role="img" aria-label="Livraison : 92 %, niveau bon, objectif 85 % dépassé">
+              <span class="bullet-band bullet-band-low"></span>
+              <span class="bullet-band bullet-band-mid"></span>
+              <span class="bullet-measure"></span>
+              <span class="bullet-target" title="Objectif : 85 %"></span>
+            </div>
+            <span class="bullet-nums"><strong>92 %</strong> / obj. 85 %</span>
+          </li>
+          <li style="--low: 60%; --mid: 85%; --val: 78; --target: 80%;">
+            <span class="bullet-label">Ventes</span>
+            <div class="bullet-track" role="img" aria-label="Ventes : 78 %, niveau correct, objectif 80 % presque atteint">
+              <span class="bullet-band bullet-band-low"></span>
+              <span class="bullet-band bullet-band-mid"></span>
+              <span class="bullet-measure"></span>
+              <span class="bullet-target" title="Objectif : 80 %"></span>
+            </div>
+            <span class="bullet-nums"><strong>78 %</strong> / obj. 80 %</span>
+          </li>
+          <li style="--low: 60%; --mid: 85%; --val: 54; --target: 75%;">
+            <span class="bullet-label">Support 1er contact</span>
+            <div class="bullet-track" role="img" aria-label="Support 1er contact : 54 %, niveau faible, sous l'objectif de 75 %">
+              <span class="bullet-band bullet-band-low"></span>
+              <span class="bullet-band bullet-band-mid"></span>
+              <span class="bullet-measure"></span>
+              <span class="bullet-target" title="Objectif : 75 %"></span>
+            </div>
+            <span class="bullet-nums"><strong>54 %</strong> / obj. 75 %</span>
+          </li>
+        </ul>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

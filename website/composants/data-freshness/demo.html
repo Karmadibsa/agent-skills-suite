@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Badge de fraîcheur des données</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="freshness.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(540px,100%);display:grid;gap:14px">
+      <div class="fresh-bar" data-freshness data-age-min="2" data-snippet>
+        <span class="fresh-badge" data-state="fresh" data-fresh-badge>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.8v3.4l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-fresh-label>À jour · il y a 2 min</span>
+        </span>
+        <button type="button" class="fresh-btn" data-fresh-refresh>Actualiser</button>
+        <span class="visually-hidden" aria-live="polite" data-fresh-live></span>
+      </div>
+      <div class="fresh-bar" data-freshness data-age-min="190">
+        <span class="fresh-badge" data-state="stale" data-fresh-badge>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 2.2 14.2 13H1.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6.5v3M8 11.4v.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span data-fresh-label>Périmé · il y a 3 h</span>
+        </span>
+        <button type="button" class="fresh-btn" data-fresh-refresh>Actualiser</button>
+        <span class="visually-hidden" aria-live="polite" data-fresh-live></span>
+      </div>
+    </div>
+  </main>
+  <script src="freshness.js"></script>
+</body>
+</html>

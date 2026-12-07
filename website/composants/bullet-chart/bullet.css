@@ -1,0 +1,31 @@
+/* Barre-objectif (bullet chart) — sans JS. Plages qualitatives, barre de mesure et trait d'objectif. */
+:root {
+  --bul-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --bul-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --bul-band-1: var(--ui-line, light-dark(#d8d5cd, #3a3833));
+  --bul-band-2: var(--ui-bg, light-dark(#eae7df, #2a2926));
+  --bul-band-3: var(--ui-surface, light-dark(#f7f6f2, #1f1f1d));
+  --bul-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+}
+.bullet { margin: 0; color: var(--bul-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.bullet-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.bullet-sub { margin: 0 0 16px; color: var(--bul-muted); font-size: 0.875rem; }
+.bullet-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 14px 12px; align-items: center; }
+.bullet-list li { display: contents; }
+.bullet-label { font-weight: 600; text-align: right; }
+.bullet-track { position: relative; height: 26px; border-radius: 4px; background: var(--bul-band-3); overflow: hidden; }
+.bullet-band { position: absolute; inset: 0 auto 0 0; }
+.bullet-band-mid { width: var(--mid, 85%); background: var(--bul-band-2); }
+.bullet-band-low { width: var(--low, 60%); background: var(--bul-band-1); z-index: 1; }
+.bullet-measure { position: absolute; left: 0; top: 8px; bottom: 8px; z-index: 2; width: 100%; transform: scaleX(calc(var(--val, 0) / 100)); transform-origin: left; background: var(--bul-accent); border-radius: 2px; }
+.bullet-target { position: absolute; top: 4px; bottom: 4px; left: var(--target, 80%); z-index: 3; width: 3px; margin-left: -1.5px; background: var(--bul-text); border-radius: 1px; }
+.bullet-nums { color: var(--bul-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bullet-nums strong { color: var(--bul-text); font-weight: 700; }
+
+@media (max-width: 560px) {
+  .bullet-list { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 4px; }
+  .bullet-label { grid-column: 1 / -1; text-align: left; margin-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bullet-measure { transition: none; }
+}

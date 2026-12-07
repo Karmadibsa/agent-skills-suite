@@ -759,7 +759,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "kpi-tile",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Tuile d'indicateur avec mini-courbe et écart",
     "terms": [
       "KPI tile with sparkline",
@@ -774,7 +774,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation du chiffre ni de la courbe.",
     "keyboard": "Tuile focalisable ; écart lu en texte, la couleur ne porte jamais seule le sens.",
     "note": "Comportement attendu : Chiffre en tabular-nums, écart avec flèche et texte (« +12 % vs octobre »), mini-courbe décorative avec valeur lisible au survol ou au focus ; état de chargement en squelette ; tuile cliquable vers le détail.",
-    "issue": 9
+    "issue": 9,
+    "code": {
+      "css": "kpi.css",
+      "js": null,
+      "note": "100 % CSS + SVG inline : gardez l'écart comparé à une période précise (.kpi-good / .kpi-bad selon le sens favorable) et la ligne de décision sous la tuile."
+    }
   },
   {
     "slug": "calendar-heatmap",
@@ -839,7 +844,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "bullet-chart",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Barre-objectif (bullet chart)",
     "terms": [
       "bullet chart",
@@ -854,7 +859,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Valeur, objectif et niveau écrits en texte.",
     "note": "Comportement attendu : Valeur et objectif écrits, bandes en niveaux de gris, une ligne par indicateur alignée sur une même échelle quand c'est possible.",
-    "issue": 13
+    "issue": 13,
+    "code": {
+      "css": "bullet.css",
+      "js": null,
+      "note": "100 % CSS : réglez --low, --mid, --val (0–100) et --target sur chaque <li>. Les trois bandes neutres viennent de tokens.css."
+    }
   },
   {
     "slug": "funnel-chart",
@@ -979,7 +989,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "segmented-control",
     "family": "Se repérer et naviguer",
-    "status": "idea",
+    "status": "ready",
     "name": "Contrôle segmenté",
     "terms": [
       "segmented control",
@@ -994,7 +1004,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "L'indicateur saute au lieu de glisser.",
     "keyboard": "Groupe radio, flèches gauche et droite.",
     "note": "Comportement attendu : Groupe de boutons radio, flèches gauche et droite, indicateur qui glisse en transform, largeur égale des segments.",
-    "issue": 20
+    "issue": 20,
+    "code": {
+      "css": "segmented.css",
+      "js": "segmented.js",
+      "note": "Placez 2 à 4 boutons [role='radio'] dans .seg-ctrl[data-segmented] ; écoutez l'événement 'segmented:change' (detail.value)."
+    }
   },
   {
     "slug": "toast-stack",
@@ -1240,7 +1255,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "what-if-slider",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Simulateur à curseur",
     "terms": [
       "what-if slider",
@@ -1256,7 +1271,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "La courbe saute à sa nouvelle forme sans transition.",
     "keyboard": "Curseurs natifs (input range) : flèches, Pas, Origine, Fin ; la phrase de résultat est annoncée (aria-live poli, après une pause de saisie).",
     "note": "Comportement attendu : fonction de calcul séparée et testable ; écart avec la situation actuelle écrit en texte ; bouton « Revenir à ma situation » ; hypothèses listées sous le graphique.",
-    "issue": 38
+    "issue": 38,
+    "code": {
+      "css": "slider.css",
+      "js": "slider.js",
+      "note": "Réglez data-target et data-base-save sur .whatif[data-whatif] ; la trajectoire actuelle reste en pointillés pour comparer immédiatement."
+    }
   },
   {
     "slug": "waffle-chart",
@@ -1366,7 +1386,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "status-history",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Historique d'état en barrettes",
     "terms": [
       "uptime bars",
@@ -1382,7 +1402,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Les barrettes forment une liste parcourable aux flèches ; chaque barrette annonce date et état en texte.",
     "note": "Comportement attendu : motif (hachures) en plus de la couleur pour les jours dégradés ; résumé en tête (« 2 incidents en 90 jours »).",
-    "issue": 44
+    "issue": 44,
+    "code": {
+      "css": "status-history.css",
+      "js": "status-history.js",
+      "note": "Chaque barrette est un bouton role='option' navigable aux flèches, avec hauteur + hachures sur ralentissement + détail en dessous."
+    }
   },
   {
     "slug": "overview-detail",
@@ -1513,7 +1538,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "data-freshness",
     "family": "Informer d'un état",
-    "status": "idea",
+    "status": "ready",
     "name": "Badge de fraîcheur des données",
     "terms": [
       "data freshness indicator",
@@ -1529,7 +1554,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucun clignotement ; changement d'état sans animation.",
     "keyboard": "Texte lisible par le lecteur d'écran ; changement d'état annoncé une fois (aria-live poli) ; date exacte au survol et au focus.",
     "note": "Comportement attendu : Intl.RelativeTimeFormat en français ; trois états (frais, à vérifier, périmé) écrits en mots ; seuils réglables par graphique.",
-    "issue": 51
+    "issue": 51,
+    "code": {
+      "css": "freshness.css",
+      "js": "freshness.js",
+      "note": "Passez l'âge en minutes dans data-age-min sur [data-freshness] ; les états À jour / À vérifier / Périmé basculent automatiquement."
+    }
   },
   {
     "slug": "reading-map",

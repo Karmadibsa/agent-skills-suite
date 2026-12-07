@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Tuiles d'indicateur avec mini-courbe et écart</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="kpi.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(820px,100%)">
+      <section class="kpi-grid" aria-label="Indicateurs clés (données d'exemple)" data-snippet>
+        <a class="kpi-card" href="#kpi-revenu">
+          <div class="kpi-head">
+            <span class="kpi-name">Revenu récurrent</span>
+            <span class="kpi-delta kpi-good">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 12V4m0 0L4.5 7.5M8 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              +12 % vs oct.
+            </span>
+          </div>
+          <p class="kpi-val">42 800 €</p>
+          <svg class="kpi-spark" viewBox="0 0 120 32" role="img" aria-label="Tendance sur 6 semaines : 35, 37, 36, 39, 41, 42,8 k€">
+            <path d="M2 26 L24 22 L46 24 L68 16 L90 11 L118 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="kpi-decision">Seuil : alerte si &lt; 38 000 € · données d'exemple</p>
+        </a>
+
+        <a class="kpi-card" href="#kpi-delai">
+          <div class="kpi-head">
+            <span class="kpi-name">Délai de réponse p75</span>
+            <span class="kpi-delta kpi-good">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 4v8m0 0L4.5 8.5M8 12l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              −18 ms vs oct.
+            </span>
+          </div>
+          <p class="kpi-val">142 ms</p>
+          <svg class="kpi-spark" viewBox="0 0 120 32" role="img" aria-label="Tendance sur 6 semaines : 178, 170, 165, 160, 150, 142 ms">
+            <path d="M2 6 L24 10 L46 13 L68 16 L90 21 L118 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="kpi-decision">Seuil : agir si &gt; 200 ms · données d'exemple</p>
+        </a>
+
+        <a class="kpi-card" href="#kpi-erreurs">
+          <div class="kpi-head">
+            <span class="kpi-name">Taux d'échec paiement</span>
+            <span class="kpi-delta kpi-bad">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 12V4m0 0L4.5 7.5M8 4l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              +0,9 pt vs oct.
+            </span>
+          </div>
+          <p class="kpi-val">2,4 %</p>
+          <svg class="kpi-spark" viewBox="0 0 120 32" role="img" aria-label="Tendance sur 6 semaines : 1,4 %, 1,5 %, 1,5 %, 1,7 %, 2,0 %, 2,4 %">
+            <path d="M2 25 L24 23 L46 23 L68 19 L90 14 L118 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="kpi-decision">Garde-fou dépassé (&gt; 2 %) : vérifier prestataire</p>
+        </a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

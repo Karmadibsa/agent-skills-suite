@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Historique d'état en barrettes</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="status-history.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(760px,100%)">
+      <section class="sh" data-status-history data-snippet aria-labelledby="sh-title">
+        <header class="sh-head">
+          <div>
+            <h2 id="sh-title">Service de facturation</h2>
+            <p class="sh-sub">2 jours perturbés sur les 30 derniers jours (données d'exemple)</p>
+          </div>
+          <strong class="sh-uptime">99,1 % disponible</strong>
+        </header>
+        <div class="sh-bars" role="listbox" aria-label="Historique quotidien sur 30 jours" data-sh-bars></div>
+        <div class="sh-legend" aria-hidden="true">
+          <span><i class="sh-dot sh-ok"></i> Normal</span>
+          <span><i class="sh-dot sh-warn"></i> Ralentissement (hachuré)</span>
+          <span><i class="sh-dot sh-down"></i> Panne</span>
+        </div>
+        <p class="sh-detail" aria-live="polite" data-sh-detail>Sélectionnez une barrette (clic ou flèches) pour lire le détail du jour.</p>
+      </section>
+    </div>
+  </main>
+  <script src="status-history.js"></script>
+</body>
+</html>

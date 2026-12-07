@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Contrôle segmenté</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="segmented.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(460px,100%);display:grid;gap:16px">
+      <div class="seg-wrap" data-snippet>
+        <div class="seg-ctrl" role="radiogroup" aria-label="Période affichée" data-segmented style="--seg-n: 3; --seg-i: 0;">
+          <span class="seg-thumb" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="true" tabindex="0" data-value="jour">Jour</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="semaine">Semaine</button>
+          <button type="button" role="radio" aria-checked="false" tabindex="-1" data-value="mois">Mois</button>
+        </div>
+        <p class="seg-out" aria-live="polite">Vue active : <strong>Jour</strong> (flèches gauche/droite pour changer)</p>
+      </div>
+    </div>
+  </main>
+  <script src="segmented.js"></script>
+</body>
+</html>

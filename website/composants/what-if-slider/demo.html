@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Simulateur à curseur</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="slider.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(680px,100%)">
+      <section class="whatif" data-whatif data-target="6000" data-base-save="200" data-snippet aria-labelledby="wi-title">
+        <header class="wi-head">
+          <div>
+            <h2 id="wi-title">Atteindre 6 000 € de réserve</h2>
+            <p class="wi-summary" aria-live="polite" data-wi-summary>En mettant <strong>200 €</strong> / mois de côté, objectif atteint en <strong>30 mois</strong> (situation actuelle).</p>
+          </div>
+          <button type="button" class="wi-reset" data-wi-reset hidden>Revenir à 200 €</button>
+        </header>
+
+        <div class="wi-control">
+          <div class="wi-label-row">
+            <label for="wi-range">Épargne mensuelle</label>
+            <output for="wi-range" data-wi-out>200 € / mois</output>
+          </div>
+          <input id="wi-range" type="range" min="50" max="600" step="25" value="200" data-wi-input>
+        </div>
+
+        <div class="wi-chart" role="img" aria-label="Comparaison entre la trajectoire actuelle (200 € par mois) et la projection simulée">
+          <svg viewBox="0 0 420 150" preserveAspectRatio="none">
+            <line x1="20" y1="20" x2="404" y2="20" class="wi-goal-line"/>
+            <path d="M20 130 L404 20" class="wi-base-path" data-wi-base/>
+            <path d="M20 130 L404 20" class="wi-sim-path" data-wi-sim/>
+          </svg>
+        </div>
+
+        <p class="wi-note">Hypothèse simplifiée sans intérêts ni inflation (données d'exemple). Pointillés : trajectoire actuelle (30 mois).</p>
+      </section>
+    </div>
+  </main>
+  <script src="slider.js"></script>
+</body>
+</html>
