@@ -1,10 +1,10 @@
 /* Transition d'élément partagé — la vignette s'agrandit jusqu'à sa place dans la vue détaillée (View Transitions API).
    Sans support de l'API : changement de vue immédiat. Mouvement réduit : simple fondu. */
 :root {
-  --morph-surface: light-dark(#ffffff, #1f1f1d);
-  --morph-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --morph-muted: light-dark(#5f5c56, #a3a09a);
-  --morph-focus: light-dark(#2f6fde, #6d9cf0);
+  --morph-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --morph-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --morph-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --morph-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .morph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .morph-grid[hidden] { display: none; }
@@ -23,7 +23,7 @@
 .morph-back:focus-visible { outline: 2px solid var(--morph-focus); outline-offset: 2px; }
 
 /* Réglage de la transition */
-::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+::view-transition-group(*) { animation-duration: var(--ui-dur-slow, 280ms); animation-timing-function: var(--ui-ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*) { animation: none; }           /* pas de déplacement */
   ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 200ms; } /* seulement le fondu */

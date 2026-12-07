@@ -1,11 +1,11 @@
 /* Pile de cartes à balayer — on jette la carte du dessus vers la gauche ou la droite. */
 :root {
-  --deck-surface: light-dark(#ffffff, #1f1f1d);
-  --deck-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --deck-muted: light-dark(#5f5c56, #a3a09a);
-  --deck-no: light-dark(#b42318, #f08a7a);
-  --deck-yes: light-dark(#1e6b45, #7ccb9a);
-  --deck-focus: light-dark(#2f6fde, #6d9cf0);
+  --deck-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --deck-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --deck-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --deck-no: var(--ui-danger, light-dark(#b42318, #f08a7a));
+  --deck-yes: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --deck-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .deck { display: grid; gap: 16px; justify-items: center; width: min(340px, 100%); }
 .deck-stack { position: relative; width: 100%; aspect-ratio: 3 / 4; }
@@ -16,12 +16,12 @@
   align-content: end;
   gap: 6px;
   padding: 22px;
-  border: 1px solid var(--deck-line);
+  border: 0;
   border-radius: 18px;
   background: var(--deck-surface);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--ui-shadow-2, 0 6px 18px rgba(0, 0, 0, 0.08));
   transform: translate3d(var(--deck-dx, 0), var(--deck-dy, 0), 0) rotate(var(--deck-rot, 0deg)) scale(var(--deck-scale, 1));
-  transition: transform 350ms cubic-bezier(0.23, 1, 0.32, 1), opacity 250ms ease-out;
+  transition: transform var(--ui-dur-slow, 260ms) var(--ui-ease-out, cubic-bezier(0.23, 1, 0.32, 1)), opacity var(--ui-dur, 250ms) ease-out;
   touch-action: pan-y; /* le geste horizontal est pour la carte, le vertical fait défiler la page */
   user-select: none;
 }

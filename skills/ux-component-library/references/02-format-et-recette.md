@@ -54,12 +54,12 @@ website/composants/<slug>/
   <nom>.js      comportement du composant seul, initialise chaque [data-<nom>] (facultatif : un composant 100 % CSS n'en a pas)
 ```
 
-La démo charge aussi `../demo.css` (fond, texte d'aide, espaces de défilement communs à toutes les démos) : ces styles ne font pas partie du composant. La bibliothèque assemble le HTML, le CSS et le JS en un seul fichier HTML autonome (bouton « Tout en un fichier ») : le composant doit donc marcher sans rien d'autre que ces trois morceaux.
+La démo charge aussi `../tokens.css` (socle commun de variables `--ui-*`) et `../demo.css` (fond, texte d'aide, espaces de défilement communs à toutes les démos) : ces styles ne font pas partie du composant. La bibliothèque assemble le HTML, le CSS et le JS en un seul fichier HTML autonome (bouton « Tout en un fichier ») : le composant doit donc marcher sans rien d'autre que ces trois morceaux, en branchant ses variables locales sur le socle avec une valeur de secours (`--mon-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));`).
 
 Conventions de code :
 
 - Aucune dépendance, aucun appel réseau, aucune police ni image externe.
-- Couleurs en variables avec `light-dark(clair, sombre)` : le composant suit le `color-scheme` de la page. Un composant sans couleur propre (il hérite du texte de la page) n'en a pas besoin.
+- Couleurs, ombres, rayons et durées branchés sur `tokens.css` (`var(--ui-*, secours)`) avec `light-dark(clair, sombre)` : le composant suit le `color-scheme` et l'accent de la page, tout en gardant son rendu autonome copié seul. Un composant sans couleur propre (il hérite du texte de la page) n'en a pas besoin.
 - La démo accepte `?theme=light|dark` pour que la bibliothèque lui passe le thème du site.
 - Le JS s'initialise sur un attribut `data-*` et lit ses options dans des attributs (`data-max`, `data-range`…).
 - Les éléments interactifs sont de vrais `<button>` ou `<a>` : l'intégrateur branche ses actions sur leurs événements habituels, ou sur un événement personnalisé documenté (`deck:choice`, `swipe-action`, `pull-refresh`).

@@ -1,9 +1,9 @@
 /* Mot qui change dans une phrase — un mot glisse et laisse la place au suivant, en boucle.
    Tous les mots occupent la même cellule de grille : la largeur est celle du plus long, la phrase ne saute pas. */
 :root {
-  --rot-text: light-dark(#1c1b19, #ecebe7);
-  --rot-accent: light-dark(#2f6fde, #6d9cf0);
-  --rot-line: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
+  --rot-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --rot-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --rot-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14)));
 }
 .rot { margin: 0; color: var(--rot-text); font: 650 clamp(1.75rem, 4.6vw, 3rem)/1.2 system-ui, sans-serif; letter-spacing: -0.02em; }
 .rot-words { display: inline-grid; vertical-align: bottom; overflow: hidden; color: var(--rot-accent); }
@@ -11,7 +11,7 @@
   grid-area: 1 / 1;
   transform: translateY(100%);
   opacity: 0;
-  transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1), opacity 300ms ease-out;
+  transition: transform var(--ui-dur-slow, 280ms) var(--ui-ease-out, cubic-bezier(0.23, 1, 0.32, 1)), opacity var(--ui-dur-slow, 280ms) ease-out;
 }
 .rot-word.is-current { transform: none; opacity: 1; }
 .rot-word.is-leaving { transform: translateY(-100%); opacity: 0; }

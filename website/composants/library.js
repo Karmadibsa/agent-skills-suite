@@ -7,6 +7,37 @@
   const view = $('view');
   const announce = $('announce');
 
+  // ---------- Thème clair/sombre et démonstration --ui-accent ----------
+  let activeAccent = '';
+  const themeBtn = $('theme-toggle');
+  function syncDemos() {
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    document.querySelectorAll('.stage-view iframe').forEach((frame) => {
+      const u = new URL(frame.src, location.href);
+      u.searchParams.set('theme', theme);
+      if (activeAccent) u.searchParams.set('accent', activeAccent);
+      else u.searchParams.delete('accent');
+      if (frame.src !== u.href) frame.src = u.href;
+    });
+  }
+  if (themeBtn) {
+    const currentTheme = () => document.documentElement.getAttribute('data-theme') || 'light';
+    const refreshTheme = () => {
+      const m = currentTheme();
+      themeBtn.setAttribute('data-mode', m);
+      themeBtn.setAttribute('aria-label', m === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
+    };
+    themeBtn.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('ass-theme', next); } catch { /* stockage indisponible */ }
+      refreshTheme();
+      syncDemos();
+    });
+    themeBtn.hidden = false;
+    refreshTheme();
+  }
+
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const el = (tag, props = {}, ...children) => {
     const n = document.createElement(tag);
@@ -191,9 +222,10 @@
   // ---------- Démo ----------
   function stage(c) {
     const s = el('div', { class: 'stage', 'data-device': 'desktop' });
-    // La démo prend le thème du site (clair par défaut, sombre si l'utilisateur l'a choisi)
+    // La démo prend le thème et l'accent du site (clair par défaut, sombre si choisi)
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    const frame = el('iframe', { title: `Démo : ${c.name}`, loading: 'lazy', src: `${c.slug}/demo.html?theme=${theme}` });
+    const accentParam = activeAccent ? `&accent=${encodeURIComponent(activeAccent)}` : '';
+    const frame = el('iframe', { title: `Démo : ${c.name}`, loading: 'lazy', src: `${c.slug}/demo.html?theme=${theme}${accentParam}` });
     const seg = el('div', { class: 'seg', role: 'group', 'aria-label': "Taille d'écran" });
     for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) {
       seg.append(el('button', {
@@ -262,10 +294,24 @@
   const jump = el('nav', { class: 'lib-jump', 'aria-label': 'Intentions' },
     ...INTENTS.map(([n], i) => el('a', { href: `#famille-${slugOf(n)}` }, document.createTextNode(n + ' '), el('span', { text: String(byIntent[i].length) }))));
   const countEl = el('p', { class: 'lib-count', 'aria-live': 'polite' });
+  const ACCENTS = [['', '#a8441a', 'Orange suite'], ['#2f6fde', '#2f6fde', 'Bleu'], ['#1e6b45', '#1e6b45', 'Forêt'], ['#6d28d9', '#6d28d9', 'Prune']];
+  const accentPicker = el('div', { class: 'accent-picker', role: 'group', 'aria-label': 'Couleur d’accent (--ui-accent)' },
+    el('span', { text: 'Accent :' }),
+    ...ACCENTS.map(([val, swatch, label]) => el('button', {
+      type: 'button', class: 'accent-swatch', style: `--sw:${swatch}`, 'aria-label': label, 'aria-pressed': val === '',
+      onclick: (e) => {
+        activeAccent = val;
+        if (val) document.documentElement.style.setProperty('--ui-accent', val);
+        else document.documentElement.style.removeProperty('--ui-accent');
+        accentPicker.querySelectorAll('.accent-swatch').forEach((b) => b.setAttribute('aria-pressed', b === e.currentTarget));
+        syncDemos();
+      },
+    })));
   indexView.append(
     el('div', { class: 'lib-tools' },
       el('label', { class: 'lib-search' }, el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
-      el('label', { class: 'lib-check' }, readyOnly, document.createTextNode(' Avec démo seulement'))),
+      el('label', { class: 'lib-check' }, readyOnly, document.createTextNode(' Avec démo seulement')),
+      accentPicker),
     jump, countEl, ...sections.map((s) => s.sec), empty);
 
   function filter() {

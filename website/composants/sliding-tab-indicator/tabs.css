@@ -1,10 +1,10 @@
 /* Indicateur d'onglet qui glisse — le soulignement glisse et s'étire jusqu'à l'onglet choisi.
    L'indicateur ne bouge qu'avec transform (translateX + scaleX) : aucune propriété de mise en page animée. */
 :root {
-  --tabs-text: light-dark(#1c1b19, #ecebe7);
-  --tabs-muted: light-dark(#5f5c56, #a3a09a);
-  --tabs-line: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
-  --tabs-accent: light-dark(#2f6fde, #6d9cf0);
+  --tabs-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --tabs-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --tabs-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14)));
+  --tabs-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 /* Dans une grille ou un flex, un élément prend par défaut la largeur de son contenu (min-width: auto) :
    sans cette ligne, une rangée d'onglets plus large que l'écran élargit toute la page au lieu de défiler. */

@@ -2,10 +2,10 @@
    Ordinateur : la section reste en place (sticky) pendant que la piste glisse de côté.
    Téléphone et mouvement réduit : carrousel natif au balayage (scroll-snap), sans épinglage. */
 :root {
-  --pin-surface: light-dark(#ffffff, #1f1f1d);
-  --pin-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --pin-muted: light-dark(#5f5c56, #a3a09a);
-  --pin-accent: light-dark(#2f6fde, #6d9cf0);
+  --pin-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --pin-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --pin-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --pin-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .pin { position: relative; }
 .pin-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }

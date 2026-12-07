@@ -1,11 +1,11 @@
 /* Indicateur d'étapes — où j'en suis, ce qui est fait, ce qui reste. Complet sur ordinateur, compact sur téléphone. */
 :root {
-  --st-text: light-dark(#1c1b19, #ecebe7);
-  --st-muted: light-dark(#5f5c56, #a3a09a);
-  --st-line: light-dark(#d6d4cf, #3a3936);
-  --st-done: light-dark(#1f7a4d, #4cc38a);
-  --st-accent: light-dark(#2f6fde, #6d9cf0);
-  --st-surface: light-dark(#ffffff, #1f1f1d);
+  --st-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --st-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --st-line: var(--ui-line, light-dark(#d6d4cf, #3a3936));
+  --st-done: var(--ui-success, light-dark(#1f7a4d, #4cc38a));
+  --st-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --st-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
 }
 .st { margin: 0; padding: 0; list-style: none; display: flex; color: var(--st-text); font: 500 0.875rem/1.3 system-ui, sans-serif; counter-reset: st; }
 .st li { counter-increment: st; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; text-align: center; color: var(--st-muted); }

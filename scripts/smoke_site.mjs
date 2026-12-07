@@ -42,7 +42,7 @@ const catalogText = await readFile(join(ROOT, 'composants', 'catalog.js'), 'utf8
 const json = catalogText.slice(catalogText.indexOf('window.COMPONENT_CATALOG =') + 'window.COMPONENT_CATALOG ='.length).trim().replace(/;\s*$/, '');
 const demos = JSON.parse(json).filter((c) => c.status === 'ready').map((c) => `/composants/${c.slug}/demo.html`);
 // ?retours=0 : le site tel que le public le voit (module « Bug ou idée ? » coupé)
-const pages = ['/', '/?retours=0', '/composants/', '/composants/?retours=0', '/mentions-legales.html', ...demos];
+const pages = ['/', '/?retours=0', '/connaissances/', '/connaissances/?retours=0', '/composants/', '/composants/?retours=0', '/mentions-legales.html', ...demos];
 
 const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
 const failures = [];

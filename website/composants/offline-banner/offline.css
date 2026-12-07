@@ -1,9 +1,9 @@
 /* Bannière hors ligne — dit clairement quand la connexion manque, ce qui reste possible, et ce qui partira au retour. */
 :root {
-  --off-bg: light-dark(#1c1b19, #ecebe7);
-  --off-text: light-dark(#f6f5f2, #1c1b19);
-  --off-ok: light-dark(#1e6b45, #7ccb9a);
-  --off-focus: light-dark(#6d9cf0, #2f6fde);
+  --off-bg: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --off-text: var(--ui-bg, light-dark(#f6f5f2, #1c1b19));
+  --off-ok: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --off-focus: var(--ui-accent, light-dark(#6d9cf0, #2f6fde));
 }
 .off {
   position: fixed;
@@ -24,7 +24,7 @@
   transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .off.is-shown { transform: none; }
-.off.is-back { background: var(--off-ok); color: #fff; }
+.off.is-back { background: var(--off-ok); color: var(--ui-accent-text, #fff); }
 .off button { min-height: 32px; padding: 0 10px; border: 1px solid currentColor; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
 .off button:focus-visible { outline: 2px solid var(--off-focus); outline-offset: 2px; }
 .off svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }

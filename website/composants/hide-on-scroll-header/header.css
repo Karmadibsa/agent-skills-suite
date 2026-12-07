@@ -1,9 +1,9 @@
 /* En-tête qui se masque au défilement — il sort quand on descend (place pour lire), revient dès qu'on remonte. */
 :root {
-  --hd-surface: light-dark(rgba(255, 255, 255, 0.92), rgba(28, 28, 27, 0.92));
-  --hd-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --hd-text: light-dark(#1c1b19, #ecebe7);
-  --hd-focus: light-dark(#2f6fde, #6d9cf0);
+  --hd-surface: var(--ui-surface, light-dark(rgba(255, 255, 255, 0.92), rgba(28, 28, 27, 0.92)));
+  --hd-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --hd-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --hd-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .hd {
   position: sticky;

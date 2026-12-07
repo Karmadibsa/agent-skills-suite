@@ -2,17 +2,17 @@
    Remplacez les variables --dock-* par les couleurs de votre projet.
    Clair ou sombre selon le color-scheme de la page (light-dark : valeur claire, valeur sombre). */
 :root {
-  --dock-surface: light-dark(rgba(255, 255, 255, 0.62), rgba(40, 40, 38, 0.66));
-  --dock-border: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09));
-  --dock-tile: light-dark(#ffffff, #2b2b29);
-  --dock-tile-border: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07));
-  --dock-icon: light-dark(#2a2925, #e8e6e1);
-  --dock-accent: light-dark(#2f6fde, #6d9cf0);
-  --dock-dot: light-dark(#1c1b19, #ecebe7);
-  --dock-label-bg: light-dark(#1c1b19, #ecebe7);
-  --dock-label-text: light-dark(#f6f5f2, #1c1b19);
-  --dock-panel: light-dark(#ffffff, #1e1e1d);
-  --dock-panel-text: light-dark(#1c1b19, #ecebe7);
+  --dock-surface: var(--ui-surface, light-dark(rgba(255, 255, 255, 0.62), rgba(40, 40, 38, 0.66)));
+  --dock-border: var(--ui-line, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.09)));
+  --dock-tile: var(--ui-surface, light-dark(#ffffff, #2b2b29));
+  --dock-tile-border: var(--ui-surface, light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07)));
+  --dock-icon: var(--ui-text, light-dark(#2a2925, #e8e6e1));
+  --dock-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --dock-dot: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --dock-label-bg: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --dock-label-text: var(--ui-bg, light-dark(#f6f5f2, #1c1b19));
+  --dock-panel: var(--ui-surface, light-dark(#ffffff, #1e1e1d));
+  --dock-panel-text: var(--ui-surface, light-dark(#1c1b19, #ecebe7));
 }
 
 .dock-wrap {
@@ -34,10 +34,9 @@
   padding: 8px 10px 10px;
   border-radius: 20px;
   background: var(--dock-surface);
-  border: 1px solid var(--dock-border);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
   backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--ui-shadow-2, 0 10px 30px rgba(0, 0, 0, 0.12));
   touch-action: none; /* le doigt glisse le long du dock sans faire défiler la page */
   user-select: none;
   -webkit-user-select: none;
@@ -118,9 +117,8 @@
   gap: 8px;
   background: var(--dock-panel);
   color: var(--dock-panel-text);
-  border: 1px solid rgba(127, 127, 127, 0.18);
   border-radius: 18px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--ui-shadow-3, 0 16px 40px rgba(0, 0, 0, 0.18));
   z-index: 11;
 }
 .dock-panel[hidden] { display: none; }

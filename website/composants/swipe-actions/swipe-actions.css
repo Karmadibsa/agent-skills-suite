@@ -1,13 +1,13 @@
 /* Actions au glissement — on glisse une ligne vers la gauche pour révéler ses actions.
    Les mêmes actions restent accessibles sans geste : bouton « Actions » sur chaque ligne. */
 :root {
-  --swa-surface: light-dark(#ffffff, #1f1f1d);
-  --swa-text: light-dark(#1c1b19, #ecebe7);
-  --swa-muted: light-dark(#5f5c56, #a3a09a);
-  --swa-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --swa-archive: light-dark(#3b5b85, #4f6f99);
-  --swa-delete: light-dark(#b42318, #c0392b);
-  --swa-focus: light-dark(#2f6fde, #6d9cf0);
+  --swa-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --swa-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --swa-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --swa-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --swa-archive: var(--ui-text, light-dark(#3b5b85, #4f6f99));
+  --swa-delete: var(--ui-danger, light-dark(#b42318, #c0392b));
+  --swa-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .swa-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--swa-line); }
 .swa-row { position: relative; overflow: hidden; border-bottom: 1px solid var(--swa-line); }
@@ -16,13 +16,13 @@
 .swa-actions button {
   width: 88px;
   border: 0;
-  color: #fff;
+  color: var(--ui-accent-text, #fff);
   font: 600 0.875rem/1.2 system-ui, sans-serif;
   cursor: pointer;
 }
 .swa-actions [data-action="archive"] { background: var(--swa-archive); }
 .swa-actions [data-action="delete"] { background: var(--swa-delete); }
-.swa-actions button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.swa-actions button:focus-visible { outline: 2px solid var(--ui-accent-text, #fff); outline-offset: -4px; }
 .swa-content {
   position: relative;
   display: flex;

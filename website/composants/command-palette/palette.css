@@ -1,26 +1,26 @@
 /* Palette de commandes — Ctrl + K (⌘ K sur Mac) : chercher une page ou une action et l'exécuter au clavier. */
 :root {
-  --cp-surface: light-dark(#ffffff, #1f1f1d);
-  --cp-text: light-dark(#1c1b19, #ecebe7);
-  --cp-muted: light-dark(#5f5c56, #a3a09a);
-  --cp-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --cp-active: light-dark(#e3ebfb, #24324d);
-  --cp-accent: light-dark(#2f6fde, #6d9cf0);
+  --cp-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --cp-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --cp-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --cp-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --cp-active: var(--ui-bg, light-dark(#e3ebfb, #24324d));
+  --cp-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .cp {
   width: min(600px, calc(100vw - 24px));
   max-height: min(480px, calc(100dvh - 120px));
   margin: 12vh auto auto;
   padding: 0;
-  border: 1px solid var(--cp-line);
-  border-radius: 14px;
+  border: 0;
+  border-radius: var(--ui-radius-l, 14px);
   background: var(--cp-surface);
   color: var(--cp-text);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--ui-shadow-3, 0 24px 60px rgba(0, 0, 0, 0.25));
   overflow: hidden;
 }
 .cp[open] { display: flex; flex-direction: column; }
-.cp::backdrop { background: rgba(0, 0, 0, 0.35); }
+.cp::backdrop { background: var(--ui-scrim, rgba(0, 0, 0, 0.35)); }
 .cp-search { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--cp-line); }
 .cp-search svg { flex: none; width: 20px; height: 20px; color: var(--cp-muted); }
 .cp-input { flex: 1; min-width: 0; height: 56px; border: 0; background: none; color: inherit; font: 400 1.0625rem/1 system-ui, sans-serif; outline: none; }
@@ -29,7 +29,7 @@
 .cp-item { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border-radius: 8px; font: 500 0.9375rem/1.3 system-ui, sans-serif; cursor: pointer; }
 .cp-item[aria-selected="true"] { background: var(--cp-active); color: var(--cp-accent); }
 .cp-item mark { background: none; color: inherit; font-weight: 750; }
-.cp-item kbd, .cp-foot kbd { margin-left: auto; padding: 2px 6px; border: 1px solid var(--cp-line); border-radius: 5px; color: var(--cp-muted); font: 600 0.75rem/1.4 system-ui, sans-serif; }
+.cp-item kbd, .cp-foot kbd { margin-left: auto; padding: 3px 7px; border: 1px solid var(--cp-line); border-radius: 5px; color: var(--cp-muted); font: 600 0.75rem/1.4 system-ui, sans-serif; }
 .cp-foot kbd { margin: 0 4px 0 0; }
 .cp-empty { padding: 24px 16px; color: var(--cp-muted); text-align: center; }
 .cp-empty[hidden] { display: none; }

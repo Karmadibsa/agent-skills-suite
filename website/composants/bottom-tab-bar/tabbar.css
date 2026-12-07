@@ -1,11 +1,11 @@
 /* Barre d'onglets du bas — 3 à 5 destinations principales d'une appli mobile, toujours à portée de pouce. */
 :root {
-  --tb-surface: light-dark(rgba(255, 255, 255, 0.92), rgba(28, 28, 27, 0.92));
-  --tb-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --tb-muted: light-dark(#5f5c56, #a3a09a);
-  --tb-active: light-dark(#1c1b19, #ecebe7);
-  --tb-accent: light-dark(#2f6fde, #6d9cf0);
-  --tb-badge: light-dark(#b42318, #f08a7a);
+  --tb-surface: var(--ui-surface, light-dark(rgba(255, 255, 255, 0.92), rgba(28, 28, 27, 0.92)));
+  --tb-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --tb-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --tb-active: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --tb-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --tb-badge: var(--ui-danger, light-dark(#b42318, #f08a7a));
 }
 .tabbar {
   position: fixed;
@@ -47,10 +47,10 @@
 .tabbar .tb-badge {
   position: absolute;
   top: 6px; left: calc(50% + 6px);
-  min-width: 18px; padding: 0 5px;
+  min-width: 18px; padding: 0 6px;
   border-radius: 999px;
   background: var(--tb-badge);
-  color: #fff;
+  color: var(--ui-accent-text, #fff);
   font: 700 0.6875rem/18px system-ui, sans-serif;
   text-align: center;
 }

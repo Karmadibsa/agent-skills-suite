@@ -1,8 +1,8 @@
 /* Compteur animé — les chiffres roulent jusqu'à leur valeur quand ils arrivent à l'écran. */
 :root {
-  --tick-text: light-dark(#1c1b19, #ecebe7);
-  --tick-muted: light-dark(#5f5c56, #a3a09a);
-  --tick-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
+  --tick-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --tick-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --tick-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
 }
 .tick-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; margin: 0; }
 .tick-item { display: flex; flex-direction: column-reverse; padding: 16px 20px; border-left: 1px solid var(--tick-line); } /* valeur au-dessus, libellé dessous ; ordre de lecture : libellé puis valeur */

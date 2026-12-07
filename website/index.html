@@ -35,6 +35,7 @@
         <a href="#demo">Démo</a>
         <a href="#skills">Skills et prompts</a>
         <a href="#faq">Questions</a>
+        <a href="connaissances/">Connaissances</a>
         <a href="composants/">Composants</a>
       </nav>
       <div class="topbar-actions">
@@ -56,7 +57,7 @@
         <div class="hero-copy">
           <p class="hero-kicker">Gratuit pour un usage non commercial · fonctionne avec Claude Code, Cursor, Codex, Gemini CLI, ChatGPT…</p>
           <h1 id="hero-title" class="kinetic"><span class="kl"><span>Votre assistant</span></span> <span class="kl"><span>IA code vite.</span></span><span class="accent"> <span class="kl"><span>Ces skills le font</span></span> <span class="kl"><span><span class="br-word">réfléchir</span> avant.</span></span></span></h1>
-          <p class="hero-lead">Vingt-deux skills qui apprennent à votre assistant à challenger une idée avant de la coder, à concevoir des écrans accessibles, à sécuriser le code et à dire honnêtement ce qu'il a vérifié.</p>
+          <p class="hero-lead">Vingt-trois skills qui apprennent à votre assistant à challenger une idée avant de la coder, à concevoir des écrans accessibles, à sécuriser le code et à dire honnêtement ce qu'il a vérifié.</p>
           <div class="hero-actions">
             <div class="cmd">
               <span class="cmd-prompt" aria-hidden="true">$</span>
@@ -100,8 +101,8 @@
 
     <section class="facts" aria-label="La suite en chiffres">
       <ul class="shell facts-list">
-        <li><span class="fact-num" data-count="22">22</span><span class="fact-label">skills autonomes</span></li>
-        <li><span class="fact-num" data-count="80">80</span><span class="fact-label">fiches de référence</span></li>
+        <li><span class="fact-num" data-count="23">23</span><span class="fact-label">skills autonomes</span></li>
+        <li><span class="fact-num" data-count="96">96</span><span class="fact-label">fiches de référence</span></li>
         <li><span class="fact-num" data-count="73">73</span><span class="fact-label">composants, dont 34 en démo</span></li>
         <li><span class="fact-num">0</span><span class="fact-label">dépendance à installer</span></li>
       </ul>
@@ -375,34 +376,34 @@ Quand tu recommandes un autre skill, lis son SKILL.md dans le même dépôt (dos
           <div class="section-head">
             <div class="head-title">
               <p class="kicker" aria-hidden="true">[04] Sous le capot</p>
-              <h2 id="ctx-title">110 000 mots de méthode. <span class="dim">Votre IA n'en lit que ce qui sert.</span></h2>
+              <h2 id="ctx-title">168 000 mots de méthode. <span class="dim">Votre IA n'en lit que ce qui sert.</span></h2>
             </div>
-            <p>Installer toute la suite ne ralentit pas votre assistant : il ne lit en détail que le skill et la fiche utiles à votre demande. Exemple pour un formulaire : environ 7 % du total.</p>
+            <p>Installer toute la suite ne ralentit pas votre assistant : il ne lit en détail que le skill et la fiche utiles à votre demande. Exemple pour un formulaire : environ 5 % du total.</p>
           </div>
 
           <div class="window reveal">
-            <div class="window-bar" role="img" aria-label="Sur 109 496 mots, la tâche en lit environ 7 100 : 967 de résumés, 2 666 pour le skill et son registre, 3 471 pour une fiche.">
+            <div class="window-bar" role="img" aria-label="Sur 167 948 mots, la tâche en lit environ 8 978 : 1 839 de résumés, 3 668 pour le skill et son registre, 3 471 pour une fiche.">
               <span class="seg-fill seg-1"></span>
               <span class="seg-fill seg-2"></span>
               <span class="seg-fill seg-3"></span>
             </div>
-            <div class="window-scale" aria-hidden="true"><span>0</span><span>toute la suite : 109 496 mots</span></div>
+            <div class="window-scale" aria-hidden="true"><span>0</span><span>toute la suite : 167 948 mots</span></div>
           </div>
 
           <ol class="layers reveal">
             <li>
               <span class="layer-num">01</span>
               <div><h3>Il survole les résumés</h3><p>Quelques lignes par skill, pour savoir lequel ouvrir.</p></div>
-              <span class="layer-cost">967 mots</span>
+              <span class="layer-cost">1 839 mots</span>
             </li>
             <li>
               <span class="layer-num">02</span>
               <div><h3>Il ouvre le bon skill</h3><p>La demande parle d'un formulaire : <code>ux-forms-navigation/SKILL.md</code> et son registre obligatoire se chargent.</p></div>
-              <span class="layer-cost">2 666 mots</span>
+              <span class="layer-cost">3 668 mots</span>
             </li>
             <li>
               <span class="layer-num">03</span>
-              <div><h3>Il lit une seule fiche</h3><p>Celle qui traite des formulaires, et pas les 79 autres.</p></div>
+              <div><h3>Il lit une seule fiche</h3><p>Celle qui traite des formulaires, et pas les 95 autres.</p></div>
               <span class="layer-cost">3 471 mots</span>
             </li>
           </ol>
@@ -452,7 +453,7 @@ Accessibilité : <span class="v">WCAG 2.2 AA</span></code></pre>
         <div class="section-head reveal">
           <div class="head-title">
             <p class="kicker" aria-hidden="true">[06] Skills et prompts</p>
-            <h2 id="skills-title">Vingt-deux skills. <span class="dim">Un prompt prêt pour chacun.</span></h2>
+            <h2 id="skills-title">Vingt-trois skills. <span class="dim">Un prompt prêt pour chacun.</span></h2>
           </div>
           <p>Ouvrez un skill, copiez le prompt, remplacez les crochets et collez-le dans votre assistant. Chaque skill fonctionne seul ; l'ordre ci-dessous est un parcours conseillé.</p>
         </div>
@@ -586,7 +587,7 @@ Composant : [capture jointe, vidéo, ou description de l'effet]
 Où : [écran ou section du projet]
 
 Nomme l'effet (nom de référence anglais compris), donne ton avis sur son intérêt, écris sa fiche (comportement, téléphone, mouvement réduit, clavier), puis réalise-le avec les couleurs et polices du projet. Joue la recette complète et indique pour chaque test s'il a été exécuté, simulé ou non fait.</pre>
-                <div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-components" hidden>Copier le prompt</button><a href="composants/">Voir les 20 composants en démo</a><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-component-library/SKILL.md">Lire le SKILL.md</a></div>
+                <div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-components" hidden>Copier le prompt</button><a href="composants/">Voir les 34 composants en démo</a><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-component-library/SKILL.md">Lire le SKILL.md</a></div>
               </div>
             </details>
           </li>
@@ -759,6 +760,18 @@ Liste les obligations qui s'appliquent avec leur source, rédige les projets de 
 
 Inspecte gouvernance, sécurité, architecture, données et API, UX et accessibilité, tests et performance. Classe chaque constat de P0 à P3 avec sa preuve (fichier:ligne ou commande exécutée), marque [NON VÉRIFIÉ] ce que tu n'as pas pu contrôler, et termine par un plan de remédiation en lots. Écris le rapport dans docs/audit/.</pre>
                 <div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-audit" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/full-project-audit/SKILL.md">Lire le SKILL.md</a></div>
+              </div>
+            </details>
+          </li>
+          <li class="track-item reveal">
+            <details>
+              <summary><span class="t-name" translate="no">design-excellence-review</span><span class="t-desc">Revue indépendante de l'excellence en design et du rendu réel</span></summary>
+              <div class="t-more">
+                <p>En lecture seule : vérifie les 8 principes maison (Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplicity, Craft, Delight), l'originalité sans copie et les captures 1440/375 px.</p>
+<pre class="prompt-full" id="p-der">Utilise le skill design-excellence-review sur [écran, dossier ou URL], en lecture seule.
+
+Évalue le mode de surface, les 8 principes maison et l'originalité sans copie (test du logo caché), appuie chaque constat sur une preuve réelle (fichier:ligne ou capture) et marque « Non fait » tout ce qui n'a pas pu être testé.</pre>
+                <div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-der" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/design-excellence-review/SKILL.md">Lire le SKILL.md</a></div>
               </div>
             </details>
           </li>

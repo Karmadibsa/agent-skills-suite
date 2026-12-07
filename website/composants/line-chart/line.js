@@ -88,8 +88,8 @@
       data.series.forEach((s, k) => { const row = document.createElement('span'); const sw = document.createElement('i'); sw.style.background = colors[k]; const name = document.createElement('em'); name.style.fontStyle = 'normal'; name.style.marginRight = 'auto'; name.textContent = s.name; const v = document.createElement('strong'); v.textContent = fmt(s.values[idx]); row.append(sw, name, v); tip.append(row); });
       tip.hidden = false;
       const tw = tip.offsetWidth;
-      tip.style.left = Math.min(Math.max(x(idx) + 12 + tw > W - 4 ? x(idx) - tw - 12 : x(idx) + 12, 0), W - tw) + 'px';
-      tip.style.top = M.t + 'px';
+      const tx = Math.min(Math.max(x(idx) + 12 + tw > W - 4 ? x(idx) - tw - 12 : x(idx) + 12, 0), W - tw);
+      tip.style.transform = `translate3d(${tx}px, ${M.t}px, 0)`;
       if (announce) live.textContent = data.labels[idx] + ' : ' + data.series.map((s) => `${s.name} ${fmt(s.values[idx])}`).join(', ');
     };
     const hide = () => { idx = -1; tip.hidden = true; if (geo) { geo.cursor.setAttribute('visibility', 'hidden'); geo.dots.forEach((c) => c.setAttribute('visibility', 'hidden')); } };

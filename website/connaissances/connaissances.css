@@ -1,0 +1,40 @@
+/* Bibliothèque publique des connaissances (pilote #123). S'appuie sur ../styles.css. */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+
+.know { padding: var(--s8) 0 var(--s10); }
+.know-head h1 { margin: 0; font: 650 clamp(2.25rem, 4.6vw, 3.5rem)/1.02 var(--serif); letter-spacing: -0.03em; }
+.know-lead { max-width: 64ch; margin: var(--s4) 0 0; color: var(--text-2); font-size: 1.125rem; }
+.know-note { max-width: 68ch; margin: var(--s3) 0 0; color: var(--text-3); font-size: 0.9375rem; }
+
+.know-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin: var(--s7) 0 var(--s4); padding-bottom: var(--s5); border-bottom: 1px solid var(--line); }
+.know-search { flex: 1 1 280px; display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); color: var(--text-3); }
+.know-search:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.know-search input { flex: 1; min-width: 0; border: 0; background: none; color: var(--text); font: inherit; outline: none; }
+
+.know-filters { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.know-pill { min-height: 40px; padding: 0 var(--s3); border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text-2); font: 500 0.875rem/1 var(--font); cursor: pointer; }
+.know-pill:hover { border-color: var(--line-strong); color: var(--text); }
+.know-pill[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.know-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.know-count { margin: 0 0 var(--s4); color: var(--text-3); font-size: 0.875rem; }
+.know-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--s5); }
+.know-card { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+.know-card[hidden] { display: none; }
+.know-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s2); font-size: 0.875rem; color: var(--text-3); }
+.know-proof { padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); font: 600 0.875rem/1.3 var(--mono); }
+.know-card h2 { margin: 0; font: 600 1.375rem/1.2 var(--serif); letter-spacing: -0.02em; }
+.know-def { margin: 0; color: var(--text); font-size: 1rem; }
+.know-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s2); border-top: 1px solid var(--line); padding-top: var(--s3); font-size: 0.9375rem; color: var(--text-2); }
+.know-list strong { color: var(--text); }
+.know-limit { padding: var(--s2) var(--s3); border-left: 3px solid var(--brand); background: var(--bg-2); border-radius: 0 var(--r-sm) var(--r-sm) 0; color: var(--text-2); font-size: 0.9375rem; }
+.know-foot { margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); font-size: 0.875rem; color: var(--text-3); }
+.know-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.know-foot a:hover { text-decoration: underline; }
+.know-empty { padding: var(--s7) 0; color: var(--text-2); }
+
+@media (max-width: 720px) {
+  .know { padding-top: var(--s6); }
+  .know-grid { grid-template-columns: 1fr; }
+}

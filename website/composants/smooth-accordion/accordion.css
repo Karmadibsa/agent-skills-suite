@@ -1,10 +1,10 @@
 /* Accordéon fluide — details/summary natifs, hauteur animée par le navigateur (interpolate-size).
    Navigateurs sans support : ouverture instantanée, tout reste utilisable. Aucun JS. */
 :root {
-  --acc-text: light-dark(#1c1b19, #ecebe7);
-  --acc-muted: light-dark(#5f5c56, #a3a09a);
-  --acc-line: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
-  --acc-focus: light-dark(#2f6fde, #6d9cf0);
+  --acc-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --acc-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --acc-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14)));
+  --acc-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .acc { interpolate-size: allow-keywords; border-top: 1px solid var(--acc-line); }
 .acc details { border-bottom: 1px solid var(--acc-line); }

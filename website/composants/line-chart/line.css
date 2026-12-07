@@ -1,12 +1,12 @@
 /* Courbe — évolution dans le temps, libellés au bout des lignes, lecture au survol, au doigt et au clavier. */
 :root {
-  --line-text: light-dark(#1c1b19, #ecebe7);
-  --line-muted: light-dark(#5f5c56, #a3a09a);
-  --line-grid: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
-  --line-1: light-dark(#2f6fde, #6d9cf0);
-  --line-2: light-dark(#9a978f, #77746d);
-  --line-3: light-dark(#c2620e, #f0a25c);
-  --line-surface: light-dark(#ffffff, #1f1f1d);
+  --line-text: var(--ui-line, light-dark(#1c1b19, #ecebe7));
+  --line-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --line-grid: var(--ui-line, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1)));
+  --line-1: var(--ui-chart-1, light-dark(#2f6fde, #6d9cf0));
+  --line-2: var(--ui-chart-2, light-dark(#9a978f, #77746d));
+  --line-3: var(--ui-chart-3, light-dark(#c2620e, #f0a25c));
+  --line-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
 }
 .line { margin: 0; color: var(--line-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
 .line-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
@@ -20,7 +20,7 @@
 .line-end { font: 650 12px/1 system-ui, sans-serif; }
 .line-cursor { stroke: var(--line-muted); stroke-dasharray: 3 3; }
 .line-dot { stroke: var(--line-surface); stroke-width: 2; }
-.line-tip { position: absolute; top: 0; z-index: 1; min-width: 130px; padding: 8px 10px; border: 1px solid var(--line-grid); border-radius: 8px; background: var(--line-surface); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); font-size: 0.8125rem; pointer-events: none; }
+.line-tip { position: absolute; top: 0; left: 0; z-index: 1; min-width: 130px; padding: 8px 10px; border-radius: var(--ui-radius-s, 8px); background: var(--line-surface); box-shadow: var(--ui-shadow-2, 0 6px 20px rgba(0, 0, 0, 0.12)); font-size: 0.875rem; pointer-events: none; }
 .line-tip[hidden] { display: none; }
 .line-tip b { display: block; margin-bottom: 4px; }
 .line-tip span { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
@@ -34,5 +34,5 @@
 
 /* L'infobulle suit le curseur en douceur ; avec mouvement réduit, elle saute d'un point à l'autre */
 @media (prefers-reduced-motion: no-preference) {
-  .line-tip { transition: left 90ms linear; }
+  .line-tip { transition: transform var(--ui-dur-fast, 90ms) linear; }
 }

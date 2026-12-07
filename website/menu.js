@@ -1,4 +1,4 @@
-/* Menu replié : sous 900 px, la navigation se replie derrière un bouton « Menu » (rapport d'audit 2026-12-02, AUD-10).
+/* Menu replié : sous 1040 px, la navigation se replie derrière un bouton « Menu » (rapport d'audit 2026-12-02, AUD-10).
    Le bouton est créé ici pour ne pas exister sans JS : sans JS, la navigation reste masquée sur mobile comme avant,
    et les sections restent atteignables en faisant défiler. */
 (() => {
@@ -31,5 +31,5 @@
   document.addEventListener('pointerdown', (e) => {
     if (nav.classList.contains('is-open') && !nav.contains(e.target) && !btn.contains(e.target)) set(false);
   });
-  matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+  matchMedia('(min-width: 1041px)').addEventListener('change', (e) => { if (e.matches) set(false); });
 })();

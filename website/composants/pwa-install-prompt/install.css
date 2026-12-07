@@ -1,12 +1,12 @@
 /* Invite d'installation d'une PWA — discrète, au bon moment, jamais à la première seconde. */
 :root {
-  --pi-surface: light-dark(#ffffff, #232321);
-  --pi-text: light-dark(#1c1b19, #ecebe7);
-  --pi-muted: light-dark(#5f5c56, #a3a09a);
-  --pi-line: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
-  --pi-accent: light-dark(#1c1b19, #ecebe7);
-  --pi-accent-ink: light-dark(#ffffff, #1c1b19);
-  --pi-focus: light-dark(#2f6fde, #6d9cf0);
+  --pi-surface: var(--ui-surface, light-dark(#ffffff, #232321));
+  --pi-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --pi-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --pi-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14)));
+  --pi-accent: var(--ui-accent, light-dark(#1c1b19, #ecebe7));
+  --pi-accent-ink: var(--ui-accent-text, light-dark(#ffffff, #1c1b19));
+  --pi-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .pi {
   position: fixed;
@@ -19,11 +19,11 @@
   max-width: 480px;
   margin: 0 auto;
   padding: 14px;
-  border: 1px solid var(--pi-line);
-  border-radius: 16px;
+  border: 0;
+  border-radius: var(--ui-radius-l, 16px);
   background: var(--pi-surface);
   color: var(--pi-text);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--ui-shadow-2, 0 10px 30px rgba(0, 0, 0, 0.16));
   transform: translateY(0);
   transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease-out;
 }

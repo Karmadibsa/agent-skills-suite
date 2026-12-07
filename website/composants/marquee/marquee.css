@@ -1,17 +1,20 @@
 /* Défilement infini de logos — la liste est doublée (copie masquée aux lecteurs d'écran) et glisse de -50 %.
    Pause : bouton visible (WCAG 2.2.2), survol, focus clavier, appui au doigt. Mouvement réduit : bande immobile. */
 :root {
-  --mq-text: light-dark(#4a4740, #b9b2a5);
-  --mq-line: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
-  --mq-bg: light-dark(#f3f2ef, #151514);
-  --mq-focus: light-dark(#2f6fde, #6d9cf0);
+  --mq-text: var(--ui-text, light-dark(#4a4740, #b9b2a5));
+  --mq-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14)));
+  --mq-bg: var(--ui-bg, light-dark(#f3f2ef, #151514));
+  --mq-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .mq { display: grid; gap: 12px; }
 .mq-viewport {
   overflow: hidden;
+  /* slop-ok: masque alpha CSS de fondu latéral, pas une couleur affichée */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  /* slop-ok: masque alpha CSS de fondu latéral, pas une couleur affichée */
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
+/* slop-ok: défilement continu avec bouton pause et arrêt complet en mouvement réduit */
 .mq-track { display: flex; width: max-content; animation: mq-slide var(--mq-duration, 30s) linear infinite; }
 .mq-list { display: flex; align-items: center; gap: 48px; margin: 0; padding: 0 24px; list-style: none; }
 .mq-list li { flex: none; color: var(--mq-text); font: 700 1.25rem/1 system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; }

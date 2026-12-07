@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Démo — Feuille du bas déplaçable</title>
-<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
 <link rel="stylesheet" href="sheet.css">
 <style>.demo-btn { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: light-dark(#1c1b19, #ecebe7); color: light-dark(#f6f5f2, #1c1b19); font: 600 1rem/1 system-ui, sans-serif; cursor: pointer; }</style>

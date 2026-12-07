@@ -27,7 +27,7 @@ PREFIX = "window.COMPONENT_CATALOG ="
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 TEXT_FIELDS = ("slug", "family", "status", "name", "what", "use", "avoid", "phone", "reduced", "keyboard")
 STATUSES = {"idea", "ready"}
-LIB_FILES = {"index.html", "catalog.js", "library.js", "composants.css", "demo.css"}
+LIB_FILES = {"index.html", "catalog.js", "library.js", "composants.css", "demo.css", "tokens.css"}
 EXTERNAL_RE = re.compile(
     r"""(?:\b(?:src|href)\s*=\s*["']\s*(?:https?:)?//)"""  # balise qui charge une ressource externe
     r"""|(?:url\(\s*["']?\s*(?:https?:)?//)"""           # image ou police externe en CSS
@@ -110,11 +110,16 @@ def check_ready(entry: dict, where: str, errors: list[str], warnings: list[str])
         if m:
             errors.append(f"{where} : ressource externe interdite (« {m.group(0).strip()} »)")
             break
-    # Un composant sans couleur propre (il hérite de la page) n'a pas besoin de version sombre
+    # Un composant sans couleur propre (il hérite de la page) n'a pas besoin de version sombre ni de jetons --ui-*
     css_text = sources[1] if len(sources) > 1 else ""
-    has_colors = re.search(r"#[0-9a-fA-F]{3,8}|rgba?\(|hsla?\(|oklch\(", css_text)
-    if has_colors and "light-dark(" not in joined and "prefers-color-scheme" not in joined:
-        warnings.append(f"{where} : pas de version sombre (light-dark() ou prefers-color-scheme)")
+    has_colors = re.search(r"#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(", css_text)
+    if has_colors:
+        if "light-dark(" not in joined and "prefers-color-scheme" not in joined:
+            warnings.append(f"{where} : pas de version sombre (light-dark() ou prefers-color-scheme)")
+        if "var(--ui-" not in css_text:
+            warnings.append(f"{where} : couleurs propres non branchées sur le socle tokens.css (var(--ui-*))")
+        if "../tokens.css" not in demo_text:
+            errors.append(f"{where} : demo.html ne charge pas ../tokens.css")
 
 
 def main() -> int:

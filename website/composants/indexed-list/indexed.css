@@ -1,11 +1,11 @@
 /* Liste avec index alphabétique — en-têtes de section collants et une colonne de lettres pour sauter, au pouce. */
 :root {
-  --ix-surface: light-dark(#ffffff, #1f1f1d);
-  --ix-head: light-dark(#f3f2ef, #262624);
-  --ix-text: light-dark(#1c1b19, #ecebe7);
-  --ix-muted: light-dark(#5f5c56, #a3a09a);
-  --ix-line: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1));
-  --ix-accent: light-dark(#2f6fde, #6d9cf0);
+  --ix-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --ix-head: var(--ui-bg, light-dark(#f3f2ef, #262624));
+  --ix-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --ix-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --ix-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1)));
+  --ix-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .ix { position: relative; height: var(--ix-height, 520px); display: grid; grid-template-columns: 1fr auto; border: 1px solid var(--ix-line); border-radius: 14px; background: var(--ix-surface); color: var(--ix-text); overflow: hidden; }
 .ix-scroll { overflow-y: auto; overscroll-behavior: contain; scroll-behavior: auto; }

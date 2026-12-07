@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Démo — Bannière hors ligne</title>
-<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; })();</script>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
 <link rel="stylesheet" href="offline.css">
 <style>.demo-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--demo-line); border-radius: 10px; background: var(--demo-surface); color: inherit; font: inherit; cursor: pointer; }</style>

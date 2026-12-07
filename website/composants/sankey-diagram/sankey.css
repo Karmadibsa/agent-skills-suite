@@ -1,14 +1,14 @@
 /* Diagramme de Sankey — d'où vient l'argent (ou le flux) et où il va. Épaisseur des bandes = quantité. */
 :root {
-  --sk-text: light-dark(#1c1b19, #ecebe7);
-  --sk-muted: light-dark(#5f5c56, #a3a09a);
-  --sk-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --sk-1: light-dark(#2f6fde, #6d9cf0);
-  --sk-2: light-dark(#1f8a5b, #4cc38a);
-  --sk-3: light-dark(#c2620e, #f0a25c);
-  --sk-4: light-dark(#8a5cc2, #b392f0);
-  --sk-5: light-dark(#7a776f, #9a978f);
-  --sk-bg: Canvas; /* fond derrière les libellés posés sur les flux : mettez la couleur de votre page */
+  --sk-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --sk-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --sk-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --sk-1: var(--ui-chart-1, light-dark(#2f6fde, #6d9cf0));
+  --sk-2: var(--ui-chart-2, light-dark(#1f8a5b, #4cc38a));
+  --sk-3: var(--ui-chart-3, light-dark(#c2620e, #f0a25c));
+  --sk-4: var(--ui-chart-4, light-dark(#8a5cc2, #b392f0));
+  --sk-5: var(--ui-chart-5, light-dark(#7a776f, #9a978f));
+  --sk-bg: var(--ui-bg, Canvas); /* fond derrière les libellés posés sur les flux : mettez la couleur de votre page */
 }
 .sankey { min-width: 0; max-width: 100%; margin: 0; color: var(--sk-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
 .sankey-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }

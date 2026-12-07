@@ -1,10 +1,10 @@
 /* Diagramme en barres horizontales — sans JS. Barres triées, libellés et valeurs écrits, une seule barre mise en avant. */
 :root {
-  --bars-text: light-dark(#1c1b19, #ecebe7);
-  --bars-muted: light-dark(#5f5c56, #a3a09a);
-  --bars-bar: light-dark(#b9b6ae, #5b5953);
-  --bars-focus: light-dark(#2f6fde, #6d9cf0);
-  --bars-track: light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.05));
+  --bars-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --bars-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --bars-bar: var(--ui-chart-neutral, light-dark(#b9b6ae, #5b5953));
+  --bars-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --bars-track: var(--ui-bg, light-dark(rgba(0, 0, 0, 0.04), rgba(255, 255, 255, 0.05)));
 }
 .bars { margin: 0; color: var(--bars-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
 .bars-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
@@ -12,12 +12,12 @@
 .bars-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px 12px; align-items: center; }
 .bars-list li { display: contents; }
 .bars-label { text-align: right; }
-.bars-track { display: block; height: 22px; border-radius: 4px; background: var(--bars-track); }
-.bars-bar { display: block; height: 100%; width: calc(var(--v) / var(--bars-max) * 100%); min-width: 2px; border-radius: 4px; background: var(--bars-bar); }
+.bars-track { display: block; height: 22px; border-radius: 4px; background: var(--bars-track); overflow: hidden; }
+.bars-bar { display: block; height: 100%; width: 100%; transform: scaleX(calc(var(--v) / var(--bars-max))); transform-origin: left; border-radius: 4px; background: var(--bars-bar); }
 .bars-value { font-variant-numeric: tabular-nums; color: var(--bars-muted); }
 .bars-list li.is-focus .bars-bar { background: var(--bars-focus); }
 .bars-list li.is-focus :is(.bars-label, .bars-value) { color: var(--bars-text); font-weight: 650; }
-.bars-note { margin: 14px 0 0; color: var(--bars-muted); font-size: 0.8125rem; }
+.bars-note { margin: 14px 0 0; color: var(--bars-muted); font-size: 0.875rem; }
 
 /* Téléphone : le libellé passe au-dessus de sa barre pour laisser toute la largeur à la barre */
 @media (max-width: 520px) {
@@ -27,5 +27,5 @@
 
 /* Quand les valeurs changent (données en direct), les barres glissent ; sinon elles sautent à leur nouvelle taille */
 @media (prefers-reduced-motion: no-preference) {
-  .bars-bar { transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .bars-bar { transition: transform var(--ui-dur-slow, 300ms) var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)); }
 }

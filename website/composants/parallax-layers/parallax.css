@@ -4,7 +4,7 @@
   --plx-far: light-dark(#b7c6d6, #263545);
   --plx-mid: light-dark(#8fa6bd, #34495e);
   --plx-near: light-dark(#5f7a94, #45607a);
-  --plx-text: light-dark(#14212e, #eef3f8);
+  --plx-text: var(--ui-text, light-dark(#14212e, #eef3f8));
 }
 .plx {
   position: relative;

@@ -1,9 +1,9 @@
 /* Message « Annuler » (snackbar) — confirme une action et laisse quelques secondes pour revenir en arrière. */
 :root {
-  --sb-bg: light-dark(#1c1b19, #ecebe7);
-  --sb-text: light-dark(#f6f5f2, #1c1b19);
-  --sb-action: light-dark(#9cc0ff, #1f4fb0);
-  --sb-focus: light-dark(#9cc0ff, #1f4fb0);
+  --sb-bg: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --sb-text: var(--ui-bg, light-dark(#f6f5f2, #1c1b19));
+  --sb-action: var(--ui-text, light-dark(#9cc0ff, #1f4fb0));
+  --sb-focus: var(--ui-accent, light-dark(#9cc0ff, #1f4fb0));
 }
 .sb-region {
   position: fixed;
@@ -26,12 +26,12 @@
   border-radius: 12px;
   background: var(--sb-bg);
   color: var(--sb-text);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--ui-shadow-2, 0 8px 24px rgba(0, 0, 0, 0.2));
   font: 500 0.9375rem/1.35 system-ui, sans-serif;
   pointer-events: auto;
-  animation: sb-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  animation: sb-in 250ms var(--ui-ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
-.sb.is-leaving { animation: sb-out 180ms ease-in both; }
+.sb.is-leaving { animation: sb-out 180ms var(--ui-ease-out, ease-out) both; }
 @keyframes sb-in { from { transform: translateY(16px); opacity: 0; } }
 @keyframes sb-out { to { transform: translateY(8px); opacity: 0; } }
 .sb-msg { flex: 1; }

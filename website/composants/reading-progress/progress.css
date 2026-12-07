@@ -1,7 +1,7 @@
 /* Barre de progression de lecture — une fine barre en haut de la fenêtre, de 0 à 100 % de la page.
    Navigateurs récents : pilotée en CSS pur par le défilement (animation-timeline). Sinon : progress.js. */
 :root {
-  --rp-color: light-dark(#2f6fde, #6d9cf0);
+  --rp-color: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
   --rp-height: 3px;
 }
 .rp {

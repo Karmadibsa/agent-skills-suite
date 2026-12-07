@@ -1,10 +1,10 @@
 /* Anneaux de progression concentriques — plusieurs objectifs du jour lus d'un coup d'œil, chiffres à côté. */
 :root {
-  --rings-1: light-dark(#e5484d, #ff5c6c);
-  --rings-2: light-dark(#6aa312, #b5e33a);
-  --rings-3: light-dark(#0f9fb3, #3fd6e6);
-  --rings-text: light-dark(#1c1b19, #ecebe7);
-  --rings-muted: light-dark(#5f5c56, #a3a09a);
+  --rings-1: var(--ui-chart-1, light-dark(#e5484d, #ff5c6c));
+  --rings-2: var(--ui-chart-2, light-dark(#6aa312, #b5e33a));
+  --rings-3: var(--ui-chart-3, light-dark(#0f9fb3, #3fd6e6));
+  --rings-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --rings-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
 }
 .rings { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 32px; margin: 0; color: var(--rings-text); }
 .rings-svg { flex: none; width: var(--rings-size, 200px); height: auto; overflow: visible; }
@@ -21,6 +21,7 @@
 .rings-val { grid-column: 2; color: var(--rings-muted); font-variant-numeric: tabular-nums; }
 .rings-val strong { color: var(--rings-text); font-weight: 650; }
 @media (prefers-reduced-motion: no-preference) {
+  /* slop-ok: remplissage narratif d'anneaux de progression journaliers */
   .rings-arc, .rings-lap { transition: stroke-dashoffset 1100ms cubic-bezier(0.22, 1, 0.36, 1); }
   .rings-lap { transition-delay: 900ms; }
 }

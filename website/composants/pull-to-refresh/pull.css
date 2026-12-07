@@ -1,11 +1,11 @@
 /* Tirer pour actualiser — dans une zone qui défile, on tire vers le bas depuis le haut pour recharger.
    Un bouton « Actualiser » visible fait la même chose (souris, clavier, lecteur d'écran). */
 :root {
-  --ptr-surface: light-dark(#ffffff, #1f1f1d);
-  --ptr-text: light-dark(#1c1b19, #ecebe7);
-  --ptr-muted: light-dark(#5f5c56, #a3a09a);
-  --ptr-line: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12));
-  --ptr-accent: light-dark(#2f6fde, #6d9cf0);
+  --ptr-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --ptr-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --ptr-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --ptr-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --ptr-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .ptr { position: relative; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--ptr-line); border-radius: 14px; background: var(--ptr-surface); color: var(--ptr-text); overflow: hidden; }
 .ptr-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--ptr-line); }
@@ -23,7 +23,7 @@
   margin-left: -18px;
   border-radius: 50%;
   background: var(--ptr-surface);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--ui-shadow-1, 0 2px 8px rgba(0, 0, 0, 0.15));
   color: var(--ptr-accent);
   opacity: var(--ptr-p, 0);
   transform: translateY(calc(var(--ptr-pull, 0px) - 44px));
@@ -31,6 +31,7 @@
 }
 .ptr-indicator svg { width: 20px; height: 20px; transform: rotate(calc(var(--ptr-p, 0) * 270deg)); }
 .ptr.is-loading .ptr-indicator { opacity: 1; transform: translateY(12px); }
+/* slop-ok: rotation continue d'attente pendant le chargement */
 .ptr.is-loading .ptr-indicator svg { animation: ptr-spin 800ms linear infinite; }
 @keyframes ptr-spin { to { transform: rotate(360deg); } }
 .ptr-content { transform: translateY(var(--ptr-pull, 0px)); }
