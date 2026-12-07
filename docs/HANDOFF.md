@@ -6,11 +6,11 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite, clone local dans `C:\Users\mompe\Desktop\ProjetCode\Outils\Agents-skill-suite\repo`.
 - **Branches** : travail sur `dev` (commits locaux en attente de validation avant avance rapide sur `main` et push **uniquement quand le propriétaire le demande**).
-- **23 skills**, **96 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **167 948 mots**.
-- **Installation locale** : pensez à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts du 7 décembre (`design-excellence-review` et nouvelles fiches).
+- **23 skills**, **99 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **170 253 mots** (bloc commun compté une fois).
+- **Installation locale** : pensez à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts (`design-excellence-review` et nouvelles fiches).
 - **Site** : `website/` (statique), direction éditoriale claire + thème sombre, domaine `agent-skills-suite.am-creative.fr` sur Netlify.
-  - **Connaissances** : `website/connaissances/` (pilote de 12 fiches vulgarisées et sourcées, `#123`), relié au menu et au sitemap.
-  - **Bibliothèque de composants** : `website/composants/` (page « Composants », encore `noindex` en attente de `#7`), 73 composants dont **34 prêts** branchés sur `tokens.css` (`#1`), 0 constat `code_check.mjs` (`#2`), bascule thème et sélecteur `--ui-accent` (`#6`).
+  - **Connaissances** : `website/connaissances/` (atelier visuel et interactif de 12 fiches reliées aux démos de composants, `#123`), relié au menu et au sitemap.
+  - **Bibliothèque de composants** : `website/composants/` (page « Composants », encore `noindex` en attente de `#7`), 73 composants dont **40 prêts** branchés sur `tokens.css` (`#1`), 0 constat `code_check.mjs` (`#2`), bascule thème et sélecteur `--ui-accent` (`#6`).
   - **Module « Bug ou idée ? »** : `website/feedback/`, actif en local ou avec `?retours=1`.
 - **GitHub Issues** : 177 issues classées le 7 déc. 2026 sous 4 jalons (`M1`..`M4`) et labels `P0-maintenant` / `P1-prochain` / `P2-backlog` + domaines ; `#3` fermée comme livrée.
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
@@ -65,7 +65,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 
 | Priorité | Tâche | Détail |
 | --- | --- | --- |
-| Haute | Aperçu local & validation `#7` | Lancer `start.bat` (http://localhost:8080), inspecter `/connaissances/` et les 34 démos de `/composants/` (thème clair/sombre, sélecteur `--ui-accent`). Ensuite : retirer `noindex` de `composants/index.html` et l'ajouter à `sitemap.xml` |
+| Haute | Aperçu local & validation `#7` | Lancer `start.bat` (http://localhost:8080), inspecter `/connaissances/` et les 40 démos de `/composants/` (thème clair/sombre, sélecteur `--ui-accent`). Ensuite : retirer `noindex` de `composants/index.html` et l'ajouter à `sitemap.xml` |
 | Haute | Débloquer publication Netlify `main` | Dans Netlify > Deploys : vérifier branche `main`, publication non verrouillée, publish `website` |
 | Haute | Évals réelles Claude Code (`#8` & `#32`) | Jouer `python scripts/run_evals.py` + `python scripts/compare_skills.py` avec les tâches privées (`evals/comparaison/taches-privees.json`) pour valider le saut qualitatif du Lot 1A |
 | Moyenne | Vagues suivantes `M3` | Appliquer le pipeline de `docs/roadmap-consolidation.md` aux vagues UX/cognition (`#88`–`#103`), Ingénierie (`#129`–`#145`) et Data/IA (`#158`–`#177`) |

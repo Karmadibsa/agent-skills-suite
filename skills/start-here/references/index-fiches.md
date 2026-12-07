@@ -194,6 +194,7 @@ Règles pour les graphiques, dashboards et interfaces d'administration — choix
 | `ux-dataviz-admin/references/09-admin-dataviz-performance-scroll.md` | Grammaire des graphiques (Cleveland & McGill), back-office et dashboards, limitation du scroll, Core Web Vitals, chargement progressif | Graphique, dashboard, tableau de données, back-office, performance perçue |
 | `ux-dataviz-admin/references/10-graphiques-decisionnels.md` | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de sensibilité avec point de bascule calculé, série datée avec rupture d'a… | Graphique qui aide à décider (coût, options, incertitude, seuil), dans un tableau de bord ou une présentation |
 | `ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md` | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..03]), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
+| `ux-dataviz-admin/references/12-guide-question-graphique.md` | Arbre question métier → graphique → composant (`kpi-tile`, `bullet-chart`, `bar-chart`, `line-chart`, `sankey-diagram`, `progress-rings`, `status-history`, `what-if-slider`, `data… | Choix de visualisation pour un tableau de bord ou une donnée métier |
 
 ## ux-feedback-module
 
@@ -212,6 +213,7 @@ Règles d'ergonomie pour les formulaires, modales, navigation, listes, kanban, s
 | `ux-forms-navigation/references/05-desktop-et-mobile-une-main.md` | Zone du pouce, cibles tactiles, navigation basse sur mobile ; densité, raccourcis clavier et focus sur desktop | Dès que l'écran doit fonctionner sur mobile, desktop ou les deux |
 | `ux-forms-navigation/references/10-navigation-listes-kanban-statuts.md` | Sidebar ou topbar, éviter les écrans dans les écrans, listes et kanban accessibles, statuts triple-codés, interfaces pour non-informaticiens | Navigation d'application, vues de gestion, listes, tableaux, statuts |
 | `ux-forms-navigation/references/11-formulaires-modales-espace.md` | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigations hybrides, zone utile | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
+| `ux-forms-navigation/references/12-guide-choix-navigation.md` | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palette de commandes et stepper ; contre-exemples et composants | Choix d'architecture de navigation ou doute entre deux patrons de bascule/parcours |
 
 ## ux-motion-design
 
@@ -243,6 +245,7 @@ Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobil
 | `ux-ui-design/references/17-audit-code-et-plans.md` | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécuta… | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 | `ux-ui-design/references/18-socle-excellence-et-actions.md` | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
 | `ux-ui-design/references/19-profils-sectoriels-socle.md` | Architecture 4 couches et packs sectoriels pilotes (santé/finance #84, sport/objets connectés #85) | Dès que le projet touche la santé, la finance, les paiements, le sport ou des objets connectés |
+| `ux-ui-design/references/20-perception-gestalt-typo-latence.md` | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`55–75ch`, `tabular-nums`) et seuils de latence de Nielsen (`<= 100 ms`, `1 s`, `10 s`) | Travail fin sur le groupement visuel, la lecture longue, les chiffres ou les états d'attente |
 
 ## Compléments externes (facultatifs)
 

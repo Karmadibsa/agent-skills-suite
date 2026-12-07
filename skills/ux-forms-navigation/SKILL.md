@@ -3,7 +3,7 @@ name: ux-forms-navigation
 description: Règles d'ergonomie pour les formulaires, modales, navigation, listes, kanban, statuts et l'adaptation mobile à une main / desktop clavier. Choix du bon champ selon le nombre d'options, validation inline, modales stables, sidebar ou topbar, densité et optimisation de l'espace, cibles tactiles. À activer quand une tâche crée ou audite un formulaire, un parcours multi-étapes, une navigation, une liste ou un écran à adapter au mobile ou au desktop. Complète ux-ui-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   standard: "agentskills.io"
   order: "2-ux-forms-navigation"
 ---
@@ -90,6 +90,7 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 | references/05-desktop-et-mobile-une-main.md | Zone du pouce, cibles tactiles, navigation basse sur mobile ; densité, raccourcis clavier et focus sur desktop | Dès que l'écran doit fonctionner sur mobile, desktop ou les deux |
 | references/10-navigation-listes-kanban-statuts.md | Sidebar ou topbar, éviter les écrans dans les écrans, listes et kanban accessibles, statuts triple-codés, interfaces pour non-informaticiens | Navigation d'application, vues de gestion, listes, tableaux, statuts |
 | references/11-formulaires-modales-espace.md | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigations hybrides, zone utile | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
+| references/12-guide-choix-navigation.md | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palette de commandes et stepper ; contre-exemples et composants | Choix d'architecture de navigation ou doute entre deux patrons de bascule/parcours |
 
 # 3. Workflow
 
