@@ -1,9 +1,9 @@
 ---
 name: ux-art-direction
-description: Direction artistique d'une interface sans slop — modèle de lumière et élévation cohérents, typographie et couleurs de marque, bordures et ombres, règles d'un bon logo, archétypes produits (outil SaaS, finance, mobile grand public, productivité, agent IA) avec mots-clés de brief. À activer pour créer une identité visuelle, une charte, refondre l'esthétique d'un produit ou rédiger un brief visuel pour une IA. Complète ux-ui-design.
+description: Direction artistique d'une interface sans slop — modèle de lumière et élévation cohérents, typographie et couleurs de marque, bordures et ombres, règles d'un bon logo, archétypes produits (outil SaaS, finance, mobile grand public, productivité, agent IA) avec mots-clés de brief. À activer pour créer une identité visuelle, une charte, refondre l'esthétique d'un produit, rédiger un brief visuel pour une IA, ou conjointement avec ux-ui-design dès qu'une tâche crée un écran, une application ou une page neuve sans charte graphique existante (monde visuel et palette hors cliché de catégorie avant de coder). Complète ux-ui-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---

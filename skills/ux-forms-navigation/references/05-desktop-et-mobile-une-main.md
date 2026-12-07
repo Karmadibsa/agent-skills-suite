@@ -69,6 +69,11 @@ Standard d'ergonomie inter-plateformes pour le design d'interfaces adaptatives, 
 
 - Critère QA : Déroulement complet d'un parcours de saisie et de validation sans masque visuel dû au clavier et avec 100 % des fonctionnalités accessibles au tap simple.
 
+#### Écrans d'action en direct (`100dvh`)
+
+- Sur les vues d'exécution mobile (chronomètre, séance, lecteur, suivi en direct), agencer en colonne `min-height: 100dvh` : en-tête compact avec commandes utilitaires en icône SVG + `aria-label`, zone centrale extensible, barre d'actions ancrée en bas dans la zone du pouce.
+- Critère QA : tout l'essentiel tient visible sans défilement imposé à `375×812 px` et avec `0 px` de débordement horizontal (`min-width: 0` sur enfants flex/grid, `overflow-x: clip` sur `body`).
+
 ## PARTIE B — PC DESKTOP (Ergonomie Souris, Clavier & Grands Écrans)
 
 ### 1. Architecture & Densité Desktop (1280×800, 1366×768, 1920×1080+)

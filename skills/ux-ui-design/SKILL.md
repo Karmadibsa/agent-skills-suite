@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA (catalogue vérifiable, usage de toute la largeur de l'écran, détecteur automatique, gabarits prêts à l'emploi), IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés. À activer aussi pour toute demande courte de création d'interface, comme « crée la page d'accueil », « fais le formulaire d'inscription », « fais-moi une landing page » ou « refais cet écran », avant d'écrire le moindre HTML ou CSS.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "3.4.0"
+  version: "3.5.0"
   standard: "agentskills.io"
 ---
 
@@ -98,7 +98,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/12-coga-humain-ia-ethique-i18n.md | Recommandations cognitives W3C COGA, guidage des interactions Humain-IA, prévention des Dark Patterns, internationalisation (LTR/RTL) & gestion de l'état déconnecté. | Interfaces intégrant de l'IA, applications internationales ou public spécifique |
 | references/13-conventions-icones-visionneuse.md | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de visionneuse photo accessible | Dès qu'un écran utilise des actions en icône ou affiche des photos en grand |
 | references/14-largeur-et-mise-en-page.md | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit est légitime, grilles asymétriques, fond perdu, images débordantes | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
-| references/15-signatures-slop-detectables.md | Catalogue S1–S22 des signatures d'interface générée par IA : pourquoi ça se voit, quoi faire à la place, comment le détecter (automatique ou manuel) ; limites du détecteur | Avant toute génération d'interface et avant livraison ; audit « ça fait IA » |
+| references/15-signatures-slop-detectables.md | Catalogue S1–S27 des signatures d'interface générée par IA : pourquoi ça se voit, quoi faire à la place, comment le détecter (automatique ou manuel) ; limites du détecteur | Avant toute génération d'interface et avant livraison ; audit « ça fait IA » |
 | references/16-brief-et-gabarits.md | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lire`, `exposer`), gabarits HTML/CSS prêts à l'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
 | references/17-audit-code-et-plans.md | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécutables par un autre agent (drapeaux DÉCISION et TOUCHE-DS), contrôles K1–K30 du détecteur de code, contrôles manuels, crédits UNSLOP | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 | references/18-socle-excellence-et-actions.md | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
@@ -111,7 +111,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | --- | --- | --- |
 | `ux-forms-navigation` | Mobile à une main et desktop, navigation, listes, kanban, statuts, formulaires, modales, optimisation de l'espace | La tâche touche un formulaire, une navigation, une liste ou l'adaptation mobile/desktop |
 | `ux-dataviz-admin` | Choix des graphiques, back-office, dashboards, Core Web Vitals côté interface, défilement | Dashboard, graphique, écran d'administration ou performance perçue |
-| `ux-art-direction` | Direction artistique, lumière et élévation, typographie de marque, logos, archétypes produits | Identité visuelle, charte, refonte esthétique |
+| `ux-art-direction` | Direction artistique, monde visuel hors cliché, lumière et élévation, typographie de marque, logos, archétypes produits | Obligatoire sur toute interface ou page neuve sans charte existante ; identité visuelle, charte, refonte esthétique |
 | `ux-feedback-module` | Spécification complète du module « Bug ou idée ? » | Ajout ou maintenance du module de retours contextuels |
 
 Si le skill spécialisé n'est pas installé, le signaler et appliquer le socle de ce skill sans inventer les règles manquantes.
@@ -152,7 +152,7 @@ Pour toute **nouvelle interface** et pour toute refonte visuelle de plus de deux
 
 Identifier la typologie d'application, le profil d'utilisateurs (expert métier vs grand public), le mode d'usage (bureau, mobilité à une main) et le niveau de sensibilité des données traitées (médical, bancaire, RGPD standard).
 
-Pour toute page ou tout écran à produire : écrire le brief de direction en 5 lignes (fiche 16), le relire avec le test du choix par défaut (fiche 16 §1.1) avant le code, et partir du gabarit le plus proche de `assets/gabarits/`.
+Pour toute page ou tout écran à produire : lire obligatoirement `references/00B-registre-central-regles.md` et `references/16-brief-et-gabarits.md` avant le premier caractère de HTML/CSS, activer `ux-art-direction` dès qu'aucune charte n'existe (sinon nommer explicitement le monde visuel et rejeter la couleur cliché de la catégorie), écrire le brief en 5 lignes avec le test du choix par défaut (fiche 16 §1.1), et partir du gabarit le plus proche de `assets/gabarits/`.
 
 ## Étape 2 : Cartographie des parcours et états limites
 
@@ -179,6 +179,14 @@ Consulter references/00B-registre-central-regles.md puis charger exclusivement l
 ## Étape 5 : Sélection ciblée des composants
 
 Sélectionner les composants et motifs d'interaction adaptés aux données réelles. Éliminer systématiquement tout composant superflus ou décoratif (bannissement du slop IA, des effets de verre non justifiés et des animations parasites).
+
+**Plancher anti-slop non négociable avant le code :**
+
+- **Palette hors cliché (`S25`)** : rejeter la couleur attendue par défaut du secteur (vert pastel santé, bleu SaaS générique, fond blanc fade) ; engager une vraie matière de fond (clair chaud ou sombre non pur noir), des neutres teintés et un accent franc.
+- **Zéro carte dans une carte (`S18`)** : au plus **1 niveau de conteneur bordé** ; interdiction absolue d'imbriquer une carte dans une carte. Séparer l'intérieur par l'espace, des filets `1 px` et la typographie.
+- **Mobile d'action dans `100dvh`** : sur une vue active mobile (chronomètre, lecteur, suivi temps réel), l'en-tête compact, l'indicateur principal et les commandes du bas tiennent ensemble dans `100dvh` sans scroll obligatoire à `375×812 px`.
+- **Icônes SVG sur contrôles utilitaires (`S27`)** : pour les bascules d'en-tête (son, thème, réglages, fermer) et les commandes de transport (pause, lecture, suivant), utiliser une icône SVG inline propre (`stroke="currentColor"`, `aria-label` explicite + `aria-pressed` si bascule) plutôt qu'une pilule textuelle longue.
+- **Zéro débordement à `375 px`** : `box-sizing: border-box`, `overflow-x: clip` sur `body`, `min-width: 0` sur les enfants flex/grid, aucune largeur fixe dépassant `100%`.
 
 ## Étape 6 : Implémentation technique rigoureuse
 
