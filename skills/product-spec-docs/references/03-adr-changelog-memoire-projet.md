@@ -135,8 +135,13 @@ Afin de garantir une continuité de contexte sans perte d'information lors du ch
 ### Contraintes Temporelles et de Format
 
 - Le fichier doit rester très concis : moins de 80 lignes au total.
+- Il s'agit d'une vue synthétique « à chaud » de l'état du projet au moment où la session s'interrompt, datée avec le commit SHA courant.
 
-- Il s'agit d'une vue synthétique « à chaud » de l'état du projet au moment où la session s'interrompt.
+### 5.1 Protocole de reprise à froid et portabilité multi-outils (#53)
+
+1. **Vérifier avant de croire la passation** : à l'ouverture d'une session vierge, croiser `docs/HANDOFF.md` avec `git status`, `git log -n 10` et l'état réel des fichiers et tests. Si un ADR, la passation et le code se contredisent, **signaler la contradiction** à l'utilisateur avant d'agir (ne jamais choisir silencieusement).
+2. **Ne jamais hériter d'un « vert » non prouvé** : un test déclaré validé dans une passation ancienne ou sans commande/date vérifiée reste `Non fait` tant qu'il n'a pas été relancé.
+3. **Portabilité sans mémoire native partagée** : la mémoire automatique d'un outil (ex. `CLAUDE.md` / mémoire Claude Code) ne se partage pas avec Cursor, Codex ou Gemini CLI. Les décisions durables vivent dans les fichiers versionnés du dépôt (`.agents/profile.md`, `docs/adr/`, `docs/HANDOFF.md`).
 
 ### Template de Passation
 

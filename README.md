@@ -41,17 +41,18 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 22 skills
+## Les 23 skills
 
 | Skill | À utiliser pour |
 | --- | --- |
 | [start-here](skills/start-here/SKILL.md) | Point d'entrée : diagnostic du projet, profil, choix du skill suivant |
 | [project-discovery-validation](skills/project-discovery-validation/SKILL.md) | Challenger une idée ou une fonctionnalité, analyser l'existant, construire la roadmap |
 | [product-spec-docs](skills/product-spec-docs/SKILL.md) | Cahier des charges exécutable : règles métier, user stories, Gherkin, ADR, lots |
-| [ux-ui-design](skills/ux-ui-design/SKILL.md) | Socle de toute interface : workflow, registre des règles, cognition, accessibilité WCAG 2.2, anti-slop vérifiable (détecteurs de page `scripts/slop_check.mjs` et de code `scripts/code_check.mjs`, plans de correction), usage de toute la largeur, gabarits prêts |
+| [ux-ui-design](skills/ux-ui-design/SKILL.md) | Socle de toute interface : workflow, registre des règles, cognition, accessibilité WCAG 2.2, socle positif d'excellence, anti-slop vérifiable (`slop_check.mjs`, `code_check.mjs`), gabarits |
 | [ux-forms-navigation](skills/ux-forms-navigation/SKILL.md) | Formulaires, modales, navigation, listes, kanban, adaptation mobile et desktop |
 | [ux-dataviz-admin](skills/ux-dataviz-admin/SKILL.md) | Graphiques, dashboards, back-office, performance perçue |
-| [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, charte, refonte esthétique, briefs visuels |
+| [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, monde visuel et planches d'ambiance, charte, refonte esthétique, briefs visuels |
+| [design-excellence-review](skills/design-excellence-review/SKILL.md) | Revue indépendante en lecture seule de l'excellence en design (8 principes maison, originalité, rendu réel) |
 | [ux-feedback-module](skills/ux-feedback-module/SKILL.md) | Module de retours contextuels « Bug ou idée ? » |
 | [ux-component-library](skills/ux-component-library/SKILL.md) | Composants soignés : piocher dans la bibliothèque, reproduire un effet vu sur une capture, l'ajouter avec démo et prompt |
 | [ux-motion-design](skills/ux-motion-design/SKILL.md) | Motion design : niveau d'intensité (sobre, expressif, spectaculaire), système de mouvement, effets « start-up » sans dépendance, accessibilité et fluidité |

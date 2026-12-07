@@ -102,6 +102,12 @@ Afin de garantir la sécurité opérationnelle du système auditée et de prése
 
 - Traçabilité du contexte technique : Tout rapport d'audit doit obligatoirement consigner le Commit SHA, l'état de l'arbre Git (clean / dirty), le système d'exploitation ainsi que les versions des outils utilisés.
 
+### 3.3. Profondeur d'inspection et exhaustivité réelle (#81)
+
+- **Trois modes explicites** : `ciblé` (un sous-système ou une question), `exploratoire` (échantillonnage déclaré d'emblée avec taux et critères), `exhaustif` (toutes les unités retenues à l'inventaire). Si l'utilisateur demande « complet », « à 100 % » ou « exhaustif », ce choix prime sur `rigueur: légère` du profil.
+- **Inventaire reproductible** : consigner la commande ou la règle d'inventaire (fichiers suivis + non suivis pertinents, exclusions explicites des vendors/binaires/générés). Un élément hors périmètre ou inaccessible (sous-module, droit manquant) est listé à part, jamais compté comme couvert.
+- **Preuve de profondeur** : un `grep` ou la lecture de 20 lignes prouve un repérage (`lu partiellement`), jamais une inspection. L'inspection en profondeur examine l'implémentation, les appels, les contrats, les cas limites et les tests pertinents. Pas d'audit déclaré « complet » si des unités critiques restent à `inventorié` ou `non fait`.
+
 ## 4. Articulation avec les Autres Skills de la Suite
 
 Le skill d'audit global full-project-audit agit comme un orchestre-inspecteur. Afin de maintenir une empreinte mémoire optimale et d'éviter le chargement inutile de contextes massifs, il n'englobe pas la totalité des règles détaillées dans un seul prompt.

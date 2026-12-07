@@ -26,6 +26,8 @@ metadata:
 
 Une checklist raccourcie garde la trace de ce qu'elle écarte : chaque ligne retirée reste listée en « Non fait — hors périmètre (rigueur `légère`) ».
 
+**Niveau de détail des réponses.** Indépendant de la rigueur (`très court`, `court`, `standard`, `détaillé` dans le profil). En mode `très court` (résultat / preuve / blocage / prochaine action), condenser le récit mais conserver **tous** les faits critiques, niveaux de preuve et statuts `Non fait` sans exception. Une demande explicite dans le fil prime pour ce retour sans modifier le profil.
+
 **Emplacements communs des livrables.** Pour que les skills se retrouvent entre eux et d'une session à l'autre :
 
 | Livrable | Emplacement |

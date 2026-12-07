@@ -22,6 +22,15 @@ def test_tableau_aplati_detecte() -> None:
     assert c.flattened_runs(text) == [1]
 
 
+def test_estimation_tokens() -> None:
+    assert c.estimate_tokens("un deux trois quatre cinq") == 6
+
+
+def test_doublon_id_registre_detecte() -> None:
+    sample = "| ACC-01 | [N1] | Règle 1 |\n| ACC-02 | [N1] | Règle 2 |\n| ACC-01 | [N1] | Doublon |"
+    assert c.duplicate_registry_ids(sample) == ["ACC-01"]
+
+
 if __name__ == "__main__":
     if c.yaml is None:
         print("PyYAML requis : pip install pyyaml")

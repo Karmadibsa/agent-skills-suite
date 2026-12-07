@@ -245,6 +245,12 @@ def parse_stream(stdout: str) -> dict:
         elif ev.get("type") == "result":
             result = ev
     result = result or {}
+    usage = result.get("usage") if isinstance(result.get("usage"), dict) else {}
+
+    def tok(key: str):
+        val = usage.get(key)
+        return val if isinstance(val, int) else None
+
     return {
         "evenements": events,
         "outils": tools,
@@ -256,6 +262,10 @@ def parse_stream(stdout: str) -> dict:
         "cout_usd": result.get("total_cost_usd") or 0.0,
         "tours": result.get("num_turns"),
         "duree_api_ms": result.get("duration_api_ms"),
+        "tokens_in": tok("input_tokens"),
+        "tokens_out": tok("output_tokens"),
+        "tokens_cache_lecture": tok("cache_read_input_tokens"),
+        "tokens_cache_creation": tok("cache_creation_input_tokens"),
         "a_un_resultat": bool(result),
         "brut_result": result,
     }
@@ -406,6 +416,9 @@ def write_reports(results: list[dict], out_dir: Path, meta: dict) -> None:
     for r in results:
         lines += ["", f"## {r['id']} — {VERDICT_LABEL[r['verdict']]}", "", f"Raison : {r['raison']}", ""]
         lines.append(f"Skills chargés : {', '.join(r['skills_charges']) or 'aucun'}")
+        tok_parts = [f"{k}={r[k]}" for k in ("tokens_in", "tokens_out", "tokens_cache_lecture") if r.get(k) is not None]
+        if tok_parts:
+            lines.append("Tokens : " + ", ".join(tok_parts))
         lines.append(f"Fichiers créés : {', '.join(r['diff']['crees']) or 'aucun'} · "
                      f"modifiés : {', '.join(r['diff']['modifies']) or 'aucun'}")
         for c in r["controles"]:
@@ -531,6 +544,9 @@ def main(argv: list[str]) -> int:
                 "outils": run["outils"], "reponse": run["reponse"], "sous_type": run["sous_type"],
                 "tours": run["tours"], "diff": diff, "controles": checks, "juge": None,
                 "cout_usd": run["cout_usd"], "duree_s": res["duree_s"],
+                "tokens_in": run["tokens_in"], "tokens_out": run["tokens_out"],
+                "tokens_cache_lecture": run["tokens_cache_lecture"],
+                "tokens_cache_creation": run["tokens_cache_creation"],
             }
             if res["timeout"]:
                 record.update(verdict="non_concluant", raison=f"délai de {args.timeout} s dépassé")

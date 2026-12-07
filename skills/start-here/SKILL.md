@@ -3,7 +3,7 @@ name: start-here
 description: Point d'entrée de la suite Agent Skills. Diagnostique l'état d'un projet (idée, cadrage, développement, production, reprise d'un dépôt existant), crée ou met à jour le profil projet .agents/profile.md, puis indique quel skill charger et dans quel ordre. À activer au début d'une session sur un projet, quand on ne sait pas quel skill utiliser, pour reprendre un projet existant ou pour adapter la suite à un nouveau contexte. Exemples de demandes, « fais le point sur ce dépôt », « on continue », « par où je commence ? ». Use it to start a project, onboard an existing repository or pick the right skill.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   standard: "agentskills.io"
   order: "entry-point"
 ---
@@ -27,6 +27,8 @@ metadata:
 - `stricte` : production, données sensibles, conformité. Checklist complète, chaque affirmation sourcée.
 
 Une checklist raccourcie garde la trace de ce qu'elle écarte : chaque ligne retirée reste listée en « Non fait — hors périmètre (rigueur `légère`) ».
+
+**Niveau de détail des réponses.** Indépendant de la rigueur (`très court`, `court`, `standard`, `détaillé` dans le profil). En mode `très court` (résultat / preuve / blocage / prochaine action), condenser le récit mais conserver **tous** les faits critiques, niveaux de preuve et statuts `Non fait` sans exception. Une demande explicite dans le fil prime pour ce retour sans modifier le profil.
 
 **Emplacements communs des livrables.** Pour que les skills se retrouvent entre eux et d'une session à l'autre :
 
@@ -162,6 +164,7 @@ Remplir `.agents/profile.md` à partir de `references/profile-template.md`.
 | Écriture, refactorisation ou sécurisation de code | `clean-code-security` | `qa-perf-observability` |
 | Tests, performance, logs, recette | `qa-perf-observability` | `release-deployment` |
 | Reprise d'un dépôt existant ou état des lieux | `full-project-audit` | lots de remédiation par domaine |
+| Évaluer positivement l'excellence d'une interface (principes maison, rendu, utilité) | `design-excellence-review` | corrections ciblées dans `ux-ui-design` |
 | Préparer une version ou un déploiement | `release-deployment` | `maintenance-incident` |
 | Incident, bug en production, restauration | `maintenance-incident` | `qa-perf-observability` |
 | Ouverture du code, licences, dépendances | `oss-governance` | `release-deployment` |
@@ -208,3 +211,4 @@ Format de sortie, court :
 | references/index-fiches.md | Index généré de toutes les fiches de la suite et des compléments externes | À l'étape 4, pour désigner la fiche précise |
 | references/sessions-en-parallele.md | Règles pour plusieurs sessions d'IA en parallèle : dossiers, ports, fichiers générés, fusions, commits fréquents | Quand plusieurs sessions travaillent sur le même dépôt |
 | references/retour-experience.md | Retour d'expérience sur les skills en fin de chantier : quand le proposer, comment le rédiger, confidentialité, modèle de fichier, partage en issue | À la fin d'un chantier conséquent, après des corrections répétées de l'utilisateur, ou sur demande |
+| references/gouvernance-connaissances.md | Traçabilité des sources, type d'accès, séparation preuve scientifique vs décision interne [N5], contrôle des IDs | Avant d'intégrer de nouvelles sources scientifiques ou règles à la suite |

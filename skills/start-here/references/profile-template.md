@@ -30,6 +30,8 @@ Règles :
 
 ## Réglages de la suite
 - Rigueur : légère | standard | stricte
+- Niveau de détail : très court | court | standard | détaillé
+- Domaine(s) et support(s) : <ex. web, desktop, santé, finance, sport | généraliste>
 - Budget d'infrastructure : 0 €/mois | limité (<montant>) | non contraint
 - Données sensibles : aucune | personnelles | santé | finance | mineurs
 - Module « Bug ou idée ? » : prototypes | toujours | jamais
@@ -85,6 +87,8 @@ Quand une valeur n'est pas connue et que l'utilisateur ne répond pas :
 | --- | --- |
 | Rigueur `légère` | Checklists réduites aux points bloquants ; pas d'ADR ni de spécification formelle sauf demande |
 | Rigueur `stricte` | Checklists complètes, preuves exigées, revue sécurité systématique |
+| Niveau de détail `très court` | Sortie condensée (résultat / preuve / blocage / prochaine action), sans jamais supprimer un fait critique ni un statut `Non fait` |
+| Domaine(s) et support(s) | Charge en plus les fiches sectorielles et ergonomiques applicables sans alourdir le reste |
 | Données `santé` ou `finance` | Captures d'écran interdites dans le module de retours, chiffrement et journalisation renforcés |
 | Budget non contraint | Les skills peuvent proposer des services payants, en indiquant le coût |
 | Stade `reprise` | Les skills reconstituent les règles depuis le code au lieu d'exiger une spécification |

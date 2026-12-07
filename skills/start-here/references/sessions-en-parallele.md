@@ -9,3 +9,4 @@ Origine : Retour terrain LunAndRun, novembre 2026 (jusqu'à 6 sessions en parall
 | Fichiers générés en conflit (empreinte de service worker, liste de fichiers en cache) : prendre l'union des listes, puis relancer le build | Choisir un côté au hasard casse le cache hors ligne | Après fusion, le build régénère le fichier sans erreur |
 | Seule la session qui coordonne fusionne dans la branche principale, avec l'accord du propriétaire | Évite les fusions concurrentes | Aucune fusion par une autre session |
 | Un commit dès qu'un lot est vert | Une session peut s'arrêter en plein travail (limite d'usage) | Reprise par `git status` puis `git log`, sans travail perdu |
+| Une fiche de passation par lot/branche, consolidée par le coordinateur | Évite qu'une session écrase les notes ou le `HANDOFF.md` d'une autre | Aucun écrasement silencieux ; les conflits ou écarts sont signalés avant fusion |

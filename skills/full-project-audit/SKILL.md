@@ -3,7 +3,7 @@ name: full-project-audit
 description: Audit 360° d'un dépôt logiciel en lecture seule (gouvernance, sécurité, architecture KISS, données/API, UX/WCAG, tests/performance) avec gravité P0–P3, preuves vérifiées et plan de remédiation par lots.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   standard: "agentskills.io"
   order: "transverse-audit"
 ---
@@ -25,6 +25,8 @@ metadata:
 - `stricte` : production, données sensibles, conformité. Checklist complète, chaque affirmation sourcée.
 
 Une checklist raccourcie garde la trace de ce qu'elle écarte : chaque ligne retirée reste listée en « Non fait — hors périmètre (rigueur `légère`) ».
+
+**Niveau de détail des réponses.** Indépendant de la rigueur (`très court`, `court`, `standard`, `détaillé` dans le profil). En mode `très court` (résultat / preuve / blocage / prochaine action), condenser le récit mais conserver **tous** les faits critiques, niveaux de preuve et statuts `Non fait` sans exception. Une demande explicite dans le fil prime pour ce retour sans modifier le profil.
 
 **Emplacements communs des livrables.** Pour que les skills se retrouvent entre eux et d'une session à l'autre :
 
@@ -90,9 +92,11 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 | references/01-grille-inspection-multi-domaine.md | Profils d'audit et contrôles Blocs A à F (dont CHK-UX-01 à 04) | Toujours (lors de l'inspection) |
 | references/02-template-rapport-remediation.md | Format du rapport, correctifs P0/P1, Table Rase et lots de remédiation | Pour rédiger le rapport final |
 
-# 3. Workflow en 6 Étapes
+# 3. Modes et Workflow en 6 Étapes
 
-- Contexte & dépôt : relever l'état Git (commit SHA, clean/dirty, environnement) et lire README.md, la doc projet et les manifestes.
+**Modes d'audit (#81) :** `ciblé` (périmètre nommé), `exploratoire` (échantillonné explicitement) ou `exhaustif` (100 % des unités du périmètre). Une demande explicite « audit complet / à 100 % / exhaustif » prime sur le raccourci de rigueur du profil : interdiction de réduire ou d'échantillonner silencieusement le périmètre.
+
+- Contexte & dépôt : relever l'état Git (commit SHA, clean/dirty, environnement), fixer le mode et produire un **inventaire reproductible** des unités du périmètre (fichiers, modules, routes/API, schémas, tests, pages ; exclusions de `node_modules`/vendors/générés motivées).
 
 - Gouvernance & propreté : vérifier la cohérence du README.md (sans déclencher de déploiement externe), repérer les fichiers morts (*_old, *_backup), secrets et .gitignore.
 
@@ -106,7 +110,7 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 
 # 4. Couverture obligatoire (porte de sortie)
 
-Le rapport contient une table « Couverture » : une ligne par contrôle `CHK-…` du profil appliqué (noyau minimal compris, Bloc G dès qu'il y a une navigation), même quand le contrôle ne donne aucun constat. Chaque ligne porte un statut du bloc commun (Exécuté, Lu dans le code, Simulé, Non fait) et sa preuve ou sa raison.
+Le rapport contient une table « Couverture » : une ligne par contrôle `CHK-…` du profil appliqué (noyau minimal compris, Bloc G dès qu'il y a une navigation), même quand le contrôle ne donne aucun constat. En mode `exhaustif`, joindre la **matrice unités × contrôles applicables** distinguant `inventorié`, `lu partiellement`, `inspecté en profondeur`, `vérifié par exécution`, `simulé`, `non fait`, `non applicable motivé` (un `grep` seul ne vaut jamais inspection). Chaque ligne porte un statut du bloc commun et sa preuve ou sa raison.
 
 Avant de déclarer l'audit terminé :
 

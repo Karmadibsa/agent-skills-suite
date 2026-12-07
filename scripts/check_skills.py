@@ -5,14 +5,16 @@ Usage :
     python scripts/check_skills.py          # vérifie, code de sortie 1 en cas d'erreur
     python scripts/check_skills.py --fix    # régénère le bloc commun, les copies du registre et l'index
     python scripts/check_skills.py --strict # exige PyYAML (utilisé en CI)
+    python scripts/check_skills.py --budget # affiche l'estimation de taille (lignes, mots, tokens ~mots×1,3)
 
 Contrôles :
 - frontmatter YAML : name (= nom du dossier, minuscules/chiffres/tirets, <= 64 car.)
   et description (non vide, <= 1024 car.) ;
-- SKILL.md de moins de 500 lignes ;
+- SKILL.md de moins de 500 lignes et <= 5000 tokens estimés (avertissement au-delà) ;
 - chaque `references/*.md` cité dans SKILL.md existe, et chaque fiche est citée (sinon avertissement) ;
 - le bloc commun (shared/skill-preamble.md) est présent et à jour dans chaque SKILL.md ;
 - les fiches partagées (registre 00B) sont des copies identiques de leur source ;
+- aucun ID de règle en double dans le registre 00B ;
 - l'index global skills/start-here/references/index-fiches.md est à jour ;
 - aucun tableau aplati par un export Google Docs (suite de lignes courtes isolées).
 """
@@ -178,8 +180,30 @@ def flattened_runs(text: str, min_run: int = 6) -> list[int]:
     return runs
 
 
+def estimate_tokens(text: str) -> int:
+    """Estimation prudente (~mots × 1,3) quand aucun tokenizer exact n'est installé."""
+    return round(len(text.split()) * 1.3)
+
+
+def duplicate_registry_ids(text: str) -> list[str]:
+    """Détecte les identifiants en double dans la colonne ID du registre central 00B."""
+    seen: set[str] = set()
+    dups: list[str] = []
+    for line in text.split("\n"):
+        m = re.match(r"^\|\s*([A-Z]+-\d+)\s*\|", line)
+        if not m:
+            continue
+        rid = m.group(1)
+        if rid in seen and rid not in dups:
+            dups.append(rid)
+        seen.add(rid)
+    return dups
+
+
 def main() -> int:
     fix = "--fix" in sys.argv
+    budget = "--budget" in sys.argv
+    budget_rows: list[tuple[str, int, int, int]] = []
     if yaml is None:
         if "--strict" in sys.argv:
             print("ERREUR : PyYAML est requis avec --strict (pip install pyyaml).")
@@ -221,8 +245,13 @@ def main() -> int:
             elif len(desc) > 1024:
                 errors.append(f"{rel}: description de {len(desc)} caractères (> 1024)")
         n_lines = text.count("\n") + 1
+        n_words = len(text.split())
+        est_tok = estimate_tokens(text)
+        budget_rows.append((d.name, n_lines, n_words, est_tok))
         if n_lines > 500:
             errors.append(f"{rel}: {n_lines} lignes (> 500), déplacer du contenu vers references/")
+        if est_tok > 5000:
+            warnings.append(f"{rel}: ~{est_tok} tokens estimés (mots×1,3 > 5000), alléger vers references/")
         if START not in text or END not in text:
             errors.append(f"{rel}: bloc commun absent (lancer --fix)")
         elif preamble_block() not in text:
@@ -238,6 +267,8 @@ def main() -> int:
                     warnings.append(f"{rel}: references/{f.name} n'est cité nulle part dans SKILL.md")
     for src, targets in SHARED_COPIES.items():
         src_text = read(ROOT / src)
+        for dup in duplicate_registry_ids(src_text):
+            errors.append(f"{src}: identifiant de règle en double « {dup} »")
         for target in targets:
             path = ROOT / target
             if fix and (not path.exists() or read(path) != src_text):
@@ -260,6 +291,10 @@ def main() -> int:
         print(f"avertissement : {w}")
     for e in errors:
         print(f"ERREUR : {e}")
+    if budget:
+        print("\nBudget d'activation estimé (SKILL.md seul, tokens ≈ mots × 1,3) :")
+        for name, lines, words, tok in sorted(budget_rows, key=lambda r: -r[3]):
+            print(f"  {name:30s} {lines:4d} l.  {words:5d} mots  ~{tok:5d} tok")
     print(f"{len(skill_dirs)} skills vérifiés, {len(errors)} erreur(s), {len(warnings)} avertissement(s).")
     return 1 if errors else 0
 

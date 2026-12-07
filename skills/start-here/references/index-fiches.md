@@ -54,6 +54,14 @@ Rédaction de documents pour un décideur (COMEX, direction, jury décideur, cli
 | `decision-reporting/references/03-langage-anti-slop.md` | Liste noire de jargon par public, phrases courtes, verbes d'action, remplissage à supprimer (superlatifs creux, puces sans hiérarchie, conclusions molles), réécritures avant / apr… | Pendant la rédaction et à chaque relecture |
 | `decision-reporting/references/04-sorties-recette.md` | Sorties HTML A4, Word et PDF, cohérence avec la présentation (`presentation-html`), recette complète avec statuts, script Playwright de vérification d'impression | Avant de livrer |
 
+## design-excellence-review
+
+Revue indépendante de l'excellence en design d'une interface, d'un composant ou d'un design system (lecture seule par défaut). Vérifie les 8 principes internes obligatoires issus d'Apple HIG (Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplici…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `design-excellence-review/references/01-grille-excellence-maison.md` | Grille des 8 principes obligatoires, 9 piliers, critères observables, contre-exemples et format du verdict | Toujours, dès l'activation |
+
 ## full-project-audit
 
 Audit 360° d'un dépôt logiciel en lecture seule (gouvernance, sécurité, architecture KISS, données/API, UX/WCAG, tests/performance) avec gravité P0–P3, preuves vérifiées et plan de remédiation par lots.
