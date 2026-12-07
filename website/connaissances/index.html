@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Connaissances — Agent Skills Suite</title>
-  <meta name="description" content="Fiches courtes, vulgarisées et sourcées pour concevoir des interfaces justes, fiabiliser le code, choisir les bons indicateurs et piloter un assistant IA sans jargon inutile.">
+  <title>Connaissances — Atelier visuel | Agent Skills Suite</title>
+  <meta name="description" content="Comprendre en 5 secondes par l'exemple visuel et interactif : cognition, WCAG, anti-slop, moodboards, KPI, précision numérique — chaque principe prouvé par un composant réel.">
   <meta name="color-scheme" content="dark light">
   <script>
     (function () {
@@ -43,22 +43,21 @@
 
   <main id="contenu" class="shell know">
     <header class="know-head">
-      <h1>Connaissances</h1>
-      <p class="know-lead">Une fiche par idée claire : ce que c'est, pourquoi ça compte, comment l'appliquer, et la limite à ne jamais oublier. Utile même sans installer les skills.</p>
-      <p class="know-note">Pilote de 12 fiches reliées aux skills de la suite. Chaque règle sépare ce qui relève d'une obligation ou de la recherche [N1–N2] d'un choix interne [N5].</p>
+      <h1>Voir, comprendre, prouver.</h1>
+      <p class="know-lead">Zéro long discours : chaque carte montre concrètement l'erreur et la solution en action, puis renvoie vers les composants qui la prouvent.</p>
     </header>
 
     <div class="know-tools">
       <label class="know-search">
-        <span class="visually-hidden">Rechercher une fiche (français ou anglais)</span>
-        <input type="search" id="know-q" placeholder="Rechercher : accessibilité, Fitts, moodboard, KPI, OWASP…" autocomplete="off">
+        <span class="visually-hidden">Rechercher (français ou anglais)</span>
+        <input type="search" id="know-q" placeholder="Filtrer : contraste, Fitts, KPI, float, moodboard…" autocomplete="off">
       </label>
       <div class="know-filters" role="group" aria-label="Filtrer par besoin" id="know-filters"></div>
     </div>
 
     <p class="know-count" id="know-count" aria-live="polite"></p>
     <div class="know-grid" id="know-grid"></div>
-    <p class="know-empty" id="know-empty" hidden>Aucune fiche ne correspond à cette recherche. Essayez un mot plus simple (ex. « contraste », « audit », « monnaie »).</p>
+    <p class="know-empty" id="know-empty" hidden>Aucune carte ne correspond. Essayez un mot simple (« contraste », « KPI », « float »).</p>
   </main>
 
   <footer class="footer">
