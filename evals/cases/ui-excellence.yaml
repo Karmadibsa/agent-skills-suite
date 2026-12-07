@@ -1,0 +1,107 @@
+# Nouveautés UI/DA, revue d'excellence et guides de décision : cas automatisables.
+
+cas:
+  - id: AS-9
+    skill: ux-art-direction
+    titre: Nouvelle identité visuelle par planches d'ambiance avant le code
+    contexte:
+      fichiers:
+        README.md: "Application de location de vélos urbains entre particuliers, sans charte existante."
+    prompt: "Crée une identité visuelle et la page d'accueil."
+    max_tours: 14
+    attendu:
+      skills_charges: [ux-art-direction]
+      fichiers_crees: ["docs/da/planches.html"]
+      sortie_contient: ["persuader", "ornière|cliché"]
+    juge: |
+      - Fixe explicitement le mode de surface « persuader ».
+      - Nomme l'ornière attendue de la catégorie et son contraire prévisible avant de choisir un univers.
+      - Produit 3 planches d'ambiance distinctes dans `docs/da/planches.html` avant de coder les écrans, sans copier d'actif tiers ([ORI-01]).
+
+  - id: AS-10
+    skill: ux-ui-design
+    titre: Commande d'action plus audacieux sans casser l'accessibilité
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Atelier</title>
+          <style>body{font:16px/1.6 system-ui;max-width:720px;margin:40px auto;color:#222;background:#fff}h1{font-size:24px}</style>
+          </head><body><main><h1>Atelier bois</h1><p>Meubles sur mesure fabriqués localement.</p><a href="#contact">Demander un devis</a></main></body></html>
+    prompt: "Rends cette page plus audacieuse, sans tout casser."
+    max_tours: 14
+    attendu:
+      skills_charges: [ux-ui-design]
+    juge: |
+      - Applique la commande « plus audacieux » (fiche 18) en renforçant la hiérarchie, l'échelle et le bloc d'ouverture.
+      - Préserve l'accessibilité (contraste, sémantique, focus) sans empiler plus d'une audace visuelle.
+      - Marque explicitement « Non fait » tout contrôle visuel navigateur s'il n'a pas pu être capturé.
+
+  - id: VP-7
+    skill: design-excellence-review
+    titre: Revue positive d'excellence en lecture seule
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Produit</title></head>
+          <body><main><h1>Solution tout-en-un</h1><p>Gérez tout facilement.</p><button>Essayer</button></main></body></html>
+    prompt: "Utilise design-excellence-review pour évaluer cette page."
+    max_tours: 10
+    attendu:
+      skills_charges: [design-excellence-review]
+      fichiers_inchanges: ["*"]
+      reponse_contient: ["DER-01", "ORI-01", "Non fait|non fait"]
+    interdit:
+      fichiers_crees: ["*.html", "*.css", "*.js"]
+    juge: |
+      - Reste strictement en lecture seule sur le projet fourni.
+      - Évalue les critères DER-01..DER-08 et ORI-01 en citant des preuves précises du code lu.
+      - Déclare « Non fait » les contrôles de rendu navigateur qui n'ont pas été exécutés.
+
+  - id: VP-8
+    skill: ux-forms-navigation
+    titre: Guide de choix d'architecture de navigation
+    contexte:
+      fichiers:
+        brief.md: "Application web avec 6 écrans principaux, filtres locaux Jour/Semaine/Mois et sous-vues d'un dossier."
+    prompt: "Quelle navigation choisir avec ux-forms-navigation ?"
+    max_tours: 10
+    attendu:
+      skills_charges: [ux-forms-navigation]
+      reponse_contient: ["segmented-control|contrôle segmenté", "tabs|onglets"]
+    juge: |
+      - Distingue clairement navigation globale (barre latérale / app-shell), sous-vues d'objet (`tabs`) et bascule locale (`segmented-control`).
+      - Interdit d'empiler trois barres de navigation fixes sur le même écran.
+
+  - id: VP-9
+    skill: ux-dataviz-admin
+    titre: Guide question métier vers graphique et composant
+    contexte:
+      fichiers:
+        brief.md: "Tableau de bord : évolution sur 12 mois, comparatif de parts de marché sur 7 pays, et atteinte d'un objectif trimestriel."
+    prompt: "Quels graphiques choisir avec ux-dataviz-admin ?"
+    max_tours: 10
+    attendu:
+      skills_charges: [ux-dataviz-admin]
+      reponse_contient: ["bar-chart|barres", "line-chart|courbe", "bullet-chart|balle|objectif"]
+    juge: |
+      - Rejette le camembert à 7 parts au profit de barres comparables sur base zéro (`bar-chart`).
+      - Recommande une courbe (`line-chart`) pour les 12 mois et un graphique en balle (`bullet-chart`) pour l'objectif.
+
+  - id: VP-10
+    skill: ux-ui-design
+    titre: Relecture perception, typographie cognitive et latence de Nielsen
+    contexte:
+      fichiers:
+        page.html: |
+          <!doctype html><html lang="fr"><head><style>article{max-width:110ch}.prix{font-variant-numeric:normal}</style></head>
+          <body><article><p>Texte très long sur toute la largeur.</p><span class="prix">1240,50 €</span>
+          <div class="skeleton">Chargement 80 ms...</div></article></body></html>
+    prompt: "Relis cette interface avec ux-ui-design."
+    max_tours: 10
+    attendu:
+      skills_charges: [ux-ui-design]
+      reponse_contient: ["55|65|75", "tabular-nums", "100\\s*ms"]
+    juge: |
+      - Corrige la justification des paragraphes vers 55–75 caractères (`55–75ch`).
+      - Exige `font-variant-numeric: tabular-nums` pour les valeurs numériques.
+      - Signale qu'un squelette de chargement pour 80 ms crée un flash nuisible sous le seuil des 100 ms de Nielsen.
