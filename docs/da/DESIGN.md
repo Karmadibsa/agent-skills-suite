@@ -55,10 +55,16 @@ Polices auto-hébergées (`SIL OFL 1.1`, 0 requête réseau externe) :
 
 ## 5. Grammaire de l'ouverture & des 4 pages
 
-1. **Accueil (`accueil.html`) :** 1er écran centré plein cadre autour de la phrase monumentale (`Votre IA code vite. Faites-la [penser] juste.`), du terminal launchpad usiné et de la télémétrie en une ligne ; le bord supérieur de la scène claire émerge au bas du `1440×900` pour appeler le défilement vers le comparateur Avant/Après, le banc live des 73 composants, les 4 pôles de skills et le prompt one-shot.
+1. **Accueil (`accueil.html`) :** 1er écran centré plein cadre autour de la phrase monumentale (`Votre IA code vite. Faites-la [penser] juste.`), du terminal launchpad usiné et de la télémétrie en une ligne ; le bord supérieur de la scène claire émerge au bas du `1440×900` pour appeler le défilement vers la transformation Avant/Après pilotée par le scroll, le banc live des 73 composants, les 4 pôles de skills et le prompt one-shot.
 2. **Composants (`composants.html`) :** ouverture centrée sombre avec filtre instantané et sélecteur d'accent en direct ; plateau clair exposant les aperçus `preview.jpg` et ouvrant un `<dialog closedby="any">` branché sur la vraie démo interactive (`demo.html?theme=&accent=`).
 3. **Connaissances (`connaissances.html`) :** index clair `<= 66ch` avec filtres `[N1]`–`[N5]`, accords `<details>` dépliables et renvois directs vers les composants illustrant chaque principe.
 4. **Mentions légales (`mentions-legales.html`) :** même coquille sombre + plateau éditorial lisible sans cookies ni traceurs.
+
+## 5b. Système de mouvement (`ux-motion-design` · niveau spectaculaire)
+
+- **Ouverture startup non bloquante (`< 900 ms`, `1` fois par session) :** tracé SVG du viseur + micro-compteur `tabular-nums` + barre GPU (`scaleX`) suivis d'une levée de rideau (`translateY(-100%)`, `--gal-dur-curtain`) et de la révélation cinétique du titre (`clip-path` + `translateY`). Toujours interruptible au clic, à la touche `Escape` ou au premier scroll, désactivée sous `prefers-reduced-motion: reduce`, et rejouable manuellement (`↻ Intro`).
+- **Transformation Avant/Après pilotée par le défilement :** aucune barre `<input type="range">` ; une interface HTML/CSS réelle se transforme au fil du scroll entre le rendu *Sans suite* (slop IA détecté) et *Avec suite* (calibré `0 fort`) via ligne laser et `clip-path`, avec 3 boutons d'étape accessibles au clavier et en mode immobile.
+- **Sobriété GPU :** animer uniquement `transform`, `opacity`, `clip-path` et `stroke-dashoffset` ; zéro animation sur `width`/`top`, zéro `ease-in`, zéro boucle permanente sur le texte.
 
 ---
 

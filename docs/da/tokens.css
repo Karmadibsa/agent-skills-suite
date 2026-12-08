@@ -139,8 +139,29 @@
   --gal-r-l: 22px;
   --gal-r-pill: 999px;
   --gal-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gal-ease-drama: cubic-bezier(0.16, 1, 0.3, 1);
   --gal-dur-fast: 140ms;
   --gal-dur: 200ms;
+  --gal-dur-curtain: 460ms; /* slop-ok: levée de rideau d'ouverture startup */
+  --gal-dur-reveal: 520ms; /* slop-ok: révélation typographique d'ouverture */
+
+  /* Jetons dédiés à la démo comparative « Sans suite » (slop IA illustré) */
+  --slop-bg: #151226;
+  --slop-bg-2: #1E1938;
+  --slop-card: rgba(255, 255, 255, 0.06);
+  --slop-border: rgba(255, 255, 255, 0.14);
+  --slop-ink: #F5F3FF;
+  --slop-muted: #A6A3C2;
+  --slop-accent: #7C3AED;
+  --slop-accent-2: #06B6D4;
+  --slop-danger: #FCA5A5;
+  --slop-danger-bg: rgba(248, 113, 113, 0.16);
+  --slop-glow:
+    radial-gradient(circle at 22% 18%, rgba(124, 58, 237, 0.44), rgba(6, 182, 212, 0.22) 52%, transparent 74%);
+  --slop-shadow-box:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 10px 26px rgba(10, 6, 24, 0.45);
+  --gal-laser-glow: 0 0 18px rgba(234, 184, 107, 0.70);
 
   /* Bridge --ui-* (composants autonomes / future Porte 6) */
   --ui-bg: var(--gal-bg);

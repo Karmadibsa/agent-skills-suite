@@ -7,10 +7,98 @@
 <link rel="icon" href="../logo/logo-c-instrument.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../tokens.css">
 <style>
-  /* ====== OUVERTURE STARTUP SPECTACULAIRE ====== */
+  /* ====== ÉCRAN D'OUVERTURE MOTION DESIGN STARTUP (NON BLOQUANT) ====== */
+  .intro-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: var(--gal-beam), var(--gal-wall);
+    color: var(--gal-wall-ink);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    transform: translateY(0);
+    transition: transform var(--gal-dur-curtain) var(--gal-ease-drama), opacity var(--gal-dur) var(--gal-ease-out); /* slop-ok: levée de rideau d'ouverture startup */
+  }
+  .intro-curtain.is-leaving {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+  .intro-curtain.is-done {
+    display: none;
+  }
+
+  .intro-core {
+    width: min(440px, 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .intro-logo-svg .logo-corner {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    animation: draw-bracket 360ms var(--gal-ease-out) forwards; /* slop-ok: tracé vectoriel d'ouverture */
+  }
+  .intro-logo-svg .logo-needle {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: draw-needle 320ms var(--gal-ease-out) 120ms forwards; /* slop-ok: tracé index logo d'ouverture */
+  }
+  .intro-logo-svg .logo-dot {
+    opacity: 0;
+    animation: fade-dot 180ms var(--gal-ease-out) 280ms forwards;
+  }
+
+  @keyframes draw-bracket { to { stroke-dashoffset: 0; } }
+  @keyframes draw-needle { to { stroke-dashoffset: 0; } }
+  @keyframes fade-dot { to { opacity: 1; } }
+
+  .intro-status {
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-wall-muted);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+  .intro-status strong { color: var(--gal-brass); }
+
+  .intro-bar-track {
+    width: 240px;
+    height: 3px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall-line);
+    overflow: hidden;
+  }
+  .intro-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--gal-accent);
+    transform-origin: left center;
+    transform: scaleX(0.05);
+    transition: transform var(--gal-dur-reveal) var(--gal-ease-drama); /* slop-ok: barre GPU d'ouverture */
+  }
+
+  .intro-skip {
+    border: 0;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall-panel);
+    box-shadow: var(--gal-shadow-wall-card);
+    color: var(--gal-wall-muted);
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  .intro-skip:hover { color: var(--gal-wall-ink); }
+
+  /* ====== OUVERTURE STARTUP CENTRÉE + RÉVÉLATION CINÉTIQUE ====== */
   .hero-startup {
-    padding: 78px 0 92px;
-    min-height: 76vh;
+    padding: 72px 0 118px;
+    min-height: 74vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -25,7 +113,6 @@
     text-align: center;
   }
 
-  /* Repères optiques d'angle (écho direct au logo viseur) */
   .corner {
     position: absolute;
     width: 18px;
@@ -56,6 +143,28 @@
   }
   @media (min-width: 780px) {
     .hero-line-nowrap { white-space: nowrap; }
+  }
+
+  .hero-line-clip {
+    display: block;
+    overflow: hidden;
+  }
+  .hero-line-inner {
+    display: inline-block;
+    transition: transform var(--gal-dur-reveal) var(--gal-ease-drama), opacity var(--gal-dur) var(--gal-ease-out); /* slop-ok: révélation cinétique d'ouverture */
+  }
+  body.is-intro-active .hero-line-inner {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  body.is-intro-active .hero-sub,
+  body.is-intro-active .hero-launchpad,
+  body.is-intro-active .hero-telemetry {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .hero-sub, .hero-launchpad, .hero-telemetry {
+    transition: transform var(--gal-dur-reveal) var(--gal-ease-drama) 90ms, opacity var(--gal-dur) var(--gal-ease-out) 90ms; /* slop-ok: cascade d'ouverture */
   }
 
   .hero-br {
@@ -168,7 +277,7 @@
   }
   .telemetry-val { color: var(--gal-wall-ink); font-weight: 700; }
 
-  /* ====== ACTE 1 : PLATEAU D'EXPOSITION SURÉLEVÉ (ÉMERGE AU 1ER ÉCRAN) ====== */
+  /* ====== ACTE 1 : TRANSFORMATION SCROLL-DRIVEN AVANT / APRÈS ====== */
   .stage-band {
     background: var(--gal-wall);
     padding: 0 0 72px;
@@ -182,30 +291,39 @@
     color: var(--gal-ink);
     border-radius: var(--gal-r-l);
     box-shadow: var(--gal-shadow-stage);
-    overflow: hidden;
+    overflow: clip;
   }
 
   .stage-section {
     padding: 42px 44px;
   }
-
   .stage-section + .stage-section {
     border-top: 1px solid var(--gal-line);
+  }
+
+  /* Piste de défilement sticky pour la transformation Avant / Après */
+  .morph-track {
+    min-height: 170vh;
+    position: relative;
+  }
+  .morph-sticky {
+    position: sticky;
+    top: 84px;
   }
 
   .section-head-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 24px;
+    gap: 20px;
     flex-wrap: wrap;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
   .section-title {
     margin: 0;
     font-family: var(--gal-font-display);
-    font-size: clamp(1.7rem, 2.7vw, 2.4rem);
+    font-size: clamp(1.7rem, 2.7vw, 2.35rem);
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -218,137 +336,378 @@
     font-size: 16px;
   }
 
-  /* Comparateur Avant / Après interactif */
-  .ba-layout {
+  /* Pilules de phase cliquables + synchronisées au scroll */
+  .phase-pills {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--gal-r-m);
+    background: var(--gal-mat);
+  }
+  .phase-btn {
+    border: 0;
+    background: transparent;
+    color: var(--gal-ink-2);
+    padding: 8px 13px;
+    border-radius: var(--gal-r-s);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .phase-btn[aria-pressed="true"] {
+    background: var(--gal-surface);
+    color: var(--gal-ink);
+    box-shadow: var(--gal-shadow-card);
+  }
+
+  .morph-grid {
     display: grid;
-    grid-template-columns: 1.45fr 0.75fr;
+    grid-template-columns: 1.48fr 0.72fr;
     gap: 28px;
     align-items: center;
   }
 
-  .ba-frame {
-    background: var(--gal-surface);
-    border-radius: var(--gal-r-m);
-    padding: 12px;
-    box-shadow: var(--gal-shadow-card);
-  }
-
-  .ba-viewport {
+  /* Scène vivante contenant Couche Slop + Faisceau Laser + Couche Suite */
+  .morph-canvas {
     position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    border-radius: var(--gal-r-s);
-    overflow: hidden;
-    background: var(--gal-mat);
-    user-select: none;
-  }
-
-  .ba-viewport img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    pointer-events: none;
-  }
-
-  .ba-after { clip-path: inset(0 0 0 54%); }
-
-  .ba-divider {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 54%;
-    width: 2px;
-    background: var(--gal-accent);
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .ba-handle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: var(--gal-accent);
-    color: var(--gal-accent-ink);
+    border-radius: var(--gal-r-m);
     box-shadow: var(--gal-shadow-card);
-    display: grid;
-    place-items: center;
+    overflow: hidden;
+    min-height: 410px;
+    background: var(--slop-bg);
+    --p: 0;
   }
 
-  .ba-pill.ba-label {
-    position: absolute;
-    bottom: 10px;
-    z-index: 2;
-    padding: 4px 10px;
-    border-radius: var(--gal-r-s);
-    font-size: 13px;
-    font-weight: 700;
-    background: var(--gal-wall);
-    color: var(--gal-wall-ink);
-  }
-  .ba-pill-left { left: 10px; }
-  .ba-pill-right { right: 10px; background: var(--gal-accent); color: var(--gal-accent-ink); }
-
-  .ba-range-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--gal-ink-2);
-  }
-  .ba-range {
-    flex: 1;
-    accent-color: var(--gal-accent);
-    cursor: ew-resize;
-  }
-
-  .ba-ledger {
+  /* Couche A : Interface générée sans suite (slop IA illustré en vrai HTML/CSS) */
+  .layer-slop {
+    position: relative;
+    min-height: 410px;
+    padding: 20px 24px 24px;
+    background: var(--slop-glow), var(--slop-bg);
+    color: var(--slop-ink);
     display: flex;
     flex-direction: column;
     gap: 18px;
   }
 
-  .ledger-row {
-    padding-top: 14px;
-    border-top: 1px solid var(--gal-line);
+  .slop-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
   }
-  .ledger-row:first-child { border-top: 0; padding-top: 0; }
-  .ledger-k.ledger-label {
-    display: block;
-    font-family: var(--gal-font-mono);
-    font-size: 13px;
+  .slop-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-weight: 700;
-    color: var(--gal-accent);
+    font-size: 15px;
+  }
+  .slop-square {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--slop-accent);
+    color: var(--gal-white);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+  }
+  .slop-flag.slop-badge {
+    padding: 4px 10px;
+    border-radius: var(--gal-r-pill);
+    background: var(--slop-danger-bg);
+    color: var(--slop-danger);
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .slop-hero-center {
+    text-align: center;
+    max-width: 440px;
+    margin: 6px auto 2px;
+  }
+  .slop-pill-eyebrow.slop-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--gal-r-pill);
+    background: var(--slop-card);
+    color: var(--slop-accent-2);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .slop-h3 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--slop-ink);
+  }
+  .slop-fake-sub {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--slop-muted);
+  }
+  .slop-fake-ctas {
+    display: inline-flex;
+    gap: 8px;
+  }
+  .slop-btn-prim {
+    padding: 7px 14px;
+    border-radius: var(--gal-r-s);
+    background: var(--slop-accent);
+    color: var(--gal-white);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .slop-btn-ghost {
+    padding: 7px 14px;
+    border-radius: var(--gal-r-s);
+    background: var(--slop-card);
+    color: var(--slop-ink);
+    font-size: 14px;
+  }
+
+  .slop-3cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: auto;
+  }
+  .slop-card-item {
+    background: var(--slop-card);
+    box-shadow: var(--slop-shadow-box);
+    border-radius: var(--gal-r-s);
+    padding: 12px;
+  }
+  .slop-card-item strong {
+    display: block;
+    font-size: 14px;
     margin-bottom: 4px;
   }
-  .ledger-v {
+  .slop-card-item small {
+    display: block;
+    font-size: 12px;
+    color: var(--slop-muted);
+  }
+
+  /* Couche B : Interface calibrée avec la suite, révélée au défilement */
+  .layer-suite {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 20px 24px 24px;
+    background: var(--gal-surface);
+    color: var(--gal-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  }
+
+  .suite-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--gal-line);
+  }
+  .suite-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--gal-font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--gal-ink);
+    white-space: nowrap;
+  }
+  .suite-ok-badge {
+    padding: 4px 10px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-ok-bg);
+    color: var(--gal-ok);
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .suite-body-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 18px;
+    align-items: center;
+    flex: 1;
+  }
+  .suite-h3 {
+    margin: 0 0 8px;
+    font-family: var(--gal-font-display);
+    font-size: 25px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .suite-desc {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--gal-ink-2);
+  }
+  .suite-cta-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-accent);
+    color: var(--gal-accent-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .suite-proof-box {
+    background: var(--gal-mat);
+    border-radius: var(--gal-r-s);
+    padding: 14px;
+    box-shadow: var(--gal-shadow-card);
+    display: grid;
+    gap: 10px;
+  }
+  .suite-bar-row {
+    display: grid;
+    gap: 4px;
+  }
+  .suite-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gal-ink);
+  }
+  .suite-bar-track {
+    height: 8px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-surface);
+    overflow: hidden;
+  }
+  .suite-bar-fill {
+    height: 100%;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-accent);
+    transform-origin: left center;
+  }
+  .suite-bar-fill.fill-ok { background: var(--gal-ok); }
+
+  .suite-foot.suite-caption {
+    padding-top: 10px;
+    border-top: 1px solid var(--gal-line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    color: var(--gal-ink-2);
+  }
+
+  /* Ligne laser optique de balayage entre Couche A et Couche B */
+  .scan-beam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    z-index: 4;
+    background: var(--gal-brass);
+    box-shadow: var(--gal-laser-glow);
+    pointer-events: none;
+    transform: translateX(0);
+    opacity: 0;
+  }
+  .scan-tag {
+    position: absolute;
+    top: 14px;
+    left: 10px;
+    padding: 4px 9px;
+    border-radius: var(--gal-r-s);
+    background: var(--gal-wall);
+    color: var(--gal-brass);
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: var(--gal-shadow-wall-card);
+  }
+
+  /* Colonne de droite synchronisée avec l'avancement du scroll */
+  .morph-steps {
+    position: relative;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .morph-rail {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-line);
+    overflow: hidden;
+  }
+  .morph-rail-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--gal-accent);
+    transform-origin: top center;
+    transform: scaleY(0.15);
+  }
+
+  .morph-step {
+    padding: 12px 14px;
+    border-radius: var(--gal-r-s);
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), opacity var(--gal-dur-fast) var(--gal-ease-out);
+    opacity: 0.62;
+  }
+  .morph-step.is-active {
+    background: var(--gal-surface);
+    box-shadow: var(--gal-shadow-card);
+    opacity: 1;
+  }
+  .morph-step-k.step-label {
+    display: block;
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gal-accent);
+    margin-bottom: 3px;
+  }
+  .morph-step-t {
     margin: 0;
     font-size: 16px;
     font-weight: 700;
     color: var(--gal-ink);
   }
-  .ledger-d {
+  .morph-step-d {
     margin: 4px 0 0;
     font-size: 14px;
     color: var(--gal-ink-2);
   }
 
-  /* ====== ACTE 2 : BANC D'ESSAI VIVANT (2 DEMOS EN DIRECT) ====== */
+  /* ====== ACTE 2 : BANC D'ESSAI DES COMPOSANTS ====== */
   .bench-controls {
     display: flex;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
   }
-
   .bench-tabs {
     display: inline-flex;
     gap: 4px;
@@ -403,7 +762,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 22px;
   }
-
   .exhibit-card {
     background: var(--gal-mat);
     border-radius: var(--gal-r-m);
@@ -413,7 +771,6 @@
     flex-direction: column;
     gap: 10px;
   }
-
   .exhibit-head {
     display: flex;
     justify-content: space-between;
@@ -466,14 +823,13 @@
   }
   .stage-cta-btn:hover { background: var(--gal-accent-hover); }
 
-  /* ====== ACTE 3 : 24 SKILLS EN 4 PÔLES SUR MUR SOMBRE ====== */
+  /* ====== ACTE 3 & 4 : PÔLES DE SKILLS + ONE-SHOT ====== */
   .dark-act {
     background: var(--gal-wall-2);
     color: var(--gal-wall-ink);
     padding: 72px 0;
     border-top: 1px solid var(--gal-wall-line);
   }
-
   .dark-act-title {
     margin: 0 0 10px;
     font-family: var(--gal-font-display);
@@ -486,14 +842,12 @@
     max-width: 58ch;
     color: var(--gal-wall-muted);
   }
-
   .poles-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     border-top: 1px solid var(--gal-wall-line);
     border-bottom: 1px solid var(--gal-wall-line);
   }
-
   .pole-col {
     padding: 24px 20px;
     border-right: 1px solid var(--gal-wall-line);
@@ -502,7 +856,6 @@
     gap: 10px;
   }
   .pole-col:last-child { border-right: 0; }
-
   .pole-num.pole-tag {
     font-family: var(--gal-font-mono);
     font-size: 13px;
@@ -520,7 +873,6 @@
     font-size: 15px;
     color: var(--gal-wall-muted);
   }
-
   .pole-details {
     margin-top: auto;
     padding-top: 10px;
@@ -547,19 +899,16 @@
     gap: 6px;
   }
 
-  /* ====== ACTE 4 : PROMPT ONE-SHOT SUR TERMINAL USINÉ ====== */
   .oneshot-act {
     background: var(--gal-wall);
     padding: 72px 0;
   }
-
   .oneshot-grid {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
     gap: 36px;
     align-items: start;
   }
-
   .oneshot-terminal {
     background: var(--gal-wall-panel);
     border-radius: var(--gal-r-m);
@@ -588,7 +937,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* Capsule discrète de comparaison Voix A / Voix B (Porte 5 uniquement) */
+  /* Capsule de comparaison Voix + bouton Rejouer Intro */
   .voice-dock {
     position: fixed;
     left: 50%;
@@ -609,7 +958,7 @@
     border: 0;
     background: transparent;
     color: var(--gal-wall-muted);
-    padding: 8px 13px;
+    padding: 8px 12px;
     border-radius: var(--gal-r-pill);
     font-size: 14px;
     font-weight: 700;
@@ -620,8 +969,19 @@
     background: var(--gal-white);
     color: var(--gal-wall);
   }
-  .voice-back {
+  .voice-replay {
+    border: 0;
+    background: var(--gal-wall-panel);
     color: var(--gal-brass);
+    padding: 8px 12px;
+    border-radius: var(--gal-r-pill);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .voice-back {
+    color: var(--gal-wall-ink);
     text-decoration: none;
     padding: 8px 10px;
     font-size: 14px;
@@ -633,13 +993,17 @@
     .hero-startup { min-height: auto; padding: 52px 0 82px; }
     .hero-frame { padding: 26px 14px; }
     .stage-section { padding: 28px 20px; }
-    .ba-layout, .exhibits-grid, .oneshot-grid { grid-template-columns: 1fr; }
+    .morph-track { min-height: auto; }
+    .morph-sticky { position: static; }
+    .morph-grid, .exhibits-grid, .oneshot-grid { grid-template-columns: 1fr; }
     .poles-grid { grid-template-columns: 1fr 1fr; }
     .pole-col { border-bottom: 1px solid var(--gal-wall-line); }
     .pole-col:nth-child(even) { border-right: 0; }
   }
 
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
+    .slop-3cards, .suite-body-grid { grid-template-columns: 1fr; }
+    .morph-canvas, .layer-slop { min-height: 520px; }
     .poles-grid { grid-template-columns: 1fr; }
     .pole-col { border-right: 0; }
     .cmd-box {
@@ -649,12 +1013,40 @@
       justify-content: space-between;
     }
     .cmd-code { font-size: 14px; }
-    .voice-btn, .voice-back { padding: 7px 9px; }
+    .voice-btn, .voice-replay, .voice-back { padding: 7px 9px; font-size: 14px; }
+    .voice-back { display: none; }
+    .morph-canvas, .layer-slop { min-height: 560px; }
+    .suite-h3 { font-size: 21px; }
     .exhibit-frame { height: 300px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro-curtain { display: none !important; }
+    .morph-track { min-height: auto; }
+    .morph-sticky { position: static; }
+    .scan-beam { display: none; }
   }
 </style>
 </head>
 <body>
+  <!-- SÉQUENCE D'OUVERTURE MOTION DESIGN STARTUP (1 fois / session, skippable) -->
+  <div class="intro-curtain is-done" id="intro-curtain" role="dialog" aria-label="Introduction animée" aria-modal="true">
+    <div class="gal-hero-grid" aria-hidden="true"></div>
+    <div class="intro-core" style="position:relative">
+      <svg class="intro-logo-svg" viewBox="0 0 32 32" width="76" height="76" aria-hidden="true">
+        <path class="logo-corner" d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
+        <line class="logo-needle" x1="10" y1="22" x2="22" y2="10" stroke="var(--gal-accent)" stroke-width="3" stroke-linecap="square"/>
+        <circle class="logo-dot" cx="22" cy="10" r="2.4" fill="var(--gal-brass)"/>
+      </svg>
+      <div class="gal-brand" aria-hidden="true" style="font-size:22px">agent-skills<span class="gal-brand-sub">/suite</span></div>
+      <p class="intro-status">CALIBRAGE ATELIER · <strong id="intro-counter">00</strong> SKILLS · <strong id="intro-demos">00</strong> DÉMOS</p>
+      <div class="intro-bar-track" aria-hidden="true">
+        <div class="intro-bar-fill" id="intro-bar-fill"></div>
+      </div>
+      <button type="button" class="intro-skip" id="intro-skip">Passer l'ouverture (Échap)</button>
+    </div>
+  </div>
+
   <a href="#contenu" class="skip-link">Aller au contenu</a>
 
   <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
@@ -701,8 +1093,8 @@
           <span class="corner corner-br" aria-hidden="true"></span>
 
           <h1 class="hero-title" id="hero-h1">
-            Votre IA code vite.<br>
-            <span class="hero-line-nowrap">Faites-la <span class="hero-br">[</span><em class="hero-em">penser</em><span class="hero-br">]</span> juste.</span>
+            <span class="hero-line-clip"><span class="hero-line-inner">Votre IA code vite.</span></span>
+            <span class="hero-line-clip"><span class="hero-line-inner hero-line-nowrap">Faites-la <span class="hero-br">[</span><em class="hero-em">penser</em><span class="hero-br">]</span> juste.</span></span>
           </h1>
           <p class="hero-sub">Vingt-quatre skills sourcés, 73 composants testés au clavier et des contrôles exécutés localement — zéro dépendance.</p>
 
@@ -729,54 +1121,132 @@
       </div>
     </section>
 
-    <!-- PLATEAU D'EXPOSITION SURÉLEVÉ : PREUVE + BANC LIVE -->
-    <section class="stage-band" aria-label="Preuve visuelle et banc d'essai interactif">
+    <!-- PLATEAU D'EXPOSITION SURÉLEVÉ : TRANSFORMATION SCROLL-DRIVEN + BANC LIVE -->
+    <section class="stage-band" aria-label="Transformation au défilement et banc d'essai">
       <div class="gal-shell">
         <div class="stage-card">
-          <!-- ACTE 1 : COMPARATEUR AVANT / APRÈS SUR VRAIES CAPTURES -->
-          <div class="stage-section">
-            <div class="section-head-row">
-              <div>
-                <h2 class="section-title">Même demande. Deux niveaux d'exigence.</h2>
-                <p class="section-sub">Glissez le curseur entre une page générée sans cadre et le résultat après cadrage, contraste et hiérarchie.</p>
+          <!-- ACTE 1 : TRANSFORMATION VIVANTE PILOTÉE PAR LE SCROLL -->
+          <div class="stage-section morph-track" id="morph-track">
+            <div class="morph-sticky">
+              <div class="section-head-row">
+                <div>
+                  <h2 class="section-title">Défilez : regardez l'interface se corriger en direct.</h2>
+                  <p class="section-sub">Passage continu du gabarit IA générique (halo, chiffres inventés, 3 boîtes vides) à une page calibrée et sourcée.</p>
+                </div>
+                <div class="phase-pills" role="group" aria-label="Étapes de transformation">
+                  <button type="button" class="phase-btn" data-phase="0" aria-pressed="true">01 · Sans suite</button>
+                  <button type="button" class="phase-btn" data-phase="0.52" aria-pressed="false">02 · Scan audit</button>
+                  <button type="button" class="phase-btn" data-phase="1" aria-pressed="false">03 · Avec suite</button>
+                </div>
               </div>
-              <span class="gal-badge-n">PREUVE TERRAIN [N3]</span>
-            </div>
 
-            <div class="ba-layout">
-              <div class="ba-frame">
-                <div class="ba-viewport">
-                  <img src="../../../website/assets/avant-apres/avant.png" alt="Interface produite sans cadre" width="1280" height="800">
-                  <img src="../../../website/assets/avant-apres/apres.png" class="ba-after" id="ba-after" alt="Interface produite avec Agent Skills Suite" width="1280" height="800">
-                  <div class="ba-divider" id="ba-divider" aria-hidden="true">
-                    <div class="ba-handle">
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>
+              <div class="morph-grid">
+                <div class="morph-canvas" id="morph-canvas">
+                  <!-- COUCHE A : SLOP IA RÉALISTE -->
+                  <div class="layer-slop" aria-label="Exemple d'interface générée sans cadre">
+                    <div class="slop-top">
+                      <span class="slop-mark"><span class="slop-square">L</span>Lumia AI</span>
+                      <span class="slop-flag slop-badge">6 FORTS : S2 · S4 · S13 · S15 · S17 · S28</span>
+                    </div>
+
+                    <div class="slop-hero-center">
+                      <span class="slop-pill-eyebrow slop-tag">NOUVEAU · PROPULSÉ PAR IA</span>
+                      <h3 class="slop-h3">Boostez votre workflow dès aujourd'hui</h3>
+                      <p class="slop-fake-sub">+10 000 équipes conquises · 99,9 % de satisfaction garantie sans source.</p>
+                      <div class="slop-fake-ctas">
+                        <span class="slop-btn-prim">Commencer</span>
+                        <span class="slop-btn-ghost">En savoir plus</span>
+                      </div>
+                    </div>
+
+                    <div class="slop-3cards">
+                      <div class="slop-card-item">
+                        <strong>Rapide &amp; Simple</strong>
+                        <small>Une interface magique pour tout faire.</small>
+                      </div>
+                      <div class="slop-card-item">
+                        <strong>Tout-en-un</strong>
+                        <small>Zéro effort requis, résultat garanti.</small>
+                      </div>
+                      <div class="slop-card-item">
+                        <strong>Moderne</strong>
+                        <small>Design futuriste prêt à l'emploi.</small>
+                      </div>
                     </div>
                   </div>
-                  <span class="ba-pill ba-label ba-pill-left">Sans cadre</span>
-                  <span class="ba-pill ba-label ba-pill-right">Avec suite</span>
-                </div>
-                <div class="ba-range-row">
-                  <label for="ba-slider">Comparateur Avant / Après</label>
-                  <input id="ba-slider" class="ba-range" type="range" min="10" max="90" value="54">
-                </div>
-              </div>
 
-              <div class="ba-ledger">
-                <div class="ledger-row">
-                  <span class="ledger-k ledger-label">01 · CONTEXTE AVANT CODE</span>
-                  <p class="ledger-v">Challenge des choix en amont</p>
-                  <p class="ledger-d">Budget 0 €/mois, complexité proportionnée et disciplines croisées à la demande.</p>
+                  <!-- COUCHE B : RENDU CALIBRÉ RÉVÉLÉ PAR LE SCROLL -->
+                  <div class="layer-suite" id="layer-suite" aria-label="Résultat après passage des skills">
+                    <div class="suite-top">
+                      <span class="suite-mark">
+                        <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+                          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+                          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--gal-accent)" stroke-width="3.2" stroke-linecap="square"/>
+                        </svg>
+                        <span>Suivi atelier vérifié</span>
+                      </span>
+                      <span class="suite-ok-badge">0 FORT · CODE_CHECK EXÉCUTÉ</span>
+                    </div>
+
+                    <div class="suite-body-grid">
+                      <div>
+                        <h3 class="suite-h3">Cadré, lisible et prouvé sur preuves réelles.</h3>
+                        <p class="suite-desc">Aucune promesse inventée : vraie hiérarchie asymétrique, contrastes mesurés WCAG AA et composant chiffré interactif.</p>
+                        <span class="suite-cta-line">Tester au clavier (Tab) →</span>
+                      </div>
+
+                      <div class="suite-proof-box">
+                        <div class="suite-bar-row">
+                          <span class="suite-bar-label"><span>Démos autonomes prêtes</span><span>73 / 73</span></span>
+                          <div class="suite-bar-track"><div class="suite-bar-fill fill-ok" style="width:100%"></div></div>
+                        </div>
+                        <div class="suite-bar-row">
+                          <span class="suite-bar-label"><span>Contrastes mesurés WCAG AA</span><span>100 %</span></span>
+                          <div class="suite-bar-track"><div class="suite-bar-fill fill-ok" style="width:100%"></div></div>
+                        </div>
+                        <div class="suite-bar-row">
+                          <span class="suite-bar-label"><span>Signatures slop S1–S29 restantes</span><span>0</span></span>
+                          <div class="suite-bar-track"><div class="suite-bar-fill" style="width:4%"></div></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="suite-foot suite-caption">
+                      <span>[N1] WCAG 2.2 AA</span>
+                      <span>[N3] Captures 1440 / 375 px</span>
+                      <span>[Exécuté] 0 dépendance</span>
+                    </div>
+                  </div>
+
+                  <!-- FAISCEAU LASER OPTIQUE DE BALAYAGE -->
+                  <div class="scan-beam" id="scan-beam" aria-hidden="true">
+                    <span class="scan-tag" id="scan-tag">AUDIT 0 %</span>
+                  </div>
                 </div>
-                <div class="ledger-row">
-                  <span class="ledger-k ledger-label">02 · ANTI-SLOP MESURABLE</span>
-                  <p class="ledger-v">Squelettes <code>S1–S29</code> écartés</p>
-                  <p class="ledger-d">Détection automatique dans le CSS/DOM et relecture sur captures <code>1440</code> et <code>375</code> px.</p>
-                </div>
-                <div class="ledger-row">
-                  <span class="ledger-k ledger-label">03 · HONNÊTETÉ DES PREUVES</span>
-                  <p class="ledger-v">Statut tracé à chaque ligne</p>
-                  <p class="ledger-d">Séparation stricte entre <code>Exécuté</code>, <code>Lu dans le code</code> et <code>Non fait</code>.</p>
+
+                <!-- COLONNE DROITE SYNCHRONISÉE -->
+                <div class="morph-steps">
+                  <div class="morph-rail" aria-hidden="true">
+                    <div class="morph-rail-fill" id="morph-rail-fill"></div>
+                  </div>
+
+                  <div class="morph-step is-active" data-step="0">
+                    <span class="morph-step-k step-label">01 · SANS SUITE</span>
+                    <p class="morph-step-t">Gabarit IA générique</p>
+                    <p class="morph-step-d">Halo violet, faux compteurs (+10 000), logo dans un carré arrondi et 3 boîtes vides.</p>
+                  </div>
+
+                  <div class="morph-step" data-step="1">
+                    <span class="morph-step-k step-label">02 · SCAN &amp; CONTRÔLES</span>
+                    <p class="morph-step-t">Détection S1–S29 en direct</p>
+                    <p class="morph-step-d">code_check.mjs et slop_check.mjs isolent les signatures IA avant toute livraison.</p>
+                  </div>
+
+                  <div class="morph-step" data-step="2">
+                    <span class="morph-step-k step-label">03 · AVEC AGENT SKILLS SUITE</span>
+                    <p class="morph-step-t">Interface singulière et vérifiée</p>
+                    <p class="morph-step-d">Objet tangible au premier regard, vraie typographie d'affichage et statut Exécuté.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -946,16 +1416,137 @@
     </div>
   </footer>
 
-  <!-- Capsule de comparaison Voix A / Voix B (Porte 5) -->
-  <div class="voice-dock" role="region" aria-label="Comparer les deux voix typographiques">
+  <!-- Capsule de comparaison Voix A / Voix B + bouton Rejouer Intro -->
+  <div class="voice-dock" role="region" aria-label="Comparer les deux voix et rejouer l'ouverture">
     <button type="button" class="voice-btn" data-set-voice="editorial" aria-pressed="true">Fraunces</button>
     <button type="button" class="voice-btn" data-set-voice="engineering" aria-pressed="false">Space Grotesk</button>
+    <button type="button" class="voice-replay" id="replay-intro" aria-label="Rejouer l'animation d'ouverture">↻ Intro</button>
     <a href="../planches.html" class="voice-back">← Planches</a>
   </div>
 
 <script>
 (() => {
   const root = document.documentElement;
+  const sp = new URLSearchParams(location.search);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ====== 1. SÉQUENCE D'OUVERTURE STARTUP (1 fois / session, skippable) ====== */
+  const curtain = document.getElementById('intro-curtain');
+  const introCounter = document.getElementById('intro-counter');
+  const introDemos = document.getElementById('intro-demos');
+  const introBar = document.getElementById('intro-bar-fill');
+  const introSkip = document.getElementById('intro-skip');
+  let introTimer = null;
+
+  function finishIntro() {
+    if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+    curtain.classList.add('is-leaving');
+    document.body.classList.remove('is-intro-active');
+    try { sessionStorage.setItem('gal-intro-seen', '1'); } catch (_) {}
+    setTimeout(() => curtain.classList.add('is-done'), 460);
+  }
+
+  function playIntro() {
+    if (reducedMotion || sp.get('nointro') === '1') {
+      curtain.classList.add('is-done');
+      document.body.classList.remove('is-intro-active');
+      return;
+    }
+    curtain.classList.remove('is-done', 'is-leaving');
+    document.body.classList.add('is-intro-active');
+    introBar.style.transform = 'scaleX(0.05)';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { introBar.style.transform = 'scaleX(1)'; });
+    });
+
+    const t0 = performance.now();
+    function step(now) {
+      const k = Math.min(1, (now - t0) / 680);
+      introCounter.textContent = String(Math.round(k * 24)).padStart(2, '0');
+      introDemos.textContent = String(Math.round(k * 73)).padStart(2, '0');
+      if (k < 1 && !curtain.classList.contains('is-leaving')) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    introTimer = setTimeout(finishIntro, 820);
+  }
+
+  const seen = (() => { try { return sessionStorage.getItem('gal-intro-seen') === '1'; } catch (_) { return false; } })();
+  if (sp.get('intro') === '1' || (!seen && sp.get('nointro') !== '1')) {
+    playIntro();
+  }
+
+  introSkip.addEventListener('click', finishIntro);
+  curtain.addEventListener('click', finishIntro);
+  document.getElementById('replay-intro').addEventListener('click', playIntro);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !curtain.classList.contains('is-done')) finishIntro();
+  });
+
+  /* ====== 2. TRANSFORMATION SCROLL-DRIVEN AVANT / APRÈS ====== */
+  const morphTrack = document.getElementById('morph-track');
+  const morphCanvas = document.getElementById('morph-canvas');
+  const scanBeam = document.getElementById('scan-beam');
+  const scanTag = document.getElementById('scan-tag');
+  const railFill = document.getElementById('morph-rail-fill');
+  const phaseBtns = document.querySelectorAll('[data-phase]');
+  const stepEls = document.querySelectorAll('[data-step]');
+  let manualLocked = false;
+
+  function applyMorphProgress(rawP) {
+    const p = Math.max(0, Math.min(1, rawP));
+    morphCanvas.style.setProperty('--p', p.toFixed(4));
+    const width = morphCanvas.clientWidth || 720;
+    scanBeam.style.transform = `translateX(${Math.round(p * width)}px)`;
+    scanBeam.style.opacity = p > 0.02 && p < 0.98 ? '1' : '0';
+    scanTag.textContent = `AUDIT ${Math.round(p * 100)} %`;
+    railFill.style.transform = `scaleY(${(0.14 + p * 0.86).toFixed(3)})`;
+
+    const idx = p < 0.24 ? 0 : p < 0.78 ? 1 : 2;
+    stepEls.forEach((el, i) => el.classList.toggle('is-active', i === idx));
+    phaseBtns.forEach((btn, i) => btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
+  }
+
+  function updateMorphOnScroll() {
+    if (manualLocked || reducedMotion) return;
+    const rect = morphTrack.getBoundingClientRect();
+    const totalScroll = Math.max(260, morphTrack.offsetHeight - window.innerHeight * 0.82);
+    const passed = window.innerHeight * 0.42 - rect.top;
+    applyMorphProgress(passed / totalScroll);
+  }
+
+  let ticking = false;
+  let ignoreScrollUntil = sp.has('morph') ? Infinity : 0;
+  window.addEventListener('wheel', () => { ignoreScrollUntil = 0; manualLocked = false; }, { passive: true });
+  window.addEventListener('touchstart', () => { ignoreScrollUntil = 0; manualLocked = false; }, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (Date.now() < ignoreScrollUntil) return;
+    manualLocked = false;
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        updateMorphOnScroll();
+      });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateMorphOnScroll);
+
+  phaseBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      manualLocked = true;
+      ignoreScrollUntil = Infinity;
+      applyMorphProgress(parseFloat(btn.dataset.phase));
+    });
+  });
+
+  if (sp.has('morph')) {
+    manualLocked = true;
+    applyMorphProgress(parseFloat(sp.get('morph')));
+  } else {
+    applyMorphProgress(reducedMotion ? 1 : 0);
+  }
+
+  /* ====== 3. BANC D'ESSAI COMPOSANTS + COPIE + VOIX + THÈME ====== */
   const themeBtn = document.getElementById('theme-toggle');
   let theme = 'light';
   let accent = '#C82323';
@@ -1017,19 +1608,6 @@
     });
   });
 
-  // Comparateur Avant / Après
-  const slider = document.getElementById('ba-slider');
-  const baAfter = document.getElementById('ba-after');
-  const baDiv = document.getElementById('ba-divider');
-  function setSplit(v) {
-    const n = Math.max(10, Math.min(90, Number(v)));
-    baAfter.style.clipPath = `inset(0 0 0 ${n}%)`;
-    baDiv.style.left = `${n}%`;
-  }
-  slider.addEventListener('input', (e) => setSplit(e.target.value));
-  setSplit(54);
-
-  // Boutons copier
   document.querySelectorAll('[data-copy], [data-copy-target]').forEach((btn) => {
     const label = btn.textContent;
     btn.addEventListener('click', async () => {
@@ -1040,7 +1618,6 @@
     });
   });
 
-  // Switcher de voix typographique (?voice=editorial|engineering)
   function setVoice(v) {
     root.setAttribute('data-voice', v === 'engineering' ? 'engineering' : 'editorial');
     document.querySelectorAll('[data-set-voice]').forEach((b) => {
@@ -1050,7 +1627,7 @@
   document.querySelectorAll('[data-set-voice]').forEach((btn) => {
     btn.addEventListener('click', () => setVoice(btn.dataset.setVoice));
   });
-  const urlVoice = new URLSearchParams(location.search).get('voice');
+  const urlVoice = sp.get('voice');
   if (urlVoice === 'engineering' || urlVoice === 'editorial') setVoice(urlVoice);
 })();
 </script>
