@@ -20,13 +20,14 @@ Pour sortir des réflexes du modèle, lancer le tirage : `node scripts/tirage_di
 **Quand c'est obligatoire :** toute nouvelle identité visuelle, nouvelle direction artistique ou refonte graphique majeure.  
 **Quand s'en dispenser :** petit correctif, ajout d'écran dans une charte déjà validée, ou mode `opérer`/`lire` qui suit un système existant.
 
-Produire **3 planches réellement différentes** (jamais 3 variantes de couleur du même gabarit) dans un seul fichier `docs/da/planches.html` (partir de `assets/planches.html`). Chaque planche montre en vrai :
+Produire **3 planches réellement différentes** — **3 grammaires de composition non interchangeables** tirées de la fiche `08` (jamais 3 variantes de couleur d'un même gabarit `[H1 + 2 boutons | boîte texte] + 3 colonnes`, signature `S28`) — dans un seul fichier `docs/da/planches.html` (base de départ possible : `assets/planches.html`, à adapter sans en figer la silhouette). Chaque planche montre en vrai :
 - un **nom d'univers** court et 3 mots d'ambiance ;
 - **4 à 6 couleurs** (fond, surface, encre, encre secondaire, accent) avec contraste texte lisible ;
-- un **couple typographique** appliqué sur un vrai **titre**, une **carte** et un **bouton** rendus en HTML/CSS ;
+- un **couple typographique d'affichage réel** (auto-hébergé, jamais `system-ui` / `Segoe UI` brut en titre) appliqué sur un vrai **titre**, un **bouton** et de la matière maîtrisée ;
+- un **vrai objet tangible** issu du produit (composant interactif live, comparateur sur vraies captures, fenêtre applicative ou preuve chiffrée sourcée — jamais une boîte de résumé textuelle, `S29`) ;
 - les **références du public** dont elle vient, et ce qu'elle évite.
 
-L'utilisateur choisit, écarte ou mélange (« garde la matière de la A et la typo de la C »). La planche retenue devient la base du brief avant d'écrire les écrans. En mode non interactif (banc de test), l'agent choisit une des 3 planches et explique pourquoi en deux phrases.
+Avant de soumettre `docs/da/planches.html`, capturer les 3 directions à `1440×900` et `375×812`, relire chaque image et appliquer les **3 tests éliminatoires** de la fiche `08` (*Test du flou*, *Test du vrai objet*, *Test de référence réelle*). L'utilisateur choisit, écarte ou mélange (« garde la matière de la A et la typo de la C »). La planche retenue devient la base du brief avant d'écrire les écrans. En mode non interactif (banc de test), l'agent choisit une des 3 planches et explique pourquoi en deux phrases.
 
 ## 3. Créativité contextualisée sans copie — [ORI-01]
 

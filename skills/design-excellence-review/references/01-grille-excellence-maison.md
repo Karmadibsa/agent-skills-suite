@@ -19,13 +19,23 @@ Décision interne obligatoire de la suite [N5] pour **toutes les plateformes**, 
 
 ## 2. Axes complémentaires (identité, originalité et 9 piliers)
 
-- **Identité et anti-uniformisation [ORI-01]** : test du logo caché — en masquant le nom et le logo, reconnaît-on le produit ? Sur une nouvelle DA, `docs/da/planches.html` existe-t-il [MB-01] ?
+- **Identité et anti-uniformisation [ORI-01]** : test du logo caché — en masquant le nom et le logo, reconnaît-on le produit ? Sur une nouvelle DA, `docs/da/planches.html` existe-t-il [MB-01] avec 3 architectures réellement distinctes ?
 - **Cohérence au mode de surface** : `persuader` / `exposer` osent une vraie singularité ; `opérer` / `lire` privilégient densité utile, précision et calme.
 - **Évaluation positive** : relever explicitement ce qui est déjà réussi (pour ne pas casser ce qui fonctionne lors des retouches).
+
+## 2b. Trois tests visuels éliminatoires sur captures (`1440×900` et `375×812`)
+
+Réussir `code_check.mjs`, `slop_check.mjs` et l'absence de débordement mobile ne suffit **jamais** à accorder le verdict `Solide`. Sur les captures réelles ouvertes à l'œil, vérifier obligatoirement :
+
+1. **Test du flou (silhouette non générique)** : en réduisant la capture à 25 % ou en plissant les yeux, la composition échappe-t-elle au squelette `[H1 + 2 CTA | boîte] + 3 colonnes` (`S28`) — et, sur `planches.html`, les 3 pistes ont-elles 3 silhouettes franchement différentes ?
+2. **Test du vrai objet (anti-platitude stérile `S29`)** : le premier écran met-il en scène un artefact tangible (interface ou composant manipulable, vraie capture comparée, visuel métier) avec matière et hiérarchie typographique réelle, plutôt que des boîtes de texte bordées ?
+3. **Test de référence réelle (niveau studio)** : comparée aux meilleures références du secteur (`[ORI-01]`, sans copie), la page tient-elle sur la typographie d'affichage, la profondeur maîtrisée, le contraste et le repli mobile `375 px` ?
+
+Tout échec sur l'un de ces 3 tests (ou absence de captures en présence d'un navigateur utilisable) interdit le verdict `Solide` et impose une itération visuelle.
 
 ## 3. Format de sortie et couverture obligatoire
 
 1. **Synthèse** : verdict (`Solide`, `Prometteur avec écarts`, `À reprendre`), mode de surface, périmètre inspecté.
-2. **Table DER-01..DER-08 + ORI-01** : une ligne par principe (`Conforme`, `Écart`, `Non applicable motivé`, `Non fait`) avec la preuve exacte (`fichier:ligne`, capture ou sortie d'outil).
+2. **Table DER-01..DER-08 + ORI-01 + 3 tests visuels** : une ligne par principe (`Conforme`, `Écart`, `Non applicable motivé`, `Non fait`) avec la preuve exacte (`fichier:ligne`, capture ou sortie d'outil).
 3. **Plans ciblés** : au plus 5 priorités ordonnées P0–P3 (renvoyer vers `ux-ui-design` ou `ux-art-direction` pour exécution).
 4. **Reste à faire / Limites** : tout point non testé en navigateur réel ou non cliqué est explicitement listé `Non fait`.

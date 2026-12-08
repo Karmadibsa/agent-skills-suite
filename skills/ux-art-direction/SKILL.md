@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Direction artistique d'une interface sans slop — modèle de lumière et élévation cohérents, typographie et couleurs de marque, bordures et ombres, règles d'un bon logo, archétypes produits (outil SaaS, finance, mobile grand public, productivité, agent IA) avec mots-clés de brief. À activer pour créer une identité visuelle, une charte, refondre l'esthétique d'un produit, rédiger un brief visuel pour une IA, ou conjointement avec ux-ui-design dès qu'une tâche crée un écran, une application ou une page neuve sans charte graphique existante (monde visuel et palette hors cliché de catégorie avant de coder). Complète ux-ui-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -44,16 +44,17 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 | references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Toujours, avant toute décision |
 | references/06-direction-artistique-logos-refs.md | Ce qui fait une DA premium, lumière et élévation, bordures, ombres, typographie, logos, archétypes produits et matrice de brief | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
 | references/07-monde-visuel-et-planches.md | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copie ([MB-01], [ORI-01]), outil `scripts/tirage_direction.mjs` | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
+| references/08-composition-matiere-et-critique-visuelle.md | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 3 tests visuels éliminatoires sur captures | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
 
 # 3. Workflow
 
-1. **Partir du produit** : lire obligatoirement `references/07-monde-visuel-et-planches.md`, puis fixer public, usage, ton voulu et **écrire explicitement dès la ligne 1 de la réponse le mode de surface retenu (`persuader`, `opérer`, `lire` ou `exposer`)**. Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
+1. **Partir du produit** : lire obligatoirement `references/07-monde-visuel-et-planches.md` et `references/08-composition-matiere-et-critique-visuelle.md`, puis fixer public, usage, ton voulu et **écrire explicitement dès la ligne 1 de la réponse le mode de surface retenu (`persuader`, `opérer`, `lire` ou `exposer`)**. Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
 1b. **Monde visuel et signature propre** avec la fiche `07` et la section 5 : mécanisme unique, ornière de la catégorie et son contraire prévisible, sept références du public, un procédé visuel qui en découle (au besoin, lancer `scripts/tirage_direction.mjs` pour casser les réflexes).
-1c. **Planches d'ambiance (`docs/da/planches.html`)** [MB-01] : pour toute nouvelle identité ou refonte graphique majeure, produire 3 planches comparables depuis `assets/planches.html` avant de coder les écrans, puis faire choisir ou combiner par l'utilisateur (en mode non interactif, choisir et motiver). Dispenser sur un petit correctif ou une charte déjà validée.
+1c. **Planches d'ambiance (`docs/da/planches.html`)** [MB-01] : pour toute nouvelle identité ou refonte graphique majeure, produire 3 planches **à architectures de composition distinctes** (fiche `08` §1, jamais 3 recolorisations du squelette IA `S28`) avec vraie typographie d'affichage, matière maîtrisée et vrai objet manipulable, puis faire choisir ou combiner par l'utilisateur (en mode non interactif, choisir et motiver). Dispenser sur un petit correctif ou une charte déjà validée.
 2. **Fixer les tokens** avant les écrans : couleurs (OKLCH, neutres teintés, une couleur d'accent), échelle typographique, rayons concentriques, espacement 8 pt, élévation.
-3. **Définir un modèle de lumière unique** : une seule source, ombres à deux couches seulement pour les vrais calques, bordures fines pour les séparations.
-4. **Choisir un ou deux moments forts** par page (animation, illustration, mise en page marquante) et garder le reste calme.
-5. **Vérifier contre la grille QA** de la fiche `06` et les contrastes WCAG ; montrer le rendu clair et sombre si les deux existent.
+3. **Définir un modèle de lumière unique** : une seule source, ombres calibrées à deux couches seulement pour les vrais calques, micro-grain ou arêtes lumineuses maîtrisés, bordures fines pour les séparations.
+4. **Choisir un ou deux moments forts** par page (objet interactif réel, composition asymétrique, frontispice marquant) et garder le reste calme.
+5. **Vérifier sur captures réelles (`1440×900` et `375×812`)** : passer la grille QA de la fiche `06`, les contrastes WCAG et **les 3 tests visuels éliminatoires de la fiche `08`** (*Test du flou*, *Test du vrai objet*, *Test de référence réelle*) — un linter à 0 erreur ne valide jamais un rendu plat (`S29`). Montrer le rendu clair et sombre si les deux existent.
 
 # 5. Signature propre : ne pas avoir l'air généré par une IA
 

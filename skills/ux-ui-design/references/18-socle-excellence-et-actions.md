@@ -14,13 +14,14 @@ Règle [EXC-01] du registre 00B. L'anti-slop évite le mauvais ; cette fiche vis
 | **Familiarity (Familiarité)** | S'appuyer sur les conventions comprises sans apprentissage inutile | Libellés explicites, raccourcis attendus, navigation prévisible | Réinventer un contrôle standard pour paraître original |
 | **Flexibility (Flexibilité)** | S'adapter aux contextes, tailles d'écran, saisies et capacités | Clavier complet, 320–1920 px, mouvement réduit, thèmes clair/sombre | Interface figée sur un seul viewport ou souris seule |
 | **Simplicity (Simplicité)** | Juste assez : réduire le bruit sans cacher ce qui sert à agir | Un parcours principal dégagé, options avancées repliées au second plan | Minimalisme vide qui oblige à chercher les fonctions essentielles |
-| **Craft (Soin d'exécution)** | Cohérence des alignements, états limites, micro-détails et durabilité | Zéro débordement, états vides/erreur soignés, tokens cohérents | Démo propre en données idéales qui casse sur un texte long |
+| **Craft (Soin d'exécution)** | Cohérence des alignements, matière maîtrisée, vraie typographie, états limites et durabilité | Zéro débordement, matière/lumière cohérentes (pas de platitude stérile `S29`), vrai objet montré dès l'ouverture, contraste et tokens tenus | Démo propre en données idéales qui casse sur un texte long, ou wireframe blanc plat sans matière ni vrai objet |
 | **Delight (Juste plaisir)** | Émotion et satisfaction au service du produit, jamais gratuits | Réaction tactile nette, micro-détail lié au métier | Confettis ou animations lentes sur une tâche urgente |
 
-## 2. Neuf piliers positifs et arbitrages
+## 2. Neuf piliers positifs, matière et vérification visuelle
 
 1. **Utilité** · 2. **Clarté** · 3. **Fluidité** · 4. **Esthétique** · 5. **Identité** · 6. **Émotion** · 7. **Inclusion** · 8. **Confiance** · 9. **Finition**.  
 Arbitrages explicites : en mode `opérer`, densité utile et fluidité priment sur l'effet visuel ; en mode `persuader` ou `exposer`, identité et émotion peuvent occuper l'avant-scène tout en respectant [ACC-01]..[ACC-06] [N1].  
+**Anti-complaisance visuelle :** réussir `code_check` et `slop_check` ne suffit jamais. En vitrine ou refonte DA, appliquer la fiche `08-composition-matiere-et-critique-visuelle` de `ux-art-direction` : **matière maîtrisée** (grain subtil, élévation 2 couches, arêtes lumineuses, vraie typographie d'affichage — jamais de platitude stérile `S29`), **vrai objet manipulable** plutôt que des boîtes de texte, et passage des **3 tests éliminatoires** sur captures réelles `1440×900` et `375×812` (*Test du flou*, *Test du vrai objet*, *Test de référence réelle*).  
 Référentiel complémentaire : **ISO 9241-210:2019** (démarche centrée sur l'humain : comprendre utilisateurs/tâches/contextes, impliquer, itérer sur évaluation réelle — norme volontaire [N3]).
 
 ## 3. Quatre commandes d'action nommées
@@ -29,10 +30,10 @@ Quand l'utilisateur demande d'ajuster une interface avec l'une de ces quatre int
 
 | Commande | Ce qu'on change | Garde-fou | Critère de fin |
 | --- | --- | --- | --- |
-| **`plus audacieux`** | Accentuer le contraste d'échelle typographique, choisir une composition asymétrique ou un bloc couleur plein bord, supprimer les cartes prudentes, ancrer une vraie démonstration en ouverture | Garder l'accessibilité [N1] et une seule audace (fiche 16 §1.1) | Différence nette sur la capture avant/après ; mode cohérent |
+| **`plus audacieux`** | Accentuer le contraste d'échelle typographique, choisir une vraie grammaire hors squelette `S28`, ajouter matière maîtrisée et ancrer un vrai objet manipulable en ouverture | Garder l'accessibilité [N1] et une seule audace (fiche 16 §1.1) | Différence nette sur captures `1440`/`375` ; 3 tests visuels passés |
 | **`plus calme`** | Ramener en surface neutre, remplacer les badges/couleurs concurrentes par des filets 1 px, alléger les animations (≤ 200 ms), renforcer les alignements | Ne pas effacer la hiérarchie ni cacher l'action principale | Charge visuelle réduite, lecture fluide, zéro signal fort `slop_check` |
 | **`épurer`** | Supprimer tout élément qui ne porte ni action ni information (sur-titres, cartes imbriquées, ombres redondantes, textes creux) | Ne pas supprimer d'état d'erreur, de libellé ou de repère utile | Chaque bloc restant se justifie par une tâche utilisateur |
-| **`finition`** | Aligner les rayons concentriques, corriger micro-typographie (`tabular-nums` en colonne, interlignes), états hover/focus/disabled, contrastes et repli mobile 320–375 px | Ne pas changer de direction artistique ni ajouter de section | Zéro constat `code_check` fort et zéro défaut sur captures 1440/375 px |
+| **`finition`** | Aligner les rayons concentriques, calibres d'ombres 2 couches et arêtes lumineuses `inset`, micro-typographie (`tabular-nums`, interlignes), états hover/focus/disabled et repli mobile `320–375 px` | Ne pas changer de direction artistique ni ajouter de section | Zéro constat `code_check` fort et zéro défaut sur captures `1440`/`375 px` |
 
 ## 4. Sources et crédits
 

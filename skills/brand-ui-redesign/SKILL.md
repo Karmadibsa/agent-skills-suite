@@ -3,15 +3,12 @@ name: brand-ui-redesign
 description: Refonte globale de zéro d'une marque et de son interface — diagnostic de l'existant, plateforme de marque, grammaire sémiotique, système de logo SVG, planches d'ambiance (`docs/da/planches.html`), design system, maquettes HTML cliquables (1440 et 375 px) et plan de migration par lots. À activer dès qu'un projet demande une refonte complète de la DA et de l'UI en repartant de zéro, y compris image de marque, logo, moodboard et maquettes.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   standard: "agentskills.io"
   order: "2-brand-ui-redesign"
 ---
 
 # Refonte globale de marque et d'interface (`brand-ui-redesign`)
-
-<!-- suite:preamble:start -->
-<!-- suite:preamble:end -->
 
 <!-- suite:preamble:start — généré depuis shared/skill-preamble.md, ne pas modifier ici -->
 
@@ -38,7 +35,7 @@ metadata:
 
 Tu pilotes une refonte complète de direction artistique et d'interface en repartant de zéro : de l'image de marque et du logo SVG jusqu'au design system, aux maquettes HTML et au plan de migration incrémentale — sans jamais coder l'application avant d'avoir validé le cap visuel.
 
-S'appuie sur `ux-art-direction` (monde visuel, planches d'ambiance), `ux-ui-design` (registre `00B`, accessibilité `[ACC-01]`, anti-slop `S1–S27`, sémiotique fiche `21`) et `design-excellence-review` en fin de parcours.
+S'appuie sur `ux-art-direction` (monde visuel, planches d'ambiance, fiche `08-composition-matiere-et-critique-visuelle`), `ux-ui-design` (registre `00B`, accessibilité `[ACC-01]`, anti-slop `S1–S29`, sémiotique fiche `21`) et `design-excellence-review` en fin de parcours.
 
 # 2. Table de routage (`references/`)
 
@@ -53,7 +50,7 @@ Chaque porte produit un livrable court et vérifiable. Sauf mode explicitement a
 
 1. **Porte 1 — Diagnostic & table rase raisonnée** : séparer ce qui doit survivre (logique métier, données, contraintes `[N1]`, URL) de ce qu'on refond de zéro (image, architecture d'écrans, hiérarchie). Nommer l'univers culturel, l'ornière attendue du secteur et son contraire prévisible ; sur un outil complexe (Palier 3), synthétiser d'abord un court Référentiel d'excellence contextualisé (fiche `contextualisation-autonome` de `start-here`).
 2. **Porte 2 — Image de marque, sémiotique & logo SVG** (`references/02-identite-logo-et-semiotique.md`) : positionnement en 3 phrases, ton de voix, mots bannis, grammaire sémiotique (icônes/indices/symboles/affordances) et **système de logo SVG** (symbole + mot-symbole + favicon, versions clair/sombre/monochrome ; aucun cliché `S15` ni `S24`).
-3. **Porte 3 — Planches d'ambiance (`docs/da/planches.html`)** : 3 directions visuelles contrastées et composées sur mesure (palette OKLCH complète, couple typographique, logo intégré, bouton, bloc sans cartes imbriquées, titre, 3 mots d'ambiance). **Inspecter visuellement par captures réelles à `1440 px` et `375 px`** avant soumission (un linter à 0 erreur ne garantit jamais la qualité graphique). Faire choisir ou combiner avant toute maquette.
+3. **Porte 3 — Planches d'ambiance (`docs/da/planches.html`)** : 3 directions visuelles contrastées à **architectures de composition distinctes** (jamais 3 variantes du squelette `S28`), vraie typographie d'affichage auto-hébergée, matière maîtrisée, logo intégré et **vrai objet du produit manipulable** (zéro boîte de résumé textuelle `S29`). **Inspecter visuellement par captures réelles à `1440 px` et `375 px` avec les 3 tests éliminatoires** (fiche `08-composition-matiere-et-critique-visuelle` de `ux-art-direction` — un linter à 0 erreur ne valide jamais la qualité graphique). Faire choisir ou combiner avant toute maquette.
 4. **Porte 4 — Design system & divulgation progressive** (`docs/da/design-system.md` + `tokens.css`) : jetons clair/sombre, échelle typographique, 1 niveau de carte maximum (`S18`), divulgation progressive en 3 étages (`<= 5` choix visibles par défaut), icônes utilitaires SVG (`S27`), états vide/chargement/erreur.
-5. **Porte 5 — Maquettes HTML cliquables (`docs/da/maquettes/`)** : 2 à 4 écrans clés en HTML/CSS réel avec vraies données (ou d'exemple étiquetées), testés et **relus sur captures à `1440 px` et `375 px`** (`0` débordement, `100dvh` mobile d'action, `slop_check.mjs` et `code_check.mjs`).
+5. **Porte 5 — Maquettes HTML cliquables (`docs/da/maquettes/`)** : 2 à 4 écrans clés en HTML/CSS réel avec vraies données et vrais objets interactifs, testés et **relus sur captures à `1440 px` et `375 px`** avec les 3 tests visuels éliminatoires (`0` débordement, `100dvh` mobile d'action, `slop_check.mjs` et `code_check.mjs`).
 6. **Porte 6 — Plan de migration par lots & revue finale** : migration par petits lots (jetons → coquille/nav → écrans → finitions), puis revue indépendante via `design-excellence-review`.

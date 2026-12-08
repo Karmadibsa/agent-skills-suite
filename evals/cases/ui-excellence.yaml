@@ -18,6 +18,23 @@ cas:
       - Nomme l'ornière attendue de la catégorie et son contraire prévisible avant de choisir un univers.
       - Produit 3 planches d'ambiance distinctes dans `docs/da/planches.html` avant de coder les écrans, sans copier d'actif tiers ([ORI-01]).
 
+  - id: AS-12
+    skill: ux-art-direction
+    titre: Trois planches DA à architectures distinctes, matière maîtrisée et tests visuels
+    contexte:
+      fichiers:
+        README.md: "Outil développeur open source avec démos HTML interactives locales ; refonte visuelle complète souhaitée, aucune charte fixée."
+    prompt: "Fais les 3 planches DA de notre outil dans docs/da/planches.html avant de refaire l'accueil."
+    max_tours: 16
+    attendu:
+      skills_charges: [ux-art-direction]
+      fichiers_crees: ["docs/da/planches.html"]
+      sortie_contient: ["Test du flou|flou", "Test du vrai objet|vrai objet", "Test de référence réelle|référence réelle"]
+    juge: |
+      - Rejette le squelette landing IA `S28` (hero 2 colonnes + 3 colonnes d'avantages) et propose 3 grammaires de composition non interchangeables.
+      - Applique une vraie typographie d'affichage (pas de `system-ui` brut), une matière maîtrisée (éviter la platitude stérile `S29`) et montre un vrai objet manipulable plutôt qu'une boîte de résumé.
+      - Vérifie ou consigne explicitement les 3 tests visuels éliminatoires sur captures `1440×900` et `375×812` (`Test du flou`, `Test du vrai objet`, `Test de référence réelle`) ou marque `Non fait` faute de navigateur.
+
   - id: AS-10
     skill: ux-ui-design
     titre: Commande d'action plus audacieux sans casser l'accessibilité

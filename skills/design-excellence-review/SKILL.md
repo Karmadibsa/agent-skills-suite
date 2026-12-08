@@ -3,7 +3,7 @@ name: design-excellence-review
 description: Revue indépendante de l'excellence en design d'une interface, d'un composant ou d'un design system (lecture seule par défaut). Vérifie les 8 principes internes obligatoires issus d'Apple HIG (Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplicity, Craft, Delight), les 9 piliers positifs, l'originalité sans copie [ORI-01], le mode de surface et la preuve sur rendu réel. Complète ux-ui-design et full-project-audit sans les dupliquer.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "transverse-design-review"
 ---
@@ -52,7 +52,7 @@ Tu réalises une **revue positive de l'excellence en design** en lecture seule :
 
 **Séquence en 5 temps :**
 1. **Identifier le mode de surface et le périmètre** (`persuader`, `opérer`, `lire`, `exposer`), l'état Git (commit SHA si présent) et les tailles/thèmes à vérifier.
-2. **Collecter les preuves objectives** : lancer `slop_check.mjs` / `code_check.mjs` si disponibles, inspecter les maquettes/captures (1440 px et 375 px, clair et sombre), le code des composants, les états vides/chargement/erreur et le parcours clavier. Marquer `Non fait` tout contrôle visuel ou navigateur impossible.
-3. **Évaluer la grille positive** (`references/01-grille-excellence-maison.md`) : les 8 principes internes obligatoires, l'originalité tirée du sujet (test du logo caché) et les arbitrages du mode de surface.
+2. **Collecter les preuves objectives** : lancer `slop_check.mjs` / `code_check.mjs` si disponibles, inspecter les maquettes/captures (1440 px et 375 px, clair et sombre), le code des composants, les états vides/chargement/erreur et le parcours clavier. Marquer `Non fait` tout contrôle visuel ou navigateur impossible. Un `code_check = 0` sans capture inspectée ne vaut jamais preuve visuelle.
+3. **Évaluer la grille positive et les 3 tests visuels éliminatoires** (`references/01-grille-excellence-maison.md`) : les 8 principes internes obligatoires, l'originalité tirée du sujet (test du logo caché), les arbitrages du mode de surface et les 3 tests sur captures réelles (*Test du flou*, *Test du vrai objet*, *Test de référence réelle*). Un échec à l'un des 3 tests exclut le verdict `Solide`.
 4. **Distinguer obligatoirement** : obligations [N1] (WCAG, vie privée), principes internes obligatoires [N5] (8 axes maison), et pistes d'amélioration facultatives.
 5. **Rendre le verdict structuré** : points forts prouvés, écarts classés P0–P3 avec `fichier:ligne` ou capture, exceptions motivées, table de couverture et `Reste à faire`.
