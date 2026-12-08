@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Méga-menu</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="megamenu.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div class="mm-shell" data-mega-menu data-snippet>
+      <header class="mm-bar">
+        <a class="mm-brand" href="#accueil">Atelier Nord</a>
+        <nav class="mm-nav" aria-label="Navigation principale">
+          <button type="button" class="mm-trigger" data-menu-btn="produits" aria-expanded="false" aria-controls="mm-panel-produits">Produits</button>
+          <button type="button" class="mm-trigger" data-menu-btn="ressources" aria-expanded="false" aria-controls="mm-panel-ressources">Ressources</button>
+          <a class="mm-link" href="#tarifs">Tarifs</a>
+        </nav>
+        <button type="button" class="mm-mobile-btn" data-mobile-toggle aria-expanded="false" aria-controls="mm-mobile-drawer">Menu</button>
+      </header>
+
+      <section class="mm-panel" id="mm-panel-produits" data-menu-panel="produits" hidden aria-label="Produits">
+        <div class="mm-cols">
+          <div class="mm-col">
+            <p class="mm-col-title">Opérations</p>
+            <a class="mm-item" href="#facturation"><strong>Facturation claire</strong><span>Devis, relances et paiements récurrents sans script.</span></a>
+            <a class="mm-item" href="#stocks"><strong>Suivi des stocks</strong><span>Seuils d'alerte et inventaires multi-dépôts.</span></a>
+            <a class="mm-item" href="#expeditions"><strong>Expéditions</strong><span>Étiquettes transporteurs et suivi en un clic.</span></a>
+          </div>
+          <div class="mm-col">
+            <p class="mm-col-title">Analyse</p>
+            <a class="mm-item" href="#marges"><strong>Marges réelles</strong><span>Coûts d'achat et rentabilité par référence.</span></a>
+            <a class="mm-item" href="#previsions"><strong>Prévisions 90 jours</strong><span>Ruptures probables selon le rythme récent.</span></a>
+            <a class="mm-item" href="#exports"><strong>Exports comptables</strong><span>Écritures FEC et journaux prêts pour l'expert.</span></a>
+          </div>
+          <div class="mm-col">
+            <p class="mm-col-title">Équipe</p>
+            <a class="mm-item" href="#droits"><strong>Rôles fins</strong><span>Accès atelier, comptabilité ou lecture seule.</span></a>
+            <a class="mm-item" href="#journal"><strong>Journal d'actions</strong><span>Historique horodaté de chaque validation.</span></a>
+            <a class="mm-item" href="#api"><strong>Connecteurs ouverts</strong><span>Webhooks signés et API documentée.</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mm-panel" id="mm-panel-ressources" data-menu-panel="ressources" hidden aria-label="Ressources">
+        <div class="mm-cols">
+          <div class="mm-col">
+            <p class="mm-col-title">Démarrer</p>
+            <a class="mm-item" href="#guide"><strong>Guide de mise en route</strong><span>Paramétrer votre espace en moins de dix minutes.</span></a>
+            <a class="mm-item" href="#import"><strong>Modèles d'import</strong><span>Fichiers d'exemple CSV et tableur prêts à remplir.</span></a>
+          </div>
+          <div class="mm-col">
+            <p class="mm-col-title">Exemples terrain</p>
+            <a class="mm-item" href="#cas"><strong>Retours d'ateliers</strong><span>Comment trois PME organisent leurs réceptions.</span></a>
+            <a class="mm-item" href="#webinaires"><strong>Ateliers vidéo</strong><span>Sessions courtes de 15 minutes sans jargon.</span></a>
+          </div>
+          <div class="mm-col">
+            <p class="mm-col-title">Aide</p>
+            <a class="mm-item" href="#statut"><strong>État du service</strong><span>Disponibilité en direct et incidents passés.</span></a>
+            <a class="mm-item" href="#contact"><strong>Contacter l'équipe</strong><span>Réponse humaine sous 4 heures ouvrées.</span></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="mm-mobile-drawer" id="mm-mobile-drawer" data-mobile-drawer hidden>
+        <details class="mm-acc" open>
+          <summary>Produits</summary>
+          <a href="#facturation">Facturation claire</a>
+          <a href="#stocks">Suivi des stocks</a>
+          <a href="#marges">Marges réelles</a>
+          <a href="#api">Connecteurs ouverts</a>
+        </details>
+        <details class="mm-acc">
+          <summary>Ressources</summary>
+          <a href="#guide">Guide de mise en route</a>
+          <a href="#cas">Retours d'ateliers</a>
+          <a href="#contact">Contacter l'équipe</a>
+        </details>
+        <a class="mm-acc-link" href="#tarifs">Tarifs</a>
+      </div>
+
+      <p class="mm-status" data-status aria-live="polite">Cliquez sur « Produits » ou « Ressources » (Échap pour fermer).</p>
+    </div>
+  </main>
+  <script src="megamenu.js"></script>
+</body>
+</html>

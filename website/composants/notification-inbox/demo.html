@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Boîte de réception de notifications</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="inbox.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="ib-card" data-inbox data-snippet aria-labelledby="ib-title">
+      <header class="ib-head">
+        <div class="ib-title-row">
+          <strong id="ib-title">Notifications</strong>
+          <span class="ib-badge" data-unread-count>3 non lues</span>
+        </div>
+        <div class="ib-filters" role="group" aria-label="Filtrer la boîte">
+          <button type="button" class="ib-tab" data-filter="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="ib-tab" data-filter="unread" aria-pressed="false">Non lues</button>
+        </div>
+      </header>
+
+      <p class="ib-hint">Flèches pour choisir · R pour lu/non lu · E ou glisser à gauche pour archiver</p>
+
+      <div class="ib-groups" data-groups></div>
+
+      <div class="ib-empty" data-empty hidden>
+        <strong>Boîte à jour</strong>
+        <p>Plus rien ne demande votre attention pour l'instant.</p>
+        <button type="button" class="ib-btn" data-reset>Réinitialiser la démo</button>
+      </div>
+
+      <p class="ib-live" data-live aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="inbox.js"></script>
+</body>
+</html>

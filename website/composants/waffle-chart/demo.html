@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Gaufre de proportions</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="waffle.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="wf-card" data-waffle data-snippet aria-labelledby="wf-title">
+      <figcaption id="wf-title" class="wf-head">
+        <strong>Répartition du temps de support (100 tickets)</strong>
+        <span class="wf-sub">1 carré = 1 % · cliquez une catégorie pour l'isoler dans la grille</span>
+      </figcaption>
+      <div class="wf-layout">
+        <div class="wf-grid" data-grid role="img" aria-label="Grille 10 sur 10 des 100 tickets répartis par cause"></div>
+        <ul class="wf-legend" data-legend></ul>
+      </div>
+      <p class="wf-readout" data-readout aria-live="polite">42 carrés sur 100 concernent des questions de facturation.</p>
+    </figure>
+  </main>
+  <script src="waffle.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Barres divergentes</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="diverging.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="dv-card" data-diverging data-snippet aria-labelledby="dv-title">
+      <figcaption id="dv-title" class="dv-head">
+        <div>
+          <strong>Écart aux objectifs mensuels par équipe</strong>
+          <span class="dv-sub">Référence centrale : Objectif = 0 %</span>
+        </div>
+        <div class="dv-sort" role="group" aria-label="Trier les équipes">
+          <button type="button" class="dv-sort-btn" data-sort="delta" aria-pressed="true">Par écart</button>
+          <button type="button" class="dv-sort-btn" data-sort="origin" aria-pressed="false">Ordre d'origine</button>
+        </div>
+      </figcaption>
+
+      <div class="dv-axis-head" aria-hidden="true">
+        <span>Équipe</span>
+        <span>−25 %</span>
+        <strong>Objectif (0 %)</strong>
+        <span>+25 %</span>
+      </div>
+
+      <ul class="dv-list" data-list></ul>
+      <p class="dv-readout" data-readout aria-live="polite">Sélectionnez une ligne pour lire l'écart exact.</p>
+    </figure>
+  </main>
+  <script src="diverging.js"></script>
+</body>
+</html>

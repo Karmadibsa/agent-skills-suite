@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Jauge avec projection</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="quota.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="qf-card" data-quota-forecast data-snippet aria-labelledby="qf-title">
+      <header class="qf-head">
+        <div>
+          <strong id="qf-title">Enveloppe d'appels mensuels (quota : 100 000)</strong>
+          <span class="qf-sub" data-date-note>Nous sommes le 15 décembre · période du 1er au 31 déc.</span>
+        </div>
+        <span class="qf-state" data-state-badge>À surveiller</span>
+      </header>
+
+      <div class="qf-controls">
+        <div class="qf-group" role="group" aria-label="Rythme simulé">
+          <button type="button" class="qf-btn" data-scenario="ok" aria-pressed="false">Dans les clous</button>
+          <button type="button" class="qf-btn" data-scenario="watch" aria-pressed="true">À surveiller</button>
+          <button type="button" class="qf-btn" data-scenario="over" aria-pressed="false">Dépassement</button>
+        </div>
+        <div class="qf-group" role="group" aria-label="Fenêtre de calcul">
+          <button type="button" class="qf-btn" data-window="7" aria-pressed="true">7 jours</button>
+          <button type="button" class="qf-btn" data-window="14" aria-pressed="false">14 jours</button>
+        </div>
+      </div>
+
+      <div class="qf-meter-wrap">
+        <div class="qf-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-labelledby="qf-title" data-meter>
+          <div class="qf-proj" data-proj></div>
+          <div class="qf-used" data-used></div>
+          <span class="qf-today" data-today style="left:48.4%" aria-hidden="true"></span>
+        </div>
+        <div class="qf-scale">
+          <span data-used-label>58 000 utilisés (58 %)</span>
+          <span>Aujourd'hui (48 % du mois)</span>
+          <span>100 %</span>
+        </div>
+      </div>
+
+      <p class="qf-sentence" data-sentence aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="quota.js"></script>
+</body>
+</html>

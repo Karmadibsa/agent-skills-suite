@@ -1169,7 +1169,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "notification-inbox",
     "family": "Informer d'un état",
-    "status": "idea",
+    "status": "ready",
     "name": "Boîte de réception de notifications",
     "terms": [
       "notification inbox",
@@ -1184,7 +1184,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Archivage sans glissement.",
     "keyboard": "Raccourcis (archiver, lu), liste navigable aux flèches.",
     "note": "Comportement attendu : Raccourcis clavier (archiver, marquer lu), compteur non lus, état vide encourageant, glisser pour archiver au doigt.",
-    "issue": 26
+    "issue": 26,
+    "code": {
+      "css": "inbox.css",
+      "js": "inbox.js",
+      "note": "Raccourcis clavier R (lu/non lu) et E (archiver) sur chaque ligne focalisable ; au doigt, glisser vers la gauche au-delà de 56 px archive."
+    }
   },
   {
     "slug": "onboarding-checklist",
@@ -1279,7 +1284,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "mega-menu",
     "family": "Se repérer et naviguer",
-    "status": "idea",
+    "status": "ready",
     "name": "Méga-menu",
     "terms": [
       "mega menu",
@@ -1294,7 +1299,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Ouverture sans fondu.",
     "keyboard": "Ouverture au clic et au clavier, Échap ferme, focus rendu au bouton.",
     "note": "Comportement attendu : Ouverture au clic et au clavier (pas seulement au survol), délai de tolérance quand la souris passe en diagonale, Échap ferme, sur téléphone en accordéon.",
-    "issue": 31
+    "issue": 31,
+    "code": {
+      "css": "megamenu.css",
+      "js": "megamenu.js",
+      "note": "Associez chaque [data-menu-btn] à son [data-menu-panel] par nom : clic, clavier, délai de tolérance au survol et repli mobile en accordéon sont gérés."
+    }
   },
   {
     "slug": "inline-sparkline",
@@ -1351,7 +1361,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "waffle-chart",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Gaufre de proportions",
     "terms": [
       "waffle chart",
@@ -1367,12 +1377,17 @@ window.COMPONENT_CATALOG = [
     "reduced": "Pas de remplissage carré par carré : la grille s'affiche remplie.",
     "keyboard": "La figure a un résumé textuel ; la légende est une liste ; survoler ou focaliser une catégorie met ses carrés en avant.",
     "note": "Comportement attendu : construite depuis une liste [libellé, valeur] ; arrondi qui garde un total de 100 (plus fort reste) ; motifs ou libellés directs en plus de la couleur.",
-    "issue": 39
+    "issue": 39,
+    "code": {
+      "css": "waffle.css",
+      "js": "waffle.js",
+      "note": "Renseignez RAW (1 à 4 catégories) : apportion100() garantit exactement 100 carrés par la méthode du plus fort reste et relie chaque bouton de légende à la grille."
+    }
   },
   {
     "slug": "diverging-bars",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Barres divergentes",
     "terms": [
       "diverging bar chart",
@@ -1388,12 +1403,17 @@ window.COMPONENT_CATALOG = [
     "reduced": "Barres affichées à leur longueur finale.",
     "keyboard": "Liste sémantique (une ligne par élément) ; valeur et sens lus en texte (« 12 % au-dessus du budget »).",
     "note": "Comportement attendu : CSS seul possible (variables --v et --max) ; référence nommée au-dessus de l'axe ; tri par écart avec option par ordre d'origine.",
-    "issue": 40
+    "issue": 40,
+    "code": {
+      "css": "diverging.css",
+      "js": "diverging.js",
+      "note": "Modifiez ROWS et MAX : l'axe central, le tri par écart ou d'origine et la lecture signée (+ / −) en texte sont générés automatiquement."
+    }
   },
   {
     "slug": "quota-forecast",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Jauge avec projection",
     "terms": [
       "usage meter with forecast",
@@ -1409,7 +1429,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Pas d'animation de remplissage.",
     "keyboard": "Élément meter ou rôle progressbar avec valeur textuelle ; la projection est dans le texte, pas seulement dans le pointillé.",
     "note": "Comportement attendu : calcul du rythme sur une fenêtre glissante paramétrable ; trois états (dans les clous, à surveiller, dépassement prévu) écrits en mots ; marqueur de « aujourd'hui ».",
-    "issue": 41
+    "issue": 41,
+    "code": {
+      "css": "quota.css",
+      "js": "quota.js",
+      "note": "Passez consommation actuelle, quota et rythme journalier (fenêtre 7 ou 14 j) : l'état (dans les clous / à surveiller / dépassement) et la date estimée s'actualisent dans la phrase."
+    }
   },
   {
     "slug": "total-breakdown",
@@ -1587,7 +1612,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "version-diff",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Comparateur de versions",
     "terms": [
       "diff view",
@@ -1603,7 +1628,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Défilement vers le changement sans glissement doux.",
     "keyboard": "N et P passent au changement suivant et précédent ; chaque changement est annoncé (« ajouté : … »).",
     "note": "Comportement attendu : diff par mots pour le texte, par lignes pour les paramètres ; signes + et − en plus des couleurs ; contenu inséré en textContent.",
-    "issue": 50
+    "issue": 50,
+    "code": {
+      "css": "diff.css",
+      "js": "diff.js",
+      "note": "Insère tout le texte en textContent avec signes + et − ; les touches N et P sautent d'un changement à l'autre avec annonce aria-live."
+    }
   },
   {
     "slug": "data-freshness",

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Comparateur de versions</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="diff.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="vd-card" data-version-diff data-snippet tabindex="0" aria-labelledby="vd-title">
+      <header class="vd-head">
+        <div>
+          <strong id="vd-title">Conditions de prestation — v2 vs v3</strong>
+          <p class="vd-summary" data-summary></p>
+        </div>
+        <div class="vd-nav" role="group" aria-label="Naviguer entre les changements">
+          <button type="button" class="vd-btn" data-prev>Précédent (P)</button>
+          <button type="button" class="vd-btn" data-next>Suivant (N)</button>
+        </div>
+      </header>
+
+      <div class="vd-grid-head" aria-hidden="true">
+        <span>Version précédente (v2)</span>
+        <span>Nouvelle version (v3)</span>
+      </div>
+
+      <div class="vd-rows" data-rows></div>
+      <p class="vd-live" data-live aria-live="polite">Appuyez sur N ou P pour passer d'un changement à l'autre.</p>
+    </section>
+  </main>
+  <script src="diff.js"></script>
+</body>
+</html>
