@@ -311,6 +311,19 @@ Le tableau suivant regroupe l'ensemble des points de contrôle obligatoires à v
 
 - En activant la réduction de mouvement dans le système d'exploitation, toutes les apparitions échelonnées et le Shimmer sont désactivés instantanément.
 
+### 3.5 Animation d'entrée progressive obligatoire des graphiques
+
+Chaque graphique doit se construire progressivement à son apparition (450–850 ms, `ease-out`, sans boucle) pour guider la lecture sans retarder les données :
+
+| Famille de graphique | Geste de construction | Technique recommandée (GPU / SVG) |
+| --- | --- | --- |
+| Courbes, sparklines, pentes, anneaux | Tracé progressif de gauche à droite | `pathLength="1"` sur `<path>`, `stroke-dasharray: 1`, `@keyframes` `stroke-dashoffset: 1 → 0` + léger décalage entre séries |
+| Barres, cascade, bullet, entonnoir, jauge, divergences | Pousse depuis l'origine / axe zéro | `transform: scaleX(0 → val)` ou `scaleY(0 → 1)` depuis le bord d'origine, stagger 35–55 ms (`≤ 350 ms` au total) |
+| Calendrier de chaleur, gaufre, treemap, status-history | Balayage progressif colonne par colonne ou tuile par tuile | `opacity: 0 → 1` + `transform: scale(0.55 → 1)` avec variable `--col` ou `--i` × `25–35 ms` |
+| Diagramme de Sankey | Déploiement gauche → droite par profondeur | Nœuds échelonnés par colonne (`scaleY`) puis flux tracés via `pathLength="1"` et `stroke-dashoffset` |
+
+**Garde-fou obligatoire** : tout `@keyframes` ou transition de construction reste strictement contenu dans `@media (prefers-reduced-motion: no-preference)`. Sous `prefers-reduced-motion: reduce`, le graphique s'affiche directement à l'état final complet [N1 WCAG 2.3.3]. Un redimensionnement (`ResizeObserver`) ne doit pas rejouer l'animation en boucle.
+
 ## Compléments (Retour terrain LunAndRun, novembre 2026)
 
 ### Accueil d'un petit back-office

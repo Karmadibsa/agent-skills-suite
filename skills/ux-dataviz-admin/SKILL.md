@@ -3,7 +3,7 @@ name: ux-dataviz-admin
 description: Règles pour les graphiques, dashboards et interfaces d'administration — choix du graphique selon l'intention analytique (tendance, comparaison, répartition, distribution), différence entre dashboard opérationnel et analytique, tableaux denses, maîtrise du défilement, performance perçue et Core Web Vitals côté interface. À activer pour concevoir ou auditer un graphique, un tableau de bord, un back-office ou un écran lent. Complète ux-ui-design. À activer aussi pour une demande courte comme « fais-moi un dashboard », « ajoute un graphique » ou « quel graphique pour ces données », avant de poser des questions.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   standard: "agentskills.io"
   order: "2-ux-dataviz-admin"
 ---
@@ -63,3 +63,4 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 - Pas de chiffre inventé dans une maquette présentée comme réelle.
 - Chaque graphique a un équivalent textuel ou tabulaire accessible.
 - Squelette de chargement aux dimensions finales pour éviter tout décalage de mise en page.
+- **Animation d'entrée progressive obligatoire sur tout graphique** : chaque visualisation de données se construit à son apparition dans la fenêtre (courbe tracée de gauche à droite, barres poussant depuis zéro avec léger décalage, carte de chaleur balayée colonne par colonne, Sankey déployé de gauche à droite par étape), en durée finie (450–850 ms), sans boucle, et instantanément à l'état final sous `prefers-reduced-motion: reduce` [N4, N1 WCAG 2.3.3].

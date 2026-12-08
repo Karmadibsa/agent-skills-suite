@@ -118,6 +118,10 @@ Règle : le défilement reste natif. On anime *en fonction* du défilement, on n
 - **Compteur** : de 0 à la valeur en 700–1200 ms, courbe de sortie, chiffres tabulaires, valeur finale dans le HTML (composant « Compteur animé »).
 - **Ambiance** : un fond qui respire très lentement (20 s et plus par cycle), une seule par écran, sur un écran sans texte à lire ; elle s'arrête au mouvement réduit. Matière tirée du sujet, pas de halos génériques.
 - **Pointeur** : un seul élément réagit (bouton magnétique, projecteur sur cartes), jamais toute la page.
+- **Graphiques (construction progressive obligatoire)** : chaque visualisation de données se construit à l'apparition dans `@media (prefers-reduced-motion: no-preference)` :
+  - Courbes / sparklines / pentes : `pathLength="1"` sur `<path>`, `stroke-dasharray: 1` et `@keyframes` `stroke-dashoffset: 1 → 0` (650–850 ms, `ease-out`).
+  - Barres / cascade / entonnoir / bullet / empilées : `scaleX` / `scaleY` depuis zéro avec léger décalage (`35–55 ms`) sans rejouer sur `ResizeObserver`.
+  - Heatmaps / gaufres / treemaps : fondu + échelle légère balayée colonne par colonne (`--col` / `--i`) ; sous `prefers-reduced-motion: reduce`, état final direct sans animation.
 
 ## 10. Avec un outil de montage (After Effects, Figma, Rive)
 
