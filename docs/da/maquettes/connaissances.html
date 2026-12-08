@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-voice="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 Connaissances sourcées — Agent Skills Suite (Maquette Galerie Startup)</title>
+<link rel="icon" href="../logo/logo-c-instrument.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .know-hero {
+    padding: 58px 0 92px;
+    text-align: center;
+  }
+  .know-title {
+    margin: 0 0 14px;
+    font-family: var(--gal-font-display);
+    font-size: clamp(2.4rem, 5vw, 4.1rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+  .know-sub {
+    margin: 0 auto 28px;
+    max-width: 56ch;
+    color: var(--gal-wall-muted);
+    font-size: 17px;
+  }
+
+  .know-toolbar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    border-radius: var(--gal-r-l);
+    background: var(--gal-wall-panel);
+    box-shadow: var(--gal-shadow-cmd);
+    max-width: 100%;
+  }
+  .know-search {
+    min-width: 240px;
+    border: 0;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall);
+    box-shadow: var(--gal-shadow-wall-card);
+    color: var(--gal-wall-ink);
+    padding: 9px 15px;
+    font-size: 15px;
+  }
+  .know-search::placeholder { color: var(--gal-wall-dim); }
+  .know-chip {
+    border: 0;
+    background: transparent;
+    color: var(--gal-wall-muted);
+    padding: 8px 13px;
+    border-radius: var(--gal-r-pill);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .know-chip[aria-pressed="true"] {
+    background: var(--gal-white);
+    color: var(--gal-wall);
+  }
+
+  .know-stage-band {
+    background: var(--gal-wall);
+    padding: 0 0 76px;
+  }
+  .know-stage {
+    margin-top: -54px;
+    position: relative;
+    z-index: 10;
+    background: var(--gal-bg);
+    color: var(--gal-ink);
+    border-radius: var(--gal-r-l);
+    box-shadow: var(--gal-shadow-stage);
+    padding: 36px 42px;
+  }
+
+  .know-head-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gal-line);
+    margin-bottom: 18px;
+  }
+  .know-head-bar h2 {
+    margin: 0;
+    font-family: var(--gal-font-display);
+    font-size: 22px;
+  }
+  .know-count {
+    font-family: var(--gal-font-mono);
+    font-size: 13px;
+    color: var(--gal-ink-2);
+  }
+
+  .know-list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .know-item {
+    background: var(--gal-surface);
+    border-radius: var(--gal-r-m);
+    box-shadow: var(--gal-shadow-card);
+    overflow: hidden;
+  }
+
+  .know-item summary {
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 14px;
+  }
+  .know-item summary::-webkit-details-marker { display: none; }
+
+  .know-num {
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gal-accent);
+  }
+  :root[data-theme="dark"] .know-num { color: var(--gal-brass); }
+
+  .know-item-title {
+    display: block;
+    font-family: var(--gal-font-display);
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--gal-ink);
+  }
+  .know-item-resume {
+    display: block;
+    margin-top: 4px;
+    max-width: 66ch;
+    font-size: 15px;
+    color: var(--gal-ink-2);
+  }
+
+  .know-body {
+    padding: 0 20px 22px 78px;
+    border-top: 1px solid var(--gal-line);
+  }
+  .know-article-block {
+    max-width: 66ch;
+    margin-top: 14px;
+  }
+  .know-article-block h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gal-ink);
+  }
+  .know-article-block p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--gal-ink-2);
+  }
+
+  .know-links {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--gal-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+  }
+  .know-comp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-accent);
+    color: var(--gal-accent-ink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .know-skill-link {
+    color: var(--gal-ink);
+    font-size: 14px;
+    font-weight: 700;
+    text-underline-offset: 4px;
+  }
+
+  @media (max-width: 720px) {
+    .know-hero { padding: 38px 0 76px; }
+    .know-toolbar { width: 100%; border-radius: var(--gal-r-m); }
+    .know-search { width: 100%; min-width: 0; }
+    .know-stage { padding: 24px 16px; }
+    .know-item summary { grid-template-columns: 1fr auto; }
+    .know-num { display: none; }
+    .know-body { padding: 0 16px 18px; }
+  }
+</style>
+</head>
+<body>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+
+  <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="gal-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gal-noise)"/>
+  </svg>
+
+  <header class="gal-topbar">
+    <div class="gal-shell gal-topbar-inner">
+      <a href="accueil.html" class="gal-brand" translate="no" aria-label="Agent Skills Suite, accueil">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
+          <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
+        </svg>
+        <span>agent-skills<span class="gal-brand-sub">/suite</span></span>
+      </a>
+      <nav class="gal-nav" aria-label="Navigation principale">
+        <a href="accueil.html">Accueil</a>
+        <a href="composants.html">Composants</a>
+        <a href="connaissances.html" aria-current="page">Connaissances</a>
+        <a href="https://github.com/Karmadibsa/agent-skills-suite" class="hide-sm">GitHub</a>
+      </nav>
+      <div class="gal-top-actions">
+        <button type="button" class="gal-icon-btn" id="theme-toggle" aria-label="Basculer le thème clair ou sombre" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+        </button>
+        <a href="accueil.html#demarrer" class="gal-btn-nav">Démarrer</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="gal-hero-wall know-hero" aria-labelledby="know-h1">
+      <div class="gal-hero-grid" aria-hidden="true"></div>
+      <div class="gal-shell">
+        <h1 class="know-title" id="know-h1">13 principes vérifiés.</h1>
+        <p class="know-sub">De la loi de Hick à la sémiotique : dépliez chaque fiche pour lire la source scientifique ou technique et ouvrir le vrai composant qui l'applique.</p>
+
+        <div class="know-toolbar">
+          <label for="know-q" class="visually-hidden">Filtrer les connaissances</label>
+          <input id="know-q" class="know-search" type="search" placeholder="Filtrer : Fitts, latence, sémiotique…" autocomplete="off">
+          <button type="button" class="know-chip" data-dom="all" aria-pressed="true">Tous</button>
+          <button type="button" class="know-chip" data-dom="Interface" aria-pressed="false">Interface</button>
+          <button type="button" class="know-chip" data-dom="Données" aria-pressed="false">Données</button>
+          <button type="button" class="know-chip" data-dom="Méthode" aria-pressed="false">Méthode</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="know-stage-band" aria-label="Index des connaissances">
+      <div class="gal-shell">
+        <div class="know-stage">
+          <div class="know-head-bar">
+            <h2>Fiches sourcées ([N1] à [N5])</h2>
+            <span class="know-count" id="know-count" aria-live="polite">13 fiches affichées</span>
+          </div>
+          <div class="know-list" id="know-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gal-footer">
+    <div class="gal-shell gal-footer-inner">
+      <p>Contenus sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> · Sources vérifiées selon notre charte</p>
+      <nav class="gal-footer-links" aria-label="Pied de page">
+        <a href="accueil.html">Accueil</a>
+        <a href="composants.html">Composants</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+      </nav>
+    </div>
+  </footer>
+
+<script src="../../../website/connaissances/fiches.js"></script>
+<script>
+(() => {
+  const data = window.CONNAISSANCES_FICHES || [];
+  const listEl = document.getElementById('know-list');
+  const countEl = document.getElementById('know-count');
+  const qEl = document.getElementById('know-q');
+  let activeDom = 'all';
+
+  function render() {
+    const q = qEl.value.trim().toLowerCase();
+    const filtered = data.filter((f) => {
+      const okDom = activeDom === 'all' || f.domaine === activeDom;
+      const okQ = !q || f.titre.toLowerCase().includes(q) || f.resume.toLowerCase().includes(q);
+      return okDom && okQ;
+    });
+    countEl.textContent = `${filtered.length} fiche(s) affichée(s) sur ${data.length}`;
+    listEl.innerHTML = filtered.map((f, idx) => `
+      <details class="know-item" ${idx === 0 ? 'open' : ''}>
+        <summary>
+          <span class="know-num">${f.num}</span>
+          <span>
+            <span class="know-item-title">${f.titre}</span>
+            <span class="know-item-resume">${f.resume}</span>
+          </span>
+          <span class="gal-badge-n">${f.niveau}</span>
+        </summary>
+        <div class="know-body">
+          ${(f.article || []).map((b) => `
+            <div class="know-article-block">
+              <h3>${b.h}</h3>
+              <p>${b.p}</p>
+            </div>
+          `).join('')}
+          <div class="know-article-block">
+            <h3>Source</h3>
+            <p>${f.source}</p>
+          </div>
+          <div class="know-links">
+            <a class="know-comp-link" href="composants.html">Composant associé : ${f.composant.nom} →</a>
+            <a class="know-skill-link" href="${f.skill.url}">${f.skill.label}</a>
+          </div>
+        </div>
+      </details>
+    `).join('');
+  }
+
+  document.querySelectorAll('[data-dom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeDom = btn.dataset.dom;
+      document.querySelectorAll('[data-dom]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      render();
+    });
+  });
+  qEl.addEventListener('input', render);
+
+  document.getElementById('theme-toggle').addEventListener('click', (e) => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    e.currentTarget.setAttribute('aria-pressed', cur === 'dark' ? 'true' : 'false');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

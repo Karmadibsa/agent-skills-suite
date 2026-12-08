@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-voice="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Skills Suite — Accueil (Maquette Galerie Startup)</title>
+<link rel="icon" href="../logo/logo-c-instrument.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  /* ====== OUVERTURE STARTUP SPECTACULAIRE ====== */
+  .hero-startup {
+    padding: 78px 0 92px;
+    min-height: 76vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-frame {
+    position: relative;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 36px 28px;
+    text-align: center;
+  }
+
+  /* Repères optiques d'angle (écho direct au logo viseur) */
+  .corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    border-color: var(--gal-wall-line-strong);
+    border-style: solid;
+    border-width: 0;
+  }
+  .corner-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+  .corner-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+  .corner-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+  .corner-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .hero-title {
+    margin: 0 0 22px;
+    font-family: var(--gal-font-display);
+    font-size: clamp(2.65rem, 6vw, 5.2rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.028em;
+    color: var(--gal-wall-ink);
+  }
+  :root[data-voice="engineering"] .hero-title {
+    font-size: clamp(2.5rem, 5.2vw, 4.7rem);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+  }
+  @media (min-width: 780px) {
+    .hero-line-nowrap { white-space: nowrap; }
+  }
+
+  .hero-br {
+    color: var(--gal-accent);
+    font-family: var(--gal-font-mono);
+    font-weight: 700;
+  }
+
+  .hero-em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--gal-brass);
+  }
+  :root[data-voice="engineering"] .hero-em {
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .hero-sub {
+    margin: 0 auto 32px;
+    max-width: 54ch;
+    font-size: clamp(17px, 1.35vw, 19px);
+    line-height: 1.55;
+    color: var(--gal-wall-muted);
+  }
+
+  .hero-launchpad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .cmd-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 8px 8px 16px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall-panel);
+    box-shadow: var(--gal-shadow-cmd);
+    max-width: 100%;
+  }
+
+  .cmd-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gal-ok);
+    flex-shrink: 0;
+  }
+
+  .cmd-prompt {
+    color: var(--gal-brass);
+    font-family: var(--gal-font-mono);
+    font-weight: 700;
+  }
+
+  .cmd-code {
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-wall-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cmd-copy {
+    border: 0;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-accent);
+    color: var(--gal-accent-ink);
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .cmd-copy:hover { background: var(--gal-accent-hover); }
+
+  .hero-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: var(--gal-r-pill);
+    background: transparent;
+    box-shadow: var(--gal-shadow-wall-card);
+    color: var(--gal-wall-ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .hero-secondary-link:hover { background: var(--gal-wall-panel-hover); }
+
+  .hero-telemetry {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-wall-dim);
+    font-variant-numeric: tabular-nums;
+  }
+  .telemetry-val { color: var(--gal-wall-ink); font-weight: 700; }
+
+  /* ====== ACTE 1 : PLATEAU D'EXPOSITION SURÉLEVÉ (ÉMERGE AU 1ER ÉCRAN) ====== */
+  .stage-band {
+    background: var(--gal-wall);
+    padding: 0 0 72px;
+  }
+
+  .stage-card {
+    margin-top: -54px;
+    position: relative;
+    z-index: 10;
+    background: var(--gal-bg);
+    color: var(--gal-ink);
+    border-radius: var(--gal-r-l);
+    box-shadow: var(--gal-shadow-stage);
+    overflow: hidden;
+  }
+
+  .stage-section {
+    padding: 42px 44px;
+  }
+
+  .stage-section + .stage-section {
+    border-top: 1px solid var(--gal-line);
+  }
+
+  .section-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .section-title {
+    margin: 0;
+    font-family: var(--gal-font-display);
+    font-size: clamp(1.7rem, 2.7vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--gal-ink);
+  }
+  .section-sub {
+    margin: 8px 0 0;
+    max-width: 56ch;
+    color: var(--gal-ink-2);
+    font-size: 16px;
+  }
+
+  /* Comparateur Avant / Après interactif */
+  .ba-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 0.75fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .ba-frame {
+    background: var(--gal-surface);
+    border-radius: var(--gal-r-m);
+    padding: 12px;
+    box-shadow: var(--gal-shadow-card);
+  }
+
+  .ba-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--gal-r-s);
+    overflow: hidden;
+    background: var(--gal-mat);
+    user-select: none;
+  }
+
+  .ba-viewport img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    pointer-events: none;
+  }
+
+  .ba-after { clip-path: inset(0 0 0 54%); }
+
+  .ba-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 54%;
+    width: 2px;
+    background: var(--gal-accent);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .ba-handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gal-accent);
+    color: var(--gal-accent-ink);
+    box-shadow: var(--gal-shadow-card);
+    display: grid;
+    place-items: center;
+  }
+
+  .ba-pill.ba-label {
+    position: absolute;
+    bottom: 10px;
+    z-index: 2;
+    padding: 4px 10px;
+    border-radius: var(--gal-r-s);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--gal-wall);
+    color: var(--gal-wall-ink);
+  }
+  .ba-pill-left { left: 10px; }
+  .ba-pill-right { right: 10px; background: var(--gal-accent); color: var(--gal-accent-ink); }
+
+  .ba-range-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gal-ink-2);
+  }
+  .ba-range {
+    flex: 1;
+    accent-color: var(--gal-accent);
+    cursor: ew-resize;
+  }
+
+  .ba-ledger {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .ledger-row {
+    padding-top: 14px;
+    border-top: 1px solid var(--gal-line);
+  }
+  .ledger-row:first-child { border-top: 0; padding-top: 0; }
+  .ledger-k.ledger-label {
+    display: block;
+    font-family: var(--gal-font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gal-accent);
+    margin-bottom: 4px;
+  }
+  .ledger-v {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gal-ink);
+  }
+  .ledger-d {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--gal-ink-2);
+  }
+
+  /* ====== ACTE 2 : BANC D'ESSAI VIVANT (2 DEMOS EN DIRECT) ====== */
+  .bench-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .bench-tabs {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--gal-r-m);
+    background: var(--gal-mat);
+  }
+  .bench-tab {
+    border: 0;
+    background: transparent;
+    color: var(--gal-ink-2);
+    padding: 8px 14px;
+    border-radius: var(--gal-r-s);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .bench-tab[aria-pressed="true"] {
+    background: var(--gal-surface);
+    color: var(--gal-ink);
+    box-shadow: var(--gal-shadow-card);
+  }
+
+  .bench-accents {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-mat);
+  }
+  .accent-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    transition: transform var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .accent-dot[aria-pressed="true"] {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2px var(--gal-surface), 0 0 0 4px var(--gal-ink);
+  }
+  .acc-red { background: var(--acc-red); }
+  .acc-blue { background: var(--acc-blue); }
+  .acc-green { background: var(--acc-green); }
+  .acc-ochre { background: var(--acc-ochre); }
+
+  .exhibits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .exhibit-card {
+    background: var(--gal-mat);
+    border-radius: var(--gal-r-m);
+    padding: 14px;
+    box-shadow: var(--gal-shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exhibit-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .exhibit-head h3 {
+    margin: 0;
+    font-family: var(--gal-font-display);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .exhibit-slug.exhibit-tag {
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gal-accent);
+  }
+  :root[data-theme="dark"] .exhibit-slug.exhibit-tag { color: var(--gal-brass); }
+
+  .exhibit-frame {
+    width: 100%;
+    height: 360px;
+    border: 0;
+    border-radius: var(--gal-r-s);
+    background: var(--gal-surface);
+    display: block;
+  }
+
+  .stage-cta-row {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .stage-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-accent);
+    color: var(--gal-accent-ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .stage-cta-btn:hover { background: var(--gal-accent-hover); }
+
+  /* ====== ACTE 3 : 24 SKILLS EN 4 PÔLES SUR MUR SOMBRE ====== */
+  .dark-act {
+    background: var(--gal-wall-2);
+    color: var(--gal-wall-ink);
+    padding: 72px 0;
+    border-top: 1px solid var(--gal-wall-line);
+  }
+
+  .dark-act-title {
+    margin: 0 0 10px;
+    font-family: var(--gal-font-display);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .dark-act-lead {
+    margin: 0 0 36px;
+    max-width: 58ch;
+    color: var(--gal-wall-muted);
+  }
+
+  .poles-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--gal-wall-line);
+    border-bottom: 1px solid var(--gal-wall-line);
+  }
+
+  .pole-col {
+    padding: 24px 20px;
+    border-right: 1px solid var(--gal-wall-line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pole-col:last-child { border-right: 0; }
+
+  .pole-num.pole-tag {
+    font-family: var(--gal-font-mono);
+    font-size: 13px;
+    color: var(--gal-brass);
+    font-weight: 700;
+  }
+  .pole-col h3 {
+    margin: 0;
+    font-family: var(--gal-font-display);
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .pole-col p {
+    margin: 0 0 6px;
+    font-size: 15px;
+    color: var(--gal-wall-muted);
+  }
+
+  .pole-details {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--gal-wall-line);
+  }
+  .pole-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--gal-wall-ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pole-details summary::-webkit-details-marker { display: none; }
+  .pole-details ul {
+    margin: 12px 0 0;
+    padding: 0 0 0 16px;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-wall-muted);
+    display: grid;
+    gap: 6px;
+  }
+
+  /* ====== ACTE 4 : PROMPT ONE-SHOT SUR TERMINAL USINÉ ====== */
+  .oneshot-act {
+    background: var(--gal-wall);
+    padding: 72px 0;
+  }
+
+  .oneshot-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .oneshot-terminal {
+    background: var(--gal-wall-panel);
+    border-radius: var(--gal-r-m);
+    box-shadow: var(--gal-shadow-cmd);
+    overflow: hidden;
+  }
+  .oneshot-bar {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gal-wall-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-wall-muted);
+  }
+  .oneshot-pre {
+    margin: 0;
+    padding: 18px;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--gal-wall-ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Capsule discrète de comparaison Voix A / Voix B (Porte 5 uniquement) */
+  .voice-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-nav-glass);
+    box-shadow: var(--gal-shadow-dock);
+    backdrop-filter: blur(12px);
+    max-width: calc(100vw - 16px);
+  }
+  .voice-btn {
+    border: 0;
+    background: transparent;
+    color: var(--gal-wall-muted);
+    padding: 8px 13px;
+    border-radius: var(--gal-r-pill);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .voice-btn[aria-pressed="true"] {
+    background: var(--gal-white);
+    color: var(--gal-wall);
+  }
+  .voice-back {
+    color: var(--gal-brass);
+    text-decoration: none;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 980px) {
+    .hero-startup { min-height: auto; padding: 52px 0 82px; }
+    .hero-frame { padding: 26px 14px; }
+    .stage-section { padding: 28px 20px; }
+    .ba-layout, .exhibits-grid, .oneshot-grid { grid-template-columns: 1fr; }
+    .poles-grid { grid-template-columns: 1fr 1fr; }
+    .pole-col { border-bottom: 1px solid var(--gal-wall-line); }
+    .pole-col:nth-child(even) { border-right: 0; }
+  }
+
+  @media (max-width: 560px) {
+    .poles-grid { grid-template-columns: 1fr; }
+    .pole-col { border-right: 0; }
+    .cmd-box {
+      width: 100%;
+      border-radius: var(--gal-r-m);
+      padding: 10px 12px;
+      justify-content: space-between;
+    }
+    .cmd-code { font-size: 14px; }
+    .voice-btn, .voice-back { padding: 7px 9px; }
+    .exhibit-frame { height: 300px; }
+  }
+</style>
+</head>
+<body>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+
+  <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="gal-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gal-noise)"/>
+  </svg>
+
+  <header class="gal-topbar">
+    <div class="gal-shell gal-topbar-inner">
+      <a href="accueil.html" class="gal-brand" translate="no" aria-label="Agent Skills Suite, accueil">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
+          <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
+        </svg>
+        <span>agent-skills<span class="gal-brand-sub">/suite</span></span>
+      </a>
+      <nav class="gal-nav" aria-label="Navigation principale">
+        <a href="accueil.html" aria-current="page">Accueil</a>
+        <a href="composants.html">Composants</a>
+        <a href="connaissances.html">Connaissances</a>
+        <a href="https://github.com/Karmadibsa/agent-skills-suite" class="hide-sm">GitHub</a>
+      </nav>
+      <div class="gal-top-actions">
+        <button type="button" class="gal-icon-btn" id="theme-toggle" aria-label="Basculer le thème clair ou sombre" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+        </button>
+        <a href="#demarrer" class="gal-btn-nav">Démarrer</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- OUVERTURE CENTRÉE STARTUP -->
+    <section class="gal-hero-wall hero-startup" aria-labelledby="hero-h1">
+      <div class="gal-hero-grid" aria-hidden="true"></div>
+      <div class="gal-shell">
+        <div class="hero-frame">
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <h1 class="hero-title" id="hero-h1">
+            Votre IA code vite.<br>
+            <span class="hero-line-nowrap">Faites-la <span class="hero-br">[</span><em class="hero-em">penser</em><span class="hero-br">]</span> juste.</span>
+          </h1>
+          <p class="hero-sub">Vingt-quatre skills sourcés, 73 composants testés au clavier et des contrôles exécutés localement — zéro dépendance.</p>
+
+          <div class="hero-launchpad">
+            <div class="cmd-box">
+              <span class="cmd-dot" aria-hidden="true"></span>
+              <span class="cmd-prompt" aria-hidden="true">$</span>
+              <code class="cmd-code">npx skills add Karmadibsa/agent-skills-suite</code>
+              <button type="button" class="cmd-copy" data-copy="npx skills add Karmadibsa/agent-skills-suite">Copier</button>
+            </div>
+            <a href="composants.html" class="hero-secondary-link">Explorer les 73 composants →</a>
+          </div>
+
+          <div class="hero-telemetry">
+            <span><strong class="telemetry-val">24</strong> skills modulaires</span>
+            <span>·</span>
+            <span><strong class="telemetry-val">73</strong> démos prêtes</span>
+            <span>·</span>
+            <span><strong class="telemetry-val">0</strong> fort code_check</span>
+            <span>·</span>
+            <span><strong class="telemetry-val">WCAG 2.2 AA</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATEAU D'EXPOSITION SURÉLEVÉ : PREUVE + BANC LIVE -->
+    <section class="stage-band" aria-label="Preuve visuelle et banc d'essai interactif">
+      <div class="gal-shell">
+        <div class="stage-card">
+          <!-- ACTE 1 : COMPARATEUR AVANT / APRÈS SUR VRAIES CAPTURES -->
+          <div class="stage-section">
+            <div class="section-head-row">
+              <div>
+                <h2 class="section-title">Même demande. Deux niveaux d'exigence.</h2>
+                <p class="section-sub">Glissez le curseur entre une page générée sans cadre et le résultat après cadrage, contraste et hiérarchie.</p>
+              </div>
+              <span class="gal-badge-n">PREUVE TERRAIN [N3]</span>
+            </div>
+
+            <div class="ba-layout">
+              <div class="ba-frame">
+                <div class="ba-viewport">
+                  <img src="../../../website/assets/avant-apres/avant.png" alt="Interface produite sans cadre" width="1280" height="800">
+                  <img src="../../../website/assets/avant-apres/apres.png" class="ba-after" id="ba-after" alt="Interface produite avec Agent Skills Suite" width="1280" height="800">
+                  <div class="ba-divider" id="ba-divider" aria-hidden="true">
+                    <div class="ba-handle">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg>
+                    </div>
+                  </div>
+                  <span class="ba-pill ba-label ba-pill-left">Sans cadre</span>
+                  <span class="ba-pill ba-label ba-pill-right">Avec suite</span>
+                </div>
+                <div class="ba-range-row">
+                  <label for="ba-slider">Comparateur Avant / Après</label>
+                  <input id="ba-slider" class="ba-range" type="range" min="10" max="90" value="54">
+                </div>
+              </div>
+
+              <div class="ba-ledger">
+                <div class="ledger-row">
+                  <span class="ledger-k ledger-label">01 · CONTEXTE AVANT CODE</span>
+                  <p class="ledger-v">Challenge des choix en amont</p>
+                  <p class="ledger-d">Budget 0 €/mois, complexité proportionnée et disciplines croisées à la demande.</p>
+                </div>
+                <div class="ledger-row">
+                  <span class="ledger-k ledger-label">02 · ANTI-SLOP MESURABLE</span>
+                  <p class="ledger-v">Squelettes <code>S1–S29</code> écartés</p>
+                  <p class="ledger-d">Détection automatique dans le CSS/DOM et relecture sur captures <code>1440</code> et <code>375</code> px.</p>
+                </div>
+                <div class="ledger-row">
+                  <span class="ledger-k ledger-label">03 · HONNÊTETÉ DES PREUVES</span>
+                  <p class="ledger-v">Statut tracé à chaque ligne</p>
+                  <p class="ledger-d">Séparation stricte entre <code>Exécuté</code>, <code>Lu dans le code</code> et <code>Non fait</code>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTE 2 : BANC D'ESSAI DES COMPOSANTS EN DIRECT -->
+          <div class="stage-section">
+            <div class="section-head-row">
+              <div>
+                <h2 class="section-title">73 composants vivants. Testés au clavier.</h2>
+                <p class="section-sub">Changez de famille ou d'accent : vos jetons <code>--ui-*</code> pilotent immédiatement chaque démo autonome.</p>
+              </div>
+              <div class="bench-controls">
+                <div class="bench-tabs" role="group" aria-label="Familles de composants">
+                  <button type="button" class="bench-tab" data-cat="dataviz" aria-pressed="true">Dataviz</button>
+                  <button type="button" class="bench-tab" data-cat="micro" aria-pressed="false">Micro-interactions</button>
+                  <button type="button" class="bench-tab" data-cat="nav" aria-pressed="false">Navigation</button>
+                </div>
+                <div class="bench-accents" role="group" aria-label="Couleur d'accent des démos">
+                  <button type="button" class="accent-dot acc-red" data-acc="#C82323" aria-label="Accent rouge signal" aria-pressed="true"></button>
+                  <button type="button" class="accent-dot acc-blue" data-acc="#1D4ED8" aria-label="Accent bleu cobalt" aria-pressed="false"></button>
+                  <button type="button" class="accent-dot acc-green" data-acc="#15803D" aria-label="Accent vert sapin" aria-pressed="false"></button>
+                  <button type="button" class="accent-dot acc-ochre" data-acc="#B45309" aria-label="Accent ocre laiton" aria-pressed="false"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="exhibits-grid">
+              <article class="exhibit-card">
+                <div class="exhibit-head">
+                  <h3 id="ex-title-a">Graphique gaufre proportionnel</h3>
+                  <span class="exhibit-slug exhibit-tag" id="ex-slug-a">N° 39 · WAFFLE-CHART</span>
+                </div>
+                <iframe id="ex-frame-a" class="exhibit-frame" title="Démo composant 1" src="../../../website/composants/waffle-chart/demo.html?theme=light&accent=%23C82323"></iframe>
+              </article>
+
+              <article class="exhibit-card">
+                <div class="exhibit-head">
+                  <h3 id="ex-title-b">Dock avec magnification</h3>
+                  <span class="exhibit-slug exhibit-tag" id="ex-slug-b">N° 01 · DOCK-MAGNIFICATION</span>
+                </div>
+                <iframe id="ex-frame-b" class="exhibit-frame" title="Démo composant 2" src="../../../website/composants/dock-magnification/demo.html?theme=light&accent=%23C82323"></iframe>
+              </article>
+            </div>
+
+            <div class="stage-cta-row">
+              <span class="section-sub" style="margin:0">Chaque composant se copie sans dépendance externe et passe WCAG 2.2 AA.</span>
+              <a href="composants.html" class="stage-cta-btn">Parcourir les 73 composants →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE 3 : 24 SKILLS EN 4 PÔLES (DIVULGATION PROGRESSIVE) -->
+    <section class="dark-act" aria-labelledby="skills-title">
+      <div class="gal-shell">
+        <h2 class="dark-act-title" id="skills-title">Vingt-quatre skills chargés à la demande.</h2>
+        <p class="dark-act-lead">Votre assistant ne garde que quelques lignes en mémoire permanente. Il ouvre la bonne fiche uniquement quand la tâche l'exige.</p>
+
+        <div class="poles-grid">
+          <div class="pole-col">
+            <span class="pole-num pole-tag">01 · CADRER</span>
+            <h3>Questionner avant d'écrire</h3>
+            <p>Profil projet, découverte critique, cadrage juridique et choix d'architecture.</p>
+            <details class="pole-details">
+              <summary><span>6 skills du pôle</span><span aria-hidden="true">+</span></summary>
+              <ul>
+                <li>start-here</li>
+                <li>project-discovery-validation</li>
+                <li>product-spec-docs</li>
+                <li>api-data-architecture</li>
+                <li>legal-compliance</li>
+                <li>oss-governance</li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="pole-col">
+            <span class="pole-num pole-tag">02 · CONCEVOIR</span>
+            <h3>Donner une vraie singularité</h3>
+            <p>Direction artistique hors cliché, cognition, sémiotique, dataviz et mouvement utile.</p>
+            <details class="pole-details">
+              <summary><span>7 skills du pôle</span><span aria-hidden="true">+</span></summary>
+              <ul>
+                <li>ux-ui-design</li>
+                <li>ux-art-direction</li>
+                <li>brand-ui-redesign</li>
+                <li>ux-forms-navigation</li>
+                <li>ux-dataviz-admin</li>
+                <li>ux-motion-design</li>
+                <li>ux-component-library</li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="pole-col">
+            <span class="pole-num pole-tag">03 · LIVRER</span>
+            <h3>Produire du code durable</h3>
+            <p>Sécurité, données synthétiques réalistes, présentations HTML et mise en ligne.</p>
+            <details class="pole-details">
+              <summary><span>5 skills du pôle</span><span aria-hidden="true">+</span></summary>
+              <ul>
+                <li>clean-code-security</li>
+                <li>synthetic-data</li>
+                <li>presentation-html</li>
+                <li>release-deployment</li>
+                <li>ux-feedback-module</li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="pole-col">
+            <span class="pole-num pole-tag">04 · VÉRIFIER</span>
+            <h3>Mesurer avant de conclure</h3>
+            <p>Revue design par captures, audit 360°, performance, incident et écriture sourcée.</p>
+            <details class="pole-details">
+              <summary><span>6 skills du pôle</span><span aria-hidden="true">+</span></summary>
+              <ul>
+                <li>design-excellence-review</li>
+                <li>full-project-audit</li>
+                <li>qa-perf-observability</li>
+                <li>maintenance-incident</li>
+                <li>decision-reporting</li>
+                <li>academic-writing</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE 4 : DÉMARRER EN UN MESSAGE -->
+    <section class="oneshot-act" id="demarrer" aria-labelledby="oneshot-title">
+      <div class="gal-shell oneshot-grid">
+        <div>
+          <h2 class="dark-act-title" id="oneshot-title">Un seul message pour démarrer.</h2>
+          <p class="dark-act-lead">Collez cette instruction dans Claude Code, Cursor, Codex ou Gemini CLI : il installe la suite, crée <code>.agents/profile.md</code> et audite votre dépôt sans rien modifier sans accord.</p>
+          <a href="connaissances.html" class="hero-secondary-link">Lire les 13 fiches de connaissances →</a>
+        </div>
+
+        <div class="oneshot-terminal">
+          <div class="oneshot-bar">
+            <span>prompt-demarrage.txt</span>
+            <button type="button" class="cmd-copy" data-copy-target="prompt-oneshot">Copier le message</button>
+          </div>
+          <pre class="oneshot-pre" id="prompt-oneshot">Installe la suite Agent Skills dans ce projet, puis démarre :
+1. Lance : npx skills add Karmadibsa/agent-skills-suite
+2. Si Node.js n'est pas disponible, clone https://github.com/Karmadibsa/agent-skills-suite dans un dossier temporaire et copie le contenu de son dossier skills/ dans le dossier de skills de ton outil (.claude/skills/ pour Claude Code, .cursor/skills/ pour Cursor, .agents/skills/ sinon), puis supprime le dossier temporaire.
+3. Vérifie que le dossier start-here est bien présent et dis-moi où les skills ont été installés.
+4. Utilise le skill start-here : pose-moi au plus 3 questions et crée .agents/profile.md.
+5. Si le projet contient déjà du code : utilise ensuite le skill full-project-audit en lecture seule, écris le rapport dans docs/audit/ et propose-moi un plan de correction par petits lots.
+   Si le projet démarre de zéro : utilise ensuite project-discovery-validation et avançons étape par étape.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gal-footer">
+    <div class="gal-shell gal-footer-inner">
+      <p>Contenus sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> · Code des composants sous licence MIT</p>
+      <nav class="gal-footer-links" aria-label="Pied de page">
+        <a href="composants.html">Composants</a>
+        <a href="connaissances.html">Connaissances</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Capsule de comparaison Voix A / Voix B (Porte 5) -->
+  <div class="voice-dock" role="region" aria-label="Comparer les deux voix typographiques">
+    <button type="button" class="voice-btn" data-set-voice="editorial" aria-pressed="true">Fraunces</button>
+    <button type="button" class="voice-btn" data-set-voice="engineering" aria-pressed="false">Space Grotesk</button>
+    <a href="../planches.html" class="voice-back">← Planches</a>
+  </div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  let theme = 'light';
+  let accent = '#C82323';
+  let cat = 'dataviz';
+
+  const exAFrame = document.getElementById('ex-frame-a');
+  const exBFrame = document.getElementById('ex-frame-b');
+  const exATitle = document.getElementById('ex-title-a');
+  const exASlug = document.getElementById('ex-slug-a');
+  const exBTitle = document.getElementById('ex-title-b');
+  const exBSlug = document.getElementById('ex-slug-b');
+
+  const catalog = {
+    dataviz: [
+      { slug: 'waffle-chart', title: 'Graphique gaufre proportionnel', code: 'N° 39 · WAFFLE-CHART' },
+      { slug: 'dock-magnification', title: 'Dock avec magnification', code: 'N° 01 · DOCK-MAGNIFICATION' }
+    ],
+    micro: [
+      { slug: 'kpi-tile', title: 'Tuile KPI avec écart mesuré', code: 'N° 38 · KPI-TILE' },
+      { slug: 'calendar-heatmap', title: 'Carte thermique calendaire', code: 'N° 15 · CALENDAR-HEATMAP' }
+    ],
+    nav: [
+      { slug: 'command-palette', title: 'Palette de commandes clavier', code: 'N° 21 · COMMAND-PALETTE' },
+      { slug: 'segmented-control', title: 'Contrôle segmenté fluide', code: 'N° 19 · SEGMENTED-CONTROL' }
+    ]
+  };
+
+  function updateFrames() {
+    const pair = catalog[cat];
+    const enc = encodeURIComponent(accent);
+    exATitle.textContent = pair[0].title;
+    exASlug.textContent = pair[0].code;
+    exAFrame.src = `../../../website/composants/${pair[0].slug}/demo.html?theme=${theme}&accent=${enc}`;
+    exBTitle.textContent = pair[1].title;
+    exBSlug.textContent = pair[1].code;
+    exBFrame.src = `../../../website/composants/${pair[1].slug}/demo.html?theme=${theme}&accent=${enc}`;
+  }
+
+  themeBtn.addEventListener('click', () => {
+    theme = theme === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', theme);
+    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    updateFrames();
+  });
+
+  document.querySelectorAll('[data-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      cat = btn.dataset.cat;
+      document.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      updateFrames();
+    });
+  });
+
+  document.querySelectorAll('[data-acc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      accent = btn.dataset.acc;
+      document.querySelectorAll('[data-acc]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      updateFrames();
+    });
+  });
+
+  // Comparateur Avant / Après
+  const slider = document.getElementById('ba-slider');
+  const baAfter = document.getElementById('ba-after');
+  const baDiv = document.getElementById('ba-divider');
+  function setSplit(v) {
+    const n = Math.max(10, Math.min(90, Number(v)));
+    baAfter.style.clipPath = `inset(0 0 0 ${n}%)`;
+    baDiv.style.left = `${n}%`;
+  }
+  slider.addEventListener('input', (e) => setSplit(e.target.value));
+  setSplit(54);
+
+  // Boutons copier
+  document.querySelectorAll('[data-copy], [data-copy-target]').forEach((btn) => {
+    const label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const txt = btn.dataset.copy || document.getElementById(btn.dataset.copyTarget).textContent;
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      btn.textContent = 'Copié';
+      setTimeout(() => { btn.textContent = label; }, 1400);
+    });
+  });
+
+  // Switcher de voix typographique (?voice=editorial|engineering)
+  function setVoice(v) {
+    root.setAttribute('data-voice', v === 'engineering' ? 'engineering' : 'editorial');
+    document.querySelectorAll('[data-set-voice]').forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.setVoice === v ? 'true' : 'false');
+    });
+  }
+  document.querySelectorAll('[data-set-voice]').forEach((btn) => {
+    btn.addEventListener('click', () => setVoice(btn.dataset.setVoice));
+  });
+  const urlVoice = new URLSearchParams(location.search).get('voice');
+  if (urlVoice === 'engineering' || urlVoice === 'editorial') setVoice(urlVoice);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-voice="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>73 Composants autonomes — Agent Skills Suite (Maquette Galerie Startup)</title>
+<link rel="icon" href="../logo/logo-c-instrument.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .comp-hero {
+    padding: 58px 0 92px;
+    text-align: center;
+  }
+
+  .comp-title {
+    margin: 0 0 14px;
+    font-family: var(--gal-font-display);
+    font-size: clamp(2.4rem, 5vw, 4.1rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--gal-wall-ink);
+  }
+  .comp-sub {
+    margin: 0 auto 28px;
+    max-width: 58ch;
+    color: var(--gal-wall-muted);
+    font-size: 17px;
+  }
+
+  .comp-toolbar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    border-radius: var(--gal-r-l);
+    background: var(--gal-wall-panel);
+    box-shadow: var(--gal-shadow-cmd);
+    max-width: 100%;
+  }
+
+  .comp-search {
+    min-width: 240px;
+    border: 0;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall);
+    box-shadow: var(--gal-shadow-wall-card);
+    color: var(--gal-wall-ink);
+    padding: 9px 15px;
+    font-size: 15px;
+  }
+  .comp-search::placeholder { color: var(--gal-wall-dim); }
+
+  .comp-filters {
+    display: inline-flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .comp-chip {
+    border: 0;
+    background: transparent;
+    color: var(--gal-wall-muted);
+    padding: 8px 13px;
+    border-radius: var(--gal-r-pill);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .comp-chip:hover { color: var(--gal-wall-ink); }
+  .comp-chip[aria-pressed="true"] {
+    background: var(--gal-white);
+    color: var(--gal-wall);
+  }
+
+  .comp-accents {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding-left: 10px;
+    border-left: 1px solid var(--gal-wall-line);
+  }
+  .acc-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+    transition: transform var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .acc-btn[aria-pressed="true"] {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 2px var(--gal-wall), 0 0 0 4px var(--gal-white);
+  }
+  .c-red { background: var(--acc-red); }
+  .c-blue { background: var(--acc-blue); }
+  .c-green { background: var(--acc-green); }
+  .c-ochre { background: var(--acc-ochre); }
+
+  /* Plateau surélevé du catalogue */
+  .comp-stage-band {
+    background: var(--gal-wall);
+    padding: 0 0 76px;
+  }
+  .comp-stage {
+    margin-top: -54px;
+    position: relative;
+    z-index: 10;
+    background: var(--gal-bg);
+    color: var(--gal-ink);
+    border-radius: var(--gal-r-l);
+    box-shadow: var(--gal-shadow-stage);
+    padding: 34px 38px 42px;
+  }
+
+  .comp-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gal-line);
+  }
+  .comp-meta-row h2 {
+    margin: 0;
+    font-family: var(--gal-font-display);
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .comp-count {
+    font-family: var(--gal-font-mono);
+    font-size: 13px;
+    color: var(--gal-ink-2);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .comp-card {
+    background: var(--gal-surface);
+    border-radius: var(--gal-r-m);
+    box-shadow: var(--gal-shadow-card);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .comp-card:hover { transform: translateY(-2px); }
+
+  .comp-thumb-btn {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: var(--gal-mat);
+    border-radius: var(--gal-r-s);
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+  }
+  .comp-thumb-btn img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+
+  .comp-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .comp-card-head h3 {
+    margin: 0;
+    font-family: var(--gal-font-display);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .comp-slug.comp-badge {
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    color: var(--gal-accent);
+    font-weight: 700;
+  }
+  :root[data-theme="dark"] .comp-slug.comp-badge { color: var(--gal-brass); }
+
+  .comp-desc {
+    margin: 0;
+    font-size: 14px;
+    color: var(--gal-ink-2);
+  }
+
+  .comp-card-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--gal-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .comp-cat.comp-tag {
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    color: var(--gal-ink-2);
+  }
+  .comp-open-btn {
+    border: 0;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-accent);
+    color: var(--gal-accent-ink);
+    padding: 7px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .comp-open-btn:hover { background: var(--gal-accent-hover); }
+
+  /* Modale d'aperçu live */
+  dialog.comp-dlg {
+    width: min(980px, calc(100vw - 24px));
+    max-height: 90vh;
+    border: 0;
+    border-radius: var(--gal-r-l);
+    padding: 0;
+    background: var(--gal-surface);
+    color: var(--gal-ink);
+    box-shadow: var(--gal-shadow-stage);
+    overflow: hidden;
+  }
+  dialog.comp-dlg::backdrop { background: var(--gal-backdrop); }
+
+  .dlg-head {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--gal-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .dlg-head h2 {
+    margin: 0;
+    font-family: var(--gal-font-display);
+    font-size: 20px;
+  }
+  .dlg-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dlg-close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--gal-r-s);
+    background: var(--gal-mat);
+    color: var(--gal-ink);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .dlg-frame {
+    width: 100%;
+    height: 520px;
+    border: 0;
+    display: block;
+    background: var(--gal-bg);
+  }
+
+  @media (max-width: 980px) {
+    .comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .comp-stage { padding: 24px 18px; }
+  }
+  @media (max-width: 600px) {
+    .comp-hero { padding: 38px 0 76px; }
+    .comp-toolbar { width: 100%; border-radius: var(--gal-r-m); }
+    .comp-search { width: 100%; min-width: 0; }
+    .comp-accents { border-left: 0; padding-left: 0; }
+    .comp-grid { grid-template-columns: 1fr; }
+    .dlg-frame { height: 400px; }
+  }
+</style>
+</head>
+<body>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+
+  <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="gal-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gal-noise)"/>
+  </svg>
+
+  <header class="gal-topbar">
+    <div class="gal-shell gal-topbar-inner">
+      <a href="accueil.html" class="gal-brand" translate="no" aria-label="Agent Skills Suite, accueil">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
+          <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
+        </svg>
+        <span>agent-skills<span class="gal-brand-sub">/suite</span></span>
+      </a>
+      <nav class="gal-nav" aria-label="Navigation principale">
+        <a href="accueil.html">Accueil</a>
+        <a href="composants.html" aria-current="page">Composants</a>
+        <a href="connaissances.html">Connaissances</a>
+        <a href="https://github.com/Karmadibsa/agent-skills-suite" class="hide-sm">GitHub</a>
+      </nav>
+      <div class="gal-top-actions">
+        <button type="button" class="gal-icon-btn" id="theme-toggle" aria-label="Basculer le thème clair ou sombre" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+        </button>
+        <a href="accueil.html#demarrer" class="gal-btn-nav">Démarrer</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="gal-hero-wall comp-hero" aria-labelledby="comp-h1">
+      <div class="gal-hero-grid" aria-hidden="true"></div>
+      <div class="gal-shell">
+        <h1 class="comp-title" id="comp-h1">73 composants autonomes.</h1>
+        <p class="comp-sub">HTML, CSS et JavaScript sans dépendance, branchés sur vos jetons <code>--ui-*</code>, vérifiés au clavier et en contraste WCAG 2.2 AA. Aperçu représentatif de 12 pièces phares.</p>
+
+        <div class="comp-toolbar">
+          <label for="comp-q" class="visually-hidden">Rechercher un composant</label>
+          <input id="comp-q" class="comp-search" type="search" placeholder="Filtrer : bullet, kanban, dock…" autocomplete="off">
+
+          <div class="comp-filters" role="group" aria-label="Filtrer par catégorie">
+            <button type="button" class="comp-chip" data-cat="all" aria-pressed="true">Tous (12)</button>
+            <button type="button" class="comp-chip" data-cat="dataviz" aria-pressed="false">Dataviz</button>
+            <button type="button" class="comp-chip" data-cat="micro" aria-pressed="false">Micro-interactions</button>
+            <button type="button" class="comp-chip" data-cat="nav" aria-pressed="false">Navigation</button>
+            <button type="button" class="comp-chip" data-cat="atelier" aria-pressed="false">Outils &amp; Saisie</button>
+          </div>
+
+          <div class="comp-accents" role="group" aria-label="Accent appliqué aux démos">
+            <button type="button" class="acc-btn c-red" data-acc="#C82323" aria-label="Rouge signal" aria-pressed="true"></button>
+            <button type="button" class="acc-btn c-blue" data-acc="#1D4ED8" aria-label="Bleu cobalt" aria-pressed="false"></button>
+            <button type="button" class="acc-btn c-green" data-acc="#15803D" aria-label="Vert sapin" aria-pressed="false"></button>
+            <button type="button" class="acc-btn c-ochre" data-acc="#B45309" aria-label="Ocre laiton" aria-pressed="false"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comp-stage-band" aria-label="Grille des composants">
+      <div class="gal-shell">
+        <div class="comp-stage">
+          <div class="comp-meta-row">
+            <h2>Sélection interactive (aperçus réels du dépôt)</h2>
+            <span class="comp-count" id="comp-count" aria-live="polite">12 / 12 affichés (catalogue complet : 73)</span>
+          </div>
+          <div class="comp-grid" id="comp-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gal-footer">
+    <div class="gal-shell gal-footer-inner">
+      <p>Contenus sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> · Code des composants sous licence MIT</p>
+      <nav class="gal-footer-links" aria-label="Pied de page">
+        <a href="accueil.html">Accueil</a>
+        <a href="connaissances.html">Connaissances</a>
+        <a href="mentions-legales.html">Mentions légales</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="comp-dlg" id="comp-dlg" closedby="any" aria-labelledby="dlg-title">
+    <div class="dlg-head">
+      <h2 id="dlg-title">Composant</h2>
+      <div class="dlg-actions">
+        <button type="button" class="gal-btn-nav" id="dlg-copy-prompt">Copier le prompt</button>
+        <button type="button" class="dlg-close" id="dlg-close" aria-label="Fermer la fenêtre">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <iframe class="dlg-frame" id="dlg-frame" title="Démonstration interactive du composant"></iframe>
+  </dialog>
+
+<script>
+(() => {
+  const items = [
+    { slug: 'bullet-chart', title: 'Barre-objectif (Bullet chart)', cat: 'dataviz', num: '#13', desc: 'Mesure face à une cible et trois plages de performance.' },
+    { slug: 'waffle-chart', title: 'Graphique gaufre', cat: 'dataviz', num: '#39', desc: 'Proportions lisibles sur grille 10×10 sans ambiguïté d’angle.' },
+    { slug: 'calendar-heatmap', title: 'Carte thermique calendaire', cat: 'dataviz', num: '#15', desc: 'Densité temporelle annuelle inspectable au clavier.' },
+    { slug: 'funnel-chart', title: 'Entonnoir de conversion', cat: 'dataviz', num: '#14', desc: 'Étapes successives et déperdition chiffrée en ligne.' },
+    { slug: 'dock-magnification', title: 'Dock à magnification', cat: 'micro', num: '#01', desc: 'Effet progressif au survol avec repli prefers-reduced-motion.' },
+    { slug: 'kpi-tile', title: 'Tuile KPI mesurée', cat: 'dataviz', num: '#38', desc: 'Indicateur chiffré, tendance bornée et état de fraîcheur.' },
+    { slug: 'command-palette', title: 'Palette de commandes', cat: 'nav', num: '#21', desc: 'Navigation clavier rapide, filtrage et raccourcis nets.' },
+    { slug: 'segmented-control', title: 'Contrôle segmenté', cat: 'nav', num: '#19', desc: 'Bascules exclusives égales avec navigation par flèches.' },
+    { slug: 'kanban-board', title: 'Tableau Kanban accessible', cat: 'atelier', num: '#25', desc: 'Colonnes d’état avec déplacement clavier alternatif au glisser.' },
+    { slug: 'data-table', title: 'Tableau de données triable', cat: 'atelier', num: '#22', desc: 'Colonnes alignées en tabular-nums, tri explicite et filtres.' },
+    { slug: 'date-range-picker', title: 'Sélecteur de plage de dates', cat: 'atelier', num: '#24', desc: 'Plage bornée clavier/souris avec préréglages courts.' },
+    { slug: 'version-diff', title: 'Comparateur de versions', cat: 'atelier', num: '#50', desc: 'Diff lisible côte à côte ou unifié pour audits et historiques.' }
+  ];
+
+  const root = document.documentElement;
+  const grid = document.getElementById('comp-grid');
+  const countEl = document.getElementById('comp-count');
+  const qEl = document.getElementById('comp-q');
+  const dlg = document.getElementById('comp-dlg');
+  const dlgTitle = document.getElementById('dlg-title');
+  const dlgFrame = document.getElementById('dlg-frame');
+  const dlgCopy = document.getElementById('dlg-copy-prompt');
+  let activeCat = 'all';
+  let activeTheme = 'light';
+  let activeAccent = '#C82323';
+  let currentSlug = 'bullet-chart';
+
+  function render() {
+    const q = qEl.value.trim().toLowerCase();
+    const filtered = items.filter((it) => {
+      const okCat = activeCat === 'all' || it.cat === activeCat;
+      const okQ = !q || it.title.toLowerCase().includes(q) || it.slug.includes(q) || it.desc.toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+    countEl.textContent = `${filtered.length} / ${items.length} affichés (catalogue complet : 73)`;
+    grid.innerHTML = filtered.map((it) => `
+      <article class="comp-card">
+        <button type="button" class="comp-thumb-btn" data-open="${it.slug}" aria-label="Ouvrir la démo ${it.title}">
+          <img src="../../../website/composants/${it.slug}/preview.jpg" alt="Aperçu ${it.title}" width="640" height="400">
+        </button>
+        <div class="comp-card-head">
+          <h3>${it.title}</h3>
+          <span class="comp-slug comp-badge">${it.num}</span>
+        </div>
+        <p class="comp-desc">${it.desc}</p>
+        <div class="comp-card-foot">
+          <span class="comp-cat comp-tag">${it.slug}</span>
+          <button type="button" class="comp-open-btn" data-open="${it.slug}">Tester</button>
+        </div>
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('[data-open]').forEach((btn) => {
+      btn.addEventListener('click', () => openDemo(btn.dataset.open));
+    });
+  }
+
+  function openDemo(slug) {
+    currentSlug = slug;
+    const item = items.find((i) => i.slug === slug);
+    dlgTitle.textContent = `${item.title} (${item.num})`;
+    dlgFrame.src = `../../../website/composants/${slug}/demo.html?theme=${activeTheme}&accent=${encodeURIComponent(activeAccent)}`;
+    dlg.showModal();
+  }
+
+  document.querySelectorAll('[data-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-acc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeAccent = btn.dataset.acc;
+      document.querySelectorAll('[data-acc]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      if (dlg.open) openDemo(currentSlug);
+    });
+  });
+
+  document.getElementById('theme-toggle').addEventListener('click', (e) => {
+    activeTheme = activeTheme === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', activeTheme);
+    e.currentTarget.setAttribute('aria-pressed', activeTheme === 'dark' ? 'true' : 'false');
+    if (dlg.open) openDemo(currentSlug);
+  });
+
+  qEl.addEventListener('input', render);
+  document.getElementById('dlg-close').addEventListener('click', () => dlg.close());
+  dlgCopy.addEventListener('click', async () => {
+    const p = `Intègre le composant « ${currentSlug} » issu de website/composants/${currentSlug}/ avec ux-component-library, relié aux variables CSS --ui-* du projet.`;
+    try { await navigator.clipboard.writeText(p); } catch (_) {}
+    dlgCopy.textContent = 'Prompt copié';
+    setTimeout(() => { dlgCopy.textContent = 'Copier le prompt'; }, 1400);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

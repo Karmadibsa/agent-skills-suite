@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr" data-theme="light" data-voice="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mentions légales — Agent Skills Suite (Maquette Galerie Startup)</title>
+<link rel="icon" href="../logo/logo-c-instrument.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  .legal-hero {
+    padding: 58px 0 92px;
+    text-align: center;
+  }
+  .legal-title {
+    margin: 0 0 12px;
+    font-family: var(--gal-font-display);
+    font-size: clamp(2.3rem, 4.6vw, 3.8rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .legal-sub {
+    margin: 0 auto;
+    max-width: 52ch;
+    color: var(--gal-wall-muted);
+    font-size: 17px;
+  }
+
+  .legal-stage-band {
+    background: var(--gal-wall);
+    padding: 0 0 80px;
+  }
+  .legal-stage {
+    margin-top: -54px;
+    position: relative;
+    z-index: 10;
+    background: var(--gal-bg);
+    color: var(--gal-ink);
+    border-radius: var(--gal-r-l);
+    box-shadow: var(--gal-shadow-stage);
+    padding: 44px 48px;
+  }
+
+  .legal-col {
+    max-width: 66ch;
+    margin: 0 auto;
+  }
+  .legal-col section + section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gal-line);
+  }
+  .legal-col h2 {
+    margin: 0 0 10px;
+    font-family: var(--gal-font-display);
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .legal-col p {
+    margin: 0 0 10px;
+    color: var(--gal-ink-2);
+  }
+  .legal-col a {
+    color: var(--gal-ink);
+    font-weight: 700;
+  }
+
+  @media (max-width: 720px) {
+    .legal-hero { padding: 38px 0 76px; }
+    .legal-stage { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+
+  <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="gal-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#gal-noise)"/>
+  </svg>
+
+  <header class="gal-topbar">
+    <div class="gal-shell gal-topbar-inner">
+      <a href="accueil.html" class="gal-brand" translate="no" aria-label="Agent Skills Suite, accueil">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
+          <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
+        </svg>
+        <span>agent-skills<span class="gal-brand-sub">/suite</span></span>
+      </a>
+      <nav class="gal-nav" aria-label="Navigation principale">
+        <a href="accueil.html">Accueil</a>
+        <a href="composants.html">Composants</a>
+        <a href="connaissances.html">Connaissances</a>
+        <a href="https://github.com/Karmadibsa/agent-skills-suite" class="hide-sm">GitHub</a>
+      </nav>
+      <div class="gal-top-actions">
+        <button type="button" class="gal-icon-btn" id="theme-toggle" aria-label="Basculer le thème clair ou sombre" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+        </button>
+        <a href="accueil.html#demarrer" class="gal-btn-nav">Démarrer</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="gal-hero-wall legal-hero" aria-labelledby="legal-h1">
+      <div class="gal-hero-grid" aria-hidden="true"></div>
+      <div class="gal-shell">
+        <h1 class="legal-title" id="legal-h1">Mentions légales.</h1>
+        <p class="legal-sub">Projet open source sans cookie publicitaire, sans traceur tiers et sans collecte de données personnelles.</p>
+      </div>
+    </section>
+
+    <section class="legal-stage-band" aria-label="Informations légales">
+      <div class="gal-shell">
+        <div class="legal-stage">
+          <div class="legal-col">
+            <section>
+              <h2>Éditeur &amp; dépôt source</h2>
+              <p>Agent Skills Suite est édité à titre personnel et publié ouvertement sur <a href="https://github.com/Karmadibsa/agent-skills-suite">GitHub (Karmadibsa/agent-skills-suite)</a>.</p>
+            </section>
+            <section>
+              <h2>Licences des contenus et du code</h2>
+              <p>Les textes pédagogiques et fiches de connaissances sont diffusés sous licence <strong>CC BY-NC-SA 4.0</strong> (usage non commercial, attribution et partage à l'identique).</p>
+              <p>Le code source des composants de démonstration (<code>website/composants/</code>) est placé sous licence <strong>MIT</strong>.</p>
+            </section>
+            <section>
+              <h2>Données personnelles &amp; cookies</h2>
+              <p>Ce site fonctionne de manière statique sans cookie de suivi, sans outil de mesure d'audience tiers et sans requête externe vers des CDN publicitaires ou de polices.</p>
+              <p>La préférence d'affichage clair/sombre utilise uniquement le stockage local du navigateur (<code>localStorage</code>) lorsqu'il est activé.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gal-footer">
+    <div class="gal-shell gal-footer-inner">
+      <p>Contenus sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> · Code des composants sous licence MIT</p>
+      <nav class="gal-footer-links" aria-label="Pied de page">
+        <a href="accueil.html">Accueil</a>
+        <a href="composants.html">Composants</a>
+        <a href="connaissances.html">Connaissances</a>
+      </nav>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  document.getElementById('theme-toggle').addEventListener('click', (e) => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', cur);
+    e.currentTarget.setAttribute('aria-pressed', cur === 'dark' ? 'true' : 'false');
+  });
+})();
+</script>
+</body>
+</html>

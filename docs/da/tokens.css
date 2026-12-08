@@ -1,0 +1,442 @@
+/* Design System « Galerie d'Épreuve — Édition Startup » (Porte 4)
+   Tous les jetons de couleur, matière, élévation et mouvement sont centralisés ici.
+   Aucun dégradé violet/néon ; lumière zénithale chaude calibrée + obsidienne + ivoire. */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('./fonts/space-grotesk-latin.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('./fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('./fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../../website/assets/fonts/fraunces-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../../website/assets/fonts/fraunces-latin-wght-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('../../website/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('../../website/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Typographie */
+  --gal-font-ui: 'Atkinson Hyperlegible', 'Segoe UI', sans-serif;
+  --gal-font-display: 'Fraunces', Georgia, serif;
+  --gal-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Mur architectural sombre (ouverture startup + coquille) */
+  --gal-wall: #080D10;
+  --gal-wall-2: #0E161B;
+  --gal-wall-panel: #111B21;
+  --gal-wall-panel-hover: #17232B;
+  --gal-wall-ink: #F7F5F0;
+  --gal-wall-muted: #B9C5CC;
+  --gal-wall-dim: #9AA8B0;
+  --gal-wall-line: rgba(255, 255, 255, 0.11);
+  --gal-wall-line-strong: rgba(255, 255, 255, 0.22);
+  --gal-nav-glass: rgba(8, 13, 16, 0.80);
+  --gal-backdrop: rgba(4, 7, 9, 0.78);
+  --gal-beam:
+    radial-gradient(ellipse 70% 48% at 50% -4%, rgba(234, 184, 107, 0.25), rgba(200, 35, 35, 0.08) 46%, transparent 74%);
+  --gal-grid-line: rgba(255, 255, 255, 0.06);
+
+  /* Surfaces de contenu (plateau surélevé clair par défaut) */
+  --gal-bg: #F5F3EE;
+  --gal-surface: #FFFFFF;
+  --gal-mat: #EBE8E0;
+  --gal-ink: #11161A;
+  --gal-ink-2: #46525A;
+  --gal-line: rgba(17, 22, 26, 0.12);
+  --gal-line-strong: rgba(17, 22, 26, 0.24);
+
+  /* Accents & états sémantiques */
+  --gal-accent: #C82323;
+  --gal-accent-hover: #A31A1A;
+  --gal-accent-soft: rgba(200, 35, 35, 0.10);
+  --gal-accent-ink: #FFFFFF;
+  --gal-brass: #EAB86B;
+  --gal-brass-soft: rgba(234, 184, 107, 0.16);
+  --gal-ok: #1E824C;
+  --gal-ok-bg: rgba(30, 130, 76, 0.14);
+  --gal-focus: #EAB86B;
+  --gal-white: #FFFFFF;
+
+  /* Pastilles d'accent testables sur le banc */
+  --acc-red: #C82323;
+  --acc-blue: #1D4ED8;
+  --acc-green: #15803D;
+  --acc-ochre: #B45309;
+
+  /* Élévations calibrées (inset 1px intégré pour éviter K3) */
+  --gal-shadow-nav:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.09);
+  --gal-shadow-cmd:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13),
+    0 20px 50px rgba(0, 0, 0, 0.50);
+  --gal-shadow-stage:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(17, 22, 26, 0.10),
+    0 28px 72px rgba(4, 7, 10, 0.42);
+  --gal-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(17, 22, 26, 0.11),
+    0 4px 14px rgba(17, 22, 26, 0.06);
+  --gal-shadow-wall-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    0 12px 32px rgba(0, 0, 0, 0.34);
+  --gal-shadow-dock:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 16px 38px rgba(0, 0, 0, 0.48);
+
+  /* Rayons concentriques & mouvement */
+  --gal-r-s: 6px;
+  --gal-r-m: 12px;
+  --gal-r-l: 22px;
+  --gal-r-pill: 999px;
+  --gal-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gal-dur-fast: 140ms;
+  --gal-dur: 200ms;
+
+  /* Bridge --ui-* (composants autonomes / future Porte 6) */
+  --ui-bg: var(--gal-bg);
+  --ui-surface: var(--gal-surface);
+  --ui-text: var(--gal-ink);
+  --ui-muted: var(--gal-ink-2);
+  --ui-line: var(--gal-line);
+  --ui-accent: var(--gal-accent);
+  --ui-accent-text: var(--gal-accent-ink);
+  --ui-shadow-1: var(--gal-shadow-card);
+  --ui-shadow-2: var(--gal-shadow-cmd);
+  --ui-shadow-3: var(--gal-shadow-stage);
+  --ui-radius-s: var(--gal-r-s);
+  --ui-radius-m: var(--gal-r-m);
+  --ui-radius-l: var(--gal-r-l);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --gal-bg: #0D1418;
+  --gal-surface: #131C22;
+  --gal-mat: #1A252C;
+  --gal-ink: #F2F5F7;
+  --gal-ink-2: #B2BFC6;
+  --gal-line: rgba(255, 255, 255, 0.12);
+  --gal-line-strong: rgba(255, 255, 255, 0.22);
+  --gal-shadow-stage:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 28px 72px rgba(0, 0, 0, 0.65);
+  --gal-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    0 6px 18px rgba(0, 0, 0, 0.30);
+}
+
+:root[data-voice="editorial"] {
+  --gal-font-display: 'Fraunces', Georgia, serif;
+}
+
+:root[data-voice="engineering"] {
+  --gal-font-display: 'Space Grotesk', 'Atkinson Hyperlegible', sans-serif;
+}
+
+/* ====== SOCLE COMMUN DES 4 PAGES GALERIE ====== */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--gal-wall);
+  color: var(--gal-wall-ink);
+  font-family: var(--gal-font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button, input, a { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--gal-focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--gal-r-s);
+  background: var(--gal-accent);
+  color: var(--gal-accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { left: 12px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Grain tactile non intrusif */
+.gal-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.032;
+}
+
+/* Conteneur & grilles */
+.gal-shell {
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* Barre de navigation haute fixe façon lancement produit */
+.gal-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--gal-nav-glass);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--gal-shadow-nav);
+}
+
+.gal-topbar-inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.gal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--gal-wall-ink);
+  --logo-accent: var(--gal-accent);
+  font-family: var(--gal-font-display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+.gal-brand-sub {
+  color: var(--gal-wall-dim);
+  font-family: var(--gal-font-mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.gal-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.gal-nav a {
+  color: var(--gal-wall-muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  transition: color var(--gal-dur-fast) var(--gal-ease-out);
+}
+.gal-nav a:hover,
+.gal-nav a[aria-current="page"] {
+  color: var(--gal-wall-ink);
+}
+.gal-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--gal-brass);
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.gal-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gal-icon-btn {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: var(--gal-r-s);
+  background: var(--gal-wall-panel);
+  color: var(--gal-wall-ink);
+  box-shadow: var(--gal-shadow-wall-card);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+}
+.gal-icon-btn:hover { background: var(--gal-wall-panel-hover); }
+
+.gal-btn-nav {
+  border: 0;
+  border-radius: var(--gal-r-pill);
+  background: var(--gal-accent);
+  color: var(--gal-accent-ink);
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+}
+.gal-btn-nav:hover { background: var(--gal-accent-hover); }
+
+/* Fond atmosphérique sombre + faisceau + grille perspective masquée */
+.gal-hero-wall {
+  position: relative;
+  overflow: hidden;
+  background: var(--gal-beam), var(--gal-wall);
+  color: var(--gal-wall-ink);
+}
+
+.gal-hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--gal-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gal-grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center top;
+  mask-image: radial-gradient(ellipse 76% 72% at 50% 34%, black 22%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 34%, black 22%, transparent 78%);
+}
+
+/* Badges [N1]-[N6] et étiquettes mono */
+.gal-badge-n {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--gal-r-s);
+  font-family: var(--gal-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--gal-accent-soft);
+  color: var(--gal-accent);
+}
+:root[data-theme="dark"] .gal-badge-n {
+  background: var(--gal-brass-soft);
+  color: var(--gal-brass);
+}
+
+/* Pied de page commun */
+.gal-footer {
+  background: var(--gal-wall);
+  color: var(--gal-wall-muted);
+  border-top: 1px solid var(--gal-wall-line);
+  padding: 28px 0 84px;
+}
+.gal-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.gal-footer a {
+  color: var(--gal-wall-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.gal-footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 780px) {
+  .gal-shell { width: min(1320px, calc(100% - 28px)); }
+  .gal-topbar-inner {
+    flex-wrap: wrap;
+    padding: 10px 0 8px;
+    gap: 8px 12px;
+  }
+  .gal-brand { font-size: 16px; }
+  .gal-top-actions { margin-left: auto; gap: 8px; }
+  .gal-nav {
+    order: 3;
+    flex-basis: 100%;
+    gap: 16px;
+    padding-top: 8px;
+    border-top: 1px solid var(--gal-wall-line);
+    font-size: 14px;
+  }
+  .gal-nav a { font-size: 14px; }
+  .gal-nav .hide-sm { display: none; }
+  .gal-brand-sub { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
