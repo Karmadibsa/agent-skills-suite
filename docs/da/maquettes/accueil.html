@@ -7,7 +7,7 @@
 <link rel="icon" href="../logo/logo-c-instrument.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../tokens.css">
 <style>
-  /* ====== ÉCRAN D'OUVERTURE MOTION DESIGN STARTUP (NON BLOQUANT) ====== */
+  /* ====== ÉCRAN D'OUVERTURE MOTION DESIGN STARTUP (AMPLE, SANS BOUTON PASSER) ====== */
   .intro-curtain {
     position: fixed;
     inset: 0;
@@ -29,6 +29,7 @@
   }
 
   .intro-core {
+    position: relative;
     width: min(440px, 100%);
     display: flex;
     flex-direction: column;
@@ -94,21 +95,43 @@
     transition: transform 1150ms var(--gal-ease-drama); /* slop-ok: barre GPU séquence d'ouverture */
   }
 
-  /* ====== OUVERTURE STARTUP CENTRÉE + MIX TYPO FRAUNCES × MONO ====== */
+  /* ====== OUVERTURE STARTUP PLEIN ÉCRAN (100dvh) + VIE AMBIANTE ====== */
   .hero-startup {
-    padding: 76px 0 112px;
-    min-height: 75vh;
+    min-height: calc(100dvh - 64px);
+    padding: 44px 0 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .hero-startup .gal-shell {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    position: relative;
+  }
+
+  .hero-beam-live {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--gal-beam);
+    opacity: 0.78;
+    animation: beam-breathe 6s var(--gal-ease-in-out) infinite alternate; /* slop-ok: respiration subtile du faisceau zénithal */
+  }
+  @keyframes beam-breathe {
+    from { opacity: 0.65; }
+    to { opacity: 1; }
   }
 
   .hero-frame {
     position: relative;
-    max-width: 1040px;
+    width: 100%;
+    max-width: 1060px;
+    min-width: 0;
     margin: 0 auto;
-    padding: 36px 28px;
+    padding: 40px 28px;
     text-align: center;
   }
 
@@ -127,9 +150,9 @@
   .corner-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
   .hero-title {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-family: var(--gal-font-display);
-    font-size: clamp(2.65rem, 6vw, 5.1rem);
+    font-size: clamp(2rem, 6vw, 5.15rem);
     font-weight: 600;
     line-height: 1.06;
     letter-spacing: -0.026em;
@@ -139,29 +162,38 @@
     .hero-line-nowrap { white-space: nowrap; }
   }
 
+  /* [penser] nu en JetBrains Mono sans cartouche ni boîte jaune derrière */
   .hero-code-token {
-    display: inline-flex;
-    align-items: baseline;
+    display: inline-block;
     font-family: var(--gal-font-mono);
-    font-size: 0.88em;
+    font-size: 0.90em;
     font-weight: 700;
     letter-spacing: -0.02em;
-    padding: 0.02em 0.22em 0.06em;
-    border-radius: var(--gal-r-m);
-    background: var(--gal-brass-soft);
     color: var(--gal-brass);
-    box-shadow: var(--gal-shadow-wall-card);
     vertical-align: baseline;
   }
-  .hero-code-token .hero-br { color: var(--gal-accent); }
+  .hero-br {
+    color: var(--gal-accent);
+    font-family: var(--gal-font-mono);
+    font-weight: 700;
+  }
 
   .sec-mono-mix {
     font-family: var(--gal-font-mono);
     font-size: 0.90em;
     font-weight: 700;
     color: var(--gal-accent);
+    font-variant-numeric: tabular-nums;
   }
   :root[data-theme="dark"] .sec-mono-mix { color: var(--gal-brass); }
+
+  .sec-mono-dark {
+    font-family: var(--gal-font-mono);
+    font-size: 0.90em;
+    font-weight: 700;
+    color: var(--gal-brass);
+    font-variant-numeric: tabular-nums;
+  }
 
   .hero-line-clip {
     display: block;
@@ -185,50 +217,44 @@
     transition: transform var(--gal-dur-reveal) var(--gal-ease-drama) 90ms, opacity var(--gal-dur) var(--gal-ease-out) 90ms; /* slop-ok: cascade d'ouverture */
   }
 
-  .hero-br {
-    color: var(--gal-accent);
-    font-family: var(--gal-font-mono);
-    font-weight: 700;
-  }
-
-  .hero-em {
-    font-style: italic;
-    font-weight: 500;
-    color: var(--gal-brass);
-  }
-  :root[data-voice="engineering"] .hero-em {
-    font-style: normal;
-    font-weight: 700;
-  }
-
   .hero-sub {
-    margin: 0 auto 32px;
-    max-width: 54ch;
-    font-size: clamp(17px, 1.35vw, 19px);
+    margin: 0 auto 30px;
+    max-width: 56ch;
+    font-size: clamp(17px, 1.3vw, 19px);
     line-height: 1.55;
     color: var(--gal-wall-muted);
   }
 
   .hero-launchpad {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 28px;
+  }
+  .hero-actions-row {
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 28px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .cmd-box {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 8px 8px 8px 16px;
+    min-width: 0;
+    padding: 7px 7px 7px 16px;
     border-radius: var(--gal-r-pill);
     background: var(--gal-wall-panel);
     box-shadow: var(--gal-shadow-cmd);
     max-width: 100%;
   }
-
   .cmd-dot {
     width: 8px;
     height: 8px;
@@ -236,14 +262,15 @@
     background: var(--gal-ok);
     flex-shrink: 0;
   }
-
   .cmd-prompt {
     color: var(--gal-brass);
     font-family: var(--gal-font-mono);
     font-weight: 700;
+    flex-shrink: 0;
   }
-
   .cmd-code {
+    min-width: 0;
+    flex: 1;
     font-family: var(--gal-font-mono);
     font-size: 14px;
     color: var(--gal-wall-ink);
@@ -252,35 +279,53 @@
     text-overflow: ellipsis;
   }
 
-  .cmd-copy {
+  .cmd-copy,
+  .hero-prompt-btn {
     border: 0;
     border-radius: var(--gal-r-pill);
-    background: var(--gal-accent);
-    color: var(--gal-accent-ink);
-    padding: 10px 18px;
+    padding: 11px 18px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
+    max-width: 100%;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), transform var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .cmd-copy {
     flex-shrink: 0;
-    transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+    background: var(--gal-accent);
+    color: var(--gal-accent-ink);
   }
   .cmd-copy:hover { background: var(--gal-accent-hover); }
 
-  .hero-secondary-link {
+  .hero-prompt-btn {
+    background: var(--gal-wall-panel);
+    color: var(--gal-brass);
+    box-shadow: var(--gal-shadow-wall-card);
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    padding: 12px 18px;
-    border-radius: var(--gal-r-pill);
-    background: transparent;
-    box-shadow: var(--gal-shadow-wall-card);
-    color: var(--gal-wall-ink);
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 700;
-    transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+    white-space: normal;
+    line-height: 1.3;
+    text-align: center;
   }
-  .hero-secondary-link:hover { background: var(--gal-wall-panel-hover); }
+  .hero-prompt-btn:hover { background: var(--gal-wall-panel-hover); }
+
+  .hero-sub-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+  .hero-ghost-link {
+    color: var(--gal-wall-muted);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .hero-ghost-link:hover { color: var(--gal-wall-ink); }
 
   .hero-telemetry {
     display: flex;
@@ -295,14 +340,198 @@
   }
   .telemetry-val { color: var(--gal-wall-ink); font-weight: 700; }
 
-  /* ====== ACTE 1 : TRANSFORMATION SCROLL-DRIVEN AVANT / APRÈS ====== */
-  .stage-band {
-    background: var(--gal-wall);
-    padding: 0 0 72px;
+  .hero-scroll-cue {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-wall-dim);
+    text-decoration: none;
+    transition: color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .hero-scroll-cue:hover { color: var(--gal-wall-ink); }
+  .cue-arrow {
+    display: inline-block;
+    color: var(--gal-brass);
+    animation: cue-bob 2.2s var(--gal-ease-in-out) infinite; /* slop-ok: repère discret d'invitation au défilement */
+  }
+  @keyframes cue-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
   }
 
+  /* ====== ACTE 1 : TL;DR EN DÉFILEMENT HORIZONTAL ÉPINGLÉ ====== */
+  .tldr-band {
+    background: var(--gal-wall-2);
+    color: var(--gal-wall-ink);
+    border-top: 1px solid var(--gal-wall-line);
+    border-bottom: 1px solid var(--gal-wall-line);
+  }
+  .tldr-pin {
+    position: relative;
+  }
+  .tldr-sticky {
+    position: sticky;
+    top: 64px;
+    height: calc(100dvh - 64px);
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    overflow: clip;
+    padding: 28px 0;
+  }
+  .tldr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .tldr-title {
+    margin: 0;
+    font-family: var(--gal-font-display);
+    font-size: clamp(1.75rem, 3vw, 2.55rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--gal-wall-ink);
+  }
+  .tldr-rail-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 220px;
+  }
+  .tldr-count {
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gal-brass);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .tldr-progress-track {
+    width: 150px;
+    height: 4px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall-line);
+    overflow: hidden;
+  }
+  .tldr-progress-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--gal-brass);
+    transform-origin: left center;
+    transform: scaleX(0.25);
+  }
+
+  .tldr-viewport {
+    width: 100%;
+    overflow: clip;
+  }
+  .tldr-track {
+    display: flex;
+    gap: 22px;
+    padding: 6px max(24px, calc((100vw - 1320px) / 2)) 12px;
+    width: max-content;
+    will-change: transform;
+  }
+  .tldr-card {
+    flex: 0 0 min(440px, 78vw);
+    min-height: 310px;
+    padding: 28px;
+    border-radius: var(--gal-r-m);
+    background: var(--gal-wall-panel);
+    box-shadow: var(--gal-shadow-wall-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: transform var(--gal-dur) var(--gal-ease-out), background-color var(--gal-dur) var(--gal-ease-out);
+  }
+  .tldr-card:hover {
+    background: var(--gal-wall-panel-hover);
+    transform: translateY(-2px);
+  }
+  .tldr-card:focus-visible {
+    outline: 2px solid var(--gal-focus);
+    outline-offset: 2px;
+  }
+  .tldr-num.tldr-badge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-brass-soft);
+    color: var(--gal-brass);
+    font-family: var(--gal-font-mono);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .tldr-card h3 {
+    margin: 0 0 8px;
+    font-family: var(--gal-font-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.16;
+    color: var(--gal-wall-ink);
+  }
+  .tldr-card p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--gal-wall-muted);
+  }
+
+  .tldr-widget {
+    margin-top: auto;
+    padding: 12px 14px;
+    border-radius: var(--gal-r-s);
+    background: var(--gal-wall);
+    box-shadow: var(--gal-shadow-nav);
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-wall-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tldr-widget-ok { color: var(--gal-ok); font-weight: 700; }
+  .tldr-pill-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--gal-r-s);
+    background: var(--gal-wall-panel-hover);
+    color: var(--gal-brass);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .tldr-pin.is-carousel { height: auto !important; }
+  .tldr-pin.is-carousel .tldr-sticky { position: static; height: auto; min-height: 0; padding: 48px 0; }
+  .tldr-pin.is-carousel .tldr-track {
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 6px 14px 16px;
+    transform: none !important;
+  }
+  .tldr-pin.is-carousel .tldr-card { scroll-snap-align: start; min-height: 270px; }
+
+  /* ====== ACTE 2 : AVANT / APRÈS PLEIN CADRE ANNOTÉ ====== */
+  .stage-band {
+    background: var(--gal-wall);
+    padding: 64px 0 72px;
+  }
   .stage-card {
-    margin-top: -54px;
     position: relative;
     z-index: 10;
     background: var(--gal-bg);
@@ -311,7 +540,6 @@
     box-shadow: var(--gal-shadow-stage);
     overflow: clip;
   }
-
   .stage-section {
     padding: 42px 44px;
   }
@@ -319,60 +547,13 @@
     border-top: 1px solid var(--gal-line);
   }
 
-  /* Piste de défilement sticky ralentie pour comparer interface + code */
   .morph-track {
-    min-height: 290vh;
+    min-height: 255vh;
     position: relative;
   }
   .morph-sticky {
     position: sticky;
-    top: 78px;
-  }
-
-  .morph-left-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-width: 0;
-  }
-
-  /* Bloc de vrai code HTML/CSS synchronisé sous la scène */
-  .morph-code-box {
-    position: relative;
-    border-radius: var(--gal-r-m);
-    background: var(--gal-wall);
-    color: var(--gal-wall-ink);
-    box-shadow: var(--gal-shadow-cmd);
-    overflow: hidden;
-    font-family: var(--gal-font-mono);
-    font-size: 14px;
-    line-height: 1.5;
-    --p: 0;
-  }
-  .code-layer {
-    padding: 14px 18px;
-    margin: 0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .code-layer-slop {
-    background: var(--gal-wall);
-    color: var(--diff-del-ink);
-  }
-  .code-layer-suite {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    background: var(--gal-wall-panel);
-    color: var(--diff-add-ink);
-    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
-  }
-  .code-head-label.code-label {
-    display: block;
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    opacity: 0.85;
+    top: 76px;
   }
 
   .section-head-row {
@@ -381,9 +562,8 @@
     align-items: flex-end;
     gap: 20px;
     flex-wrap: wrap;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
-
   .section-title {
     margin: 0;
     font-family: var(--gal-font-display);
@@ -395,12 +575,11 @@
   }
   .section-sub {
     margin: 8px 0 0;
-    max-width: 56ch;
+    max-width: 58ch;
     color: var(--gal-ink-2);
     font-size: 16px;
   }
 
-  /* Pilules de phase cliquables + synchronisées au scroll */
   .phase-pills {
     display: inline-flex;
     gap: 4px;
@@ -425,54 +604,46 @@
     box-shadow: var(--gal-shadow-card);
   }
 
-  .morph-grid {
-    display: grid;
-    grid-template-columns: 1.48fr 0.72fr;
-    gap: 28px;
-    align-items: center;
-  }
-
-  /* Scène vivante contenant Couche Slop + Faisceau Laser + Couche Suite */
+  /* Scène Avant/Après pleine largeur */
   .morph-canvas {
     position: relative;
+    width: 100%;
     border-radius: var(--gal-r-m);
     box-shadow: var(--gal-shadow-card);
     overflow: hidden;
-    min-height: 410px;
+    min-height: 470px;
     background: var(--slop-bg);
     --p: 0;
   }
 
-  /* Couche A : Interface générée sans suite (slop IA illustré en vrai HTML/CSS) */
   .layer-slop {
     position: relative;
-    min-height: 410px;
-    padding: 20px 24px 24px;
+    min-height: 470px;
+    padding: 26px 32px 28px;
     background: var(--slop-glow), var(--slop-bg);
     color: var(--slop-ink);
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
   }
-
   .slop-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    gap: 10px 14px;
   }
   .slop-mark {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 16px;
   }
   .slop-square {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
     background: var(--slop-accent);
     color: var(--gal-white);
     display: grid;
@@ -491,36 +662,36 @@
 
   .slop-hero-center {
     text-align: center;
-    max-width: 440px;
-    margin: 6px auto 2px;
+    max-width: 520px;
+    margin: 6px auto 0;
   }
   .slop-pill-eyebrow.slop-tag {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: var(--gal-r-pill);
     background: var(--slop-card);
     color: var(--slop-accent-2);
     font-size: 12px;
     font-weight: 700;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .slop-h3 {
     margin: 0 0 8px;
-    font-size: 24px;
-    line-height: 1.2;
+    font-size: 28px;
+    line-height: 1.18;
     color: var(--slop-ink);
   }
   .slop-fake-sub {
-    margin: 0 0 12px;
-    font-size: 14px;
+    margin: 0 0 14px;
+    font-size: 15px;
     color: var(--slop-muted);
   }
   .slop-fake-ctas {
     display: inline-flex;
-    gap: 8px;
+    gap: 10px;
   }
   .slop-btn-prim {
-    padding: 7px 14px;
+    padding: 8px 16px;
     border-radius: var(--gal-r-s);
     background: var(--slop-accent);
     color: var(--gal-white);
@@ -528,7 +699,7 @@
     font-weight: 700;
   }
   .slop-btn-ghost {
-    padding: 7px 14px;
+    padding: 8px 16px;
     border-radius: var(--gal-r-s);
     background: var(--slop-card);
     color: var(--slop-ink);
@@ -538,61 +709,100 @@
   .slop-3cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 14px;
     margin-top: auto;
   }
   .slop-card-item {
     background: var(--slop-card);
     box-shadow: var(--slop-shadow-box);
     border-radius: var(--gal-r-s);
-    padding: 12px;
+    padding: 16px;
   }
   .slop-card-item strong {
     display: block;
-    font-size: 14px;
+    font-size: 15px;
     margin-bottom: 4px;
   }
   .slop-card-item small {
     display: block;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--slop-muted);
   }
 
-  /* Couche B : Interface calibrée avec la suite, révélée au défilement */
+  /* 4 Repères visuels directs sur les défauts (Sans suite) */
+  .flaw-pins {
+    position: relative;
+  }
+  .flaw-pin.pin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall);
+    color: var(--gal-wall-ink);
+    box-shadow: var(--gal-shadow-cmd);
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .flaw-pin-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gal-accent);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 780px) {
+    .flaw-pins {
+      position: static;
+    }
+    .flaw-pin.pin-badge {
+      position: absolute;
+      z-index: 1;
+    }
+    .pin-halo { top: 68px; left: 32px; }
+    .pin-fake { top: 204px; left: 32px; }
+    .pin-ghost { top: 214px; right: 32px; }
+    .pin-boxes { bottom: 132px; right: 32px; }
+  }
+
+  /* Couche B : Avec Suite (révélation fluide pleine largeur) */
   .layer-suite {
     position: absolute;
     inset: 0;
     z-index: 2;
-    padding: 20px 24px 24px;
+    padding: 26px 32px 28px;
     background: var(--gal-surface);
     color: var(--gal-ink);
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
     clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
   }
-
   .suite-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px 12px;
-    padding-bottom: 12px;
+    gap: 10px 14px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--gal-line);
   }
   .suite-mark {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     font-family: var(--gal-font-display);
     font-weight: 700;
-    font-size: 15px;
+    font-size: 16px;
     color: var(--gal-ink);
     white-space: nowrap;
   }
   .suite-ok-badge {
-    padding: 4px 10px;
+    padding: 4px 11px;
     border-radius: var(--gal-r-pill);
     background: var(--gal-ok-bg);
     color: var(--gal-ok);
@@ -604,57 +814,70 @@
 
   .suite-body-grid {
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 18px;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 32px;
     align-items: center;
     flex: 1;
   }
   .suite-h3 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     font-family: var(--gal-font-display);
-    font-size: 25px;
-    line-height: 1.1;
+    font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+    line-height: 1.08;
     letter-spacing: -0.02em;
   }
   .suite-desc {
-    margin: 0 0 14px;
-    font-size: 14px;
+    margin: 0 0 18px;
+    max-width: 48ch;
+    font-size: 16px;
     color: var(--gal-ink-2);
+  }
+  .suite-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
   }
   .suite-cta-line {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 10px 18px;
     border-radius: var(--gal-r-pill);
     background: var(--gal-accent);
     color: var(--gal-accent-ink);
     font-size: 14px;
     font-weight: 700;
   }
+  .suite-cta-meta.suite-label {
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gal-ok);
+  }
 
   .suite-proof-box {
     background: var(--gal-mat);
-    border-radius: var(--gal-r-s);
-    padding: 14px;
+    border-radius: var(--gal-r-m);
+    padding: 20px;
     box-shadow: var(--gal-shadow-card);
     display: grid;
-    gap: 10px;
+    gap: 14px;
   }
   .suite-bar-row {
     display: grid;
-    gap: 4px;
+    gap: 5px;
   }
   .suite-bar-label {
     display: flex;
     justify-content: space-between;
     font-family: var(--gal-font-mono);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--gal-ink);
   }
   .suite-bar-track {
-    height: 8px;
+    height: 9px;
     border-radius: var(--gal-r-pill);
     background: var(--gal-surface);
     overflow: hidden;
@@ -668,18 +891,17 @@
   .suite-bar-fill.fill-ok { background: var(--gal-ok); }
 
   .suite-foot.suite-caption {
-    padding-top: 10px;
+    padding-top: 12px;
     border-top: 1px solid var(--gal-line);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     font-family: var(--gal-font-mono);
-    font-size: 12px;
+    font-size: 13px;
     color: var(--gal-ink-2);
   }
 
-  /* Ligne laser optique de balayage entre Couche A et Couche B */
   .scan-beam {
     position: absolute;
     top: 0;
@@ -708,76 +930,21 @@
     box-shadow: var(--gal-shadow-wall-card);
   }
 
-  /* Colonne de droite synchronisée avec l'avancement du scroll */
-  .morph-steps {
-    position: relative;
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .morph-rail {
-    position: absolute;
-    left: 0;
-    top: 4px;
-    bottom: 4px;
-    width: 3px;
-    border-radius: var(--gal-r-pill);
-    background: var(--gal-line);
-    overflow: hidden;
-  }
-  .morph-rail-fill {
-    width: 100%;
-    height: 100%;
-    background: var(--gal-accent);
-    transform-origin: top center;
-    transform: scaleY(0.15);
-  }
-
-  .morph-step {
-    padding: 12px 14px;
-    border-radius: var(--gal-r-s);
-    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), opacity var(--gal-dur-fast) var(--gal-ease-out);
-    opacity: 0.62;
-  }
-  .morph-step.is-active {
-    background: var(--gal-surface);
-    box-shadow: var(--gal-shadow-card);
-    opacity: 1;
-  }
-  .morph-step-k.step-label {
-    display: block;
+  .morph-roadmap.morph-caption {
+    margin: 14px 0 0;
     font-family: var(--gal-font-mono);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--gal-accent);
-    margin-bottom: 3px;
-  }
-  .morph-step-t {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--gal-ink);
-  }
-  .morph-step-d {
-    margin: 4px 0 0;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--gal-ink-2);
   }
 
-  /* ====== ACTE 2 : BANC D'ESSAI DES COMPOSANTS ====== */
-  .bench-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
+  /* ====== ACTE 3 : BANC D'ESSAI DES COMPOSANTS (SANS PASTILLES COULEUR) ====== */
   .bench-tabs {
     display: inline-flex;
     gap: 4px;
     padding: 4px;
     border-radius: var(--gal-r-m);
     background: var(--gal-mat);
+    flex-wrap: wrap;
   }
   .bench-tab {
     border: 0;
@@ -796,31 +963,6 @@
     box-shadow: var(--gal-shadow-card);
   }
 
-  .bench-accents {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
-    border-radius: var(--gal-r-pill);
-    background: var(--gal-mat);
-  }
-  .accent-dot {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    border: 0;
-    cursor: pointer;
-    transition: transform var(--gal-dur-fast) var(--gal-ease-out);
-  }
-  .accent-dot[aria-pressed="true"] {
-    transform: scale(1.18);
-    box-shadow: 0 0 0 2px var(--gal-surface), 0 0 0 4px var(--gal-ink);
-  }
-  .acc-red { background: var(--acc-red); }
-  .acc-blue { background: var(--acc-blue); }
-  .acc-green { background: var(--acc-green); }
-  .acc-ochre { background: var(--acc-ochre); }
-
   .exhibits-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -834,7 +976,9 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    transition: transform var(--gal-dur) var(--gal-ease-out);
   }
+  .exhibit-card:hover { transform: translateY(-2px); }
   .exhibit-head {
     display: flex;
     justify-content: space-between;
@@ -860,16 +1004,25 @@
     height: 390px;
     border: 0;
     border-radius: var(--gal-r-s);
-    background: var(--gal-surface);
+    background: var(--gal-bg);
     display: block;
   }
 
-  /* ====== COMPOSANTS NATIFS DE LA SUITE INTÉGRÉS (DOGFODING) ====== */
+  /* ====== RÉVÉLATIONS AU DÉFILEMENT (GPU UNIQUEMENT) ====== */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 460ms var(--gal-ease-out), transform 460ms var(--gal-ease-drama); /* slop-ok: révélation d'entrée de bloc au défilement */
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ====== COMPOSANTS NATIFS INTÉGRÉS ====== */
   :root {
     --spot-bg: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(234, 184, 107, 0.14), transparent 72%);
   }
-
-  /* 1. Barre de progression de lecture GPU (reading-progress) */
   .reading-bar-track {
     position: absolute;
     left: 0;
@@ -887,7 +1040,6 @@
     transform: scaleX(0);
   }
 
-  /* 2. Bouton et modale Palette de Commandes (command-palette, Ctrl+K / ⌘K) */
   .cmdk-trigger {
     border: 0;
     border-radius: var(--gal-r-s);
@@ -927,7 +1079,6 @@
     overflow: hidden;
   }
   dialog.cmdk-dialog::backdrop { background: var(--gal-backdrop); }
-
   .cmdk-head {
     display: flex;
     align-items: center;
@@ -969,9 +1120,7 @@
     font-weight: 700;
   }
   .cmdk-row:hover,
-  .cmdk-row:focus-visible {
-    background: var(--gal-wall-panel-hover);
-  }
+  .cmdk-row:focus-visible { background: var(--gal-wall-panel-hover); }
   .cmdk-row small {
     font-family: var(--gal-font-mono);
     font-size: 12px;
@@ -979,7 +1128,6 @@
     font-weight: 700;
   }
 
-  /* 3. Effet projecteur directionnel (spotlight-card) sur les 4 pôles */
   .pole-col {
     position: relative;
     overflow: hidden;
@@ -1016,11 +1164,11 @@
     text-decoration: none;
     font-weight: 700;
     font-size: 15px;
-    transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), transform var(--gal-dur-fast) var(--gal-ease-out);
   }
   .stage-cta-btn:hover { background: var(--gal-accent-hover); }
 
-  /* ====== ACTE 3 & 4 : PÔLES DE SKILLS + ONE-SHOT ====== */
+  /* ====== ACTE 4 & 5 : PÔLES DE SKILLS + ONE-SHOT ====== */
   .dark-act {
     background: var(--gal-wall-2);
     color: var(--gal-wall-ink);
@@ -1134,6 +1282,22 @@
     overflow-wrap: anywhere;
   }
 
+  .hero-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-radius: var(--gal-r-pill);
+    background: transparent;
+    box-shadow: var(--gal-shadow-wall-card);
+    color: var(--gal-wall-ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .hero-secondary-link:hover { background: var(--gal-wall-panel-hover); }
+
   .cmdk-close-btn {
     border: 0;
     border-radius: var(--gal-r-pill);
@@ -1160,40 +1324,54 @@
   }
 
   @media (max-width: 980px) {
-    .hero-startup { min-height: auto; padding: 52px 0 82px; }
+    .hero-startup { min-height: auto; padding: 44px 0 42px; }
     .hero-frame { padding: 26px 14px; }
+    .stage-band { padding: 42px 0 56px; }
     .stage-section { padding: 28px 20px; }
     .morph-track { min-height: auto; }
     .morph-sticky { position: static; }
-    .morph-grid, .exhibits-grid, .oneshot-grid { grid-template-columns: 1fr; }
+    .exhibits-grid, .oneshot-grid { grid-template-columns: 1fr; }
     .poles-grid { grid-template-columns: 1fr 1fr; }
     .pole-col { border-bottom: 1px solid var(--gal-wall-line); }
     .pole-col:nth-child(even) { border-right: 0; }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 779px) {
+    .flaw-pins {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
     .slop-3cards, .suite-body-grid { grid-template-columns: 1fr; }
-    .morph-canvas, .layer-slop { min-height: 520px; }
+    .morph-canvas, .layer-slop { min-height: 560px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-startup { min-height: calc(100dvh - 108px); padding: 28px 0 24px; }
+    .hero-frame { padding: 20px 10px; }
     .poles-grid { grid-template-columns: 1fr; }
     .pole-col { border-right: 0; }
     .cmd-box {
       width: 100%;
       border-radius: var(--gal-r-m);
-      padding: 10px 12px;
-      justify-content: space-between;
+      padding: 8px 10px;
+      gap: 8px;
     }
     .cmd-code { font-size: 14px; }
-    .morph-canvas, .layer-slop { min-height: 560px; }
-    .suite-h3 { font-size: 21px; }
+    .hero-prompt-btn { width: 100%; border-radius: var(--gal-r-m); }
     .exhibit-frame { height: 360px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .intro-curtain { display: none !important; }
+    .hero-beam-live, .cue-arrow { animation: none !important; }
     .reading-bar-track, .pole-col::before { display: none !important; }
     .morph-track { min-height: auto; }
     .morph-sticky { position: static; }
     .scan-beam { display: none; }
+    .tldr-track { transform: none !important; }
+    [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 </style>
 </head>
@@ -1201,13 +1379,13 @@
   <!-- SÉQUENCE D'OUVERTURE MOTION DESIGN STARTUP (ample, sans bouton Passer visible, Échap/clic actif) -->
   <div class="intro-curtain is-done" id="intro-curtain" role="dialog" aria-label="Introduction animée" aria-modal="true">
     <div class="gal-hero-grid" aria-hidden="true"></div>
-    <div class="intro-core" style="position:relative">
+    <div class="intro-core">
       <svg class="intro-logo-svg" viewBox="0 0 32 32" width="84" height="84" aria-hidden="true">
         <path class="logo-corner" d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
         <line class="logo-needle" x1="10" y1="22" x2="22" y2="10" stroke="var(--gal-accent)" stroke-width="3" stroke-linecap="square"/>
         <circle class="logo-dot" cx="22" cy="10" r="2.4" fill="var(--gal-brass)"/>
       </svg>
-      <div class="gal-brand intro-wordmark" aria-hidden="true" style="font-size:24px">agent-skills<span class="gal-brand-sub">/suite</span></div>
+      <div class="gal-brand intro-wordmark" aria-hidden="true">agent-skills<span class="gal-brand-sub">/suite</span></div>
       <p class="intro-status">CALIBRAGE ATELIER · <strong id="intro-counter">00</strong> SKILLS · <strong id="intro-demos">00</strong> DÉMOS · <strong id="intro-fort">0</strong> FORT</p>
       <div class="intro-bar-track" aria-hidden="true">
         <div class="intro-bar-fill" id="intro-bar-fill"></div>
@@ -1258,8 +1436,9 @@
   </header>
 
   <main id="contenu">
-    <!-- OUVERTURE CENTRÉE STARTUP -->
+    <!-- OUVERTURE STARTUP PLEIN ÉCRAN (100dvh) + 2 ACTIONS IMMÉDIATES -->
     <section class="gal-hero-wall hero-startup" aria-labelledby="hero-h1">
+      <div class="hero-beam-live" aria-hidden="true"></div>
       <div class="gal-hero-grid" aria-hidden="true"></div>
       <div class="gal-shell">
         <div class="hero-frame">
@@ -1275,19 +1454,27 @@
           <p class="hero-sub">Vingt-quatre skills sourcés, 73 composants testés au clavier et des contrôles exécutés localement — zéro dépendance.</p>
 
           <div class="hero-launchpad">
-            <div class="cmd-box">
-              <span class="cmd-dot" aria-hidden="true"></span>
-              <span class="cmd-prompt" aria-hidden="true">$</span>
-              <code class="cmd-code">npx skills add Karmadibsa/agent-skills-suite</code>
-              <button type="button" class="cmd-copy" data-copy="npx skills add Karmadibsa/agent-skills-suite">Copier</button>
+            <div class="hero-actions-row">
+              <div class="cmd-box">
+                <span class="cmd-dot" aria-hidden="true"></span>
+                <span class="cmd-prompt" aria-hidden="true">$</span>
+                <code class="cmd-code">npx skills add Karmadibsa/agent-skills-suite</code>
+                <button type="button" class="cmd-copy mag-cta" data-copy="npx skills add Karmadibsa/agent-skills-suite">Copier</button>
+              </div>
+              <button type="button" class="hero-prompt-btn mag-cta" data-copy-target="prompt-oneshot">
+                <span>Copier le prompt auto (laisser l'IA faire)</span>
+              </button>
             </div>
-            <a href="composants.html" class="hero-secondary-link">Explorer les 73 composants →</a>
+            <div class="hero-sub-links">
+              <a href="#demarrer" class="hero-ghost-link">Voir le prompt complet ↓</a>
+              <a href="composants.html" class="hero-ghost-link">Explorer les 73 composants →</a>
+            </div>
           </div>
 
           <div class="hero-telemetry">
-            <span><strong class="telemetry-val">24</strong> skills modulaires</span>
+            <span><strong class="telemetry-val" data-ticker="24" data-ticker-immediate="1">24</strong> skills modulaires</span>
             <span>·</span>
-            <span><strong class="telemetry-val">73</strong> démos prêtes</span>
+            <span><strong class="telemetry-val" data-ticker="73" data-ticker-immediate="1">73</strong> démos prêtes</span>
             <span>·</span>
             <span><strong class="telemetry-val">0</strong> fort code_check</span>
             <span>·</span>
@@ -1295,170 +1482,207 @@
           </div>
         </div>
       </div>
+
+      <a href="#comment-ca-marche" class="hero-scroll-cue">
+        <span class="cue-arrow" aria-hidden="true">↓</span>
+        <span>Comment ça marche</span>
+      </a>
     </section>
 
-    <!-- PLATEAU D'EXPOSITION SURÉLEVÉ : TRANSFORMATION SCROLL-DRIVEN + BANC LIVE -->
-    <section class="stage-band" aria-label="Transformation au défilement et banc d'essai">
+    <!-- ACTE 1 : TL;DR EN DÉFILEMENT HORIZONTAL ÉPINGLÉ (pinned-horizontal-scroll) -->
+    <section class="tldr-band" id="comment-ca-marche" aria-labelledby="tldr-title">
+      <div class="tldr-pin" data-pinned>
+        <div class="tldr-sticky">
+          <div class="gal-shell tldr-head">
+            <h2 class="tldr-title" id="tldr-title">En 4 secondes : <span class="sec-mono-dark">[comment]</span> ça fonctionne.</h2>
+            <div class="tldr-rail-box">
+              <span class="tldr-count" id="tldr-step-readout">01 / 04</span>
+              <div class="tldr-progress-track" aria-hidden="true">
+                <div class="tldr-progress-fill" id="tldr-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tldr-viewport">
+            <div class="tldr-track" id="tldr-track">
+              <article class="tldr-card" tabindex="0">
+                <span class="tldr-num tldr-badge">01 · DÉCLENCHEUR</span>
+                <div>
+                  <h3>Vous parlez normalement.</h3>
+                  <p>Écrivez votre demande dans Claude Code, Cursor, Codex ou Gemini CLI. Aucune syntaxe secrète à apprendre.</p>
+                </div>
+                <div class="tldr-widget">
+                  <span>&gt; "Refais cette page produit proprement"</span>
+                </div>
+              </article>
+
+              <article class="tldr-card" tabindex="0">
+                <span class="tldr-num tldr-badge">02 · CONTEXTE</span>
+                <div>
+                  <h3>L'IA ouvre le bon skill.</h3>
+                  <p>Parmi 24 disciplines sourcées, seule la fiche utile se charge à la demande : zéro bruit dans la fenêtre de contexte.</p>
+                </div>
+                <div class="tldr-widget">
+                  <span class="tldr-pill-tag">ux-art-direction</span>
+                  <span class="tldr-pill-tag">ux-ui-design</span>
+                  <span class="tldr-pill-tag">clean-code</span>
+                </div>
+              </article>
+
+              <article class="tldr-card" tabindex="0">
+                <span class="tldr-num tldr-badge">03 · CONTRÔLE</span>
+                <div>
+                  <h3>Elle audite avant de livrer.</h3>
+                  <p>Scripts locaux et captures desktop/mobile : contrastes WCAG AA, clichés IA et défauts clavier sont corrigés avant votre retour.</p>
+                </div>
+                <div class="tldr-widget">
+                  <span class="tldr-widget-ok">code_check 0 fort ✓</span>
+                  <span class="tldr-widget-ok">1440 / 375 px ✓</span>
+                </div>
+              </article>
+
+              <article class="tldr-card" tabindex="0">
+                <span class="tldr-num tldr-badge">04 · LIVRAISON</span>
+                <div>
+                  <h3>Code net, 73 composants prêts.</h3>
+                  <p>HTML, CSS et JavaScript autonomes, zéro dépendance npm, testés au clavier et faciles à reprendre dans votre dépôt.</p>
+                </div>
+                <div class="tldr-widget">
+                  <span>73 composants autonomes</span>
+                  <span class="tldr-pill-tag">MIT · 0 dépendance</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATEAU D'EXPOSITION : AVANT / APRÈS PLEIN CADRE ANNOTÉ + BANC COMPOSANTS -->
+    <section class="stage-band" aria-label="Comparatif visuel et banc d'essai">
       <div class="gal-shell">
         <div class="stage-card">
-          <!-- ACTE 1 : TRANSFORMATION VIVANTE PILOTÉE PAR LE SCROLL -->
+          <!-- ACTE 2 : AVANT / APRÈS PLEIN CADRE (SANS BOÎTE DE CODE NI COLONNE EXPLICATIVE) -->
           <div class="stage-section morph-track" id="morph-track">
             <div class="morph-sticky">
               <div class="section-head-row">
-                <div>
-                  <h2 class="section-title">Défilez : <span class="sec-mono-mix">[code]</span> &amp; interface corrigés en direct.</h2>
-                  <p class="section-sub">Comparez tranquillement l'interface ET son code source : le passage au défilement ralentit volontairement sur chaque état.</p>
-                </div>
-                <div class="phase-pills" role="group" aria-label="Étapes de transformation">
+                <h2 class="section-title">Même prompt. <span class="sec-mono-mix">[Deux]</span> résultats.</h2>
+                <div class="phase-pills" role="group" aria-label="Étapes de comparaison">
                   <button type="button" class="phase-btn" data-phase="0" aria-pressed="true">01 · Sans suite</button>
                   <button type="button" class="phase-btn" data-phase="0.52" aria-pressed="false">02 · Comparer 50/50</button>
                   <button type="button" class="phase-btn" data-phase="1" aria-pressed="false">03 · Avec suite</button>
                 </div>
               </div>
 
-              <div class="morph-grid">
-                <div class="morph-left-stack">
-                <div class="morph-canvas" id="morph-canvas">
-                  <!-- COUCHE A : SLOP IA RÉALISTE -->
-                  <div class="layer-slop" aria-label="Exemple d'interface générée sans cadre">
-                    <div class="slop-top">
-                      <span class="slop-mark"><span class="slop-square">L</span>Lumia AI</span>
-                      <span class="slop-flag slop-badge">6 FORTS : S2 · S4 · S13 · S15 · S17 · S28</span>
-                    </div>
+              <div class="morph-canvas" id="morph-canvas">
+                <!-- COUCHE A : SLOP IA ANNOTÉ DIRECTEMENT -->
+                <div class="layer-slop" aria-label="Résultat générique sans la suite, annoté">
+                  <div class="slop-top">
+                    <span class="slop-mark"><span class="slop-square">L</span>Lumia AI</span>
+                    <span class="slop-flag slop-badge">SANS SUITE · 6 DÉFAUTS DÉTECTÉS</span>
+                  </div>
 
-                    <div class="slop-hero-center">
-                      <span class="slop-pill-eyebrow slop-tag">NOUVEAU · PROPULSÉ PAR IA</span>
-                      <h3 class="slop-h3">Boostez votre workflow dès aujourd'hui</h3>
-                      <p class="slop-fake-sub">+10 000 équipes conquises · 99,9 % de satisfaction garantie sans source.</p>
-                      <div class="slop-fake-ctas">
-                        <span class="slop-btn-prim">Commencer</span>
-                        <span class="slop-btn-ghost">En savoir plus</span>
-                      </div>
-                    </div>
-
-                    <div class="slop-3cards">
-                      <div class="slop-card-item">
-                        <strong>Rapide &amp; Simple</strong>
-                        <small>Une interface magique pour tout faire.</small>
-                      </div>
-                      <div class="slop-card-item">
-                        <strong>Tout-en-un</strong>
-                        <small>Zéro effort requis, résultat garanti.</small>
-                      </div>
-                      <div class="slop-card-item">
-                        <strong>Moderne</strong>
-                        <small>Design futuriste prêt à l'emploi.</small>
-                      </div>
+                  <div class="slop-hero-center">
+                    <span class="slop-pill-eyebrow slop-tag">NOUVEAU · PROPULSÉ PAR IA</span>
+                    <h3 class="slop-h3">Boostez votre workflow dès aujourd'hui</h3>
+                    <p class="slop-fake-sub">+10 000 équipes conquises · 99,9 % de satisfaction garantie sans source.</p>
+                    <div class="slop-fake-ctas">
+                      <span class="slop-btn-prim">Commencer</span>
+                      <span class="slop-btn-ghost">En savoir plus</span>
                     </div>
                   </div>
 
-                  <!-- COUCHE B : RENDU CALIBRÉ RÉVÉLÉ PAR LE SCROLL -->
-                  <div class="layer-suite" id="layer-suite" aria-label="Résultat après passage des skills">
-                    <div class="suite-top">
-                      <span class="suite-mark">
-                        <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
-                          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-                          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--gal-accent)" stroke-width="3.2" stroke-linecap="square"/>
-                        </svg>
-                        <span>Suivi atelier vérifié</span>
-                      </span>
-                      <span class="suite-ok-badge">0 FORT · CODE_CHECK EXÉCUTÉ</span>
+                  <div class="slop-3cards">
+                    <div class="slop-card-item">
+                      <strong>Rapide &amp; Simple</strong>
+                      <small>Une interface magique pour tout faire.</small>
                     </div>
+                    <div class="slop-card-item">
+                      <strong>Tout-en-un</strong>
+                      <small>Zéro effort requis, résultat garanti.</small>
+                    </div>
+                    <div class="slop-card-item">
+                      <strong>Moderne</strong>
+                      <small>Design futuriste prêt à l'emploi.</small>
+                    </div>
+                  </div>
 
-                    <div class="suite-body-grid">
-                      <div>
-                        <h3 class="suite-h3">Cadré, lisible et prouvé sur preuves réelles.</h3>
-                        <p class="suite-desc">Aucune promesse inventée : vraie hiérarchie asymétrique, contrastes mesurés WCAG AA et composant chiffré interactif.</p>
+                  <div class="flaw-pins" aria-label="Défauts pointés sur l'interface sans suite">
+                    <span class="flaw-pin pin-badge pin-halo"><span class="flaw-pin-dot" aria-hidden="true"></span>Halo violet + pilule cliché</span>
+                    <span class="flaw-pin pin-badge pin-fake"><span class="flaw-pin-dot" aria-hidden="true"></span>Chiffre inventé (+10 000)</span>
+                    <span class="flaw-pin pin-badge pin-ghost"><span class="flaw-pin-dot" aria-hidden="true"></span>Contraste faible &amp; faux bouton</span>
+                    <span class="flaw-pin pin-badge pin-boxes"><span class="flaw-pin-dot" aria-hidden="true"></span>3 boîtes vides génériques</span>
+                  </div>
+                </div>
+
+                <!-- COUCHE B : RÉSULTAT CALIBRÉ AVEC LA SUITE -->
+                <div class="layer-suite" id="layer-suite" aria-label="Résultat calibré avec Agent Skills Suite">
+                  <div class="suite-top">
+                    <span class="suite-mark">
+                      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+                        <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+                        <line x1="10" y1="22" x2="22" y2="10" stroke="var(--gal-accent)" stroke-width="3.2" stroke-linecap="square"/>
+                      </svg>
+                      <span>Suivi atelier vérifié</span>
+                    </span>
+                    <span class="suite-ok-badge">AVEC SUITE · 0 FORT CODE_CHECK</span>
+                  </div>
+
+                  <div class="suite-body-grid">
+                    <div>
+                      <h3 class="suite-h3">Cadré, lisible et prouvé sur mesures réelles.</h3>
+                      <p class="suite-desc">Hiérarchie asymétrique nette, zéro chiffre inventé, contrastes mesurés WCAG AA et composant interactif utilisable uniquement au clavier.</p>
+                      <div class="suite-cta-row">
                         <span class="suite-cta-line">Tester au clavier (Tab) →</span>
-                      </div>
-
-                      <div class="suite-proof-box">
-                        <div class="suite-bar-row">
-                          <span class="suite-bar-label"><span>Démos autonomes prêtes</span><span>73 / 73</span></span>
-                          <div class="suite-bar-track"><div class="suite-bar-fill fill-ok" style="width:100%"></div></div>
-                        </div>
-                        <div class="suite-bar-row">
-                          <span class="suite-bar-label"><span>Contrastes mesurés WCAG AA</span><span>100 %</span></span>
-                          <div class="suite-bar-track"><div class="suite-bar-fill fill-ok" style="width:100%"></div></div>
-                        </div>
-                        <div class="suite-bar-row">
-                          <span class="suite-bar-label"><span>Signatures slop S1–S29 restantes</span><span>0</span></span>
-                          <div class="suite-bar-track"><div class="suite-bar-fill" style="width:4%"></div></div>
-                        </div>
+                        <span class="suite-cta-meta suite-label">Contraste mesuré 7,4 : 1 ✓</span>
                       </div>
                     </div>
 
-                    <div class="suite-foot suite-caption">
-                      <span>[N1] WCAG 2.2 AA</span>
-                      <span>[N3] Captures 1440 / 375 px</span>
-                      <span>[Exécuté] 0 dépendance</span>
+                    <div class="suite-proof-box">
+                      <div class="suite-bar-row">
+                        <span class="suite-bar-label"><span>Démos autonomes vérifiées</span><span>73 / 73</span></span>
+                        <div class="suite-bar-track"><div class="suite-bar-fill fill-ok" style="width:100%"></div></div>
+                      </div>
+                      <div class="suite-bar-row">
+                        <span class="suite-bar-label"><span>Contrastes mesurés WCAG AA</span><span>100 %</span></span>
+                        <div class="suite-bar-track"><div class="suite-bar-fill fill-ok" style="width:100%"></div></div>
+                      </div>
+                      <div class="suite-bar-row">
+                        <span class="suite-bar-label"><span>Signatures slop S1–S29 restantes</span><span>0</span></span>
+                        <div class="suite-bar-track"><div class="suite-bar-fill" style="width:4%"></div></div>
+                      </div>
                     </div>
                   </div>
 
-                  <!-- FAISCEAU LASER OPTIQUE DE BALAYAGE -->
-                  <div class="scan-beam" id="scan-beam" aria-hidden="true">
-                    <span class="scan-tag" id="scan-tag">AUDIT 0 %</span>
+                  <div class="suite-foot suite-caption">
+                    <span>[N1] WCAG 2.2 AA</span>
+                    <span>[N3] Captures 1440 / 375 px</span>
+                    <span>[Exécuté] 0 dépendance npm</span>
                   </div>
                 </div>
 
-                <!-- VRAI CODE HTML/CSS SYNCHRONISÉ SOUS L'INTERFACE -->
-                <div class="morph-code-box" id="morph-code-box" aria-label="Comparatif du code source avant et après">
-                  <pre class="code-layer code-layer-slop"><span class="code-head-label code-label">SANS SUITE · 6 forts (div onclick, halo violet, verre flou, faux chiffres)</span>&lt;div class="halo-card" onclick="go()"&gt;
-  &lt;span class="pill-ia"&gt;+10 000 équipes · 99,9 % garanti&lt;/span&gt;
-&lt;/div&gt;</pre>
-                  <pre class="code-layer code-layer-suite"><span class="code-head-label code-label">AVEC SUITE · 0 fort (bouton natif, jetons --ui-*, WCAG AA &amp; reduced-motion)</span>&lt;button type="button" class="cta-proof" data-tokens="ui"&gt;
-  &lt;span&gt;73 / 73 démos prêtes · WCAG 2.2 AA [Exécuté]&lt;/span&gt;
-&lt;/button&gt;</pre>
-                </div>
-                </div>
-
-                <!-- COLONNE DROITE SYNCHRONISÉE -->
-                <div class="morph-steps">
-                  <div class="morph-rail" aria-hidden="true">
-                    <div class="morph-rail-fill" id="morph-rail-fill"></div>
-                  </div>
-
-                  <div class="morph-step is-active" data-step="0">
-                    <span class="morph-step-k step-label">01 · SANS SUITE</span>
-                    <p class="morph-step-t">Gabarit IA générique</p>
-                    <p class="morph-step-d">Halo violet, faux compteurs (+10 000), logo dans un carré arrondi et 3 boîtes vides.</p>
-                  </div>
-
-                  <div class="morph-step" data-step="1">
-                    <span class="morph-step-k step-label">02 · SCAN &amp; CONTRÔLES</span>
-                    <p class="morph-step-t">Détection S1–S29 en direct</p>
-                    <p class="morph-step-d">code_check.mjs et slop_check.mjs isolent les signatures IA avant toute livraison.</p>
-                  </div>
-
-                  <div class="morph-step" data-step="2">
-                    <span class="morph-step-k step-label">03 · AVEC AGENT SKILLS SUITE</span>
-                    <p class="morph-step-t">Interface singulière et vérifiée</p>
-                    <p class="morph-step-d">Objet tangible au premier regard, vraie typographie d'affichage et statut Exécuté.</p>
-                  </div>
+                <!-- FAISCEAU LASER OPTIQUE -->
+                <div class="scan-beam" id="scan-beam" aria-hidden="true">
+                  <span class="scan-tag" id="scan-tag">AUDIT 0 %</span>
                 </div>
               </div>
+
+              <p class="morph-roadmap morph-caption">Bientôt : une page dédiée Avant / Après comparant de vrais écrans produits sur mêmes prompts.</p>
             </div>
           </div>
 
-          <!-- ACTE 2 : BANC D'ESSAI DES COMPOSANTS HORS DU COMMUN EN DIRECT -->
-          <div class="stage-section" id="banc-composants">
+          <!-- ACTE 3 : BANC D'ESSAI DES COMPOSANTS (SANS PASTILLES COULEUR, AU THÈME DU SITE) -->
+          <div class="stage-section" id="banc-composants" data-reveal>
             <div class="section-head-row">
               <div>
-                <h2 class="section-title">Des composants qui sortent de l'ordinaire. Responsifs.</h2>
-                <p class="section-sub">Oubliez les cartes classiques : testez en direct des flux Sankey, treemaps interactifs, cascades et diffs au clavier comme au doigt.</p>
+                <h2 class="section-title"><span class="sec-mono-mix" data-ticker="73">73</span> composants vivants, au thème du site.</h2>
+                <p class="section-sub">Manipulez directement des composants hors du commun : cascades, treemaps, simulateurs et comparateurs responsifs au clavier comme au doigt.</p>
               </div>
-              <div class="bench-controls">
-                <div class="bench-tabs" role="group" aria-label="Familles de composants">
-                  <button type="button" class="bench-tab" data-cat="singuliers" aria-pressed="true">Hors du commun</button>
-                  <button type="button" class="bench-tab" data-cat="decision" aria-pressed="false">Décision &amp; Écarts</button>
-                  <button type="button" class="bench-tab" data-cat="code" aria-pressed="false">Code &amp; Temps</button>
-                </div>
-                <div class="bench-accents" role="group" aria-label="Couleur d'accent des démos">
-                  <button type="button" class="accent-dot acc-red" data-acc="#C82323" aria-label="Accent rouge signal" aria-pressed="true"></button>
-                  <button type="button" class="accent-dot acc-blue" data-acc="#1D4ED8" aria-label="Accent bleu cobalt" aria-pressed="false"></button>
-                  <button type="button" class="accent-dot acc-green" data-acc="#15803D" aria-label="Accent vert sapin" aria-pressed="false"></button>
-                  <button type="button" class="accent-dot acc-ochre" data-acc="#B45309" aria-label="Accent ocre laiton" aria-pressed="false"></button>
-                </div>
+              <div class="bench-tabs" role="group" aria-label="Familles de composants">
+                <button type="button" class="bench-tab" data-cat="singuliers" aria-pressed="true">Hors du commun</button>
+                <button type="button" class="bench-tab" data-cat="decision" aria-pressed="false">Décision &amp; Écarts</button>
+                <button type="button" class="bench-tab" data-cat="code" aria-pressed="false">Code &amp; Temps</button>
+                <button type="button" class="bench-tab" data-cat="motion" aria-pressed="false">Interactions</button>
               </div>
             </div>
 
@@ -1466,33 +1690,33 @@
               <article class="exhibit-card">
                 <div class="exhibit-head">
                   <h3 id="ex-title-a">Cascade d’écarts (Waterfall)</h3>
-                  <span class="exhibit-slug exhibit-tag" id="ex-slug-a">N° 17 · WATERFALL-CHART</span>
+                  <span class="exhibit-slug exhibit-tag" id="ex-slug-a">N° 41 · WATERFALL-CHART</span>
                 </div>
-                <iframe id="ex-frame-a" class="exhibit-frame" title="Démo composant 1" src="../../../website/composants/waterfall-chart/demo.html?theme=light&accent=%23C82323"></iframe>
+                <iframe id="ex-frame-a" class="exhibit-frame" title="Démo composant 1" src="../../../website/composants/waterfall-chart/demo.html?theme=light"></iframe>
               </article>
 
               <article class="exhibit-card">
                 <div class="exhibit-head">
                   <h3 id="ex-title-b">Carte hiérarchique cliquable</h3>
-                  <span class="exhibit-slug exhibit-tag" id="ex-slug-b">N° 48 · TREEMAP-DRILL</span>
+                  <span class="exhibit-slug exhibit-tag" id="ex-slug-b">N° 69 · TREEMAP-DRILL</span>
                 </div>
-                <iframe id="ex-frame-b" class="exhibit-frame" title="Démo composant 2" src="../../../website/composants/treemap-drill/demo.html?theme=light&accent=%23C82323"></iframe>
+                <iframe id="ex-frame-b" class="exhibit-frame" title="Démo composant 2" src="../../../website/composants/treemap-drill/demo.html?theme=light"></iframe>
               </article>
             </div>
 
             <div class="stage-cta-row">
               <span class="section-sub" style="margin:0">Chaque composant se copie sans dépendance externe et passe WCAG 2.2 AA.</span>
-              <a href="composants.html" class="stage-cta-btn">Parcourir les 73 composants →</a>
+              <a href="composants.html" class="stage-cta-btn mag-cta">Parcourir les 73 composants →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACTE 3 : 24 SKILLS EN 4 PÔLES (DIVULGATION PROGRESSIVE) -->
-    <section class="dark-act" aria-labelledby="skills-title">
+    <!-- ACTE 4 : 24 SKILLS EN 4 PÔLES (SPOTLIGHT + RÉVÉLATION) -->
+    <section class="dark-act" aria-labelledby="skills-title" data-reveal>
       <div class="gal-shell">
-        <h2 class="dark-act-title" id="skills-title">Vingt-quatre skills chargés à la demande.</h2>
+        <h2 class="dark-act-title" id="skills-title"><span class="sec-mono-dark" data-ticker="24">24</span> skills chargés à la demande.</h2>
         <p class="dark-act-lead">Votre assistant ne garde que quelques lignes en mémoire permanente. Il ouvre la bonne fiche uniquement quand la tâche l'exige.</p>
 
         <div class="poles-grid">
@@ -1567,19 +1791,19 @@
       </div>
     </section>
 
-    <!-- ACTE 4 : DÉMARRER EN UN MESSAGE -->
-    <section class="oneshot-act" id="demarrer" aria-labelledby="oneshot-title">
+    <!-- ACTE 5 : DÉMARRER EN UN MESSAGE -->
+    <section class="oneshot-act" id="demarrer" aria-labelledby="oneshot-title" data-reveal>
       <div class="gal-shell oneshot-grid">
         <div>
           <h2 class="dark-act-title" id="oneshot-title">Un seul message pour démarrer.</h2>
           <p class="dark-act-lead">Collez cette instruction dans Claude Code, Cursor, Codex ou Gemini CLI : il installe la suite, crée <code>.agents/profile.md</code> et audite votre dépôt sans rien modifier sans accord.</p>
-          <a href="connaissances.html" class="hero-secondary-link">Lire les 13 fiches de connaissances →</a>
+          <a href="connaissances.html" class="hero-secondary-link">Lire le manuel vivant des connaissances →</a>
         </div>
 
         <div class="oneshot-terminal">
           <div class="oneshot-bar">
             <span>prompt-demarrage.txt</span>
-            <button type="button" class="cmd-copy" data-copy-target="prompt-oneshot">Copier le message</button>
+            <button type="button" class="cmd-copy mag-cta" data-copy-target="prompt-oneshot">Copier le message</button>
           </div>
           <pre class="oneshot-pre" id="prompt-oneshot">Installe la suite Agent Skills dans ce projet, puis démarre :
 1. Lance : npx skills add Karmadibsa/agent-skills-suite
@@ -1605,12 +1829,12 @@
     </div>
   </footer>
 
-  <!-- Palette de commandes intégrée (composant #21 command-palette adapté au site) -->
+  <!-- Palette de commandes intégrée (composant #29 command-palette adapté au site) -->
   <dialog class="cmdk-dialog" id="cmdk-dialog" closedby="any" aria-label="Palette de commandes">
     <div class="cmdk-head">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <label for="cmdk-input" class="visually-hidden">Rechercher une page, une section ou un composant</label>
-      <input id="cmdk-input" class="cmdk-input" type="search" placeholder="Aller vers : Waterfall, Treemap, Avant/Après, 24 skills…" autocomplete="off">
+      <input id="cmdk-input" class="cmdk-input" type="search" placeholder="Aller vers : Comment ça marche, Waterfall, Avant/Après, 73 composants…" autocomplete="off">
       <button type="button" class="cmdk-close-btn" id="cmdk-close">Échap</button>
     </div>
     <div class="cmdk-list" id="cmdk-list"></div>
@@ -1621,8 +1845,9 @@
   const root = document.documentElement;
   const sp = new URLSearchParams(location.search);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* ====== 1. SÉQUENCE D'OUVERTURE STARTUP AMPLE (1 fois / session, Échap/clic) ====== */
+  /* ====== 1. SÉQUENCE D'OUVERTURE STARTUP AMPLE (sans bouton Passer, Échap/clic) ====== */
   const curtain = document.getElementById('intro-curtain');
   const introCounter = document.getElementById('intro-counter');
   const introDemos = document.getElementById('intro-demos');
@@ -1637,13 +1862,17 @@
     curtain.classList.add('is-leaving');
     document.body.classList.remove('is-intro-active');
     try { sessionStorage.setItem('gal-intro-seen', '1'); } catch (_) {}
-    setTimeout(() => curtain.classList.add('is-done'), 560);
+    setTimeout(() => {
+      curtain.classList.add('is-done');
+      triggerImmediateTickers();
+    }, 560);
   }
 
   function playIntro() {
     if (reducedMotion || sp.get('nointro') === '1') {
       curtain.classList.add('is-done');
       document.body.classList.remove('is-intro-active');
+      triggerImmediateTickers();
       return;
     }
     introReady.textContent = '';
@@ -1666,40 +1895,130 @@
     introTimer = setTimeout(finishIntro, 1880);
   }
 
-  const seen = (() => { try { return sessionStorage.getItem('gal-intro-seen') === '1'; } catch (_) { return false; } })();
-  if (sp.get('intro') === '1' || (!seen && sp.get('nointro') !== '1')) {
-    playIntro();
-  }
-
   curtain.addEventListener('click', finishIntro);
   document.getElementById('replay-intro').addEventListener('click', playIntro);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !curtain.classList.contains('is-done')) finishIntro();
   });
 
-  /* ====== 2. TRANSFORMATION SCROLL-DRIVEN RALENTIE (PALIERS DE LECTURE) ====== */
+  /* ====== 2. COMPTEURS ANIMÉS (number-ticker #11) ====== */
+  const tickers = [...document.querySelectorAll('[data-ticker]')];
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  function animateTicker(el) {
+    if (el.dataset.tickerDone === '1') return;
+    el.dataset.tickerDone = '1';
+    const target = Number(el.dataset.ticker) || 0;
+    if (reducedMotion || sp.get('noticker') === '1') {
+      el.textContent = String(target);
+      return;
+    }
+    const start = performance.now();
+    const duration = 900;
+    function tick(now) {
+      const k = Math.min(1, (now - start) / duration);
+      el.textContent = String(Math.round(target * easeOutCubic(k)));
+      if (k < 1) requestAnimationFrame(tick);
+      else el.textContent = String(target);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  let immediateDone = false;
+  function triggerImmediateTickers() {
+    if (immediateDone) return;
+    immediateDone = true;
+    tickers.filter((el) => el.dataset.tickerImmediate === '1').forEach(animateTicker);
+  }
+
+  const tickerIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animateTicker(entry.target);
+        tickerIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+
+  tickers.forEach((el) => {
+    el.setAttribute('aria-label', el.dataset.ticker);
+    if (el.dataset.tickerImmediate === '1') return;
+    if (!reducedMotion) el.textContent = '0';
+    tickerIO.observe(el);
+  });
+
+  const seen = (() => { try { return sessionStorage.getItem('gal-intro-seen') === '1'; } catch (_) { return false; } })();
+  if (sp.get('intro') === '1' || (!seen && sp.get('nointro') !== '1')) {
+    playIntro();
+  } else {
+    triggerImmediateTickers();
+  }
+
+  /* ====== 3. TL;DR EN DÉFILEMENT HORIZONTAL ÉPINGLÉ (pinned-horizontal-scroll #8) ====== */
+  const pinCarouselMQ = window.matchMedia('(max-width: 960px), (prefers-reduced-motion: reduce)');
+  const tldrPin = document.querySelector('[data-pinned]');
+  const tldrTrack = document.getElementById('tldr-track');
+  const tldrSticky = tldrPin ? tldrPin.querySelector('.tldr-sticky') : null;
+  const tldrViewport = tldrPin ? tldrPin.querySelector('.tldr-viewport') : null;
+  const tldrReadout = document.getElementById('tldr-step-readout');
+  const tldrFill = document.getElementById('tldr-progress-fill');
+  let tldrDistance = 0;
+
+  function layoutPinned() {
+    if (!tldrPin || !tldrTrack || !tldrSticky || !tldrViewport) return;
+    const isCarousel = pinCarouselMQ.matches;
+    tldrPin.classList.toggle('is-carousel', isCarousel);
+    if (isCarousel) {
+      tldrPin.style.height = '';
+      tldrTrack.style.transform = '';
+      tldrFill.style.transform = 'scaleX(1)';
+      tldrReadout.textContent = '04 ÉTAPES';
+      return;
+    }
+    tldrDistance = Math.max(0, tldrTrack.scrollWidth - tldrViewport.clientWidth);
+    tldrPin.style.height = `${tldrSticky.clientHeight + tldrDistance + 120}px`;
+    updatePinned();
+  }
+
+  function updatePinned() {
+    if (!tldrPin || pinCarouselMQ.matches) return;
+    const topOffset = 64;
+    const scrolled = Math.max(0, Math.min(tldrDistance, topOffset - tldrPin.getBoundingClientRect().top));
+    tldrTrack.style.transform = `translate3d(${-scrolled}px, 0, 0)`;
+    const p = tldrDistance > 0 ? scrolled / tldrDistance : 0;
+    tldrFill.style.transform = `scaleX(${(0.25 + p * 0.75).toFixed(3)})`;
+    const step = Math.min(4, Math.max(1, Math.floor(p * 3.99) + 1));
+    tldrReadout.textContent = `${String(step).padStart(2, '0')} / 04`;
+  }
+
+  if (tldrTrack) {
+    tldrTrack.addEventListener('focusin', (e) => {
+      if (pinCarouselMQ.matches) return;
+      const card = e.target.closest('.tldr-card');
+      if (!card) return;
+      tldrViewport.scrollLeft = 0;
+      const x = Math.min(tldrDistance, Math.max(0, card.offsetLeft - 24));
+      const top = tldrPin.getBoundingClientRect().top + window.scrollY - 64 + x;
+      window.scrollTo({ top, behavior: 'instant' });
+    });
+  }
+
+  /* ====== 4. TRANSFORMATION SCROLL-DRIVEN AVANT / APRÈS PLEINE LARGEUR ====== */
   const morphTrack = document.getElementById('morph-track');
   const morphCanvas = document.getElementById('morph-canvas');
-  const morphCodeBox = document.getElementById('morph-code-box');
   const scanBeam = document.getElementById('scan-beam');
   const scanTag = document.getElementById('scan-tag');
-  const railFill = document.getElementById('morph-rail-fill');
   const phaseBtns = document.querySelectorAll('[data-phase]');
-  const stepEls = document.querySelectorAll('[data-step]');
   let manualLocked = false;
 
   function applyMorphProgress(rawP) {
     const p = Math.max(0, Math.min(1, rawP));
     morphCanvas.style.setProperty('--p', p.toFixed(4));
-    morphCodeBox.style.setProperty('--p', p.toFixed(4));
     const width = morphCanvas.clientWidth || 720;
     scanBeam.style.transform = `translateX(${Math.round(p * width)}px)`;
     scanBeam.style.opacity = p > 0.02 && p < 0.98 ? '1' : '0';
     scanTag.textContent = `AUDIT ${Math.round(p * 100)} %`;
-    railFill.style.transform = `scaleY(${(0.14 + p * 0.86).toFixed(3)})`;
-
     const idx = p < 0.24 ? 0 : p < 0.78 ? 1 : 2;
-    stepEls.forEach((el, i) => el.classList.toggle('is-active', i === idx));
     phaseBtns.forEach((btn, i) => btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
   }
 
@@ -1709,9 +2028,32 @@
     const totalScroll = Math.max(360, morphTrack.offsetHeight - window.innerHeight * 0.88);
     const passed = window.innerHeight * 0.48 - rect.top;
     const raw = Math.max(0, Math.min(1, passed / totalScroll));
-    /* Courbe à 3 paliers : pause confort sur Sans suite (0..0.24) puis balayage (0.24..0.74) puis pause sur Avec suite */
-    const p = raw <= 0.24 ? 0 : raw >= 0.74 ? 1 : (raw - 0.24) / 0.50;
+    const p = raw <= 0.24 ? 0 : raw >= 0.76 ? 1 : (raw - 0.24) / 0.52;
     applyMorphProgress(p);
+  }
+
+  /* ====== 5. RÉVÉLATIONS GPU AU DÉFILEMENT & BARRE DE LECTURE ====== */
+  const revealEls = [...document.querySelectorAll('[data-reveal]')];
+  if (reducedMotion) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const revealIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => revealIO.observe(el));
+  }
+
+  const readingFill = document.getElementById('reading-bar-fill');
+  function updateReadingBar() {
+    if (reducedMotion || !readingFill) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = h > 0 ? Math.max(0, Math.min(1, window.scrollY / h)) : 0;
+    readingFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
   }
 
   let ticking = false;
@@ -1719,17 +2061,25 @@
   window.addEventListener('wheel', () => { ignoreScrollUntil = 0; manualLocked = false; }, { passive: true });
   window.addEventListener('touchstart', () => { ignoreScrollUntil = 0; manualLocked = false; }, { passive: true });
   window.addEventListener('scroll', () => {
-    if (Date.now() < ignoreScrollUntil) return;
-    manualLocked = false;
     if (!ticking) {
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        updateMorphOnScroll();
+        updateReadingBar();
+        updatePinned();
+        if (Date.now() >= ignoreScrollUntil) {
+          manualLocked = false;
+          updateMorphOnScroll();
+        }
       });
     }
   }, { passive: true });
-  window.addEventListener('resize', updateMorphOnScroll);
+  window.addEventListener('resize', () => {
+    layoutPinned();
+    updateMorphOnScroll();
+    updateReadingBar();
+  });
+  pinCarouselMQ.addEventListener('change', layoutPinned);
 
   phaseBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1745,46 +2095,23 @@
   } else {
     applyMorphProgress(reducedMotion ? 1 : 0);
   }
-
-  /* ====== 3. BANC D'ESSAI COMPOSANTS + COPIE + VOIX + THÈME ====== */
-  const themeBtn = document.getElementById('theme-toggle');
-  let theme = 'light';
-  let accent = '#C82323';
-  let cat = 'dataviz';
-
-  const exAFrame = document.getElementById('ex-frame-a');
-  const exBFrame = document.getElementById('ex-frame-b');
-  const exATitle = document.getElementById('ex-title-a');
-  const exASlug = document.getElementById('ex-slug-a');
-  const exBTitle = document.getElementById('ex-title-b');
-  const exBSlug = document.getElementById('ex-slug-b');
-
-  const catalog = {
-    singuliers: [
-      { slug: 'waterfall-chart', title: 'Cascade d’écarts (Waterfall)', code: 'N° 17 · WATERFALL-CHART' },
-      { slug: 'treemap-drill', title: 'Carte hiérarchique cliquable', code: 'N° 48 · TREEMAP-DRILL' }
-    ],
-    decision: [
-      { slug: 'what-if-slider', title: 'Simulateur « Et si… » en direct', code: 'N° 33 · WHAT-IF-SLIDER' },
-      { slug: 'version-diff', title: 'Comparateur de versions', code: 'N° 50 · VERSION-DIFF' }
-    ],
-    code: [
-      { slug: 'semantic-zoom-timeline', title: 'Frise à zoom sémantique', code: 'N° 49 · SEMANTIC-ZOOM-TIMELINE' },
-      { slug: 'sankey-diagram', title: 'Diagramme de flux (Sankey)', code: 'N° 18 · SANKEY-DIAGRAM' }
-    ]
-  };
-  cat = 'singuliers';
-
-  /* ====== 4. COMPOSANTS NATIFS INTÉGRÉS (reading-progress + spotlight + command-palette) ====== */
-  const readingFill = document.getElementById('reading-bar-fill');
-  function updateReadingBar() {
-    if (reducedMotion || !readingFill) return;
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = h > 0 ? Math.max(0, Math.min(1, window.scrollY / h)) : 0;
-    readingFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-  }
-  window.addEventListener('scroll', updateReadingBar, { passive: true });
+  layoutPinned();
   updateReadingBar();
+
+  /* ====== 6. MICRO-INTERACTIONS TACTILES (magnetic-button + spotlight-card) ====== */
+  if (finePointer && !reducedMotion) {
+    document.querySelectorAll('.mag-cta').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.14));
+        const dy = Math.max(-4, Math.min(4, (e.clientY - (r.top + r.height / 2)) * 0.14));
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
 
   document.querySelectorAll('.pole-col').forEach((card) => {
     card.addEventListener('pointermove', (e) => {
@@ -1795,23 +2122,66 @@
     });
   });
 
-  const cmdkDlg = document.getElementById('cmdk-dialog');
-  const cmdkInput = document.getElementById('cmdk-input');
-  const cmdkList = document.getElementById('cmdk-list');
-  const cmdkItems = [
-    { label: 'Transformation Avant / Après au scroll', tag: 'ACTE 1', run: () => document.getElementById('morph-track').scrollIntoView({ behavior: 'smooth' }) },
-    { label: 'Banc : Cascade Waterfall + Treemap', tag: 'HORS DU COMMUN', run: () => { cat = 'singuliers'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
-    { label: 'Banc : Simulateur « Et si… » + Diff versions', tag: 'DÉCISION', run: () => { cat = 'decision'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
-    { label: 'Banc : Frise sémantique + Diagramme Sankey', tag: 'CODE & TEMPS', run: () => { cat = 'code'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
-    { label: 'Parcourir les 73 composants autonomes', tag: 'PAGE', href: 'composants.html' },
-    { label: 'Lire les 13 fiches de connaissances [N1–N5]', tag: 'PAGE', href: 'connaissances.html' },
-    { label: 'Installer avec le prompt one-shot', tag: 'ACTION', run: () => document.getElementById('demarrer').scrollIntoView({ behavior: 'smooth' }) },
-    { label: 'Rejouer l’animation d’ouverture', tag: 'MOTION', run: () => playIntro() }
-  ];
+  /* ====== 7. BANC D'ESSAI COMPOSANTS + PALETTE ⌘K + COPIE + THÈME ====== */
+  const themeBtn = document.getElementById('theme-toggle');
+  let theme = 'light';
+  let cat = 'singuliers';
+
+  const exAFrame = document.getElementById('ex-frame-a');
+  const exBFrame = document.getElementById('ex-frame-b');
+  const exATitle = document.getElementById('ex-title-a');
+  const exASlug = document.getElementById('ex-slug-a');
+  const exBTitle = document.getElementById('ex-title-b');
+  const exBSlug = document.getElementById('ex-slug-b');
+
+  const catalog = {
+    singuliers: [
+      { slug: 'waterfall-chart', title: 'Cascade d’écarts (Waterfall)', code: 'N° 41 · WATERFALL-CHART' },
+      { slug: 'treemap-drill', title: 'Carte hiérarchique cliquable', code: 'N° 69 · TREEMAP-DRILL' }
+    ],
+    decision: [
+      { slug: 'what-if-slider', title: 'Simulateur « Et si… » en direct', code: 'N° 59 · WHAT-IF-SLIDER' },
+      { slug: 'bullet-chart', title: 'Barre-objectif (Bullet chart)', code: 'N° 39 · BULLET-CHART' }
+    ],
+    code: [
+      { slug: 'version-diff', title: 'Comparateur de versions', code: 'N° 71 · VERSION-DIFF' },
+      { slug: 'semantic-zoom-timeline', title: 'Frise à zoom sémantique', code: 'N° 70 · SEMANTIC-ZOOM-TIMELINE' }
+    ],
+    motion: [
+      { slug: 'spotlight-card', title: 'Projecteur directionnel', code: 'N° 04 · SPOTLIGHT-CARD' },
+      { slug: 'tilt-card', title: 'Carte inclinée tactile 3D', code: 'N° 03 · TILT-CARD' }
+    ]
+  };
 
   function syncCatButtons() {
     document.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'));
   }
+
+  function updateFrames() {
+    const pair = catalog[cat];
+    exATitle.textContent = pair[0].title;
+    exASlug.textContent = pair[0].code;
+    exAFrame.src = `../../../website/composants/${pair[0].slug}/demo.html?theme=${theme}`;
+    exBTitle.textContent = pair[1].title;
+    exBSlug.textContent = pair[1].code;
+    exBFrame.src = `../../../website/composants/${pair[1].slug}/demo.html?theme=${theme}`;
+  }
+
+  const cmdkDlg = document.getElementById('cmdk-dialog');
+  const cmdkInput = document.getElementById('cmdk-input');
+  const cmdkList = document.getElementById('cmdk-list');
+  const cmdkItems = [
+    { label: 'Comment ça marche (scroll horizontal 4 étapes)', tag: 'TL;DR', run: () => document.getElementById('comment-ca-marche').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Comparatif Avant / Après annoté au scroll', tag: 'ACTE 2', run: () => document.getElementById('morph-track').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Banc : Cascade Waterfall + Treemap', tag: 'HORS DU COMMUN', run: () => { cat = 'singuliers'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Banc : Simulateur « Et si… » + Bullet chart', tag: 'DÉCISION', run: () => { cat = 'decision'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Banc : Diff versions + Frise sémantique', tag: 'CODE & TEMPS', run: () => { cat = 'code'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Banc : Projecteur + Carte 3D tactile', tag: 'INTERACTIONS', run: () => { cat = 'motion'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Parcourir les 73 composants autonomes', tag: 'PAGE', href: 'composants.html' },
+    { label: 'Lire le manuel vivant des connaissances', tag: 'PAGE', href: 'connaissances.html' },
+    { label: 'Copier le prompt auto (one-shot)', tag: 'ACTION', run: () => document.getElementById('demarrer').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Rejouer l’animation d’ouverture', tag: 'MOTION', run: () => playIntro() }
+  ];
 
   function renderCmdk() {
     const q = cmdkInput.value.trim().toLowerCase();
@@ -1848,17 +2218,6 @@
     }
   });
 
-  function updateFrames() {
-    const pair = catalog[cat];
-    const enc = encodeURIComponent(accent);
-    exATitle.textContent = pair[0].title;
-    exASlug.textContent = pair[0].code;
-    exAFrame.src = `../../../website/composants/${pair[0].slug}/demo.html?theme=${theme}&accent=${enc}`;
-    exBTitle.textContent = pair[1].title;
-    exBSlug.textContent = pair[1].code;
-    exBFrame.src = `../../../website/composants/${pair[1].slug}/demo.html?theme=${theme}&accent=${enc}`;
-  }
-
   themeBtn.addEventListener('click', () => {
     theme = theme === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', theme);
@@ -1869,26 +2228,18 @@
   document.querySelectorAll('[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
       cat = btn.dataset.cat;
-      document.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      updateFrames();
-    });
-  });
-
-  document.querySelectorAll('[data-acc]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      accent = btn.dataset.acc;
-      document.querySelectorAll('[data-acc]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      syncCatButtons();
       updateFrames();
     });
   });
 
   document.querySelectorAll('[data-copy], [data-copy-target]').forEach((btn) => {
-    const label = btn.textContent;
+    const original = btn.innerHTML;
     btn.addEventListener('click', async () => {
       const txt = btn.dataset.copy || document.getElementById(btn.dataset.copyTarget).textContent;
       try { await navigator.clipboard.writeText(txt); } catch (_) {}
-      btn.textContent = 'Copié';
-      setTimeout(() => { btn.textContent = label; }, 1400);
+      btn.textContent = 'Copié ✓';
+      setTimeout(() => { btn.innerHTML = original; }, 1400);
     });
   });
 })();

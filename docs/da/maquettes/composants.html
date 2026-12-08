@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <style>
   .comp-hero {
-    padding: 58px 0 92px;
+    padding: 58px 0 68px;
     text-align: center;
   }
 
@@ -25,6 +25,7 @@
     font-family: var(--gal-font-mono);
     font-size: 0.90em;
     color: var(--gal-brass);
+    font-variant-numeric: tabular-nums;
   }
   .comp-sub {
     margin: 0 auto 28px;
@@ -37,7 +38,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
     padding: 10px 14px;
     border-radius: var(--gal-r-l);
@@ -47,7 +48,7 @@
   }
 
   .comp-search {
-    min-width: 240px;
+    min-width: 220px;
     border: 0;
     border-radius: var(--gal-r-pill);
     background: var(--gal-wall);
@@ -62,6 +63,7 @@
     display: inline-flex;
     gap: 4px;
     flex-wrap: wrap;
+    justify-content: center;
   }
   .comp-chip {
     border: 0;
@@ -80,37 +82,25 @@
     color: var(--gal-wall);
   }
 
-  .comp-accents {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding-left: 10px;
-    border-left: 1px solid var(--gal-wall-line);
-  }
-  .acc-btn {
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
+  .comp-sort {
     border: 0;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall);
+    box-shadow: var(--gal-shadow-wall-card);
+    color: var(--gal-brass);
+    padding: 9px 14px;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
-    transition: transform var(--gal-dur-fast) var(--gal-ease-out);
   }
-  .acc-btn[aria-pressed="true"] {
-    transform: scale(1.18);
-    box-shadow: 0 0 0 2px var(--gal-wall), 0 0 0 4px var(--gal-white);
-  }
-  .c-red { background: var(--acc-red); }
-  .c-blue { background: var(--acc-blue); }
-  .c-green { background: var(--acc-green); }
-  .c-ochre { background: var(--acc-ochre); }
 
-  /* Plateau surélevé avec grille large 2 colonnes pour de vraies démos vivantes */
+  /* Plateau surélevé avec grille large 2 colonnes pour de vraies démos vivantes au thème du site */
   .comp-stage-band {
     background: var(--gal-wall);
-    padding: 0 0 76px;
+    padding: 20px 0 76px;
   }
   .comp-stage {
-    margin-top: -54px;
     position: relative;
     z-index: 10;
     background: var(--gal-bg);
@@ -157,7 +147,9 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    transition: transform var(--gal-dur) var(--gal-ease-out);
   }
+  .comp-card:hover { transform: translateY(-3px); }
 
   .comp-card-head {
     display: flex;
@@ -176,15 +168,16 @@
     font-size: 12px;
     color: var(--gal-accent);
     font-weight: 700;
+    white-space: nowrap;
   }
   :root[data-theme="dark"] .comp-slug.comp-badge { color: var(--gal-brass); }
 
   .comp-live-frame {
     width: 100%;
-    height: 330px;
+    height: 360px;
     border: 0;
     border-radius: var(--gal-r-s);
-    background: var(--gal-mat);
+    background: var(--gal-bg);
     display: block;
   }
 
@@ -220,6 +213,15 @@
     transition: background-color var(--gal-dur-fast) var(--gal-ease-out);
   }
   .comp-open-btn:hover { background: var(--gal-accent-hover); }
+
+  .comp-empty {
+    grid-column: 1 / -1;
+    padding: 38px 20px;
+    text-align: center;
+    background: var(--gal-surface);
+    border-radius: var(--gal-r-m);
+    box-shadow: var(--gal-shadow-card);
+  }
 
   /* Modale plein format */
   dialog.comp-dlg {
@@ -277,12 +279,14 @@
     .comp-stage { padding: 24px 18px; }
   }
   @media (max-width: 600px) {
-    .comp-hero { padding: 38px 0 76px; }
+    .comp-hero { padding: 38px 0 42px; }
     .comp-toolbar { width: 100%; border-radius: var(--gal-r-m); }
-    .comp-search { width: 100%; min-width: 0; }
-    .comp-accents { border-left: 0; padding-left: 0; }
+    .comp-search, .comp-sort { width: 100%; min-width: 0; }
     .comp-live-frame { height: 300px; }
     .dlg-frame { height: 400px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .comp-card:hover { transform: none; }
   }
 </style>
 </head>
@@ -325,26 +329,27 @@
     <section class="gal-hero-wall comp-hero" aria-labelledby="comp-h1">
       <div class="gal-hero-grid" aria-hidden="true"></div>
       <div class="gal-shell">
-        <h1 class="comp-title" id="comp-h1"><span class="title-mono">[73]</span> composants vivants.</h1>
-        <p class="comp-sub">Aucune capture figée : manipulez directement chaque composant ici, changez l'accent ou le thème en direct, puis copiez le prompt ou le code source.</p>
+        <h1 class="comp-title" id="comp-h1"><span class="title-mono">[<span id="comp-hero-ticker" data-ticker="73">73</span>]</span> composants vivants.</h1>
+        <p class="comp-sub">Aucune capture figée : manipulez directement chaque composant au thème exact du site, filtrez par usage, puis copiez le prompt prêt à intégrer.</p>
 
         <div class="comp-toolbar">
           <label for="comp-q" class="visually-hidden">Rechercher un composant</label>
-          <input id="comp-q" class="comp-search" type="search" placeholder="Filtrer : waterfall, treemap, diff, kanban…" autocomplete="off">
+          <input id="comp-q" class="comp-search" type="search" placeholder="Filtrer : waterfall, treemap, kanban, 3D…" autocomplete="off">
 
           <div class="comp-filters" role="group" aria-label="Filtrer par catégorie">
-            <button type="button" class="comp-chip" data-cat="all" aria-pressed="true">Tous (8 démos live)</button>
+            <button type="button" class="comp-chip" data-cat="all" aria-pressed="true">Tous (12 démos)</button>
             <button type="button" class="comp-chip" data-cat="dataviz" aria-pressed="false">Dataviz</button>
             <button type="button" class="comp-chip" data-cat="nav" aria-pressed="false">Navigation</button>
             <button type="button" class="comp-chip" data-cat="atelier" aria-pressed="false">Outils &amp; Temps</button>
+            <button type="button" class="comp-chip" data-cat="motion" aria-pressed="false">Mouvement</button>
           </div>
 
-          <div class="comp-accents" role="group" aria-label="Accent appliqué aux démos">
-            <button type="button" class="acc-btn c-red" data-acc="#C82323" aria-label="Rouge signal" aria-pressed="true"></button>
-            <button type="button" class="acc-btn c-blue" data-acc="#1D4ED8" aria-label="Bleu cobalt" aria-pressed="false"></button>
-            <button type="button" class="acc-btn c-green" data-acc="#15803D" aria-label="Vert sapin" aria-pressed="false"></button>
-            <button type="button" class="acc-btn c-ochre" data-acc="#B45309" aria-label="Ocre laiton" aria-pressed="false"></button>
-          </div>
+          <label for="comp-sort" class="visually-hidden">Trier les composants</label>
+          <select id="comp-sort" class="comp-sort" aria-label="Ordre d'affichage">
+            <option value="featured">Sélection studio</option>
+            <option value="alpha">Nom (A → Z)</option>
+            <option value="num">Numéro catalogue (#)</option>
+          </select>
         </div>
       </div>
     </section>
@@ -353,8 +358,8 @@
       <div class="gal-shell">
         <div class="comp-stage">
           <div class="comp-meta-row">
-            <h2>Démos interactives en direct (zéro capture statique)</h2>
-            <span class="comp-count" id="comp-count" aria-live="polite">8 démos live affichées (catalogue complet : 73)</span>
+            <h2>Démos interactives en direct · thème Galerie appliqué</h2>
+            <span class="comp-count" id="comp-count" aria-live="polite">12 / 12 démos live affichées (catalogue complet : 73)</span>
           </div>
           <div class="comp-grid" id="comp-grid"></div>
         </div>
@@ -389,45 +394,81 @@
 <script>
 (() => {
   const items = [
-    { slug: 'waterfall-chart', title: 'Cascade d’écarts (Waterfall)', cat: 'dataviz', num: '#17', desc: 'Décomposition entre solde de départ et d’arrivée avec cumul au focus.' },
-    { slug: 'treemap-drill', title: 'Carte hiérarchique cliquable', cat: 'dataviz', num: '#48', desc: 'Hiérarchie proportionnelle sur desktop, bascule en liste lisible sur mobile.' },
-    { slug: 'what-if-slider', title: 'Simulateur « Et si… » en direct', cat: 'dataviz', num: '#33', desc: 'Curseur d’hypothèse recalculant la courbe sans quitter l’écran.' },
-    { slug: 'version-diff', title: 'Comparateur de versions', cat: 'atelier', num: '#50', desc: 'Ajouts et suppressions inspectables au clavier (P/N) et en contraste AA.' },
-    { slug: 'semantic-zoom-timeline', title: 'Frise à zoom sémantique', cat: 'atelier', num: '#49', desc: 'Changement d’échelle Années / Mois / Jours sans surcharge.' },
-    { slug: 'bullet-chart', title: 'Barre-objectif (Bullet chart)', cat: 'dataviz', num: '#13', desc: 'Mesure réelle face à sa cible et trois plages de performance.' },
-    { slug: 'command-palette', title: 'Palette de commandes clavier', cat: 'nav', num: '#21', desc: 'Recherche instantanée d’actions et raccourcis clavier sans souris.' },
-    { slug: 'segmented-control', title: 'Contrôle segmenté', cat: 'nav', num: '#19', desc: 'Bascules exclusives égales avec navigation par flèches.' }
+    { slug: 'waterfall-chart', title: 'Cascade d’écarts (Waterfall)', cat: 'dataviz', num: 41, desc: 'Décomposition entre solde de départ et d’arrivée avec cumul au focus.' },
+    { slug: 'treemap-drill', title: 'Carte hiérarchique cliquable', cat: 'dataviz', num: 69, desc: 'Hiérarchie proportionnelle sur desktop, bascule en liste lisible sur mobile.' },
+    { slug: 'what-if-slider', title: 'Simulateur « Et si… » en direct', cat: 'dataviz', num: 59, desc: 'Curseur d’hypothèse recalculant la projection sans quitter l’écran.' },
+    { slug: 'spotlight-card', title: 'Projecteur sur cartes', cat: 'motion', num: 4, desc: 'Halo directionnel doux suivant le pointeur sur surface sombre ou claire.' },
+    { slug: 'version-diff', title: 'Comparateur de versions', cat: 'atelier', num: 71, desc: 'Ajouts et suppressions inspectables au clavier (P/N) et en contraste AA.' },
+    { slug: 'semantic-zoom-timeline', title: 'Frise à zoom sémantique', cat: 'atelier', num: 70, desc: 'Changement d’échelle Années / Mois / Jours sans surcharge.' },
+    { slug: 'bullet-chart', title: 'Barre-objectif (Bullet chart)', cat: 'dataviz', num: 39, desc: 'Mesure réelle face à sa cible et trois plages de performance.' },
+    { slug: 'waffle-chart', title: 'Gaufre de proportions (100 carrés)', cat: 'dataviz', num: 60, desc: 'Proportions exactes immédiatement comptables sans camembert déformé.' },
+    { slug: 'tilt-card', title: 'Carte inclinée tactile 3D', cat: 'motion', num: 3, desc: 'Perspective douce au survol sur pointeur fin, immobile sous mouvement réduit.' },
+    { slug: 'kanban-board', title: 'Tableau Kanban accessible', cat: 'atelier', num: 51, desc: 'Déplacement au glisser-déposer et au clavier (flèches + Entrée) avec limites WIP.' },
+    { slug: 'sliding-tab-indicator', title: 'Indicateur d’onglet qui glisse', cat: 'nav', num: 13, desc: 'Filet fluide reliant les onglets avec navigation fléchée ARIA.' },
+    { slug: 'segmented-control', title: 'Contrôle segmenté', cat: 'nav', num: 46, desc: 'Bascules exclusives égales avec navigation par flèches.' }
   ];
 
   const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const heroTicker = document.getElementById('comp-hero-ticker');
+
+  /* Comptage dynamique 00 -> 73 à l'ouverture */
+  if (heroTicker) {
+    heroTicker.setAttribute('aria-label', '73');
+    if (!reducedMotion) {
+      const start = performance.now();
+      const duration = 950;
+      const ease = (t) => 1 - Math.pow(1 - t, 3);
+      function step(now) {
+        const k = Math.min(1, (now - start) / duration);
+        heroTicker.textContent = String(Math.round(73 * ease(k))).padStart(2, '0');
+        if (k < 1) requestAnimationFrame(step);
+        else heroTicker.textContent = '73';
+      }
+      requestAnimationFrame(step);
+    }
+  }
+
   const grid = document.getElementById('comp-grid');
   const countEl = document.getElementById('comp-count');
   const qEl = document.getElementById('comp-q');
+  const sortEl = document.getElementById('comp-sort');
   const dlg = document.getElementById('comp-dlg');
   const dlgTitle = document.getElementById('dlg-title');
   const dlgFrame = document.getElementById('dlg-frame');
   const dlgCopy = document.getElementById('dlg-copy-prompt');
   let activeCat = 'all';
+  let activeSort = 'featured';
   let activeTheme = 'light';
-  let activeAccent = '#C82323';
   let currentSlug = 'waterfall-chart';
 
   function render() {
     const q = qEl.value.trim().toLowerCase();
-    const enc = encodeURIComponent(activeAccent);
-    const filtered = items.filter((it) => {
+    let list = items.filter((it) => {
       const okCat = activeCat === 'all' || it.cat === activeCat;
-      const okQ = !q || it.title.toLowerCase().includes(q) || it.slug.includes(q) || it.desc.toLowerCase().includes(q);
+      const okQ = !q || it.title.toLowerCase().includes(q) || it.slug.includes(q) || it.desc.toLowerCase().includes(q) || String(it.num) === q;
       return okCat && okQ;
     });
-    countEl.textContent = `${filtered.length} / ${items.length} démos live affichées (catalogue complet : 73)`;
-    grid.innerHTML = filtered.map((it) => `
+
+    if (activeSort === 'alpha') {
+      list = [...list].sort((a, b) => a.title.localeCompare(b.title, 'fr'));
+    } else if (activeSort === 'num') {
+      list = [...list].sort((a, b) => a.num - b.num);
+    }
+
+    countEl.textContent = `${list.length} / ${items.length} démos live affichées (catalogue complet : 73)`;
+    if (!list.length) {
+      grid.innerHTML = `<div class="comp-empty"><p style="margin:0">Aucun composant ne correspond à « ${q} ». Essayez un autre mot-clé ou réinitialisez le filtre.</p></div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map((it) => `
       <article class="comp-card">
         <div class="comp-card-head">
           <h3>${it.title}</h3>
-          <span class="comp-slug comp-badge">${it.num}</span>
+          <span class="comp-slug comp-badge">N° ${String(it.num).padStart(2, '0')}</span>
         </div>
-        <iframe class="comp-live-frame" title="Démo interactive ${it.title}" src="../../../website/composants/${it.slug}/demo.html?theme=${activeTheme}&accent=${enc}"></iframe>
+        <iframe class="comp-live-frame" title="Démo interactive ${it.title}" src="../../../website/composants/${it.slug}/demo.html?theme=${activeTheme}"></iframe>
         <p class="comp-desc">${it.desc}</p>
         <div class="comp-card-foot">
           <span class="comp-cat comp-tag">${it.slug}</span>
@@ -444,8 +485,8 @@
   function openDemo(slug) {
     currentSlug = slug;
     const item = items.find((i) => i.slug === slug);
-    dlgTitle.textContent = `${item.title} (${item.num})`;
-    dlgFrame.src = `../../../website/composants/${slug}/demo.html?theme=${activeTheme}&accent=${encodeURIComponent(activeAccent)}`;
+    dlgTitle.textContent = `${item.title} (N° ${String(item.num).padStart(2, '0')})`;
+    dlgFrame.src = `../../../website/composants/${slug}/demo.html?theme=${activeTheme}`;
     dlg.showModal();
   }
 
@@ -457,13 +498,9 @@
     });
   });
 
-  document.querySelectorAll('[data-acc]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeAccent = btn.dataset.acc;
-      document.querySelectorAll('[data-acc]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      render();
-      if (dlg.open) openDemo(currentSlug);
-    });
+  sortEl.addEventListener('change', () => {
+    activeSort = sortEl.value;
+    render();
   });
 
   document.getElementById('theme-toggle').addEventListener('click', (e) => {
@@ -479,7 +516,7 @@
   dlgCopy.addEventListener('click', async () => {
     const p = `Intègre le composant « ${currentSlug} » issu de website/composants/${currentSlug}/ avec ux-component-library, relié aux variables CSS --ui-* du projet.`;
     try { await navigator.clipboard.writeText(p); } catch (_) {}
-    dlgCopy.textContent = 'Prompt copié';
+    dlgCopy.textContent = 'Prompt copié ✓';
     setTimeout(() => { dlgCopy.textContent = 'Copier le prompt'; }, 1400);
   });
 

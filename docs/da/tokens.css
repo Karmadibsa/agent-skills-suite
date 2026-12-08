@@ -103,12 +103,6 @@
   --gal-focus: #EAB86B;
   --gal-white: #FFFFFF;
 
-  /* Pastilles d'accent testables sur le banc */
-  --acc-red: #C82323;
-  --acc-blue: #1D4ED8;
-  --acc-green: #15803D;
-  --acc-ochre: #B45309;
-
   /* Élévations calibrées (inset 1px intégré pour éviter K3) */
   --gal-shadow-nav:
     inset 0 -1px 0 rgba(255, 255, 255, 0.09);
