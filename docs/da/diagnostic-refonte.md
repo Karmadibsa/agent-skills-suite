@@ -36,10 +36,10 @@ Document préparatoire à valider **avant** toute modification de `website/`.
 3. **Ton de voix** : **Franc · Outillé · Sans blabla** (preuves exécutées avant promesses ; exemples réels).
    - **5 mots interdits** : *révolutionnaire*, *magique*, *booster*, *tout-en-un*, *sans effort*.
 4. **Concept visuel source** : L'épreuve contrôlée — tout ce qui s'affiche porte une marque de fabrication vérifiée (coordonnée, preuve, état explicite, zéro décoration gratuite).
-5. **Palette hors cliché (`S25`)** : Aucun violet néon, aucun bleu SaaS par défaut ni beige+terracotta de réflexe IA. Trois directions plein écran distinctes dans `docs/da/planches.html` :
-   - **Direction 1 — Bleu de Travail & Craie** (craie `#FAFBFC` + bleu de travail `#16336B` + repère jaune atelier `#E8B923`, comparateur interactif dès l'ouverture).
-   - **Direction 2 — Toile de Bibliothèque & Laiton** (vert forêt profond `#132A22` + crème `#F3F4EF` + laiton `#D9A441` + galerie ivoire `#F7F7F4`, `Fraunces` posé, démonstrateur live *Archiflux* / *Gestia*).
-   - **Direction 3 — Galerie Suisse & Signal** (blanc galerie `#FFFFFF` + béton clair `#EDEEF0` + rouge signal `#C81E1E` réservé à l'action et au point critique, grille 12 colonnes et banc live de composants).
+5. **Palette hors cliché (`S25`)** : Aucun violet néon, aucun bleu SaaS par défaut ni beige+terracotta de réflexe IA. Trois directions à **grammaires de composition distinctes** dans `docs/da/planches.html` (polices OFL auto-hébergées + vrais objets live) :
+   - **Direction 1 — Établi Usiné** (`Space Grotesk` + `Atkinson Hyperlegible` + `JetBrains Mono`, aluminium brossé `#F1F2F4`, rail carbone `#15171C` `60 px`, cobalt `#1D4ED8`, démo iframe commutée en direct) — *écartée pour l'accueil (rendu trop « application » pour une vitrine) ; précision matérielle réutilisable sur `/composants/`*.
+   - **Direction 2 — Presse d'Atelier** (`Bricolage Grotesque` + `Fraunces` italique + `Atkinson Hyperlegible`, papier coton grainé `#F4EDE0`, bandes riso ocre `#E8AC28` et vermillon `#B83A1C`, comparateur Avant/Après sur vraies captures + tirages contact) — *écartée pour la DA globale (évoque trop la restauration) ; comparateur Avant/Après conservé comme brique de preuve dans l'accueil*.
+   - **Direction 3 — Galerie d'Épreuve [RETENUE — Porte 3 validée]** (`Fraunces` variable + `Atkinson Hyperlegible` + `JetBrains Mono`, mur sombre architectural ardoise-forêt `#0E1518` avec lumière zénithale chaude + scène ivoire surélevée `#FBF9F5` + accent rouge signal `#B91C1C`, tonalité tech/code). **Cadrage Porte 4–5 retenu avec le propriétaire :** ouverture plein écran **centrée et ultra-impactante autour d'une grosse phrase forte**, puis déploiement progressif du contenu, du comparateur et des démos vivantes au scroll.
 
 ### 2.2 Grammaire sémiotique (`Signe → Sens unique → Emplacement`)
 
@@ -56,6 +56,6 @@ Document préparatoire à valider **avant** toute modification de `website/`.
 
 Tous construits sur une grille `32×32`, `<= 5` primitives géométriques nettes, lisibles à `16 px` (favicon) et `48 px` (en-tête), compatibles `currentColor` (clair/sombre/monochrome) :
 
-1. **`logo-a-etabli.svg` — Crochets calibrés `[■]`** (Direction 1 — Bleu de Travail & Craie) : évolution affûtée du symbole existant — crochets architecturaux tendus et cœur carré calibré en accent, incarnant « cadrer avant de produire ».
-2. **`logo-b-cahier.svg` — Trois strates en escalier** (Direction 2 — Toile de Bibliothèque & Laiton) : trois barres horizontales nettes d'épaisseur égale, la deuxième décalée en accent — représente directement les 3 étages de divulgation progressive et les fiches empilées de la suite.
-3. **`logo-c-instrument.svg` — Viseur de mesure** (Direction 3 — Galerie Suisse & Signal) : cadre ouvert aux coins à 90° avec index diagonal calibré en accent — incarne l'audit, le contrôle d'écarts et la précision technique.
+1. **`logo-a-etabli.svg` — Crochets calibrés `[■]`** (Direction 1 — Établi Usiné) : évolution affûtée du symbole existant — crochets architecturaux tendus et cœur carré calibré en accent, incarnant « cadrer avant de produire ».
+2. **`logo-b-cahier.svg` — Trois strates en escalier** (Direction 2 — Presse d'Atelier) : trois barres horizontales nettes d'épaisseur égale, la deuxième décalée en accent — représente directement les 3 étages de divulgation progressive et les fiches empilées de la suite.
+3. **`logo-c-instrument.svg` — Viseur de mesure** (Direction 3 — Galerie d'Épreuve **[RETENUE]**) : cadre ouvert aux coins à 90° avec index diagonal calibré en accent — incarne l'audit, le contrôle d'écarts et la précision technique.
