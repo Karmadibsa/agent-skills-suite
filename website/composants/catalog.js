@@ -784,7 +784,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "calendar-heatmap",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Calendrier de chaleur",
     "terms": [
       "calendar heatmap",
@@ -799,12 +799,17 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Flèches dans la grille, date et valeur annoncées ; tableau des données accessible.",
     "note": "Comportement attendu : Échelle de 5 niveaux expliquée sous la grille, valeur et date au survol, au doigt et au clavier (flèches dans la grille), semaines qui commencent le lundi, mois en français ; sur téléphone, défilement horizontal limité au cadre ou passage au trimestre.",
-    "issue": 10
+    "issue": 10,
+    "code": {
+      "css": "heatmap.css",
+      "js": "heatmap.js",
+      "note": "Renseignez les valeurs quotidiennes dans COUNTS (par colonnes de 7 jours du lundi au dimanche) ; la navigation par flèches gère le focus."
+    }
   },
   {
     "slug": "range-bar",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Barre de fourchette mini–maxi",
     "terms": [
       "range bar chart",
@@ -819,7 +824,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Lecture ligne par ligne au clavier, valeurs en texte.",
     "note": "Comportement attendu : Échelle commune à toutes les lignes, valeurs mini et maxi écrites, dégradé seulement s'il encode la valeur (froid–chaud) ; lecture clavier ligne par ligne.",
-    "issue": 11
+    "issue": 11,
+    "code": {
+      "css": "range.css",
+      "js": "range.js",
+      "note": "Renseignez ROWS (min, med, max) et les bornes SCALE_MIN / SCALE_MAX pour aligner toutes les fourchettes sur une même échelle."
+    }
   },
   {
     "slug": "stacked-bars",
@@ -934,7 +944,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "project-timeline",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Frise de projet",
     "terms": [
       "project timeline",
@@ -949,7 +959,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Zoom et défilement sans animation.",
     "keyboard": "Jalons et tâches au clavier, dates annoncées ; liste équivalente disponible.",
     "note": "Comportement attendu : Zoom semaine, mois, trimestre ; défilement horizontal au doigt ; jalons au clavier ; libellés jamais coupés sans infobulle.",
-    "issue": 17
+    "issue": 17,
+    "code": {
+      "css": "timeline.css",
+      "js": "timeline.js",
+      "note": "Déclarez les tâches dans TASKS et ajustez les échelles dans SCALES ; le repère vertical indique la semaine en cours."
+    }
   },
   {
     "slug": "slope-chart",

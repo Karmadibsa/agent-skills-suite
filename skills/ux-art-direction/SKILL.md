@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Direction artistique d'une interface sans slop — modèle de lumière et élévation cohérents, typographie et couleurs de marque, bordures et ombres, règles d'un bon logo, archétypes produits (outil SaaS, finance, mobile grand public, productivité, agent IA) avec mots-clés de brief. À activer pour créer une identité visuelle, une charte, refondre l'esthétique d'un produit, rédiger un brief visuel pour une IA, ou conjointement avec ux-ui-design dès qu'une tâche crée un écran, une application ou une page neuve sans charte graphique existante (monde visuel et palette hors cliché de catégorie avant de coder). Complète ux-ui-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -92,7 +92,7 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 
 # 3. Workflow
 
-1. **Partir du produit** : public, usage, ton voulu, mode de surface (`persuader`, `opérer`, `lire`, `exposer`). Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
+1. **Partir du produit** : lire obligatoirement `references/07-monde-visuel-et-planches.md`, puis fixer public, usage, ton voulu et **écrire explicitement dès la ligne 1 de la réponse le mode de surface retenu (`persuader`, `opérer`, `lire` ou `exposer`)**. Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
 1b. **Monde visuel et signature propre** avec la fiche `07` et la section 5 : mécanisme unique, ornière de la catégorie et son contraire prévisible, sept références du public, un procédé visuel qui en découle (au besoin, lancer `scripts/tirage_direction.mjs` pour casser les réflexes).
 1c. **Planches d'ambiance (`docs/da/planches.html`)** [MB-01] : pour toute nouvelle identité ou refonte graphique majeure, produire 3 planches comparables depuis `assets/planches.html` avant de coder les écrans, puis faire choisir ou combiner par l'utilisateur (en mode non interactif, choisir et motiver). Dispenser sur un petit correctif ou une charte déjà validée.
 2. **Fixer les tokens** avant les écrans : couleurs (OKLCH, neutres teintés, une couleur d'accent), échelle typographique, rayons concentriques, espacement 8 pt, élévation.

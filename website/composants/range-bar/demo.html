@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Barre de fourchette mini–maxi</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="range.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="rb-card" data-range-bars data-snippet aria-labelledby="rb-title">
+      <figcaption id="rb-title" class="rb-head">
+        <strong>Temps de trajet porte-à-porte (min – médiane – max)</strong>
+        <span class="rb-sub">Échelle commune de 10 à 60 min · point plein = durée habituelle</span>
+      </figcaption>
+      <ul class="rb-list" data-list></ul>
+      <p class="rb-readout" data-readout aria-live="polite">Sélectionnez ou focalisez une ligne pour comparer la fourchette.</p>
+    </figure>
+  </main>
+  <script src="range.js"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@ Un prompt qui a fonctionné une fois dans un chat ne prouve rien. En production 
 
 - **[EVL-01] Jeu fixe & contrôles déterministes d'abord** [N3] : avant de toucher un prompt ou un skill, geler un jeu de cas représentatifs ; exécuter d'abord des assertions objectives (fichiers créés, formats, regex, absence de fuite) avant tout juge LLM.
 - **[EVL-02] Comparaison à l'aveugle & anti-régression** [N3] : comparer les variantes sur les mêmes entrées avec ordre masqué (`aveugle.html`), vérifier les journaux de déclenchement réels (`_meta.json`) et ré-exécuter les cas existants après modification.
-- **[EVL-03] Validité de l'indicateur (#177)** [N2/N4] : éviter la loi de Goodhart : un proxy facile (nombre de mots, score de juge unique, couverture brute) ne remplace jamais la mesure directe de la tâche réelle réussie.
+- **[EVL-03] Validité de l'indicateur (#177)** [N2/N4] : éviter la loi de Goodhart : un proxy facile (nombre de mots, score de juge unique, couverture brute) ne remplace jamais la mesure directe de la tâche réelle réussie. Pour l'écosystème avancé (séparation planificateur/vérificateur `elephant-goldfish-model`, UI structurée `a2ui`, extraction ancrée `langextract`, prévision `timesfm`, inférence locale `google-ai-edge`), voir `docs/ecosysteme-outils-externes.md` (licences à vérifier au cas par cas).
 
 ## Contre-exemples & recette
 

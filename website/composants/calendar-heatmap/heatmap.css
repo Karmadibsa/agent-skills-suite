@@ -1,0 +1,59 @@
+/* Calendrier de chaleur — grille hebdomadaire du lundi au dimanche, navigation clavier. */
+:root {
+  --hm-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --hm-bg: var(--ui-bg, light-dark(#efede7, #272623));
+  --hm-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --hm-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --hm-line: var(--ui-line, rgba(0, 0, 0, 0.12));
+  --hm-accent: var(--ui-accent, light-dark(#1e6b45, #7ccb9a));
+}
+
+.hm-card {
+  width: min(620px, 100%);
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--hm-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--hm-surface);
+  color: var(--hm-text);
+  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  display: grid;
+  gap: 14px;
+}
+
+.hm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 8px; }
+.hm-sub { display: block; color: var(--hm-muted); font-size: 0.875rem; }
+.hm-total { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.hm-scroll { overflow-x: auto; padding-bottom: 4px; }
+.hm-wrap { display: inline-grid; grid-template-columns: auto 1fr; gap: 8px; align-items: end; }
+.hm-days { display: grid; grid-template-rows: repeat(3, 1fr); gap: 14px; padding-bottom: 16px; color: var(--hm-muted); font-size: 0.875rem; line-height: 1; }
+.hm-months { display: grid; grid-template-columns: repeat(13, 20px); gap: 4px; margin-bottom: 4px; color: var(--hm-muted); font-size: 0.875rem; }
+.hm-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 20px); grid-auto-columns: 20px; gap: 4px; }
+
+.hm-cell {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid var(--hm-line);
+  border-radius: 4px;
+  background: var(--hm-bg);
+  cursor: pointer;
+}
+.hm-cell:focus-visible { outline: 2px solid var(--hm-text); outline-offset: 1px; }
+
+.hm-lvl0 { background: var(--hm-bg); }
+.hm-lvl1 { background: color-mix(in srgb, var(--hm-accent) 26%, var(--hm-bg)); }
+.hm-lvl2 { background: color-mix(in srgb, var(--hm-accent) 50%, var(--hm-bg)); }
+.hm-lvl3 { background: color-mix(in srgb, var(--hm-accent) 76%, var(--hm-bg)); }
+.hm-lvl4 { background: var(--hm-accent); }
+
+.hm-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.hm-readout { margin: 0; color: var(--hm-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.hm-readout strong { color: var(--hm-text); }
+.hm-legend { display: inline-flex; align-items: center; gap: 5px; color: var(--hm-muted); font-size: 0.875rem; }
+.hm-legend i { display: block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--hm-line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-cell { transition: none; }
+}

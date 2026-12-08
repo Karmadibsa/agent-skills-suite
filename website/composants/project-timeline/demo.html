@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Frise de projet</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="timeline.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="tl-card" data-timeline data-snippet aria-labelledby="tl-title">
+      <header class="tl-head">
+        <div>
+          <h2 id="tl-title">Frise de livraison — T4</h2>
+          <p class="tl-sub">Repère vertical = aujourd'hui (semaine 3) · états codés couleur + texte</p>
+        </div>
+        <div class="tl-zoom" role="group" aria-label="Échelle de temps">
+          <button type="button" data-zoom="week" aria-pressed="false">Semaine</button>
+          <button type="button" data-zoom="month" aria-pressed="true">Mois</button>
+          <button type="button" data-zoom="quarter" aria-pressed="false">Trimestre</button>
+        </div>
+      </header>
+      <div class="tl-scroll">
+        <div class="tl-board" data-board></div>
+      </div>
+      <p class="tl-readout" data-readout aria-live="polite">Sélectionnez une tâche pour lire ses dates et son statut.</p>
+    </section>
+  </main>
+  <script src="timeline.js"></script>
+</body>
+</html>

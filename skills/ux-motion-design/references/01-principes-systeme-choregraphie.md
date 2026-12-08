@@ -106,6 +106,7 @@ Idées reformulées et créditées (*Dinggao*, `@VaneAILab` & *Liquid Glass*, `h
 - **Amorti et poids physique** : un élément qui suit le pointeur (magnétique, jauge, curseur) utilise un amorti exponentiel (*damping*) ou une courbe à ressort légère plutôt qu'une transition linéaire ou sèche, sans sauter sur un geste rapide ; au relâchement, retour fluide vers l'état de repos (désactivé sous `prefers-reduced-motion`).
 - **Référence physique avant le vecteur** : partir d'un objet matériel réel (pied à coulisse, cadran, fader, verre réel avec réfraction sur les bords) traduit sobrement en vectoriel plat ou verre optiquement maîtrisé plutôt qu'en flou plastique.
 - **Lisibilité protégée sur fond mouvant** : tout texte posé sur une surface animée ou réfractive conserve un voile ou halo sombre discret garantissant un contraste >= 4,5:1 [N1].
+- **Un geste physique par type de widget** : molette à crans et inertie douce, timeline continue, graphe qui pousse depuis sa base zéro, sélecteur à indicateur glissant — ne jamais appliquer la même transition fade générique à tous les widgets (veille `ui-motion` : outil externe non encore audité, licence et code à vérifier avant usage).
 
 ## 8. Sources
 

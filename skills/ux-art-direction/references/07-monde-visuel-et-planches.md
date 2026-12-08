@@ -37,9 +37,13 @@ Les références et la bibliothèque de composants servent de **langage commun**
 
 **Légitime vs interdit :** réutiliser des composants standards (boutons, tableaux, navigation) et conventions ergonomiques est normal [Familiarité, N3] ; copier le logo, les textes, les actifs, les données fictives ou la signature distinctive d'un produit tiers est interdit.
 
+**Deux patrons éprouvés à adapter (sans jamais copier une marque) :**
+- **Archétype « Commerce / Artisan / Collage éditorial »** (mode `persuader`) : matière papier chaude, titre très gras posé sur bandes contrastées légèrement inclinées, visuel détouré qui déborde du cadre, et **preuve terrain réelle dès l'en-tête** (horaire du jour, adresse exacte, téléphone ou accès direct) plutôt qu'un slogan générique.
+- **Patron « Rail d'icônes étroit (`56–64 px`) + 2 colonnes équilibrées »** (mode `opérer`) : dégage > 92 % de la largeur desktop pour les données utiles, avec indicateur latéral net sur l'entrée active et infobulle au clavier/survol ; proscrire le verre dépoli flou (`S6`) et le texte gris atténué sur gris (`S7`) qui cassent WCAG >= 4,5:1.
+
 ## 4. Sources et crédits
 
 - Principes « monde visuel », « ornière et contraire prévisible » et tirage : adaptés d'Impeccable (Paul Bakaus, https://github.com/pbakaus/impeccable, licence Apache 2.0), reformulés en français, aucun texte repris.
 - Rôles des moodboards (cadrage, alignement, tension, abstraction, direction) : Lucero, A. (2012), *Framing, aligning, paradoxing, abstracting, and directing: how design mood boards work*, DIS, https://doi.org/10.1145/2317956.2318021 [N2 sur designers industriels/textiles ; transposition numérique interne N5].
 - Fixation par les exemples : Jansson & Smith (1991), *Design fixation*, https://doi.org/10.1016/0142-694X(91)90003-F [N2 sur processus humains].
-- Format `DESIGN.md` structuré pour agents IA : étudié via `awesome-design-md` (VoltAgent, https://github.com/VoltAgent/awesome-design-md — étudier le format, ne jamais copier une marque existante `[ORI-01]`) ; ancrage dans un objet matériel réel reformulé de *Dinggao* (`@VaneAILab`).
+- Format `DESIGN.md` persistant : `google-labs-code/design.md` (`stitch-skills`) et `VoltAgent/awesome-design-md` (https://github.com/VoltAgent/awesome-design-md — étudier le format de spécification, ne jamais copier une charte existante `[ORI-01]`) ; ancrage dans un objet matériel réel reformulé de *Dinggao* (`@VaneAILab`).

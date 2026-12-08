@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Calendrier de chaleur</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="heatmap.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="hm-card" data-heatmap data-snippet aria-labelledby="hm-title">
+      <figcaption id="hm-title" class="hm-head">
+        <div>
+          <strong>Régularité du trimestre (13 semaines)</strong>
+          <span class="hm-sub">Séances terminées par jour · flèches clavier pour explorer</span>
+        </div>
+        <span class="hm-total" data-total>64 séances</span>
+      </figcaption>
+      <div class="hm-scroll">
+        <div class="hm-wrap">
+          <div class="hm-days" aria-hidden="true"><span>Lun</span><span>Mer</span><span>Ven</span></div>
+          <div>
+            <div class="hm-months" data-months aria-hidden="true"></div>
+            <div class="hm-grid" data-grid role="grid" aria-label="Activité quotidienne sur 13 semaines"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hm-foot">
+        <p class="hm-readout" data-readout aria-live="polite">Survolez ou focalisez une case pour lire la date et le détail.</p>
+        <div class="hm-legend" aria-label="Légende d'intensité">
+          <span>Moins</span>
+          <i class="hm-lvl0" aria-hidden="true"></i>
+          <i class="hm-lvl1" aria-hidden="true"></i>
+          <i class="hm-lvl2" aria-hidden="true"></i>
+          <i class="hm-lvl3" aria-hidden="true"></i>
+          <i class="hm-lvl4" aria-hidden="true"></i>
+          <span>Plus (0 à 4+)</span>
+        </div>
+      </div>
+    </figure>
+  </main>
+  <script src="heatmap.js"></script>
+</body>
+</html>

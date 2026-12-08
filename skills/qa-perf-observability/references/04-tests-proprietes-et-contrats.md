@@ -15,7 +15,7 @@ issues: "#134, #143"
 
 - **[OBS-01] Quatre signaux utiles avant l'empilement de graphes** [N4] : mesurer latence (p95), taux d'erreur (`4xx`/`5xx`), trafic/volume et saturation (mémoire/file) avant d'ajouter des métriques gadgets.
 - **[OBS-02] Corrélation par `request_id` sans PII** [N1/N4] : propager un identifiant de requête dans les logs structurés JSON et masquer systématiquement jetons, mots de passe, emails et données de santé (`Zero PII` RGPD).
-- **[OBS-03] Reproductibilité de diagnostic** [N4] : chaque anomalie critique journalise l'opération, le code d'erreur stable et la cause sans trace stack brute exposée à l'utilisateur.
+- **[OBS-03] Reproductibilité de diagnostic** [N4] : chaque anomalie critique journalise l'opération, le code d'erreur stable et la cause sans trace stack brute exposée à l'utilisateur. Pour le débogage visuel ou console en boucle assistée, voir aussi le panorama d'outils (ex. `ChromeDevTools/chrome-devtools-mcp`) dans `docs/ecosysteme-outils-externes.md`.
 
 ## Contre-exemples & recette
 
