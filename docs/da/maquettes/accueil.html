@@ -793,11 +793,144 @@
 
   .exhibit-frame {
     width: 100%;
-    height: 360px;
+    height: 390px;
     border: 0;
     border-radius: var(--gal-r-s);
     background: var(--gal-surface);
     display: block;
+  }
+
+  /* ====== COMPOSANTS NATIFS DE LA SUITE INTÉGRÉS (DOGFODING) ====== */
+  :root {
+    --spot-bg: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(234, 184, 107, 0.14), transparent 72%);
+  }
+
+  /* 1. Barre de progression de lecture GPU (reading-progress) */
+  .reading-bar-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .reading-bar-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--gal-brass);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+
+  /* 2. Bouton et modale Palette de Commandes (command-palette, Ctrl+K / ⌘K) */
+  .cmdk-trigger {
+    border: 0;
+    border-radius: var(--gal-r-s);
+    background: var(--gal-wall-panel);
+    box-shadow: var(--gal-shadow-wall-card);
+    color: var(--gal-wall-muted);
+    padding: 7px 12px;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), color var(--gal-dur-fast) var(--gal-ease-out);
+  }
+  .cmdk-trigger:hover {
+    background: var(--gal-wall-panel-hover);
+    color: var(--gal-wall-ink);
+  }
+  .cmdk-trigger kbd {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--gal-wall);
+    color: var(--gal-brass);
+    font-size: 12px;
+  }
+
+  dialog.cmdk-dialog {
+    width: min(620px, calc(100vw - 24px));
+    border: 0;
+    border-radius: var(--gal-r-l);
+    padding: 0;
+    background: var(--gal-wall-panel);
+    color: var(--gal-wall-ink);
+    box-shadow: var(--gal-shadow-cmd);
+    overflow: hidden;
+  }
+  dialog.cmdk-dialog::backdrop { background: var(--gal-backdrop); }
+
+  .cmdk-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--gal-wall-line);
+  }
+  .cmdk-input {
+    flex: 1;
+    border: 0;
+    background: transparent;
+    color: var(--gal-wall-ink);
+    font-size: 16px;
+    padding: 4px 0;
+  }
+  .cmdk-input:focus-visible { outline: none; }
+  .cmdk-input::placeholder { color: var(--gal-wall-dim); }
+  .cmdk-list {
+    max-height: 360px;
+    overflow-y: auto;
+    padding: 8px;
+    display: grid;
+    gap: 4px;
+  }
+  .cmdk-row {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--gal-wall-ink);
+    padding: 10px 12px;
+    border-radius: var(--gal-r-s);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .cmdk-row:hover,
+  .cmdk-row:focus-visible {
+    background: var(--gal-wall-panel-hover);
+  }
+  .cmdk-row small {
+    font-family: var(--gal-font-mono);
+    font-size: 12px;
+    color: var(--gal-brass);
+    font-weight: 700;
+  }
+
+  /* 3. Effet projecteur directionnel (spotlight-card) sur les 4 pôles */
+  .pole-col {
+    position: relative;
+    overflow: hidden;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pole-col::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--spot-bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--gal-dur) var(--gal-ease-out);
+    }
+    .pole-col:hover::before { opacity: 1; }
   }
 
   .stage-cta-row {
@@ -1017,11 +1150,12 @@
     .voice-back { display: none; }
     .morph-canvas, .layer-slop { min-height: 560px; }
     .suite-h3 { font-size: 21px; }
-    .exhibit-frame { height: 300px; }
+    .exhibit-frame { height: 360px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .intro-curtain { display: none !important; }
+    .reading-bar-track, .pole-col::before { display: none !important; }
     .morph-track { min-height: auto; }
     .morph-sticky { position: static; }
     .scan-beam { display: none; }
@@ -1073,11 +1207,18 @@
         <a href="https://github.com/Karmadibsa/agent-skills-suite" class="hide-sm">GitHub</a>
       </nav>
       <div class="gal-top-actions">
+        <button type="button" class="cmdk-trigger" id="cmdk-open" aria-label="Ouvrir la palette de commandes">
+          <span>Aller à…</span>
+          <kbd>⌘K</kbd>
+        </button>
         <button type="button" class="gal-icon-btn" id="theme-toggle" aria-label="Basculer le thème clair ou sombre" aria-pressed="false">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
         </button>
         <a href="#demarrer" class="gal-btn-nav">Démarrer</a>
       </div>
+    </div>
+    <div class="reading-bar-track" aria-hidden="true">
+      <div class="reading-bar-fill" id="reading-bar-fill"></div>
     </div>
   </header>
 
@@ -1252,18 +1393,18 @@
             </div>
           </div>
 
-          <!-- ACTE 2 : BANC D'ESSAI DES COMPOSANTS EN DIRECT -->
-          <div class="stage-section">
+          <!-- ACTE 2 : BANC D'ESSAI DES COMPOSANTS HORS DU COMMUN EN DIRECT -->
+          <div class="stage-section" id="banc-composants">
             <div class="section-head-row">
               <div>
-                <h2 class="section-title">73 composants vivants. Testés au clavier.</h2>
-                <p class="section-sub">Changez de famille ou d'accent : vos jetons <code>--ui-*</code> pilotent immédiatement chaque démo autonome.</p>
+                <h2 class="section-title">Des composants qui sortent de l'ordinaire. Responsifs.</h2>
+                <p class="section-sub">Oubliez les cartes classiques : testez en direct des flux Sankey, treemaps interactifs, cascades et diffs au clavier comme au doigt.</p>
               </div>
               <div class="bench-controls">
                 <div class="bench-tabs" role="group" aria-label="Familles de composants">
-                  <button type="button" class="bench-tab" data-cat="dataviz" aria-pressed="true">Dataviz</button>
-                  <button type="button" class="bench-tab" data-cat="micro" aria-pressed="false">Micro-interactions</button>
-                  <button type="button" class="bench-tab" data-cat="nav" aria-pressed="false">Navigation</button>
+                  <button type="button" class="bench-tab" data-cat="singuliers" aria-pressed="true">Hors du commun</button>
+                  <button type="button" class="bench-tab" data-cat="decision" aria-pressed="false">Décision &amp; Écarts</button>
+                  <button type="button" class="bench-tab" data-cat="code" aria-pressed="false">Code &amp; Temps</button>
                 </div>
                 <div class="bench-accents" role="group" aria-label="Couleur d'accent des démos">
                   <button type="button" class="accent-dot acc-red" data-acc="#C82323" aria-label="Accent rouge signal" aria-pressed="true"></button>
@@ -1277,18 +1418,18 @@
             <div class="exhibits-grid">
               <article class="exhibit-card">
                 <div class="exhibit-head">
-                  <h3 id="ex-title-a">Graphique gaufre proportionnel</h3>
-                  <span class="exhibit-slug exhibit-tag" id="ex-slug-a">N° 39 · WAFFLE-CHART</span>
+                  <h3 id="ex-title-a">Cascade d’écarts (Waterfall)</h3>
+                  <span class="exhibit-slug exhibit-tag" id="ex-slug-a">N° 17 · WATERFALL-CHART</span>
                 </div>
-                <iframe id="ex-frame-a" class="exhibit-frame" title="Démo composant 1" src="../../../website/composants/waffle-chart/demo.html?theme=light&accent=%23C82323"></iframe>
+                <iframe id="ex-frame-a" class="exhibit-frame" title="Démo composant 1" src="../../../website/composants/waterfall-chart/demo.html?theme=light&accent=%23C82323"></iframe>
               </article>
 
               <article class="exhibit-card">
                 <div class="exhibit-head">
-                  <h3 id="ex-title-b">Dock avec magnification</h3>
-                  <span class="exhibit-slug exhibit-tag" id="ex-slug-b">N° 01 · DOCK-MAGNIFICATION</span>
+                  <h3 id="ex-title-b">Carte hiérarchique cliquable</h3>
+                  <span class="exhibit-slug exhibit-tag" id="ex-slug-b">N° 48 · TREEMAP-DRILL</span>
                 </div>
-                <iframe id="ex-frame-b" class="exhibit-frame" title="Démo composant 2" src="../../../website/composants/dock-magnification/demo.html?theme=light&accent=%23C82323"></iframe>
+                <iframe id="ex-frame-b" class="exhibit-frame" title="Démo composant 2" src="../../../website/composants/treemap-drill/demo.html?theme=light&accent=%23C82323"></iframe>
               </article>
             </div>
 
@@ -1415,6 +1556,17 @@
       </nav>
     </div>
   </footer>
+
+  <!-- Palette de commandes intégrée (composant #21 command-palette adapté au site) -->
+  <dialog class="cmdk-dialog" id="cmdk-dialog" closedby="any" aria-label="Palette de commandes">
+    <div class="cmdk-head">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <label for="cmdk-input" class="visually-hidden">Rechercher une page, une section ou un composant</label>
+      <input id="cmdk-input" class="cmdk-input" type="search" placeholder="Aller vers : Sankey, Treemap, Avant/Après, 24 skills…" autocomplete="off">
+      <button type="button" class="intro-skip" id="cmdk-close" style="margin:0;padding:5px 10px">Échap</button>
+    </div>
+    <div class="cmdk-list" id="cmdk-list"></div>
+  </dialog>
 
   <!-- Capsule de comparaison Voix A / Voix B + bouton Rejouer Intro -->
   <div class="voice-dock" role="region" aria-label="Comparer les deux voix et rejouer l'ouverture">
@@ -1560,19 +1712,93 @@
   const exBSlug = document.getElementById('ex-slug-b');
 
   const catalog = {
-    dataviz: [
-      { slug: 'waffle-chart', title: 'Graphique gaufre proportionnel', code: 'N° 39 · WAFFLE-CHART' },
-      { slug: 'dock-magnification', title: 'Dock avec magnification', code: 'N° 01 · DOCK-MAGNIFICATION' }
+    singuliers: [
+      { slug: 'waterfall-chart', title: 'Cascade d’écarts (Waterfall)', code: 'N° 17 · WATERFALL-CHART' },
+      { slug: 'treemap-drill', title: 'Carte hiérarchique cliquable', code: 'N° 48 · TREEMAP-DRILL' }
     ],
-    micro: [
-      { slug: 'kpi-tile', title: 'Tuile KPI avec écart mesuré', code: 'N° 38 · KPI-TILE' },
-      { slug: 'calendar-heatmap', title: 'Carte thermique calendaire', code: 'N° 15 · CALENDAR-HEATMAP' }
+    decision: [
+      { slug: 'what-if-slider', title: 'Simulateur « Et si… » en direct', code: 'N° 33 · WHAT-IF-SLIDER' },
+      { slug: 'version-diff', title: 'Comparateur de versions', code: 'N° 50 · VERSION-DIFF' }
     ],
-    nav: [
-      { slug: 'command-palette', title: 'Palette de commandes clavier', code: 'N° 21 · COMMAND-PALETTE' },
-      { slug: 'segmented-control', title: 'Contrôle segmenté fluide', code: 'N° 19 · SEGMENTED-CONTROL' }
+    code: [
+      { slug: 'semantic-zoom-timeline', title: 'Frise à zoom sémantique', code: 'N° 49 · SEMANTIC-ZOOM-TIMELINE' },
+      { slug: 'sankey-diagram', title: 'Diagramme de flux (Sankey)', code: 'N° 18 · SANKEY-DIAGRAM' }
     ]
   };
+  cat = 'singuliers';
+
+  /* ====== 4. COMPOSANTS NATIFS INTÉGRÉS (reading-progress + spotlight + command-palette) ====== */
+  const readingFill = document.getElementById('reading-bar-fill');
+  function updateReadingBar() {
+    if (reducedMotion || !readingFill) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = h > 0 ? Math.max(0, Math.min(1, window.scrollY / h)) : 0;
+    readingFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+  window.addEventListener('scroll', updateReadingBar, { passive: true });
+  updateReadingBar();
+
+  document.querySelectorAll('.pole-col').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
+      card.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
+    });
+  });
+
+  const cmdkDlg = document.getElementById('cmdk-dialog');
+  const cmdkInput = document.getElementById('cmdk-input');
+  const cmdkList = document.getElementById('cmdk-list');
+  const cmdkItems = [
+    { label: 'Transformation Avant / Après au scroll', tag: 'ACTE 1', run: () => document.getElementById('morph-track').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Banc : Cascade Waterfall + Treemap', tag: 'HORS DU COMMUN', run: () => { cat = 'singuliers'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Banc : Simulateur « Et si… » + Diff versions', tag: 'DÉCISION', run: () => { cat = 'decision'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Banc : Frise sémantique + Diagramme Sankey', tag: 'CODE & TEMPS', run: () => { cat = 'code'; syncCatButtons(); updateFrames(); document.getElementById('banc-composants').scrollIntoView({ behavior: 'smooth' }); } },
+    { label: 'Parcourir les 73 composants autonomes', tag: 'PAGE', href: 'composants.html' },
+    { label: 'Lire les 13 fiches de connaissances [N1–N5]', tag: 'PAGE', href: 'connaissances.html' },
+    { label: 'Installer avec le prompt one-shot', tag: 'ACTION', run: () => document.getElementById('demarrer').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Rejouer l’animation d’ouverture', tag: 'MOTION', run: () => playIntro() }
+  ];
+
+  function syncCatButtons() {
+    document.querySelectorAll('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === cat ? 'true' : 'false'));
+  }
+
+  function renderCmdk() {
+    const q = cmdkInput.value.trim().toLowerCase();
+    const res = cmdkItems.filter((it) => !q || it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q));
+    cmdkList.innerHTML = res.map((it, idx) => `
+      <button type="button" class="cmdk-row" data-cmdk-idx="${idx}">
+        <span>${it.label}</span>
+        <small>${it.tag}</small>
+      </button>
+    `).join('');
+    cmdkList.querySelectorAll('[data-cmdk-idx]').forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const target = res[idx];
+        cmdkDlg.close();
+        if (target.href) location.href = target.href;
+        else if (target.run) target.run();
+      });
+    });
+  }
+
+  function openCmdk() {
+    cmdkInput.value = '';
+    renderCmdk();
+    cmdkDlg.showModal();
+    cmdkInput.focus();
+  }
+  document.getElementById('cmdk-open').addEventListener('click', openCmdk);
+  document.getElementById('cmdk-close').addEventListener('click', () => cmdkDlg.close());
+  cmdkInput.addEventListener('input', renderCmdk);
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdkDlg.open) cmdkDlg.close(); else openCmdk();
+    }
+  });
 
   function updateFrames() {
     const pair = catalog[cat];

@@ -64,6 +64,7 @@ Polices auto-hébergées (`SIL OFL 1.1`, 0 requête réseau externe) :
 
 - **Ouverture startup non bloquante (`< 900 ms`, `1` fois par session) :** tracé SVG du viseur + micro-compteur `tabular-nums` + barre GPU (`scaleX`) suivis d'une levée de rideau (`translateY(-100%)`, `--gal-dur-curtain`) et de la révélation cinétique du titre (`clip-path` + `translateY`). Toujours interruptible au clic, à la touche `Escape` ou au premier scroll, désactivée sous `prefers-reduced-motion: reduce`, et rejouable manuellement (`↻ Intro`).
 - **Transformation Avant/Après pilotée par le défilement :** aucune barre `<input type="range">` ; une interface HTML/CSS réelle se transforme au fil du scroll entre le rendu *Sans suite* (slop IA détecté) et *Avec suite* (calibré `0 fort`) via ligne laser et `clip-path`, avec 3 boutons d'étape accessibles au clavier et en mode immobile.
+- **Composants maison intégrés & banc hors du commun :** la coquille adopte nativement `reading-progress` (barre GPU `2 px`), `command-palette` (`Ctrl+K` / `⌘K`), `spotlight-card` (desktop pointeur fin uniquement) et prévoit `bottom-tab-bar` sur mobile en Porte 6. Le banc de démonstration met en avant des composants visuellement singuliers et pleinement responsifs (`waterfall-chart`, `treemap-drill`, `what-if-slider`, `version-diff`, `semantic-zoom-timeline`, `sankey-diagram`) plutôt qu'un dock macOS.
 - **Sobriété GPU :** animer uniquement `transform`, `opacity`, `clip-path` et `stroke-dashoffset` ; zéro animation sur `width`/`top`, zéro `ease-in`, zéro boucle permanente sur le texte.
 
 ---
