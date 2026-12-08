@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Graphique raconté pas à pas</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="as-card" data-annotated-story data-snippet aria-labelledby="as-title">
+      <header class="as-head">
+        <div>
+          <strong id="as-title">Visites quotidiennes après la refonte (janvier – août)</strong>
+          <span class="as-sub">Passez d'une étape à l'autre ou affichez l'ensemble sans filtre</span>
+        </div>
+        <div class="as-actions">
+          <button type="button" class="as-btn" data-prev>Précédent</button>
+          <button type="button" class="as-btn" data-next>Suivant</button>
+          <button type="button" class="as-btn" data-all aria-pressed="false">Tout voir</button>
+        </div>
+      </header>
+
+      <div class="as-layout">
+        <div class="as-chart-wrap">
+          <svg class="as-svg" viewBox="0 0 420 200" role="img" aria-label="Courbe mensuelle de janvier à août montrant le creux de mars et la reprise d'été" data-svg></svg>
+          <p class="as-callout" data-callout aria-live="polite"></p>
+        </div>
+
+        <ol class="as-steps" data-steps>
+          <li><button type="button" class="as-step" data-step="0" data-range="0,2" data-focus="1" aria-pressed="true"><strong>1. Base hivernale stable</strong><span>Janvier à mars : entre 1 200 et 1 350 visites par jour avant tout changement.</span></button></li>
+          <li><button type="button" class="as-step" data-step="1" data-range="2,4" data-focus="3" aria-pressed="false"><strong>2. Chute passagère à la bascule</strong><span>Avril : −28 % pendant 10 jours à cause d'une redirection oubliée sur l'ancien domaine.</span></button></li>
+          <li><button type="button" class="as-step" data-step="2" data-range="4,6" data-focus="5" aria-pressed="false"><strong>3. Correction et rebond</strong><span>Juin : une fois les anciens liens rétablis, le trafic dépasse le niveau d'avant refonte.</span></button></li>
+          <li><button type="button" class="as-step" data-step="3" data-range="6,7" data-focus="7" aria-pressed="false"><strong>4. Nouveau palier d'été</strong><span>Août : 2 140 visites par jour (+68 % par rapport au trimestre de départ).</span></button></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <script src="story.js"></script>
+</body>
+</html>

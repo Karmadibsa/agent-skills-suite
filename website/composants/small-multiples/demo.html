@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Petits multiples synchronisés</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="multiples.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="sm-card" data-small-multiples data-snippet aria-labelledby="sm-title">
+      <header class="sm-head">
+        <div>
+          <strong id="sm-title">Commandes hebdomadaires par région</strong>
+          <span class="sm-sub" data-scale-note>Échelle commune (0 à 180) · classées par volume actuel</span>
+        </div>
+        <div class="sm-toggle" role="group" aria-label="Mode d'échelle">
+          <button type="button" class="sm-btn" data-scale="shared" aria-pressed="true">Échelle commune</button>
+          <button type="button" class="sm-btn" data-scale="own" aria-pressed="false">Échelle propre</button>
+        </div>
+      </header>
+
+      <div class="sm-grid" data-grid></div>
+      <p class="sm-readout" data-readout aria-live="polite">Survolez ou utilisez les flèches gauche/droite sur une vignette pour synchroniser le repère.</p>
+    </section>
+  </main>
+  <script src="multiples.js"></script>
+</body>
+</html>

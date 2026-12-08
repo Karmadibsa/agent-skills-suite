@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Total décomposable</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="breakdown.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="tb-card" data-total-breakdown data-snippet aria-labelledby="tb-label">
+      <div class="tb-kpi">
+        <span id="tb-label" class="tb-kicker">Facture mensuelle estimée</span>
+        <button type="button" class="tb-trigger" data-trigger aria-expanded="true" aria-controls="tb-panel">
+          <span class="tb-amount" data-total-display>4 860 €</span>
+          <span class="tb-hint">Voir la décomposition</span>
+        </button>
+      </div>
+
+      <div class="tb-panel" id="tb-panel" data-panel>
+        <div class="tb-panel-head">
+          <strong>Détail des 5 postes</strong>
+          <button type="button" class="tb-close" data-close aria-label="Fermer la décomposition">Fermer</button>
+        </div>
+        <table class="tb-table" data-table></table>
+        <p class="tb-foot" data-check aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <script src="breakdown.js"></script>
+</body>
+</html>

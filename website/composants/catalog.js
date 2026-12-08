@@ -934,7 +934,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "intensity-zones",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Zones d'intensité",
     "terms": [
       "intensity zones chart",
@@ -949,7 +949,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Durée et part de chaque zone écrites ; aucune information portée par la seule couleur.",
     "note": "Comportement attendu : Zones ordonnées, couleurs en progression, durée et part écrites pour chaque zone.",
-    "issue": 16
+    "issue": 16,
+    "code": {
+      "css": "zones.css",
+      "js": "zones.js",
+      "note": "Renseignez ZONES (ordre croissant de seuil et durée en secondes) : les proportions, la barre et la liste interactive s'actualisent ensemble."
+    }
   },
   {
     "slug": "project-timeline",
@@ -1439,7 +1444,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "total-breakdown",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Total décomposable",
     "terms": [
       "drill-down total",
@@ -1455,12 +1460,17 @@ window.COMPONENT_CATALOG = [
     "reduced": "Ouverture sans glissement ni agrandissement.",
     "keyboard": "Le chiffre est un bouton avec aria-expanded ; Échap referme et rend le focus ; la décomposition est un tableau.",
     "note": "Comportement attendu : popover natif (attribut popover) sur ordinateur, feuille sur téléphone ; somme vérifiée (écart d'arrondi affiché s'il y en a un).",
-    "issue": 42
+    "issue": 42,
+    "code": {
+      "css": "breakdown.css",
+      "js": "breakdown.js",
+      "note": "Passez DISPLAYED_TOTAL et PARTS : le tableau trie les postes par montant décroissant, trace les barres et vérifie l'écart éventuel avec le total affiché."
+    }
   },
   {
     "slug": "percentile-strip",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Où je me situe",
     "terms": [
       "percentile strip",
@@ -1476,7 +1486,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Points placés d'emblée, sans regroupement animé.",
     "keyboard": "Résumé textuel ; flèches pour passer de point en point si l'exploration est utile.",
     "note": "Comportement attendu : points empilés sans chevauchement (essaim simple) ; centiles calculés et écrits ; jamais de donnée personnelle d'autrui affichée.",
-    "issue": 43
+    "issue": 43,
+    "code": {
+      "css": "strip.css",
+      "js": "strip.js",
+      "note": "Alimentez VALUES (au moins 20 valeurs anonymisées) et YOU_INDEX : les quartiles P25/P50/P75 et l'essaim sans chevauchement sont calculés automatiquement."
+    }
   },
   {
     "slug": "status-history",
@@ -1528,7 +1543,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "small-multiples",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Petits multiples synchronisés",
     "terms": [
       "small multiples",
@@ -1544,12 +1559,17 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Flèches gauche et droite déplacent le curseur commun ; les valeurs du moment sont annoncées pour la case focalisée.",
     "note": "Comportement attendu : échelle commune par défaut, option « échelle propre » signalée ; cases triées par une valeur utile, pas par ordre alphabétique.",
-    "issue": 46
+    "issue": 46,
+    "code": {
+      "css": "multiples.css",
+      "js": "multiples.js",
+      "note": "Renseignez PERIODS et SERIES : le tri par dernière valeur, l'échelle commune par défaut et le curseur synchronisé souris/clavier sont prêts."
+    }
   },
   {
     "slug": "annotated-story",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Graphique raconté pas à pas",
     "terms": [
       "guided chart walkthrough",
@@ -1565,12 +1585,17 @@ window.COMPONENT_CATALOG = [
     "reduced": "Les mises en avant changent sans transition.",
     "keyboard": "Étapes en liste de boutons ; l'annotation courante est annoncée ; « Tout voir » enlève les mises en avant.",
     "note": "Comportement attendu : annotations écrites dans le HTML (lisibles sans JS) ; IntersectionObserver sur ordinateur, sans bloquer le défilement.",
-    "issue": 47
+    "issue": 47,
+    "code": {
+      "css": "story.css",
+      "js": "story.js",
+      "note": "Écrivez les étapes dans le HTML avec data-range=\"debut,fin\" et data-focus ; le script surligne la zone et laisse « Tout voir » libérer l'ensemble."
+    }
   },
   {
     "slug": "treemap-drill",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Carte proportionnelle navigable",
     "terms": [
       "zoomable treemap",
@@ -1586,7 +1611,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Changement de niveau sans zoom animé.",
     "keyboard": "Les rectangles sont des boutons dans l'ordre de taille ; Entrée descend, Retour arrière remonte ; le fil d'Ariane est une nav.",
     "note": "Comportement attendu : algorithme « squarified » maison, sans bibliothèque ; libellés seulement s'ils tiennent, sinon au survol ; même données que la liste mobile.",
-    "issue": 48
+    "issue": 48,
+    "code": {
+      "css": "treemap.css",
+      "js": "treemap.js",
+      "note": "Alimentez l'arbre TREE sur 2 ou 3 niveaux : la mise en page binaire sur ordinateur et la liste triée sur mobile lisent exactement les mêmes données."
+    }
   },
   {
     "slug": "semantic-zoom-timeline",

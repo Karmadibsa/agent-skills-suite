@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Carte proportionnelle navigable</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="treemap.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="tm-card" data-treemap-drill data-snippet aria-labelledby="tm-title">
+      <header class="tm-head">
+        <div>
+          <strong id="tm-title">Budget annuel produit — Répartition hiérarchique</strong>
+          <nav class="tm-crumb" aria-label="Fil d'Ariane" data-crumb></nav>
+        </div>
+        <button type="button" class="tm-up" data-up hidden>Remonter</button>
+      </header>
+
+      <div class="tm-canvas" data-canvas role="group" aria-label="Carte proportionnelle des postes"></div>
+      <ol class="tm-mobile-list" data-mobile-list></ol>
+      <p class="tm-readout" data-readout aria-live="polite">Cliquez une zone (ou Entrée) pour explorer ses sous-postes ; Retour arrière remonte.</p>
+    </section>
+  </main>
+  <script src="treemap.js"></script>
+</body>
+</html>

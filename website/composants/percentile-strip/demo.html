@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Où je me situe</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="strip.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="ps-card" data-percentile-strip data-snippet aria-labelledby="ps-title">
+      <figcaption id="ps-title" class="ps-head">
+        <strong data-headline>Plus rapide que 82 % des 28 dossiers comparables</strong>
+        <span class="ps-sub" data-sub>Délai de traitement (en heures) · bande grisée = zone habituelle (P25–P75)</span>
+      </figcaption>
+
+      <div class="ps-plot" data-plot>
+        <div class="ps-iqr" data-iqr aria-hidden="true"></div>
+        <div class="ps-axis" aria-hidden="true"></div>
+        <div class="ps-dots" data-dots role="group" aria-label="Distribution des dossiers (flèches gauche et droite pour explorer)"></div>
+      </div>
+
+      <div class="ps-ticks" aria-hidden="true">
+        <span>0 h</span>
+        <span data-p25>P25</span>
+        <span data-med>Médiane</span>
+        <span data-p75>P75</span>
+        <span>60 h</span>
+      </div>
+
+      <p class="ps-readout" data-readout aria-live="polite">Votre dossier : 14 h (zone des plus rapides).</p>
+    </figure>
+  </main>
+  <script src="strip.js"></script>
+</body>
+</html>

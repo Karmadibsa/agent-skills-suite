@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Zones d'intensité</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="zones.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="iz-card" data-intensity-zones data-snippet aria-labelledby="iz-title">
+      <figcaption id="iz-title" class="iz-head">
+        <strong>Répartition par zone d'effort — Sortie 1 h 15</strong>
+        <span class="iz-sub">Zones ordonnées de Z1 à Z5 · cliquez une ligne pour l'isoler</span>
+      </figcaption>
+      <div class="iz-bar" data-bar role="group" aria-label="Barre des zones d'effort"></div>
+      <ol class="iz-list" data-list></ol>
+      <p class="iz-readout" data-readout aria-live="polite">42 % du temps (31 min) en zone 2 (Endurance fondamentale).</p>
+    </figure>
+  </main>
+  <script src="zones.js"></script>
+</body>
+</html>
