@@ -96,6 +96,13 @@
   .as-layout { grid-template-columns: 1fr; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .as-path-init {
+    stroke-dasharray: 1;
+    animation: as-draw 760ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  }
+  @keyframes as-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
 @media (prefers-reduced-motion: reduce) {
   .as-step, .as-btn { transition: none; }
 }

@@ -38,6 +38,19 @@
 .wf-readout { margin: 12px 0 0; color: var(--wf-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .wf-readout strong { color: var(--wf-text); }
 
+@media (prefers-reduced-motion: no-preference) {
+  .wf-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: wf-in 540ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  }
+  .wf-bar:nth-of-type(2) { animation-delay: 65ms; }
+  .wf-bar:nth-of-type(3) { animation-delay: 130ms; }
+  .wf-bar:nth-of-type(4) { animation-delay: 195ms; }
+  .wf-bar:nth-of-type(5) { animation-delay: 260ms; }
+  .wf-bar:nth-of-type(6) { animation-delay: 325ms; }
+  @keyframes wf-in { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .wf-bar { transition: none; }
 }

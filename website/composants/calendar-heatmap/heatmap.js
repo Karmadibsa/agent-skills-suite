@@ -36,6 +36,7 @@
       btn.setAttribute('role', 'gridcell');
       btn.setAttribute('aria-label', `${label} : ${val} séance${val > 1 ? 's' : ''}`);
       btn.dataset.idx = String(idx);
+      btn.style.setProperty('--col', String(Math.floor(idx / 7)));
       const inspect = () => {
         readout.innerHTML = `<strong>${label}</strong> : ${val} séance${val > 1 ? 's' : ''}`;
       };

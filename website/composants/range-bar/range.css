@@ -74,6 +74,21 @@
   .rb-track { grid-column: 1 / -1; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .rb-span {
+    transform-origin: left center;
+    animation: rb-in 580ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  }
+  .rb-med {
+    animation: rb-dot 360ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) 240ms backwards;
+  }
+  .rb-list li:nth-child(2) .rb-span { animation-delay: 55ms; }
+  .rb-list li:nth-child(3) .rb-span { animation-delay: 110ms; }
+  .rb-list li:nth-child(4) .rb-span { animation-delay: 165ms; }
+  .rb-list li:nth-child(5) .rb-span { animation-delay: 220ms; }
+  @keyframes rb-in { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+  @keyframes rb-dot { from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .rb-row { transition: none; }
 }

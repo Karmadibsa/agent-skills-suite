@@ -33,6 +33,7 @@
       const stateName = e.state === 'ok' ? 'Normal' : e.state === 'warn' ? 'Ralentissement' : 'Panne';
       b.setAttribute('aria-label', `${e.label} : ${stateName} — ${e.note}`);
       b.title = `${e.label} : ${stateName}`;
+      b.style.setProperty('--i', String(i));
       barsEl.append(b);
       return b;
     });

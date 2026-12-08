@@ -88,6 +88,13 @@
 
 .od-hint { margin: 0; color: var(--od-muted); font-size: 0.875rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .od-path-init {
+    stroke-dasharray: 1;
+    animation: od-draw 760ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  }
+  @keyframes od-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
 @media (prefers-reduced-motion: reduce) {
   .od-btn, .od-brush { transition: none; }
 }

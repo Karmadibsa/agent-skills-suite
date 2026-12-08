@@ -47,9 +47,11 @@
       const labelsHtml = pts.map((p, i) => `<text x="${p[0].toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="11" fill="var(--as-muted)">${MONTHS[i]}</text>`).join('');
       const dotsHtml = pts.map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="var(--as-series)"/>`).join('');
 
+      const animCls = svg.dataset.drawn ? '' : ' class="as-path-init"';
+      svg.dataset.drawn = '1';
       svg.innerHTML = `${bandHtml}
         <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--as-line)" stroke-width="1"/>
-        <path d="${pathD}" fill="none" stroke="var(--as-series)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path${animCls} pathLength="1" d="${pathD}" fill="none" stroke="var(--as-series)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         ${dotsHtml}
         ${focusDotHtml}
         ${labelsHtml}`;

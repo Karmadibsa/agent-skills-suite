@@ -32,6 +32,7 @@
       miniSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="var(--od-muted)" stroke-width="1.6" stroke-linecap="round"/>`;
     };
 
+    let drawnMain = false;
     const render = () => {
       const slice = DATA.slice(start, end + 1);
       const w = 600, h = 180, padX = 30, padY = 22;
@@ -44,12 +45,14 @@
       const dots = pts.length <= 26
         ? pts.map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" fill="var(--od-accent)"/>`).join('')
         : '';
+      const animCls = drawnMain ? '' : ' class="od-path-init"';
+      drawnMain = true;
 
       const first = slice[0];
       const mid = slice[Math.floor(slice.length / 2)];
       const last = slice[slice.length - 1];
       mainSvg.innerHTML = `<line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--od-line)" stroke-width="1"/>
-        <path d="${pathD}" fill="none" stroke="var(--od-series)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path${animCls} pathLength="1" d="${pathD}" fill="none" stroke="var(--od-series)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         ${dots}
         <text x="${padX}" y="${h - 4}" font-size="11" fill="var(--od-muted)">${first.label}</text>
         <text x="${w / 2}" y="${h - 4}" text-anchor="middle" font-size="11" fill="var(--od-muted)">${mid.label}</text>

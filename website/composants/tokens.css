@@ -47,3 +47,148 @@
 
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
+
+/* 6 Directions Artistiques complètes pour tester les composants en contexte (catalogue & modale) */
+:root[data-da="galerie"] {
+  color-scheme: dark;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-display: 'Fraunces', Georgia, serif;
+  --ui-bg: #0E161B;
+  --ui-surface: #131E25;
+  --ui-text: #F7F5F0;
+  --ui-muted: #B6C3CA;
+  --ui-line: rgba(255, 255, 255, 0.14);
+  --ui-accent: #EAB86B;
+  --ui-accent-text: #080D10;
+  --ui-danger: #FCA5A5;
+  --ui-success: #6EE7B7;
+  --ui-radius-s: 6px;
+  --ui-radius-m: 12px;
+  --ui-radius-l: 18px;
+  --ui-chart-1: #F08A7A;
+  --ui-chart-2: #7BA6F7;
+  --ui-chart-3: #6EE7B7;
+  --ui-chart-4: #EAB86B;
+  --ui-chart-5: #94A3B8;
+  --ui-chart-neutral: #4A5861;
+}
+
+:root[data-da="editorial"] {
+  color-scheme: light;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-display: 'Fraunces', Georgia, serif;
+  --ui-bg: #FAF6EE;
+  --ui-surface: #FFFFFF;
+  --ui-text: #161310;
+  --ui-muted: #5A534A;
+  --ui-line: rgba(22, 19, 16, 0.14);
+  --ui-accent: #B91C1C;
+  --ui-accent-text: #FFFFFF;
+  --ui-danger: #991B1B;
+  --ui-success: #15803D;
+  --ui-radius-s: 2px;
+  --ui-radius-m: 4px;
+  --ui-radius-l: 8px;
+  --ui-chart-1: #B91C1C;
+  --ui-chart-2: #1D4ED8;
+  --ui-chart-3: #15803D;
+  --ui-chart-4: #B45309;
+  --ui-chart-5: #52525B;
+  --ui-chart-neutral: #D6D0C4;
+}
+
+:root[data-da="clinique"] {
+  color-scheme: light;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-bg: #F3F6FA;
+  --ui-surface: #FFFFFF;
+  --ui-text: #0F172A;
+  --ui-muted: #475569;
+  --ui-line: rgba(15, 23, 42, 0.12);
+  --ui-accent: #1D4ED8;
+  --ui-accent-text: #FFFFFF;
+  --ui-danger: #DC2626;
+  --ui-success: #059669;
+  --ui-radius-s: 6px;
+  --ui-radius-m: 10px;
+  --ui-radius-l: 14px;
+  --ui-chart-1: #1D4ED8;
+  --ui-chart-2: #0284C7;
+  --ui-chart-3: #059669;
+  --ui-chart-4: #D97706;
+  --ui-chart-5: #64748B;
+  --ui-chart-neutral: #CBD5E1;
+}
+
+:root[data-da="terminal"] {
+  color-scheme: dark;
+  --ui-font-ui: 'JetBrains Mono', ui-monospace, monospace;
+  --ui-font-display: 'JetBrains Mono', ui-monospace, monospace;
+  --ui-bg: #080D0B;
+  --ui-surface: #0F1814;
+  --ui-text: #E6F5EC;
+  --ui-muted: #8FB39E;
+  --ui-line: rgba(52, 211, 153, 0.22);
+  --ui-accent: #34D399;
+  --ui-accent-text: #06110C;
+  --ui-danger: #FB7185;
+  --ui-success: #34D399;
+  --ui-radius-s: 4px;
+  --ui-radius-m: 6px;
+  --ui-radius-l: 10px;
+  --ui-chart-1: #34D399;
+  --ui-chart-2: #38BDF8;
+  --ui-chart-3: #FBBF24;
+  --ui-chart-4: #F472B6;
+  --ui-chart-5: #94A3B8;
+  --ui-chart-neutral: #1F352B;
+}
+
+:root[data-da="atelier"] {
+  color-scheme: dark;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-display: 'Fraunces', Georgia, serif;
+  --ui-bg: #181412;
+  --ui-surface: #231D1A;
+  --ui-text: #F6EFE7;
+  --ui-muted: #BFB3A6;
+  --ui-line: rgba(251, 146, 60, 0.22);
+  --ui-accent: #FB923C;
+  --ui-accent-text: #140B05;
+  --ui-danger: #FCA5A5;
+  --ui-success: #4ADE80;
+  --ui-radius-s: 8px;
+  --ui-radius-m: 16px;
+  --ui-radius-l: 22px;
+  --ui-chart-1: #FB923C;
+  --ui-chart-2: #FACC15;
+  --ui-chart-3: #4ADE80;
+  --ui-chart-4: #60A5FA;
+  --ui-chart-5: #A8A29E;
+  --ui-chart-neutral: #443933;
+}
+
+:root[data-da="botanique"] {
+  color-scheme: light;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-display: 'Fraunces', Georgia, serif;
+  --ui-bg: #EEF3EE;
+  --ui-surface: #FAFDF9;
+  --ui-text: #13241B;
+  --ui-muted: #475D50;
+  --ui-line: rgba(19, 36, 27, 0.14);
+  --ui-accent: #15803D;
+  --ui-accent-text: #FFFFFF;
+  --ui-danger: #DC2626;
+  --ui-success: #15803D;
+  --ui-radius-s: 8px;
+  --ui-radius-m: 14px;
+  --ui-radius-l: 20px;
+  --ui-chart-1: #15803D;
+  --ui-chart-2: #0F766E;
+  --ui-chart-3: #CA8A04;
+  --ui-chart-4: #C2410C;
+  --ui-chart-5: #64748B;
+  --ui-chart-neutral: #CBD8CC;
+}

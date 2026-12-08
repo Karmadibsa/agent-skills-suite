@@ -98,6 +98,10 @@
   .wf-grid { max-width: 280px; width: 100%; justify-self: center; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .wf-cell { animation: waf-in 420ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards; }
+  @keyframes waf-in { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .wf-cell { transition: none; }
 }

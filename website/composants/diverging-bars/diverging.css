@@ -129,6 +129,15 @@
   .dv-track { grid-column: 1 / -1; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .dv-bar { animation: dv-grow 580ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards; }
+  .dv-list li:nth-child(2) .dv-bar { animation-delay: 55ms; }
+  .dv-list li:nth-child(3) .dv-bar { animation-delay: 110ms; }
+  .dv-list li:nth-child(4) .dv-bar { animation-delay: 165ms; }
+  .dv-list li:nth-child(5) .dv-bar { animation-delay: 220ms; }
+  .dv-list li:nth-child(6) .dv-bar { animation-delay: 275ms; }
+  @keyframes dv-grow { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .dv-row { transition: none; }
 }

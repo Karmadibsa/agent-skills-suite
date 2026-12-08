@@ -93,6 +93,16 @@
 .fn-readout { margin: 0; color: var(--fn-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .fn-readout strong { color: var(--fn-text); }
 
+@media (prefers-reduced-motion: no-preference) {
+  .fn-fill {
+    animation: fn-grow 600ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  }
+  .fn-list li:nth-child(2) .fn-fill { animation-delay: 65ms; }
+  .fn-list li:nth-child(3) .fn-fill { animation-delay: 130ms; }
+  .fn-list li:nth-child(4) .fn-fill { animation-delay: 195ms; }
+  .fn-list li:nth-child(5) .fn-fill { animation-delay: 260ms; }
+  @keyframes fn-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .fn-step { transition: none; }
 }

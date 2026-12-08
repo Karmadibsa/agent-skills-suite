@@ -59,6 +59,14 @@
 .sh-dot.sh-down { background: var(--sh-down); }
 .sh-detail { margin: 0; padding-top: 10px; border-top: 1px solid var(--sh-line); color: var(--sh-muted); font-size: 0.875rem; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .sh-bar {
+    transform-origin: bottom;
+    animation: sh-rise 420ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+    animation-delay: calc(var(--i, 0) * 14ms);
+  }
+  @keyframes sh-rise { from { opacity: 0; transform: scaleY(0); } to { opacity: 1; transform: scaleY(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .sh-bar { transition: none; }
   .sh-bar:hover, .sh-bar[aria-selected="true"] { transform: none; }

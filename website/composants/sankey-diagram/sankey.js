@@ -39,10 +39,13 @@
     links.forEach((l) => { const r = tb.insertRow(); r.insertCell().textContent = l.s.label; r.insertCell().textContent = l.t.label; r.insertCell().textContent = fmt(l.value); });
     det.append(table); fig.append(det);
 
-    let svg;
+    let svg, drawn = false;
     const draw = () => {
       const W = Math.max(plot.clientWidth, 560), H = plot.clientHeight;
       if (!plot.clientWidth) return;
+      const animate = !drawn;
+      drawn = true;
+      plot.classList.toggle('is-anim', animate);
       const NW = 12, PAD = 14, T = 6, B = 6;
       // Marges = largeur réelle des libellés de la première et de la dernière colonne
       const ctx = (draw.c ||= document.createElement('canvas').getContext('2d'));
@@ -68,12 +71,14 @@
       const gl = mk('g', { 'aria-hidden': 'true' }, svg);
       links.forEach((l) => {
         const xa = l.s.x + NW, xb = l.t.x, xm = (xa + xb) / 2;
-        l.el = mk('path', { class: 'sankey-link', d: `M${xa},${l.sy}C${xm},${l.sy} ${xm},${l.ty} ${xb},${l.ty}`, 'stroke-width': Math.max(l.value * k, 1) }, gl);
+        l.el = mk('path', { class: 'sankey-link', pathLength: '1', d: `M${xa},${l.sy}C${xm},${l.sy} ${xm},${l.ty} ${xb},${l.ty}`, 'stroke-width': Math.max(l.value * k, 1) }, gl);
+        l.el.style.setProperty('--col', String(l.s.col));
         // Un flux prend la couleur de sa source, sauf si la source est neutre (couleur 5) : il prend alors celle de sa cible
         l.el.style.stroke = color(Number(l.s.color) === 5 ? l.t : l.s);
       });
       nodes.forEach((n) => {
         const g = mk('g', { class: 'sankey-node', tabindex: 0, role: 'img', 'aria-label': `${n.label} : ${fmt(n.value)}` }, svg);
+        g.style.setProperty('--col', String(n.col));
         const r = mk('rect', { x: n.x, y: n.y, width: NW, height: n.h, rx: 2 }, g); r.style.fill = color(n);
         const right = n.col > 0; // première colonne : libellé à gauche ; les autres : à droite
         const t = mk('text', { class: 'sankey-label', x: right ? n.x + NW + 6 : n.x - 6, y: n.y + n.h / 2 + 4, 'text-anchor': right ? 'start' : 'end', 'aria-hidden': 'true' }, g);

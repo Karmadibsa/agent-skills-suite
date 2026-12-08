@@ -49,7 +49,7 @@
             <span class="sm-tile-val" data-val>${s.values[cursorIdx]}</span>
           </div>
           <svg class="sm-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-            <path d="${pathD}" fill="none" stroke="var(--sm-series)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="sm-path" pathLength="1" d="${pathD}" fill="none" stroke="var(--sm-series)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <line data-line x1="${curPt[0].toFixed(1)}" y1="4" x2="${curPt[0].toFixed(1)}" y2="${h - 4}" stroke="var(--sm-muted)" stroke-width="1" stroke-dasharray="3 3"/>
             <circle data-dot cx="${curPt[0].toFixed(1)}" cy="${curPt[1].toFixed(1)}" r="3.5" fill="var(--sm-accent)"/>
           </svg>

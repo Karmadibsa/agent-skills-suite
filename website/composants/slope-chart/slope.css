@@ -42,6 +42,14 @@
 .sl-readout { margin: 12px 0 0; color: var(--sl-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .sl-readout strong { color: var(--sl-text); }
 
+@media (prefers-reduced-motion: no-preference) {
+  .sl-stroke {
+    stroke-dasharray: 1;
+    animation: sl-draw 680ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  @keyframes sl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
 @media (prefers-reduced-motion: reduce) {
   .sl-row { transition: none; }
 }

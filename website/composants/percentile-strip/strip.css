@@ -84,6 +84,12 @@
 .ps-readout { margin: 0; color: var(--ps-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .ps-readout strong { color: var(--ps-text); }
 
+@media (prefers-reduced-motion: no-preference) {
+  .ps-iqr { transform-origin: left center; animation: ps-band 580ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards; }
+  .ps-dot { animation: ps-pop 420ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) 140ms backwards; }
+  @keyframes ps-band { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+  @keyframes ps-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.35); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .ps-dot { transition: none; }
 }

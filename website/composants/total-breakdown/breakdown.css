@@ -90,6 +90,10 @@
   .tb-bar-cell { display: none; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .tb-bar-fill { animation: tb-grow 540ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards; }
+  @keyframes tb-grow { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .tb-trigger, .tb-panel { transition: none; }
 }

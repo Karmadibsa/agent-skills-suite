@@ -137,6 +137,26 @@ code, kbd, pre {
   .demo-center { padding: 20px 14px; }
 }
 
+/* Mode aperçu carte (catalogue composants) */
+body.is-preview {
+  overflow: hidden;
+}
+body.is-preview .demo-center {
+  min-height: 100vh;
+  padding: 14px;
+  align-content: center;
+}
+body.is-preview .demo-hint {
+  display: none;
+}
+body.is-preview .demo-spacer {
+  min-height: 24px;
+  padding: 8px;
+}
+body.is-preview .demo-prose {
+  padding: 16px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

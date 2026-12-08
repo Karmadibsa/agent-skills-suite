@@ -96,6 +96,13 @@
   .sm-svg { height: 60px; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .sm-path {
+    stroke-dasharray: 1;
+    animation: sm-draw 680ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  }
+  @keyframes sm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
 @media (prefers-reduced-motion: reduce) {
   .sm-tile, .sm-btn { transition: none; }
 }

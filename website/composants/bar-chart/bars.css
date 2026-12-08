@@ -25,7 +25,17 @@
   .bars-label { grid-column: 1 / -1; text-align: left; margin-top: 8px; }
 }
 
-/* Quand les valeurs changent (données en direct), les barres glissent ; sinon elles sautent à leur nouvelle taille */
+/* À l'apparition, chaque barre pousse depuis zéro de gauche à droite avec un léger décalage */
 @media (prefers-reduced-motion: no-preference) {
-  .bars-bar { transition: transform var(--ui-dur-slow, 300ms) var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)); }
+  .bars-bar {
+    transition: transform var(--ui-dur-slow, 300ms) var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+    animation: bars-grow 620ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  }
+  .bars-list li:nth-child(2) .bars-bar { animation-delay: 55ms; }
+  .bars-list li:nth-child(3) .bars-bar { animation-delay: 110ms; }
+  .bars-list li:nth-child(4) .bars-bar { animation-delay: 165ms; }
+  .bars-list li:nth-child(5) .bars-bar { animation-delay: 220ms; }
+  .bars-list li:nth-child(6) .bars-bar { animation-delay: 275ms; }
+  .bars-list li:nth-child(n+7) .bars-bar { animation-delay: 320ms; }
+  @keyframes bars-grow { from { transform: scaleX(0); } to { transform: scaleX(calc(var(--v) / var(--bars-max))); } }
 }

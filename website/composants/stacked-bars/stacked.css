@@ -129,6 +129,19 @@
   .sb-total { font-size: 0.875rem; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .sb-stack {
+    transform-origin: bottom;
+    animation: sb-rise 620ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+  }
+  .sb-col:nth-child(2) .sb-stack { animation-delay: 45ms; }
+  .sb-col:nth-child(3) .sb-stack { animation-delay: 90ms; }
+  .sb-col:nth-child(4) .sb-stack { animation-delay: 135ms; }
+  .sb-col:nth-child(5) .sb-stack { animation-delay: 180ms; }
+  .sb-col:nth-child(6) .sb-stack { animation-delay: 225ms; }
+  .sb-col:nth-child(7) .sb-stack { animation-delay: 270ms; }
+  @keyframes sb-rise { from { opacity: 0; transform: scaleY(0.08); } to { opacity: 1; transform: scaleY(1); } }
+}
 @media (prefers-reduced-motion: reduce) {
   .sb-leg-btn, .sb-seg { transition: none; }
 }

@@ -1,6 +1,6 @@
 /* Courbe — évolution dans le temps, libellés au bout des lignes, lecture au survol, au doigt et au clavier. */
 :root {
-  --line-text: var(--ui-line, light-dark(#1c1b19, #ecebe7));
+  --line-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
   --line-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
   --line-grid: var(--ui-line, light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.1)));
   --line-1: var(--ui-chart-1, light-dark(#2f6fde, #6d9cf0));
@@ -32,7 +32,17 @@
 .line-data th:first-child { text-align: left; }
 .line .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* L'infobulle suit le curseur en douceur ; avec mouvement réduit, elle saute d'un point à l'autre */
+/* Tracé progressif gauche → droite à l'apparition + infobulle fluide ; en mouvement réduit, tracé direct */
 @media (prefers-reduced-motion: no-preference) {
   .line-tip { transition: transform var(--ui-dur-fast, 90ms) linear; }
+  .line-plot.is-anim .line-path {
+    stroke-dasharray: 1;
+    animation: line-draw 780ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+  .line-plot.is-anim .line-end {
+    animation: line-fade 320ms ease-out 520ms backwards;
+  }
+  @keyframes line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes line-fade { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: translateX(0); } }
 }
