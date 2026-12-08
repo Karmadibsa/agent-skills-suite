@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Agent Skills Suite — Piste A Établi">
+  <!-- Grille 32x32 : crochets architecturaux en currentColor + bloc central en accent -->
+  <path d="M11 4.5H5.5v23H11M21 4.5h5.5v23H21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <rect x="11.5" y="11.5" width="9" height="9" rx="1.5" fill="var(--logo-accent, #F07A2E)"/>
+</svg>

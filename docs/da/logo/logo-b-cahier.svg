@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Agent Skills Suite — Piste B Trois strates">
+  <!-- Grille 32x32 : 3 strates nettes évoquant la divulgation progressive et les fiches -->
+  <rect x="4" y="5" width="16" height="5" rx="1" fill="currentColor"/>
+  <rect x="10" y="13.5" width="18" height="5" rx="1" fill="var(--logo-accent, #C93B1A)"/>
+  <rect x="4" y="22" width="22" height="5" rx="1" fill="currentColor"/>
+</svg>

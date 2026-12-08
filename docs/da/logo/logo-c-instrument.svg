@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Agent Skills Suite — Piste C Instrument">
+  <!-- Grille 32x32 : cadre de mesure ouvert + curseur calibré en accent -->
+  <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent, #D94B16)" stroke-width="3.2" stroke-linecap="square"/>
+  <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent, #D94B16)"/>
+</svg>

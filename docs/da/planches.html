@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Planches d'ambiance — Refonte Agent Skills Suite</title>
+  <style>
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("../../website/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Atkinson Hyperlegible"; src: url("../../website/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Fraunces"; src: url("../../website/assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+    :root {
+      --page-bg: oklch(0.94 0.008 85);
+      --page-surface: oklch(0.98 0.005 85);
+      --page-ink: oklch(0.19 0.01 75);
+      --page-muted: oklch(0.45 0.012 75);
+      --page-line: oklch(0.84 0.012 80);
+      --page-accent: oklch(0.55 0.17 38);
+
+      /* Planche A : Établi Nocturne (sombre chaleureux haute précision) */
+      --a-bg: oklch(0.17 0.008 55);
+      --a-surface: oklch(0.22 0.01 55);
+      --a-ink: oklch(0.94 0.012 82);
+      --a-muted: oklch(0.75 0.014 75);
+      --a-line: oklch(0.32 0.012 55);
+      --a-accent: oklch(0.71 0.17 48);
+      --a-accent-ink: oklch(0.17 0.01 55);
+      --a-ok: oklch(0.73 0.13 156);
+      --a-bad: oklch(0.70 0.16 25);
+
+      /* Planche B : Imprimerie d'Atelier (papier brut + affiche sérigraphiée) */
+      --b-bg: oklch(0.95 0.018 85);
+      --b-surface: oklch(0.985 0.008 85);
+      --b-ink: oklch(0.18 0.015 260);
+      --b-muted: oklch(0.44 0.016 80);
+      --b-line: oklch(0.82 0.02 82);
+      --b-accent: oklch(0.54 0.19 29);
+      --b-accent-ink: oklch(0.985 0.006 85);
+      --b-blue: oklch(0.44 0.15 256);
+
+      /* Planche C : Instrument de Précision (aluminium mat + commande mécanique) */
+      --c-bg: oklch(0.93 0.006 145);
+      --c-surface: oklch(0.975 0.004 145);
+      --c-ink: oklch(0.18 0.01 155);
+      --c-muted: oklch(0.45 0.01 155);
+      --c-line: oklch(0.80 0.01 150);
+      --c-accent: oklch(0.57 0.19 36);
+      --c-accent-ink: oklch(0.98 0.004 90);
+      --c-ok: oklch(0.46 0.12 152);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 20px 48px;
+      background: var(--page-bg);
+      color: var(--page-ink);
+      font: 400 1rem/1.5 "Atkinson Hyperlegible", system-ui, sans-serif;
+    }
+
+    .topbar {
+      max-width: 1440px;
+      margin: 0 auto 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--page-line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+    }
+    .topbar h1 {
+      margin: 0 0 6px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .topbar p { margin: 0; color: var(--page-muted); max-width: 68ch; font-size: 0.9375rem; }
+
+    .view-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .view-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--page-line);
+      border-radius: 6px;
+      background: var(--page-surface);
+      color: var(--page-ink);
+      font: 600 0.875rem/1 "Atkinson Hyperlegible", system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .view-btn[aria-pressed="true"] {
+      background: var(--page-ink);
+      color: var(--page-surface);
+      border-color: var(--page-ink);
+    }
+    .view-btn:focus-visible,
+    button:focus-visible { outline: 2px solid var(--page-accent); outline-offset: 2px; }
+
+    .boards {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    .boards[data-focus="a"],
+    .boards[data-focus="b"],
+    .boards[data-focus="c"] { grid-template-columns: 1fr; }
+    .boards[data-focus="a"] .board:not([data-board="a"]),
+    .boards[data-focus="b"] .board:not([data-board="b"]),
+    .boards[data-focus="c"] .board:not([data-board="c"]) { display: none; }
+
+    .board {
+      border-radius: 10px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .board-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; }
+    .brand-lockup svg { flex-shrink: 0; }
+    .board-name { font-size: 1.0625rem; font-weight: 700; }
+    .board-words { margin: 0; font-size: 0.875rem; font-family: ui-monospace, "Cascadia Code", monospace; }
+
+    .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .swatch { height: 34px; border-radius: 5px; }
+
+    .board-meta {
+      margin-top: auto;
+      padding-top: 12px;
+      font-size: 0.875rem;
+      display: grid;
+      gap: 4px;
+    }
+
+    /* ================= PLANCHE A : ÉTABLI NOCTURNE ================= */
+    .board-a {
+      background: var(--a-bg);
+      color: var(--a-ink);
+      border: 1px solid var(--a-line);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .board-a .board-head { border-bottom: 1px solid var(--a-line); }
+    .board-a .board-words { color: var(--a-accent); }
+    .board-a .sw-1 { background: var(--a-bg); border: 1px solid var(--a-line); }
+    .board-a .sw-2 { background: var(--a-surface); border: 1px solid var(--a-line); }
+    .board-a .sw-3 { background: var(--a-ink); }
+    .board-a .sw-4 { background: var(--a-accent); }
+    .board-a .sw-5 { background: var(--a-ok); }
+
+    .a-hero {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--a-surface);
+      border: 1px solid var(--a-line);
+    }
+    .a-kicker {
+      font: 600 0.875rem/1.2 ui-monospace, monospace;
+      color: var(--a-muted);
+    }
+    .a-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .a-title span { color: var(--a-accent); }
+    .a-lead { margin: 0; color: var(--a-muted); font-size: 0.9375rem; }
+
+    .a-switch {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 6px;
+      background: var(--a-bg);
+      border: 1px solid var(--a-line);
+    }
+    .a-mode-btn {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--a-muted);
+      font: 600 0.875rem/1 ui-monospace, monospace;
+      cursor: pointer;
+    }
+    .a-mode-btn[aria-pressed="true"] { background: var(--a-accent); color: var(--a-accent-ink); }
+
+    .a-compare {
+      padding: 12px;
+      border-radius: 6px;
+      background: var(--a-bg);
+      border-left: 3px solid var(--a-ok);
+      font-size: 0.875rem;
+      display: grid;
+      gap: 4px;
+    }
+    .a-compare[data-mode="raw"] { border-left-color: var(--a-bad); }
+    .a-compare strong { color: var(--a-ink); }
+    .a-compare span { color: var(--a-muted); }
+
+    .a-cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .a-cta {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--a-accent);
+      color: var(--a-accent-ink);
+      font: 700 0.9375rem/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .a-cta-ghost {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--a-line);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--a-ink);
+      font: 600 0.9375rem/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .board-a .board-meta { border-top: 1px solid var(--a-line); color: var(--a-muted); }
+
+    /* ================= PLANCHE B : IMPRIMERIE D'ATELIER ================= */
+    .board-b {
+      background: var(--b-bg);
+      color: var(--b-ink);
+      border: 2px solid var(--b-ink);
+      border-radius: 4px;
+    }
+    .board-b .board-head { border-bottom: 2px solid var(--b-ink); }
+    .board-b .board-words { color: var(--b-accent); font-weight: 700; }
+    .board-b .sw-1 { background: var(--b-bg); border: 1px solid var(--b-line); }
+    .board-b .sw-2 { background: var(--b-surface); border: 1px solid var(--b-line); }
+    .board-b .sw-3 { background: var(--b-ink); }
+    .board-b .sw-4 { background: var(--b-accent); }
+    .board-b .sw-5 { background: var(--b-blue); }
+
+    .b-proof-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--b-ink);
+      color: var(--b-surface);
+      font: 600 0.875rem/1.2 ui-monospace, monospace;
+    }
+
+    .b-title {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+    .b-mark {
+      display: inline-block;
+      padding: 0 6px;
+      background: var(--b-accent);
+      color: var(--b-accent-ink);
+      transform: rotate(-0.8deg);
+    }
+    .b-lead { margin: 0; color: var(--b-muted); font-size: 0.9375rem; }
+
+    .b-index { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--b-ink); }
+    .b-index-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 6px;
+      border: 0;
+      border-bottom: 1px solid var(--b-line);
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .b-index-btn:hover { background: var(--b-surface); }
+    .b-index-btn[aria-pressed="true"] { background: var(--b-surface); border-bottom-color: var(--b-accent); }
+    .b-num { font: 700 0.875rem/1 ui-monospace, monospace; color: var(--b-accent); }
+    .b-tag { font: 600 0.875rem/1 ui-monospace, monospace; color: var(--b-blue); }
+
+    .b-detail {
+      margin: 0;
+      padding: 10px 12px;
+      background: var(--b-surface);
+      border-left: 3px solid var(--b-accent);
+      font-size: 0.875rem;
+      color: var(--b-ink);
+    }
+
+    .b-cta {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 2px solid var(--b-ink);
+      border-radius: 3px;
+      background: var(--b-accent);
+      color: var(--b-accent-ink);
+      font: 700 0.9375rem/1 "Atkinson Hyperlegible", system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .board-b .board-meta { border-top: 2px solid var(--b-ink); color: var(--b-muted); }
+
+    /* ================= PLANCHE C : INSTRUMENT DE PRÉCISION ================= */
+    .board-c {
+      background: var(--c-bg);
+      color: var(--c-ink);
+      border: 1px solid var(--c-line);
+      border-radius: 12px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .board-c .board-head { border-bottom: 1px solid var(--c-line); }
+    .board-c .board-words { color: var(--c-muted); }
+    .board-c .sw-1 { background: var(--c-bg); border: 1px solid var(--c-line); }
+    .board-c .sw-2 { background: var(--c-surface); border: 1px solid var(--c-line); }
+    .board-c .sw-3 { background: var(--c-ink); }
+    .board-c .sw-4 { background: var(--c-accent); }
+    .board-c .sw-5 { background: var(--c-ok); }
+
+    .c-panel {
+      background: var(--c-surface);
+      border: 1px solid var(--c-line);
+      border-radius: 8px;
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+    .c-led-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font: 600 0.875rem/1.2 ui-monospace, monospace;
+      color: var(--c-muted);
+    }
+    .c-led {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--c-ok);
+    }
+    .c-led-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--c-ok);
+    }
+
+    .c-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .c-lead { margin: 0; color: var(--c-muted); font-size: 0.9375rem; }
+
+    .c-dial {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .c-dial-btn {
+      min-height: 44px;
+      padding: 0 8px;
+      border: 1px solid var(--c-line);
+      border-radius: 6px;
+      background: var(--c-bg);
+      color: var(--c-ink);
+      font: 600 0.875rem/1 ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .c-dial-btn[aria-pressed="true"] {
+      background: var(--c-ink);
+      color: var(--c-surface);
+      border-color: var(--c-ink);
+    }
+
+    .c-readout {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--c-bg);
+      font: 500 0.875rem/1.4 ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-cta {
+      align-self: flex-start;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--c-accent);
+      color: var(--c-accent-ink);
+      font: 700 0.9375rem/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .board-c .board-meta { border-top: 1px solid var(--c-line); color: var(--c-muted); }
+
+    @media (max-width: 1020px) {
+      .boards { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .b-mark { transform: none; }
+      * { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Planches d'ambiance — Refonte Agent Skills Suite</h1>
+      <p>Trois directions visuelles distinctes pour la suite (24 skills, 73 démos). Teste les mini-composants sur place, affiche en focus plein écran, puis choisis A, B, C ou un mélange (ex. « palette de A + typo/structure de B + logo de C »).</p>
+    </div>
+    <div class="view-bar" role="group" aria-label="Mode d'affichage des planches">
+      <button type="button" class="view-btn" data-view="all" aria-pressed="true">Comparer les 3</button>
+      <button type="button" class="view-btn" data-view="a" aria-pressed="false">Focus A</button>
+      <button type="button" class="view-btn" data-view="b" aria-pressed="false">Focus B</button>
+      <button type="button" class="view-btn" data-view="c" aria-pressed="false">Focus C</button>
+    </div>
+  </header>
+
+  <main class="boards" id="boards" data-focus="all">
+    <!-- PLANCHE A -->
+    <section class="board board-a" data-board="a" aria-labelledby="t-a">
+      <div class="board-head">
+        <div class="brand-lockup">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M11 4.5H5.5v23H11M21 4.5h5.5v23H21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+            <rect x="11.5" y="11.5" width="9" height="9" rx="1.5" fill="var(--a-accent)"/>
+          </svg>
+          <div>
+            <strong id="t-a" class="board-name">Planche A — Établi Nocturne</strong>
+            <p class="board-words">Nocturne · Calibré · Tendu</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="swatches" aria-label="Palette Planche A">
+        <div class="swatch sw-1" title="Charbon chaud"></div>
+        <div class="swatch sw-2" title="Ardoise"></div>
+        <div class="swatch sw-3" title="Ivoire"></div>
+        <div class="swatch sw-4" title="Ambre"></div>
+        <div class="swatch sw-5" title="Exécuté"></div>
+      </div>
+
+      <div class="a-hero">
+        <span class="a-kicker">[ÉPREUVE 01] LOGO PISTE A · CHARBON + AMBRE</span>
+        <h2 class="a-title">Votre IA code vite. <span>Ces skills le font réfléchir avant.</span></h2>
+        <p class="a-lead">Basculer entre une sortie générique et la même demande cadrée par la suite :</p>
+
+        <div class="a-switch" role="group" aria-label="Comparer la sortie IA">
+          <button type="button" class="a-mode-btn" data-a-mode="suite" aria-pressed="true">Avec la suite</button>
+          <button type="button" class="a-mode-btn" data-a-mode="raw" aria-pressed="false">Sans skill</button>
+        </div>
+
+        <div class="a-compare" id="a-compare" data-mode="suite" aria-live="polite">
+          <strong>Exécuté — 0 constat code_check · WCAG 2.2 AA [N1]</strong>
+          <span>Surface unique, divulgation progressive en 3 étapes, 0 carte imbriquée.</span>
+        </div>
+
+        <div class="a-cta-row">
+          <button type="button" class="a-cta">Explorer les 73 démos</button>
+          <button type="button" class="a-cta-ghost">Installer en 1 ligne</button>
+        </div>
+      </div>
+
+      <div class="board-meta">
+        <span><strong>Références :</strong> établi d'atelier éclairé la nuit, terminal ambre/ivoire, réglet d'acier.</span>
+        <span><strong>Évite :</strong> noir pur fatiguant, violet SaaS, halos aurore, cartes vitrées.</span>
+      </div>
+    </section>
+
+    <!-- PLANCHE B -->
+    <section class="board board-b" data-board="b" aria-labelledby="t-b">
+      <div class="board-head">
+        <div class="brand-lockup">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="5" rx="1" fill="currentColor"/>
+            <rect x="10" y="13.5" width="18" height="5" rx="1" fill="var(--b-accent)"/>
+            <rect x="4" y="22" width="22" height="5" rx="1" fill="currentColor"/>
+          </svg>
+          <div>
+            <strong id="t-b" class="board-name">Planche B — Imprimerie d'Atelier</strong>
+            <p class="board-words">Éditorial · Contrasté · Franc</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="swatches" aria-label="Palette Planche B">
+        <div class="swatch sw-1" title="Papier brut"></div>
+        <div class="swatch sw-2" title="Crème"></div>
+        <div class="swatch sw-3" title="Encre dense"></div>
+        <div class="swatch sw-4" title="Vermillon"></div>
+        <div class="swatch sw-5" title="Bleu repère"></div>
+      </div>
+
+      <div class="b-proof-strip">
+        <span>24 SKILLS AUTONOMES</span>
+        <span>73 DÉMOS TESTÉES</span>
+        <span>0 DÉPENDANCE</span>
+      </div>
+
+      <h2 class="b-title">Une IA qui code <span class="b-mark">juste</span> avant de coder vite.</h2>
+      <p class="b-lead">Cliquer un pilier pour inspecter son impact direct sur vos écrans :</p>
+
+      <ul class="b-index">
+        <li><button type="button" class="b-index-btn" data-b-step="0" aria-pressed="true"><span class="b-num">01</span><span>Cadrage &amp; refus des cartes imbriquées</span><span class="b-tag">[S18]</span></button></li>
+        <li><button type="button" class="b-index-btn" data-b-step="1" aria-pressed="false"><span class="b-num">02</span><span>Bibliothèque 73 démos + Mode D</span><span class="b-tag">[N1]</span></button></li>
+        <li><button type="button" class="b-index-btn" data-b-step="2" aria-pressed="false"><span class="b-num">03</span><span>Contrôle automatique &amp; recette prouvée</span><span class="b-tag">[K1-K30]</span></button></li>
+      </ul>
+
+      <p class="b-detail" id="b-detail" aria-live="polite">01 — Au plus un niveau de surface posé ; la hiérarchie vient de l'échelle typo et des filets.</p>
+
+      <button type="button" class="b-cta">Ouvrir la bibliothèque →</button>
+
+      <div class="board-meta">
+        <span><strong>Références :</strong> affiche sérigraphiée suisse, bon à tirer annoté au rouge, journal d'imprimerie.</span>
+        <span><strong>Évite :</strong> page blanche fade, alignements timides, grilles de cartes identiques.</span>
+      </div>
+    </section>
+
+    <!-- PLANCHE C -->
+    <section class="board board-c" data-board="c" aria-labelledby="t-c">
+      <div class="board-head">
+        <div class="brand-lockup">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+            <line x1="10" y1="22" x2="22" y2="10" stroke="var(--c-accent)" stroke-width="3.2" stroke-linecap="square"/>
+            <circle cx="22" cy="10" r="2.5" fill="var(--c-accent)"/>
+          </svg>
+          <div>
+            <strong id="t-c" class="board-name">Planche C — Instrument de Précision</strong>
+            <p class="board-words">Mécanique · Lisible · Mesuré</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="swatches" aria-label="Palette Planche C">
+        <div class="swatch sw-1" title="Aluminium mat"></div>
+        <div class="swatch sw-2" title="Craie"></div>
+        <div class="swatch sw-3" title="Graphite"></div>
+        <div class="swatch sw-4" title="Orange repère"></div>
+        <div class="swatch sw-5" title="Témoin sain"></div>
+      </div>
+
+      <div class="c-panel">
+        <div class="c-led-row">
+          <span>BANC DE RÉGLAGE · LOGO PISTE C</span>
+          <span class="c-led"><span class="c-led-dot" aria-hidden="true"></span>PRÊT 73/73</span>
+        </div>
+
+        <h2 class="c-title">Réglez l'exigence. Tous les skills s'y plient.</h2>
+        <p class="c-lead">Sélecteur physique de rigueur appliqué au même prompt d'interface :</p>
+
+        <div class="c-dial" role="group" aria-label="Niveau de rigueur">
+          <button type="button" class="c-dial-btn" data-c-rigor="legere" aria-pressed="false">Légère</button>
+          <button type="button" class="c-dial-btn" data-c-rigor="standard" aria-pressed="true">Standard</button>
+          <button type="button" class="c-dial-btn" data-c-rigor="stricte" aria-pressed="false">Stricte</button>
+        </div>
+
+        <div class="c-readout" id="c-readout" aria-live="polite">
+          Rigueur=standard · code_check=0 · WCAG=2.2 AA · preuves=[N1..N6]
+        </div>
+
+        <button type="button" class="c-cta">Lancer le banc de démos</button>
+      </div>
+
+      <div class="board-meta">
+        <span><strong>Références :</strong> appareil hi-fi aluminium brossé, notice technique millimétrée, témoin optique net.</span>
+        <span><strong>Évite :</strong> faux néomorphisme mou, ombres floues, esthétique déco sans fonction.</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const boards = document.getElementById('boards');
+      const viewBtns = [...document.querySelectorAll('[data-view]')];
+      viewBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.view;
+          boards.dataset.focus = v;
+          viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        });
+      });
+
+      const aBox = document.getElementById('a-compare');
+      const aBtns = [...document.querySelectorAll('[data-a-mode]')];
+      aBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = btn.dataset.aMode;
+          aBox.dataset.mode = m;
+          aBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          aBox.innerHTML = m === 'suite'
+            ? '<strong>Exécuté — 0 constat code_check · WCAG 2.2 AA [N1]</strong><span>Surface unique, divulgation progressive en 3 étapes, 0 carte imbriquée.</span>'
+            : '<strong>Sortie IA sans cadre — 4 cartes imbriquées + halo violet</strong><span>Contraste faible sur fond sombre, états vides et navigation clavier oubliés.</span>';
+        });
+      });
+
+      const B_TEXTS = [
+        '01 — Au plus un niveau de surface posé ; la hiérarchie vient de l\'échelle typo et des filets.',
+        '02 — 73 composants natifs prêts à copier + Mode D pour refondre un composant existant sans slop.',
+        '03 — Chaque livraison prouve ses contrôles : Exécuté, Lu dans le code, Simulé ou Non fait.',
+      ];
+      const bDetail = document.getElementById('b-detail');
+      const bBtns = [...document.querySelectorAll('[data-b-step]')];
+      bBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.bStep);
+          bBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          bDetail.textContent = B_TEXTS[idx];
+        });
+      });
+
+      const C_TEXTS = {
+        legere: 'Rigueur=légère · Prototype rapide · Checklist courte + non-faits tracés',
+        standard: 'Rigueur=standard · code_check=0 · WCAG=2.2 AA · preuves=[N1..N6]',
+        stricte: 'Rigueur=stricte · Recette 1440/375 px · Toutes affirmations sourcées [N1]',
+      };
+      const cReadout = document.getElementById('c-readout');
+      const cBtns = [...document.querySelectorAll('[data-c-rigor]')];
+      cBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const r = btn.dataset.cRigor;
+          cBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          cReadout.textContent = C_TEXTS[r];
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
