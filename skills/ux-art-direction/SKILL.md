@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Direction artistique d'une interface sans slop — modèle de lumière et élévation cohérents, typographie et couleurs de marque, bordures et ombres, règles d'un bon logo, archétypes produits (outil SaaS, finance, mobile grand public, productivité, agent IA) avec mots-clés de brief. À activer pour créer une identité visuelle, une charte, refondre l'esthétique d'un produit, rédiger un brief visuel pour une IA, ou conjointement avec ux-ui-design dès qu'une tâche crée un écran, une application ou une page neuve sans charte graphique existante (monde visuel et palette hors cliché de catégorie avant de coder). Complète ux-ui-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -45,6 +45,7 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 | references/06-direction-artistique-logos-refs.md | Ce qui fait une DA premium, lumière et élévation, bordures, ombres, typographie, logos, archétypes produits et matrice de brief | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
 | references/07-monde-visuel-et-planches.md | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copie ([MB-01], [ORI-01]), outil `scripts/tirage_direction.mjs` | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
 | references/08-composition-matiere-et-critique-visuelle.md | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 3 tests visuels éliminatoires sur captures | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
+| references/09-sens-des-couleurs.md | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de preuve honnêtes et protocole de test en 4 étapes | Question sur le sens ou l'effet d'une couleur, choix de teinte identitaire ou hésitation sur une palette |
 
 # 3. Workflow
 

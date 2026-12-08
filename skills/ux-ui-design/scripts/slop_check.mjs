@@ -173,6 +173,23 @@ function measure() {
   }
   out.lineLengths = lines;
 
+  /* --- mot coupé en plein mot dans un titre d'affichage (S30) --- */
+  const brokenHeadingWords = [];
+  const hwRange = document.createRange();
+  for (const h of document.querySelectorAll('h1,h2,h3')) {
+    if (!visible(h)) continue;
+    const hw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    for (let n; (n = hw.nextNode());) {
+      for (const m of n.nodeValue.matchAll(/[A-Za-zÀ-ÖØ-öø-ÿ]{4,}/g)) {
+        hwRange.setStart(n, m.index);
+        hwRange.setEnd(n, m.index + m[0].length);
+        const tops = new Set([...hwRange.getClientRects()].filter(r => r.width > 1 && r.height > 1).map(r => Math.round(r.top / 4)));
+        if (tops.size > 1) { brokenHeadingWords.push({ el: desc(h), word: m[0] }); break; }
+      }
+    }
+  }
+  out.brokenHeadingWords = brokenHeadingWords;
+
   /* --- remplacés et surfaces : encre de mise en page --- */
   for (const el of document.querySelectorAll('img,svg,video,canvas,iframe,picture,input,select,textarea,button,table,[role=img]')) {
     if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
@@ -184,7 +201,9 @@ function measure() {
     const s = cs(el);
     const hasBg = rgba(s.backgroundColor)[3] > 0.05 || s.backgroundImage !== 'none';
     const hasBorder = parseFloat(s.borderLeftWidth) > 0 && parseFloat(s.borderRightWidth) > 0 && rgba(s.borderLeftColor)[3] > 0.05;
-    if (!hasBg && !hasBorder) continue;
+    const hasShadow = s.boxShadow && s.boxShadow !== 'none';
+    const isAbsBlock = s.position === 'absolute' && s.pointerEvents !== 'none';
+    if (!hasBg && !hasBorder && !hasShadow && !isAbsBlock) continue;
     const r = el.getBoundingClientRect();
     if (r.width < 40 || r.height < 40 || r.width >= vw * 0.98) continue;
     if (!visible(el)) continue;
@@ -242,7 +261,11 @@ function measure() {
         const cols = colorsIn(bi); const vio = cols.some(isViolet);
         if (vio) deco.violet++;
         if (clipText) deco.gradientText.push(desc(el));
-        else if (bi.includes('radial-gradient') && (pseudo || !hasText || area > 0.25)) deco.halos.push(desc(el) + (pseudo || ''));
+        else if (bi.includes('radial-gradient')) {
+          const tileSizes = (ps.backgroundSize || '').match(/(\d+(?:\.\d+)?)px/g) || [];
+          const isDotGrid = ps.backgroundRepeat !== 'no-repeat' && tileSizes.length > 0 && tileSizes.every(sz => parseFloat(sz) <= 80);
+          if (!isDotGrid && (pseudo || !hasText || area > 0.25)) deco.halos.push(desc(el) + (pseudo || ''));
+        }
         else if (!/repeating-|url\(/.test(bi) && cols.length >= 2) {
           const distinct = cols.filter(c => c[3] > 0.05).map(c => hsl(c)).filter(h => h[1] > 0.2);
           if (distinct.length >= 1) deco.gradients.push(desc(el) + (pseudo || ''));
@@ -389,6 +412,7 @@ function analyse(type, w, m, pass) {
   const layout = { span, ml: Math.round(ml), mr: Math.round(mr), maxCols, ncShare };
   if (pass === 'mobile') {
     if (m.overflow.sw > m.overflow.cw + 1) add('fort', 'debordement', `Défilement horizontal : page de ${m.overflow.sw} px pour ${m.overflow.cw} px. ${m.overflow.offenders.join(' ; ')}`, '14 §6');
+    if (m.brokenHeadingWords?.length) add('fort', 'mot-coupe-titre', `Mot coupé en plein mot dans un titre : ${m.brokenHeadingWords.slice(0, 2).map(x => `« ${x.word} » (${x.el})`).join(' ; ')}.`, '15 S30');
     return { F, layout };
   }
   if (pass === 'light') {
@@ -397,6 +421,7 @@ function analyse(type, w, m, pass) {
     if (!READING.has(type) && ncShare > 0.5) add('fort', 'colonne-etroite', `Colonne centrée étroite sur ${pct(ncShare)} de la hauteur de page (≤ 60 % de largeur, marges égales).`, '14 §2');
     if (READING.has(type) && w >= 1440 && span < 0.45) add('à vérifier', 'marges-vides', `Page de lecture sur ${pct(span)} de la largeur : sommaire, notes ou figures débordantes peuvent occuper les marges.`, '14 §4');
     if (!READING.has(type) && w >= 1440 && MIN_COLS[type] && maxCols < minCols(type, w)) add('à vérifier', 'colonnes', `Au plus ${maxCols} colonne(s) côte à côte à ${w} px (repère ≥ ${minCols(type, w)} pour « ${type} »).`, '14 §3');
+    if (m.brokenHeadingWords?.length) add('fort', 'mot-coupe-titre', `Mot coupé en plein mot dans un titre : ${m.brokenHeadingWords.slice(0, 2).map(x => `« ${x.word} » (${x.el})`).join(' ; ')}.`, '15 S30');
     const cpl = m.lineLengths.map(l => l.cpl); const mcpl = median(cpl);
     const long = m.lineLengths.filter(l => l.cpl > 90);
     if (long.length) add(long.length >= 3 ? 'fort' : 'à vérifier', 'ligne-longue', `${long.length} paragraphe(s) à plus de 90 caractères par ligne (médiane ${mcpl}) : ex. ${long[0].el}.`, '14 §4');

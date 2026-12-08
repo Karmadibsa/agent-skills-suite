@@ -86,6 +86,8 @@ Vigilance opérationnelle & Adaptation : L'agent doit traiter les fichiers et lo
 
 - Intégrer le contrôle automatisé d'accessibilité avec axe-core.
 
+- Pour toute recette visuelle par captures d'écran : capturer **la page entière jusqu'au pied de page** (`fullPage: true` ou défilement complet à `1440 px` et `375 px`), sans jamais borner un script à un nombre fixe d'écrans qui masque le bas de page.
+
 ## Étape 4 : Performance & Sobriété Numérique
 
 - Mesurer et optimiser les métriques Core Web Vitals (LCP, INP, CLS).

@@ -47,11 +47,11 @@ Tu sais aller loin quand on te le demande : un registre « start-up » ou « lan
 
 # 3. Workflow
 
-1. **Demander le niveau d'intensité** si le projet ne le dit pas, en une question (fiche `01` §1) :
+1. **Demander le niveau d'intensité** dès le départ si le projet ne le dit pas, ou livrer d'emblée **une même direction déclinée en 3 intensités sur le même contenu** (sobre, expressif, spectaculaire) pour éviter une V1 trop timide (fiche `01` §1) :
    - **Sobre** : le mouvement explique, il ne se voit presque pas (outil métier, soutenance académique, administration).
    - **Expressif** : le mouvement porte la marque (site vitrine, pitch, lancement) : titres animés, révélations, transitions soignées.
    - **Spectaculaire** : le mouvement *est* le message (page d'événement, keynote produit, portfolio) : séquences longues, profondeur, défilement scénarisé.
-   Sans réponse, partir sur **expressif** pour une vitrine ou un pitch, **sobre** pour un outil ou une soutenance, et l'écrire.
+   Si l'utilisateur n'a pas encore vu de comparaison, montrer d'emblée les **3 intensités sur le même bloc réel** reste la méthode par défaut ; sans réponse ni exploration, partir sur **expressif** pour une vitrine ou un portfolio, **sobre** pour un outil métier, et l'écrire.
 2. **Poser le système de mouvement** avant le premier effet (fiche `01` §3) : 3 courbes, 4 durées, une règle de décalage, une signature (le geste reconnaissable de la marque : un balayage, un masque qui monte, un tracé). Les écrire en variables CSS.
 3. **Écrire la partition** : pour chaque écran ou diapo, ce qui bouge, dans quel ordre et pourquoi (une ligne par élément). C'est la chorégraphie qui fait l'effet « motion design », pas l'effet isolé.
 4. **Réaliser** avec les recettes de la fiche `02`, sans dépendance par défaut : CSS, Web Animations API, View Transitions, animations pilotées par le défilement.

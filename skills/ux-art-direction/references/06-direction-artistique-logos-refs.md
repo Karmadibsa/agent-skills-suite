@@ -360,6 +360,17 @@ Utilisez le tableau suivant pour sélectionner rapidement les paramètres artist
 | Finance / Data | Stripe Dashboard | Fonds blancs/gris clair, accents bleu banque/slate | 4px inputs, 6px tables, layout rigide | Tabular figures, right-aligned metrics, progressive disclosure, crisp data tables, financial grade. |
 | App Mobile / B2C | Things 3 / Apple | Fonds clairs ou sombres pure, accents pastel | 12px inputs, 20px cards, layout très aéré | Mobile-first, thumb-zone layout, spring animations, spacious layout, rounded corners, calm design. |
 | Productivité / KMS | Notion / Raycast | Monochrome, accents contextuels uniques | 6px blocks, 10px popovers, layout modulaire | Block-based architecture, slash commands, universal search modal, minimal chrome, contextual tools. |
+| Portfolio de candidat (salarié, alternant, freelance) | Galerie / Éditorial personnel | Neutre chaud ou sombre assumé + 1 accent identitaire (testé fiche 09) | Hiérarchie asymétrique nette, texte <= 66ch, mode `exposer` | Adapted CTA to situation (salarié/alternant vs freelance), CV visible en haut ET en bas, mots du propriétaire verrouillés. |
+
+### 4.1 Règles spécifiques au « Portfolio de candidat » `[N3, N5]`
+
+Un portfolio destiné à convaincre un recruteur ou une école n'est **pas** une landing page de freelance :
+- **Appels à l'action adaptés à la situation réelle** :
+  - *Recherche de poste (CDI / CDD) ou d'alternance* : privilégier « Télécharger le CV », « Voir mon parcours », « Me contacter pour un poste / une alternance » — proscrire les tournures freelance par défaut (« Parlons de votre projet », « Demander un devis »).
+  - *Mission freelance / studio* : seulement si le profil l'indique explicitement (« Disponible pour une mission »).
+- **CV directement accessible en haut ET en bas de page** : un recruteur arrive souvent directement à la fin après avoir parcouru les réalisations ; ne jamais le forcer à remonter tout en haut pour retrouver le CV ni le lien LinkedIn/GitHub/email.
+- **Voix et mots du propriétaire verrouillés** (`ux-ui-design` fiche 16) : conserver intactes les tournures personnelles authentiques (jamais lissées en jargon marketing).
+- **Couverture complète des sections** : vérifier que l'architecture couvre l'ensemble du périmètre prévu (ex. Accueil, Réalisations, Parcours/CV, Photos/À-côté, Contact).
 
 ## 5. Liste de Contrôle et Critères de Validation QA pour la Direction Artistique
 

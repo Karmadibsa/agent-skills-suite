@@ -10,7 +10,7 @@ Statut : référentiel Motion design · Skill : ux-motion-design. Sources au §7
 | **Expressif** (en présentation : « éditorial motion ») | Porte la marque et rythme la lecture | Site vitrine, pitch, lancement, page produit | En plus : titres animés mot à mot, révélations par masque, tracés SVG, transitions de chapitre en balayage, profondeur à l'entrée, compteurs |
 | **Spectaculaire** | Est le message lui-même | Keynote produit, page d'événement, portfolio, ouverture de film | En plus : séquences longues pilotées par le défilement, scènes en couches, typographie plein écran, mouvement d'ambiance sur les écrans de respiration |
 
-Le niveau se choisit au début et s'écrit dans le brief (ou le profil projet). Il suit le public **et** la préférence du demandeur : un jury académique demande des preuves solides, pas forcément une mise en scène sobre. Il peut varier selon les zones : une page vitrine spectaculaire en haut, sobre dans le formulaire. [N5]
+Le niveau se choisit au début, s'écrit dans le brief (ou le profil projet) et peut être présenté en **une direction déclinée en 3 intensités sur le même contenu** (méthode par défaut dès que la sensibilité visuelle de l'utilisateur n'est pas encore calibrée, pour éviter une V1 trop sage). Il suit le public **et** la préférence du demandeur : un jury académique demande des preuves solides, pas forcément une mise en scène sobre. Il peut varier selon les zones : une page vitrine spectaculaire en haut, sobre dans le formulaire. [N5]
 
 ## 2. Principes d'animation, adaptés à l'écran
 

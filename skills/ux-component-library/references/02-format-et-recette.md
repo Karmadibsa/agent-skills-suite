@@ -75,6 +75,7 @@ Pièges rencontrés en recette (à vérifier sur chaque composant) :
 - **Geste vertical annulé par le navigateur** : pour « tirer vers le bas » dans une zone qui défile, les événements `pointer` reçoivent `pointercancel` dès que le navigateur décide de faire défiler. Utiliser `touchstart` / `touchmove` (avec `{ passive: false }` et `preventDefault()` seulement pendant le geste) et `overscroll-behavior: contain`.
 - **Gestes horizontaux** : `touch-action: pan-y` sur l'élément glissable, et décider une seule fois, après 8 px, si le geste est horizontal (pour nous) ou vertical (défilement de la page).
 - **View Transitions** : le `finished` d'une transition interrompue est rejeté ; l'attraper et ignorer les clics pendant une transition en cours.
+- **Frises multi-voies parallèles** : si une frise juxtapose deux ou plusieurs voies (ex. poste + diplôme, équipe A + équipe B), calculer l'échelle sur l'union des bornes `[min, max]` et placer chaque jalon à la même coordonnée temporelle — jamais deux axes indépendants qui alignent à tort des périodes différentes [N2].
 - **Cache du serveur local** : après modification, recharger sans cache, sinon on teste l'ancienne version.
 - **Panneau de navigateur masqué** : les images d'animation et l'`IntersectionObserver` peuvent s'y arrêter. Le noter « Simulé » au lieu de conclure à un bug.
 
