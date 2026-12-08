@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Tableau de données dense</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="table.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="dt-card" data-data-table data-snippet aria-labelledby="dt-title">
+      <header class="dt-head">
+        <div>
+          <strong id="dt-title">Commandes récentes</strong>
+          <span class="dt-sub">En-tête et client figés · tri clavier · densité et sélection groupée</span>
+        </div>
+        <div class="dt-toolbar">
+          <div class="dt-group" role="group" aria-label="Densité du tableau">
+            <button type="button" class="dt-btn" data-density="comfort" aria-pressed="true">Confort</button>
+            <button type="button" class="dt-btn" data-density="compact" aria-pressed="false">Compacte</button>
+          </div>
+          <div class="dt-group" role="group" aria-label="État simulé">
+            <button type="button" class="dt-btn" data-view="ready" aria-pressed="true">Données</button>
+            <button type="button" class="dt-btn" data-view="empty" aria-pressed="false">Vide</button>
+            <button type="button" class="dt-btn" data-view="loading" aria-pressed="false">Chargement</button>
+            <button type="button" class="dt-btn" data-view="error" aria-pressed="false">Erreur</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="dt-batch" data-batch hidden aria-live="polite">
+        <span data-batch-count>0 sélectionnée</span>
+        <button type="button" class="dt-btn" data-mark-paid>Marquer réglées</button>
+        <button type="button" class="dt-btn" data-clear-sel>Tout désélectionner</button>
+      </div>
+
+      <div class="dt-scroll" data-scroll>
+        <table class="dt-table" data-table>
+          <thead>
+            <tr>
+              <th class="dt-sticky dt-col-check"><input type="checkbox" data-select-all aria-label="Tout sélectionner"></th>
+              <th class="dt-sticky dt-col-main" aria-sort="none"><button type="button" class="dt-sort" data-sort-col="client">Client</button></th>
+              <th aria-sort="none"><button type="button" class="dt-sort" data-sort-col="status">Statut</button></th>
+              <th class="dt-hide-sm dt-num" aria-sort="descending"><button type="button" class="dt-sort" data-sort-col="amount">Montant</button></th>
+              <th class="dt-hide-sm" aria-sort="none"><button type="button" class="dt-sort" data-sort-col="date">Échéance</button></th>
+            </tr>
+          </thead>
+          <tbody data-tbody></tbody>
+        </table>
+      </div>
+
+      <div class="dt-state" data-state hidden aria-live="polite"></div>
+
+      <div class="dt-detail" data-detail hidden aria-live="polite">
+        <div class="dt-detail-top">
+          <strong data-detail-title>Détail</strong>
+          <button type="button" class="dt-btn" data-detail-close>Fermer</button>
+        </div>
+        <p class="dt-detail-body" data-detail-body></p>
+      </div>
+    </section>
+  </main>
+  <script src="table.js"></script>
+</body>
+</html>

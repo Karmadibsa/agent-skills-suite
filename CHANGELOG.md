@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ### Ajouté
 
+- 6 derniers composants prêts — bibliothèque complète (`#22`, `#25`, `#29`, `#30`, `#45`, `#49`, `73` démos sur `73`) : `data-table`, `kanban-board`, `settings-page`, `map-list-split`, `overview-detail` et `semantic-zoom-timeline` branchés sur `tokens.css`.
 - 6 nouveaux composants prêts (`#16`, `#42`, `#43`, `#46`, `#47`, `#48`, `67` démos sur `73`) : `intensity-zones`, `total-breakdown`, `percentile-strip`, `small-multiples`, `annotated-story` et `treemap-drill` branchés sur `tokens.css`.
 - 6 nouveaux composants prêts (`#26`, `#31`, `#39`, `#40`, `#41`, `#50`, `61` démos sur `73`) : `notification-inbox`, `mega-menu`, `waffle-chart`, `diverging-bars`, `quota-forecast` et `version-diff` branchés sur `tokens.css`.
 - Mode D dans `ux-component-library` 1.1.0 & 6 nouveaux composants (`#12`, `#14`, `#24`, `#27`, `#37`, `#52`, `55` démos) : nouvelle fiche `04-refonte-et-adaptation-composant.md` et scénario/cas YAML `CL-6` pour refondre un composant existant ou recréer un composant issu d'un autre skill/kit sur les jetons du projet ; démos `stacked-bars`, `funnel-chart`, `date-range-picker`, `onboarding-checklist`, `inline-sparkline` et `reading-map` branchées sur `tokens.css`.

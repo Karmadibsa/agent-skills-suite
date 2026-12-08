@@ -1,0 +1,93 @@
+/* Vue d'ensemble + détail : mini-frise télécommande pilotable à la souris, au doigt et au clavier. */
+:root {
+  --od-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --od-bg: var(--ui-bg, light-dark(#f3f2ef, #151514));
+  --od-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --od-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --od-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --od-accent: var(--ui-accent, light-dark(#a8441a, #f07a2e));
+  --od-series: var(--ui-chart-1, light-dark(#2f6fde, #6d9cf0));
+}
+
+.od-card {
+  width: min(700px, 100%);
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--od-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--od-surface);
+  color: var(--od-text);
+  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  display: grid;
+  gap: 12px;
+}
+
+.od-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.od-head > div:first-child { display: grid; gap: 2px; }
+.od-sub { color: var(--od-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+
+.od-presets { display: flex; flex-wrap: wrap; gap: 4px; }
+.od-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--od-line);
+  border-radius: var(--ui-radius-s, 6px);
+  background: transparent;
+  color: inherit;
+  font: 500 0.875rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.od-btn:hover { background: var(--od-bg); }
+.od-btn[aria-pressed="true"] { border-color: var(--od-accent); background: var(--od-bg); font-weight: 600; }
+.od-btn:focus-visible,
+.od-brush:focus-visible { outline: 2px solid var(--od-accent); outline-offset: 2px; }
+
+.od-main-wrap {
+  padding: 10px;
+  border-radius: var(--ui-radius-s, 6px);
+  background: var(--od-bg);
+}
+.od-main-svg { width: 100%; height: auto; display: block; }
+
+.od-mini-wrap {
+  position: relative;
+  height: 54px;
+  border: 1px solid var(--od-line);
+  border-radius: var(--ui-radius-s, 6px);
+  background: var(--od-bg);
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+.od-mini-svg { width: 100%; height: 100%; display: block; }
+
+.od-brush {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 2px solid var(--od-accent);
+  border-radius: var(--ui-radius-s, 6px);
+  background: color-mix(in srgb, var(--od-accent) 16%, transparent);
+  cursor: grab;
+}
+.od-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  cursor: ew-resize;
+}
+.od-handle.is-left { left: -4px; }
+.od-handle.is-right { right: -4px; }
+
+.od-hint { margin: 0; color: var(--od-muted); font-size: 0.875rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .od-btn, .od-brush { transition: none; }
+}

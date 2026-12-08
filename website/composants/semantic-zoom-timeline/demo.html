@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Frise à zoom sémantique</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="timeline.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="szt-card" data-semantic-timeline data-snippet tabindex="0" aria-labelledby="szt-title">
+      <header class="szt-head">
+        <div>
+          <strong id="szt-title">Journal produit (36 événements · 2024 – 2026)</strong>
+          <span class="szt-sub" data-level-label aria-live="polite">Niveau : Années (3 groupes)</span>
+        </div>
+        <div class="szt-controls" role="group" aria-label="Niveau de zoom">
+          <button type="button" class="szt-btn" data-zoom-out aria-label="Dézoomer (−)">−</button>
+          <button type="button" class="szt-btn" data-zoom="year" aria-pressed="true">Années</button>
+          <button type="button" class="szt-btn" data-zoom="month" aria-pressed="false">Mois</button>
+          <button type="button" class="szt-btn" data-zoom="day" aria-pressed="false">Jours</button>
+          <button type="button" class="szt-btn" data-zoom-in aria-label="Zoomer (+)">+</button>
+        </div>
+      </header>
+
+      <div class="szt-track" data-track></div>
+      <p class="szt-readout" data-readout aria-live="polite">Cliquez un groupe pour zoomer dessus, ou utilisez les touches + / −.</p>
+    </section>
+  </main>
+  <script src="timeline.js"></script>
+</body>
+</html>

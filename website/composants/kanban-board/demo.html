@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Kanban à glisser-déposer</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="kanban.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="kb-wrap" data-kanban data-snippet aria-labelledby="kb-title">
+      <header class="kb-head">
+        <div>
+          <strong id="kb-title">Tableau de production de la semaine</strong>
+          <span class="kb-sub">Glisser ou bouton « Déplacer » (flèches puis Entrée · Échap annule)</span>
+        </div>
+      </header>
+
+      <div class="kb-board" data-board></div>
+      <p class="kb-live" data-live aria-live="polite">Chaque colonne affiche son compteur et sa limite d'en-cours.</p>
+    </section>
+  </main>
+  <script src="kanban.js"></script>
+</body>
+</html>

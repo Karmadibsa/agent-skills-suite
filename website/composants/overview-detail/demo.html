@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Vue d'ensemble et détail</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="overview.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="od-card" data-overview-detail data-snippet aria-labelledby="od-title">
+      <header class="od-head">
+        <div>
+          <strong id="od-title">Consommation électrique sur 48 semaines</strong>
+          <span class="od-sub" data-range-label aria-live="polite"></span>
+        </div>
+        <div class="od-presets" role="group" aria-label="Période rapide">
+          <button type="button" class="od-btn" data-span="6">6 S</button>
+          <button type="button" class="od-btn" data-span="12" aria-pressed="true">12 S</button>
+          <button type="button" class="od-btn" data-span="24">24 S</button>
+          <button type="button" class="od-btn" data-span="48">Tout</button>
+        </div>
+      </header>
+
+      <div class="od-main-wrap">
+        <svg class="od-main-svg" viewBox="0 0 600 180" role="img" aria-label="Courbe détaillée sur la période choisie" data-main-svg></svg>
+      </div>
+
+      <div class="od-mini-wrap">
+        <svg class="od-mini-svg" viewBox="0 0 600 54" aria-hidden="true" data-mini-svg></svg>
+        <div class="od-brush" data-brush tabindex="0" role="slider" aria-label="Fenêtre de période (flèches pour déplacer, Maj + flèches pour redimensionner)">
+          <span class="od-handle is-left" data-handle="left" aria-hidden="true"></span>
+          <span class="od-handle is-right" data-handle="right" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <p class="od-hint">Glissez la fenêtre ou utilisez les flèches (Maj + flèches pour élargir).</p>
+    </section>
+  </main>
+  <script src="overview.js"></script>
+</body>
+</html>

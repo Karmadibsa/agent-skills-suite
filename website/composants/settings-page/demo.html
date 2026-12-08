@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Page de réglages</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div class="st-shell" data-settings-page data-snippet>
+      <nav class="st-nav" aria-label="Sections des réglages">
+        <a class="st-link" href="#st-profil" data-nav="st-profil" aria-current="location">Général</a>
+        <a class="st-link" href="#st-notif" data-nav="st-notif">Notifications</a>
+        <a class="st-link is-danger" href="#st-danger" data-nav="st-danger">Zone de danger</a>
+      </nav>
+
+      <div class="st-scroll" data-scroll>
+        <section class="st-block" id="st-profil" data-block aria-labelledby="st-profil-title">
+          <div class="st-block-head">
+            <div>
+              <h2 id="st-profil-title">Identité de l'espace</h2>
+              <p>Nom affiché sur vos factures et liens partagés.</p>
+            </div>
+            <span class="st-dirty" data-dirty hidden>Non enregistré</span>
+          </div>
+          <label class="st-field">
+            <span>Nom de l'espace</span>
+            <input type="text" value="Atelier Nord" data-track>
+          </label>
+          <label class="st-field">
+            <span>Fuseau horaire</span>
+            <select data-track>
+              <option value="Europe/Paris" selected>Europe / Paris</option>
+              <option value="UTC">UTC</option>
+            </select>
+          </label>
+          <div class="st-actions">
+            <button type="button" class="st-save" data-save>Enregistrer le bloc</button>
+            <span class="st-msg" data-msg aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section class="st-block" id="st-notif" data-block aria-labelledby="st-notif-title">
+          <div class="st-block-head">
+            <div>
+              <h2 id="st-notif-title">Notifications par e-mail</h2>
+              <p>Choisissez uniquement les rappels utiles à l'équipe.</p>
+            </div>
+            <span class="st-dirty" data-dirty hidden>Non enregistré</span>
+          </div>
+          <label class="st-check">
+            <input type="checkbox" checked data-track>
+            <span>Résumé hebdomadaire le lundi matin</span>
+          </label>
+          <label class="st-check">
+            <input type="checkbox" data-track>
+            <span>Alerte immédiate en cas d'échec d'import</span>
+          </label>
+          <div class="st-actions">
+            <button type="button" class="st-save" data-save>Enregistrer les alertes</button>
+            <span class="st-msg" data-msg aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section class="st-block is-danger" id="st-danger" aria-labelledby="st-danger-title">
+          <div class="st-block-head">
+            <div>
+              <h2 id="st-danger-title">Supprimer cet espace</h2>
+              <p>Action irréversible. Saisissez <code>atelier-nord</code> pour confirmer.</p>
+            </div>
+          </div>
+          <label class="st-field">
+            <span>Confirmation</span>
+            <input type="text" placeholder="atelier-nord" data-confirm-input>
+          </label>
+          <div class="st-actions">
+            <button type="button" class="st-danger-btn" data-delete-btn disabled>Supprimer l'espace</button>
+            <span class="st-msg" data-danger-msg aria-live="polite"></span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

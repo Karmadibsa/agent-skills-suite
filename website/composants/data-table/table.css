@@ -1,0 +1,182 @@
+/* Tableau de données dense : en-tête et 1re colonne figés, tri aria-sort et états complets. */
+:root {
+  --dt-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
+  --dt-bg: var(--ui-bg, light-dark(#f3f2ef, #151514));
+  --dt-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --dt-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --dt-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
+  --dt-accent: var(--ui-accent, light-dark(#a8441a, #f07a2e));
+  --dt-ok: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --dt-err: var(--ui-danger, light-dark(#b42318, #f08a7a));
+}
+
+.dt-card {
+  width: min(760px, 100%);
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--dt-line);
+  border-radius: var(--ui-radius-m, 10px);
+  background: var(--dt-surface);
+  color: var(--dt-text);
+  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dt-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 10px;
+}
+.dt-head > div:first-child { display: grid; gap: 2px; }
+.dt-sub { color: var(--dt-muted); font-size: 0.875rem; }
+
+.dt-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+.dt-group { display: flex; flex-wrap: wrap; gap: 4px; }
+
+.dt-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--dt-line);
+  border-radius: var(--ui-radius-s, 6px);
+  background: transparent;
+  color: inherit;
+  font: 500 0.875rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.dt-btn:hover { background: var(--dt-bg); }
+.dt-btn[aria-pressed="true"] { border-color: var(--dt-accent); background: var(--dt-bg); font-weight: 600; }
+.dt-btn:focus-visible,
+.dt-sort:focus-visible,
+.dt-row-btn:focus-visible { outline: 2px solid var(--dt-accent); outline-offset: 2px; }
+
+.dt-batch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--ui-radius-s, 6px);
+  background: var(--dt-bg);
+  font-size: 0.875rem;
+}
+.dt-batch[hidden],
+.dt-scroll[hidden],
+.dt-state[hidden],
+.dt-detail[hidden] { display: none; }
+
+.dt-scroll {
+  min-width: 0;
+  max-height: 290px;
+  overflow: auto;
+  border: 1px solid var(--dt-line);
+  border-radius: var(--ui-radius-s, 6px);
+}
+
+.dt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-table th,
+.dt-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--dt-line);
+  text-align: left;
+  white-space: nowrap;
+  background: var(--dt-surface);
+}
+.dt-card[data-density="compact"] .dt-table th,
+.dt-card[data-density="compact"] .dt-table td { padding: 6px 10px; }
+
+.dt-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--dt-bg);
+  font-weight: 600;
+}
+
+.dt-sticky {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.dt-table thead th.dt-sticky { z-index: 3; }
+.dt-col-main { left: 42px; }
+
+.dt-sort {
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dt-num { text-align: right; }
+.dt-table td.dt-num { text-align: right; font-weight: 600; }
+
+.dt-table input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--dt-accent); cursor: pointer; }
+
+.dt-row-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.dt-row-btn:hover { text-decoration: underline; }
+
+.dt-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dt-bg);
+  font-weight: 600;
+}
+.dt-status[data-s="Réglée"] { color: var(--dt-ok); }
+.dt-status[data-s="En retard"] { color: var(--dt-err); }
+
+.dt-state {
+  padding: 24px 16px;
+  border: 1px dashed var(--dt-line);
+  border-radius: var(--ui-radius-s, 6px);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.dt-skel {
+  width: 100%;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--dt-bg);
+}
+
+.dt-detail {
+  padding: 12px;
+  border-radius: var(--ui-radius-s, 6px);
+  background: var(--dt-bg);
+  display: grid;
+  gap: 6px;
+}
+.dt-detail-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.dt-detail-body { margin: 0; color: var(--dt-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 580px) {
+  .dt-hide-sm { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-btn, .dt-sort { transition: none; }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Carte et liste côte à côte</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="maplist.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="ml-shell" data-map-list data-snippet aria-labelledby="ml-title">
+      <header class="ml-head">
+        <div>
+          <strong id="ml-title">Points de retrait disponibles</strong>
+          <span class="ml-sub" data-count>6 lieux dans le secteur affiché</span>
+        </div>
+        <div class="ml-controls">
+          <div class="ml-group" role="group" aria-label="Zone de la carte">
+            <button type="button" class="ml-btn" data-zone="all" aria-pressed="true">Tout</button>
+            <button type="button" class="ml-btn" data-zone="centre" aria-pressed="false">Centre</button>
+            <button type="button" class="ml-btn" data-zone="rive" aria-pressed="false">Rive sud</button>
+          </div>
+          <button type="button" class="ml-btn ml-mob-toggle" data-view-toggle aria-pressed="false">Voir la carte</button>
+        </div>
+      </header>
+
+      <div class="ml-split" data-split data-mobile-view="list">
+        <ul class="ml-list" data-list></ul>
+
+        <div class="ml-map-pane">
+          <svg class="ml-map" viewBox="0 0 320 260" role="img" aria-label="Carte schématique des points de retrait" data-map>
+            <rect x="0" y="0" width="320" height="260" fill="var(--ml-bg)"/>
+            <path d="M 0 155 Q 150 132 320 165" fill="none" stroke="var(--ml-river)" stroke-width="18" opacity="0.35"/>
+            <line x1="110" y1="0" x2="110" y2="260" stroke="var(--ml-line)" stroke-width="2"/>
+            <line x1="0" y1="88" x2="320" y2="88" stroke="var(--ml-line)" stroke-width="2"/>
+            <g data-pins></g>
+          </svg>
+        </div>
+      </div>
+
+      <p class="ml-sheet" data-sheet aria-live="polite">Sélectionnez un point dans la liste ou sur la carte.</p>
+    </section>
+  </main>
+  <script src="maplist.js"></script>
+</body>
+</html>

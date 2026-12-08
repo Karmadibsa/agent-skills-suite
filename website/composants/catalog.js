@@ -1084,7 +1084,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "data-table",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Tableau de données dense",
     "terms": [
       "data table",
@@ -1099,7 +1099,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Tri et redimensionnement sans animation.",
     "keyboard": "Vrai tableau, aria-sort, navigation dans les cellules, sélection à l'espace.",
     "note": "Comportement attendu : Vrai `table` avec `aria-sort`, navigation au clavier dans les cellules, nombres alignés à droite en tabular-nums, état vide, chargement et erreur ; sur téléphone, colonnes prioritaires puis détail en feuille du bas.",
-    "issue": 22
+    "issue": 22,
+    "code": {
+      "css": "table.css",
+      "js": "table.js",
+      "note": "Vrai <table> à en-tête et première colonne figés, tri aria-sort, bascule de densité et simulation des états vide, chargement et erreur."
+    }
   },
   {
     "slug": "filter-chips",
@@ -1154,7 +1159,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "kanban-board",
     "family": "Saisir et agir",
-    "status": "idea",
+    "status": "ready",
     "name": "Kanban à glisser-déposer",
     "terms": [
       "kanban board",
@@ -1169,7 +1174,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Déplacement sans animation.",
     "keyboard": "Prendre une carte, la déplacer aux flèches, la poser ; chaque étape annoncée.",
     "note": "Comportement attendu : Déplacement clavier (prendre, flèches, poser) annoncé, limite par colonne visible, défilement horizontal au doigt, compteur par colonne.",
-    "issue": 25
+    "issue": 25,
+    "code": {
+      "css": "kanban.css",
+      "js": "kanban.js",
+      "note": "Réglez COLS (avec limite d'en-cours optionnelle) et INITIAL_CARDS : chaque carte se déplace à la souris et au clavier (Entrée, flèches, Échap)."
+    }
   },
   {
     "slug": "notification-inbox",
@@ -1249,7 +1259,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "settings-page",
     "family": "Écrans complets",
-    "status": "idea",
+    "status": "ready",
     "name": "Page de réglages",
     "terms": [
       "settings page layout",
@@ -1264,12 +1274,17 @@ window.COMPONENT_CATALOG = [
     "reduced": "Défilement vers une section sans animation.",
     "keyboard": "Menu de sections qui suit, formulaires étiquetés, confirmation d'enregistrement annoncée.",
     "note": "Comportement attendu : Menu qui suit le défilement, enregistrement clair par bloc avec confirmation, modifications non enregistrées signalées, zone de danger avec confirmation par saisie.",
-    "issue": 29
+    "issue": 29,
+    "code": {
+      "css": "settings.css",
+      "js": "settings.js",
+      "note": "Chaque [data-block] suit ses modifications non enregistrées indépendamment ; la zone de danger exige la saisie exacte du nom de l'espace."
+    }
   },
   {
     "slug": "map-list-split",
     "family": "Écrans complets",
-    "status": "idea",
+    "status": "ready",
     "name": "Carte et liste côte à côte",
     "terms": [
       "map and list split view",
@@ -1284,7 +1299,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Déplacements de carte sans animation.",
     "keyboard": "La liste reste l'accès principal au clavier ; la carte est un complément.",
     "note": "Comportement attendu : Sur téléphone, bascule liste / carte et feuille du bas ; carte sans dépendance lourde (image ou SVG dans la démo), liste toujours accessible au clavier.",
-    "issue": 30
+    "issue": 30,
+    "code": {
+      "css": "maplist.css",
+      "js": "maplist.js",
+      "note": "Remplacez PLACES par vos coordonnées : la liste garde la main au clavier, les repères SVG se synchronisent et mobile bascule liste/carte."
+    }
   },
   {
     "slug": "mega-menu",
@@ -1522,7 +1542,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "overview-detail",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Vue d'ensemble et détail",
     "terms": [
       "overview + detail chart",
@@ -1538,7 +1558,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Le graphique change de période sans glissement.",
     "keyboard": "Fenêtre pilotable aux flèches (déplacer) et Maj + flèches (redimensionner) ; période choisie annoncée en texte.",
     "note": "Comportement attendu : réutilise la courbe de la bibliothèque (line-chart) ; période en dates lisibles ; l'URL garde la période choisie.",
-    "issue": 45
+    "issue": 45,
+    "code": {
+      "css": "overview.css",
+      "js": "overview.js",
+      "note": "Alimentez DATA : la fenêtre du bas se glisse à la souris/doigt ou aux flèches (Maj + flèches pour redimensionner) et met la courbe principale à jour."
+    }
   },
   {
     "slug": "small-multiples",
@@ -1621,7 +1646,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "semantic-zoom-timeline",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Frise à zoom sémantique",
     "terms": [
       "semantic zoom timeline",
@@ -1637,7 +1662,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Changement de niveau sans zoom animé.",
     "keyboard": "+ et − zooment, flèches déplacent, Entrée ouvre un groupe ; le niveau courant est annoncé.",
     "note": "Comportement attendu : niveaux calculés depuis la densité ; lien direct vers une date (URL) ; liste textuelle équivalente.",
-    "issue": 49
+    "issue": 49,
+    "code": {
+      "css": "timeline.css",
+      "js": "timeline.js",
+      "note": "Renseignez EVENTS (30+ jalons datés) : le composant regroupe par année, mois ou jour selon le zoom (+ / − ou clic sur un groupe)."
+    }
   },
   {
     "slug": "version-diff",
