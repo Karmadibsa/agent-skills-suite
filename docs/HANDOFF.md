@@ -4,7 +4,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 
 ## 1. Où on en est
 
-- **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite, clone local dans `C:\Users\mompe\Desktop\ProjetCode\Outils\Agents-skill-suite\repo`.
+- **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite.
 - **Branches** : travail sur `dev` (commits locaux en attente de validation avant avance rapide sur `main` et push **uniquement quand le propriétaire le demande**).
 - **24 skills**, **102 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **172 636 mots** (bloc commun compté une fois).
 - **Installation locale** : penser à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts (`brand-ui-redesign`, `design-excellence-review` et nouvelles fiches).
