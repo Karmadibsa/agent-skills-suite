@@ -4,658 +4,880 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <title>Planches d'ambiance — Refonte Agent Skills Suite</title>
+  <title>Directions artistiques — Agent Skills Suite</title>
   <style>
     @font-face { font-family: "Atkinson Hyperlegible"; src: url("../../website/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
     @font-face { font-family: "Atkinson Hyperlegible"; src: url("../../website/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 600 700; font-style: normal; font-display: swap; }
     @font-face { font-family: "Fraunces"; src: url("../../website/assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
 
     :root {
-      --page-bg: oklch(0.94 0.008 85);
-      --page-surface: oklch(0.98 0.005 85);
-      --page-ink: oklch(0.19 0.01 75);
-      --page-muted: oklch(0.45 0.012 75);
-      --page-line: oklch(0.84 0.012 80);
-      --page-accent: oklch(0.55 0.17 38);
+      /* Direction 1 : Bleu de Travail & Craie */
+      --d1-bg: #FAFBFC;
+      --d1-panel: #16336B;
+      --d1-panel-soft: #1E4185;
+      --d1-panel-ink: #F7FAFF;
+      --d1-panel-muted: #B8C7E2;
+      --d1-ink: #0D1628;
+      --d1-muted: #475569;
+      --d1-line: #D4DCE8;
+      --d1-line-dark: #2D4E8F;
+      --d1-accent: #E8B923;
+      --d1-accent-ink: #0D1628;
+      --d1-slop: #9D4EDD;
+      --d1-slop-bg: #1B1630;
+      --d1-ok: #2D936C;
 
-      /* Planche A : Établi Nocturne (sombre chaleureux haute précision) */
-      --a-bg: oklch(0.17 0.008 55);
-      --a-surface: oklch(0.22 0.01 55);
-      --a-ink: oklch(0.94 0.012 82);
-      --a-muted: oklch(0.75 0.014 75);
-      --a-line: oklch(0.32 0.012 55);
-      --a-accent: oklch(0.71 0.17 48);
-      --a-accent-ink: oklch(0.17 0.01 55);
-      --a-ok: oklch(0.73 0.13 156);
-      --a-bad: oklch(0.70 0.16 25);
+      /* Direction 2 : Toile de Bibliothèque & Laiton */
+      --d2-bg: #132A22;
+      --d2-surface: #1B392F;
+      --d2-light: #F7F7F4;
+      --d2-ink: #F3F4EF;
+      --d2-muted: #C2CEC8;
+      --d2-dark-ink: #0E1C17;
+      --d2-dark-muted: #4A5A53;
+      --d2-line: #2B4E42;
+      --d2-line-light: #DCE0DB;
+      --d2-accent: #D9A441;
+      --d2-accent-ink: #0E1C17;
 
-      /* Planche B : Imprimerie d'Atelier (papier brut + affiche sérigraphiée) */
-      --b-bg: oklch(0.95 0.018 85);
-      --b-surface: oklch(0.985 0.008 85);
-      --b-ink: oklch(0.18 0.015 260);
-      --b-muted: oklch(0.44 0.016 80);
-      --b-line: oklch(0.82 0.02 82);
-      --b-accent: oklch(0.54 0.19 29);
-      --b-accent-ink: oklch(0.985 0.006 85);
-      --b-blue: oklch(0.44 0.15 256);
+      /* Direction 3 : Galerie Suisse & Signal */
+      --d3-bg: #FFFFFF;
+      --d3-surface: #EDEEF0;
+      --d3-ink: #111315;
+      --d3-muted: #4E545C;
+      --d3-line: #D5D9DE;
+      --d3-accent: #C81E1E;
+      --d3-accent-ink: #FFFFFF;
 
-      /* Planche C : Instrument de Précision (aluminium mat + commande mécanique) */
-      --c-bg: oklch(0.93 0.006 145);
-      --c-surface: oklch(0.975 0.004 145);
-      --c-ink: oklch(0.18 0.01 155);
-      --c-muted: oklch(0.45 0.01 155);
-      --c-line: oklch(0.80 0.01 150);
-      --c-accent: oklch(0.57 0.19 36);
-      --c-accent-ink: oklch(0.98 0.004 90);
-      --c-ok: oklch(0.46 0.12 152);
+      /* Barre studio flottante */
+      --bar-bg: #111315;
+      --bar-surface: #23272D;
+      --bar-ink: #F5F6F7;
+      --bar-muted: #B6BCC4;
+      --bar-active: #FFFFFF;
+      --bar-active-ink: #111315;
     }
 
     * { box-sizing: border-box; }
-
+    html, body { margin: 0; padding: 0; overflow-x: clip; }
     body {
-      margin: 0;
-      padding: 24px 20px 48px;
-      background: var(--page-bg);
-      color: var(--page-ink);
-      font: 400 1rem/1.5 "Atkinson Hyperlegible", system-ui, sans-serif;
+      font: 400 1rem/1.55 "Atkinson Hyperlegible", system-ui, sans-serif;
+      min-height: 100vh;
     }
 
-    .topbar {
-      max-width: 1440px;
-      margin: 0 auto 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--page-line);
+    .scene { display: none; min-height: 100vh; padding-bottom: 104px; }
+    .scene.is-active { display: block; }
+
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+    /* ==================== DIRECTION 1 : BLEU DE TRAVAIL & CRAIE ==================== */
+    .s1 { background: var(--d1-bg); color: var(--d1-ink); }
+    .s1-top {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--d1-line);
+    }
+    .s1-brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1rem; color: var(--d1-ink); text-decoration: none; }
+    .s1-nav { display: flex; align-items: center; gap: 24px; font-size: 0.9375rem; color: var(--d1-muted); }
+    .s1-nav a { color: inherit; text-decoration: none; }
+    .s1-nav a:hover { color: var(--d1-ink); }
+
+    .s1-split {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      min-height: 580px;
+    }
+
+    .s1-left {
+      padding: 56px 40px 56px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+    }
+    .s1-title {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: clamp(2.35rem, 4vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.028em;
+      color: var(--d1-ink);
+    }
+    .s1-lead {
+      margin: 0;
+      max-width: 44ch;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--d1-muted);
+    }
+    .s1-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .s1-cta {
+      min-height: 46px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--d1-panel);
+      color: var(--d1-panel-ink);
+      font-weight: 700;
+    }
+    .s1-cta:hover { background: var(--d1-panel-soft); }
+    .s1-sec {
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--d1-line);
+      border-radius: 4px;
+      background: var(--d1-bg);
+      color: var(--d1-ink);
+      font-weight: 600;
+    }
+
+    .s1-right {
+      background: var(--d1-panel);
+      color: var(--d1-panel-ink);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    .s1-bench-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: end;
-      gap: 16px;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--d1-line-dark);
     }
-    .topbar h1 {
-      margin: 0 0 6px;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
-      line-height: 1.1;
-      letter-spacing: -0.02em;
+    .s1-bench-label { font-weight: 600; font-size: 0.9375rem; color: var(--d1-panel-muted); }
+    .s1-seg {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 6px;
+      background: var(--d1-ink);
     }
-    .topbar p { margin: 0; color: var(--page-muted); max-width: 68ch; font-size: 0.9375rem; }
-
-    .view-bar { display: flex; flex-wrap: wrap; gap: 6px; }
-    .view-btn {
+    .s1-seg-btn {
       min-height: 44px;
       padding: 0 14px;
-      border: 1px solid var(--page-line);
-      border-radius: 6px;
-      background: var(--page-surface);
-      color: var(--page-ink);
-      font: 600 0.875rem/1 "Atkinson Hyperlegible", system-ui, sans-serif;
-      cursor: pointer;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--d1-panel-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
     }
-    .view-btn[aria-pressed="true"] {
-      background: var(--page-ink);
-      color: var(--page-surface);
-      border-color: var(--page-ink);
-    }
-    .view-btn:focus-visible,
-    button:focus-visible { outline: 2px solid var(--page-accent); outline-offset: 2px; }
+    .s1-seg-btn[aria-pressed="true"] { background: var(--d1-accent); color: var(--d1-accent-ink); }
 
-    .boards {
-      max-width: 1440px;
+    .s1-stage {
+      padding: 22px;
+      border-radius: 6px;
+      background: var(--d1-bg);
+      color: var(--d1-ink);
+      display: grid;
+      gap: 14px;
+    }
+    .s1-stage.is-slop {
+      background: var(--d1-slop-bg);
+      color: var(--d1-panel-ink);
+      border: 1px solid var(--d1-slop);
+    }
+    .s1-stage-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .s1-stage-badge {
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      background: var(--d1-ok);
+      color: var(--d1-panel-ink);
+    }
+    .s1-stage.is-slop .s1-stage-badge { background: var(--d1-slop); }
+
+    .s1-mock-clean { display: grid; gap: 10px; }
+    .s1-mock-clean[hidden],
+    .s1-mock-slop-grid[hidden] { display: none; }
+    .s1-mock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 1px solid var(--d1-line);
+      font-size: 0.9375rem;
+    }
+    .s1-mock-row strong { font-variant-numeric: tabular-nums; }
+    .s1-mock-slop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .s1-slop-box {
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--d1-panel);
+      border: 1px solid var(--d1-slop);
+      font-size: 0.875rem;
+      color: var(--d1-panel-muted);
+    }
+    .s1-bench-note { margin: 0; color: var(--d1-panel-muted); font-size: 0.9375rem; }
+
+    .s1-proofs {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 32px;
+      border-top: 1px solid var(--d1-line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+    .s1-proof h2 { margin: 0 0 6px; font-size: 1.0625rem; }
+    .s1-proof p { margin: 0; color: var(--d1-muted); font-size: 0.9375rem; }
+
+    /* ==================== DIRECTION 2 : TOILE DE BIBLIOTHÈQUE & LAITON ==================== */
+    .s2 { background: var(--d2-bg); color: var(--d2-ink); }
+    .s2-hero-band {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 36px 40px;
+    }
+    .s2-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--d2-line);
+    }
+    .s2-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--d2-ink); text-decoration: none; font-weight: 700; }
+    .s2-nav { display: flex; gap: 24px; color: var(--d2-muted); font-size: 0.9375rem; }
+    .s2-nav a { color: inherit; text-decoration: none; }
+    .s2-nav a:hover { color: var(--d2-ink); }
+
+    .s2-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 44px;
+      padding-top: 38px;
+      align-items: center;
+    }
+    .s2-copy { display: grid; gap: 22px; }
+    .s2-title {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(2.5rem, 4.6vw, 4.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--d2-ink);
+    }
+    .s2-lead {
+      margin: 0;
+      max-width: 46ch;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--d2-muted);
+    }
+    .s2-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .s2-cta {
+      min-height: 46px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--d2-accent);
+      color: var(--d2-accent-ink);
+      font-weight: 700;
+    }
+    .s2-sec {
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--d2-line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--d2-ink);
+      font-weight: 600;
+    }
+
+    .s2-context-panel {
+      background: var(--d2-surface);
+      border: 1px solid var(--d2-line);
+      border-radius: 6px;
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .s2-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .s2-tab {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--d2-line);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--d2-muted);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .s2-tab[aria-pressed="true"] {
+      background: var(--d2-accent);
+      color: var(--d2-accent-ink);
+      border-color: var(--d2-accent);
+    }
+    .s2-ctx-out { display: grid; gap: 12px; padding-top: 8px; border-top: 1px solid var(--d2-line); }
+    .s2-ctx-out strong { color: var(--d2-accent); font-size: 1.0625rem; }
+    .s2-ctx-line { margin: 0; color: var(--d2-ink); font-size: 0.9375rem; }
+    .s2-ctx-sub { margin: 0; color: var(--d2-muted); font-size: 0.875rem; }
+
+    .s2-gallery-band {
+      background: var(--d2-light);
+      color: var(--d2-dark-ink);
+      padding: 36px 36px 40px;
+      border-top: 1px solid var(--d2-line-light);
+    }
+    .s2-gallery-inner {
+      max-width: 1320px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      align-items: stretch;
+      gap: 32px;
     }
-    .boards[data-focus="a"],
-    .boards[data-focus="b"],
-    .boards[data-focus="c"] { grid-template-columns: 1fr; }
-    .boards[data-focus="a"] .board:not([data-board="a"]),
-    .boards[data-focus="b"] .board:not([data-board="b"]),
-    .boards[data-focus="c"] .board:not([data-board="c"]) { display: none; }
+    .s2-col { padding-top: 14px; border-top: 2px solid var(--d2-dark-ink); }
+    .s2-col h2 { margin: 0 0 6px; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.25rem; }
+    .s2-col p { margin: 0; color: var(--d2-dark-muted); font-size: 0.9375rem; }
 
-    .board {
-      border-radius: 10px;
-      padding: 24px;
+    /* ==================== DIRECTION 3 : GALERIE SUISSE & SIGNAL ==================== */
+    .s3 { background: var(--d3-bg); color: var(--d3-ink); }
+    .s3-wrap { max-width: 1380px; margin: 0 auto; padding: 20px 36px 48px; }
+    .s3-top {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
-      min-width: 0;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--d3-ink);
+    }
+    .s3-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--d3-ink); text-decoration: none; }
+    .s3-nav { display: flex; gap: 24px; font-size: 0.9375rem; color: var(--d3-muted); }
+    .s3-nav a { color: inherit; text-decoration: none; }
+    .s3-nav a:hover { color: var(--d3-ink); }
+
+    .s3-headline-row {
+      padding: 44px 0 36px;
+      border-bottom: 1px solid var(--d3-line);
+    }
+    .s3-title {
+      margin: 0;
+      max-width: 18ch;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.7rem, 5.3vw, 4.9rem);
+      line-height: 0.98;
+      letter-spacing: -0.028em;
+      color: var(--d3-ink);
     }
 
-    .board-head {
+    .s3-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+      padding-top: 36px;
+      align-items: start;
+    }
+    .s3-intro { display: grid; gap: 24px; }
+    .s3-lead { margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--d3-muted); max-width: 42ch; }
+    .s3-cta {
+      justify-self: start;
+      min-height: 48px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 2px;
+      background: var(--d3-accent);
+      color: var(--d3-accent-ink);
+      font-weight: 700;
+    }
+
+    .s3-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--d3-line);
+    }
+    .s3-metrics div { display: grid; gap: 2px; }
+    .s3-metrics strong { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+    .s3-metrics span { color: var(--d3-muted); font-size: 0.875rem; }
+
+    .s3-specimen {
+      background: var(--d3-surface);
+      padding: 28px;
+      border-radius: 4px;
+      display: grid;
+      gap: 18px;
+    }
+    .s3-spec-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       padding-bottom: 12px;
+      border-bottom: 1px solid var(--d3-line);
     }
-    .brand-lockup { display: flex; align-items: center; gap: 10px; }
-    .brand-lockup svg { flex-shrink: 0; }
-    .board-name { font-size: 1.0625rem; font-weight: 700; }
-    .board-words { margin: 0; font-size: 0.875rem; font-family: ui-monospace, "Cascadia Code", monospace; }
-
-    .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-    .swatch { height: 34px; border-radius: 5px; }
-
-    .board-meta {
-      margin-top: auto;
-      padding-top: 12px;
+    .s3-spec-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .s3-spec-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--d3-line);
+      border-radius: 2px;
+      background: var(--d3-bg);
+      color: var(--d3-ink);
       font-size: 0.875rem;
-      display: grid;
-      gap: 4px;
+      font-weight: 600;
+    }
+    .s3-spec-btn[aria-pressed="true"] {
+      background: var(--d3-ink);
+      color: var(--d3-bg);
+      border-color: var(--d3-ink);
     }
 
-    /* ================= PLANCHE A : ÉTABLI NOCTURNE ================= */
-    .board-a {
-      background: var(--a-bg);
-      color: var(--a-ink);
-      border: 1px solid var(--a-line);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    .board-a .board-head { border-bottom: 1px solid var(--a-line); }
-    .board-a .board-words { color: var(--a-accent); }
-    .board-a .sw-1 { background: var(--a-bg); border: 1px solid var(--a-line); }
-    .board-a .sw-2 { background: var(--a-surface); border: 1px solid var(--a-line); }
-    .board-a .sw-3 { background: var(--a-ink); }
-    .board-a .sw-4 { background: var(--a-accent); }
-    .board-a .sw-5 { background: var(--a-ok); }
+    .s3-bars { display: grid; gap: 12px; }
+    .s3-bar-row { display: grid; grid-template-columns: 128px minmax(0, 1fr) 54px; align-items: center; gap: 12px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+    .s3-bar-track { height: 10px; background: var(--d3-bg); position: relative; }
+    .s3-bar-fill { height: 100%; background: var(--d3-ink); transform-origin: left center; }
+    .s3-bar-fill.is-signal { background: var(--d3-accent); }
 
-    .a-hero {
-      display: grid;
-      gap: 12px;
-      padding: 16px;
-      border-radius: 8px;
-      background: var(--a-surface);
-      border: 1px solid var(--a-line);
-    }
-    .a-kicker {
-      font: 600 0.875rem/1.2 ui-monospace, monospace;
-      color: var(--a-muted);
-    }
-    .a-title {
-      margin: 0;
-      font-size: clamp(1.5rem, 2.2vw, 2rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-    }
-    .a-title span { color: var(--a-accent); }
-    .a-lead { margin: 0; color: var(--a-muted); font-size: 0.9375rem; }
-
-    .a-switch {
-      display: inline-grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px;
-      padding: 4px;
-      border-radius: 6px;
-      background: var(--a-bg);
-      border: 1px solid var(--a-line);
-    }
-    .a-mode-btn {
-      min-height: 44px;
-      padding: 0 10px;
-      border: 0;
-      border-radius: 4px;
-      background: transparent;
-      color: var(--a-muted);
-      font: 600 0.875rem/1 ui-monospace, monospace;
-      cursor: pointer;
-    }
-    .a-mode-btn[aria-pressed="true"] { background: var(--a-accent); color: var(--a-accent-ink); }
-
-    .a-compare {
-      padding: 12px;
-      border-radius: 6px;
-      background: var(--a-bg);
-      border-left: 3px solid var(--a-ok);
-      font-size: 0.875rem;
-      display: grid;
-      gap: 4px;
-    }
-    .a-compare[data-mode="raw"] { border-left-color: var(--a-bad); }
-    .a-compare strong { color: var(--a-ink); }
-    .a-compare span { color: var(--a-muted); }
-
-    .a-cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .a-cta {
-      min-height: 44px;
-      padding: 0 16px;
-      border: 0;
-      border-radius: 6px;
-      background: var(--a-accent);
-      color: var(--a-accent-ink);
-      font: 700 0.9375rem/1 system-ui, sans-serif;
-      cursor: pointer;
-    }
-    .a-cta-ghost {
-      min-height: 44px;
-      padding: 0 14px;
-      border: 1px solid var(--a-line);
-      border-radius: 6px;
-      background: transparent;
-      color: var(--a-ink);
-      font: 600 0.9375rem/1 system-ui, sans-serif;
-      cursor: pointer;
-    }
-    .board-a .board-meta { border-top: 1px solid var(--a-line); color: var(--a-muted); }
-
-    /* ================= PLANCHE B : IMPRIMERIE D'ATELIER ================= */
-    .board-b {
-      background: var(--b-bg);
-      color: var(--b-ink);
-      border: 2px solid var(--b-ink);
-      border-radius: 4px;
-    }
-    .board-b .board-head { border-bottom: 2px solid var(--b-ink); }
-    .board-b .board-words { color: var(--b-accent); font-weight: 700; }
-    .board-b .sw-1 { background: var(--b-bg); border: 1px solid var(--b-line); }
-    .board-b .sw-2 { background: var(--b-surface); border: 1px solid var(--b-line); }
-    .board-b .sw-3 { background: var(--b-ink); }
-    .board-b .sw-4 { background: var(--b-accent); }
-    .board-b .sw-5 { background: var(--b-blue); }
-
-    .b-proof-strip {
+    /* ==================== BARRE FLOTTANTE DE SÉLECTION ==================== */
+    .studio-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      z-index: 40;
+      background: var(--bar-bg);
+      color: var(--bar-ink);
+      padding: 6px;
+      border-radius: 999px;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
-      background: var(--b-ink);
-      color: var(--b-surface);
-      font: 600 0.875rem/1.2 ui-monospace, monospace;
-    }
-
-    .b-title {
-      margin: 0;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(1.65rem, 2.5vw, 2.25rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-    }
-    .b-mark {
-      display: inline-block;
-      padding: 0 6px;
-      background: var(--b-accent);
-      color: var(--b-accent-ink);
-      transform: rotate(-0.8deg);
-    }
-    .b-lead { margin: 0; color: var(--b-muted); font-size: 0.9375rem; }
-
-    .b-index { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--b-ink); }
-    .b-index-btn {
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 6px;
-      border: 0;
-      border-bottom: 1px solid var(--b-line);
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      display: grid;
-      grid-template-columns: 36px minmax(0, 1fr) auto;
       align-items: center;
-      gap: 8px;
-      text-align: left;
-      cursor: pointer;
+      gap: 4px;
+      max-width: calc(100vw - 24px);
     }
-    .b-index-btn:hover { background: var(--b-surface); }
-    .b-index-btn[aria-pressed="true"] { background: var(--b-surface); border-bottom-color: var(--b-accent); }
-    .b-num { font: 700 0.875rem/1 ui-monospace, monospace; color: var(--b-accent); }
-    .b-tag { font: 600 0.875rem/1 ui-monospace, monospace; color: var(--b-blue); }
-
-    .b-detail {
-      margin: 0;
-      padding: 10px 12px;
-      background: var(--b-surface);
-      border-left: 3px solid var(--b-accent);
-      font-size: 0.875rem;
-      color: var(--b-ink);
-    }
-
-    .b-cta {
-      align-self: flex-start;
+    .studio-btn {
       min-height: 44px;
-      padding: 0 18px;
-      border: 2px solid var(--b-ink);
-      border-radius: 3px;
-      background: var(--b-accent);
-      color: var(--b-accent-ink);
-      font: 700 0.9375rem/1 "Atkinson Hyperlegible", system-ui, sans-serif;
-      cursor: pointer;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--bar-muted);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
-    .board-b .board-meta { border-top: 2px solid var(--b-ink); color: var(--b-muted); }
+    .studio-btn:hover { color: var(--bar-ink); }
+    .studio-btn[aria-pressed="true"] { background: var(--bar-active); color: var(--bar-active-ink); }
 
-    /* ================= PLANCHE C : INSTRUMENT DE PRÉCISION ================= */
-    .board-c {
-      background: var(--c-bg);
-      color: var(--c-ink);
-      border: 1px solid var(--c-line);
-      border-radius: 12px;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    .board-c .board-head { border-bottom: 1px solid var(--c-line); }
-    .board-c .board-words { color: var(--c-muted); }
-    .board-c .sw-1 { background: var(--c-bg); border: 1px solid var(--c-line); }
-    .board-c .sw-2 { background: var(--c-surface); border: 1px solid var(--c-line); }
-    .board-c .sw-3 { background: var(--c-ink); }
-    .board-c .sw-4 { background: var(--c-accent); }
-    .board-c .sw-5 { background: var(--c-ok); }
-
-    .c-panel {
-      background: var(--c-surface);
-      border: 1px solid var(--c-line);
+    .notes-panel {
+      position: fixed;
+      right: 16px;
+      bottom: 76px;
+      z-index: 39;
+      width: min(440px, calc(100vw - 32px));
+      padding: 20px;
       border-radius: 8px;
-      padding: 16px;
+      background: var(--bar-bg);
+      color: var(--bar-ink);
+      border: 1px solid var(--bar-surface);
       display: grid;
       gap: 12px;
+      font-size: 0.875rem;
     }
-    .c-led-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font: 600 0.875rem/1.2 ui-monospace, monospace;
-      color: var(--c-muted);
-    }
-    .c-led {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--c-ok);
-    }
-    .c-led-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--c-ok);
+    .notes-panel[hidden] { display: none; }
+    .notes-swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .notes-swatch { height: 28px; border-radius: 4px; border: 1px solid var(--bar-surface); }
+
+    @media (max-width: 960px) {
+      .s1-split, .s2-grid, .s3-main-grid { grid-template-columns: 1fr; }
+      .s1-left { padding: 36px 20px; }
+      .s1-right { padding: 28px 20px; }
+      .s1-proofs, .s2-gallery-inner { grid-template-columns: 1fr; padding: 24px 20px; }
+      .s2-hero-band, .s2-gallery-band, .s3-wrap { padding-left: 20px; padding-right: 20px; }
+      .s1-top { padding: 16px 20px; }
     }
 
-    .c-title {
-      margin: 0;
-      font-size: clamp(1.45rem, 2.1vw, 1.85rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-    }
-    .c-lead { margin: 0; color: var(--c-muted); font-size: 0.9375rem; }
-
-    .c-dial {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .c-dial-btn {
-      min-height: 44px;
-      padding: 0 8px;
-      border: 1px solid var(--c-line);
-      border-radius: 6px;
-      background: var(--c-bg);
-      color: var(--c-ink);
-      font: 600 0.875rem/1 ui-monospace, monospace;
-      font-variant-numeric: tabular-nums;
-      cursor: pointer;
-    }
-    .c-dial-btn[aria-pressed="true"] {
-      background: var(--c-ink);
-      color: var(--c-surface);
-      border-color: var(--c-ink);
-    }
-
-    .c-readout {
-      padding: 10px 12px;
-      border-radius: 6px;
-      background: var(--c-bg);
-      font: 500 0.875rem/1.4 ui-monospace, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .c-cta {
-      align-self: flex-start;
-      min-height: 44px;
-      padding: 0 18px;
-      border: 0;
-      border-radius: 999px;
-      background: var(--c-accent);
-      color: var(--c-accent-ink);
-      font: 700 0.9375rem/1 system-ui, sans-serif;
-      cursor: pointer;
-    }
-    .board-c .board-meta { border-top: 1px solid var(--c-line); color: var(--c-muted); }
-
-    @media (max-width: 1020px) {
-      .boards { grid-template-columns: 1fr; }
+    @media (max-width: 600px) {
+      .s1-nav, .s2-nav, .s3-nav { display: none; }
+      .s1-mock-slop-grid { grid-template-columns: 1fr; }
+      .s3-bar-row { grid-template-columns: 1fr 48px; }
+      .s3-bar-track { grid-column: 1 / -1; }
+      .studio-bar {
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        transform: none;
+        max-width: none;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 4px;
+        border-radius: 999px;
+      }
+      .studio-btn { padding: 0 10px; font-size: 0.875rem; }
+      .notes-panel { right: 8px; left: 8px; bottom: 68px; width: auto; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .b-mark { transform: none; }
-      * { transition: none; }
+      * { transition: none; animation: none; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div>
-      <h1>Planches d'ambiance — Refonte Agent Skills Suite</h1>
-      <p>Trois directions visuelles distinctes pour la suite (24 skills, 73 démos). Teste les mini-composants sur place, affiche en focus plein écran, puis choisis A, B, C ou un mélange (ex. « palette de A + typo/structure de B + logo de C »).</p>
-    </div>
-    <div class="view-bar" role="group" aria-label="Mode d'affichage des planches">
-      <button type="button" class="view-btn" data-view="all" aria-pressed="true">Comparer les 3</button>
-      <button type="button" class="view-btn" data-view="a" aria-pressed="false">Focus A</button>
-      <button type="button" class="view-btn" data-view="b" aria-pressed="false">Focus B</button>
-      <button type="button" class="view-btn" data-view="c" aria-pressed="false">Focus C</button>
-    </div>
-  </header>
 
-  <main class="boards" id="boards" data-focus="all">
-    <!-- PLANCHE A -->
-    <section class="board board-a" data-board="a" aria-labelledby="t-a">
-      <div class="board-head">
-        <div class="brand-lockup">
-          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-            <path d="M11 4.5H5.5v23H11M21 4.5h5.5v23H21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-            <rect x="11.5" y="11.5" width="9" height="9" rx="1.5" fill="var(--a-accent)"/>
-          </svg>
-          <div>
-            <strong id="t-a" class="board-name">Planche A — Établi Nocturne</strong>
-            <p class="board-words">Nocturne · Calibré · Tendu</p>
+  <!-- DIRECTION 1 : BLEU DE TRAVAIL & CRAIE -->
+  <section class="scene is-active s1" id="dir-1" aria-label="Direction 1 : Bleu de Travail et Craie">
+    <header class="s1-top">
+      <a class="s1-brand" href="#haut">
+        <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <path d="M11 4.5H5.5v23H11M21 4.5h5.5v23H21" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+          <rect x="11.5" y="11.5" width="9" height="9" rx="1.5" fill="var(--d1-accent)"/>
+        </svg>
+        <span>Agent Skills Suite</span>
+      </a>
+      <nav class="s1-nav" aria-label="Navigation exemple 1">
+        <a href="#skills">24 skills</a>
+        <a href="#composants">73 composants</a>
+        <a href="#connaissances">Connaissances</a>
+      </nav>
+    </header>
+
+    <div class="s1-split">
+      <div class="s1-left">
+        <h1 class="s1-title">Votre assistant code vite. Rendez-le exigeant.</h1>
+        <p class="s1-lead">Vingt-quatre skills autonomes et soixante-treize composants vérifiés pour éviter le code générique et livrer des interfaces lisibles dès le premier essai.</p>
+        <div class="s1-actions">
+          <button type="button" class="s1-cta">Parcourir les 73 composants</button>
+          <button type="button" class="s1-sec">Installer la suite</button>
+        </div>
+      </div>
+
+      <div class="s1-right">
+        <div class="s1-bench-head">
+          <span class="s1-bench-label">Même demande sur un écran de suivi</span>
+          <div class="s1-seg" role="group" aria-label="Comparer le rendu">
+            <button type="button" class="s1-seg-btn" data-d1-mode="suite" aria-pressed="true">Avec la suite</button>
+            <button type="button" class="s1-seg-btn" data-d1-mode="slop" aria-pressed="false">Sans skill</button>
           </div>
         </div>
-      </div>
 
-      <div class="swatches" aria-label="Palette Planche A">
-        <div class="swatch sw-1" title="Charbon chaud"></div>
-        <div class="swatch sw-2" title="Ardoise"></div>
-        <div class="swatch sw-3" title="Ivoire"></div>
-        <div class="swatch sw-4" title="Ambre"></div>
-        <div class="swatch sw-5" title="Exécuté"></div>
-      </div>
-
-      <div class="a-hero">
-        <span class="a-kicker">[ÉPREUVE 01] LOGO PISTE A · CHARBON + AMBRE</span>
-        <h2 class="a-title">Votre IA code vite. <span>Ces skills le font réfléchir avant.</span></h2>
-        <p class="a-lead">Basculer entre une sortie générique et la même demande cadrée par la suite :</p>
-
-        <div class="a-switch" role="group" aria-label="Comparer la sortie IA">
-          <button type="button" class="a-mode-btn" data-a-mode="suite" aria-pressed="true">Avec la suite</button>
-          <button type="button" class="a-mode-btn" data-a-mode="raw" aria-pressed="false">Sans skill</button>
+        <div class="s1-stage" id="d1-stage" aria-live="polite">
+          <div class="s1-stage-top">
+            <strong id="d1-stage-title">Contraste WCAG AA vérifié · zéro carte imbriquée</strong>
+            <span class="s1-stage-badge" id="d1-stage-badge">Exécuté</span>
+          </div>
+          <div class="s1-mock-clean" id="d1-clean-body">
+            <div class="s1-mock-row"><span>Temps médian de réponse</span><strong>18 min</strong></div>
+            <div class="s1-mock-row"><span>Constat code_check</span><strong>0 fort</strong></div>
+            <div class="s1-mock-row"><span>Débordement mobile 375 px</span><strong>0 px</strong></div>
+          </div>
+          <div class="s1-mock-slop-grid" id="d1-slop-body" hidden>
+            <div class="s1-slop-box">Carte 1 avec halo violet</div>
+            <div class="s1-slop-box">Carte 2 avec texte atténué</div>
+            <div class="s1-slop-box">Carte 3 sans clavier</div>
+          </div>
         </div>
 
-        <div class="a-compare" id="a-compare" data-mode="suite" aria-live="polite">
-          <strong>Exécuté — 0 constat code_check · WCAG 2.2 AA [N1]</strong>
-          <span>Surface unique, divulgation progressive en 3 étapes, 0 carte imbriquée.</span>
-        </div>
-
-        <div class="a-cta-row">
-          <button type="button" class="a-cta">Explorer les 73 démos</button>
-          <button type="button" class="a-cta-ghost">Installer en 1 ligne</button>
-        </div>
+        <p class="s1-bench-note" id="d1-note">Chaque règle s'appuie sur un niveau de preuve vérifiable, jamais sur un goût arbitraire.</p>
       </div>
+    </div>
 
-      <div class="board-meta">
-        <span><strong>Références :</strong> établi d'atelier éclairé la nuit, terminal ambre/ivoire, réglet d'acier.</span>
-        <span><strong>Évite :</strong> noir pur fatiguant, violet SaaS, halos aurore, cartes vitrées.</span>
+    <div class="s1-proofs">
+      <div class="s1-proof">
+        <h2>Sélection frugale des disciplines</h2>
+        <p>Trois paliers adaptatifs : action directe sur un correctif, référentiel croisé sur un système complet.</p>
       </div>
-    </section>
+      <div class="s1-proof">
+        <h2>73 démos autonomes</h2>
+        <p>HTML, CSS et JS natifs testés sur clavier, lecteur d'écran, mobile 375 px et mouvement réduit.</p>
+      </div>
+      <div class="s1-proof">
+        <h2>Preuves transparentes</h2>
+        <p>Chaque contrôle distingue clairement ce qui a été exécuté, lu dans le code ou simulé.</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- PLANCHE B -->
-    <section class="board board-b" data-board="b" aria-labelledby="t-b">
-      <div class="board-head">
-        <div class="brand-lockup">
-          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+  <!-- DIRECTION 2 : TOILE DE BIBLIOTHÈQUE & LAITON -->
+  <section class="scene s2" id="dir-2" aria-label="Direction 2 : Toile de Bibliothèque et Laiton">
+    <div class="s2-hero-band">
+      <header class="s2-top">
+        <a class="s2-brand" href="#haut">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
             <rect x="4" y="5" width="16" height="5" rx="1" fill="currentColor"/>
-            <rect x="10" y="13.5" width="18" height="5" rx="1" fill="var(--b-accent)"/>
+            <rect x="10" y="13.5" width="18" height="5" rx="1" fill="var(--d2-accent)"/>
             <rect x="4" y="22" width="22" height="5" rx="1" fill="currentColor"/>
           </svg>
-          <div>
-            <strong id="t-b" class="board-name">Planche B — Imprimerie d'Atelier</strong>
-            <p class="board-words">Éditorial · Contrasté · Franc</p>
+          <span>Agent Skills Suite</span>
+        </a>
+        <nav class="s2-nav" aria-label="Navigation exemple 2">
+          <a href="#skills">Méthode</a>
+          <a href="#composants">Composants</a>
+          <a href="#connaissances">Référentiel</a>
+        </nav>
+      </header>
+
+      <div class="s2-grid">
+        <div class="s2-copy">
+          <h1 class="s2-title">Un cahier de méthode entre les mains de votre IA.</h1>
+          <p class="s2-lead">Ergonomie, direction artistique, fiabilité logicielle et composants testés réunis dans des fiches courtes que l'assistant mobilise selon le contexte réel.</p>
+          <div class="s2-actions">
+            <button type="button" class="s2-cta">Ouvrir la bibliothèque</button>
+            <button type="button" class="s2-sec">Lire les 13 fiches</button>
+          </div>
+        </div>
+
+        <div class="s2-context-panel">
+          <span>Tester la contextualisation sur un projet concret :</span>
+          <div class="s2-tabs" role="group" aria-label="Choisir un projet exemple">
+            <button type="button" class="s2-tab" data-d2-proj="archiflux" aria-pressed="true">Archiflux (GLPI)</button>
+            <button type="button" class="s2-tab" data-d2-proj="gestia" aria-pressed="false">Gestia (Hôpital)</button>
+            <button type="button" class="s2-tab" data-d2-proj="boutique" aria-pressed="false">Correctif bouton</button>
+          </div>
+          <div class="s2-ctx-out" id="d2-out" aria-live="polite">
+            <strong>Palier 3 — 4 disciplines croisées</strong>
+            <p class="s2-ctx-line">Systèmes et graphes d'impact, dataviz topologique sans plat de spaghettis, cognition et revue d'excellence.</p>
+            <p class="s2-ctx-sub">Invariants dégagés : dépendances amont/aval, fraîcheur de synchro CMDB, états sain / dégradé / bloquant lisibles sans la seule couleur.</p>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="swatches" aria-label="Palette Planche B">
-        <div class="swatch sw-1" title="Papier brut"></div>
-        <div class="swatch sw-2" title="Crème"></div>
-        <div class="swatch sw-3" title="Encre dense"></div>
-        <div class="swatch sw-4" title="Vermillon"></div>
-        <div class="swatch sw-5" title="Bleu repère"></div>
+    <div class="s2-gallery-band">
+      <div class="s2-gallery-inner">
+        <div class="s2-col">
+          <h2>Zéro dépendance</h2>
+          <p>Chaque composant se copie en HTML, CSS et JS autonomes sans imposer de framework ni d'appels réseau.</p>
+        </div>
+        <div class="s2-col">
+          <h2>Liberté de forme</h2>
+          <p>Des principes scientifiques et éditoriaux solides, sans enfermer vos écrans dans un modèle visuel unique.</p>
+        </div>
+        <div class="s2-col">
+          <h2>Audit honnête</h2>
+          <p>Détecteurs locaux et contrôles visuels à 1440 px et 375 px avant toute mise en ligne.</p>
+        </div>
       </div>
+    </div>
+  </section>
 
-      <div class="b-proof-strip">
-        <span>24 SKILLS AUTONOMES</span>
-        <span>73 DÉMOS TESTÉES</span>
-        <span>0 DÉPENDANCE</span>
-      </div>
-
-      <h2 class="b-title">Une IA qui code <span class="b-mark">juste</span> avant de coder vite.</h2>
-      <p class="b-lead">Cliquer un pilier pour inspecter son impact direct sur vos écrans :</p>
-
-      <ul class="b-index">
-        <li><button type="button" class="b-index-btn" data-b-step="0" aria-pressed="true"><span class="b-num">01</span><span>Cadrage &amp; refus des cartes imbriquées</span><span class="b-tag">[S18]</span></button></li>
-        <li><button type="button" class="b-index-btn" data-b-step="1" aria-pressed="false"><span class="b-num">02</span><span>Bibliothèque 73 démos + Mode D</span><span class="b-tag">[N1]</span></button></li>
-        <li><button type="button" class="b-index-btn" data-b-step="2" aria-pressed="false"><span class="b-num">03</span><span>Contrôle automatique &amp; recette prouvée</span><span class="b-tag">[K1-K30]</span></button></li>
-      </ul>
-
-      <p class="b-detail" id="b-detail" aria-live="polite">01 — Au plus un niveau de surface posé ; la hiérarchie vient de l'échelle typo et des filets.</p>
-
-      <button type="button" class="b-cta">Ouvrir la bibliothèque →</button>
-
-      <div class="board-meta">
-        <span><strong>Références :</strong> affiche sérigraphiée suisse, bon à tirer annoté au rouge, journal d'imprimerie.</span>
-        <span><strong>Évite :</strong> page blanche fade, alignements timides, grilles de cartes identiques.</span>
-      </div>
-    </section>
-
-    <!-- PLANCHE C -->
-    <section class="board board-c" data-board="c" aria-labelledby="t-c">
-      <div class="board-head">
-        <div class="brand-lockup">
-          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+  <!-- DIRECTION 3 : GALERIE SUISSE & SIGNAL -->
+  <section class="scene s3" id="dir-3" aria-label="Direction 3 : Galerie Suisse et Signal">
+    <div class="s3-wrap">
+      <header class="s3-top">
+        <a class="s3-brand" href="#haut">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
             <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-            <line x1="10" y1="22" x2="22" y2="10" stroke="var(--c-accent)" stroke-width="3.2" stroke-linecap="square"/>
-            <circle cx="22" cy="10" r="2.5" fill="var(--c-accent)"/>
+            <line x1="10" y1="22" x2="22" y2="10" stroke="var(--d3-accent)" stroke-width="3.2" stroke-linecap="square"/>
+            <circle cx="22" cy="10" r="2.5" fill="var(--d3-accent)"/>
           </svg>
-          <div>
-            <strong id="t-c" class="board-name">Planche C — Instrument de Précision</strong>
-            <p class="board-words">Mécanique · Lisible · Mesuré</p>
+          <span>Agent Skills Suite</span>
+        </a>
+        <nav class="s3-nav" aria-label="Navigation exemple 3">
+          <a href="#composants">Composants</a>
+          <a href="#connaissances">Connaissances</a>
+          <a href="#skills">24 skills</a>
+        </nav>
+      </header>
+
+      <div class="s3-headline-row">
+        <h1 class="s3-title">Moins de décors. Plus d'interfaces justes.</h1>
+      </div>
+
+      <div class="s3-main-grid">
+        <div class="s3-intro">
+          <p class="s3-lead">Une suite ouverte pour cadrer vos projets, sortir des clichés générés par IA et copier des composants testés sur tous les écrans.</p>
+          <button type="button" class="s3-cta">Explorer les 73 démos</button>
+          <div class="s3-metrics">
+            <div><strong>24</strong><span>skills autonomes</span></div>
+            <div><strong>73</strong><span>composants prêts</span></div>
+            <div><strong>0</strong><span>dépendance</span></div>
           </div>
         </div>
-      </div>
 
-      <div class="swatches" aria-label="Palette Planche C">
-        <div class="swatch sw-1" title="Aluminium mat"></div>
-        <div class="swatch sw-2" title="Craie"></div>
-        <div class="swatch sw-3" title="Graphite"></div>
-        <div class="swatch sw-4" title="Orange repère"></div>
-        <div class="swatch sw-5" title="Témoin sain"></div>
-      </div>
-
-      <div class="c-panel">
-        <div class="c-led-row">
-          <span>BANC DE RÉGLAGE · LOGO PISTE C</span>
-          <span class="c-led"><span class="c-led-dot" aria-hidden="true"></span>PRÊT 73/73</span>
+        <div class="s3-specimen">
+          <div class="s3-spec-bar">
+            <strong id="d3-spec-title">Taux de passage par étape</strong>
+            <div class="s3-spec-tabs" role="group" aria-label="Changer de démonstration">
+              <button type="button" class="s3-spec-btn" data-d3-view="funnel" aria-pressed="true">Entonnoir</button>
+              <button type="button" class="s3-spec-btn" data-d3-view="zones" aria-pressed="false">Zones d'effort</button>
+            </div>
+          </div>
+          <div class="s3-bars" id="d3-bars"></div>
         </div>
-
-        <h2 class="c-title">Réglez l'exigence. Tous les skills s'y plient.</h2>
-        <p class="c-lead">Sélecteur physique de rigueur appliqué au même prompt d'interface :</p>
-
-        <div class="c-dial" role="group" aria-label="Niveau de rigueur">
-          <button type="button" class="c-dial-btn" data-c-rigor="legere" aria-pressed="false">Légère</button>
-          <button type="button" class="c-dial-btn" data-c-rigor="standard" aria-pressed="true">Standard</button>
-          <button type="button" class="c-dial-btn" data-c-rigor="stricte" aria-pressed="false">Stricte</button>
-        </div>
-
-        <div class="c-readout" id="c-readout" aria-live="polite">
-          Rigueur=standard · code_check=0 · WCAG=2.2 AA · preuves=[N1..N6]
-        </div>
-
-        <button type="button" class="c-cta">Lancer le banc de démos</button>
       </div>
+    </div>
+  </section>
 
-      <div class="board-meta">
-        <span><strong>Références :</strong> appareil hi-fi aluminium brossé, notice technique millimétrée, témoin optique net.</span>
-        <span><strong>Évite :</strong> faux néomorphisme mou, ombres floues, esthétique déco sans fonction.</span>
-      </div>
-    </section>
-  </main>
+  <!-- BARRE FLOTTANTE DU STUDIO -->
+  <div class="studio-bar" role="region" aria-label="Sélecteur de direction artistique">
+    <button type="button" class="studio-btn" data-scene="dir-1" aria-pressed="true">1 Bleu</button>
+    <button type="button" class="studio-btn" data-scene="dir-2" aria-pressed="false">2 Toile</button>
+    <button type="button" class="studio-btn" data-scene="dir-3" aria-pressed="false">3 Suisse</button>
+    <button type="button" class="studio-btn" id="notes-toggle" aria-expanded="false">Notes</button>
+  </div>
+
+  <aside class="notes-panel" id="notes-panel" hidden aria-live="polite">
+    <strong id="notes-title">Direction 1 — Bleu de Travail &amp; Craie</strong>
+    <div class="notes-swatches" id="notes-swatches"></div>
+    <span id="notes-body">Atelier d'ingénierie : craie lumineuse, bleu de travail profond, repère jaune haute lisibilité et comparateur live dès l'ouverture.</span>
+  </aside>
 
   <script>
     (() => {
-      const boards = document.getElementById('boards');
-      const viewBtns = [...document.querySelectorAll('[data-view]')];
-      viewBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const v = btn.dataset.view;
-          boards.dataset.focus = v;
-          viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        });
-      });
-
-      const aBox = document.getElementById('a-compare');
-      const aBtns = [...document.querySelectorAll('[data-a-mode]')];
-      aBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const m = btn.dataset.aMode;
-          aBox.dataset.mode = m;
-          aBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          aBox.innerHTML = m === 'suite'
-            ? '<strong>Exécuté — 0 constat code_check · WCAG 2.2 AA [N1]</strong><span>Surface unique, divulgation progressive en 3 étapes, 0 carte imbriquée.</span>'
-            : '<strong>Sortie IA sans cadre — 4 cartes imbriquées + halo violet</strong><span>Contraste faible sur fond sombre, états vides et navigation clavier oubliés.</span>';
-        });
-      });
-
-      const B_TEXTS = [
-        '01 — Au plus un niveau de surface posé ; la hiérarchie vient de l\'échelle typo et des filets.',
-        '02 — 73 composants natifs prêts à copier + Mode D pour refondre un composant existant sans slop.',
-        '03 — Chaque livraison prouve ses contrôles : Exécuté, Lu dans le code, Simulé ou Non fait.',
-      ];
-      const bDetail = document.getElementById('b-detail');
-      const bBtns = [...document.querySelectorAll('[data-b-step]')];
-      bBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.bStep);
-          bBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          bDetail.textContent = B_TEXTS[idx];
-        });
-      });
-
-      const C_TEXTS = {
-        legere: 'Rigueur=légère · Prototype rapide · Checklist courte + non-faits tracés',
-        standard: 'Rigueur=standard · code_check=0 · WCAG=2.2 AA · preuves=[N1..N6]',
-        stricte: 'Rigueur=stricte · Recette 1440/375 px · Toutes affirmations sourcées [N1]',
+      const META = {
+        'dir-1': {
+          title: 'Direction 1 — Bleu de Travail & Craie (Logo Piste A)',
+          swatches: ['#FAFBFC', '#16336B', '#0D1628', '#E8B923', '#2D936C'],
+          body: 'Monde d’atelier technique français. Ouverture asymétrique avec preuve interactive immédiate à droite et zéro boîte décorative.',
+        },
+        'dir-2': {
+          title: 'Direction 2 — Toile de Bibliothèque & Laiton (Logo Piste B)',
+          swatches: ['#132A22', '#1B392F', '#F3F4EF', '#D9A441', '#F7F7F4'],
+          body: 'Reliure éditoriale profonde + galerie ivoire. Fraunces posé à la main, simulateur de contextualisation (Archiflux, Gestia) dès le premier écran.',
+        },
+        'dir-3': {
+          title: 'Direction 3 — Galerie Suisse & Signal (Logo Piste C)',
+          swatches: ['#FFFFFF', '#EDEEF0', '#111315', '#4E545C', '#C81E1E'],
+          body: 'Grille typographique stricte à 12 colonnes. Blanc pur, béton architectural et rouge signal réservé uniquement à l’action clé et au repère critique.',
+        },
       };
-      const cReadout = document.getElementById('c-readout');
-      const cBtns = [...document.querySelectorAll('[data-c-rigor]')];
-      cBtns.forEach((btn) => {
+
+      const scenes = [...document.querySelectorAll('.scene')];
+      const barBtns = [...document.querySelectorAll('.studio-btn[data-scene]')];
+      const notesBtn = document.getElementById('notes-toggle');
+      const notesPanel = document.getElementById('notes-panel');
+      const notesTitle = document.getElementById('notes-title');
+      const notesSwatches = document.getElementById('notes-swatches');
+      const notesBody = document.getElementById('notes-body');
+
+      const setScene = (id) => {
+        scenes.forEach((s) => s.classList.toggle('is-active', s.id === id));
+        barBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === id)));
+        const info = META[id];
+        notesTitle.textContent = info.title;
+        notesBody.textContent = info.body;
+        notesSwatches.innerHTML = info.swatches.map((hex) => `<div class="notes-swatch" style="background:${hex}" title="${hex}"></div>`).join('');
+        window.scrollTo({ top: 0 });
+      };
+
+      barBtns.forEach((b) => b.addEventListener('click', () => setScene(b.dataset.scene)));
+      notesBtn.addEventListener('click', () => {
+        const open = notesPanel.hidden;
+        notesPanel.hidden = !open;
+        notesBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      const hashScene = location.hash.replace('#', '');
+      setScene(META[hashScene] ? hashScene : 'dir-1');
+
+      // Direction 1 interactive toggle
+      const d1Btns = [...document.querySelectorAll('[data-d1-mode]')];
+      const d1Stage = document.getElementById('d1-stage');
+      const d1Title = document.getElementById('d1-stage-title');
+      const d1Badge = document.getElementById('d1-stage-badge');
+      const d1Clean = document.getElementById('d1-clean-body');
+      const d1Slop = document.getElementById('d1-slop-body');
+      const d1Note = document.getElementById('d1-note');
+
+      d1Btns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const r = btn.dataset.cRigor;
-          cBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-          cReadout.textContent = C_TEXTS[r];
+          const slop = btn.dataset.d1Mode === 'slop';
+          d1Btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          d1Stage.classList.toggle('is-slop', slop);
+          d1Clean.hidden = slop;
+          d1Slop.hidden = !slop;
+          d1Title.textContent = slop ? 'Trois cartes violettes empilées + faible contraste' : 'Contraste WCAG AA vérifié · zéro carte imbriquée';
+          d1Badge.textContent = slop ? 'Slop détecté' : 'Exécuté';
+          d1Note.textContent = slop
+            ? 'Sans cadrage : décor violet gratuit, 3 boîtes identiques et aucun test clavier ou mobile.'
+            : 'Chaque règle s’appuie sur un niveau de preuve vérifiable, jamais sur un goût arbitraire.';
         });
       });
+
+      // Direction 2 contextualizer
+      const D2 = {
+        archiflux: [
+          'Palier 3 — 4 disciplines croisées',
+          'Systèmes et graphes d’impact, dataviz topologique sans plat de spaghettis, cognition et revue d’excellence.',
+          'Invariants dégagés : dépendances amont/aval, fraîcheur de synchro CMDB, états sain / dégradé / bloquant lisibles sans la seule couleur.',
+        ],
+        gestia: [
+          'Palier 3 — Arbitrage hospitalier',
+          'Gouvernance portefeuille, confidentialité santé (zéro donnée patient exposée), qualité statistique et charge cognitive minimale.',
+          'Invariants dégagés : lecture en moins de 5 s, traçabilité des arbitrages, conformité HDS signalée à valider.',
+        ],
+        boutique: [
+          'Palier 1 — Action directe sans cérémonie',
+          '1 skill, 0 référentiel lourd : correction directe du contraste sur form.css (rapport >= 4,5:1).',
+          'Aucune surcharge de contexte : la suite adapte la profondeur au risque réel de la demande.',
+        ],
+      };
+      const d2Btns = [...document.querySelectorAll('[data-d2-proj]')];
+      const d2Out = document.getElementById('d2-out');
+      d2Btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [t, l1, l2] = D2[btn.dataset.d2Proj];
+          d2Btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          d2Out.innerHTML = `<strong>${t}</strong><p class="s2-ctx-line">${l1}</p><p class="s2-ctx-sub">${l2}</p>`;
+        });
+      });
+
+      // Direction 3 live component specimen
+      const D3 = {
+        funnel: {
+          title: 'Taux de passage par étape (chute signalée en rouge)',
+          rows: [
+            ['Visite produit', 100, false],
+            ['Inscription', 40, false],
+            ['Premier import', 14, true],
+            ['Abonnement', 6, false],
+          ],
+        },
+        zones: {
+          title: 'Répartition par zone d’effort (séance 75 min)',
+          rows: [
+            ['Z2 · Endurance', 42, false],
+            ['Z3 · Tempo', 28, false],
+            ['Z4 · Seuil', 15, true],
+            ['Z1 · Récup', 10, false],
+          ],
+        },
+      };
+      const d3Title = document.getElementById('d3-spec-title');
+      const d3Bars = document.getElementById('d3-bars');
+      const d3Btns = [...document.querySelectorAll('[data-d3-view]')];
+
+      const renderD3 = (key) => {
+        const d = D3[key];
+        d3Title.textContent = d.title;
+        d3Bars.innerHTML = d.rows.map(([label, pct, sig]) => `
+          <div class="s3-bar-row">
+            <span>${label}</span>
+            <div class="s3-bar-track"><div class="s3-bar-fill${sig ? ' is-signal' : ''}" style="transform:scaleX(${(pct / 100).toFixed(2)})"></div></div>
+            <strong>${pct} %</strong>
+          </div>`).join('');
+      };
+      d3Btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          d3Btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          renderD3(btn.dataset.d3View);
+        });
+      });
+      renderD3('funnel');
     })();
   </script>
 </body>

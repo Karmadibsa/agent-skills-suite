@@ -36,10 +36,10 @@ Document préparatoire à valider **avant** toute modification de `website/`.
 3. **Ton de voix** : **Franc · Outillé · Sans blabla** (preuves exécutées avant promesses ; exemples réels).
    - **5 mots interdits** : *révolutionnaire*, *magique*, *booster*, *tout-en-un*, *sans effort*.
 4. **Concept visuel source** : L'épreuve contrôlée — tout ce qui s'affiche porte une marque de fabrication vérifiée (coordonnée, preuve, état explicite, zéro décoration gratuite).
-5. **Palette hors cliché (`S25`)** : Aucun violet néon, aucun bleu SaaS par défaut. Trois pistes franches détaillées en Porte 3 dans `docs/da/planches.html` :
-   - **Planche A — Établi Nocturne** (charbon chaud `#121110` + ivoire `#F3EEE6` + ambre `#F07A2E`).
-   - **Planche B — Imprimerie d'Atelier** (papier brut `#F3EEE2` + encre `#111214` + vermillon `#C93B1A`).
-   - **Planche C — Instrument de Précision** (aluminium mat `#EAEDE9` + graphite `#151716` + orange mécanique `#D94B16`).
+5. **Palette hors cliché (`S25`)** : Aucun violet néon, aucun bleu SaaS par défaut ni beige+terracotta de réflexe IA. Trois directions plein écran distinctes dans `docs/da/planches.html` :
+   - **Direction 1 — Bleu de Travail & Craie** (craie `#FAFBFC` + bleu de travail `#16336B` + repère jaune atelier `#E8B923`, comparateur interactif dès l'ouverture).
+   - **Direction 2 — Toile de Bibliothèque & Laiton** (vert forêt profond `#132A22` + crème `#F3F4EF` + laiton `#D9A441` + galerie ivoire `#F7F7F4`, `Fraunces` posé, démonstrateur live *Archiflux* / *Gestia*).
+   - **Direction 3 — Galerie Suisse & Signal** (blanc galerie `#FFFFFF` + béton clair `#EDEEF0` + rouge signal `#C81E1E` réservé à l'action et au point critique, grille 12 colonnes et banc live de composants).
 
 ### 2.2 Grammaire sémiotique (`Signe → Sens unique → Emplacement`)
 
@@ -56,6 +56,6 @@ Document préparatoire à valider **avant** toute modification de `website/`.
 
 Tous construits sur une grille `32×32`, `<= 5` primitives géométriques nettes, lisibles à `16 px` (favicon) et `48 px` (en-tête), compatibles `currentColor` (clair/sombre/monochrome) :
 
-1. **`logo-a-etabli.svg` — Crochets calibrés `[■]`** : évolution affûtée du symbole existant — crochets architecturaux plus tendus et cœur carré décentré d'un cran en accent, incarnant « cadrer avant de produire ».
-2. **`logo-b-cahier.svg` — Trois strates en escalier** : trois barres horizontales nettes d'épaisseur égale, la deuxième décalée en accent — représente directement les 3 étages de divulgation progressive et les fiches empilées de la suite.
-3. **`logo-c-instrument.svg` — Viseur de mesure** : cadre ouvert aux coins à 90° avec index diagonal calibré en accent — incarne l'audit, le contrôle d'écarts et la précision technique.
+1. **`logo-a-etabli.svg` — Crochets calibrés `[■]`** (Direction 1 — Bleu de Travail & Craie) : évolution affûtée du symbole existant — crochets architecturaux tendus et cœur carré calibré en accent, incarnant « cadrer avant de produire ».
+2. **`logo-b-cahier.svg` — Trois strates en escalier** (Direction 2 — Toile de Bibliothèque & Laiton) : trois barres horizontales nettes d'épaisseur égale, la deuxième décalée en accent — représente directement les 3 étages de divulgation progressive et les fiches empilées de la suite.
+3. **`logo-c-instrument.svg` — Viseur de mesure** (Direction 3 — Galerie Suisse & Signal) : cadre ouvert aux coins à 90° avec index diagonal calibré en accent — incarne l'audit, le contrôle d'écarts et la précision technique.
