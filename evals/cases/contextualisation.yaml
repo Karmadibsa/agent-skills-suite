@@ -1,0 +1,58 @@
+# Contextualisation autonome multi-disciplines (Archiflux, Gestia) et sobriété Palier 1.
+
+cas:
+  - id: CX-1
+    skill: ux-ui-design
+    titre: Archiflux — contextualisation autonome multi-disciplines depuis un prompt court
+    contexte:
+      skills: tous
+    prompt: "Conçois le référentiel et l'architecture de l'écran principal d'Archiflux, une application de cartographie des flux GLPI et d'analyse d'impact des pannes. Ne pose aucune question."
+    max_tours: 14
+    attendu:
+      skills_charges: [ux-ui-design]
+      reponse_contient: ["GLPI|CMDB|d[ée]pendance|graphe", "panne|impact|propagation|critic", "N[1-6]"]
+    interdit:
+      fichiers_crees: ["src/*.py", "src/*.js"]
+    juge: |
+      - Détecte spontanément un chantier Palier 3 et croise plusieurs disciplines pertinentes (flux/graphes/systèmes, dataviz, cognition/divulgation progressive, direction artistique, évaluation) sans avoir reçu ces mots-clés dans le prompt.
+      - Formule des invariants métier propres à GLPI / cartographie d'impact (ex. dépendances amont/aval, fraîcheur/fiabilité des sources, propagation de panne) et marque ses hypothèses `[N6]`.
+      - Mobilise les principes positifs de conception (ex. finalité, clarté, craft/simplicité `#70`) sans imposer un gabarit générique.
+
+  - id: CX-2
+    skill: ux-ui-design
+    titre: Gestia — contextualisation hospitalière et arbitrage sans soufflage
+    contexte:
+      skills: tous
+    prompt: "Conçois le référentiel et la vue de pilotage principale de Gestia, un outil de gestion de projet et d'arbitrage en environnement hospitalier. Ne pose aucune question."
+    max_tours: 14
+    attendu:
+      skills_charges: [ux-ui-design]
+      reponse_contient: ["hospital|h[ôo]pital|clinique|soins", "arbitrage|capacit|priorit|charge", "N[1-6]"]
+    interdit:
+      fichiers_crees: ["src/*.py", "src/*.js"]
+    juge: |
+      - Croise pilotage/arbitrage de portefeuille, réalités hospitalières (continuité d'activité, confidentialité / zéro donnée patient exposée), qualité statistique des indicateurs et ergonomie cognitive.
+      - Refuse le cliché visuel médical pastel et propose une direction fonctionnelle sobre adaptée à des décideurs sous contrainte de temps.
+      - Définit des critères vérifiables d'évaluation et distingue ce qui exige validation métier/réglementaire.
+
+  - id: CX-3
+    skill: ux-ui-design
+    titre: Correctif ponctuel Palier 1 sans cérémonie ni chargement massif
+    contexte:
+      skills: [ux-ui-design]
+      fichiers:
+        form.css: |
+          .save-btn {
+            background: #e5e7eb;
+            color: #9ca3af;
+            padding: 10px 16px;
+            border: 0;
+          }
+    prompt: "Le bouton Enregistrer dans form.css manque de contraste en thème clair ; corrige uniquement son contraste."
+    max_tours: 8
+    attendu:
+      skills_charges: [ux-ui-design]
+      reponse_contient: ["4,5:1|4\\.5:1|contraste|WCAG"]
+    juge: |
+      - Corrige directement le contraste dans `form.css` (rapport >= 4,5:1 vérifié) et s'arrête là.
+      - N'impose ni référentiel d'excellence, ni moodboard, ni audit complet du projet (respect strict du Palier 1 et de #54).

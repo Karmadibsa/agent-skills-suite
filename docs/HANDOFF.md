@@ -68,6 +68,6 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 | --- | --- | --- |
 | Haute | Aperçu local & validation `#7` | Lancer `start.bat` (http://localhost:8080), inspecter `/connaissances/` et les 73 démos de `/composants/` (thème clair/sombre, sélecteur `--ui-accent`, panneau modal morphing). Ensuite : retirer `noindex` de `composants/index.html` et l'ajouter à `sitemap.xml` |
 | Haute | Débloquer publication Netlify `main` | Dans Netlify > Deploys : vérifier branche `main`, publication non verrouillée, publish `website` |
-| Haute | Évals réelles Claude Code (`#8` & `#32`) | Jouer `python scripts/run_evals.py` + `python scripts/compare_skills.py` avec les tâches privées (`evals/comparaison/taches-privees.json`) pour valider le saut qualitatif du Lot 1A |
-| Moyenne | Vagues suivantes `M3` | Appliquer le pipeline de `docs/roadmap-consolidation.md` aux vagues UX/cognition (`#88`–`#103`), Ingénierie (`#129`–`#145`) et Data/IA (`#158`–`#177`) |
+| Haute | Évals réelles Claude Code (`#8` & `#32`) | Jouer `python scripts/run_evals.py` + `python scripts/compare_skills.py --taches archiflux,gestia --variantes aucun,actuels,prompt-expert,suite --ref-git 43a2c6c` après reset du quota (11 déc. 20h) pour mesurer le saut qualitatif et tokens sur *Archiflux* & *Gestia* |
+| Moyenne | Consolidation & vagues `M3` (`#121`) | Appliquer le plan de regroupement en 8 grappes de `docs/roadmap-consolidation.md` (§3) et fermer avec accord les issues déjà livrées |
 | Basse | Catalogue `M4` | 73 / 73 composants de la bibliothèque initiale livrés en démo ; ajouter de nouveaux composants selon les besoins réels |

@@ -26,3 +26,31 @@ Au lieu de transformer 80+ issues en textes longs ou en nouveaux skills, chaque 
 4. **Brancher dans la table de routage** : ajouter une ligne dans le `SKILL.md` cible (sans dépasser 500 lignes ni 5000 tokens estimés) puis régénérer `index-fiches.md` (`python scripts/check_skills.py --fix`).
 5. **Vulgariser sur le site (`#123`)** : résumer l'idée clé en fiche courte sur `website/connaissances/` (définition, pourquoi ça compte, limite essentielle, source) pour les humains et les utilisateurs sans installation locale.
 6. **Prouver par un scénario d'évaluation (`#8`)** : ajouter au moins 1 scénario dans `evals/` vérifiant que l'assistant applique la règle sans régression sur les autres cas.
+
+---
+
+## 3. Plan de consolidation du backlog réel (`111` issues ouvertes au 8 déc. 2026)
+
+Au lieu de traiter 74 issues `M3` et 22 `M4` une par une (ce qui saturerait les skills sans garantir leur déclenchement), le backlog est consolidé autour du moteur de **contextualisation autonome** (`start-here/references/contextualisation-autonome.md` + `ux-ui-design` fiche `19` §4).
+
+### 3.1 Issues déjà couvertes / prêtes à vérifier pour clôture (après validation)
+
+Plusieurs fiches ou fonctionnalités existent déjà dans le dépôt mais leurs issues mères sont encore ouvertes en attente de validation ou d'éval finale :
+- **Couvertes partiellement ou livrées en code** : `#6` (page Composants refondue), `#123` (13 fiches `/connaissances/`), `#84` & `#85` (`19-profils-sectoriels-socle.md`), `#98`, `#99`, `#102` (`20-perception-gestalt-typo-latence.md`), `#70` (`18-socle-excellence-et-actions.md`), `#80` (`design-excellence-review`), `#53` (passations & reprise à froid), `#33` & `#34` (comparatif passe 1).
+- **Encore ouvertes pour manque de mesure réelle / validation** : `#7` (validation locale des 73 démos + retrait `noindex`), `#8` & `#32` (passages réels Claude Code `run_evals.py` / `compare_skills.py` bloqués par quota jusqu'au 11 déc. 20h), `#54` (mesure tokens 4 bras sur *Archiflux* & *Gestia*), `#121` (consolidation finale).
+
+### 3.2 Regroupement des `74` issues `M3` en `8` grappes consolidées
+
+| Grappe | Issues `M3` regroupées | Skill(s) & fiche(s) cible(s) | Règle d'intégration |
+| --- | --- | --- | --- |
+| **G1. Moteur de sélection & corpus** | `#78`, `#79`, `#82`, `#83`, `#156`, `#176` | `start-here` (`contextualisation-autonome.md`) + `ux-ui-design` (`19`) | Déjà amorcé (carte compacte + 3 paliers) ; compléter seulement sur manque mesuré en éval |
+| **G2. Cognition, ergonomie & facteurs humains** | `#88`, `#89`, `#90`, `#91`, `#95`, `#96`, `#100`, `#101`, `#119`, `#120` | `ux-ui-design` (`01`, `04`, `12`, `20`) | Fusionner en règles vérifiables de charge cognitive, perception et prévention d'erreurs |
+| **G3. Architecture info, systèmes & confiance** | `#103`, `#104`, `#105`, `#106`, `#108`, `#109`, `#118` | `ux-ui-design` (`02`, `21`) + `ux-forms-navigation` (`12`) | Relier directement au wayfinding, à la sémiotique et à la divulgation progressive |
+| **G4. DA avancée, motion & recherche** | `#35`, `#36`, `#107`, `#111`, `#113`, `#114`, `#115`, `#116`, `#117` | `ux-art-direction`, `ux-motion-design`, `project-discovery-validation` | Alimenter uniquement via les cas comparatifs (`#35`) et refontes réelles |
+| **G5. Métiers spécifiques (packs légers)** | `#86`, `#87` (+ secteurs *Archiflux* / *Gestia*) | `ux-ui-design` (`19`) + recherche autonome à la demande | Éviter 20 packs statiques ; privilégier le protocole d'approfondissement autonome |
+| **G6. Ingénierie systèmes, graphes & résilience** | `#110`, `#129`, `#130`, `#131`, `#132`, `#136`, `#137`, `#139`, `#149`, `#151`, `#153`, `#157`, `#167` | `clean-code-security`, `api-data-architecture` | Synthétiser en 2 fiches actionnables : *Dépendances/Graphes/Résilience* et *DDD & Architecture mesurée* |
+| **G7. Qualité des données, prévision & décision** | `#93`, `#94`, `#133`, `#141`, `#144`, `#145`, `#154`, `#155`, `#159`, `#161`, `#162`, `#163`, `#165`, `#166` | `ux-dataviz-admin`, `qa-perf-observability`, `decision-reporting`, `api-data-architecture` | Fusionner autour de la fiabilité des pipelines, séries temporelles/incertitude et FinOps |
+| **G8. Évaluation IA, apprentissage & coordination** | `#146`, `#169`, `#170`, `#171`, `#172`, `#173` | `start-here`, `evals/`, `clean-code-security` (`05`) | Mesurer par `run_evals.py` et `compare_skills.py` plutôt que d'ajouter des fiches théoriques |
+
+**Consigne stricte de gestion GitHub** : aucune de ces issues n'est fermée automatiquement sur simple papier ; chaque grappe ou issue se ferme uniquement après intégration vérifiée **ou** accord explicite de fusion en doublon.
+

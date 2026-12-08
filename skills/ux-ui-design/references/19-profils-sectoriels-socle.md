@@ -27,3 +27,12 @@ Tout écran applique quatre couches, du général au spécifique :
 - **Hors ligne d'abord et synchronisation transparente** : enregistrer localement sans perte si le réseau coupe, afficher clairement l'état « non synchronisé » vs « synchronisé », éviter toute perte de séance en cours [N4].
 - **Honnêteté des mesures et capteurs** : distinguer mesure capteur, valeur estimée/calculée et saisie manuelle ; afficher la fraîcheur des données et gérer le cas capteur absent ou permissions refusées [N4].
 - **Économie de batterie et mouvement** : pas d'animation continue ou de polling agressif pendant l'effort ; respecter `prefers-reduced-motion` [N1]/[N4].
+
+## 4. Approfondissement autonome hors pack & pont multi-disciplines
+
+Si le projet appartient à un domaine hors des packs ci-dessus (ex. cartographie de flux ITSM/GLPI, pilotage de projets hospitaliers, logistique, énergie) ou mêle plusieurs enjeux complexes :
+
+1. **Ne pas se limiter au seul UX** : sélectionner 2 à 5 disciplines complémentaires selon la carte de `start-here/references/contextualisation-autonome.md` (statistiques/qualité des données `ux-dataviz-admin` `11–13`, automates/sécurité `clean-code-security` `06–08`, transactions/données `api-data-architecture` `04–05`, observabilité `qa-perf-observability` `04`, revue `design-excellence-review` `01`).
+2. **Extraire 3 à 5 invariants métier** propres au contexte avant de dessiner : objets réels, propagation des pannes ou risques d'erreur critique, acteurs, seuils de décision, exigences de confidentialité.
+3. **Combler les manques honnêtement** : vérifier sur sources primaires ou documentation locale si disponible ; sinon poser des hypothèses explicites `[N6] À CONFIRMER` et signaler ce qui requiert un avis d'expert métier/réglementaire (sans diagnostic réglementaire automatique).
+4. **Produire un Référentiel d'excellence contextualisé court** (enjeu, invariants métier, 8 principes Apple `#70`, exigences données/systèmes, direction artistique libre hors cliché, critères d'évaluation) avant de figer écrans ou maquettes — uniquement sur les chantiers de Palier 2/3, jamais sur un petit correctif.
