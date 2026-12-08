@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Mini-courbe dans la phrase</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="sparkline.css">
+</head>
+<body>
+  <main class="demo-center">
+    <article class="sp-card" data-inline-sparklines data-snippet aria-labelledby="sp-title">
+      <header class="sp-head">
+        <strong id="sp-title">Point hebdomadaire — Service client</strong>
+        <span class="sp-sub">Cliquez sur une courbe dans le texte pour lire ses valeurs exactes</span>
+      </header>
+
+      <p class="sp-prose">
+        Cette semaine, le délai médian de première réponse passe à <strong>18 min</strong>
+        <button type="button" class="sp-trigger is-good"
+          data-sparkline
+          data-label="Délai médian de première réponse (en min)"
+          data-unit="min"
+          data-good="down"
+          data-periods="S1,S2,S3,S4,S5,S6,S7,S8"
+          data-values="31,29,27,28,24,22,20,18"></button>,
+        tandis que le nombre de demandes ouvertes atteint <strong>142 dossiers</strong>
+        <button type="button" class="sp-trigger is-warn"
+          data-sparkline
+          data-label="Dossiers ouverts par semaine"
+          data-unit="dossiers"
+          data-good="down"
+          data-periods="S1,S2,S3,S4,S5,S6,S7,S8"
+          data-values="98,104,101,112,119,126,134,142"></button>.
+      </p>
+
+      <section class="sp-detail" data-detail hidden aria-live="polite">
+        <div class="sp-detail-head">
+          <strong data-detail-title>Détail de la série</strong>
+          <button type="button" class="sp-close" data-close aria-label="Fermer le détail">Fermer</button>
+        </div>
+        <p class="sp-detail-summary" data-detail-summary></p>
+        <div class="sp-scroll">
+          <table class="sp-table" data-detail-table></table>
+        </div>
+      </section>
+    </article>
+  </main>
+  <script src="sparkline.js"></script>
+</body>
+</html>

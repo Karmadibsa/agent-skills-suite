@@ -192,8 +192,9 @@ Bibliothèque de composants d'interface soignés (effets type dock avec magnific
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | `ux-component-library/references/01-capture-vers-composant.md` | Lire une capture ou une vidéo, décomposer l'effet, le nommer, écrire sa fiche, limites juridiques de la reproduction | Mode B ou C, dès qu'une capture, une vidéo ou une URL d'exemple est fournie |
-| `ux-component-library/references/02-format-et-recette.md` | Format d'une fiche et d'une démo, conventions de code, matrice de tests, modèle de prompt, filtre anti-slop | Mode C, et pour vérifier un composant réalisé en mode B |
-| `ux-component-library/references/03-lexique-effets.md` | Noms français et anglais des effets courants, mots-clés de recherche, pièges de confusion | Pour nommer un effet, en mode A, B ou C |
+| `ux-component-library/references/02-format-et-recette.md` | Format d'une fiche et d'une démo, conventions de code, matrice de tests, modèle de prompt, filtre anti-slop | Mode C, et pour vérifier un composant réalisé en mode B ou D |
+| `ux-component-library/references/03-lexique-effets.md` | Noms français et anglais des effets courants, mots-clés de recherche, pièges de confusion | Pour nommer un effet, en mode A, B, C ou D |
+| `ux-component-library/references/04-refonte-et-adaptation-composant.md` | Auditer un composant existant ou issu d'un autre skill/kit, garder le contrat d'API, supprimer le slop, rebrancher aux jetons du projet | Mode D : refonte d'un composant existant ou adaptation depuis un autre skill/kit |
 
 ## ux-dataviz-admin
 

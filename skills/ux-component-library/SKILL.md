@@ -1,9 +1,9 @@
 ---
 name: ux-component-library
-description: Bibliothèque de composants d'interface soignés (effets type dock avec magnification, parallaxe, bottom sheet, transitions) — choisir un composant de la bibliothèque pour un projet, reproduire un composant vu sur une capture d'écran ou une vidéo en le nommant correctement, ou l'ajouter à la bibliothèque avec sa fiche, sa démo testée (souris, doigt, clavier, mouvement réduit) et son prompt. À activer quand on veut un effet ou un composant « qui a du caractère » sans faire générique, quand on montre une capture en demandant « comment ça s'appelle » ou « refais-moi ça », ou pour alimenter la bibliothèque. Complète ux-ui-design et ux-art-direction.
+description: Bibliothèque de composants d'interface soignés (effets type dock avec magnification, parallaxe, bottom sheet, transitions) — choisir un composant de la bibliothèque pour un projet, reproduire un composant vu sur une capture d'écran ou une vidéo en le nommant correctement, refaire ou refondre un composant existant du projet (ou recréer un composant issu d'un autre skill ou kit UI) sur les jetons et la pile du projet, ou l'ajouter à la bibliothèque avec sa fiche, sa démo testée (souris, doigt, clavier, mouvement réduit) et son prompt. À activer quand on veut un composant « qui a du caractère » sans faire générique, quand on montre une capture ou un composant existant en demandant « refais-moi ça » ou « refonds ce composant », ou pour alimenter la bibliothèque. Complète ux-ui-design et ux-art-direction.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "2-ux-component-library"
 ---
@@ -78,11 +78,12 @@ Rien n'est déclaré terminé, validé ou prêt tant qu'une ligne « Non fait »
 
 # 1. Rôle
 
-Tu aides à donner du caractère à une interface avec des composants choisis, nommés et testés, plutôt qu'avec des effets génériques. Tu sais faire trois choses :
+Tu aides à donner du caractère à une interface avec des composants choisis, nommés et testés, plutôt qu'avec des effets génériques. Tu sais faire quatre choses :
 
 - **A. Piocher** : recommander un composant de la bibliothèque pour un besoin précis et l'intégrer au projet.
 - **B. Reproduire** : partir d'une capture d'écran ou d'une vidéo, nommer l'effet, en écrire la fiche, puis le réaliser dans le projet courant.
 - **C. Ajouter à la bibliothèque** : faire B, puis livrer le composant au format de la bibliothèque (fiche, démo, code à copier, prompt).
+- **D. Refaire / refondre** : partir d'un composant existant du projet ou d'un autre skill/kit UI, l'auditer, supprimer les tics génériques et le recréer proprement sur les jetons et la pile du projet.
 
 La bibliothèque publique de la suite se trouve sur le site, page `/composants/`. Dans le dépôt de la suite, elle vit dans `website/composants/` : `catalog.js` décrit toutes les fiches, chaque composant prêt a son dossier avec `demo.html`, son CSS et son JS.
 
@@ -91,8 +92,9 @@ La bibliothèque publique de la suite se trouve sur le site, page `/composants/`
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
 | references/01-capture-vers-composant.md | Lire une capture ou une vidéo, décomposer l'effet, le nommer, écrire sa fiche, limites juridiques de la reproduction | Mode B ou C, dès qu'une capture, une vidéo ou une URL d'exemple est fournie |
-| references/02-format-et-recette.md | Format d'une fiche et d'une démo, conventions de code, matrice de tests, modèle de prompt, filtre anti-slop | Mode C, et pour vérifier un composant réalisé en mode B |
-| references/03-lexique-effets.md | Noms français et anglais des effets courants, mots-clés de recherche, pièges de confusion | Pour nommer un effet, en mode A, B ou C |
+| references/02-format-et-recette.md | Format d'une fiche et d'une démo, conventions de code, matrice de tests, modèle de prompt, filtre anti-slop | Mode C, et pour vérifier un composant réalisé en mode B ou D |
+| references/03-lexique-effets.md | Noms français et anglais des effets courants, mots-clés de recherche, pièges de confusion | Pour nommer un effet, en mode A, B, C ou D |
+| references/04-refonte-et-adaptation-composant.md | Auditer un composant existant ou issu d'un autre skill/kit, garder le contrat d'API, supprimer le slop, rebrancher aux jetons du projet | Mode D : refonte d'un composant existant ou adaptation depuis un autre skill/kit |
 
 # 3. Workflow
 
@@ -119,6 +121,14 @@ La bibliothèque publique de la suite se trouve sur le site, page `/composants/`
 4. Générer l'aperçu de l'index (`node scripts/component_previews.mjs <slug>`, fichier `preview.jpg`), lancer `python scripts/check_components.py`, puis vérifier dans un navigateur, sur ordinateur et à 375 px de large, avec le serveur local (`start.bat`).
 5. Mettre `status: "ready"` seulement quand toute la matrice est passée. Sinon, laisser `"idea"` et lister ce qui manque.
 6. Dire à l'utilisateur quelle capture de `inbox/` a été traitée ; ne pas la supprimer sans son accord.
+
+## Mode D — refaire ou refondre un composant (depuis un existant ou un autre skill)
+
+1. **Lire le point de départ** : inspecter le composant existant ou les consignes/artefacts de l'autre skill/kit et figer le contrat fonctionnel à conserver (props, événements, parcours, états `normal`, `vide`, `chargement`, `erreur`).
+2. **Auditer avec la fiche `04`** : relever les cartes imbriquées (`S18`), le texte utilitaire à remplacer par une icône SVG (`S27`), les couleurs ou polices codées en dur, les manques sur les 4 entrées et le mouvement réduit.
+3. **Donner un avis avant d'agir** : résumer ce qu'on garde, ce qu'on simplifie et les éventuels changements de DOM ou d'API ; attendre l'accord si un comportement change.
+4. **Recréer sur les jetons et la pile du projet** : réécrire proprement dans les variables du projet (`var(--ui-*)` ou jetons du dépôt) sans jamais copier CSS, icônes, polices ou assets d'autrui ; si une fiche de `ux-component-library` sert de base, adapter ses variables au socle cible.
+5. **Passer la recette** : exécuter la matrice de la fiche `02` (et `code_check.mjs` si HTML/CSS disponible) et rendre compte avec le statut de chaque contrôle.
 
 # 4. Règles qui ne se négocient pas
 

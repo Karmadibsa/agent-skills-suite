@@ -10,7 +10,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 - **Installation locale** : penser à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts (`brand-ui-redesign`, `design-excellence-review` et nouvelles fiches).
 - **Site** : `website/` (statique), direction éditoriale claire + thème sombre, domaine `agent-skills-suite.am-creative.fr` sur Netlify.
   - **Connaissances** : `website/connaissances/` (index éditorial en lignes dépliables de 13 fiches reliées aux vrais composants démonstrateurs, dont sémiotique `#92` et `#123`), relié au menu et au sitemap.
-  - **Bibliothèque de composants** : `website/composants/` (page « Composants », encore `noindex` en attente de `#7`), 73 composants dont **49 prêts** branchés sur `tokens.css` (`#1`), panneau natif `<dialog>` avec transition d'élément partagé, 0 constat `code_check.mjs` (`#2`), bascule thème et sélecteur `--ui-accent` (`#6`).
+  - **Bibliothèque de composants** : `website/composants/` (page « Composants », encore `noindex` en attente de `#7`), 73 composants dont **55 prêts** branchés sur `tokens.css` (`#1`), panneau natif `<dialog>` avec transition d'élément partagé, 0 constat `code_check.mjs` (`#2`), bascule thème et sélecteur `--ui-accent` (`#6`).
   - **Module « Bug ou idée ? »** : `website/feedback/`, actif en local ou avec `?retours=1`.
 - **GitHub Issues** : 177 issues classées le 7 déc. 2026 sous 4 jalons (`M1`..`M4`) et labels `P0-maintenant` / `P1-prochain` / `P2-backlog` + domaines ; `#3` fermée comme livrée.
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
@@ -30,7 +30,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 | `design-excellence-review` | Revue positive indépendante en lecture seule : 8 principes maison (`DER-01..08`), originalité (`ORI-01`) et rendu réel |
 | `ux-feedback-module` | Module « Bug ou idée ? », mode recette par un testeur |
 | `ux-motion-design` | Motion design : niveaux sobre / expressif / spectaculaire, recettes sans dépendance |
-| `ux-component-library` | Bibliothèque de composants (`website/composants/`) : `tokens.css`, format et recette (`02`), `check_components.py` |
+| `ux-component-library` | Bibliothèque de composants (`website/composants/`) : `tokens.css`, format et recette (`02`), refonte/adaptation depuis un existant ou un autre skill (`04`, Mode D), `check_components.py` |
 | `api-data-architecture` | Schéma, migrations, API, RGPD, transactions ACID |
 | `clean-code-security` | KISS, SOLID mesuré, OWASP, agent IA en production (`05`), automates et précision numérique (`06`) |
 | `qa-perf-observability` | Tests, Core Web Vitals, observabilité, checklist avant lancement |
@@ -66,7 +66,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 
 | Priorité | Tâche | Détail |
 | --- | --- | --- |
-| Haute | Aperçu local & validation `#7` | Lancer `start.bat` (http://localhost:8080), inspecter `/connaissances/` et les 49 démos de `/composants/` (thème clair/sombre, sélecteur `--ui-accent`, panneau modal morphing). Ensuite : retirer `noindex` de `composants/index.html` et l'ajouter à `sitemap.xml` |
+| Haute | Aperçu local & validation `#7` | Lancer `start.bat` (http://localhost:8080), inspecter `/connaissances/` et les 55 démos de `/composants/` (thème clair/sombre, sélecteur `--ui-accent`, panneau modal morphing). Ensuite : retirer `noindex` de `composants/index.html` et l'ajouter à `sitemap.xml` |
 | Haute | Débloquer publication Netlify `main` | Dans Netlify > Deploys : vérifier branche `main`, publication non verrouillée, publish `website` |
 | Haute | Évals réelles Claude Code (`#8` & `#32`) | Jouer `python scripts/run_evals.py` + `python scripts/compare_skills.py` avec les tâches privées (`evals/comparaison/taches-privees.json`) pour valider le saut qualitatif du Lot 1A |
 | Moyenne | Vagues suivantes `M3` | Appliquer le pipeline de `docs/roadmap-consolidation.md` aux vagues UX/cognition (`#88`–`#103`), Ingénierie (`#129`–`#145`) et Data/IA (`#158`–`#177`) |

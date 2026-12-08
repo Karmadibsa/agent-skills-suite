@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Sommaire qui suit la lecture</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="reading.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="rm-shell" data-reading-map data-snippet aria-label="Document avec sommaire de progression">
+      <div class="rm-mobile-bar">
+        <span class="rm-mobile-stat" data-global-stat>0 % lu · ~3 min restantes</span>
+        <button type="button" class="rm-toc-btn" data-mobile-toggle aria-expanded="false" aria-controls="rm-nav">Sommaire</button>
+      </div>
+
+      <aside class="rm-aside" id="rm-nav">
+        <div class="rm-aside-head">
+          <strong>Sommaire</strong>
+          <span class="rm-remaining" data-remaining>~3 min restantes</span>
+        </div>
+        <nav aria-label="Sommaire du document">
+          <ol class="rm-toc" data-toc></ol>
+        </nav>
+      </aside>
+
+      <div class="rm-reader" data-reader tabindex="0">
+        <h2 id="sec-cadre">1. Poser le cadre avant le code</h2>
+        <p>Un chantier d'interface échoue rarement faute d'outils graphiques. Il dérape quand la première ligne de mise en page part sans savoir quelle question l'utilisateur vient résoudre ni quel indice l'aide à trancher en moins de cinq secondes.</p>
+        <p>Fixer une question centrale par écran évite d'empiler des encadrés décoratifs. Chaque bloc prend sa place parce qu'il répond à une action concrète : comparer deux mois, repérer une chute dans un parcours ou vérifier l'état d'une synchronisation.</p>
+
+        <h2 id="sec-hierarchie">2. Séparer l'essentiel du détail</h2>
+        <p>La lecture d'un rapport long repose sur un contrat simple : annoncer la conclusion dès le premier niveau, puis réserver le détail chiffré à la demande. Trop d'écrans montrent douze contrôles au même poids visuel, ce qui fatigue le balayage.</p>
+        <p>Un seul niveau de surface posé suffit dans neuf cas sur dix. Les filets fins, la hiérarchie typographique et les alignements réguliers créent une structure nette sans multiplier les cadres superposés.</p>
+
+        <h2 id="sec-mouvement">3. Choisir un mouvement honnête</h2>
+        <p>Animer uniquement les propriétés qui ne recalculent pas la mise en page garde l'interface fluide sur appareil modeste. Une échelle horizontale animée par transformation reste nette, même pendant un défilement rapide.</p>
+        <p>Lorsque l'utilisateur active le mouvement réduit dans son système, la progression reste immédiatement lisible sans glissement ni effet de latence. L'information ne dépend jamais d'une transition pour exister.</p>
+
+        <h2 id="sec-clavier">4. Vérifier les quatre entrées</h2>
+        <p>Une souris ne suffit pas pour valider un composant. Au clavier, chaque lien d'ancre déplace le focus vers le titre visé ; au doigt, les cibles atteignent quarante-quatre pixels de haut ; avec un lecteur d'écran, l'état courant est annoncé sans ambiguïté.</p>
+        <p>Tester à trois cent soixante-quinze pixels de large garantit que le sommaire ne recouvre jamais la colonne de lecture sur téléphone tout en gardant la progression globale sous les yeux.</p>
+
+        <h2 id="sec-recette">5. Clore par une recette mesurée</h2>
+        <p>Avant de déclarer une fiche prête, chaque contrôle doit recevoir un statut honnête : exécuté avec sa trace, lu dans le code ou simulé quand aucun appareil tactile réel n'est branché. Cette discipline protège l'équipe des mauvaises surprises en production.</p>
+      </div>
+    </section>
+  </main>
+  <script src="reading.js"></script>
+</body>
+</html>

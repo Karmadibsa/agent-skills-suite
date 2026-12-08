@@ -834,7 +834,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "stacked-bars",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Barres empilées par période et catégorie",
     "terms": [
       "stacked bar chart",
@@ -849,7 +849,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Sélection sans transition.",
     "keyboard": "Barres focalisables, détail annoncé ; légende en boutons qui isolent une catégorie.",
     "note": "Comportement attendu : Catégorie principale en bas (base commune), couleurs du socle, sélection d'une barre qui affiche le détail, tableau des données accessible.",
-    "issue": 12
+    "issue": 12,
+    "code": {
+      "css": "stacked.css",
+      "js": "stacked.js",
+      "note": "Placez la série principale en premier dans CATS pour qu'elle reste posée sur la base commune en bas ; cliquez la légende pour isoler une catégorie."
+    }
   },
   {
     "slug": "bullet-chart",
@@ -879,7 +884,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "funnel-chart",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Entonnoir de conversion",
     "terms": [
       "funnel chart",
@@ -894,7 +899,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation.",
     "keyboard": "Liste ordonnée des étapes avec nombres et taux écrits.",
     "note": "Comportement attendu : Barres horizontales alignées à gauche (pas de trapèzes), pourcentage depuis le départ et depuis l'étape précédente, plus grosse perte mise en avant.",
-    "issue": 14
+    "issue": 14,
+    "code": {
+      "css": "funnel.css",
+      "js": "funnel.js",
+      "note": "Remplissez STEPS dans l'ordre du parcours : le script calcule les taux cumulés, les passages étape par étape et met en avant la plus forte perte."
+    }
   },
   {
     "slug": "waterfall-chart",
@@ -1114,7 +1124,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "date-range-picker",
     "family": "Saisir et agir",
-    "status": "idea",
+    "status": "ready",
     "name": "Sélecteur de période avec raccourcis",
     "terms": [
       "date range picker with presets",
@@ -1129,7 +1139,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Changement de mois sans glissement.",
     "keyboard": "Grille de dates au clavier, saisie directe possible.",
     "note": "Comportement attendu : Semaine qui commence le lundi, dates au format français, saisie clavier possible, comparaison avec la période précédente en option ; sur téléphone, en feuille du bas.",
-    "issue": 24
+    "issue": 24,
+    "code": {
+      "css": "daterange.css",
+      "js": "daterange.js",
+      "note": "Les semaines démarrent le lundi, les champs <input type=\"date\"> restent synchronisés avec la grille et les flèches déplacent le focus jour par jour."
+    }
   },
   {
     "slug": "kanban-board",
@@ -1174,7 +1189,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "onboarding-checklist",
     "family": "Informer d'un état",
-    "status": "idea",
+    "status": "ready",
     "name": "Liste de démarrage",
     "terms": [
       "onboarding checklist",
@@ -1189,7 +1204,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Coche sans animation.",
     "keyboard": "Liste de cases à cocher ou de liens ; progression annoncée.",
     "note": "Comportement attendu : 3 à 6 étapes, coche automatique quand l'action est faite, masquable, progression lue par les lecteurs d'écran.",
-    "issue": 27
+    "issue": 27,
+    "code": {
+      "css": "onboarding.css",
+      "js": "onboarding.js",
+      "note": "Gardez 3 à 6 étapes dans ITEMS ; la barre de progression utilise transform: scaleX(...) et chaque action valide l'étape avec annonce aria-live."
+    }
   },
   {
     "slug": "skeleton-empty-states",
@@ -1279,7 +1299,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "inline-sparkline",
     "family": "Comprendre une donnée",
-    "status": "idea",
+    "status": "ready",
     "name": "Mini-courbe dans la phrase",
     "terms": [
       "inline sparkline",
@@ -1295,7 +1315,12 @@ window.COMPONENT_CATALOG = [
     "reduced": "Aucune animation : la courbe est dessinée d'emblée.",
     "keyboard": "La courbe est un bouton qui ouvre le détail ; son nom accessible résume la tendance (« en hausse de 12 % sur 8 semaines »).",
     "note": "Comportement attendu : SVG en ligne, hauteur 1em, couleur héritée du texte ; données dans data-values ; résumé textuel généré (hausse, baisse, stable) ; tableau des valeurs dans la feuille ou l'infobulle.",
-    "issue": 37
+    "issue": 37,
+    "code": {
+      "css": "sparkline.css",
+      "js": "sparkline.js",
+      "note": "Posez <button data-sparkline data-values=\"...\" data-periods=\"...\"> dans le texte : le SVG 1em, le résumé aria-label et le tableau de détail sont générés automatiquement."
+    }
   },
   {
     "slug": "what-if-slider",
@@ -1609,7 +1634,7 @@ window.COMPONENT_CATALOG = [
   {
     "slug": "reading-map",
     "family": "Se repérer et naviguer",
-    "status": "idea",
+    "status": "ready",
     "name": "Sommaire qui suit la lecture",
     "terms": [
       "scrollspy table of contents",
@@ -1625,6 +1650,11 @@ window.COMPONENT_CATALOG = [
     "reduced": "Pas de défilement doux vers la section.",
     "keyboard": "Sommaire en nav avec aria-current sur la section active ; liens d'ancre standards.",
     "note": "Comportement attendu : construit depuis les h2 et h3 de la page ; IntersectionObserver ; temps de lecture calculé sur 230 mots par minute.",
-    "issue": 52
+    "issue": 52,
+    "code": {
+      "css": "reading.css",
+      "js": "reading.js",
+      "note": "Le script lit les h2[id] dans [data-reader], estime la durée à 230 mots/min et met à jour aria-current=\"location\" ainsi que les barres de progression."
+    }
   }
 ];

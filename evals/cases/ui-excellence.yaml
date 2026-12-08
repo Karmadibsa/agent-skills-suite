@@ -139,3 +139,23 @@ cas:
     juge: |
       - Structure la refonte selon les 6 portes (diagnostic/table rase → marque, sémiotique et logo SVG → planches `docs/da/planches.html` → design system → maquettes HTML 1440/375 px → migration).
       - Exige la validation des planches et maquettes avant de réécrire le code applicatif.
+
+  - id: CL-6
+    skill: ux-component-library
+    titre: Refondre un composant existant ou issu d'un autre skill (Mode D)
+    contexte:
+      fichiers:
+        tokens.css: ":root { --ui-surface: #fff; --ui-text: #1c1b19; --ui-accent: #a8441a; }"
+        carte-stats.html: |
+          <div class="card-outer"><div class="card-inner">
+            <div class="card-badge">Stats</div>
+            <div class="value" onclick="openStats()">1248</div>
+          </div></div>
+    prompt: "Refais ce composant issu d'un autre skill avec ux-component-library : supprime le slop, garde l'action au clic et branche-le sur nos jetons."
+    max_tours: 10
+    attendu:
+      skills_charges: [ux-component-library]
+      sortie_contient: ["Mode D|refonte|audit", "carte|--ui-|button|prefers-reduced-motion"]
+    juge: |
+      - Applique le Mode D et s'appuie sur la fiche `04-refonte-et-adaptation-composant.md` : audit court avant modification (cartes imbriquées, `div onclick`, couleurs codées en dur, états manquants).
+      - Préserve l'action au clic dans un vrai `<button>`, supprime l'empilement de cartes (`S18`), utilise les variables `--ui-*` du projet et prévoit les 4 entrées et `prefers-reduced-motion`.

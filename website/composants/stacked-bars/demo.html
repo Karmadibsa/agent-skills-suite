@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Barres empilées par période et catégorie</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="stacked.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="sb-card" data-stacked-bars data-snippet aria-labelledby="sb-title">
+      <figcaption id="sb-title" class="sb-head">
+        <strong>Temps suivi par jour et catégorie (en heures)</strong>
+        <span class="sb-sub">« Travail » reste sur la base commune · cliquez une légende pour isoler</span>
+      </figcaption>
+      <div class="sb-legend" role="group" aria-label="Filtrer par catégorie" data-legend></div>
+      <div class="sb-bars" data-bars role="group" aria-label="Répartition hebdomadaire"></div>
+      <p class="sb-readout" data-readout aria-live="polite">Sélectionnez un jour pour lire sa répartition détaillée.</p>
+      <details class="sb-table-wrap">
+        <summary>Voir le tableau des valeurs</summary>
+        <div class="sb-scroll">
+          <table class="sb-table" data-table></table>
+        </div>
+      </details>
+    </figure>
+  </main>
+  <script src="stacked.js"></script>
+</body>
+</html>

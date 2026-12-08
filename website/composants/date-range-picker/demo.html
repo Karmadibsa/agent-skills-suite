@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Sélecteur de période avec raccourcis</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="daterange.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="drp-card" data-date-range-picker data-snippet aria-labelledby="drp-title">
+      <header class="drp-head">
+        <div>
+          <strong id="drp-title">Période d'analyse</strong>
+          <p class="drp-summary" data-summary aria-live="polite"></p>
+        </div>
+        <button type="button" class="drp-sheet-btn" data-toggle-cal aria-expanded="false">Calendrier</button>
+      </header>
+
+      <div class="drp-body">
+        <div class="drp-side">
+          <div class="drp-presets" role="group" aria-label="Raccourcis de période" data-presets></div>
+          <div class="drp-inputs">
+            <label>Du <input type="date" data-start-input></label>
+            <label>Au <input type="date" data-end-input></label>
+          </div>
+          <label class="drp-compare">
+            <input type="checkbox" data-compare>
+            <span>Comparer à la période précédente</span>
+          </label>
+          <p class="drp-compare-info" data-compare-info hidden></p>
+        </div>
+
+        <div class="drp-cal-panel" data-cal-panel>
+          <div class="drp-cal-bar">
+            <button type="button" class="drp-nav" data-prev aria-label="Mois précédent">&#8249;</button>
+            <span class="drp-cal-hint">Semaines du lundi au dimanche</span>
+            <button type="button" class="drp-nav" data-next aria-label="Mois suivant">&#8250;</button>
+          </div>
+          <div class="drp-months" data-months></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="daterange.js"></script>
+</body>
+</html>

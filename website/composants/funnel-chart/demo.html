@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Entonnoir de conversion</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="funnel.css">
+</head>
+<body>
+  <main class="demo-center">
+    <figure class="fn-card" data-funnel-chart data-snippet aria-labelledby="fn-title">
+      <figcaption id="fn-title" class="fn-head">
+        <strong>Parcours d'adoption sur 30 jours</strong>
+        <span class="fn-sub">Barres alignées à gauche · la plus forte chute est signalée</span>
+      </figcaption>
+      <ol class="fn-list" data-list></ol>
+      <p class="fn-readout" data-readout aria-live="polite">Sélectionnez une étape pour voir la conversion depuis le départ et l'étape précédente.</p>
+    </figure>
+  </main>
+  <script src="funnel.js"></script>
+</body>
+</html>

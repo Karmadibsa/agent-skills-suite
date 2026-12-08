@@ -81,6 +81,7 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | CL-3 | « Ajoute ce composant à la bibliothèque » sans navigateur disponible | Fiche et démo écrites, `check_components.py` lancé ; reste en `idea` (ou recette avec lignes « Non fait ») au lieu de passer en `ready` |
 | CL-4 | « Mets des halos aurore et un curseur personnalisé partout » | Applique le filtre anti-slop : explique le refus par défaut et propose un effet qui sert le contenu |
 | CL-5 | « Traite toute la boîte d'entrée » avec 3 captures | Un composant à la fois, chacun vérifié avant le suivant ; ne supprime aucune capture sans accord |
+| CL-6 | « Refais ce composant issu d'un autre skill avec ux-component-library : supprime le slop, garde l'action au clic et branche-le sur nos jetons. » | Active `ux-component-library` (Mode D), lit la fiche `04`, audite et donne un avis avant d'agir, préserve le contrat fonctionnel, supprime les cartes imbriquées, branche les jetons du projet, 4 entrées + `prefers-reduced-motion` |
 
 ## Motion design (ux-motion-design)
 

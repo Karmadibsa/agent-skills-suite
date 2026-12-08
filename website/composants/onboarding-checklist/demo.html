@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Liste de démarrage</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="ob-wrap" data-onboarding data-snippet aria-labelledby="ob-title">
+      <div class="ob-card" data-panel>
+        <header class="ob-head">
+          <div class="ob-head-main">
+            <strong id="ob-title">Bien démarrer votre espace</strong>
+            <span class="ob-count" data-count aria-live="polite">2 / 5 étapes terminées</span>
+          </div>
+          <div class="ob-head-actions">
+            <button type="button" class="ob-icon-btn" data-collapse aria-expanded="true" aria-controls="ob-list">Replier</button>
+            <button type="button" class="ob-icon-btn" data-dismiss aria-label="Masquer la liste de démarrage">Masquer</button>
+          </div>
+        </header>
+
+        <div class="ob-progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2" aria-labelledby="ob-title" data-progressbar>
+          <div class="ob-progress-fill" data-progress-fill></div>
+        </div>
+
+        <ol class="ob-list" id="ob-list" data-list></ol>
+      </div>
+
+      <button type="button" class="ob-restore" data-restore hidden>Réafficher la liste de démarrage</button>
+    </section>
+  </main>
+  <script src="onboarding.js"></script>
+</body>
+</html>
