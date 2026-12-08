@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>73 Composants autonomes — Agent Skills Suite (Maquette Galerie Startup)</title>
+<title>Composants en direct — Agent Skills Suite (Maquette Galerie)</title>
 <link rel="icon" href="../logo/logo-c-instrument.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../tokens.css">
 <style>
@@ -20,6 +20,11 @@
     line-height: 1.04;
     letter-spacing: -0.025em;
     color: var(--gal-wall-ink);
+  }
+  .title-mono {
+    font-family: var(--gal-font-mono);
+    font-size: 0.90em;
+    color: var(--gal-brass);
   }
   .comp-sub {
     margin: 0 auto 28px;
@@ -99,7 +104,7 @@
   .c-green { background: var(--acc-green); }
   .c-ochre { background: var(--acc-ochre); }
 
-  /* Plateau surélevé du catalogue */
+  /* Plateau surélevé avec grille large 2 colonnes pour de vraies démos vivantes */
   .comp-stage-band {
     background: var(--gal-wall);
     padding: 0 0 76px;
@@ -140,38 +145,18 @@
 
   .comp-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
   }
 
   .comp-card {
     background: var(--gal-surface);
     border-radius: var(--gal-r-m);
     box-shadow: var(--gal-shadow-card);
-    padding: 12px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     gap: 10px;
-    transition: transform var(--gal-dur-fast) var(--gal-ease-out);
-  }
-  .comp-card:hover { transform: translateY(-2px); }
-
-  .comp-thumb-btn {
-    border: 0;
-    padding: 0;
-    margin: 0;
-    background: var(--gal-mat);
-    border-radius: var(--gal-r-s);
-    overflow: hidden;
-    cursor: pointer;
-    display: block;
-    width: 100%;
-  }
-  .comp-thumb-btn img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    display: block;
   }
 
   .comp-card-head {
@@ -183,7 +168,7 @@
   .comp-card-head h3 {
     margin: 0;
     font-family: var(--gal-font-display);
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 600;
   }
   .comp-slug.comp-badge {
@@ -194,6 +179,15 @@
   }
   :root[data-theme="dark"] .comp-slug.comp-badge { color: var(--gal-brass); }
 
+  .comp-live-frame {
+    width: 100%;
+    height: 330px;
+    border: 0;
+    border-radius: var(--gal-r-s);
+    background: var(--gal-mat);
+    display: block;
+  }
+
   .comp-desc {
     margin: 0;
     font-size: 14px;
@@ -202,7 +196,7 @@
 
   .comp-card-foot {
     margin-top: auto;
-    padding-top: 8px;
+    padding-top: 10px;
     border-top: 1px solid var(--gal-line);
     display: flex;
     justify-content: space-between;
@@ -227,7 +221,7 @@
   }
   .comp-open-btn:hover { background: var(--gal-accent-hover); }
 
-  /* Modale d'aperçu live */
+  /* Modale plein format */
   dialog.comp-dlg {
     width: min(980px, calc(100vw - 24px));
     max-height: 90vh;
@@ -278,8 +272,8 @@
     background: var(--gal-bg);
   }
 
-  @media (max-width: 980px) {
-    .comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 960px) {
+    .comp-grid { grid-template-columns: 1fr; }
     .comp-stage { padding: 24px 18px; }
   }
   @media (max-width: 600px) {
@@ -287,7 +281,7 @@
     .comp-toolbar { width: 100%; border-radius: var(--gal-r-m); }
     .comp-search { width: 100%; min-width: 0; }
     .comp-accents { border-left: 0; padding-left: 0; }
-    .comp-grid { grid-template-columns: 1fr; }
+    .comp-live-frame { height: 300px; }
     .dlg-frame { height: 400px; }
   }
 </style>
@@ -331,19 +325,18 @@
     <section class="gal-hero-wall comp-hero" aria-labelledby="comp-h1">
       <div class="gal-hero-grid" aria-hidden="true"></div>
       <div class="gal-shell">
-        <h1 class="comp-title" id="comp-h1">73 composants autonomes.</h1>
-        <p class="comp-sub">HTML, CSS et JavaScript sans dépendance, branchés sur vos jetons <code>--ui-*</code>, vérifiés au clavier et en contraste WCAG 2.2 AA. Aperçu représentatif de 12 pièces phares.</p>
+        <h1 class="comp-title" id="comp-h1"><span class="title-mono">[73]</span> composants vivants.</h1>
+        <p class="comp-sub">Aucune capture figée : manipulez directement chaque composant ici, changez l'accent ou le thème en direct, puis copiez le prompt ou le code source.</p>
 
         <div class="comp-toolbar">
           <label for="comp-q" class="visually-hidden">Rechercher un composant</label>
-          <input id="comp-q" class="comp-search" type="search" placeholder="Filtrer : bullet, kanban, dock…" autocomplete="off">
+          <input id="comp-q" class="comp-search" type="search" placeholder="Filtrer : waterfall, treemap, diff, kanban…" autocomplete="off">
 
           <div class="comp-filters" role="group" aria-label="Filtrer par catégorie">
-            <button type="button" class="comp-chip" data-cat="all" aria-pressed="true">Tous (12)</button>
+            <button type="button" class="comp-chip" data-cat="all" aria-pressed="true">Tous (8 démos live)</button>
             <button type="button" class="comp-chip" data-cat="dataviz" aria-pressed="false">Dataviz</button>
-            <button type="button" class="comp-chip" data-cat="micro" aria-pressed="false">Micro-interactions</button>
             <button type="button" class="comp-chip" data-cat="nav" aria-pressed="false">Navigation</button>
-            <button type="button" class="comp-chip" data-cat="atelier" aria-pressed="false">Outils &amp; Saisie</button>
+            <button type="button" class="comp-chip" data-cat="atelier" aria-pressed="false">Outils &amp; Temps</button>
           </div>
 
           <div class="comp-accents" role="group" aria-label="Accent appliqué aux démos">
@@ -356,12 +349,12 @@
       </div>
     </section>
 
-    <section class="comp-stage-band" aria-label="Grille des composants">
+    <section class="comp-stage-band" aria-label="Grille interactive des composants">
       <div class="gal-shell">
         <div class="comp-stage">
           <div class="comp-meta-row">
-            <h2>Sélection interactive (aperçus réels du dépôt)</h2>
-            <span class="comp-count" id="comp-count" aria-live="polite">12 / 12 affichés (catalogue complet : 73)</span>
+            <h2>Démos interactives en direct (zéro capture statique)</h2>
+            <span class="comp-count" id="comp-count" aria-live="polite">8 démos live affichées (catalogue complet : 73)</span>
           </div>
           <div class="comp-grid" id="comp-grid"></div>
         </div>
@@ -396,18 +389,14 @@
 <script>
 (() => {
   const items = [
-    { slug: 'bullet-chart', title: 'Barre-objectif (Bullet chart)', cat: 'dataviz', num: '#13', desc: 'Mesure face à une cible et trois plages de performance.' },
-    { slug: 'waffle-chart', title: 'Graphique gaufre', cat: 'dataviz', num: '#39', desc: 'Proportions lisibles sur grille 10×10 sans ambiguïté d’angle.' },
-    { slug: 'calendar-heatmap', title: 'Carte thermique calendaire', cat: 'dataviz', num: '#15', desc: 'Densité temporelle annuelle inspectable au clavier.' },
-    { slug: 'funnel-chart', title: 'Entonnoir de conversion', cat: 'dataviz', num: '#14', desc: 'Étapes successives et déperdition chiffrée en ligne.' },
-    { slug: 'dock-magnification', title: 'Dock à magnification', cat: 'micro', num: '#01', desc: 'Effet progressif au survol avec repli prefers-reduced-motion.' },
-    { slug: 'kpi-tile', title: 'Tuile KPI mesurée', cat: 'dataviz', num: '#38', desc: 'Indicateur chiffré, tendance bornée et état de fraîcheur.' },
-    { slug: 'command-palette', title: 'Palette de commandes', cat: 'nav', num: '#21', desc: 'Navigation clavier rapide, filtrage et raccourcis nets.' },
-    { slug: 'segmented-control', title: 'Contrôle segmenté', cat: 'nav', num: '#19', desc: 'Bascules exclusives égales avec navigation par flèches.' },
-    { slug: 'kanban-board', title: 'Tableau Kanban accessible', cat: 'atelier', num: '#25', desc: 'Colonnes d’état avec déplacement clavier alternatif au glisser.' },
-    { slug: 'data-table', title: 'Tableau de données triable', cat: 'atelier', num: '#22', desc: 'Colonnes alignées en tabular-nums, tri explicite et filtres.' },
-    { slug: 'date-range-picker', title: 'Sélecteur de plage de dates', cat: 'atelier', num: '#24', desc: 'Plage bornée clavier/souris avec préréglages courts.' },
-    { slug: 'version-diff', title: 'Comparateur de versions', cat: 'atelier', num: '#50', desc: 'Diff lisible côte à côte ou unifié pour audits et historiques.' }
+    { slug: 'waterfall-chart', title: 'Cascade d’écarts (Waterfall)', cat: 'dataviz', num: '#17', desc: 'Décomposition entre solde de départ et d’arrivée avec cumul au focus.' },
+    { slug: 'treemap-drill', title: 'Carte hiérarchique cliquable', cat: 'dataviz', num: '#48', desc: 'Hiérarchie proportionnelle sur desktop, bascule en liste lisible sur mobile.' },
+    { slug: 'what-if-slider', title: 'Simulateur « Et si… » en direct', cat: 'dataviz', num: '#33', desc: 'Curseur d’hypothèse recalculant la courbe sans quitter l’écran.' },
+    { slug: 'version-diff', title: 'Comparateur de versions', cat: 'atelier', num: '#50', desc: 'Ajouts et suppressions inspectables au clavier (P/N) et en contraste AA.' },
+    { slug: 'semantic-zoom-timeline', title: 'Frise à zoom sémantique', cat: 'atelier', num: '#49', desc: 'Changement d’échelle Années / Mois / Jours sans surcharge.' },
+    { slug: 'bullet-chart', title: 'Barre-objectif (Bullet chart)', cat: 'dataviz', num: '#13', desc: 'Mesure réelle face à sa cible et trois plages de performance.' },
+    { slug: 'command-palette', title: 'Palette de commandes clavier', cat: 'nav', num: '#21', desc: 'Recherche instantanée d’actions et raccourcis clavier sans souris.' },
+    { slug: 'segmented-control', title: 'Contrôle segmenté', cat: 'nav', num: '#19', desc: 'Bascules exclusives égales avec navigation par flèches.' }
   ];
 
   const root = document.documentElement;
@@ -421,29 +410,28 @@
   let activeCat = 'all';
   let activeTheme = 'light';
   let activeAccent = '#C82323';
-  let currentSlug = 'bullet-chart';
+  let currentSlug = 'waterfall-chart';
 
   function render() {
     const q = qEl.value.trim().toLowerCase();
+    const enc = encodeURIComponent(activeAccent);
     const filtered = items.filter((it) => {
       const okCat = activeCat === 'all' || it.cat === activeCat;
       const okQ = !q || it.title.toLowerCase().includes(q) || it.slug.includes(q) || it.desc.toLowerCase().includes(q);
       return okCat && okQ;
     });
-    countEl.textContent = `${filtered.length} / ${items.length} affichés (catalogue complet : 73)`;
+    countEl.textContent = `${filtered.length} / ${items.length} démos live affichées (catalogue complet : 73)`;
     grid.innerHTML = filtered.map((it) => `
       <article class="comp-card">
-        <button type="button" class="comp-thumb-btn" data-open="${it.slug}" aria-label="Ouvrir la démo ${it.title}">
-          <img src="../../../website/composants/${it.slug}/preview.jpg" alt="Aperçu ${it.title}" width="640" height="400">
-        </button>
         <div class="comp-card-head">
           <h3>${it.title}</h3>
           <span class="comp-slug comp-badge">${it.num}</span>
         </div>
+        <iframe class="comp-live-frame" title="Démo interactive ${it.title}" src="../../../website/composants/${it.slug}/demo.html?theme=${activeTheme}&accent=${enc}"></iframe>
         <p class="comp-desc">${it.desc}</p>
         <div class="comp-card-foot">
           <span class="comp-cat comp-tag">${it.slug}</span>
-          <button type="button" class="comp-open-btn" data-open="${it.slug}">Tester</button>
+          <button type="button" class="comp-open-btn" data-open="${it.slug}">Plein écran &amp; prompt</button>
         </div>
       </article>
     `).join('');
@@ -473,6 +461,7 @@
     btn.addEventListener('click', () => {
       activeAccent = btn.dataset.acc;
       document.querySelectorAll('[data-acc]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      render();
       if (dlg.open) openDemo(currentSlug);
     });
   });
@@ -481,6 +470,7 @@
     activeTheme = activeTheme === 'light' ? 'dark' : 'light';
     root.setAttribute('data-theme', activeTheme);
     e.currentTarget.setAttribute('aria-pressed', activeTheme === 'dark' ? 'true' : 'false');
+    render();
     if (dlg.open) openDemo(currentSlug);
   });
 

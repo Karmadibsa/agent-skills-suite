@@ -142,10 +142,14 @@
   --gal-ease-drama: cubic-bezier(0.16, 1, 0.3, 1);
   --gal-dur-fast: 140ms;
   --gal-dur: 200ms;
-  --gal-dur-curtain: 460ms; /* slop-ok: levée de rideau d'ouverture startup */
-  --gal-dur-reveal: 520ms; /* slop-ok: révélation typographique d'ouverture */
+  --gal-dur-curtain: 540ms; /* slop-ok: levée de rideau d'ouverture startup */
+  --gal-dur-reveal: 560ms; /* slop-ok: révélation cinétique du titre */
 
-  /* Jetons dédiés à la démo comparative « Sans suite » (slop IA illustré) */
+  /* Jetons dédiés au diff de code live & à la démo comparative « Sans suite » */
+  --diff-del-bg: rgba(248, 113, 113, 0.14);
+  --diff-del-ink: #FCA5A5;
+  --diff-add-bg: rgba(34, 160, 91, 0.16);
+  --diff-add-ink: #6EE7B7;
   --slop-bg: #151226;
   --slop-bg-2: #1E1938;
   --slop-card: rgba(255, 255, 255, 0.06);
@@ -200,10 +204,6 @@
 
 :root[data-voice="editorial"] {
   --gal-font-display: 'Fraunces', Georgia, serif;
-}
-
-:root[data-voice="engineering"] {
-  --gal-font-display: 'Space Grotesk', 'Atkinson Hyperlegible', sans-serif;
 }
 
 /* ====== SOCLE COMMUN DES 4 PAGES GALERIE ====== */

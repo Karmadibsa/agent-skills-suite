@@ -40,21 +40,27 @@
   .intro-logo-svg .logo-corner {
     stroke-dasharray: 28;
     stroke-dashoffset: 28;
-    animation: draw-bracket 360ms var(--gal-ease-out) forwards; /* slop-ok: tracé vectoriel d'ouverture */
+    animation: draw-bracket 540ms var(--gal-ease-out) forwards; /* slop-ok: tracé vectoriel d'ouverture */
   }
   .intro-logo-svg .logo-needle {
     stroke-dasharray: 24;
     stroke-dashoffset: 24;
-    animation: draw-needle 320ms var(--gal-ease-out) 120ms forwards; /* slop-ok: tracé index logo d'ouverture */
+    animation: draw-needle 460ms var(--gal-ease-out) 240ms forwards; /* slop-ok: tracé index logo d'ouverture */
   }
   .intro-logo-svg .logo-dot {
     opacity: 0;
-    animation: fade-dot 180ms var(--gal-ease-out) 280ms forwards;
+    animation: fade-dot 260ms var(--gal-ease-out) 540ms forwards; /* slop-ok: point logo séquence d'ouverture */
+  }
+  .intro-wordmark {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: word-rise 420ms var(--gal-ease-drama) 320ms forwards; /* slop-ok: révélation marque ouverture */
   }
 
   @keyframes draw-bracket { to { stroke-dashoffset: 0; } }
   @keyframes draw-needle { to { stroke-dashoffset: 0; } }
   @keyframes fade-dot { to { opacity: 1; } }
+  @keyframes word-rise { to { opacity: 1; transform: translateY(0); } }
 
   .intro-status {
     font-family: var(--gal-font-mono);
@@ -64,9 +70,16 @@
     letter-spacing: 0.04em;
   }
   .intro-status strong { color: var(--gal-brass); }
+  .intro-ready {
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-ok);
+    font-weight: 700;
+    min-height: 22px;
+  }
 
   .intro-bar-track {
-    width: 240px;
+    width: 260px;
     height: 3px;
     border-radius: var(--gal-r-pill);
     background: var(--gal-wall-line);
@@ -78,27 +91,13 @@
     background: var(--gal-accent);
     transform-origin: left center;
     transform: scaleX(0.05);
-    transition: transform var(--gal-dur-reveal) var(--gal-ease-drama); /* slop-ok: barre GPU d'ouverture */
+    transition: transform 1150ms var(--gal-ease-drama); /* slop-ok: barre GPU séquence d'ouverture */
   }
 
-  .intro-skip {
-    border: 0;
-    border-radius: var(--gal-r-pill);
-    background: var(--gal-wall-panel);
-    box-shadow: var(--gal-shadow-wall-card);
-    color: var(--gal-wall-muted);
-    padding: 8px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 6px;
-  }
-  .intro-skip:hover { color: var(--gal-wall-ink); }
-
-  /* ====== OUVERTURE STARTUP CENTRÉE + RÉVÉLATION CINÉTIQUE ====== */
+  /* ====== OUVERTURE STARTUP CENTRÉE + MIX TYPO FRAUNCES × MONO ====== */
   .hero-startup {
-    padding: 72px 0 118px;
-    min-height: 74vh;
+    padding: 76px 0 112px;
+    min-height: 75vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -130,20 +129,39 @@
   .hero-title {
     margin: 0 0 22px;
     font-family: var(--gal-font-display);
-    font-size: clamp(2.65rem, 6vw, 5.2rem);
+    font-size: clamp(2.65rem, 6vw, 5.1rem);
     font-weight: 600;
-    line-height: 1.02;
-    letter-spacing: -0.028em;
+    line-height: 1.06;
+    letter-spacing: -0.026em;
     color: var(--gal-wall-ink);
-  }
-  :root[data-voice="engineering"] .hero-title {
-    font-size: clamp(2.5rem, 5.2vw, 4.7rem);
-    font-weight: 700;
-    letter-spacing: -0.028em;
   }
   @media (min-width: 780px) {
     .hero-line-nowrap { white-space: nowrap; }
   }
+
+  .hero-code-token {
+    display: inline-flex;
+    align-items: baseline;
+    font-family: var(--gal-font-mono);
+    font-size: 0.88em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    padding: 0.02em 0.22em 0.06em;
+    border-radius: var(--gal-r-m);
+    background: var(--gal-brass-soft);
+    color: var(--gal-brass);
+    box-shadow: var(--gal-shadow-wall-card);
+    vertical-align: baseline;
+  }
+  .hero-code-token .hero-br { color: var(--gal-accent); }
+
+  .sec-mono-mix {
+    font-family: var(--gal-font-mono);
+    font-size: 0.90em;
+    font-weight: 700;
+    color: var(--gal-accent);
+  }
+  :root[data-theme="dark"] .sec-mono-mix { color: var(--gal-brass); }
 
   .hero-line-clip {
     display: block;
@@ -301,14 +319,60 @@
     border-top: 1px solid var(--gal-line);
   }
 
-  /* Piste de défilement sticky pour la transformation Avant / Après */
+  /* Piste de défilement sticky ralentie pour comparer interface + code */
   .morph-track {
-    min-height: 170vh;
+    min-height: 290vh;
     position: relative;
   }
   .morph-sticky {
     position: sticky;
-    top: 84px;
+    top: 78px;
+  }
+
+  .morph-left-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  /* Bloc de vrai code HTML/CSS synchronisé sous la scène */
+  .morph-code-box {
+    position: relative;
+    border-radius: var(--gal-r-m);
+    background: var(--gal-wall);
+    color: var(--gal-wall-ink);
+    box-shadow: var(--gal-shadow-cmd);
+    overflow: hidden;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    line-height: 1.5;
+    --p: 0;
+  }
+  .code-layer {
+    padding: 14px 18px;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .code-layer-slop {
+    background: var(--gal-wall);
+    color: var(--diff-del-ink);
+  }
+  .code-layer-suite {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--gal-wall-panel);
+    color: var(--diff-add-ink);
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+  }
+  .code-head-label.code-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    opacity: 0.85;
   }
 
   .section-head-row {
@@ -1070,56 +1134,29 @@
     overflow-wrap: anywhere;
   }
 
-  /* Capsule de comparaison Voix + bouton Rejouer Intro */
-  .voice-dock {
-    position: fixed;
-    left: 50%;
-    bottom: 14px;
-    transform: translateX(-50%);
-    z-index: 80;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 5px;
-    border-radius: var(--gal-r-pill);
-    background: var(--gal-nav-glass);
-    box-shadow: var(--gal-shadow-dock);
-    backdrop-filter: blur(12px);
-    max-width: calc(100vw - 16px);
-  }
-  .voice-btn {
+  .cmdk-close-btn {
     border: 0;
-    background: transparent;
+    border-radius: var(--gal-r-pill);
+    background: var(--gal-wall);
+    box-shadow: var(--gal-shadow-wall-card);
     color: var(--gal-wall-muted);
-    padding: 8px 12px;
-    border-radius: var(--gal-r-pill);
+    padding: 5px 11px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    white-space: nowrap;
   }
-  .voice-btn[aria-pressed="true"] {
-    background: var(--gal-white);
-    color: var(--gal-wall);
-  }
-  .voice-replay {
+  .cmdk-close-btn:hover { color: var(--gal-wall-ink); }
+
+  .footer-replay-btn {
     border: 0;
-    background: var(--gal-wall-panel);
-    color: var(--gal-brass);
-    padding: 8px 12px;
     border-radius: var(--gal-r-pill);
+    background: var(--gal-wall-panel);
+    box-shadow: var(--gal-shadow-wall-card);
+    color: var(--gal-brass);
+    padding: 6px 12px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    white-space: nowrap;
-  }
-  .voice-back {
-    color: var(--gal-wall-ink);
-    text-decoration: none;
-    padding: 8px 10px;
-    font-size: 14px;
-    font-weight: 700;
-    white-space: nowrap;
   }
 
   @media (max-width: 980px) {
@@ -1146,8 +1183,6 @@
       justify-content: space-between;
     }
     .cmd-code { font-size: 14px; }
-    .voice-btn, .voice-replay, .voice-back { padding: 7px 9px; font-size: 14px; }
-    .voice-back { display: none; }
     .morph-canvas, .layer-slop { min-height: 560px; }
     .suite-h3 { font-size: 21px; }
     .exhibit-frame { height: 360px; }
@@ -1163,21 +1198,21 @@
 </style>
 </head>
 <body>
-  <!-- SÉQUENCE D'OUVERTURE MOTION DESIGN STARTUP (1 fois / session, skippable) -->
+  <!-- SÉQUENCE D'OUVERTURE MOTION DESIGN STARTUP (ample, sans bouton Passer visible, Échap/clic actif) -->
   <div class="intro-curtain is-done" id="intro-curtain" role="dialog" aria-label="Introduction animée" aria-modal="true">
     <div class="gal-hero-grid" aria-hidden="true"></div>
     <div class="intro-core" style="position:relative">
-      <svg class="intro-logo-svg" viewBox="0 0 32 32" width="76" height="76" aria-hidden="true">
+      <svg class="intro-logo-svg" viewBox="0 0 32 32" width="84" height="84" aria-hidden="true">
         <path class="logo-corner" d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
         <line class="logo-needle" x1="10" y1="22" x2="22" y2="10" stroke="var(--gal-accent)" stroke-width="3" stroke-linecap="square"/>
         <circle class="logo-dot" cx="22" cy="10" r="2.4" fill="var(--gal-brass)"/>
       </svg>
-      <div class="gal-brand" aria-hidden="true" style="font-size:22px">agent-skills<span class="gal-brand-sub">/suite</span></div>
-      <p class="intro-status">CALIBRAGE ATELIER · <strong id="intro-counter">00</strong> SKILLS · <strong id="intro-demos">00</strong> DÉMOS</p>
+      <div class="gal-brand intro-wordmark" aria-hidden="true" style="font-size:24px">agent-skills<span class="gal-brand-sub">/suite</span></div>
+      <p class="intro-status">CALIBRAGE ATELIER · <strong id="intro-counter">00</strong> SKILLS · <strong id="intro-demos">00</strong> DÉMOS · <strong id="intro-fort">0</strong> FORT</p>
       <div class="intro-bar-track" aria-hidden="true">
         <div class="intro-bar-fill" id="intro-bar-fill"></div>
       </div>
-      <button type="button" class="intro-skip" id="intro-skip">Passer l'ouverture (Échap)</button>
+      <p class="intro-ready" id="intro-ready" aria-live="polite"></p>
     </div>
   </div>
 
@@ -1235,7 +1270,7 @@
 
           <h1 class="hero-title" id="hero-h1">
             <span class="hero-line-clip"><span class="hero-line-inner">Votre IA code vite.</span></span>
-            <span class="hero-line-clip"><span class="hero-line-inner hero-line-nowrap">Faites-la <span class="hero-br">[</span><em class="hero-em">penser</em><span class="hero-br">]</span> juste.</span></span>
+            <span class="hero-line-clip"><span class="hero-line-inner hero-line-nowrap">Faites-la <span class="hero-code-token"><span class="hero-br">[</span>penser<span class="hero-br">]</span></span> juste.</span></span>
           </h1>
           <p class="hero-sub">Vingt-quatre skills sourcés, 73 composants testés au clavier et des contrôles exécutés localement — zéro dépendance.</p>
 
@@ -1271,17 +1306,18 @@
             <div class="morph-sticky">
               <div class="section-head-row">
                 <div>
-                  <h2 class="section-title">Défilez : regardez l'interface se corriger en direct.</h2>
-                  <p class="section-sub">Passage continu du gabarit IA générique (halo, chiffres inventés, 3 boîtes vides) à une page calibrée et sourcée.</p>
+                  <h2 class="section-title">Défilez : <span class="sec-mono-mix">[code]</span> &amp; interface corrigés en direct.</h2>
+                  <p class="section-sub">Comparez tranquillement l'interface ET son code source : le passage au défilement ralentit volontairement sur chaque état.</p>
                 </div>
                 <div class="phase-pills" role="group" aria-label="Étapes de transformation">
                   <button type="button" class="phase-btn" data-phase="0" aria-pressed="true">01 · Sans suite</button>
-                  <button type="button" class="phase-btn" data-phase="0.52" aria-pressed="false">02 · Scan audit</button>
+                  <button type="button" class="phase-btn" data-phase="0.52" aria-pressed="false">02 · Comparer 50/50</button>
                   <button type="button" class="phase-btn" data-phase="1" aria-pressed="false">03 · Avec suite</button>
                 </div>
               </div>
 
               <div class="morph-grid">
+                <div class="morph-left-stack">
                 <div class="morph-canvas" id="morph-canvas">
                   <!-- COUCHE A : SLOP IA RÉALISTE -->
                   <div class="layer-slop" aria-label="Exemple d'interface générée sans cadre">
@@ -1363,6 +1399,17 @@
                   <div class="scan-beam" id="scan-beam" aria-hidden="true">
                     <span class="scan-tag" id="scan-tag">AUDIT 0 %</span>
                   </div>
+                </div>
+
+                <!-- VRAI CODE HTML/CSS SYNCHRONISÉ SOUS L'INTERFACE -->
+                <div class="morph-code-box" id="morph-code-box" aria-label="Comparatif du code source avant et après">
+                  <pre class="code-layer code-layer-slop"><span class="code-head-label code-label">SANS SUITE · 6 forts (div onclick, halo violet, verre flou, faux chiffres)</span>&lt;div class="halo-card" onclick="go()"&gt;
+  &lt;span class="pill-ia"&gt;+10 000 équipes · 99,9 % garanti&lt;/span&gt;
+&lt;/div&gt;</pre>
+                  <pre class="code-layer code-layer-suite"><span class="code-head-label code-label">AVEC SUITE · 0 fort (bouton natif, jetons --ui-*, WCAG AA &amp; reduced-motion)</span>&lt;button type="button" class="cta-proof" data-tokens="ui"&gt;
+  &lt;span&gt;73 / 73 démos prêtes · WCAG 2.2 AA [Exécuté]&lt;/span&gt;
+&lt;/button&gt;</pre>
+                </div>
                 </div>
 
                 <!-- COLONNE DROITE SYNCHRONISÉE -->
@@ -1553,6 +1600,7 @@
         <a href="composants.html">Composants</a>
         <a href="connaissances.html">Connaissances</a>
         <a href="mentions-legales.html">Mentions légales</a>
+        <button type="button" class="footer-replay-btn" id="replay-intro">↻ Rejouer l'ouverture</button>
       </nav>
     </div>
   </footer>
@@ -1562,19 +1610,11 @@
     <div class="cmdk-head">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <label for="cmdk-input" class="visually-hidden">Rechercher une page, une section ou un composant</label>
-      <input id="cmdk-input" class="cmdk-input" type="search" placeholder="Aller vers : Sankey, Treemap, Avant/Après, 24 skills…" autocomplete="off">
-      <button type="button" class="intro-skip" id="cmdk-close" style="margin:0;padding:5px 10px">Échap</button>
+      <input id="cmdk-input" class="cmdk-input" type="search" placeholder="Aller vers : Waterfall, Treemap, Avant/Après, 24 skills…" autocomplete="off">
+      <button type="button" class="cmdk-close-btn" id="cmdk-close">Échap</button>
     </div>
     <div class="cmdk-list" id="cmdk-list"></div>
   </dialog>
-
-  <!-- Capsule de comparaison Voix A / Voix B + bouton Rejouer Intro -->
-  <div class="voice-dock" role="region" aria-label="Comparer les deux voix et rejouer l'ouverture">
-    <button type="button" class="voice-btn" data-set-voice="editorial" aria-pressed="true">Fraunces</button>
-    <button type="button" class="voice-btn" data-set-voice="engineering" aria-pressed="false">Space Grotesk</button>
-    <button type="button" class="voice-replay" id="replay-intro" aria-label="Rejouer l'animation d'ouverture">↻ Intro</button>
-    <a href="../planches.html" class="voice-back">← Planches</a>
-  </div>
 
 <script>
 (() => {
@@ -1582,20 +1622,22 @@
   const sp = new URLSearchParams(location.search);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ====== 1. SÉQUENCE D'OUVERTURE STARTUP (1 fois / session, skippable) ====== */
+  /* ====== 1. SÉQUENCE D'OUVERTURE STARTUP AMPLE (1 fois / session, Échap/clic) ====== */
   const curtain = document.getElementById('intro-curtain');
   const introCounter = document.getElementById('intro-counter');
   const introDemos = document.getElementById('intro-demos');
   const introBar = document.getElementById('intro-bar-fill');
-  const introSkip = document.getElementById('intro-skip');
+  const introReady = document.getElementById('intro-ready');
   let introTimer = null;
+  let readyTimer = null;
 
   function finishIntro() {
     if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+    if (readyTimer) { clearTimeout(readyTimer); readyTimer = null; }
     curtain.classList.add('is-leaving');
     document.body.classList.remove('is-intro-active');
     try { sessionStorage.setItem('gal-intro-seen', '1'); } catch (_) {}
-    setTimeout(() => curtain.classList.add('is-done'), 460);
+    setTimeout(() => curtain.classList.add('is-done'), 560);
   }
 
   function playIntro() {
@@ -1604,6 +1646,7 @@
       document.body.classList.remove('is-intro-active');
       return;
     }
+    introReady.textContent = '';
     curtain.classList.remove('is-done', 'is-leaving');
     document.body.classList.add('is-intro-active');
     introBar.style.transform = 'scaleX(0.05)';
@@ -1613,13 +1656,14 @@
 
     const t0 = performance.now();
     function step(now) {
-      const k = Math.min(1, (now - t0) / 680);
+      const k = Math.min(1, (now - t0) / 1180);
       introCounter.textContent = String(Math.round(k * 24)).padStart(2, '0');
       introDemos.textContent = String(Math.round(k * 73)).padStart(2, '0');
       if (k < 1 && !curtain.classList.contains('is-leaving')) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
-    introTimer = setTimeout(finishIntro, 820);
+    readyTimer = setTimeout(() => { introReady.textContent = 'ATELIER CALIBRÉ · PRÊT.'; }, 1220);
+    introTimer = setTimeout(finishIntro, 1880);
   }
 
   const seen = (() => { try { return sessionStorage.getItem('gal-intro-seen') === '1'; } catch (_) { return false; } })();
@@ -1627,16 +1671,16 @@
     playIntro();
   }
 
-  introSkip.addEventListener('click', finishIntro);
   curtain.addEventListener('click', finishIntro);
   document.getElementById('replay-intro').addEventListener('click', playIntro);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !curtain.classList.contains('is-done')) finishIntro();
   });
 
-  /* ====== 2. TRANSFORMATION SCROLL-DRIVEN AVANT / APRÈS ====== */
+  /* ====== 2. TRANSFORMATION SCROLL-DRIVEN RALENTIE (PALIERS DE LECTURE) ====== */
   const morphTrack = document.getElementById('morph-track');
   const morphCanvas = document.getElementById('morph-canvas');
+  const morphCodeBox = document.getElementById('morph-code-box');
   const scanBeam = document.getElementById('scan-beam');
   const scanTag = document.getElementById('scan-tag');
   const railFill = document.getElementById('morph-rail-fill');
@@ -1647,6 +1691,7 @@
   function applyMorphProgress(rawP) {
     const p = Math.max(0, Math.min(1, rawP));
     morphCanvas.style.setProperty('--p', p.toFixed(4));
+    morphCodeBox.style.setProperty('--p', p.toFixed(4));
     const width = morphCanvas.clientWidth || 720;
     scanBeam.style.transform = `translateX(${Math.round(p * width)}px)`;
     scanBeam.style.opacity = p > 0.02 && p < 0.98 ? '1' : '0';
@@ -1661,9 +1706,12 @@
   function updateMorphOnScroll() {
     if (manualLocked || reducedMotion) return;
     const rect = morphTrack.getBoundingClientRect();
-    const totalScroll = Math.max(260, morphTrack.offsetHeight - window.innerHeight * 0.82);
-    const passed = window.innerHeight * 0.42 - rect.top;
-    applyMorphProgress(passed / totalScroll);
+    const totalScroll = Math.max(360, morphTrack.offsetHeight - window.innerHeight * 0.88);
+    const passed = window.innerHeight * 0.48 - rect.top;
+    const raw = Math.max(0, Math.min(1, passed / totalScroll));
+    /* Courbe à 3 paliers : pause confort sur Sans suite (0..0.24) puis balayage (0.24..0.74) puis pause sur Avec suite */
+    const p = raw <= 0.24 ? 0 : raw >= 0.74 ? 1 : (raw - 0.24) / 0.50;
+    applyMorphProgress(p);
   }
 
   let ticking = false;
@@ -1843,18 +1891,6 @@
       setTimeout(() => { btn.textContent = label; }, 1400);
     });
   });
-
-  function setVoice(v) {
-    root.setAttribute('data-voice', v === 'engineering' ? 'engineering' : 'editorial');
-    document.querySelectorAll('[data-set-voice]').forEach((b) => {
-      b.setAttribute('aria-pressed', b.dataset.setVoice === v ? 'true' : 'false');
-    });
-  }
-  document.querySelectorAll('[data-set-voice]').forEach((btn) => {
-    btn.addEventListener('click', () => setVoice(btn.dataset.setVoice));
-  });
-  const urlVoice = sp.get('voice');
-  if (urlVoice === 'engineering' || urlVoice === 'editorial') setVoice(urlVoice);
 })();
 </script>
 </body>

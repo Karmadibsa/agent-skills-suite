@@ -33,14 +33,12 @@ Lisible par un humain comme par un assistant IA avant toute écriture d'écran (
 
 ---
 
-## 3. Typographie & choix de voix d'affichage
+## 3. Typographie assumée (`Fraunces` × `JetBrains Mono` × `Atkinson Hyperlegible`)
 
-Polices auto-hébergées (`SIL OFL 1.1`, 0 requête réseau externe) :
-- **Corps de texte :** `Atkinson Hyperlegible` (`16 px` base, interligne `1.55`, colonnes de lecture <= `66ch` `[LAY-02]`).
-- **Code & commandes :** `JetBrains Mono` (`tabular-nums` sur tous les compteurs et métriques).
-- **Titre d'affichage (`--gal-font-display`) — 2 voix commutables soumises en Porte 5 :**
-  1. **Voix A (`data-voice="editorial"`) — Fraunces Tech :** `Fraunces` variable (`600` + italique `500` sur les mots clés entre crochets `[penser]`) pour un contraste éditorial fort face au terminal mono.
-  2. **Voix B (`data-voice="engineering"`) — Space Grotesk Startup :** `Space Grotesk` (`700`, `-0.025em`) pour un impact technologique ultra-tendu façon studio d'outillage développeur.
+Polices auto-hébergées (`SIL OFL 1.1`, 0 requête réseau externe) — **triptyque éditorial + code retenu** :
+- **Titre d'affichage (`--gal-font-display`) : `Fraunces` variable** (`600` sculpturale) pour l'impact éditorial des grandes phrases.
+- **Typographie code & instrumentation (`--gal-font-mono`) : `JetBrains Mono`** — assumée dans les titres (`[penser]`, `[01]`–`[04]`), les repères de télémétrie en `tabular-nums`, les commandes, les diffs HTML/CSS en direct et les niveaux `[N1–N6]` pour affirmer la double identité *design + ingénierie*.
+- **Corps de texte (`--gal-font-ui`) : `Atkinson Hyperlegible`** (`16 px` base, interligne `1.55`, colonnes de lecture `<= 66ch` `[LAY-02]`).
 
 ---
 
@@ -55,15 +53,15 @@ Polices auto-hébergées (`SIL OFL 1.1`, 0 requête réseau externe) :
 
 ## 5. Grammaire de l'ouverture & des 4 pages
 
-1. **Accueil (`accueil.html`) :** 1er écran centré plein cadre autour de la phrase monumentale (`Votre IA code vite. Faites-la [penser] juste.`), du terminal launchpad usiné et de la télémétrie en une ligne ; le bord supérieur de la scène claire émerge au bas du `1440×900` pour appeler le défilement vers la transformation Avant/Après pilotée par le scroll, le banc live des 73 composants, les 4 pôles de skills et le prompt one-shot.
-2. **Composants (`composants.html`) :** ouverture centrée sombre avec filtre instantané et sélecteur d'accent en direct ; plateau clair exposant les aperçus `preview.jpg` et ouvrant un `<dialog closedby="any">` branché sur la vraie démo interactive (`demo.html?theme=&accent=`).
-3. **Connaissances (`connaissances.html`) :** index clair `<= 66ch` avec filtres `[N1]`–`[N5]`, accords `<details>` dépliables et renvois directs vers les composants illustrant chaque principe.
+1. **Accueil (`accueil.html`) :** 1er écran centré plein cadre autour de la phrase monumentale (`Fraunces` + `[penser]` en `JetBrains Mono`), du terminal launchpad usiné et de la télémétrie ; le plateau clair émerge au bas du `1440×900` vers la scène Avant/Après ralentie (vraie interface + vrai code live), le banc des composants singuliers, les 4 pôles `spotlight` et le prompt one-shot. Zéro barre flottante permanente au bas de l'écran.
+2. **Composants (`composants.html`) :** ouverture centrée sombre avec recherche et sélecteur d'accent en direct ; plateau clair exposant **de vrais composants live** (`<iframe>` autonomes rethémables en direct, sans captures `.jpg` figées) ouvrant un `<dialog closedby="any">` plein format.
+3. **Connaissances (`connaissances.html`) :** **Manuel vivant continu et vulgarisé** (sommaire collant à gauche + colonne de lecture `<= 66ch` à droite `[LAY-02]`), mêlant cognition, sémiotique, direction artistique, dataviz, solidité logicielle et méthode de preuve avec de vrais composants interactifs embarqués dans le fil du texte.
 4. **Mentions légales (`mentions-legales.html`) :** même coquille sombre + plateau éditorial lisible sans cookies ni traceurs.
 
 ## 5b. Système de mouvement (`ux-motion-design` · niveau spectaculaire)
 
-- **Ouverture startup non bloquante (`< 900 ms`, `1` fois par session) :** tracé SVG du viseur + micro-compteur `tabular-nums` + barre GPU (`scaleX`) suivis d'une levée de rideau (`translateY(-100%)`, `--gal-dur-curtain`) et de la révélation cinétique du titre (`clip-path` + `translateY`). Toujours interruptible au clic, à la touche `Escape` ou au premier scroll, désactivée sous `prefers-reduced-motion: reduce`, et rejouable manuellement (`↻ Intro`).
-- **Transformation Avant/Après pilotée par le défilement :** aucune barre `<input type="range">` ; une interface HTML/CSS réelle se transforme au fil du scroll entre le rendu *Sans suite* (slop IA détecté) et *Avec suite* (calibré `0 fort`) via ligne laser et `clip-path`, avec 3 boutons d'étape accessibles au clavier et en mode immobile.
+- **Ouverture startup ample sans bouton « Passer » (`~1 900 ms`, `1` fois par session) :** tracé SVG du viseur + révélation `agent-skills/suite` + compteur progressif `00 → 24 SKILLS · 73 DÉMOS` + barre GPU (`scaleX`) + pause de lecture `ATELIER CALIBRÉ · PRÊT.`, suivis d'une levée de rideau (`translateY(-100%)`, `--gal-dur-curtain`) et de la révélation cinétique du titre. Toujours interruptible silencieusement à la touche `Escape` ou au clic, désactivée sous `prefers-reduced-motion: reduce`, et rejouable depuis `⌘K` ou le pied de page.
+- **Transformation Avant/Après pilotée par le défilement avec vrais paliers de lecture (`min-height: 290vh`) :** courbe à 3 zones (maintien `0 % → 24 %` sur *Sans suite*, balayage fluide `24 % → 74 %`, maintien `74 % → 100 %` sur *Avec suite*) révélant à la fois **la vraie interface** et **le vrai diff HTML/CSS sous la scène**, avec 3 boutons d'étape accessibles au clavier et en mode immobile.
 - **Composants maison intégrés & banc hors du commun :** la coquille adopte nativement `reading-progress` (barre GPU `2 px`), `command-palette` (`Ctrl+K` / `⌘K`), `spotlight-card` (desktop pointeur fin uniquement) et prévoit `bottom-tab-bar` sur mobile en Porte 6. Le banc de démonstration met en avant des composants visuellement singuliers et pleinement responsifs (`waterfall-chart`, `treemap-drill`, `what-if-slider`, `version-diff`, `semantic-zoom-timeline`, `sankey-diagram`) plutôt qu'un dock macOS.
 - **Sobriété GPU :** animer uniquement `transform`, `opacity`, `clip-path` et `stroke-dashoffset` ; zéro animation sur `width`/`top`, zéro `ease-in`, zéro boucle permanente sur le texte.
 

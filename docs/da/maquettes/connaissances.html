@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>13 Connaissances sourcées — Agent Skills Suite (Maquette Galerie Startup)</title>
+<title>Manuel vivant — Connaissances — Agent Skills Suite (Maquette Galerie)</title>
 <link rel="icon" href="../logo/logo-c-instrument.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../tokens.css">
 <style>
@@ -19,51 +19,44 @@
     line-height: 1.04;
     letter-spacing: -0.025em;
   }
+  .title-mono {
+    font-family: var(--gal-font-mono);
+    font-size: 0.90em;
+    color: var(--gal-brass);
+  }
   .know-sub {
-    margin: 0 auto 28px;
-    max-width: 56ch;
+    margin: 0 auto 26px;
+    max-width: 58ch;
     color: var(--gal-wall-muted);
     font-size: 17px;
   }
 
-  .know-toolbar {
+  .know-jump {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
     flex-wrap: wrap;
-    padding: 10px 14px;
-    border-radius: var(--gal-r-l);
+    justify-content: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: var(--gal-r-pill);
     background: var(--gal-wall-panel);
     box-shadow: var(--gal-shadow-cmd);
     max-width: 100%;
   }
-  .know-search {
-    min-width: 240px;
-    border: 0;
-    border-radius: var(--gal-r-pill);
-    background: var(--gal-wall);
-    box-shadow: var(--gal-shadow-wall-card);
-    color: var(--gal-wall-ink);
-    padding: 9px 15px;
-    font-size: 15px;
-  }
-  .know-search::placeholder { color: var(--gal-wall-dim); }
-  .know-chip {
-    border: 0;
-    background: transparent;
+  .know-jump a {
     color: var(--gal-wall-muted);
-    padding: 8px 13px;
+    text-decoration: none;
+    padding: 7px 14px;
     border-radius: var(--gal-r-pill);
     font-size: 14px;
     font-weight: 700;
-    cursor: pointer;
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), color var(--gal-dur-fast) var(--gal-ease-out);
   }
-  .know-chip[aria-pressed="true"] {
-    background: var(--gal-white);
-    color: var(--gal-wall);
+  .know-jump a:hover {
+    background: var(--gal-wall-panel-hover);
+    color: var(--gal-wall-ink);
   }
 
+  /* Plateau Manuel vivant : sommaire collant à gauche + colonne de lecture 66ch */
   .know-stage-band {
     background: var(--gal-wall);
     padding: 0 0 76px;
@@ -76,132 +69,163 @@
     color: var(--gal-ink);
     border-radius: var(--gal-r-l);
     box-shadow: var(--gal-shadow-stage);
-    padding: 36px 42px;
+    padding: 40px 44px;
+    overflow: clip;
   }
 
-  .know-head-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--gal-line);
-    margin-bottom: 18px;
-  }
-  .know-head-bar h2 {
-    margin: 0;
-    font-family: var(--gal-font-display);
-    font-size: 22px;
-  }
-  .know-count {
-    font-family: var(--gal-font-mono);
-    font-size: 13px;
-    color: var(--gal-ink-2);
-  }
-
-  .know-list {
+  .manual-grid {
     display: grid;
-    gap: 12px;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
   }
 
-  .know-item {
+  .manual-toc {
+    position: sticky;
+    top: 86px;
     background: var(--gal-surface);
     border-radius: var(--gal-r-m);
+    padding: 18px;
     box-shadow: var(--gal-shadow-card);
-    overflow: hidden;
   }
-
-  .know-item summary {
-    padding: 18px 20px;
-    cursor: pointer;
-    list-style: none;
-    display: grid;
-    grid-template-columns: 44px 1fr auto;
-    align-items: center;
-    gap: 14px;
-  }
-  .know-item summary::-webkit-details-marker { display: none; }
-
-  .know-num {
+  .manual-toc h2 {
+    margin: 0 0 12px;
     font-family: var(--gal-font-mono);
     font-size: 14px;
-    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--gal-accent);
   }
-  :root[data-theme="dark"] .know-num { color: var(--gal-brass); }
+  :root[data-theme="dark"] .manual-toc h2 { color: var(--gal-brass); }
 
-  .know-item-title {
-    display: block;
-    font-family: var(--gal-font-display);
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--gal-ink);
-  }
-  .know-item-resume {
-    display: block;
-    margin-top: 4px;
-    max-width: 66ch;
-    font-size: 15px;
-    color: var(--gal-ink-2);
-  }
-
-  .know-body {
-    padding: 0 20px 22px 78px;
-    border-top: 1px solid var(--gal-line);
-  }
-  .know-article-block {
-    max-width: 66ch;
-    margin-top: 14px;
-  }
-  .know-article-block h3 {
-    margin: 0 0 4px;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--gal-ink);
-  }
-  .know-article-block p {
+  .manual-toc ol {
     margin: 0;
-    font-size: 15px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .manual-toc a {
+    display: block;
     color: var(--gal-ink-2);
-  }
-
-  .know-links {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--gal-line);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-  }
-  .know-comp-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 14px;
-    border-radius: var(--gal-r-pill);
-    background: var(--gal-accent);
-    color: var(--gal-accent-ink);
     text-decoration: none;
     font-size: 14px;
     font-weight: 700;
+    padding: 6px 8px;
+    border-radius: var(--gal-r-s);
+    transition: background-color var(--gal-dur-fast) var(--gal-ease-out), color var(--gal-dur-fast) var(--gal-ease-out);
   }
-  .know-skill-link {
+  .manual-toc a:hover {
+    background: var(--gal-mat);
     color: var(--gal-ink);
-    font-size: 14px;
-    font-weight: 700;
-    text-underline-offset: 4px;
   }
 
-  @media (max-width: 720px) {
+  .manual-body {
+    max-width: 66ch;
+  }
+
+  .chap + .chap {
+    margin-top: 46px;
+    padding-top: 38px;
+    border-top: 1px solid var(--gal-line);
+  }
+
+  .chap-kicker.chap-tag {
+    display: inline-block;
+    font-family: var(--gal-font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gal-accent);
+    margin-bottom: 6px;
+  }
+  :root[data-theme="dark"] .chap-kicker.chap-tag { color: var(--gal-brass); }
+
+  .chap h2 {
+    margin: 0 0 14px;
+    font-family: var(--gal-font-display);
+    font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .chap p {
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--gal-ink-2);
+  }
+  .chap strong { color: var(--gal-ink); }
+  .chap code {
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--gal-mat);
+    color: var(--gal-ink);
+  }
+
+  .chap-points {
+    margin: 16px 0 22px;
+    padding: 16px 20px;
+    border-radius: var(--gal-r-m);
+    background: var(--gal-surface);
+    box-shadow: var(--gal-shadow-card);
+    display: grid;
+    gap: 10px;
+  }
+  .chap-points li {
+    font-size: 15px;
+    color: var(--gal-ink);
+    list-style-position: inside;
+  }
+
+  /* Vrai composant interactif embarqué dans le fil du manuel */
+  .manual-embed {
+    margin: 24px 0 6px;
+    background: var(--gal-surface);
+    border-radius: var(--gal-r-m);
+    padding: 14px;
+    box-shadow: var(--gal-shadow-card);
+  }
+  .manual-embed-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .manual-embed-head h3 {
+    margin: 0;
+    font-family: var(--gal-font-mono);
+    font-size: 14px;
+    color: var(--gal-accent);
+  }
+  :root[data-theme="dark"] .manual-embed-head h3 { color: var(--gal-brass); }
+  .manual-embed-link {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gal-ink);
+  }
+  .manual-embed-frame {
+    width: 100%;
+    height: 320px;
+    border: 0;
+    border-radius: var(--gal-r-s);
+    background: var(--gal-bg);
+    display: block;
+  }
+
+  @media (max-width: 940px) {
+    .know-stage { padding: 26px 18px; }
+    .manual-grid { grid-template-columns: 1fr; gap: 24px; }
+    .manual-toc { position: static; }
+    .manual-embed-frame { height: 340px; }
+  }
+  @media (max-width: 600px) {
     .know-hero { padding: 38px 0 76px; }
-    .know-toolbar { width: 100%; border-radius: var(--gal-r-m); }
-    .know-search { width: 100%; min-width: 0; }
-    .know-stage { padding: 24px 16px; }
-    .know-item summary { grid-template-columns: 1fr auto; }
-    .know-num { display: none; }
-    .know-body { padding: 0 16px 18px; }
+    .know-jump { border-radius: var(--gal-r-m); }
   }
 </style>
 </head>
@@ -244,28 +268,108 @@
     <section class="gal-hero-wall know-hero" aria-labelledby="know-h1">
       <div class="gal-hero-grid" aria-hidden="true"></div>
       <div class="gal-shell">
-        <h1 class="know-title" id="know-h1">13 principes vérifiés.</h1>
-        <p class="know-sub">De la loi de Hick à la sémiotique : dépliez chaque fiche pour lire la source scientifique ou technique et ouvrir le vrai composant qui l'applique.</p>
+        <h1 class="know-title" id="know-h1">Le manuel <span class="title-mono">[vivant]</span> de la suite.</h1>
+        <p class="know-sub">Toutes les sciences cognitives, sémiotiques, graphiques et logicielles de nos 24 skills réunies en un seul guide clair, sans jargon et illustré par de vraies démos.</p>
 
-        <div class="know-toolbar">
-          <label for="know-q" class="visually-hidden">Filtrer les connaissances</label>
-          <input id="know-q" class="know-search" type="search" placeholder="Filtrer : Fitts, latence, sémiotique…" autocomplete="off">
-          <button type="button" class="know-chip" data-dom="all" aria-pressed="true">Tous</button>
-          <button type="button" class="know-chip" data-dom="Interface" aria-pressed="false">Interface</button>
-          <button type="button" class="know-chip" data-dom="Données" aria-pressed="false">Données</button>
-          <button type="button" class="know-chip" data-dom="Méthode" aria-pressed="false">Méthode</button>
-        </div>
+        <nav class="know-jump" aria-label="Accès direct aux chapitres">
+          <a href="#chap-cerveau">01 · Cerveau</a>
+          <a href="#chap-da">02 · Signes &amp; DA</a>
+          <a href="#chap-dataviz">03 · Chiffres</a>
+          <a href="#chap-robustesse">04 · Code &amp; WCAG</a>
+          <a href="#chap-preuves">05 · Preuves</a>
+        </nav>
       </div>
     </section>
 
-    <section class="know-stage-band" aria-label="Index des connaissances">
+    <section class="know-stage-band" aria-label="Guide complet vulgarisé">
       <div class="gal-shell">
         <div class="know-stage">
-          <div class="know-head-bar">
-            <h2>Fiches sourcées ([N1] à [N5])</h2>
-            <span class="know-count" id="know-count" aria-live="polite">13 fiches affichées</span>
+          <div class="manual-grid">
+            <aside class="manual-toc" aria-label="Sommaire du manuel">
+              <h2>Sommaire</h2>
+              <ol>
+                <li><a href="#chap-cerveau">01 · Comment le cerveau lit un écran</a></li>
+                <li><a href="#chap-da">02 · Signes, matière et anti-slop</a></li>
+                <li><a href="#chap-dataviz">03 · Rendre les chiffres lisibles</a></li>
+                <li><a href="#chap-robustesse">04 · Solidité, clavier et vie privée</a></li>
+                <li><a href="#chap-preuves">05 · Preuves N1–N6 et autonomie</a></li>
+              </ol>
+            </aside>
+
+            <div class="manual-body">
+              <article class="chap" id="chap-cerveau">
+                <span class="chap-kicker chap-tag">CHAPITRE 01 · SCIENCES COGNITIVES [N2]</span>
+                <h2>Comment le cerveau lit un écran sans fatiguer</h2>
+                <p>Un visiteur ne « lit » pas une interface ligne par ligne : il la balaye en moins d'une seconde à la recherche d'un repère pour agir. Plus on lui présente d'options simultanées, plus son temps de décision augmente (<strong>loi de Hick-Hyman</strong> <code>[N2]</code>) ; c'est pour cela qu'un groupe de 2 à 4 bascules visibles bat toujours une liste déroulante cachée.</p>
+                <p>À cette règle de choix s'ajoute la <strong>mémoire de travail</strong> (empan de Cowan autour de <code>4±1</code> blocs) et les <strong>lois de Gestalt</strong> : l'œil regroupe d'abord ce qui est proche avant d'avoir besoin d'une bordure. En gardant des colonnes de texte entre <code>55</code> et <code>75ch</code> (cible <code>66ch</code> <code>[LAY-02]</code>) et les boutons fréquents proches du pouce sur mobile (<code>>= 44 px</code>, <strong>loi de Fitts</strong>), on supprime la friction avant même d'ajouter le moindre effet visuel.</p>
+                <p>Enfin, <strong>Nielsen (1993)</strong> rappelle trois seuils de latence : sous <code>100 ms</code>, tout paraît instantané (ne surtout pas afficher de squelette clignotant pour <code>80 ms</code>) ; entre <code>100 ms</code> et <code>1 s</code>, l'utilisateur garde le fil ; au-delà d'<code>1 s</code>, un squelette fidèle à la mise en page devient utile, toujours accompagné de l'état vide et du bouton <em>Réessayer</em>.</p>
+
+                <div class="manual-embed">
+                  <div class="manual-embed-head">
+                    <h3>EXEMPLE LIVE · SEGMENTED-CONTROL (LOI DE HICK)</h3>
+                    <a class="manual-embed-link" href="composants.html">Voir dans le catalogue →</a>
+                  </div>
+                  <iframe class="manual-embed-frame" title="Démo contrôle segmenté" src="../../../website/composants/segmented-control/demo.html?theme=light&accent=%23C82323"></iframe>
+                </div>
+              </article>
+
+              <article class="chap" id="chap-da">
+                <span class="chap-kicker chap-tag">CHAPITRE 02 · SÉMIOTIQUE &amp; DIRECTION ARTISTIQUE [N3/N5]</span>
+                <h2>Sémiotique, matière maîtrisée et sortie du « slop IA »</h2>
+                <p>Une interface peut respecter tous les contrastes techniques et rester pourtant vide ou interchangeable. C'est ce que la suite combat sur deux fronts : d'un côté le <strong>slop généré par IA</strong> (squelette 2 colonnes + 3 cartes <code>S28</code>, halos violets <code>S4</code>, faux témoignages <code>S13</code>, cartes dans des cartes <code>S18</code>), de l'autre la <strong>platitude stérile</strong> (<code>S29</code> : boîtes blanches sans vie ni vraie typographie d'affichage).</p>
+                <ul class="chap-points">
+                  <li><strong>Un signe = un sens unique :</strong> en sémiotique, on distingue l'<em>icône</em> (ressemble), l'<em>indice</em> (prouve un état ou un âge) et le <em>symbole</em> (convention apprise). Une étiquette statique ne doit jamais imiter un bouton cliquable.</li>
+                  <li><strong>Matière vs gadget :</strong> préférer un grain discret, une lumière directionnelle unique, deux couches d'ombre calibrées pour ce qui flotte et une vraie paire typographique plutôt qu'un flou uniforme.</li>
+                  <li><strong>Trois tests sur captures réelles :</strong> le <em>Test du flou</em> (silhouette distincte), le <em>Test du vrai objet</em> (un vrai produit manipulable plutôt qu'une boîte de résumé) et le <em>Test de référence réelle</em> à <code>1440</code> et <code>375 px</code>.</li>
+                </ul>
+              </article>
+
+              <article class="chap" id="chap-dataviz">
+                <span class="chap-kicker chap-tag">CHAPITRE 03 · CHIFFRES &amp; VISUALISATION [N2/N4]</span>
+                <h2>Rendre les chiffres lisibles et honnêtes</h2>
+                <p>Les travaux de <strong>Cleveland &amp; McGill</strong> <code>[N2]</code> montrent que l'œil humain compare beaucoup plus vite des <strong>positions et longueurs sur une base commune à zéro</strong> que des angles ou des surfaces circulaires (camemberts à 7 parts).</p>
+                <p>Un bon tableau de bord répond toujours à une question en mots dès le titre (<em>« La trésorerie passe de 4 200 € à 3 370 € »</em>) : la <strong>cascade</strong> décompose chaque variation signée, la <strong>barre-objectif</strong> (<code>bullet-chart</code>) situe un score face à sa cible, le <strong>simulateur « Et si… »</strong> évite les formulaires figés et tous les nombres en colonne alignent leurs chiffres en <code>tabular-nums</code>.</p>
+
+                <div class="manual-embed">
+                  <div class="manual-embed-head">
+                    <h3>EXEMPLE LIVE · WATERFALL-CHART (VARIATIONS SIGNÉES)</h3>
+                    <a class="manual-embed-link" href="composants.html">Voir dans le catalogue →</a>
+                  </div>
+                  <iframe class="manual-embed-frame" title="Démo cascade waterfall" src="../../../website/composants/waterfall-chart/demo.html?theme=light&accent=%23C82323"></iframe>
+                </div>
+              </article>
+
+              <article class="chap" id="chap-robustesse">
+                <span class="chap-kicker chap-tag">CHAPITRE 04 · SOLIDITÉ, ACCESSIBILITÉ &amp; SÉCURITÉ [N1]</span>
+                <h2>Ce qui ne se négocie jamais sous le capot</h2>
+                <p>Aucun choix esthétique <code>[N5]</code> ne passe jamais devant une obligation légale ou normative <code>[N1]</code> : contrastes <code>WCAG 2.2 AA</code> (<code>>= 4,5:1</code> pour le texte, <code>>= 3:1</code> pour les composants), parcours complet au clavier avec <code>:focus-visible</code> net, redimensionnement sans défilement horizontal à <code>320 px</code> et respect strict de <code>@media (prefers-reduced-motion: reduce)</code>.</p>
+                <p>Côté code et données, la même discipline s'applique : pas de traceur ni de police externe silencieuse (zéro requête tiers), transactions <code>ACID</code>, validation serveur systématique contre les failles <strong>OWASP</strong>, données de test synthétiques plausibles et transparence totale sur la fraîcheur des données affichées au lieu de simuler du temps réel factice.</p>
+
+                <div class="manual-embed">
+                  <div class="manual-embed-head">
+                    <h3>EXEMPLE LIVE · DATA-FRESHNESS (HORODATAGE HONNÊTE)</h3>
+                    <a class="manual-embed-link" href="composants.html">Voir dans le catalogue →</a>
+                  </div>
+                  <iframe class="manual-embed-frame" title="Démo fraîcheur des données" src="../../../website/composants/data-freshness/demo.html?theme=light&accent=%23C82323"></iframe>
+                </div>
+              </article>
+
+              <article class="chap" id="chap-preuves">
+                <span class="chap-kicker chap-tag">CHAPITRE 05 · CONTEXTUALISATION &amp; HONNÊTETÉ DES PREUVES [N1–N6]</span>
+                <h2>Adapter la rigueur à la tâche et prouver chaque résultat</h2>
+                <p>Une IA utile ne charge pas 100 fiches pour corriger un bouton, et ne bricole pas un outil hospitalier ou industriel sans cadre. La suite fonctionne donc sur <strong>3 paliers autonomes</strong> : action directe (Palier 1), micro-cadrage sur 2–3 disciplines (Palier 2), ou référentiel contextualisé complet (Palier 3) croisant ergonomie, métier, sécurité et direction artistique.</p>
+                <p>Chaque règle porte son niveau de preuve — de <code>[N1]</code> (loi / WCAG) à <code>[N6]</code> (hypothèse à vérifier) — et chaque contrôle livré indique honnêtement son statut réel : <code>Exécuté</code> (commande ou capture vérifiée), <code>Lu dans le code</code>, ou <code>Non fait</code> (jamais masqué). Et pour éviter les actions destructives, privilégier le geste réversible (<strong>Annuler / Snackbar Undo</strong>) et la comparaison transparente des versions.</p>
+
+                <div class="manual-embed">
+                  <div class="manual-embed-head">
+                    <h3>EXEMPLE LIVE · VERSION-DIFF (TRAÇABILITÉ CLAIRE)</h3>
+                    <a class="manual-embed-link" href="composants.html">Voir dans le catalogue →</a>
+                  </div>
+                  <iframe class="manual-embed-frame" title="Démo comparateur de versions" src="../../../website/composants/version-diff/demo.html?theme=light&accent=%23C82323"></iframe>
+                </div>
+              </article>
+            </div>
           </div>
-          <div class="know-list" id="know-list"></div>
         </div>
       </div>
     </section>
@@ -282,69 +386,21 @@
     </div>
   </footer>
 
-<script src="../../../website/connaissances/fiches.js"></script>
 <script>
 (() => {
-  const data = window.CONNAISSANCES_FICHES || [];
-  const listEl = document.getElementById('know-list');
-  const countEl = document.getElementById('know-count');
-  const qEl = document.getElementById('know-q');
-  let activeDom = 'all';
-
-  function render() {
-    const q = qEl.value.trim().toLowerCase();
-    const filtered = data.filter((f) => {
-      const okDom = activeDom === 'all' || f.domaine === activeDom;
-      const okQ = !q || f.titre.toLowerCase().includes(q) || f.resume.toLowerCase().includes(q);
-      return okDom && okQ;
-    });
-    countEl.textContent = `${filtered.length} fiche(s) affichée(s) sur ${data.length}`;
-    listEl.innerHTML = filtered.map((f, idx) => `
-      <details class="know-item" ${idx === 0 ? 'open' : ''}>
-        <summary>
-          <span class="know-num">${f.num}</span>
-          <span>
-            <span class="know-item-title">${f.titre}</span>
-            <span class="know-item-resume">${f.resume}</span>
-          </span>
-          <span class="gal-badge-n">${f.niveau}</span>
-        </summary>
-        <div class="know-body">
-          ${(f.article || []).map((b) => `
-            <div class="know-article-block">
-              <h3>${b.h}</h3>
-              <p>${b.p}</p>
-            </div>
-          `).join('')}
-          <div class="know-article-block">
-            <h3>Source</h3>
-            <p>${f.source}</p>
-          </div>
-          <div class="know-links">
-            <a class="know-comp-link" href="composants.html">Composant associé : ${f.composant.nom} →</a>
-            <a class="know-skill-link" href="${f.skill.url}">${f.skill.label}</a>
-          </div>
-        </div>
-      </details>
-    `).join('');
-  }
-
-  document.querySelectorAll('[data-dom]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeDom = btn.dataset.dom;
-      document.querySelectorAll('[data-dom]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      render();
-    });
-  });
-  qEl.addEventListener('input', render);
-
+  const frames = document.querySelectorAll('.manual-embed-frame');
   document.getElementById('theme-toggle').addEventListener('click', (e) => {
     const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', cur);
     e.currentTarget.setAttribute('aria-pressed', cur === 'dark' ? 'true' : 'false');
+    frames.forEach((f) => {
+      try {
+        const u = new URL(f.src, location.href);
+        u.searchParams.set('theme', cur);
+        f.src = u.pathname + u.search;
+      } catch (_) {}
+    });
   });
-
-  render();
 })();
 </script>
 </body>
