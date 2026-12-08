@@ -99,7 +99,15 @@ Règles :
 2. **expressif** (titres animés, révélations et transitions soignées, style start-up),
 3. **spectaculaire** (une vraie mise en scène, façon keynote ou film d'ouverture) ? »
 
-## 7. Sources
+## 7. Poids physique, amorti et lisibilité sur fond animé
+
+Idées reformulées et créditées (*Dinggao*, `@VaneAILab` & *Liquid Glass*, `https://liquidglass.onemorethink.dev/docs`) :
+
+- **Amorti et poids physique** : un élément qui suit le pointeur (magnétique, jauge, curseur) utilise un amorti exponentiel (*damping*) ou une courbe à ressort légère plutôt qu'une transition linéaire ou sèche, sans sauter sur un geste rapide ; au relâchement, retour fluide vers l'état de repos (désactivé sous `prefers-reduced-motion`).
+- **Référence physique avant le vecteur** : partir d'un objet matériel réel (pied à coulisse, cadran, fader, verre réel avec réfraction sur les bords) traduit sobrement en vectoriel plat ou verre optiquement maîtrisé plutôt qu'en flou plastique.
+- **Lisibilité protégée sur fond mouvant** : tout texte posé sur une surface animée ou réfractive conserve un voile ou halo sombre discret garantissant un contraste >= 4,5:1 [N1].
+
+## 8. Sources
 
 - Chang, B.-W. & Ungar, D. (1993). Animation: From cartoons to the user interface. *Proc. UIST '93*, 45–55.
 - Chevalier, F., Dragicevic, P. & Franconeri, S. (2014). The not-so-staggering effect of staggered animated transitions on visual tracking. *IEEE TVCG*, 20(12), 2241–2250.

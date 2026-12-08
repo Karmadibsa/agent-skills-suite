@@ -192,4 +192,20 @@ window.CONNAISSANCES_FICHES = [
     skill: { label: 'ux-ui-design · registre 00B', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/00B-registre-central-regles.md' },
     composant: { slug: 'snackbar-undo', nom: 'Message éphémère avec annulation', legende: 'Confirmation courte avec action Annuler sans interrompre le flux.' },
   },
+  {
+    id: 'semiotique-affordances',
+    num: '13',
+    domaine: 'Interface',
+    titre: 'Sémiotique & affordances : un signe = un sens unique',
+    resume: 'Icône, indice, symbole : ce qui est cliquable doit le montrer sans survol, et une étiquette ne doit jamais mimer un bouton.',
+    niveau: '[N2]',
+    article: [
+      { h: 'Le principe', p: 'En sémiotique (Peirce), un signe agit par ressemblance directe (icône : loupe, corbeille), par lien d\'état réel (indice : barre de disponibilité, progression) ou par convention apprise (symbole : croix fermer, roue crantée). Les affordances perçues (Don Norman) exigent qu\'un élément cliquable le montre immédiatement sans survol.' },
+      { h: 'Ce que ça change concrètement', p: 'Chaque produit fixe une grammaire unique (une forme de bouton, un jeu SVG homogène, des états triple-codés couleur + motif/icône + texte) au lieu de mélanger badges informatifs et actions cliquables.' },
+      { h: 'La limite à garder en tête', p: 'Ne jamais détourner un signe universel (croix rouge pour ajouter, coche verte pour supprimer) ni styler une puce statique comme un bouton.' },
+    ],
+    source: 'Peirce (sémiotique : icône, indice, symbole), Don Norman (The Design of Everyday Things, affordances) & NN/g (Icon Usability).',
+    skill: { label: 'ux-ui-design · fiche 21', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/21-semiotique-et-affordances.md' },
+    composant: { slug: 'status-history', nom: 'Historique d\'état en barrettes', legende: 'Indices d\'état horodatés, triple codage accessible et détail au focus sans reposer sur la couleur seule.' },
+  },
 ];

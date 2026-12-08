@@ -79,9 +79,9 @@ Résultat du détecteur sur ces gabarits (Exécuté, décembre 2026) : 0 signal 
 - Cibles d'au moins 40–44 px, focus visible 2 px, lien d'évitement, régions nommées.
 - `font-variant-numeric: tabular-nums` seulement dans les colonnes de chiffres et les heures alignées, pas dans le texte courant.
 - Pas d'animation d'entrée ; retour d'appui `scale(0.97)` désactivé en mouvement réduit.
-- Jamais de carte imbriquée dans une carte (`S18`) : 1 seul niveau bordé au maximum, filets `1 px` et espace à l'intérieur.
-- Sur un écran mobile d'action (minuteur, lecteur, séance en cours), faire tenir la vue vitale et ses contrôles bas dans `100dvh` sans défilement imposé.
-- Utiliser des icônes SVG inline + `aria-label` pour les commandes utilitaires d'en-tête et de transport (`S27`).
+- Jamais de carte imbriquée dans une carte (`S18`) ni de double menu en deux colonnes : 1 seul niveau bordé au maximum, 1 à 2 zones lisibles par défaut en mode `opérer` (3 colonnes réservées aux outils experts liste+détail+inspecteur >= 1440 px).
+- Sur un écran mobile d'action (minuteur, lecteur, séance en cours) comme sur une vue de suivi personnel, faire tenir l'information vitale et l'action n° 1 au-dessus de la ligne de flottaison (`100dvh` sur mobile) sans scroll imposé.
+- Utiliser des icônes SVG inline + `aria-label` pour les commandes utilitaires d'en-tête et de transport (`Passer`, `Suivant`, `Pause`, `Lecture`, `Son`, `Fermer`, `S27`).
 - Verrouiller `min-width: 0` sur les enfants flex/grid et `overflow-x: clip` sur `body` pour garantir `0 px` de débordement à `375 px`.
 
 ## Sources et crédits

@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti-slop IA (catalogue vérifiable, usage de toute la largeur de l'écran, détecteur automatique, gabarits prêts à l'emploi), IA et i18n. À activer dès qu'une tâche crée, refond ou audite un écran ou un composant. Oriente vers ux-forms-navigation, ux-dataviz-admin, ux-art-direction ou ux-feedback-module pour les sujets spécialisés. À activer aussi pour toute demande courte de création d'interface, comme « crée la page d'accueil », « fais le formulaire d'inscription », « fais-moi une landing page » ou « refais cet écran », avant d'écrire le moindre HTML ou CSS.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "3.6.0"
+  version: "3.7.0"
   standard: "agentskills.io"
 ---
 
@@ -185,9 +185,9 @@ Sélectionner les composants et motifs d'interaction adaptés aux données réel
 **Plancher anti-slop non négociable avant le code :**
 
 - **Palette hors cliché (`S25`)** : rejeter la couleur attendue par défaut du secteur (vert pastel santé, bleu SaaS générique, fond blanc fade) ; engager une vraie matière de fond (clair chaud ou sombre non pur noir), des neutres teintés et un accent franc.
-- **Zéro carte dans une carte (`S18`)** : au plus **1 niveau de conteneur bordé** ; interdiction absolue d'imbriquer une carte dans une carte. Séparer l'intérieur par l'espace, des filets `1 px` et la typographie.
-- **Mobile d'action dans `100dvh`** : sur une vue active mobile (chronomètre, lecteur, suivi temps réel), l'en-tête compact, l'indicateur principal et les commandes du bas tiennent ensemble dans `100dvh` sans scroll obligatoire à `375×812 px`.
-- **Icônes SVG sur contrôles utilitaires (`S27`)** : pour les bascules d'en-tête (son, thème, réglages, fermer) et les commandes de transport (pause, lecture, suivant), utiliser une icône SVG inline propre (`stroke="currentColor"`, `aria-label` explicite + `aria-pressed` si bascule) plutôt qu'une pilule textuelle longue.
+- **Zéro carte dans une carte (`S18`)** : au plus **1 niveau de conteneur bordé**, zéro double menu latéral, 1 à 2 zones lisibles par défaut (3 colonnes seulement >= 1440 px sur outil expert). Séparer par l'espace, des filets `1 px`, le rythme et la typographie.
+- **Essentiel visible sans scroll (`100dvh`)** : sur une vue d'action mobile ou un écran de suivi personnel, faire tenir l'info vitale, l'état clé et les contrôles principaux au-dessus de la ligne de flottaison (`100dvh` sur mobile à `375×812 px`).
+- **Icônes SVG sur contrôles utilitaires et transport (`S27`)** : bascules d'en-tête et commandes (`Passer`, `Suivant`, `Pause`, `Lecture`, `Son`, `Fermer`) en icône SVG inline (`stroke="currentColor"`, `aria-label` explicite + `aria-pressed` si bascule) plutôt qu'en pilule textuelle longue.
 - **Zéro débordement à `375 px`** : `box-sizing: border-box`, `overflow-x: clip` sur `body`, `min-width: 0` sur les enfants flex/grid, aucune largeur fixe dépassant `100%`.
 - **Divulgation progressive par défaut (`[COG-02]`)** : n'exposer au 1er niveau que l'essentiel pour agir (<= 5 choix/blocs majeurs visibles) ; ranger options secondaires, filtres avancés et explications longues dans `<details>`, panneau ou tiroir à la demande.
 - **Sémiotique et affordances (`fiche 21`)** : un signe = un sens unique ; ce qui est cliquable le montre sans survol, et une étiquette informative ne mime jamais un bouton.

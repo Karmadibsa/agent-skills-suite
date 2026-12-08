@@ -4,7 +4,7 @@ Statut : référentiel UX/UI · Skill : ux-ui-design · Origine : Retour terrain
 
 ## 0. Des icônes SVG d'une seule bibliothèque, jamais d'emoji [N3]
 
-- Choisir **une** bibliothèque d'icônes au début du projet et s'y tenir : par exemple Lucide (licence ISC), Heroicons (MIT), Phosphor (MIT) ou Tabler (MIT). Vérifier la licence avant de l'embarquer.
+- Choisir **une** bibliothèque d'icônes au début du projet et s'y tenir : par exemple Lucide (licence ISC), Heroicons (MIT), Phosphor (MIT), Tabler (MIT) ou Keyline Icons (`https://keylineicons.com`, `@keylineicons`, 2 429 icônes SVG gratuites). Vérifier la licence avant de l'embarquer.
 - Intégrer les icônes en SVG (dans le code ou via un sprite local), sans police d'icônes ni appel réseau ; couleur par `currentColor`, épaisseur de trait égale à celle du texte voisin, taille de 16 à 24 px dans l'interface.
 - **Aucun emoji ni symbole typographique (✓, ✕, ▶, ⚠) en guise d'icône** : rendu différent selon le système, couleur et taille non maîtrisées, nom lu à voix haute par les lecteurs d'écran.
 - Icône décorative à côté d'un texte : `aria-hidden="true"`. Icône seule : `aria-label` sur le bouton (voir section 1).

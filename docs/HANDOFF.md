@@ -9,7 +9,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 - **24 skills**, **102 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **172 636 mots** (bloc commun compté une fois).
 - **Installation locale** : penser à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts (`brand-ui-redesign`, `design-excellence-review` et nouvelles fiches).
 - **Site** : `website/` (statique), direction éditoriale claire + thème sombre, domaine `agent-skills-suite.am-creative.fr` sur Netlify.
-  - **Connaissances** : `website/connaissances/` (index éditorial en lignes dépliables relié aux 12 vrais composants démonstrateurs, `#123`), relié au menu et au sitemap.
+  - **Connaissances** : `website/connaissances/` (index éditorial en lignes dépliables de 13 fiches reliées aux vrais composants démonstrateurs, dont sémiotique `#92` et `#123`), relié au menu et au sitemap.
   - **Bibliothèque de composants** : `website/composants/` (page « Composants », encore `noindex` en attente de `#7`), 73 composants dont **46 prêts** branchés sur `tokens.css` (`#1`), panneau natif `<dialog>` avec transition d'élément partagé, 0 constat `code_check.mjs` (`#2`), bascule thème et sélecteur `--ui-accent` (`#6`).
   - **Module « Bug ou idée ? »** : `website/feedback/`, actif en local ou avec `?retours=1`.
 - **GitHub Issues** : 177 issues classées le 7 déc. 2026 sous 4 jalons (`M1`..`M4`) et labels `P0-maintenant` / `P1-prochain` / `P2-backlog` + domaines ; `#3` fermée comme livrée.

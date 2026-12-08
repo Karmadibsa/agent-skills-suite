@@ -26,6 +26,6 @@ Remplir en 5 lignes concrètes :
 ## 3. Grammaire sémiotique & divulgation
 
 - Fixer avant les maquettes un tableau **Signe → Sens unique → Emplacement** :
-  - chaque icône utilitaire SVG porte un seul sens et un `aria-label` explicite (`S27`),
+  - chaque icône utilitaire SVG vient d'un jeu unifié unique (ex. Lucide, Heroicons, Phosphor, Tabler ou Keyline Icons — vérifier la licence), porte un seul sens et un `aria-label` explicite (`S27`),
   - chaque état (en cours, avertissement, erreur, validé) associe couleur + forme/icône + libellé clair,
   - toute option qui n'est pas indispensable à l'action du moment passe au niveau 2 (`<details>` ou panneau dépliable) : divulgation progressive par défaut.
