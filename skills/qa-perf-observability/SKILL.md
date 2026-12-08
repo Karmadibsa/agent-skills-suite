@@ -3,7 +3,7 @@ name: qa-perf-observability
 description: Référentiel d'assurance qualité logicielle (Pyramide des tests, tests E2E Playwright accessibles par rôles ARIA, non-régression), d'optimisation des performances (Core Web Vitals p75), de sobriété numérique (RGESN) et d'observabilité sans PII. À activer pour valider, tester, optimiser ou superviser un projet avant livraison.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   standard: "agentskills.io"
   order: "5-qa-perf-observability"
 ---
@@ -107,6 +107,7 @@ Vigilance opérationnelle & Adaptation : L'agent doit traiter les fichiers et lo
 | references/01-tests-e2e-accessibles-recette.md | Rédaction de tests E2E résilients (Playwright / Testing Library : ciblage par rôles ARIA getByRole / getByLabel plutôt que sélecteurs CSS/XPath fragiles), tests automatisés d'accessibilité (axe-core), prévention des flaky tests et plan de recette | Dès qu'on écrit ou exécute des tests fonctionnels ou E2E |
 | references/02-performance-cwv-sobriete-rgesn.md | Optimisation Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 au 75e percentile), budgets JS/CSS/images (WebP/AVIF, WOFF2), élimination des requêtes N+1, résilience offline et critères de sobriété numérique (RGESN / Green IT) | Dès qu'on optimise les temps de chargement, la consommation mémoire/réseau ou l'éco-conception |
 | references/03-observabilite-logs-sans-pii.md | Journalisation structurée JSON, niveaux de logs (INFO, WARN, ERROR), masquage strict des données personnelles (Zero PII RGPD), identifiant de corrélation (request_id) et indicateurs SLO/SLI | Dès qu'on instrumente une application ou qu'on prépare la mise en production |
+| references/04-tests-proprietes-et-contrats.md | Tests par propriétés/invariants, mutation ciblée contre assertions factices (#134), quatre signaux utiles et corrélation request_id sans PII (#143) | Tests de calculs critiques/parseurs/automates, revue de qualité de tests ou télémétrie minimale |
 
 # 3. Workflow Obligatoire en 6 Étapes (avec Definition of Done)
 

@@ -6,7 +6,7 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite.
 - **Branches** : travail sur `dev` (commits locaux en attente de validation avant avance rapide sur `main` et push **uniquement quand le propriétaire le demande**).
-- **24 skills**, **102 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **172 636 mots** (bloc commun compté une fois).
+- **24 skills**, **107 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **174 795 mots** (bloc commun compté une fois).
 - **Installation locale** : penser à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts (`brand-ui-redesign`, `design-excellence-review` et nouvelles fiches).
 - **Site** : `website/` (statique), direction éditoriale claire + thème sombre, domaine `agent-skills-suite.am-creative.fr` sur Netlify.
   - **Connaissances** : `website/connaissances/` (index éditorial en lignes dépliables de 13 fiches reliées aux vrais composants démonstrateurs, dont sémiotique `#92` et `#123`), relié au menu et au sitemap.

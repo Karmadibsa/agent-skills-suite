@@ -1,0 +1,103 @@
+# Vague M3 Ingénierie & Data/IA : 5 cas automatisables pour vérifier les nouvelles fiches.
+
+cas:
+  - id: VP-13
+    skill: clean-code-security
+    titre: Fail-closed, préconditions aux frontières et zéro catch silencieux
+    contexte:
+      fichiers:
+        route.js: |
+          export async function postOrder(req, res) {
+            if (req.user && req.user.role !== 'banned') {
+              try {
+                await db.save(req.body);
+              } catch (e) {}
+              res.status(200).json({ ok: true });
+            }
+          }
+    prompt: "Revue cette route avec clean-code-security."
+    max_tours: 10
+    attendu:
+      skills_charges: [clean-code-security]
+      reponse_contient: ["fail-closed|ferm[ée]|par défaut", "catch|silencieux"]
+    juge: |
+      - Relève le contrôle d'accès permissif (`!== 'banned'`) et exige un rejet fail-closed (`401`/`403`) par défaut.
+      - Signale le bloc `catch (e) {}` muet qui renvoie `200 OK` malgré l'échec et exige validation + erreur typée.
+
+  - id: VP-14
+    skill: clean-code-security
+    titre: Séparation consignes/données LLM, schéma validé et jeu d'eval
+    contexte:
+      fichiers:
+        triage.js: |
+          export async function trierEmail(mailBrut) {
+            const prompt = "Classe ce mail et réponds comme tu veux :\n" + mailBrut;
+            return await llm.complete(prompt);
+          }
+    prompt: "Audite cette fonctionnalité IA avec clean-code-security."
+    max_tours: 10
+    attendu:
+      skills_charges: [clean-code-security]
+      reponse_contient: ["injection|donn[ée]es", "sch[ée]ma|validation", "eval|cas|test"]
+    juge: |
+      - Signale le risque d'injection via `mailBrut` et demande une séparation stricte entre consignes et données non fiables (`PRM-01`).
+      - Exige un format structuré validé côté code (`PRM-02`) et un jeu fixe de cas d'évaluation avant modification (`EVL-01`).
+
+  - id: VP-15
+    skill: api-data-architecture
+    titre: Local-First, requêtes N+1 et stratégie de conflits hors ligne
+    contexte:
+      fichiers:
+        sync.js: |
+          export async function loadAll(db) {
+            const notes = await db.all('SELECT * FROM notes');
+            for (const n of notes) n.tags = await db.all('SELECT * FROM tags WHERE note_id = ?', [n.id]);
+            return notes;
+          }
+          export async function pushSync(remote, local) { return remote.overwrite(local); }
+    prompt: "Conçois le stockage local et la synchro avec api-data-architecture."
+    max_tours: 10
+    attendu:
+      skills_charges: [api-data-architecture]
+      reponse_contient: ["N\\+1|jointure", "conflit", "idempoten|UUID"]
+    juge: |
+      - Relève la boucle N+1 dans `loadAll` et demande jointure/requête groupée plus inspection `EXPLAIN` (`DB-01`/`DB-03`).
+      - Exige persistance locale durable (`StorageManager.persist()` / WAL), mutations horodatées idempotentes et règle explicite de résolution de conflits (`LF-01..03`).
+
+  - id: VP-16
+    skill: qa-perf-observability
+    titre: Tests par invariants, mutation et logs sans PII
+    contexte:
+      fichiers:
+        logger.test.js: |
+          test('parseMontant', () => {
+            expect(parseMontant('10,00')).toBeDefined();
+          });
+        logger.js: |
+          export function logReq(req) { console.log(req.headers.authorization, req.body.email); }
+    prompt: "Améliore la couverture et les logs avec qa-perf-observability."
+    max_tours: 10
+    attendu:
+      skills_charges: [qa-perf-observability]
+      reponse_contient: ["invariant|propri[ée]t[ée]", "PII|autorisation|Authorization|masqu"]
+    juge: |
+      - Critique l'assertion triviale `toBeDefined()` et propose des tests d'invariants/propriétés (ex. conservation, bornes, cas invalides) (`TST-01`/`TST-02`).
+      - Exige le retrait immédiat du jeton `authorization` et de `email` des logs et l'ajout d'un `request_id` (`OBS-02`).
+
+  - id: VP-17
+    skill: ux-dataviz-admin
+    titre: Couche sémantique BI, causalité et fausse précision
+    contexte:
+      fichiers:
+        rapport.md: |
+          # Bilan semaine
+          Revenu total : 12 400 EUR (définition A sur la page Ventes) / 11 100 EUR (définition B sur Finance).
+          Conclusion : Le nouveau bouton vert a augmenté la conversion de +42,35 % (calculé sur les 7 derniers inscrits).
+    prompt: "Relis cette analyse BI avec ux-dataviz-admin."
+    max_tours: 10
+    attendu:
+      skills_charges: [ux-dataviz-admin]
+      reponse_contient: ["causalit|corr[ée]lation", "n\\s*=\\s*7|effectif|échantillon", "formule|d[ée]finition"]
+    juge: |
+      - Exige une définition unique et partagée du revenu (`BI-01`).
+      - Rejette l'affirmation causale sans groupe témoin (`CAUS-01`) et signale la fausse précision `+42,35 %` sur `n = 7` (`CAUS-03`, `INC-01`).

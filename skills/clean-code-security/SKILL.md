@@ -3,7 +3,7 @@ name: clean-code-security
 description: Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racine). À activer dès qu'on écrit, refactorise ou sécurise du code source.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   standard: "agentskills.io"
   order: "4-code-security"
 ---
@@ -117,6 +117,8 @@ Les fichiers de référence du dossier references/ doivent être consultés selo
 | references/04-solid-mesure.md | Les cinq principes SOLID (responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances) expliqués avec exemples avant/après, quand ils deviennent de la sur-ingénierie, proportionnalité selon la rigueur du profil, checklist de revue | Conception ou revue d'un module métier, d'une interface ou d'une hiérarchie de classes ; avant d'ajouter une abstraction |
 | references/05-agent-ia-en-production.md | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes du public marqués non fiables, validation humaine des actions irréversibles, budget/bornes d'autonomie (#146) | Dès qu'un assistant IA reçoit un accès à une application en production ou pilote un workflow |
 | references/06-etats-metier-et-precision-numerique.md | Machines à états finis, transitions interdites, idempotence (#150) ; précision numérique, monnaie sans float binaire, arrondis, unités et fuseaux horaires (#152) | Statuts métier critiques, paiements, facturation, mesures physiques, dates/fuseaux |
+| references/07-securite-design-et-contrats.md | Modèle de menaces léger, fail-closed, chaîne de dépendances (#135), préconditions aux frontières, erreurs typées sans catch silencieux (#142) | Conception d'une fonction critique, gestion d'accès, dépendance ou contrat d'erreur |
+| references/08-ingenierie-ia-prompts-et-evals.md | Séparation consignes/données, sorties structurées validées, jeu d'eval fixe avant retouche et validité des mesures (#174, #175, #177) | Fonctionnalité LLM/agent, prompt applicatif, évaluation ou benchmark de modèle |
 
 # 3. Workflow Obligatoire en 6 Étapes (Definition of Done)
 

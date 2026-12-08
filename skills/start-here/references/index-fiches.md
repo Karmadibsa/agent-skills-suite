@@ -28,6 +28,7 @@ Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQ
 | `api-data-architecture/references/02-contrats-api-erreurs-pagination.md` | Conception d'API REST/JSON claire · En-têtes d'idempotence (Idempotency-Key) · Pagination par curseur ou pages bornées · Codes HTTP sémantiques et format d'erreur RFC 9457 | Dès qu'on conçoit ou documente des endpoints ou échanges front/back |
 | `api-data-architecture/references/03-privacy-chiffrement-sauvegardes-rgpd.md` | Privacy by Design (RGPD Art. 5 & 25) & minimisation · Chiffrement au repos et en transit · Anonymisation / Soft-Delete et conservation légale · Sauvegardes, restauration et export… | Dès que l'application stocke des données utilisateurs ou sensibles |
 | `api-data-architecture/references/04-transactions-acid.md` | Garanties ACID, délimitation d'une transaction autour d'une opération métier, effets externes après validation (outbox), niveaux d'isolation PostgreSQL et SQLite, verrouillage opt… | Toute écriture multi-tables, paiement, stock, réservation, accès concurrents ou import |
+| `api-data-architecture/references/05-local-first-et-plans-bdd.md` | Plans d'exécution EXPLAIN, index composites ordonnés, zéro N+1 (#138), stockage Local-First durable, file hors ligne idempotente et résolution de conflits (#140) | Requête SQL critique, optimisation d'index, application hors ligne ou Local-First |
 
 ## brand-ui-redesign
 
@@ -48,6 +49,8 @@ Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation
 | `clean-code-security/references/04-solid-mesure.md` | Les cinq principes SOLID (responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances) expliqués avec exemples avant/après,… | Conception ou revue d'un module métier, d'une interface ou d'une hiérarchie de classes ; avant d'ajouter une abstraction |
 | `clean-code-security/references/05-agent-ia-en-production.md` | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes du public marqués non fiables, validation humaine des actions irrévers… | Dès qu'un assistant IA reçoit un accès à une application en production ou pilote un workflow |
 | `clean-code-security/references/06-etats-metier-et-precision-numerique.md` | Machines à états finis, transitions interdites, idempotence (#150) ; précision numérique, monnaie sans float binaire, arrondis, unités et fuseaux horaires (#152) | Statuts métier critiques, paiements, facturation, mesures physiques, dates/fuseaux |
+| `clean-code-security/references/07-securite-design-et-contrats.md` | Modèle de menaces léger, fail-closed, chaîne de dépendances (#135), préconditions aux frontières, erreurs typées sans catch silencieux (#142) | Conception d'une fonction critique, gestion d'accès, dépendance ou contrat d'erreur |
+| `clean-code-security/references/08-ingenierie-ia-prompts-et-evals.md` | Séparation consignes/données, sorties structurées validées, jeu d'eval fixe avant retouche et validité des mesures (#174, #175, #177) | Fonctionnalité LLM/agent, prompt applicatif, évaluation ou benchmark de modèle |
 
 ## decision-reporting
 
@@ -153,6 +156,7 @@ Référentiel d'assurance qualité logicielle (Pyramide des tests, tests E2E Pla
 | `qa-perf-observability/references/01-tests-e2e-accessibles-recette.md` | Rédaction de tests E2E résilients (Playwright / Testing Library : ciblage par rôles ARIA getByRole / getByLabel plutôt que sélecteurs CSS/XPath fragiles), tests automatisés d'acce… | Dès qu'on écrit ou exécute des tests fonctionnels ou E2E |
 | `qa-perf-observability/references/02-performance-cwv-sobriete-rgesn.md` | Optimisation Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 au 75e percentile), budgets JS/CSS/images (WebP/AVIF, WOFF2), élimination des requêtes N+1, résilience offline… | Dès qu'on optimise les temps de chargement, la consommation mémoire/réseau ou l'éco-conception |
 | `qa-perf-observability/references/03-observabilite-logs-sans-pii.md` | Journalisation structurée JSON, niveaux de logs (INFO, WARN, ERROR), masquage strict des données personnelles (Zero PII RGPD), identifiant de corrélation (request_id) et indicateu… | Dès qu'on instrumente une application ou qu'on prépare la mise en production |
+| `qa-perf-observability/references/04-tests-proprietes-et-contrats.md` | Tests par propriétés/invariants, mutation ciblée contre assertions factices (#134), quatre signaux utiles et corrélation request_id sans PII (#143) | Tests de calculs critiques/parseurs/automates, revue de qualité de tests ou télémétrie minimale |
 
 ## release-deployment
 
@@ -201,6 +205,7 @@ Règles pour les graphiques, dashboards et interfaces d'administration — choix
 | `ux-dataviz-admin/references/10-graphiques-decisionnels.md` | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de sensibilité avec point de bascule calculé, série datée avec rupture d'a… | Graphique qui aide à décider (coût, options, incertitude, seuil), dans un tableau de bord ou une présentation |
 | `ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md` | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..03]), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
 | `ux-dataviz-admin/references/12-guide-question-graphique.md` | Arbre question métier → graphique → composant (`kpi-tile`, `bullet-chart`, `bar-chart`, `line-chart`, `sankey-diagram`, `progress-rings`, `status-history`, `what-if-slider`, `data… | Choix de visualisation pour un tableau de bord ou une donnée métier |
+| `ux-dataviz-admin/references/13-causalite-incertitude-et-bi.md` | Couche sémantique unique, grain explicite (#158), causalité vs corrélation et biais de sélection (#164), communication de l'incertitude et effectif n (#168) | Définition de métriques BI, analyse comparative ou narration d'un tableau de bord décisionnel |
 
 ## ux-feedback-module
 

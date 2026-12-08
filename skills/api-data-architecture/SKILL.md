@@ -3,7 +3,7 @@ name: api-data-architecture
 description: Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQLite/PostgreSQL), migrations sans perte, transactions ACID et accès concurrents, contrats d'API REST/JSON (OpenAPI 3.1, RFC 9457) et conformité RGPD Privacy-by-Design. À activer dès qu'on conçoit ou modifie un schéma de base de données, une migration, un stockage local ou une API. Par exemple « ajoute une colonne et la migration », « crée la table », « ajoute un endpoint », même sans détail.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   standard: "agentskills.io"
   order: "3-data-api"
 ---
@@ -110,6 +110,7 @@ Pour appliquer correctement ce skill, réfère-toi systématiquement aux guides 
 | references/02-contrats-api-erreurs-pagination.md | • Conception d'API REST/JSON claire• En-têtes d'idempotence (Idempotency-Key)• Pagination par curseur ou pages bornées• Codes HTTP sémantiques et format d'erreur RFC 9457 | Dès qu'on conçoit ou documente des endpoints ou échanges front/back |
 | references/03-privacy-chiffrement-sauvegardes-rgpd.md | • Privacy by Design (RGPD Art. 5 & 25) & minimisation• Chiffrement au repos et en transit• Anonymisation / Soft-Delete et conservation légale• Sauvegardes, restauration et export/import (JSON, CSV) | Dès que l'application stocke des données utilisateurs ou sensibles |
 | references/04-transactions-acid.md | Garanties ACID, délimitation d'une transaction autour d'une opération métier, effets externes après validation (outbox), niveaux d'isolation PostgreSQL et SQLite, verrouillage optimiste ou pessimiste, idempotence des requêtes rejouées, contraintes garanties par la base, checklist | Toute écriture multi-tables, paiement, stock, réservation, accès concurrents ou import |
+| references/05-local-first-et-plans-bdd.md | Plans d'exécution EXPLAIN, index composites ordonnés, zéro N+1 (#138), stockage Local-First durable, file hors ligne idempotente et résolution de conflits (#140) | Requête SQL critique, optimisation d'index, application hors ligne ou Local-First |
 
 # 3. Workflow Obligatoire en 6 Étapes
 

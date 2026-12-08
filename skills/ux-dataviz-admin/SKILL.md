@@ -3,7 +3,7 @@ name: ux-dataviz-admin
 description: Règles pour les graphiques, dashboards et interfaces d'administration — choix du graphique selon l'intention analytique (tendance, comparaison, répartition, distribution), différence entre dashboard opérationnel et analytique, tableaux denses, maîtrise du défilement, performance perçue et Core Web Vitals côté interface. À activer pour concevoir ou auditer un graphique, un tableau de bord, un back-office ou un écran lent. Complète ux-ui-design. À activer aussi pour une demande courte comme « fais-moi un dashboard », « ajoute un graphique » ou « quel graphique pour ces données », avant de poser des questions.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   standard: "agentskills.io"
   order: "2-ux-dataviz-admin"
 ---
@@ -91,6 +91,7 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 | references/10-graphiques-decisionnels.md | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de sensibilité avec point de bascule calculé, série datée avec rupture d'axe | Graphique qui aide à décider (coût, options, incertitude, seuil), dans un tableau de bord ou une présentation |
 | references/11-mesures-kpi-et-qualite-donnees.md | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..03]), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
 | references/12-guide-question-graphique.md | Arbre question métier → graphique → composant (`kpi-tile`, `bullet-chart`, `bar-chart`, `line-chart`, `sankey-diagram`, `progress-rings`, `status-history`, `what-if-slider`, `data-freshness`), règles de lecture et pièges IA | Choix de visualisation pour un tableau de bord ou une donnée métier |
+| references/13-causalite-incertitude-et-bi.md | Couche sémantique unique, grain explicite (#158), causalité vs corrélation et biais de sélection (#164), communication de l'incertitude et effectif n (#168) | Définition de métriques BI, analyse comparative ou narration d'un tableau de bord décisionnel |
 
 # 3. Workflow
 
