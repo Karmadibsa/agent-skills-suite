@@ -1,8 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Agent Skills Suite">
   <style>
-    .b { stroke: #14171C; }
-    @media (prefers-color-scheme: dark) { .b { stroke: #EEF0F3; } }
+    .c { stroke: #11161A; }
+    .a { stroke: #C82323; }
+    .d { fill: #C82323; }
+    @media (prefers-color-scheme: dark) {
+      .c { stroke: #F7F5F0; }
+      .a { stroke: #EAB86B; }
+      .d { fill: #EAB86B; }
+    }
   </style>
-  <path class="b" d="M8.5 3.75H4.75v16.5H8.5M15.5 3.75h3.75v16.5H15.5" fill="none" stroke-width="2.75" stroke-linecap="square"/>
-  <rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="#F07A2E"/>
+  <path class="c" d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke-width="3" stroke-linecap="square"/>
+  <line class="a" x1="10" y1="22" x2="22" y2="10" stroke-width="3.2" stroke-linecap="square"/>
+  <circle class="d" cx="22" cy="10" r="2.6"/>
 </svg>

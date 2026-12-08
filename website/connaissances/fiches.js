@@ -1,120 +1,250 @@
-/* Douze principes vérifiés, reliés chacun à un vrai composant de website/composants/. */
+/* Treize principes vérifiés avec sources cliquables et fiches de détail. */
 window.CONNAISSANCES_FICHES = [
   {
     id: 'charge-cognitive-hick',
     num: '01',
+    chapitre: 'I. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Limiter les choix simultanés (loi de Hick)',
     resume: 'Entre 2 et 4 options exclusives côte à côte se décident sans hésitation ; 9 réglages en vrac paralysent.',
     niveau: '[N2]',
     article: [
-      { h: 'Le principe', p: 'Le temps de décision augmente avec le nombre et la complexité des choix présentés au même niveau. Quand plusieurs vues ou modes s\'équivalent sur un même écran, exposer seulement 2 à 4 bascules nettes accélère le repérage sans menu caché.' },
+      { h: 'Le principe', p: 'Le temps de décision augmente de façon logarithmique avec le nombre et la complexité des choix présentés au même niveau. Quand plusieurs vues ou modes s\'équivalent sur un même écran, exposer 2 à 4 bascules nettes accélère le repérage sans menu caché.' },
       { h: 'Ce que ça change concrètement', p: 'Sur une barre d\'outil ou un filtre temporel, un contrôle segmenté clair (Jour / Semaine / Mois) supprime les menus déroulants inutiles tout en gardant les options lisibles d\'un seul regard.' },
-      { h: 'La limite à garder en tête', p: 'Si la liste dépasse 4 options ou représente des destinations entières d\'application, basculer sur un menu ou des onglets distincts pour éviter le débordement sur téléphone.' },
+      { h: 'La limite à garder en tête', p: 'Si la liste dépasse 4 options ou représente des destinations entières d\'application, basculer sur un menu ou une liste filtrable pour éviter le débordement sur téléphone.' }
     ],
     source: 'Hick (1952) & Hyman (1953), temps de réaction face aux alternatives équiprobables.',
+    sources: [
+      {
+        label: 'Hick (1952) · Quarterly Journal of Experimental Psychology',
+        niveau: '[N2]',
+        url: 'https://doi.org/10.1080/17470215208416600',
+        ceQuelleDit: 'W. E. Hick mesure que le temps de réaction augmente proportionnellement au logarithme binaire du nombre d’alternatives probables (T = a + b · log₂(n + 1)), et Hyman (1953) l’étend aux probabilités inégales.',
+        application: 'Plafonner les bascules visibles d’un groupe (2 à 4 options dans un contrôle segmenté) et regrouper les cas rares au second niveau.'
+      }
+    ],
     skill: { label: 'ux-forms-navigation · fiche 12', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/references/12-guide-choix-navigation.md' },
-    composant: { slug: 'segmented-control', nom: 'Contrôle segmenté', legende: '3 options exclusives égales, flèches clavier et indicateur glissant.' },
+    composant: { slug: 'segmented-control', nom: 'Contrôle segmenté', contexte: 'Sélecteur de période · Pilotage', legende: '3 options exclusives égales, flèches clavier et indicateur glissant.' }
   },
   {
     id: 'loi-fitts-pouce',
     num: '02',
+    chapitre: 'I. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Mettre les actions fréquentes sous le pouce (loi de Fitts)',
-    resume: 'Une cible fréquente doit être assez grande (>= 44 px) et proche de la main qui tient l\'écran.',
+    resume: 'Une cible fréquente doit être assez grande (≥ 44 px) et proche de la main qui tient l\'écran.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Le temps pour atteindre un bouton dépend de la distance à parcourir et de la taille de la cible. Sur un téléphone tenu à une main, le haut de l\'écran demande une extension du pouce et multiplie les erreurs de toucher.' },
       { h: 'Ce que ça change concrètement', p: 'Placer la navigation principale mobile en bas de l\'écran (3 à 5 entrées avec libellé visible) et respecter une hauteur tactile d\'au moins 44 px rend les allers-retours immédiats.' },
-      { h: 'La limite à garder en tête', p: 'Ne jamais dépasser 5 onglets en bas et conserver le texte sous l\'icône : une icône seule reste ambiguë hors de quelques conventions universelles.' },
+      { h: 'La limite à garder en tête', p: 'Ne jamais dépasser 5 onglets en bas et conserver le texte sous l\'icône : une icône seule reste ambiguë hors de quelques conventions universelles.' }
     ],
-    source: 'Fitts (1954), index de difficulté du pointage ; WCAG 2.2 (2.5.8) & recommandations tactiles 44 px.',
+    source: 'Fitts (1954), index de difficulté du pointage ; WCAG 2.2 (2.5.8) & cible 44 px.',
+    sources: [
+      {
+        label: 'Fitts (1954) · Journal of Experimental Psychology',
+        niveau: '[N2]',
+        url: 'https://doi.org/10.1037/h0055392',
+        ceQuelleDit: 'Paul Fitts formalise l’indice de difficulté ID = log₂(2D / W) : plus une cible est petite (W) et éloignée du point de départ (D), plus le pointage est lent et source d’erreurs.',
+        application: 'Imposer une zone d’action ≥ 44×44 px sur mobile et placer les commandes principales dans la zone naturelle du pouce.'
+      },
+      {
+        label: 'W3C WCAG 2.2 · Critère 2.5.8 Target Size',
+        niveau: '[N1]',
+        url: 'https://www.w3.org/TR/WCAG22/#target-size-minimum',
+        ceQuelleDit: 'La norme WCAG 2.2 fixe un plancher minimal de 24×24 CSS px (44×44 px en niveau AAA / recommandé en ergonomie tactile) pour éviter les frappes accidentelles.',
+        application: 'Contrôle automatique des cibles d’action dans les grilles d’audit et les 73 démos.'
+      }
+    ],
     skill: { label: 'ux-forms-navigation · fiche 05', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/references/05-desktop-et-mobile-une-main.md' },
-    composant: { slug: 'bottom-tab-bar', nom: 'Barre d\'onglets du bas', legende: 'Cibles >= 44 px placées en bas pour l\'usage à une main.' },
-  },
-  {
-    id: 'latence-percue-etats',
-    num: '03',
-    domaine: 'Interface',
-    titre: 'Adapter l\'interface aux seuils de latence (et prévoir le vide)',
-    resume: 'Sous 100 ms rien ne clignote ; au-delà d\'1 s il faut un squelette structuré, et toujours un plan en cas de vide ou d\'erreur.',
-    niveau: '[N2]',
-    article: [
-      { h: 'Le principe', p: 'Jakob Nielsen distingue trois seuils de perception humaine : <= 100 ms paraît instantané, 100 ms à 1 s maintient le fil de pensée, au-delà d\'1 s l\'attention décroche. Ajouter un squelette sur une réponse de 80 ms introduit un flash ressenti comme un ralentissement.' },
-      { h: 'Ce que ça change concrètement', p: 'Réserver la hauteur du conteneur dès le départ, afficher un squelette fidèle seulement quand l\'attente dépasse le cap d\'1 s, et livrer d\'emblée l\'état vide utile et l\'erreur avec bouton Réessayer.' },
-      { h: 'La limite à garder en tête', p: 'Désactiver tout scintillement ou défilement lumineux sous prefers-reduced-motion et ne jamais masquer un écran entier derrière un spinner bloquant.' },
-    ],
-    source: 'Nielsen (1993), Response Times: The 3 Important Limits ; WCAG 2.2 (animation et stabilité CLS).',
-    skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
-    composant: { slug: 'skeleton-empty-states', nom: 'Squelettes de chargement et états vides', legende: 'Basculer entre chargement, vide, erreur et données sans saut de hauteur.' },
+    composant: { slug: 'bottom-tab-bar', nom: 'Barre d\'onglets du bas', contexte: 'Application mobile · Navigation pouce', legende: 'Cibles ≥ 44 px placées en bas pour l\'usage à une main.' }
   },
   {
     id: 'divulgation-progressive',
-    num: '04',
+    num: '03',
+    chapitre: 'I. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Divulgation progressive : l\'essentiel d\'abord, le détail au clic',
     resume: 'Un bon écran reste lisible en 3 secondes quand le détail secondaire reste replié tant qu\'on ne l\'a pas demandé.',
     niveau: '[N4]',
     article: [
-      { h: 'Le principe', p: 'Tout afficher au même niveau transforme une page utile en mur de texte. En hiérarchisant une ligne d\'index claire puis un panneau repliable (<details>), chaque lecteur va droit au sujet qui le concerne.' },
-      { h: 'Ce que ça change concrètement', p: 'Cette page même applique le principe : chaque ligne porte le titre et l\'idée clé ; le détail théorique et la démo n\'apparaissent que si vous ouvrez l\'entrée.' },
-      { h: 'La limite à garder en tête', p: 'Ne jamais cacher dans un accordéon une action primaire ou une contrainte bloquante que l\'utilisateur doit absolument voir avant de valider.' },
+      { h: 'Le principe', p: 'Tout afficher au même niveau transforme une page utile en mur d\'options. En hiérarchisant l\'essentiel puis des panneaux ouverts à la demande (<details>), chacun va droit au sujet qui le concerne.' },
+      { h: 'Ce que ça change concrètement', p: 'Montrer au premier niveau <= 5 choix majeurs pour agir ; ranger options secondaires, filtres avancés et explications longues au clic.' },
+      { h: 'La limite à garder en tête', p: 'Ne jamais cacher dans un accordéon une action primaire ou une contrainte bloquante que l\'utilisateur doit absolument voir avant de valider.' }
     ],
-    source: 'Patron classique IHM (IBM / Apple HIG, progressive disclosure) et HTML <details> natif.',
-    skill: { label: 'ux-ui-design · fiche 01', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/01-principes-hierarchie-scannabilite.md' },
-    composant: { slug: 'smooth-accordion', nom: 'Accordéon fluide', legende: 'Contenu secondaire rangé proprement et ouvrable au clavier.' },
+    source: 'Nielsen Norman Group (Progressive Disclosure) & HTML <details> natif.',
+    sources: [
+      {
+        label: 'NN/g · Progressive Disclosure',
+        niveau: '[N3]',
+        url: 'https://www.nngroup.com/articles/progressive-disclosure/',
+        ceQuelleDit: 'Reporter les réglages secondaires vers un second niveau améliore à la fois la prise en main des novices (moins de bruit) et la rapidité des experts.',
+        application: 'Règle [COG-02] : jamais plus de 5 choix primaires visibles d’emblée dans un panneau.'
+      }
+    ],
+    skill: { label: 'ux-ui-design · fiche 02', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/02-architecture-info-divulgation.md' },
+    composant: { slug: 'smooth-accordion', nom: 'Accordéon fluide', contexte: 'Centre d\'aide · Sections repliables', legende: 'Contenu secondaire rangé proprement et ouvrable au clavier.' }
+  },
+  {
+    id: 'semiotique-affordances',
+    num: '04',
+    chapitre: 'I. Comment l’œil et le cerveau décident',
+    domaine: 'Interface',
+    titre: 'Sémiotique & affordances : un signe = un sens unique',
+    resume: 'Icône, indice, symbole : ce qui est cliquable doit le montrer sans survol, et une étiquette ne doit jamais mimer un bouton.',
+    niveau: '[N2]',
+    article: [
+      { h: 'Le principe', p: 'En sémiotique (Peirce), un signe agit par ressemblance (icône), par lien d\'état réel (indice) ou par convention (symbole). Les affordances perçues (Don Norman) exigent qu\'un élément cliquable le montre immédiatement sans survol.' },
+      { h: 'Ce que ça change concrètement', p: 'Chaque produit fixe une grammaire unique (une forme de bouton, un jeu SVG homogène, des états triple-codés couleur + icône + texte) au lieu de mélanger badges informatifs et actions.' },
+      { h: 'La limite à garder en tête', p: 'Ne jamais détourner un signe universel (croix rouge pour ajouter) ni styler une puce statique comme un bouton.' }
+    ],
+    source: 'Peirce, Don Norman (Affordances) & NN/g Icon Usability.',
+    sources: [
+      {
+        label: 'NN/g · Icon Usability',
+        niveau: '[N3]',
+        url: 'https://www.nngroup.com/articles/icon-usability/',
+        ceQuelleDit: 'Hors de quelques icônes universelles (loupe, impression, croix), une icône seule ralentit la compréhension : la doubler d’un libellé textuel supprime l’ambiguïté.',
+        application: 'Règle fiche 21 : triple codage des états (couleur + icône + texte) et interdiction des pastilles décoratives imitant un bouton.'
+      }
+    ],
+    skill: { label: 'ux-ui-design · fiche 21', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/21-semiotique-et-affordances.md' },
+    composant: { slug: 'status-history', nom: 'Historique d\'état en barrettes', contexte: 'Supervision API · Disponibilité 30 jours', legende: 'Indices d\'état horodatés, triple codage accessible et détail au focus.' }
+  },
+  {
+    id: 'latence-percue-etats',
+    num: '05',
+    chapitre: 'II. Temps, mouvement et contrôle',
+    domaine: 'Interface',
+    titre: 'Adapter l\'interface aux seuils de latence (et prévoir le vide)',
+    resume: 'Sous 100 ms rien ne clignote ; au-delà d\'1 s il faut un squelette structuré, et toujours un plan en cas de vide ou d\'erreur.',
+    niveau: '[N2]',
+    article: [
+      { h: 'Le principe', p: 'Jakob Nielsen distingue trois seuils : <= 100 ms paraît instantané, 100 ms à 1 s maintient le fil de pensée, au-delà d\'1 s l\'attention décroche. Ajouter un squelette sur une réponse de 80 ms provoque un flash perçu comme une lenteur.' },
+      { h: 'Ce que ça change concrètement', p: 'Réserver la hauteur du conteneur dès le départ, afficher un squelette fidèle seulement quand l\'attente dépasse 1 s, et livrer d\'emblée l\'état vide utile et l\'erreur avec action Réessayer.' },
+      { h: 'La limite à garder en tête', p: 'Désactiver tout scintillement sous prefers-reduced-motion et ne jamais masquer un écran entier derrière un spinner bloquant.' }
+    ],
+    source: 'Nielsen (1993), Response Times: The 3 Important Limits.',
+    sources: [
+      {
+        label: 'Jakob Nielsen (1993) · Response Times: The 3 Important Limits',
+        niveau: '[N2]',
+        url: 'https://www.nngroup.com/articles/response-times-3-important-limits/',
+        ceQuelleDit: 'Les seuils perceptuels humains sont stables depuis 1968 (Miller) : 0,1 s (réaction directe), 1,0 s (continuité de pensée), 10 s (limite d’attention sans retour de progression).',
+        application: 'Différer l’affichage des squelettes de 150 ms, réserver les dimensions (CLS = 0) et prévoir les 4 états : normal, chargement, vide, erreur.'
+      }
+    ],
+    skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
+    composant: { slug: 'skeleton-empty-states', nom: 'Squelettes de chargement et états vides', contexte: 'Liste de factures · Gestion des 4 états', legende: 'Basculer entre chargement, vide, erreur et données sans saut de hauteur.' }
   },
   {
     id: 'continuite-spatiale',
-    num: '05',
+    num: '06',
+    chapitre: 'II. Temps, mouvement et contrôle',
     domaine: 'Interface',
     titre: 'Garder ses repères quand une vue s\'ouvre (View Transitions)',
     resume: 'Relier la vignette de départ au panneau détaillé évite à l\'utilisateur de perdre l\'endroit d\'où il vient.',
     niveau: '[N4]',
     article: [
-      { h: 'Le principe', p: 'Un saut sec vers une autre page coupe le fil mental et oblige à re-scanner toute la grille au retour. Morphing ciblé entre un seul élément partagé (la carte cliquée) et le panneau ouvert garde la relation spatiale évidente.' },
-      { h: 'Ce que ça change concrètement', p: 'Dans la bibliothèque de composants comme dans ce démonstrateur, l\'API native document.startViewTransition transforme l\'ouverture sans casser la gestion du focus clavier.' },
-      { h: 'La limite à garder en tête', p: 'N\'animer qu\'un seul élément principal à la fois (jamais toute la page), nettoyer viewTransitionName après la transition et couper net si prefers-reduced-motion est actif.' },
+      { h: 'Le principe', p: 'Un saut sec vers une autre vue coupe le fil mental et oblige à re-scanner toute la grille au retour. Relier uniquement l\'élément cliqué au panneau ouvert conserve le repère spatial.' },
+      { h: 'Ce que ça change concrètement', p: 'L\'API native document.startViewTransition transforme l\'ouverture sans casser la gestion du focus clavier.' },
+      { h: 'La limite à garder en tête', p: 'N\'animer qu\'un seul élément principal à la fois (jamais toute la page), nettoyer viewTransitionName après la transition et couper net si prefers-reduced-motion est actif.' }
     ],
-    source: 'Spécification W3C CSS View Transitions Level 1 & bonnes pratiques d\'accessibilité du focus.',
+    source: 'Spécification W3C CSS View Transitions Level 1.',
+    sources: [
+      {
+        label: 'W3C · CSS View Transitions Module Level 1',
+        niveau: '[N4]',
+        url: 'https://drafts.csswg.org/css-view-transitions-1/',
+        ceQuelleDit: 'La spécification définit document.startViewTransition() pour interpoler géométriquement un élément nommé (view-transition-name) entre deux états DOM sans bibliothèque.',
+        application: 'Un seul élément nommé à la fois, nettoyage dans finally et désactivation complète sous prefers-reduced-motion: reduce.'
+      }
+    ],
     skill: { label: 'ux-motion-design · SKILL', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/SKILL.md' },
-    composant: { slug: 'shared-element-transition', nom: 'Transition d\'élément partagé', legende: 'Passage continu d\'une grille de vignettes au détail sans perdre le fil.' },
+    composant: { slug: 'shared-element-transition', nom: 'Transition d\'élément partagé', contexte: 'Galerie média · Ouverture contextuelle', legende: 'Passage continu d\'une grille de vignettes au détail sans perdre le fil.' }
   },
   {
     id: 'filtres-manipulation-directe',
-    num: '06',
+    num: '07',
+    chapitre: 'II. Temps, mouvement et contrôle',
     domaine: 'Interface',
     titre: 'Manipulation directe : voir ses filtres actifs et agir dessus',
     resume: 'Un filtre appliqué doit rester visible sous forme de pastille supprimable, avec le compte exact de résultats restants.',
     niveau: '[N2]',
     article: [
-      { h: 'Le principe', p: 'Selon Ben Shneiderman, les interfaces efficaces rendent l\'état du système immédiatement visible et réversible : quand une liste paraît vide, l\'utilisateur doit voir en un coup d\'œil quel filtre l\'a réduite et pouvoir l\'enlever d\'un clic.' },
-      { h: 'Ce que ça change concrètement', p: 'Les pastilles de filtres combinables, les vues enregistrées pour les cas récurrents et le bouton « Tout effacer » suppriment les blocages face à un tableau vide.' },
-      { h: 'La limite à garder en tête', p: 'Rendre chaque pastille focalisable et supprimable au clavier avec un libellé explicite (« Retirer le filtre Priorité Haute ») et annoncer le total filtré.' },
+      { h: 'Le principe', p: 'Selon Ben Shneiderman, les interfaces efficaces rendent l\'état du système immédiatement visible et réversible : quand une liste paraît vide, l\'utilisateur doit voir quel filtre l\'a réduite et pouvoir le retirer en un geste.' },
+      { h: 'Ce que ça change concrètement', p: 'Pastilles de filtres combinables, compteur live annoncé aux lecteurs d\'écran et action « Tout effacer ».' },
+      { h: 'La limite à garder en tête', p: 'Rendre chaque pastille focalisable et supprimable au clavier avec un libellé explicite (« Retirer le filtre »).' }
     ],
-    source: 'Shneiderman (1983), Direct Manipulation & 8 règles d\'or de conception d\'interface.',
+    source: 'Shneiderman (1983), Direct Manipulation & 8 Golden Rules.',
+    sources: [
+      {
+        label: 'Shneiderman · Eight Golden Rules of Interface Design',
+        niveau: '[N2]',
+        url: 'https://www.cs.umd.edu/users/ben/goldenrules.html',
+        ceQuelleDit: 'Les principes fondateurs imposent la visibilité permanente de l’état système, le feedback informatif et la réversibilité immédiate des actions (easy reversal).',
+        application: 'Chaque filtre actif reste manipulable individuellement avec compteur de résultats annoncé en aria-live.'
+      }
+    ],
     skill: { label: 'ux-forms-navigation · fiche 10', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/references/10-navigation-listes-kanban-statuts.md' },
-    composant: { slug: 'filter-chips', nom: 'Filtres en pastilles et vues enregistrées', legende: 'Pastilles combinables, raccourcis de vues et compteur mis à jour.' },
+    composant: { slug: 'filter-chips', nom: 'Filtres en pastilles et vues enregistrées', contexte: 'Suivi tickets · Tri multicritères', legende: 'Pastilles combinables, raccourcis de vues et compteur mis à jour.' }
+  },
+  {
+    id: 'retour-non-bloquant-annulation',
+    num: '08',
+    chapitre: 'II. Temps, mouvement et contrôle',
+    domaine: 'Méthode',
+    titre: 'Privilégier le droit à l\'erreur (Annuler) aux modales d\'alerte',
+    resume: 'Demander « Êtes-vous sûr ? » à chaque action fatigue l\'attention ; exécuter puis offrir 5 secondes pour annuler est plus sûr.',
+    niveau: '[N2]',
+    article: [
+      { h: 'Le principe', p: 'À force de cliquer machinalement sur « Oui, supprimer » dans des boîtes de confirmation répétitives, l\'utilisateur ne les lit plus. Pour toute action réversible, agir tout de suite et afficher un bandeau « Annuler » restaure le contrôle réel.' },
+      { h: 'Ce que ça change concrètement', p: 'La confirmation modale redevient crédible parce qu\'on la réserve uniquement aux destructions irréversibles ou paiements.' },
+      { h: 'La limite à garder en tête', p: 'Annoncer le message dans une zone aria-live polie et mettre le compte à rebours en pause quand l\'utilisateur survole ou focalise le bouton Annuler.' }
+    ],
+    source: 'Norman (Design of Everyday Things) & Shneiderman.',
+    sources: [
+      {
+        label: 'Don Norman · Design of Everyday Things (Forcing Functions)',
+        niveau: '[N2]',
+        url: 'https://jnd.org/design-thinking-and-the-design-of-everyday-things/',
+        ceQuelleDit: 'L’erreur humaine est souvent induite par des confirmations répétitives qui automatisent le clic réflexe ; rendre l’action annulable réduit les erreurs graves.',
+        application: 'Snackbars avec bouton « Annuler » prioritaire sur les suppressions non critiques (composant #25 snackbar-undo).'
+      }
+    ],
+    skill: { label: 'ux-ui-design · registre 00B', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/00B-registre-central-regles.md' },
+    composant: { slug: 'snackbar-undo', nom: 'Message éphémère avec annulation', contexte: 'Boîte de réception · Archivage rapide', legende: 'Confirmation courte avec action Annuler sans interrompre le flux.' }
   },
   {
     id: 'encodage-cleveland-mcgill',
-    num: '07',
+    num: '09',
+    chapitre: 'III. Faire parler les chiffres sans tromper',
     domaine: 'Données',
     titre: 'Choisir la longueur avant l\'angle (Cleveland & McGill)',
     resume: 'L\'œil compare avec précision des barres alignées sur zéro, pas des parts de camembert ni des aires.',
     niveau: '[N2]',
     article: [
-      { h: 'Le principe', p: 'Les expériences de perception graphique de Cleveland & McGill montrent une hiérarchie nette : position sur une échelle commune et longueur sont lues bien plus justement que les angles, pentes ou surfaces.' },
-      { h: 'Ce que ça change concrètement', p: 'Dès qu\'il faut classer ou comparer plus de 3 catégories, un diagramme en barres à ligne de base zéro remplace avantageusement un camembert ou des jauges circulaires.' },
-      { h: 'La limite à garder en tête', p: 'Ne jamais tronquer l\'axe à zéro sur des barres : cela gonfle artificiellement de petits écarts.' },
+      { h: 'Le principe', p: 'Les expériences de perception graphique de Cleveland & McGill établissent une hiérarchie nette : position sur une échelle commune et longueur sont lues bien plus justement que les angles, pentes ou surfaces.' },
+      { h: 'Ce que ça change concrètement', p: 'Dès qu\'il faut classer ou comparer plus de 3 catégories, un diagramme en barres à ligne de base zéro remplace avantageusement un camembert.' },
+      { h: 'La limite à garder en tête', p: 'Ne jamais tronquer l\'axe à zéro sur des barres : cela gonfle visuellement de petits écarts.' }
     ],
-    source: 'Cleveland & McGill (1984), Graphical Perception: Theory, Experimentation, and Application.',
+    source: 'Cleveland & McGill (1984), Graphical Perception.',
+    sources: [
+      {
+        label: 'Cleveland & McGill (1984) · JASA (DOI)',
+        niveau: '[N2]',
+        url: 'https://doi.org/10.1080/01621459.1984.10478080',
+        ceQuelleDit: 'Classement expérimental de 10 encodages graphiques élémentaires : la position sur échelle commune arrive en 1er, devant la longueur ; l’angle et l’aire génèrent le plus d’erreur d’estimation.',
+        application: 'Privilégier bar-chart, diverging-bars ou waffle-chart à ligne de base 0 plutôt que camemberts ou jauges.'
+      }
+    ],
     skill: { label: 'ux-dataviz-admin · fiche 12', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/12-guide-question-graphique.md' },
-    composant: { slug: 'bar-chart', nom: 'Diagramme en barres', legende: 'Comparaison directe sur axe commun à zéro et étiquettes lisibles.' },
+    composant: { slug: 'bar-chart', nom: 'Diagramme en barres', contexte: 'Analyse ventes · Classement produits', legende: 'Comparaison directe sur axe commun à zéro et étiquettes lisibles.' }
   },
   {
     id: 'objectif-bullet-chart',
-    num: '08',
+    num: '10',
+    chapitre: 'III. Faire parler les chiffres sans tromper',
     domaine: 'Données',
     titre: 'Situer chaque chiffre face à une cible (bullet chart)',
     resume: 'Un indicateur seul ne dit pas s\'il est bon : associer valeur, cible et zones qualitatives dans un espace compact.',
@@ -122,47 +252,77 @@ window.CONNAISSANCES_FICHES = [
     article: [
       { h: 'Le principe', p: 'Stephen Few a conçu le graphique en balle (bullet chart) pour remplacer les jauges demi-cercle encombrantes des tableaux de bord : sur une seule ligne, on lit la mesure actuelle, le repère d\'objectif et les seuils bas/moyen/bon.' },
       { h: 'Ce que ça change concrètement', p: 'Plusieurs indicateurs se comparent verticalement dans la largeur d\'une colonne sans multiplier les graphiques décoratifs.' },
-      { h: 'La limite à garder en tête', p: 'Toujours écrire les valeurs chiffrées et la cible à côté : ne jamais laisser une bande de couleur sans légende numérique.' },
+      { h: 'La limite à garder en tête', p: 'Toujours écrire les valeurs chiffrées et la cible à côté : ne jamais laisser une bande de couleur sans légende numérique.' }
     ],
-    source: 'Stephen Few (2006), Information Dashboard Design (spec Bullet Graph).',
+    source: 'Stephen Few (2006), Bullet Graph Design Specification.',
+    sources: [
+      {
+        label: 'Stephen Few (2006) · Bullet Graph Spec (PDF)',
+        niveau: '[N4]',
+        url: 'https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf',
+        ceQuelleDit: 'Remplace les compteurs de voiture sur les dashboards par une barre linéaire compacte associant valeur réelle, trait d’objectif et bandes d’arrière-plan qualitatives.',
+        application: 'Chaque KPI cible est rendu avec ses bornes exactes et son écart textuel à l’objectif.'
+      }
+    ],
     skill: { label: 'ux-dataviz-admin · fiche 11', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md' },
-    composant: { slug: 'bullet-chart', nom: 'Barre-objectif (bullet chart)', legende: 'Valeur mesurée, barre cible et zones de performance en ligne.' },
+    composant: { slug: 'bullet-chart', nom: 'Barre-objectif (bullet chart)', contexte: 'Tableau de bord direction · KPI trimestriel', legende: 'Valeur mesurée, barre cible et zones de performance en ligne.' }
   },
   {
     id: 'ecart-waterfall-chart',
-    num: '09',
+    num: '11',
+    chapitre: 'III. Faire parler les chiffres sans tromper',
     domaine: 'Données',
     titre: 'Décomposer un passage entre deux chiffres (cascade)',
     resume: 'Pour expliquer comment on passe d\'un solde de départ à un solde final, montrer chaque contribution positive et négative.',
     niveau: '[N4]',
     article: [
-      { h: 'Le principe', p: 'Comparer seulement « avant = 4 200 € » et « après = 3 370 € » laisse la cause invisible. Un pont en cascade accroche chaque barre là où la précédente s\'est arrêtée pour rendre visibles les apports et les pertes.' },
+      { h: 'Le principe', p: 'Comparer seulement « avant = 4 200 € » et « après = 3 370 € » laisse la cause invisible. Un pont en cascade accroche chaque barre là où la précédente s\'est arrêtée pour rendre visibles apports et pertes.' },
       { h: 'Ce que ça change concrètement', p: 'Les totaux restent en couleur neutre, chaque variation porte son signe (+ ou −) en texte autant qu\'en couleur, et des pointillés relient les paliers.' },
-      { h: 'La limite à garder en tête', p: 'Rester sous 8 étapes intermédiaires sur un même graphique ; au-delà, regrouper les postes mineurs sous « Autres ».' },
+      { h: 'La limite à garder en tête', p: 'Rester sous 8 étapes intermédiaires sur un même graphique ; au-delà, regrouper les postes mineurs sous « Autres ».' }
     ],
-    source: 'Usage analytique & règle des graphiques décisionnels (fiche 10 ux-dataviz-admin).',
+    source: 'Graphiques décisionnels (ux-dataviz-admin · fiche 10).',
+    sources: [
+      {
+        label: 'ux-dataviz-admin · Fiche 10 Graphiques décisionnels',
+        niveau: '[N4]',
+        url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md',
+        ceQuelleDit: 'Documente quand préférer un graphique en cascade à deux barres côte à côte, comment préserver les signes +/− au lecteur d’écran et comment traiter les totaux partiels.',
+        application: 'Implémenté dans le composant #41 waterfall-chart avec cumul navigable au clavier.'
+      }
+    ],
     skill: { label: 'ux-dataviz-admin · fiche 10', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md' },
-    composant: { slug: 'waterfall-chart', nom: 'Cascade (waterfall chart)', legende: 'Hausses, baisses signées et solde cumulé inspectables au clavier.' },
+    composant: { slug: 'waterfall-chart', nom: 'Cascade (waterfall chart)', contexte: 'Suivi de trésorerie · Écart mensuel', legende: 'Hausses, baisses signées et solde cumulé inspectables au clavier.' }
   },
   {
     id: 'simulation-what-if',
-    num: '10',
+    num: '12',
+    chapitre: 'III. Faire parler les chiffres sans tromper',
     domaine: 'Données',
     titre: 'Remplacer le formulaire figé par une simulation en direct',
     resume: 'Quand l\'utilisateur cherche un compromis, laisser glisser le paramètre clé et afficher le nouvel équilibre sans rechargement.',
     niveau: '[N4]',
     article: [
       { h: 'Le principe', p: 'Un écran qui oblige à taper un montant, cliquer sur « Calculer » puis retenir l\'ancien résultat interdit l\'exploration. Un curseur relié directement au résultat calculé montre la sensibilité d\'un choix.' },
-      { h: 'Ce que ça change concrètement', p: 'Conserver la valeur de départ comme point de comparaison visible permet de jauger immédiatement le gain ou le coût du réglage testé.' },
-      { h: 'La limite à garder en tête', p: 'Assurer la manipulation au clavier (flèches gauche/droite sur input range) et garder un alignement tabulaire (tabular-nums) pour que les chiffres ne tremblent pas.' },
+      { h: 'Ce que ça change concrètement', p: 'Conserver la valeur de départ comme repère visible permet de jauger immédiatement le gain ou le coût du réglage testé.' },
+      { h: 'La limite à garder en tête', p: 'Assurer la manipulation au clavier (flèches sur input range) et utiliser tabular-nums pour éviter que les chiffres tremblent.' }
     ],
-    source: 'Règle de rétroaction immédiate & typographie numérique (fiches ux-ui-design 20 et ux-dataviz-admin 10).',
+    source: 'Rétroaction immédiate & typographie numérique.',
+    sources: [
+      {
+        label: 'ux-dataviz-admin · Fiche 10 & tabular-nums',
+        niveau: '[N4]',
+        url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md',
+        ceQuelleDit: 'Un simulateur direct doit garder la courbe ou le repère de référence figé en arrière-plan pour éviter de perdre l’ordre de grandeur pendant le glissement.',
+        application: 'Mise en œuvre dans #59 what-if-slider avec mise à jour immédiate et tabular-nums.'
+      }
+    ],
     skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
-    composant: { slug: 'what-if-slider', nom: 'Simulateur à curseur', legende: 'Recalcul en direct avec scénario initial visible en repère.' },
+    composant: { slug: 'what-if-slider', nom: 'Simulateur à curseur', contexte: 'Prévision budgétaire · Hypothèse d\'épargne', legende: 'Recalcul en direct avec scénario initial visible en repère.' }
   },
   {
     id: 'fraicheur-qualite-donnees',
-    num: '11',
+    num: '13',
+    chapitre: 'III. Faire parler les chiffres sans tromper',
     domaine: 'Données',
     titre: 'Afficher l\'âge d\'une donnée plutôt que feindre le temps réel',
     resume: 'Un chiffre obsolète présenté comme actuel fausse la décision ; toujours dater et donner le geste de mise à jour.',
@@ -170,42 +330,19 @@ window.CONNAISSANCES_FICHES = [
     article: [
       { h: 'Le principe', p: 'Parmi les six dimensions classiques de qualité des données, l\'actualité (timeliness) conditionne la confiance dans un tableau de bord : l\'utilisateur doit savoir si le nombre vient d\'il y a 2 minutes ou d\'un import nocturne.' },
       { h: 'Ce que ça change concrètement', p: 'Un témoin discret affiche l\'horodatage exact, passe en avertissement si la source devient ancienne et propose un bouton Actualiser accessible.' },
-      { h: 'La limite à garder en tête', p: 'Distinguer visuellement l\'état par icône et texte explicite, jamais uniquement par un point vert ou rouge.' },
+      { h: 'La limite à garder en tête', p: 'Distinguer visuellement l\'état par icône et texte explicite, jamais uniquement par un point vert ou rouge.' }
     ],
-    source: 'DAMA-DMBOK (six dimensions de qualité des données) & WCAG 1.4.1 (Usage de la couleur).',
+    source: 'DAMA-DMBOK & WCAG 2.2 (1.4.1 Use of Color).',
+    sources: [
+      {
+        label: 'W3C WCAG 2.2 · 1.4.1 Use of Color',
+        niveau: '[N1]',
+        url: 'https://www.w3.org/TR/WCAG22/#use-of-color',
+        ceQuelleDit: 'La couleur ne doit jamais être le seul moyen visuel utilisé pour transmettre une information, indiquer une action, demander une réponse ou distinguer un élément visuel.',
+        application: 'Chaque badge de fraîcheur combine texte explicite (« Mis à jour il y a 2 min » / « Données anciennes »), icône distincte et bouton Actualiser.'
+      }
+    ],
     skill: { label: 'ux-dataviz-admin · fiche 11', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md' },
-    composant: { slug: 'data-freshness', nom: 'Badge de fraîcheur des données', legende: 'Horodatage net, simulation d\'ancienneté et relance immédiate.' },
-  },
-  {
-    id: 'retour-non-bloquant-annulation',
-    num: '12',
-    domaine: 'Méthode',
-    titre: 'Privilégier le droit à l\'erreur (Annuler) aux modales d\'alerte',
-    resume: 'Demander « Êtes-vous sûr ? » à chaque suppression fatigue l\'attention ; exécuter puis offrir 5 secondes pour annuler est plus sûr.',
-    niveau: '[N2]',
-    article: [
-      { h: 'Le principe', p: 'À force de cliquer machinalement sur « Oui, supprimer » dans des boîtes de confirmation répétitives, l\'utilisateur ne les lit plus. Pour les actions réversibles, agir tout de suite et afficher un bandeau « Annuler » restaure le contrôle réel.' },
-      { h: 'Ce que ça change concrètement', p: 'La confirmation modale devient rare et donc crédible : on la garde uniquement pour ce qui détruit définitivement des données ou engage un paiement.' },
-      { h: 'La limite à garder en tête', p: 'Annoncer le message dans une zone aria-live polie et laisser un bouton Annuler atteignable au clavier avec un délai confortable (ou pause au focus).' },
-    ],
-    source: 'Norman, Design of Everyday Things (réversibilité des erreurs) & Shneiderman (permit easy reversal of actions).',
-    skill: { label: 'ux-ui-design · registre 00B', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/00B-registre-central-regles.md' },
-    composant: { slug: 'snackbar-undo', nom: 'Message éphémère avec annulation', legende: 'Confirmation courte avec action Annuler sans interrompre le flux.' },
-  },
-  {
-    id: 'semiotique-affordances',
-    num: '13',
-    domaine: 'Interface',
-    titre: 'Sémiotique & affordances : un signe = un sens unique',
-    resume: 'Icône, indice, symbole : ce qui est cliquable doit le montrer sans survol, et une étiquette ne doit jamais mimer un bouton.',
-    niveau: '[N2]',
-    article: [
-      { h: 'Le principe', p: 'En sémiotique (Peirce), un signe agit par ressemblance directe (icône : loupe, corbeille), par lien d\'état réel (indice : barre de disponibilité, progression) ou par convention apprise (symbole : croix fermer, roue crantée). Les affordances perçues (Don Norman) exigent qu\'un élément cliquable le montre immédiatement sans survol.' },
-      { h: 'Ce que ça change concrètement', p: 'Chaque produit fixe une grammaire unique (une forme de bouton, un jeu SVG homogène, des états triple-codés couleur + motif/icône + texte) au lieu de mélanger badges informatifs et actions cliquables.' },
-      { h: 'La limite à garder en tête', p: 'Ne jamais détourner un signe universel (croix rouge pour ajouter, coche verte pour supprimer) ni styler une puce statique comme un bouton.' },
-    ],
-    source: 'Peirce (sémiotique : icône, indice, symbole), Don Norman (The Design of Everyday Things, affordances) & NN/g (Icon Usability).',
-    skill: { label: 'ux-ui-design · fiche 21', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/21-semiotique-et-affordances.md' },
-    composant: { slug: 'status-history', nom: 'Historique d\'état en barrettes', legende: 'Indices d\'état horodatés, triple codage accessible et détail au focus sans reposer sur la couleur seule.' },
-  },
+    composant: { slug: 'data-freshness', nom: 'Badge de fraîcheur des données', contexte: 'Synchronisation connecteur · État cache', legende: 'Horodatage net, simulation d\'ancienneté et relance immédiate.' }
+  }
 ];

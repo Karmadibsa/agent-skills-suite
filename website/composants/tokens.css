@@ -8,10 +8,10 @@
   --ui-font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Surfaces et texte (suivent color-scheme: light dark / data-theme) */
-  --ui-bg: light-dark(#F5F3EE, #0D1418);             /* fond de plateau ou de canevas */
-  --ui-surface: light-dark(#FFFFFF, #131C22);        /* surface posée (carte, barre, panneau) */
-  --ui-text: light-dark(#11161A, #F2F5F7);           /* texte principal */
-  --ui-muted: light-dark(#46525A, #B2BFC6);          /* texte secondaire et métadonnées */
+  --ui-bg: light-dark(#F5F3EE, #0E161B);             /* fond exact du plateau ou de l'atelier sombre */
+  --ui-surface: light-dark(#FFFFFF, #111B21);        /* surface posée (carte, barre, panneau) */
+  --ui-text: light-dark(#11161A, #F7F5F0);           /* texte principal */
+  --ui-muted: light-dark(#46525A, #B9C5CC);          /* texte secondaire et métadonnées */
   --ui-line: light-dark(rgba(17, 22, 26, 0.12), rgba(255, 255, 255, 0.13)); /* filet fin de séparation */
   --ui-accent: light-dark(#C82323, #EAB86B);         /* action principale signal / laiton sombre */
   --ui-accent-text: light-dark(#FFFFFF, #080D10);    /* texte posé sur --ui-accent */

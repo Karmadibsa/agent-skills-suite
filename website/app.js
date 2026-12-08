@@ -1,57 +1,218 @@
-/* Agent Skills Suite — vitrine
-   Amélioration progressive : sans JavaScript, ou avec prefers-reduced-motion, tout le contenu est affiché
-   dans son état final et reste lisible. Les effets ne modifient que des variables CSS lues par transform,
-   la couleur ou les contours ; aucun texte n'est rendu illisible pendant une animation. */
-(function () {
+/* Agent Skills Suite — vitrine vivante Galerie Startup (Porte 6).
+   Animations exclusivement sur transform/opacity/scaleX, entièrement désactivées sous prefers-reduced-motion. */
+(() => {
   'use strict';
-  var root = document.documentElement;
-  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var mq = function (q) { return window.matchMedia ? window.matchMedia(q) : { matches: false, addEventListener: null }; };
-  var motionQuery = mq('(prefers-reduced-motion: reduce)');
-  var reduced = motionQuery.matches;
 
-  /* La classe .js n'est posée qu'ici : si ce fichier ne se charge pas, la page reste en mode statique lisible. */
-  root.classList.add('js');
-  root.classList.toggle('static', reduced);
-
-  /* Écrit une variable CSS seulement si sa valeur change (évite des recalculs de style inutiles). */
-  function setVar(el, name, value) {
-    var v = value.toFixed(3);
-    var key = '_' + name;
-    if (el[key] === v) return;
-    el[key] = v;
-    el.style.setProperty(name, v);
-  }
+  const root = document.documentElement;
+  const sp = new URLSearchParams(location.search);
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---------- Toast ---------- */
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
-  function toast(message) {
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function toast(msg) {
     if (!toastEl) return;
-    toastEl.textContent = message;
+    toastEl.textContent = msg;
     toastEl.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2100);
   }
 
-  /* ---------- Onglets (WAI-ARIA APG) ---------- */
+  /* ---------- Thème Sombre (défaut) / Clair + synchro cockpit iframe ---------- */
+  const themeBtn = document.getElementById('theme-toggle');
+  function currentTheme() {
+    return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+  function syncThemeUI() {
+    const t = currentTheme();
+    if (themeBtn) {
+      themeBtn.setAttribute('data-mode', t);
+      themeBtn.setAttribute('aria-label', t === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
+      themeBtn.hidden = false;
+    }
+    const frame = document.getElementById('ck-frame');
+    if (frame && frame.src) {
+      const u = new URL(frame.src, location.href);
+      u.searchParams.set('theme', t);
+      if (frame.src !== u.href) frame.src = u.href;
+    }
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ass-theme', next); } catch (_) {}
+      syncThemeUI();
+    });
+    syncThemeUI();
+  }
+
+  /* ---------- 1. Rideau d'ouverture startup (1 fois/session, sans bouton Passer visible) ---------- */
+  const curtain = document.getElementById('intro-curtain');
+  const introCounter = document.getElementById('intro-counter');
+  const introDemos = document.getElementById('intro-demos');
+  const introBar = document.getElementById('intro-bar-fill');
+  const introReady = document.getElementById('intro-ready');
+  let introTimer = null;
+  let readyTimer = null;
+
+  function finishIntro() {
+    if (!curtain) return;
+    clearTimeout(introTimer);
+    clearTimeout(readyTimer);
+    curtain.classList.add('is-leaving');
+    document.body.classList.remove('is-intro-active');
+    try { sessionStorage.setItem('gal-intro-seen', '1'); } catch (_) {}
+    setTimeout(() => {
+      curtain.classList.add('is-done');
+      startHeroCount();
+    }, 560);
+  }
+
+  function playIntro() {
+    if (!curtain || reducedMotion || sp.get('nointro') === '1') {
+      if (curtain) curtain.classList.add('is-done');
+      document.body.classList.remove('is-intro-active');
+      startHeroCount();
+      return;
+    }
+    introReady.textContent = '';
+    curtain.classList.remove('is-done', 'is-leaving');
+    document.body.classList.add('is-intro-active');
+    introBar.style.transform = 'scaleX(0.05)';
+    requestAnimationFrame(() => requestAnimationFrame(() => { introBar.style.transform = 'scaleX(1)'; }));
+
+    const t0 = performance.now();
+    function step(now) {
+      const k = Math.min(1, (now - t0) / 1180);
+      introCounter.textContent = String(Math.round(k * 24)).padStart(2, '0');
+      introDemos.textContent = String(Math.round(k * 73)).padStart(2, '0');
+      if (k < 1 && !curtain.classList.contains('is-leaving')) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    readyTimer = setTimeout(() => { introReady.textContent = 'ATELIER CALIBRÉ · PRÊT.'; }, 1220);
+    introTimer = setTimeout(finishIntro, 1880);
+  }
+
+  if (curtain) {
+    curtain.addEventListener('click', finishIntro);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !curtain.classList.contains('is-done')) finishIntro();
+    });
+  }
+  const replayBtn = document.getElementById('replay-intro');
+  if (replayBtn) replayBtn.addEventListener('click', playIntro);
+
+  /* ---------- 2. Compteurs animés (number-ticker) ---------- */
+  const countEls = [...document.querySelectorAll('[data-count]')];
+  let heroCounted = false;
+  function startHeroCount() {
+    if (heroCounted) return;
+    heroCounted = true;
+    countEls.forEach((el) => {
+      const target = Number(el.dataset.count) || 0;
+      el.setAttribute('aria-label', String(target));
+      if (reducedMotion || sp.get('noticker') === '1') {
+        el.textContent = String(target);
+        return;
+      }
+      const start = performance.now();
+      const dur = 850;
+      function tick(now) {
+        const k = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (k < 1) requestAnimationFrame(tick);
+        else el.textContent = String(target);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  const seen = (() => { try { return sessionStorage.getItem('gal-intro-seen') === '1'; } catch (_) { return false; } })();
+  if (sp.get('intro') === '1' || (!seen && sp.get('nointro') !== '1')) playIntro();
+  else startHeroCount();
+
+  /* ---------- 3. Mot qui tourne dans le titre ([penser / vérifier / chercher / structurer / douter]) ---------- */
+  const rotSlot = document.getElementById('hero-rot');
+  if (rotSlot && !reducedMotion) {
+    const words = (rotSlot.dataset.rotate || 'penser').split(',').map((w) => w.trim()).filter(Boolean);
+    let idx = 0;
+    if (words.length > 1) {
+      setInterval(() => {
+        if (document.hidden) return;
+        const old = rotSlot.querySelector('.rot-word');
+        if (!old) return;
+        idx = (idx + 1) % words.length;
+        old.classList.remove('is-in');
+        old.classList.add('is-out');
+        setTimeout(() => {
+          old.textContent = words[idx];
+          old.classList.remove('is-out');
+          old.style.transform = 'translateY(28%)';
+          void old.offsetWidth;
+          old.style.transform = '';
+          old.classList.add('is-in');
+        }, 210);
+      }, 2500);
+    }
+  }
+
+  /* ---------- 4. TL;DR en défilement horizontal épinglé (pinned-horizontal-scroll) ---------- */
+  const pinCarouselMQ = window.matchMedia('(max-width: 960px), (prefers-reduced-motion: reduce)');
+  const tldrPin = document.querySelector('[data-pinned]');
+  const tldrTrack = document.getElementById('tldr-track');
+  const tldrSticky = tldrPin ? tldrPin.querySelector('.tldr-sticky') : null;
+  const tldrViewport = tldrPin ? tldrPin.querySelector('.tldr-viewport') : null;
+  const tldrReadout = document.getElementById('tldr-step-readout');
+  const tldrFill = document.getElementById('tldr-progress-fill');
+  let tldrDistance = 0;
+
+  function layoutPinned() {
+    if (!tldrPin || !tldrTrack || !tldrSticky || !tldrViewport) return;
+    const isCarousel = pinCarouselMQ.matches;
+    tldrPin.classList.toggle('is-carousel', isCarousel);
+    if (isCarousel) {
+      tldrPin.style.height = '';
+      tldrTrack.style.transform = '';
+      if (tldrFill) tldrFill.style.transform = 'scaleX(1)';
+      if (tldrReadout) tldrReadout.textContent = '04 ÉTAPES';
+      return;
+    }
+    tldrDistance = Math.max(0, tldrTrack.scrollWidth - tldrViewport.clientWidth);
+    tldrPin.style.height = `${tldrSticky.clientHeight + tldrDistance + 120}px`;
+    updatePinned();
+  }
+
+  function updatePinned() {
+    if (!tldrPin || pinCarouselMQ.matches) return;
+    const scrolled = Math.max(0, Math.min(tldrDistance, 64 - tldrPin.getBoundingClientRect().top));
+    tldrTrack.style.transform = `translate3d(${-scrolled}px, 0, 0)`;
+    const p = tldrDistance > 0 ? scrolled / tldrDistance : 0;
+    if (tldrFill) tldrFill.style.transform = `scaleX(${(0.25 + p * 0.75).toFixed(3)})`;
+    const step = Math.min(4, Math.max(1, Math.floor(p * 3.99) + 1));
+    if (tldrReadout) tldrReadout.textContent = `${String(step).padStart(2, '0')} / 04`;
+  }
+
+  /* ---------- 5. Onglets accessibles (Démo & Installation) ---------- */
   function setupTabs(list) {
-    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
-    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    function select(index, focus) {
-      tabs.forEach(function (t, i) {
-        var on = i === index;
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    function select(i, focus) {
+      tabs.forEach((t, k) => {
+        const on = k === i;
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
-        if (panels[i]) panels[i].hidden = !on;
+        if (panels[k]) panels[k].hidden = !on;
       });
-      if (focus) tabs[index].focus();
-      requestTick();
+      if (focus) tabs[i].focus();
+      if (!reducedMotion && panels[i]) triggerFlagsIn(panels[i]);
     }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(i, false); });
-      tab.addEventListener('keydown', function (e) {
-        var next = null;
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i, false));
+      t.addEventListener('keydown', (e) => {
+        let next = null;
         if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
         else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
         else if (e.key === 'Home') next = 0;
@@ -62,401 +223,284 @@
     list.hidden = false;
     select(0, false);
   }
+  document.querySelectorAll('[role="tablist"]').forEach(setupTabs);
 
-  /* ---------- Copie ---------- */
+  /* ---------- 6. Erreurs rouges / garde-fous déclenchés au défilement ---------- */
+  function triggerFlagsIn(scope) {
+    const items = [...scope.querySelectorAll('[data-scroll-flags] li')];
+    items.forEach((li, idx) => {
+      if (reducedMotion) {
+        li.classList.add('is-flagged');
+        return;
+      }
+      setTimeout(() => li.classList.add('is-flagged'), idx * 140);
+    });
+  }
+
+  const demoSec = document.getElementById('demo');
+  if (demoSec) {
+    if (reducedMotion) {
+      triggerFlagsIn(demoSec);
+    } else {
+      const demoIO = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const visiblePanel = demoSec.querySelector('[role="tabpanel"]:not([hidden])');
+            if (visiblePanel) triggerFlagsIn(visiblePanel);
+          }
+        });
+      }, { threshold: 0.25 });
+      demoIO.observe(demoSec);
+    }
+  }
+
+  /* ---------- 7. Cockpit contextualisé des composants live ---------- */
+  const cockpitData = {
+    'waterfall-chart': {
+      name: 'Cascade d’écarts (Waterfall chart)',
+      crumb: 'Trésorerie (Cascade)',
+      q: "« D'où vient cet écart entre le solde de départ et le solde final ? »"
+    },
+    'treemap-drill': {
+      name: 'Carte proportionnelle navigable (Treemap)',
+      crumb: 'Budget annuel (Treemap)',
+      q: '« Quel poste pèse le plus dans le budget, et comment creuser sans tout surcharger ? »'
+    },
+    'what-if-slider': {
+      name: 'Simulateur à curseur (« Et si… »)',
+      crumb: 'Simulateur « Et si… »',
+      q: '« Que change ce réglage tout de suite face à la référence initiale ? »'
+    },
+    'version-diff': {
+      name: 'Comparateur de versions (Version Diff)',
+      crumb: 'Comparateur v2.4 (Diff)',
+      q: '« Qu’est-ce qui a été ajouté ou supprimé exactement entre deux états ? »'
+    },
+    'semantic-zoom-timeline': {
+      name: 'Frise à zoom sémantique',
+      crumb: 'Feuille de route (Frise)',
+      q: '« Comment lire trois ans de jalons puis zoomer sur une semaine sans bruit ? »'
+    },
+    'kanban-board': {
+      name: 'Tableau Kanban accessible',
+      crumb: 'Production (Kanban)',
+      q: '« Où bloquent les tâches en cours et comment déplacer une carte uniquement au clavier ? »'
+    }
+  };
+  let activeCockpitSlug = 'waterfall-chart';
+  const ckFrame = document.getElementById('ck-frame');
+  const ckName = document.getElementById('ck-name');
+  const ckQ = document.getElementById('ck-q');
+  const ckCrumb = document.getElementById('ck-crumb');
+  const ckLibLink = document.getElementById('ck-lib-link');
+  const ckCopyBtn = document.getElementById('ck-copy');
+
+  document.querySelectorAll('[data-ck]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = btn.dataset.ck;
+      const meta = cockpitData[slug];
+      if (!meta) return;
+      activeCockpitSlug = slug;
+      document.querySelectorAll('[data-ck]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      if (ckName) ckName.textContent = meta.name;
+      if (ckQ) ckQ.textContent = meta.q;
+      if (ckCrumb) ckCrumb.textContent = meta.crumb;
+      if (ckLibLink) ckLibLink.href = `composants/#${slug}`;
+      if (ckFrame) ckFrame.src = `composants/${slug}/demo.html?theme=${currentTheme()}`;
+    });
+  });
+  if (ckCopyBtn) {
+    ckCopyBtn.addEventListener('click', () => {
+      const prompt = `Intègre le composant « ${activeCockpitSlug} » issu de website/composants/${activeCockpitSlug}/ avec ux-component-library, branché sur les jetons CSS --ui-* du projet.`;
+      copyText(prompt).then(() => toast(`Prompt de ${activeCockpitSlug} copié`), () => toast('Copie impossible'));
+    });
+  }
+
+  /* ---------- 8. Copie presse-papiers ---------- */
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement('textarea');
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
       ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
       document.body.removeChild(ta);
-      if (ok) resolve(); else reject(new Error('copie refusée'));
+      if (ok) resolve(); else reject(new Error('copy'));
     });
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function (btn) {
-    var targetId = btn.getAttribute('data-copy-target');
-    var getText = function () {
-      if (targetId) { var el = document.getElementById(targetId); return el ? el.textContent.trim() : ''; }
-      return btn.getAttribute('data-copy');
-    };
-    var label = btn.getAttribute('data-label');
-    if (!label && targetId) {
-      var item = btn.closest('details');
-      var name = item ? item.querySelector('.t-name') : null;
-      label = name ? 'Copier le prompt du skill ' + name.textContent.trim() : 'Copier le prompt';
-    }
-    btn.setAttribute('aria-label', label || 'Copier : ' + getText());
+
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    const targetId = btn.getAttribute('data-copy-target');
     btn.hidden = false;
-    btn.addEventListener('click', function () {
-      copyText(getText()).then(function () {
-        toast(targetId ? 'Prompt copié : remplacez les crochets puis collez-le' : 'Copié dans le presse-papiers');
-      }, function () {
-        toast('Copie impossible : sélectionnez le texte à la main');
-      });
+    btn.addEventListener('click', () => {
+      const txt = targetId ? (document.getElementById(targetId)?.textContent || '').trim() : btn.getAttribute('data-copy');
+      copyText(txt).then(
+        () => toast(targetId ? 'Prompt copié dans le presse-papiers' : 'Commande copiée'),
+        () => toast('Copie impossible : sélectionnez le texte à la main')
+      );
     });
   });
 
-  /* ---------- Niveau de rigueur ---------- */
-  var seg = document.querySelector('.profile-text .seg');
-  if (seg) {
-    var radios = Array.prototype.slice.call(seg.querySelectorAll('[role="radio"]'));
-    var descs = document.querySelectorAll('[data-level-desc]');
-    var levelLabel = document.getElementById('profile-level');
-    var names = { legere: 'légère', standard: 'standard', stricte: 'stricte' };
-    var setLevel = function (index, focus) {
-      var level = radios[index].getAttribute('data-level');
-      radios.forEach(function (r, i) {
-        r.setAttribute('aria-checked', i === index ? 'true' : 'false');
-        r.tabIndex = i === index ? 0 : -1;
+  /* ---------- 9. Profil projet interactif (Légère / Standard / Stricte) ---------- */
+  const profSeg = document.querySelector('.profile-text .seg');
+  if (profSeg) {
+    const radios = [...profSeg.querySelectorAll('[role="radio"]')];
+    const descs = document.querySelectorAll('[data-level-desc]');
+    const levelLabel = document.getElementById('profile-level');
+    const names = { legere: 'légère', standard: 'standard', stricte: 'stricte' };
+    function setLevel(i, focus) {
+      const lvl = radios[i].dataset.level;
+      radios.forEach((r, k) => {
+        r.setAttribute('aria-checked', k === i ? 'true' : 'false');
+        r.tabIndex = k === i ? 0 : -1;
       });
-      Array.prototype.forEach.call(descs, function (d) { d.classList.toggle('is-on', d.getAttribute('data-level-desc') === level); });
-      if (levelLabel) levelLabel.textContent = names[level];
-      if (focus) radios[index].focus();
-    };
-    radios.forEach(function (r, i) {
-      r.addEventListener('click', function () { setLevel(i, false); });
-      r.addEventListener('keydown', function (e) {
-        var next = null;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % radios.length;
-        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + radios.length) % radios.length;
-        if (next !== null) { e.preventDefault(); setLevel(next, true); }
+      descs.forEach((d) => d.classList.toggle('is-on', d.dataset.levelDesc === lvl));
+      if (levelLabel) levelLabel.textContent = names[lvl];
+      if (focus) radios[i].focus();
+    }
+    radios.forEach((r, i) => {
+      r.addEventListener('click', () => setLevel(i, false));
+      r.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); setLevel((i + 1) % radios.length, true); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); setLevel((i - 1 + radios.length) % radios.length, true); }
       });
     });
-    seg.hidden = false;
+    profSeg.parentElement.hidden = false;
+    profSeg.hidden = false;
     setLevel(1, false);
   }
 
-  /* ---------- Version des prompts : skills installés ou lien GitHub ---------- */
-  var modeSeg = document.querySelector('[data-prompt-mode]');
-  if (modeSeg) {
-    var REPO = 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/';
-    var prompts = Array.prototype.map.call(document.querySelectorAll('.track .prompt-full'), function (el) {
-      return { el: el, original: el.textContent };
-    });
-    var hint = document.querySelector('[data-mode-hint]');
-    var modeRadios = Array.prototype.slice.call(modeSeg.querySelectorAll('[role="radio"]'));
-    var toWeb = function (text) {
-      return text.replace(/^Utilise le skill ([a-z-]+)(.*)$/m, function (_, name, rest) {
-        return 'Lis ' + REPO + name + '/SKILL.md (et les fiches de son dossier references/ quand il te le demande), puis applique ce skill' + rest;
+  /* ---------- 10. Mode prompts 24 skills (Installé vs ChatGPT / Gemini web) ---------- */
+  const modeWrap = document.querySelector('.prompt-mode');
+  if (modeWrap) {
+    const modeRadios = [...modeWrap.querySelectorAll('[role="radio"]')];
+    const modeHint = modeWrap.querySelector('[data-mode-hint]');
+    const pres = [...document.querySelectorAll('#skills .prompt-full')];
+    pres.forEach((pre) => { pre.dataset.installed = pre.textContent; });
+    function setMode(i, focus) {
+      const mode = modeRadios[i].dataset.mode;
+      modeRadios.forEach((r, k) => {
+        r.setAttribute('aria-checked', k === i ? 'true' : 'false');
+        r.tabIndex = k === i ? 0 : -1;
       });
-    };
-    var setMode = function (index, focus) {
-      var web = modeRadios[index].getAttribute('data-mode') === 'web';
-      modeRadios.forEach(function (r, i) {
-        r.setAttribute('aria-checked', i === index ? 'true' : 'false');
-        r.tabIndex = i === index ? 0 : -1;
+      pres.forEach((pre) => {
+        const item = pre.closest('.track-item');
+        const slug = item ? item.querySelector('.t-name').textContent.trim() : 'start-here';
+        if (mode === 'web') {
+          pre.textContent = `Lis https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/${slug}/SKILL.md et applique-le à ma demande ci-dessous :\n[Décris ton besoin et colle le contexte utile]`;
+        } else {
+          pre.textContent = pre.dataset.installed;
+        }
       });
-      prompts.forEach(function (pr) { pr.el.textContent = web ? toWeb(pr.original) : pr.original; });
-      if (hint) hint.textContent = web
-        ? 'Les prompts commencent par le lien GitHub du skill : votre assistant le lit en ligne, aucune installation nécessaire.'
-        : 'Les prompts commencent par « Utilise le skill… » : votre assistant trouve le skill dans votre projet.';
-      if (focus) modeRadios[index].focus();
-    };
-    modeRadios.forEach(function (r, i) {
-      r.addEventListener('click', function () { setMode(i, false); });
-      r.addEventListener('keydown', function (e) {
-        var next = null;
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % modeRadios.length;
-        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + modeRadios.length) % modeRadios.length;
-        if (next !== null) { e.preventDefault(); setMode(next, true); }
-      });
-    });
-    modeSeg.closest('.prompt-mode').hidden = false;
-    setMode(0, false);
-  }
-
-  /* ---------- Avant / après : curseur accessible (input range) + glisser sur l'image ---------- */
-  var baFrame = document.querySelector('[data-ba]');
-  var baRange = document.querySelector('[data-ba-range]');
-  if (baFrame && baRange) {
-    var setBa = function (v) { baFrame.style.setProperty('--ba', clamp(v, 0, 100) + '%'); baRange.value = Math.round(clamp(v, 0, 100)); };
-    baRange.addEventListener('input', function () { setBa(parseFloat(baRange.value)); });
-    var dragging = false;
-    var fromPointer = function (e) { var r = baFrame.getBoundingClientRect(); setBa((e.clientX - r.left) / r.width * 100); };
-    baFrame.addEventListener('pointerdown', function (e) { dragging = true; baFrame.setPointerCapture(e.pointerId); fromPointer(e); });
-    baFrame.addEventListener('pointermove', function (e) { if (dragging) fromPointer(e); });
-    baFrame.addEventListener('pointerup', function () { dragging = false; });
-    baFrame.addEventListener('pointercancel', function () { dragging = false; });
-    baRange.closest('.ba-control').hidden = false;
-    setBa(50);
-  }
-
-  /* ---------- Thème ---------- */
-  var themeBtn = document.getElementById('theme-toggle');
-  if (themeBtn) {
-    var current = function () {
-      var forced = root.getAttribute('data-theme');
-      if (forced) return forced;
-      return 'light'; /* le papier clair est l'identité par défaut */
-    };
-    var refresh = function () {
-      var mode = current();
-      themeBtn.setAttribute('data-mode', mode);
-      themeBtn.setAttribute('aria-label', mode === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
-    };
-    themeBtn.addEventListener('click', function () {
-      var next = current() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('ass-theme', next); } catch (e) { /* choix valable pour cette visite */ }
-      refresh();
-    });
-    themeBtn.hidden = false;
-    refresh();
-  }
-
-  /* ---------- Scènes pilotées par le scroll ---------- */
-  var hero = document.querySelector('[data-scene]');
-  var track = document.querySelector('[data-track]');
-  var wide = mq('(min-width: 961px)');
-  var ticking = false;
-
-  /* Mise en cache : pour chaque section épinglée, ses scénarios et leurs éléments animés. */
-  var pins = Array.prototype.map.call(document.querySelectorAll('[data-pin]'), function (section) {
-    var scenarios = Array.prototype.map.call(section.querySelectorAll('.scenario'), function (sc) {
-      return {
-        el: sc,
-        steps: Array.prototype.map.call(sc.querySelectorAll('[data-at]'), function (el) {
-          return { el: el, at: parseFloat(el.getAttribute('data-at')) };
-        }),
-        before: sc.querySelector('.pane-before'),
-        after: sc.querySelector('.pane-after')
-      };
-    });
-    var stepper = section.querySelector('.stepper');
-    return {
-      section: section,
-      scenarios: scenarios,
-      stepper: stepper,
-      stepButtons: stepper ? Array.prototype.slice.call(stepper.querySelectorAll('[data-step]')) : []
-    };
-  });
-
-  function pinActive() { return !reduced && wide.matches; }
-
-  function applyScenario(sc, p) {
-    sc.steps.forEach(function (s) { setVar(s.el, '--r', clamp((p - s.at) / 0.06, 0, 1)); });
-    if (sc.before) setVar(sc.before, '--s', clamp((p - 0.32) / 0.14, 0, 1));
-    if (sc.after) setVar(sc.after, '--a', clamp((p - 0.48) / 0.1, 0, 1));
-  }
-
-  function updateStepper(pin, p, active) {
-    if (!pin.stepper) return;
-    pin.stepper.hidden = !active;
-    var idx = p < 0.4 ? 0 : (p < 0.55 ? 1 : 2);
-    pin.stepButtons.forEach(function (b, i) {
-      if (i === idx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-    });
-  }
-
-  function update() {
-    ticking = false;
-    var vh = window.innerHeight;
-    setVar(root, '--page', clamp(window.scrollY / Math.max(1, root.scrollHeight - vh), 0, 1));
-
-    var active = pinActive();
-    pins.forEach(function (pin) {
-      pin.section.classList.toggle('is-pinned', active);
-      var p = 1;
-      if (active) {
-        var r = pin.section.getBoundingClientRect();
-        p = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-      }
-      pin.scenarios.forEach(function (sc) { if (!sc.el.hidden) applyScenario(sc, p); });
-      updateStepper(pin, p, active);
-    });
-
-    if (reduced) {
-      if (hero) setVar(hero, '--p', 0);
-      if (track) setVar(track, '--t', 1);
-      return;
+      if (modeHint) modeHint.textContent = mode === 'web'
+        ? 'Mode sans installation : pointe directement vers le SKILL.md sur GitHub.'
+        : 'Les prompts commencent par « Utilise le skill… ».';
+      if (focus) modeRadios[i].focus();
     }
-    if (hero) {
-      var hr = hero.getBoundingClientRect();
-      if (hr.bottom > 0) setVar(hero, '--p', clamp(-hr.top / Math.max(1, hr.height), 0, 1));
-    }
-    if (track) {
-      var tr = track.getBoundingClientRect();
-      setVar(track, '--t', clamp((vh * 0.6 - tr.top) / Math.max(1, tr.height), 0, 1));
-    }
-  }
-  function requestTick() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-
-  /* Défilement animé maison (le défilement doux natif n'est pas fiable partout), instantané en mouvement réduit. */
-  var scrollAnim = null;
-  function scrollToY(target) {
-    if (scrollAnim) cancelAnimationFrame(scrollAnim);
-    var start = window.scrollY, dist = target - start, t0 = null, dur = 450;
-    if (reduced || Math.abs(dist) < 2) { window.scrollTo(0, target); return; }
-    var stop = function () { if (scrollAnim) cancelAnimationFrame(scrollAnim); scrollAnim = null; window.removeEventListener('wheel', stop); window.removeEventListener('touchstart', stop); };
-    window.addEventListener('wheel', stop, { passive: true, once: true });
-    window.addEventListener('touchstart', stop, { passive: true, once: true });
-    var stepFn = function (ts) {
-      if (t0 === null) t0 = ts;
-      var k = clamp((ts - t0) / dur, 0, 1);
-      var e = 1 - Math.pow(1 - k, 3);
-      window.scrollTo(0, start + dist * e);
-      if (k < 1) scrollAnim = requestAnimationFrame(stepFn); else stop();
-    };
-    scrollAnim = requestAnimationFrame(stepFn);
+    modeRadios.forEach((r, i) => r.addEventListener('click', () => setMode(i, false)));
+    modeWrap.hidden = false;
   }
 
-  /* Barre d'étapes : aller directement à un moment de la démo, au clic comme au clavier. */
-  pins.forEach(function (pin) {
-    pin.stepButtons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var s = pin.section;
-        var target = s.getBoundingClientRect().top + window.scrollY + (s.offsetHeight - window.innerHeight) * parseFloat(b.getAttribute('data-step'));
-        scrollToY(target);
+  /* ---------- 11. Spotlight + Révélations GPU + Barre de lecture ---------- */
+  if (finePointer) {
+    document.querySelectorAll('.pole-col').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
+        card.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
       });
     });
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.tabs'), setupTabs);
-  window.addEventListener('scroll', requestTick, { passive: true });
-  window.addEventListener('resize', requestTick);
-  if (wide.addEventListener) wide.addEventListener('change', requestTick);
-
-  /* La préférence « réduire les animations » peut changer pendant la visite. */
-  if (motionQuery.addEventListener) {
-    motionQuery.addEventListener('change', function (e) {
-      reduced = e.matches;
-      root.classList.toggle('static', reduced);
-      if (reduced) Array.prototype.forEach.call(document.querySelectorAll('.reveal'), function (el) { el.classList.add('is-in'); });
-      requestTick();
-    });
-  }
-  update();
-
-  /* Pointeur : inclinaison de la pile (souris uniquement, pas au toucher) */
-  var stack = document.querySelector('.stack');
-  if (stack && hero && mq('(hover: hover) and (pointer: fine)').matches) {
-    var raf = null, tx = 0, ty = 0;
-    hero.addEventListener('pointermove', function (e) {
-      if (reduced) return;
-      var r = hero.getBoundingClientRect();
-      tx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
-      ty = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
-      if (!raf) raf = requestAnimationFrame(function () {
-        raf = null;
-        setVar(stack, '--mx', tx);
-        setVar(stack, '--my', ty);
-      });
-    });
-    hero.addEventListener('pointerleave', function () {
-      setVar(stack, '--mx', 0);
-      setVar(stack, '--my', 0);
-    });
   }
 
-  /* Révélations : ce qui est déjà visible au chargement s'affiche sans animation */
-  var reveals = document.querySelectorAll('.reveal');
-  if (!reduced && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    Array.prototype.forEach.call(reveals, function (el) {
-      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in', 'no-anim');
-      else io.observe(el);
-    });
+  const revealEls = [...document.querySelectorAll('[data-reveal]')];
+  if (reducedMotion) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
-    Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-in'); });
-  }
-})();
-
-/* ===================== Mouvement « lancement » de l'accueil ===================== */
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Chiffres : comptent jusqu'à leur valeur quand ils entrent à l'écran (valeur finale écrite dans le HTML). */
-  var nums = document.querySelectorAll('[data-count]');
-  if (!reduce && 'IntersectionObserver' in window && nums.length) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        var el = en.target, to = +el.getAttribute('data-count'), t0 = performance.now();
-        el.setAttribute('aria-label', String(to));
-        (function step(t) {
-          var k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3);
-          el.textContent = String(Math.round(to * e));
-          if (k < 1) requestAnimationFrame(step);
-        })(t0);
+    const revIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revIO.unobserve(entry.target);
+        }
       });
-    }, { threshold: 0.6 });
-    Array.prototype.forEach.call(nums, function (n) { n.textContent = '0'; io.observe(n); });
+    }, { threshold: 0.08 });
+    revealEls.forEach((el) => revIO.observe(el));
   }
 
-  /* Galerie : le défilement vertical fait glisser la rangée de composants (écran large, mouvement accepté). */
-  var gal = document.querySelector('.gallery');
-  if (gal) {
-    var list = gal.querySelector('.gallery-list'), track = gal.querySelector('.gallery-track');
-    var wide = window.matchMedia('(min-width: 900px)');
-    var dist = 0;
-    var measure = function () {
-      var on = wide.matches && !reduce;
-      gal.classList.toggle('is-pinned', on);
-      if (!on) { gal.style.removeProperty('--g-h'); return; }
-      dist = Math.max(0, list.scrollWidth - document.documentElement.clientWidth);
-      gal.style.setProperty('--g-h', (window.innerHeight + dist) + 'px');
-      update();
-    };
-    var update = function () {
-      if (!gal.classList.contains('is-pinned')) return;
-      var top = gal.getBoundingClientRect().top;
-      var p = Math.min(1, Math.max(0, -top / Math.max(1, dist)));
-      gal.style.setProperty('--g-x', (-p * dist).toFixed(1) + 'px');
-    };
-    /* Au clavier : amener la carte focalisée à l'écran en déplaçant la page, pas la rangée */
-    track.addEventListener('focusin', function (e) {
-      if (!gal.classList.contains('is-pinned')) return;
-      var li = e.target.closest('li'); if (!li) return;
-      var x = li.offsetLeft - (document.documentElement.clientWidth - li.offsetWidth) / 2;
-      var p = Math.min(1, Math.max(0, x / Math.max(1, dist)));
-      window.scrollTo(0, window.scrollY + gal.getBoundingClientRect().top + p * dist);
+  function updateReadingBar() {
+    if (reducedMotion) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = h > 0 ? Math.max(0, Math.min(1, window.scrollY / h)) : 0;
+    root.style.setProperty('--page', ratio.toFixed(4));
+  }
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        updateReadingBar();
+        updatePinned();
+      });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', () => { layoutPinned(); updateReadingBar(); });
+  if (pinCarouselMQ.addEventListener) pinCarouselMQ.addEventListener('change', layoutPinned);
+  layoutPinned();
+  updateReadingBar();
+
+  /* ---------- 12. Palette ⌘K ---------- */
+  const cmdkDlg = document.getElementById('cmdk-dialog');
+  const cmdkInput = document.getElementById('cmdk-input');
+  const cmdkList = document.getElementById('cmdk-list');
+  const cmdkItems = [
+    { label: 'TL;DR : comment ça marche (scroll horizontal)', tag: 'ÉTAPES', run: () => document.getElementById('comment-ca-marche').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Même demande : erreurs relevées au scroll', tag: 'DÉMO', run: () => document.getElementById('demo').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Poste produit : 6 composants live en contexte', tag: 'COCKPIT', run: () => document.getElementById('composants').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Explorer les 73 composants autonomes', tag: 'PAGE', href: 'composants/' },
+    { label: 'Lire le manuel vivant des connaissances + sources', tag: 'PAGE', href: 'connaissances/' },
+    { label: 'Les 24 skills & prompts copiables', tag: 'CATALOGUE', run: () => document.getElementById('skills').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Copier le prompt auto (one-shot)', tag: 'ACTION', run: () => document.getElementById('demarrer').scrollIntoView({ behavior: 'smooth' }) },
+    { label: 'Rejouer l’animation d’ouverture', tag: 'MOTION', run: () => playIntro() }
+  ];
+
+  function renderCmdk() {
+    if (!cmdkList) return;
+    const q = (cmdkInput?.value || '').trim().toLowerCase();
+    const res = cmdkItems.filter((it) => !q || it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q));
+    cmdkList.innerHTML = res.map((it, idx) => `<button type="button" class="cmdk-row" data-cmdk-idx="${idx}"><span>${it.label}</span><small>${it.tag}</small></button>`).join('');
+    cmdkList.querySelectorAll('[data-cmdk-idx]').forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const target = res[idx];
+        cmdkDlg.close();
+        if (target.href) location.href = target.href;
+        else if (target.run) target.run();
+      });
     });
-    window.addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
-    window.addEventListener('resize', measure);
-    if (wide.addEventListener) wide.addEventListener('change', measure);
-    window.addEventListener('load', measure);
-    measure();
   }
-
-  /* Manifeste : chaque mot passe de pâle à plein à mesure que le titre traverse l'écran. */
-  var title = document.querySelector('[data-words]');
-  if (title && !reduce) {
-    var words = [];
-    var walk = function (node) {
-      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
-        if (n.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(function (part) {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-            var w = document.createElement('span'); w.className = 'w'; w.textContent = part; words.push(w); frag.appendChild(w);
-          });
-          n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1) walk(n);
-      });
-    };
-    walk(title);
-    var paint = function () {
-      var r = title.getBoundingClientRect(), vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.5)));
-      words.forEach(function (w, i) {
-        var k = Math.min(1, Math.max(0, p * words.length - i));
-        w.style.setProperty('--wo', (0.22 + 0.78 * k).toFixed(2));
-      });
-    };
-    window.addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true });
-    paint();
+  function openCmdk() {
+    if (!cmdkDlg) return;
+    cmdkInput.value = '';
+    renderCmdk();
+    cmdkDlg.showModal();
+    cmdkInput.focus();
   }
+  const cmdkOpen = document.getElementById('cmdk-open');
+  const cmdkClose = document.getElementById('cmdk-close');
+  if (cmdkOpen) cmdkOpen.addEventListener('click', openCmdk);
+  if (cmdkClose && cmdkDlg) cmdkClose.addEventListener('click', () => cmdkDlg.close());
+  if (cmdkInput) cmdkInput.addEventListener('input', renderCmdk);
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdkDlg?.open) cmdkDlg.close(); else openCmdk();
+    }
+  });
 })();
