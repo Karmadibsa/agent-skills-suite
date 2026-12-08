@@ -1,8 +1,15 @@
-/* Manuel vivant Connaissances : lecture continue, sommaire collant, cartes de sources et démos contextualisées. */
+/* Manuel vivant Connaissances : Principes fondamentaux vs Conseils pratiques,
+   bouton Copier pour mon IA, sommaire collant, cartes de sources et démos live. */
 (() => {
   const FICHES = window.CONNAISSANCES_FICHES || [];
+  const NATURES = [
+    ['tous', 'Tout'],
+    ['principe', 'Principes (10)'],
+    ['conseil', 'Conseils (3)']
+  ];
   const DOMAINES = ['Tous', 'Interface', 'Données', 'Méthode'];
   const qEl = document.getElementById('know-q');
+  const natureEl = document.getElementById('know-natures');
   const filtersEl = document.getElementById('know-filters');
   const countEl = document.getElementById('know-count');
   const listEl = document.getElementById('know-list');
@@ -18,6 +25,7 @@
   const srcSkill = document.getElementById('src-dlg-skill');
   const srcClose = document.getElementById('src-dlg-close');
 
+  let activeNature = 'tous';
   let activeDomain = 'Tous';
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
@@ -33,6 +41,31 @@
     node.append(...children.filter(Boolean));
     return node;
   };
+
+  async function copyPromptIA(f, btn) {
+    const isP = f.nature !== 'conseil';
+    const text = [
+      `Applique ce ${isP ? 'principe fondamental (non négociable)' : 'conseil pratique selon contexte'} [${f.niveau.replace(/[\[\]]/g, '')}] sur l'interface en cours :`,
+      `— ${f.titre}`,
+      `Règle : ${f.article[0]?.p || f.resume}`,
+      `Mise en œuvre : ${f.article[1]?.p || ''}`,
+      `Limite à respecter : ${f.article[2]?.p || ''}`,
+      `Référence : ${f.skill.label} (${f.source})`
+    ].filter(Boolean).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = el('textarea', { readonly: '', style: 'position:fixed;opacity:0' });
+      ta.value = text;
+      document.body.append(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const orig = btn.textContent;
+    btn.textContent = 'Copié pour ton IA ✓';
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  }
 
   function openSourceModal(srcObj, skillObj) {
     if (!srcDlg) return;
@@ -59,6 +92,7 @@
     const refreshTheme = () => {
       const m = currentTheme();
       themeBtn.setAttribute('data-mode', m);
+      themeBtn.setAttribute('aria-checked', String(m === 'dark'));
       themeBtn.setAttribute('aria-label', m === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
     };
     themeBtn.addEventListener('click', () => {
@@ -77,6 +111,7 @@
   const entries = [];
 
   FICHES.forEach((f, idx) => {
+    const isConseil = f.nature === 'conseil';
     if (f.chapitre !== currentChapter) {
       currentChapter = f.chapitre;
       const chapHeading = el('h2', { class: 'know-chapter-banner', text: currentChapter });
@@ -103,7 +138,7 @@
         href: s.url,
         target: '_blank',
         rel: 'noopener noreferrer',
-        text: `Source directe ↗`
+        text: 'Source directe ↗'
       })
     );
     const skillChip = el('a', {
@@ -131,20 +166,48 @@
       }),
       el('p', { class: 'know-demo-foot', text: `${f.composant.nom} — ${f.composant.legende}` }));
 
+    const copyBtn = el('button', {
+      type: 'button',
+      class: 'know-copy-ia',
+      text: 'Copier pour mon IA',
+      onclick: (e) => copyPromptIA(f, e.currentTarget)
+    });
+
     const art = el('article', { class: 'know-entry', id: f.id },
       el('header', { class: 'know-entry-head' },
         el('div', {},
           el('div', { class: 'know-entry-meta' },
-            el('span', { text: `PRINCIPES · ${f.num}` }),
+            el('span', {
+              class: `nature-badge ${isConseil ? 'nature-conseil' : 'nature-principe'}`,
+              text: `${isConseil ? 'CONSEIL' : 'PRINCIPE'} · ${f.num}`
+            }),
             el('span', { text: f.domaine }),
             el('span', { class: 'ev', text: f.niveau })),
-          el('h3', { text: f.titre }))),
+          el('h3', { text: f.titre })),
+        copyBtn),
       el('p', { class: 'know-resume', text: f.resume }),
       el('div', { class: 'know-cols' }, proseCol, demoCol));
 
     listEl.append(art);
     entries.push({ f, node: art });
   });
+
+  if (natureEl) {
+    NATURES.forEach(([val, label]) => {
+      natureEl.append(el('button', {
+        type: 'button',
+        class: 'know-pill',
+        'data-nature': val,
+        'aria-pressed': String(val === activeNature),
+        text: label,
+        onclick: () => {
+          activeNature = val;
+          natureEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.nature === activeNature)));
+          applyFilter();
+        }
+      }));
+    });
+  }
 
   DOMAINES.forEach((dom) => {
     filtersEl.append(el('button', {
@@ -165,15 +228,17 @@
     let shown = 0;
     const activeChapters = new Set();
     entries.forEach(({ f, node }) => {
+      const natOk = activeNature === 'tous' || (f.nature || 'principe') === activeNature;
+      const domOk = activeDomain === 'Tous' || f.domaine === activeDomain;
       const hay = norm([f.titre, f.resume, f.domaine, f.composant.nom, f.source, ...f.article.map((a) => `${a.h} ${a.p}`)].join(' '));
-      const ok = (activeDomain === 'Tous' || f.domaine === activeDomain) && words.every((w) => hay.includes(w));
+      const ok = natOk && domOk && words.every((w) => hay.includes(w));
       node.hidden = !ok;
       if (ok) { shown++; activeChapters.add(f.chapitre); }
     });
     chapters.forEach(({ heading, chap }) => { heading.hidden = !activeChapters.has(chap); });
     countEl.textContent = shown === FICHES.length
-      ? `${FICHES.length} principes vulgarisés · cliquez sur « Inspecter » pour ouvrir la source exacte`
-      : `${shown} sur ${FICHES.length} principes affichés`;
+      ? `${FICHES.filter((x) => x.nature !== 'conseil').length} principes fondamentaux + ${FICHES.filter((x) => x.nature === 'conseil').length} conseils pratiques`
+      : `${shown} sur ${FICHES.length} entrées affichées`;
   }
 
   qEl.addEventListener('input', applyFilter);

@@ -3,6 +3,7 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'charge-cognitive-hick',
     num: '01',
+    nature: 'principe',
     chapitre: 'I. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Limiter les choix simultanés (loi de Hick)',
@@ -29,6 +30,7 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'loi-fitts-pouce',
     num: '02',
+    nature: 'principe',
     chapitre: 'I. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Mettre les actions fréquentes sous le pouce (loi de Fitts)',
@@ -62,6 +64,7 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'divulgation-progressive',
     num: '03',
+    nature: 'principe',
     chapitre: 'I. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Divulgation progressive : l\'essentiel d\'abord, le détail au clic',
@@ -88,6 +91,7 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'semiotique-affordances',
     num: '04',
+    nature: 'principe',
     chapitre: 'I. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Sémiotique & affordances : un signe = un sens unique',
@@ -114,6 +118,7 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'latence-percue-etats',
     num: '05',
+    nature: 'principe',
     chapitre: 'II. Temps, mouvement et contrôle',
     domaine: 'Interface',
     titre: 'Adapter l\'interface aux seuils de latence (et prévoir le vide)',
@@ -140,6 +145,7 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'continuite-spatiale',
     num: '06',
+    nature: 'principe',
     chapitre: 'II. Temps, mouvement et contrôle',
     domaine: 'Interface',
     titre: 'Garder ses repères quand une vue s\'ouvre (View Transitions)',
@@ -166,6 +172,7 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'filtres-manipulation-directe',
     num: '07',
+    nature: 'principe',
     chapitre: 'II. Temps, mouvement et contrôle',
     domaine: 'Interface',
     titre: 'Manipulation directe : voir ses filtres actifs et agir dessus',
@@ -192,6 +199,7 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'retour-non-bloquant-annulation',
     num: '08',
+    nature: 'principe',
     chapitre: 'II. Temps, mouvement et contrôle',
     domaine: 'Méthode',
     titre: 'Privilégier le droit à l\'erreur (Annuler) aux modales d\'alerte',
@@ -218,7 +226,8 @@ window.CONNAISSANCES_FICHES = [
   {
     id: 'encodage-cleveland-mcgill',
     num: '09',
-    chapitre: 'III. Faire parler les chiffres sans tromper',
+    nature: 'principe',
+    chapitre: 'III. Données et sincérité — Principes',
     domaine: 'Données',
     titre: 'Choisir la longueur avant l\'angle (Cleveland & McGill)',
     resume: 'L\'œil compare avec précision des barres alignées sur zéro, pas des parts de camembert ni des aires.',
@@ -242,87 +251,10 @@ window.CONNAISSANCES_FICHES = [
     composant: { slug: 'bar-chart', nom: 'Diagramme en barres', contexte: 'Analyse ventes · Classement produits', legende: 'Comparaison directe sur axe commun à zéro et étiquettes lisibles.' }
   },
   {
-    id: 'objectif-bullet-chart',
-    num: '10',
-    chapitre: 'III. Faire parler les chiffres sans tromper',
-    domaine: 'Données',
-    titre: 'Situer chaque chiffre face à une cible (bullet chart)',
-    resume: 'Un indicateur seul ne dit pas s\'il est bon : associer valeur, cible et zones qualitatives dans un espace compact.',
-    niveau: '[N4]',
-    article: [
-      { h: 'Le principe', p: 'Stephen Few a conçu le graphique en balle (bullet chart) pour remplacer les jauges demi-cercle encombrantes des tableaux de bord : sur une seule ligne, on lit la mesure actuelle, le repère d\'objectif et les seuils bas/moyen/bon.' },
-      { h: 'Ce que ça change concrètement', p: 'Plusieurs indicateurs se comparent verticalement dans la largeur d\'une colonne sans multiplier les graphiques décoratifs.' },
-      { h: 'La limite à garder en tête', p: 'Toujours écrire les valeurs chiffrées et la cible à côté : ne jamais laisser une bande de couleur sans légende numérique.' }
-    ],
-    source: 'Stephen Few (2006), Bullet Graph Design Specification.',
-    sources: [
-      {
-        label: 'Stephen Few (2006) · Bullet Graph Spec (PDF)',
-        niveau: '[N4]',
-        url: 'https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf',
-        ceQuelleDit: 'Remplace les compteurs de voiture sur les dashboards par une barre linéaire compacte associant valeur réelle, trait d’objectif et bandes d’arrière-plan qualitatives.',
-        application: 'Chaque KPI cible est rendu avec ses bornes exactes et son écart textuel à l’objectif.'
-      }
-    ],
-    skill: { label: 'ux-dataviz-admin · fiche 11', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md' },
-    composant: { slug: 'bullet-chart', nom: 'Barre-objectif (bullet chart)', contexte: 'Tableau de bord direction · KPI trimestriel', legende: 'Valeur mesurée, barre cible et zones de performance en ligne.' }
-  },
-  {
-    id: 'ecart-waterfall-chart',
-    num: '11',
-    chapitre: 'III. Faire parler les chiffres sans tromper',
-    domaine: 'Données',
-    titre: 'Décomposer un passage entre deux chiffres (cascade)',
-    resume: 'Pour expliquer comment on passe d\'un solde de départ à un solde final, montrer chaque contribution positive et négative.',
-    niveau: '[N4]',
-    article: [
-      { h: 'Le principe', p: 'Comparer seulement « avant = 4 200 € » et « après = 3 370 € » laisse la cause invisible. Un pont en cascade accroche chaque barre là où la précédente s\'est arrêtée pour rendre visibles apports et pertes.' },
-      { h: 'Ce que ça change concrètement', p: 'Les totaux restent en couleur neutre, chaque variation porte son signe (+ ou −) en texte autant qu\'en couleur, et des pointillés relient les paliers.' },
-      { h: 'La limite à garder en tête', p: 'Rester sous 8 étapes intermédiaires sur un même graphique ; au-delà, regrouper les postes mineurs sous « Autres ».' }
-    ],
-    source: 'Graphiques décisionnels (ux-dataviz-admin · fiche 10).',
-    sources: [
-      {
-        label: 'ux-dataviz-admin · Fiche 10 Graphiques décisionnels',
-        niveau: '[N4]',
-        url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md',
-        ceQuelleDit: 'Documente quand préférer un graphique en cascade à deux barres côte à côte, comment préserver les signes +/− au lecteur d’écran et comment traiter les totaux partiels.',
-        application: 'Implémenté dans le composant #41 waterfall-chart avec cumul navigable au clavier.'
-      }
-    ],
-    skill: { label: 'ux-dataviz-admin · fiche 10', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md' },
-    composant: { slug: 'waterfall-chart', nom: 'Cascade (waterfall chart)', contexte: 'Suivi de trésorerie · Écart mensuel', legende: 'Hausses, baisses signées et solde cumulé inspectables au clavier.' }
-  },
-  {
-    id: 'simulation-what-if',
-    num: '12',
-    chapitre: 'III. Faire parler les chiffres sans tromper',
-    domaine: 'Données',
-    titre: 'Remplacer le formulaire figé par une simulation en direct',
-    resume: 'Quand l\'utilisateur cherche un compromis, laisser glisser le paramètre clé et afficher le nouvel équilibre sans rechargement.',
-    niveau: '[N4]',
-    article: [
-      { h: 'Le principe', p: 'Un écran qui oblige à taper un montant, cliquer sur « Calculer » puis retenir l\'ancien résultat interdit l\'exploration. Un curseur relié directement au résultat calculé montre la sensibilité d\'un choix.' },
-      { h: 'Ce que ça change concrètement', p: 'Conserver la valeur de départ comme repère visible permet de jauger immédiatement le gain ou le coût du réglage testé.' },
-      { h: 'La limite à garder en tête', p: 'Assurer la manipulation au clavier (flèches sur input range) et utiliser tabular-nums pour éviter que les chiffres tremblent.' }
-    ],
-    source: 'Rétroaction immédiate & typographie numérique.',
-    sources: [
-      {
-        label: 'ux-dataviz-admin · Fiche 10 & tabular-nums',
-        niveau: '[N4]',
-        url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md',
-        ceQuelleDit: 'Un simulateur direct doit garder la courbe ou le repère de référence figé en arrière-plan pour éviter de perdre l’ordre de grandeur pendant le glissement.',
-        application: 'Mise en œuvre dans #59 what-if-slider avec mise à jour immédiate et tabular-nums.'
-      }
-    ],
-    skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
-    composant: { slug: 'what-if-slider', nom: 'Simulateur à curseur', contexte: 'Prévision budgétaire · Hypothèse d\'épargne', legende: 'Recalcul en direct avec scénario initial visible en repère.' }
-  },
-  {
     id: 'fraicheur-qualite-donnees',
-    num: '13',
-    chapitre: 'III. Faire parler les chiffres sans tromper',
+    num: '10',
+    nature: 'principe',
+    chapitre: 'III. Données et sincérité — Principes',
     domaine: 'Données',
     titre: 'Afficher l\'âge d\'une donnée plutôt que feindre le temps réel',
     resume: 'Un chiffre obsolète présenté comme actuel fausse la décision ; toujours dater et donner le geste de mise à jour.',
@@ -344,5 +276,86 @@ window.CONNAISSANCES_FICHES = [
     ],
     skill: { label: 'ux-dataviz-admin · fiche 11', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md' },
     composant: { slug: 'data-freshness', nom: 'Badge de fraîcheur des données', contexte: 'Synchronisation connecteur · État cache', legende: 'Horodatage net, simulation d\'ancienneté et relance immédiate.' }
+  },
+  {
+    id: 'objectif-bullet-chart',
+    num: 'C1',
+    nature: 'conseil',
+    chapitre: 'IV. Conseils et choix selon le cas',
+    domaine: 'Données',
+    titre: 'Situer chaque chiffre face à une cible (bullet chart)',
+    resume: 'Un indicateur seul ne dit pas s\'il est bon : associer valeur, cible et zones qualitatives dans un espace compact.',
+    niveau: '[N4]',
+    article: [
+      { h: 'Le conseil', p: 'Stephen Few a conçu le graphique en balle (bullet chart) pour remplacer les jauges demi-cercle encombrantes des tableaux de bord : sur une seule ligne, on lit la mesure actuelle, le repère d\'objectif et les seuils bas/moyen/bon.' },
+      { h: 'Quand l\'utiliser', p: 'Quand plusieurs KPI suivent un objectif chiffré et doivent se comparer verticalement dans une colonne sans multiplier les graphiques décoratifs.' },
+      { h: 'La limite à garder en tête', p: 'Toujours écrire les valeurs chiffrées et la cible à côté : ne jamais laisser une bande de couleur sans légende numérique.' }
+    ],
+    source: 'Stephen Few (2006), Bullet Graph Design Specification.',
+    sources: [
+      {
+        label: 'Stephen Few (2006) · Bullet Graph Spec (PDF)',
+        niveau: '[N4]',
+        url: 'https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf',
+        ceQuelleDit: 'Remplace les compteurs de voiture sur les dashboards par une barre linéaire compacte associant valeur réelle, trait d’objectif et bandes d’arrière-plan qualitatives.',
+        application: 'Chaque KPI cible est rendu avec ses bornes exactes et son écart textuel à l’objectif.'
+      }
+    ],
+    skill: { label: 'ux-dataviz-admin · fiche 11', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md' },
+    composant: { slug: 'bullet-chart', nom: 'Barre-objectif (bullet chart)', contexte: 'Tableau de bord direction · KPI trimestriel', legende: 'Valeur mesurée, barre cible et zones de performance en ligne.' }
+  },
+  {
+    id: 'ecart-waterfall-chart',
+    num: 'C2',
+    nature: 'conseil',
+    chapitre: 'IV. Conseils et choix selon le cas',
+    domaine: 'Données',
+    titre: 'Décomposer un passage entre deux chiffres (cascade)',
+    resume: 'Pour expliquer comment on passe d\'un solde de départ à un solde final, montrer chaque contribution positive et négative.',
+    niveau: '[N4]',
+    article: [
+      { h: 'Le conseil', p: 'Comparer seulement « avant = 4 200 € » et « après = 3 370 € » laisse la cause invisible. Un pont en cascade accroche chaque barre là où la précédente s\'est arrêtée pour rendre visibles apports et pertes.' },
+      { h: 'Quand l\'utiliser', p: 'Utile pour expliquer un écart budgétaire ou d\'audience : totaux neutres, variations signées (+ / −) en texte autant qu\'en couleur.' },
+      { h: 'La limite à garder en tête', p: 'Rester sous 8 étapes intermédiaires sur un même graphique ; au-delà, regrouper les postes mineurs sous « Autres ».' }
+    ],
+    source: 'Graphiques décisionnels (ux-dataviz-admin · fiche 10).',
+    sources: [
+      {
+        label: 'ux-dataviz-admin · Fiche 10 Graphiques décisionnels',
+        niveau: '[N4]',
+        url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md',
+        ceQuelleDit: 'Documente quand préférer un graphique en cascade à deux barres côte à côte, comment préserver les signes +/− au lecteur d’écran et comment traiter les totaux partiels.',
+        application: 'Implémenté dans le composant #41 waterfall-chart avec cumul navigable au clavier.'
+      }
+    ],
+    skill: { label: 'ux-dataviz-admin · fiche 10', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md' },
+    composant: { slug: 'waterfall-chart', nom: 'Cascade (waterfall chart)', contexte: 'Suivi de trésorerie · Écart mensuel', legende: 'Hausses, baisses signées et solde cumulé inspectables au clavier.' }
+  },
+  {
+    id: 'simulation-what-if',
+    num: 'C3',
+    nature: 'conseil',
+    chapitre: 'IV. Conseils et choix selon le cas',
+    domaine: 'Données',
+    titre: 'Remplacer le formulaire figé par une simulation en direct',
+    resume: 'Quand l\'utilisateur cherche un compromis, laisser glisser le paramètre clé et afficher le nouvel équilibre sans rechargement.',
+    niveau: '[N4]',
+    article: [
+      { h: 'Le conseil', p: 'Un écran qui oblige à taper un montant, cliquer sur « Calculer » puis retenir l\'ancien résultat interdit l\'exploration. Un curseur relié directement au résultat calculé montre la sensibilité d\'un choix.' },
+      { h: 'Quand l\'utiliser', p: 'Parfait sur un simulateur financier ou de quota : garder la valeur de départ comme repère visible face au réglage testé.' },
+      { h: 'La limite à garder en tête', p: 'Assurer la manipulation au clavier (flèches sur input range) et utiliser tabular-nums pour éviter que les chiffres tremblent.' }
+    ],
+    source: 'Rétroaction immédiate & typographie numérique.',
+    sources: [
+      {
+        label: 'ux-dataviz-admin · Fiche 10 & tabular-nums',
+        niveau: '[N4]',
+        url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md',
+        ceQuelleDit: 'Un simulateur direct doit garder la courbe ou le repère de référence figé en arrière-plan pour éviter de perdre l’ordre de grandeur pendant le glissement.',
+        application: 'Mise en œuvre dans #59 what-if-slider avec mise à jour immédiate et tabular-nums.'
+      }
+    ],
+    skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
+    composant: { slug: 'what-if-slider', nom: 'Simulateur à curseur', contexte: 'Prévision budgétaire · Hypothèse d\'épargne', legende: 'Recalcul en direct avec scénario initial visible en repère.' }
   }
 ];

@@ -1,12 +1,12 @@
-/* Agent Skills Suite — vitrine vivante Galerie Startup (Porte 6).
-   Animations exclusivement sur transform/opacity/scaleX, entièrement désactivées sous prefers-reduced-motion. */
+/* Agent Skills Suite — Accueil court & dynamique (Galerie Startup).
+   Animations exclusivement sur propriétés GPU + transition fluide du mot rotatif sans saut,
+   entièrement coupées sous prefers-reduced-motion: reduce. */
 (() => {
   'use strict';
 
   const root = document.documentElement;
   const sp = new URLSearchParams(location.search);
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ---------- Toast ---------- */
   const toastEl = document.getElementById('toast');
@@ -19,7 +19,7 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2100);
   }
 
-  /* ---------- Thème Sombre (défaut) / Clair + synchro cockpit iframe ---------- */
+  /* ---------- Thème Sombre (défaut) / Clair ---------- */
   const themeBtn = document.getElementById('theme-toggle');
   function currentTheme() {
     return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
@@ -28,14 +28,9 @@
     const t = currentTheme();
     if (themeBtn) {
       themeBtn.setAttribute('data-mode', t);
+      themeBtn.setAttribute('aria-checked', String(t === 'dark'));
       themeBtn.setAttribute('aria-label', t === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
       themeBtn.hidden = false;
-    }
-    const frame = document.getElementById('ck-frame');
-    if (frame && frame.src) {
-      const u = new URL(frame.src, location.href);
-      u.searchParams.set('theme', t);
-      if (frame.src !== u.href) frame.src = u.href;
     }
   }
   if (themeBtn) {
@@ -48,7 +43,7 @@
     syncThemeUI();
   }
 
-  /* ---------- 1. Rideau d'ouverture startup (1 fois/session, sans bouton Passer visible) ---------- */
+  /* ---------- 1. Rideau d'ouverture startup (1 fois/session, Échap/clic) ---------- */
   const curtain = document.getElementById('intro-curtain');
   const introCounter = document.getElementById('intro-counter');
   const introDemos = document.getElementById('intro-demos');
@@ -104,7 +99,7 @@
   const replayBtn = document.getElementById('replay-intro');
   if (replayBtn) replayBtn.addEventListener('click', playIntro);
 
-  /* ---------- 2. Compteurs animés (number-ticker) ---------- */
+  /* ---------- 2. Compteurs animés ---------- */
   const countEls = [...document.querySelectorAll('[data-count]')];
   let heroCounted = false;
   function startHeroCount() {
@@ -134,68 +129,47 @@
   if (sp.get('intro') === '1' || (!seen && sp.get('nointro') !== '1')) playIntro();
   else startHeroCount();
 
-  /* ---------- 3. Mot qui tourne dans le titre ([penser / vérifier / chercher / structurer / douter]) ---------- */
+  /* ---------- 3. Mot rotatif fluide avec largeur mesurée sans saut ---------- */
   const rotSlot = document.getElementById('hero-rot');
-  if (rotSlot && !reducedMotion) {
+  if (rotSlot) {
     const words = (rotSlot.dataset.rotate || 'penser').split(',').map((w) => w.trim()).filter(Boolean);
+    const sizer = rotSlot.querySelector('.rot-sizer');
+    const wordEl = rotSlot.querySelector('.rot-word');
     let idx = 0;
-    if (words.length > 1) {
+
+    const measure = (w) => {
+      if (!sizer) return;
+      sizer.textContent = w;
+      const wPx = Math.ceil(sizer.getBoundingClientRect().width);
+      if (wPx > 0) rotSlot.style.width = `${wPx}px`;
+    };
+    measure(words[0]);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => measure(words[idx]));
+    }
+    window.addEventListener('resize', () => measure(words[idx]));
+
+    if (!reducedMotion && words.length > 1 && wordEl) {
       setInterval(() => {
         if (document.hidden) return;
-        const old = rotSlot.querySelector('.rot-word');
-        if (!old) return;
         idx = (idx + 1) % words.length;
-        old.classList.remove('is-in');
-        old.classList.add('is-out');
+        const nextWord = words[idx];
+        wordEl.classList.remove('is-in');
+        wordEl.classList.add('is-out');
+        measure(nextWord);
         setTimeout(() => {
-          old.textContent = words[idx];
-          old.classList.remove('is-out');
-          old.style.transform = 'translateY(28%)';
-          void old.offsetWidth;
-          old.style.transform = '';
-          old.classList.add('is-in');
-        }, 210);
-      }, 2500);
+          wordEl.textContent = nextWord;
+          wordEl.classList.remove('is-out');
+          wordEl.classList.add('is-enter');
+          void wordEl.offsetWidth;
+          wordEl.classList.remove('is-enter');
+          wordEl.classList.add('is-in');
+        }, 200);
+      }, 2600);
     }
   }
 
-  /* ---------- 4. TL;DR en défilement horizontal épinglé (pinned-horizontal-scroll) ---------- */
-  const pinCarouselMQ = window.matchMedia('(max-width: 960px), (prefers-reduced-motion: reduce)');
-  const tldrPin = document.querySelector('[data-pinned]');
-  const tldrTrack = document.getElementById('tldr-track');
-  const tldrSticky = tldrPin ? tldrPin.querySelector('.tldr-sticky') : null;
-  const tldrViewport = tldrPin ? tldrPin.querySelector('.tldr-viewport') : null;
-  const tldrReadout = document.getElementById('tldr-step-readout');
-  const tldrFill = document.getElementById('tldr-progress-fill');
-  let tldrDistance = 0;
-
-  function layoutPinned() {
-    if (!tldrPin || !tldrTrack || !tldrSticky || !tldrViewport) return;
-    const isCarousel = pinCarouselMQ.matches;
-    tldrPin.classList.toggle('is-carousel', isCarousel);
-    if (isCarousel) {
-      tldrPin.style.height = '';
-      tldrTrack.style.transform = '';
-      if (tldrFill) tldrFill.style.transform = 'scaleX(1)';
-      if (tldrReadout) tldrReadout.textContent = '04 ÉTAPES';
-      return;
-    }
-    tldrDistance = Math.max(0, tldrTrack.scrollWidth - tldrViewport.clientWidth);
-    tldrPin.style.height = `${tldrSticky.clientHeight + tldrDistance + 120}px`;
-    updatePinned();
-  }
-
-  function updatePinned() {
-    if (!tldrPin || pinCarouselMQ.matches) return;
-    const scrolled = Math.max(0, Math.min(tldrDistance, 64 - tldrPin.getBoundingClientRect().top));
-    tldrTrack.style.transform = `translate3d(${-scrolled}px, 0, 0)`;
-    const p = tldrDistance > 0 ? scrolled / tldrDistance : 0;
-    if (tldrFill) tldrFill.style.transform = `scaleX(${(0.25 + p * 0.75).toFixed(3)})`;
-    const step = Math.min(4, Math.max(1, Math.floor(p * 3.99) + 1));
-    if (tldrReadout) tldrReadout.textContent = `${String(step).padStart(2, '0')} / 04`;
-  }
-
-  /* ---------- 5. Onglets accessibles (Démo & Installation) ---------- */
+  /* ---------- 4. Onglets accessibles (Avant / Après) ---------- */
   function setupTabs(list) {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
     const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
@@ -207,7 +181,7 @@
         if (panels[k]) panels[k].hidden = !on;
       });
       if (focus) tabs[i].focus();
-      if (!reducedMotion && panels[i]) triggerFlagsIn(panels[i]);
+      if (panels[i]) triggerFlagsIn(panels[i]);
     }
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(i, false));
@@ -225,7 +199,7 @@
   }
   document.querySelectorAll('[role="tablist"]').forEach(setupTabs);
 
-  /* ---------- 6. Erreurs rouges / garde-fous déclenchés au défilement ---------- */
+  /* ---------- 5. Drapeaux d'erreur & tracé de la courbe au défilement ---------- */
   function triggerFlagsIn(scope) {
     const items = [...scope.querySelectorAll('[data-scroll-flags] li')];
     items.forEach((li, idx) => {
@@ -233,8 +207,9 @@
         li.classList.add('is-flagged');
         return;
       }
-      setTimeout(() => li.classList.add('is-flagged'), idx * 140);
+      setTimeout(() => li.classList.add('is-flagged'), idx * 130);
     });
+    scope.querySelectorAll('.pane-after').forEach((p) => p.classList.add('is-flagged-anim'));
   }
 
   const demoSec = document.getElementById('demo');
@@ -247,76 +222,15 @@
           if (entry.isIntersecting) {
             const visiblePanel = demoSec.querySelector('[role="tabpanel"]:not([hidden])');
             if (visiblePanel) triggerFlagsIn(visiblePanel);
+            demoIO.disconnect();
           }
         });
-      }, { threshold: 0.25 });
+      }, { threshold: 0.22 });
       demoIO.observe(demoSec);
     }
   }
 
-  /* ---------- 7. Cockpit contextualisé des composants live ---------- */
-  const cockpitData = {
-    'waterfall-chart': {
-      name: 'Cascade d’écarts (Waterfall chart)',
-      crumb: 'Trésorerie (Cascade)',
-      q: "« D'où vient cet écart entre le solde de départ et le solde final ? »"
-    },
-    'treemap-drill': {
-      name: 'Carte proportionnelle navigable (Treemap)',
-      crumb: 'Budget annuel (Treemap)',
-      q: '« Quel poste pèse le plus dans le budget, et comment creuser sans tout surcharger ? »'
-    },
-    'what-if-slider': {
-      name: 'Simulateur à curseur (« Et si… »)',
-      crumb: 'Simulateur « Et si… »',
-      q: '« Que change ce réglage tout de suite face à la référence initiale ? »'
-    },
-    'version-diff': {
-      name: 'Comparateur de versions (Version Diff)',
-      crumb: 'Comparateur v2.4 (Diff)',
-      q: '« Qu’est-ce qui a été ajouté ou supprimé exactement entre deux états ? »'
-    },
-    'semantic-zoom-timeline': {
-      name: 'Frise à zoom sémantique',
-      crumb: 'Feuille de route (Frise)',
-      q: '« Comment lire trois ans de jalons puis zoomer sur une semaine sans bruit ? »'
-    },
-    'kanban-board': {
-      name: 'Tableau Kanban accessible',
-      crumb: 'Production (Kanban)',
-      q: '« Où bloquent les tâches en cours et comment déplacer une carte uniquement au clavier ? »'
-    }
-  };
-  let activeCockpitSlug = 'waterfall-chart';
-  const ckFrame = document.getElementById('ck-frame');
-  const ckName = document.getElementById('ck-name');
-  const ckQ = document.getElementById('ck-q');
-  const ckCrumb = document.getElementById('ck-crumb');
-  const ckLibLink = document.getElementById('ck-lib-link');
-  const ckCopyBtn = document.getElementById('ck-copy');
-
-  document.querySelectorAll('[data-ck]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const slug = btn.dataset.ck;
-      const meta = cockpitData[slug];
-      if (!meta) return;
-      activeCockpitSlug = slug;
-      document.querySelectorAll('[data-ck]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      if (ckName) ckName.textContent = meta.name;
-      if (ckQ) ckQ.textContent = meta.q;
-      if (ckCrumb) ckCrumb.textContent = meta.crumb;
-      if (ckLibLink) ckLibLink.href = `composants/#${slug}`;
-      if (ckFrame) ckFrame.src = `composants/${slug}/demo.html?theme=${currentTheme()}`;
-    });
-  });
-  if (ckCopyBtn) {
-    ckCopyBtn.addEventListener('click', () => {
-      const prompt = `Intègre le composant « ${activeCockpitSlug} » issu de website/composants/${activeCockpitSlug}/ avec ux-component-library, branché sur les jetons CSS --ui-* du projet.`;
-      copyText(prompt).then(() => toast(`Prompt de ${activeCockpitSlug} copié`), () => toast('Copie impossible'));
-    });
-  }
-
-  /* ---------- 8. Copie presse-papiers ---------- */
+  /* ---------- 6. Copie presse-papiers ---------- */
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     return new Promise((resolve, reject) => {
@@ -346,7 +260,7 @@
     });
   });
 
-  /* ---------- 9. Profil projet interactif (Légère / Standard / Stricte) ---------- */
+  /* ---------- 7. Profil projet interactif ---------- */
   const profSeg = document.querySelector('.profile-text .seg');
   if (profSeg) {
     const radios = [...profSeg.querySelectorAll('[role="radio"]')];
@@ -375,7 +289,7 @@
     setLevel(1, false);
   }
 
-  /* ---------- 10. Mode prompts 24 skills (Installé vs ChatGPT / Gemini web) ---------- */
+  /* ---------- 8. Mode prompts 24 skills (Installé vs ChatGPT / Gemini web) ---------- */
   const modeWrap = document.querySelector('.prompt-mode');
   if (modeWrap) {
     const modeRadios = [...modeWrap.querySelectorAll('[role="radio"]')];
@@ -406,18 +320,7 @@
     modeWrap.hidden = false;
   }
 
-  /* ---------- 11. Spotlight + Révélations GPU + Barre de lecture ---------- */
-  if (finePointer) {
-    document.querySelectorAll('.pole-col').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
-        card.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
-      });
-    });
-  }
-
+  /* ---------- 9. Révélations GPU & barre de lecture ---------- */
   const revealEls = [...document.querySelectorAll('[data-reveal]')];
   if (reducedMotion) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
@@ -439,7 +342,6 @@
     const ratio = h > 0 ? Math.max(0, Math.min(1, window.scrollY / h)) : 0;
     root.style.setProperty('--page', ratio.toFixed(4));
   }
-
   let ticking = false;
   window.addEventListener('scroll', () => {
     if (!ticking) {
@@ -447,60 +349,9 @@
       requestAnimationFrame(() => {
         ticking = false;
         updateReadingBar();
-        updatePinned();
       });
     }
   }, { passive: true });
-  window.addEventListener('resize', () => { layoutPinned(); updateReadingBar(); });
-  if (pinCarouselMQ.addEventListener) pinCarouselMQ.addEventListener('change', layoutPinned);
-  layoutPinned();
+  window.addEventListener('resize', updateReadingBar);
   updateReadingBar();
-
-  /* ---------- 12. Palette ⌘K ---------- */
-  const cmdkDlg = document.getElementById('cmdk-dialog');
-  const cmdkInput = document.getElementById('cmdk-input');
-  const cmdkList = document.getElementById('cmdk-list');
-  const cmdkItems = [
-    { label: 'TL;DR : comment ça marche (scroll horizontal)', tag: 'ÉTAPES', run: () => document.getElementById('comment-ca-marche').scrollIntoView({ behavior: 'smooth' }) },
-    { label: 'Même demande : erreurs relevées au scroll', tag: 'DÉMO', run: () => document.getElementById('demo').scrollIntoView({ behavior: 'smooth' }) },
-    { label: 'Poste produit : 6 composants live en contexte', tag: 'COCKPIT', run: () => document.getElementById('composants').scrollIntoView({ behavior: 'smooth' }) },
-    { label: 'Explorer les 73 composants autonomes', tag: 'PAGE', href: 'composants/' },
-    { label: 'Lire le manuel vivant des connaissances + sources', tag: 'PAGE', href: 'connaissances/' },
-    { label: 'Les 24 skills & prompts copiables', tag: 'CATALOGUE', run: () => document.getElementById('skills').scrollIntoView({ behavior: 'smooth' }) },
-    { label: 'Copier le prompt auto (one-shot)', tag: 'ACTION', run: () => document.getElementById('demarrer').scrollIntoView({ behavior: 'smooth' }) },
-    { label: 'Rejouer l’animation d’ouverture', tag: 'MOTION', run: () => playIntro() }
-  ];
-
-  function renderCmdk() {
-    if (!cmdkList) return;
-    const q = (cmdkInput?.value || '').trim().toLowerCase();
-    const res = cmdkItems.filter((it) => !q || it.label.toLowerCase().includes(q) || it.tag.toLowerCase().includes(q));
-    cmdkList.innerHTML = res.map((it, idx) => `<button type="button" class="cmdk-row" data-cmdk-idx="${idx}"><span>${it.label}</span><small>${it.tag}</small></button>`).join('');
-    cmdkList.querySelectorAll('[data-cmdk-idx]').forEach((btn, idx) => {
-      btn.addEventListener('click', () => {
-        const target = res[idx];
-        cmdkDlg.close();
-        if (target.href) location.href = target.href;
-        else if (target.run) target.run();
-      });
-    });
-  }
-  function openCmdk() {
-    if (!cmdkDlg) return;
-    cmdkInput.value = '';
-    renderCmdk();
-    cmdkDlg.showModal();
-    cmdkInput.focus();
-  }
-  const cmdkOpen = document.getElementById('cmdk-open');
-  const cmdkClose = document.getElementById('cmdk-close');
-  if (cmdkOpen) cmdkOpen.addEventListener('click', openCmdk);
-  if (cmdkClose && cmdkDlg) cmdkClose.addEventListener('click', () => cmdkDlg.close());
-  if (cmdkInput) cmdkInput.addEventListener('input', renderCmdk);
-  document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      if (cmdkDlg?.open) cmdkDlg.close(); else openCmdk();
-    }
-  });
 })();
