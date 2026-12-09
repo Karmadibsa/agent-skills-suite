@@ -38,7 +38,7 @@ Pas de fiche listée dans la table de routage : lire le SKILL.md.
 
 ## clean-code-security
 
-Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racine). À activer…
+Socle maître de qualité logicielle, d'architecture propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racin…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |

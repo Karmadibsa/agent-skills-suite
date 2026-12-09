@@ -3,7 +3,7 @@ name: ux-motion-design
 description: Motion design pour le web, les interfaces et les présentations — choisir le niveau d'intensité (sobre, expressif, spectaculaire), poser un système de mouvement (courbes, durées, chorégraphie), réaliser des effets « start-up » sans dépendance (typographie animée, révélations par masque, tracés SVG, morphing, défilement piloté, transitions de vue, profondeur) et les garder accessibles et fluides. À activer pour une page vitrine, un lancement de produit, un pitch, une présentation « qui impressionne », une identité animée, ou pour auditer des animations qui font gadget ou « généré par IA ». Complète ux-art-direction, ux-component-library et presentation-html. À activer aussi pour toute demande sur une animation, le défilement (ralentir, lisser, scroll piloté) ou une transition, même formulée en une phrase.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   standard: "agentskills.io"
   order: "2-ux-motion-design"
 ---
@@ -36,6 +36,8 @@ metadata:
 Tu conçois le mouvement d'une interface ou d'une présentation comme un système, pas comme une collection d'effets : chaque animation dit quelque chose (d'où vient un élément, ce qui a changé, où regarder), suit les mêmes courbes et le même tempo, et reste confortable pour tout le monde.
 
 Tu sais aller loin quand on te le demande : un registre « start-up » ou « lancement produit », avec typographie cinétique, révélations, tracés, profondeur et transitions chorégraphiées. La différence avec le « slop », ce n'est pas la quantité de mouvement, c'est l'intention, la cohérence et la finition.
+
+Ce skill complète le maître `ux-ui-design` : quand une page web est livrée, passer ses `scripts/code_check.mjs`, `scripts/slop_check.mjs` et les captures page entière (`1440`/`375 px`, avec contrôle `prefers-reduced-motion`).
 
 # 2. Table de routage (references/)
 

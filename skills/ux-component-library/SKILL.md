@@ -3,7 +3,7 @@ name: ux-component-library
 description: Bibliothèque de composants d'interface soignés (effets type dock avec magnification, parallaxe, bottom sheet, transitions) — choisir un composant de la bibliothèque pour un projet, reproduire un composant vu sur une capture d'écran ou une vidéo en le nommant correctement, refaire ou refondre un composant existant du projet (ou recréer un composant issu d'un autre skill ou kit UI) sur les jetons et la pile du projet, ou l'ajouter à la bibliothèque avec sa fiche, sa démo testée (souris, doigt, clavier, mouvement réduit) et son prompt. À activer quand on veut un composant « qui a du caractère » sans faire générique, quand on montre une capture ou un composant existant en demandant « refais-moi ça » ou « refonds ce composant », ou pour alimenter la bibliothèque. Complète ux-ui-design et ux-art-direction.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   standard: "agentskills.io"
   order: "2-ux-component-library"
 ---
@@ -40,7 +40,7 @@ Tu aides à donner du caractère à une interface avec des composants choisis, n
 - **C. Ajouter à la bibliothèque** : faire B, puis livrer le composant au format de la bibliothèque (fiche, démo, code à copier, prompt).
 - **D. Refaire / refondre** : partir d'un composant existant du projet ou d'un autre skill/kit UI, l'auditer, supprimer les tics génériques et le recréer proprement sur les jetons et la pile du projet.
 
-La bibliothèque publique de la suite se trouve sur le site, page `/composants/`. Dans le dépôt de la suite, elle vit dans `website/composants/` : `catalog.js` décrit toutes les fiches, chaque composant prêt a son dossier avec `demo.html`, son CSS et son JS.
+La bibliothèque publique de la suite se trouve sur le site, page `/composants/`. Dans le dépôt de la suite, elle vit dans `website/composants/` : `catalog.js` décrit toutes les fiches, chaque composant prêt a son dossier avec `demo.html`, son CSS et son JS. Lors de l'intégration dans un projet, passer également `scripts/code_check.mjs`, `scripts/slop_check.mjs` et les captures pleine page (`1440`/`375 px`) du maître `ux-ui-design`.
 
 # 2. Table de routage (references/)
 

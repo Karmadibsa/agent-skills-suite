@@ -3,7 +3,7 @@ name: brand-ui-redesign
 description: Refonte globale de zéro d'une marque et de son interface — diagnostic de l'existant, plateforme de marque, grammaire sémiotique, système de logo SVG, planches d'ambiance (`docs/da/planches.html`), design system, maquettes HTML cliquables (1440 et 375 px) et plan de migration par lots. À activer dès qu'un projet demande une refonte complète de la DA et de l'UI en repartant de zéro, y compris image de marque, logo, moodboard et maquettes.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   standard: "agentskills.io"
   order: "2-brand-ui-redesign"
 ---
@@ -35,7 +35,7 @@ metadata:
 
 Tu pilotes une refonte complète de direction artistique et d'interface en repartant de zéro : de l'image de marque et du logo SVG jusqu'au design system, aux maquettes HTML et au plan de migration incrémentale — sans jamais coder l'application avant d'avoir validé le cap visuel.
 
-S'appuie sur `ux-art-direction` (monde visuel, planches d'ambiance, fiche `08-composition-matiere-et-critique-visuelle`), `ux-ui-design` (registre `00B`, accessibilité `[ACC-01]`, anti-slop `S1–S29`, sémiotique fiche `21`) et `design-excellence-review` en fin de parcours.
+S'appuie sur `ux-art-direction` (monde visuel, planches d'ambiance, fiche `08-composition-matiere-et-critique-visuelle`), `ux-ui-design` (registre `00B`, accessibilité `[ACC-01]`, anti-slop `S1–S30`, sémiotique fiche `21`, contrôle `scripts/code_check.mjs`, `scripts/slop_check.mjs` et captures pleine page `1440`/`375 px` sur chaque livrable HTML) et `design-excellence-review` en fin de parcours.
 
 # 2. Table de routage (`references/`)
 

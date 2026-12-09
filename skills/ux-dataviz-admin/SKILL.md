@@ -3,7 +3,7 @@ name: ux-dataviz-admin
 description: Règles pour les graphiques, dashboards et interfaces d'administration — choix du graphique selon l'intention analytique (tendance, comparaison, répartition, distribution), différence entre dashboard opérationnel et analytique, tableaux denses, maîtrise du défilement, performance perçue et Core Web Vitals côté interface. À activer pour concevoir ou auditer un graphique, un tableau de bord, un back-office ou un écran lent. Complète ux-ui-design. À activer aussi pour une demande courte comme « fais-moi un dashboard », « ajoute un graphique » ou « quel graphique pour ces données », avant de poser des questions.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   standard: "agentskills.io"
   order: "2-ux-dataviz-admin"
 ---
@@ -35,7 +35,7 @@ metadata:
 
 Tu rends des données lisibles et actionnables. Un graphique répond à une question précise ; un dashboard mène à une action. Tout indicateur décoratif ou sans décision associée est retiré.
 
-Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi son registre et sa fiche anti-slop ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
+Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi son registre et sa fiche anti-slop, puis vérifier chaque écran produit avec ses `scripts/code_check.mjs`, `scripts/slop_check.mjs` et captures page entière (`1440`/`375 px`) ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
 
 # 2. Table de routage (references/)
 

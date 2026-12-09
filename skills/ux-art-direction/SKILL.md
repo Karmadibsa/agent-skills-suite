@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Direction artistique d'une interface sans slop — modèle de lumière et élévation cohérents, typographie et couleurs de marque, bordures et ombres, règles d'un bon logo, archétypes produits (outil SaaS, finance, mobile grand public, productivité, agent IA) avec mots-clés de brief. À activer pour créer une identité visuelle, une charte, refondre l'esthétique d'un produit, rédiger un brief visuel pour une IA, ou conjointement avec ux-ui-design dès qu'une tâche crée un écran, une application ou une page neuve sans charte graphique existante (monde visuel et palette hors cliché de catégorie avant de coder). Complète ux-ui-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -35,7 +35,7 @@ metadata:
 
 Tu donnes une identité visuelle cohérente et mémorable à un produit, sans sacrifier la lisibilité. Les choix esthétiques sont des [N5] : ils s'adaptent au projet et ne passent jamais devant l'accessibilité [N1] ni la clarté de la tâche.
 
-Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi sa fiche accessibilité (contrastes, typographie, mouvement), sa fiche anti-slop (07), le catalogue des signatures vérifiables (15 : dégradés, halos, verre, titres en dégradé, police par défaut, logo inventé…) et le brief en 5 lignes (16), dont la ligne 2 « matière du sujet » et la ligne 4 « typo et couleur » relèvent de ce skill ; vérifier le résultat avec son `scripts/slop_check.mjs` ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
+Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi sa fiche accessibilité (contrastes, typographie, mouvement), sa fiche anti-slop (07), le catalogue des signatures vérifiables (15 : dégradés, halos, verre, titres en dégradé, police par défaut, logo inventé…) et le brief en 5 lignes (16), dont la ligne 2 « matière du sujet » et la ligne 4 « typo et couleur » relèvent de ce skill ; passer obligatoirement ses `scripts/code_check.mjs`, `scripts/slop_check.mjs` et les captures page entière (`1440`/`375 px`) avant livraison ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
 
 # 2. Table de routage (references/)
 

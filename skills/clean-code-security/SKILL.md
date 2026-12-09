@@ -1,9 +1,9 @@
 ---
 name: clean-code-security
-description: Référentiel d'architecture logicielle propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racine). À activer dès qu'on écrit, refactorise ou sécurise du code source.
+description: Socle maître de qualité logicielle, d'architecture propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racine). À activer dès qu'on écrit, refactorise, audite ou sécurise du code source, y compris sur une demande courte (« vérifie la qualité du code », « refactorise ce module », « ajoute cette fonctionnalité proprement »). Oriente vers api-data-architecture, qa-perf-observability, maintenance-incident, release-deployment, synthetic-data ou oss-governance pour les sujets spécialisés.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   standard: "agentskills.io"
   order: "4-code-security"
 ---
@@ -74,6 +74,21 @@ Les fichiers de référence du dossier references/ doivent être consultés selo
 | references/06-etats-metier-et-precision-numerique.md | Machines à états finis, transitions interdites, idempotence (#150) ; précision numérique, monnaie sans float binaire, arrondis, unités et fuseaux horaires (#152) | Statuts métier critiques, paiements, facturation, mesures physiques, dates/fuseaux |
 | references/07-securite-design-et-contrats.md | Modèle de menaces léger, fail-closed, chaîne de dépendances (#135), préconditions aux frontières, erreurs typées sans catch silencieux (#142) | Conception d'une fonction critique, gestion d'accès, dépendance ou contrat d'erreur |
 | references/08-ingenierie-ia-prompts-et-evals.md | Séparation consignes/données, sorties structurées validées, jeu d'eval fixe avant retouche et validité des mesures (#174, #175, #177) | Fonctionnalité LLM/agent, prompt applicatif, évaluation ou benchmark de modèle |
+
+## Skills spécialisés de la même famille
+
+| Skill | Contenu | À charger quand |
+| --- | --- | --- |
+| `api-data-architecture` | Schémas de données, migrations réversibles sans perte, contrats API REST/RFC 9457, conservation RGPD | La tâche crée ou modifie une base, un schéma, une migration ou un contrat d'API |
+| `qa-perf-observability` | Tests E2E ARIA, axe-core, Core Web Vitals, captures page entière (`1440`/`375 px`), logs Zero-PII | Validation automatisée, performance, observabilité ou non-régression complète |
+| `maintenance-incident` | Sauvegarde, reproduction, correctif minimal + test de non-régression, mise à jour CHANGELOG | Bug en production, incident ou régression sur un dépôt existant |
+| `release-deployment` | SemVer, CHANGELOG, pipeline CI/CD et plan de rollback avant publication | Préparation d'une version, déploiement ou automatisation CI |
+| `synthetic-data` | Générateurs de données fictives déterministes à graine fixe, zéro donnée personnelle | Besoin d'un jeu de données réaliste pour dev, démo ou tests |
+| `oss-governance` / `legal-compliance` | Licences SPDX, SECURITY.md, CODEOWNERS, mentions légales, RGPD, cookies | Publication open source, audit de dépendances ou conformité juridique |
+| `full-project-audit` | Audit 360° en lecture seule classé P0 à P3 avec preuves et plan par petits lots | Reprise d'un dépôt existant ou bilan complet avant refactoring majeur |
+| `ux-ui-design` | Socle maître Interface & Anti-slop (`WCAG 2.2 AA`, `code_check.mjs`, `slop_check.mjs`) | Dès que la fonctionnalité touche un écran, un composant ou une interaction utilisateur |
+
+Si le skill spécialisé n'est pas installé, le signaler et appliquer le socle de ce skill sans inventer les règles manquantes.
 
 # 3. Workflow Obligatoire en 6 Étapes (Definition of Done)
 
