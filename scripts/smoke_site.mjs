@@ -67,13 +67,12 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
           infinite: document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations === Infinity).length,
           hiddenReveal: [...document.querySelectorAll('[data-reveal]')].filter((e) => getComputedStyle(e).opacity !== '1').length,
         }));
-        // Menu mobile : le bouton ouvre la navigation, Échap la referme
-        if (viewport.width === 375 && !path.includes('/demo.html') && await page.locator('.nav-toggle').count()) {
-          const toggle = page.locator('.nav-toggle');
-          await toggle.click();
-          if (!(await page.locator('.nav.is-open').isVisible())) failures.push(`${label} : le menu mobile ne s'ouvre pas`);
-          await page.keyboard.press('Escape');
-          if (await page.locator('.nav.is-open').count()) failures.push(`${label} : Échap ne referme pas le menu mobile`);
+        // Navigation flottante Dynamic Island présente et visible sur les pages du site
+        if (!path.includes('/demo.html')) {
+          const island = page.locator('.island-nav');
+          if (!(await island.count()) || !(await island.first().isVisible())) {
+            failures.push(`${label} : navigation .island-nav absente ou invisible`);
+          }
         }
         if (errors.length) failures.push(`${label} : ${errors.join(' | ')}`);
         if (viewport.width === 375 && r.overflow > 1) failures.push(`${label} : débordement horizontal de ${r.overflow} px`);

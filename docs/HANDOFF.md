@@ -1,17 +1,19 @@
 # Passation — Agent Skills Suite
 
-Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (autre compte, autre assistant) qui reprend le projet.
+Mise à jour : 9 décembre 2026. À lire en premier par toute nouvelle session (autre compte, autre assistant) qui reprend le projet.
 
 ## 1. Où on en est
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite.
-- **Branches** : travail sur `dev` (commits locaux en attente de validation avant avance rapide sur `main` et push **uniquement quand le propriétaire le demande**).
-- **24 skills**, **107 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **174 795 mots** (bloc commun compté une fois).
-- **Installation locale** : penser à resynchroniser `~/.claude/skills/` depuis `skills/` après les ajouts (`brand-ui-redesign`, `design-excellence-review` et nouvelles fiches).
-- **Site** : `website/` (statique), direction éditoriale claire + thème sombre, domaine `agent-skills-suite.am-creative.fr` sur Netlify.
-  - **Connaissances** : `website/connaissances/` (index éditorial en lignes dépliables de 13 fiches reliées aux vrais composants démonstrateurs, dont sémiotique `#92` et `#123`), relié au menu et au sitemap.
-  - **Bibliothèque de composants** : `website/composants/` (page « Composants », encore `noindex` en attente de `#7`), **73 / 73 composants prêts** branchés sur `tokens.css` (`#1`), panneau natif `<dialog>` avec transition d'élément partagé, 0 constat `code_check.mjs` (`#2`), bascule thème et sélecteur `--ui-accent` (`#6`).
-  - **Module « Bug ou idée ? »** : `website/feedback/`, actif en local ou avec `?retours=1`.
+- **Branches** : `dev` et `main` synchronisés sur `2b2a9d4` avant les ajustements en cours sur `dev` (travailler sur `dev`, ne fusionner ni pousser sur `main` qu'avec accord explicite du propriétaire).
+- **24 skills**, **111 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **180 925 mots** (bloc commun compté une fois).
+- **Piliers maîtres symétriques** : `ux-ui-design` (`3.10.0`, interface & anti-slop) et `clean-code-security` (`2.3.0`, code, sécurité & ingénierie) disposent chacun d'une table de routage vers leurs spécialistes. Les 12 retours portfolio (`S30` mot coupé dans un titre d'affichage, correctifs trame/position `slop_check.mjs`, sens des couleurs, modèle portfolio candidat, 3 intensités, frise commune…) et les animations d'entrée progressives obligatoires sur tous les graphiques (`ux-dataviz-admin` `1.4.1`, `ux-motion-design` `1.1.1`, `ux-component-library` `1.1.1`) sont intégrés.
+- **Installation locale** : déjà resynchronisée dans `~/.claude/skills/` depuis `skills/`.
+- **Site** : `website/` (statique), direction artistique **Galerie Startup** sombre par défaut + bascule clair/sombre, barre du haut minimale + **Dynamic Island** flottant en bas (`.island-nav`), domaine `agent-skills-suite.am-creative.fr` sur Netlify (`2b2a9d4` déployé et `ready`, **auto-publication actuellement verrouillée `locked: true`** côté Netlify).
+  - **Accueil** : ouverture courte sans bouton passer, mot rotatif mesuré, Avant/Après illustré avec courbe animée, barre segmentée `175 000 mots`, sélecteur `.agents/profile.md`, échelle `N1 → N6` sur une ligne, accordéon des 24 skills et 2 packs CLI ciblés (*Interface & Anti-slop*, *Code, Qualité & Ingénierie*).
+  - **Bibliothèque de composants** (`website/composants/`) : **73 / 73 composants prêts** branchés sur `tokens.css`, 6 DA sélectionnables (`galerie`, `editorial`, `clinique`, `terminal`, `atelier`, `botanique`, mix par défaut), vitrine contextuelle 4 graphiques, aperçus live en iframes paresseux (`IntersectionObserver`, plafond 14 actifs), animations d'entrée progressives obligatoires sur les 24 graphiques ; désormais indexable (`canonical` / `og:*`) et incluse dans `sitemap.xml`.
+  - **Connaissances** (`website/connaissances/`) : 10 **Principes fondamentaux** (`01`–`10`) et 3 **Conseils pratiques** (`C1`–`C3`), filtres dédiés, modale `<dialog>` d'inspection des sources cliquables et bouton « Copier pour mon IA » sur chaque fiche.
+  - **Module « Bug ou idée ? »** (`website/feedback/`) : actif en local ou avec `?retours=1`.
 - **GitHub Issues** : 177 issues classées le 7 déc. 2026 sous 4 jalons (`M1`..`M4`) et labels `P0-maintenant` / `P1-prochain` / `P2-backlog` + domaines ; `#3` fermée comme livrée.
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
 
@@ -66,8 +68,9 @@ Mise à jour : 7 décembre 2026. À lire en premier par toute nouvelle session (
 
 | Priorité | Tâche | Détail |
 | --- | --- | --- |
-| Haute | Aperçu local & validation `#7` | Lancer `start.bat` (http://localhost:8080), inspecter `/connaissances/` et les 73 démos de `/composants/` (thème clair/sombre, sélecteur `--ui-accent`, panneau modal morphing). Ensuite : retirer `noindex` de `composants/index.html` et l'ajouter à `sitemap.xml` |
-| Haute | Débloquer publication Netlify `main` | Dans Netlify > Deploys : vérifier branche `main`, publication non verrouillée, publish `website` |
-| Haute | Évals réelles Claude Code (`#8` & `#32`) | Jouer `python scripts/run_evals.py` + `python scripts/compare_skills.py --taches archiflux,gestia --variantes aucun,actuels,prompt-expert,suite --ref-git 43a2c6c` après reset du quota (11 déc. 20h) pour mesurer le saut qualitatif et tokens sur *Archiflux* & *Gestia* |
-| Moyenne | Consolidation & vagues `M3` (`#121`) | Appliquer le plan de regroupement en 8 grappes de `docs/roadmap-consolidation.md` (§3) et fermer avec accord les issues déjà livrées |
-| Basse | Catalogue `M4` | 73 / 73 composants de la bibliothèque initiale livrés en démo ; ajouter de nouveaux composants selon les besoins réels |
+| Haute | Aperçu local & retours fins | Lancer `start.bat` (`http://localhost:8080/`), contrôler la vitrine Galerie Startup (mode sombre/clair, Dynamic Island, 6 DA sur `/composants/`, Principes/Conseils sur `/connaissances/`), puis valider avant push sur `main`. |
+| Haute | Déverrouiller publication Netlify `main` | Constat le 9 déc. 2026 : le déploiement `6b18fcac0ea669799006fc7d` (`2b2a9d4`) est `ready` sur `agent-skills-suite.am-creative.fr`, **mais `"locked": true`**. Déverrouiller l'auto-publication dans Netlify > Deploys avant le prochain push `main`. |
+| Haute | Évals réelles Claude Code (`#8` & `#32`) | Jouer `python scripts/run_evals.py` + `python scripts/compare_skills.py --taches archiflux,gestia --variantes aucun,actuels,prompt-expert,suite --ref-git 43a2c6c` après reset du quota (11 déc. 20h) pour mesurer le saut qualitatif et tokens sur *Archiflux* & *Gestia*. |
+| Moyenne | Page dédiée « Avant / Après » | Comparatif visuel avec vraies captures (*sans suite* vs *avec suite* sur mêmes prompts). |
+| Moyenne | Consolidation & vagues `M3` (`#121`) | Appliquer le plan de regroupement en 8 grappes de `docs/roadmap-consolidation.md` (§3) et fermer avec accord les issues déjà livrées. |
+| Basse | Catalogue `M4` | 73 / 73 composants de la bibliothèque initiale livrés en démo ; ajouter de nouveaux composants selon les besoins réels. |

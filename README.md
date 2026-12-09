@@ -41,7 +41,7 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 23 skills
+## Les 24 skills
 
 | Skill | À utiliser pour |
 | --- | --- |
@@ -52,6 +52,7 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 | [ux-forms-navigation](skills/ux-forms-navigation/SKILL.md) | Formulaires, modales, navigation, listes, kanban, adaptation mobile et desktop |
 | [ux-dataviz-admin](skills/ux-dataviz-admin/SKILL.md) | Graphiques, dashboards, back-office, performance perçue |
 | [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, monde visuel et planches d'ambiance, charte, refonte esthétique, briefs visuels |
+| [brand-ui-redesign](skills/brand-ui-redesign/SKILL.md) | Refonte globale de zéro en 6 portes : diagnostic, plateforme de marque, logo SVG, sémiotique, planches, design system, maquettes HTML et migration |
 | [design-excellence-review](skills/design-excellence-review/SKILL.md) | Revue indépendante en lecture seule de l'excellence en design (8 principes maison, originalité, rendu réel) |
 | [ux-feedback-module](skills/ux-feedback-module/SKILL.md) | Module de retours contextuels « Bug ou idée ? » |
 | [ux-component-library](skills/ux-component-library/SKILL.md) | Composants soignés : piocher dans la bibliothèque, reproduire un effet vu sur une capture, l'ajouter avec démo et prompt |
@@ -113,8 +114,14 @@ Chaque règle porte un niveau, pour ne pas présenter une préférence comme une
 ### Avec la CLI `skills`
 
 ```bash
-# Toute la suite
+# Toute la suite (24 skills)
 npx skills add Karmadibsa/agent-skills-suite
+
+# Pack Interface & Anti-slop
+npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library
+
+# Pack Code, Qualité & Ingénierie
+npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit
 
 # Un seul skill
 npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design
@@ -176,6 +183,7 @@ agent-skills-suite/
 ├── docs/                # architecture, audits, passation (HANDOFF.md)
 ├── website/             # vitrine statique publiée par Netlify sur agent-skills-suite.am-creative.fr
 │   ├── composants/      # bibliothèque de composants (catalog.js + un dossier par composant)
+│   ├── connaissances/   # principes fondamentaux & conseils pratiques avec sources
 │   └── feedback/        # module « Bug ou idée ? », actif seulement en local ou avec ?retours=1
 ├── inbox/               # captures à transformer en composants (ignoré par Git, sauf son README)
 ├── CHANGELOG.md         # historique des versions

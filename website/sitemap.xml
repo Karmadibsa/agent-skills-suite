@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- La bibliothèque (/composants/) sera ajoutée quand elle entrera dans le menu et perdra son noindex. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://agent-skills-suite.am-creative.fr/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://agent-skills-suite.am-creative.fr/composants/</loc>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://agent-skills-suite.am-creative.fr/connaissances/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
   <url>
     <loc>https://agent-skills-suite.am-creative.fr/mentions-legales.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
   </url>
 </urlset>
