@@ -1,37 +1,24 @@
-/* Bibliothèque de 73 composants : compteur animé, vitrine contextualisée 6 DA,
-   aperçus live dans chaque carte (montage paresseux plafonné), modale multi-DA et lot. */
+/* Bibliothèque de 73 composants : espaces de travail réels avec données factices,
+   spécimens directs sans cartes (montage paresseux plafonné), transition d'élément partagé et lot. */
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
   const LOT_KEY = 'ass-component-lot';
 
-  const DAS = [
-    { id: 'galerie', label: 'Galerie', theme: 'dark' },
-    { id: 'editorial', label: 'Éditorial', theme: 'light' },
-    { id: 'clinique', label: 'Clinique', theme: 'light' },
-    { id: 'terminal', label: 'Terminal', theme: 'dark' },
-    { id: 'atelier', label: 'Atelier', theme: 'dark' },
-    { id: 'botanique', label: 'Botanique', theme: 'light' }
-  ];
-  const daById = (id) => DAS.find((d) => d.id === id) || DAS[0];
-
   const $ = (id) => document.getElementById(id);
   const view = $('view');
   const announce = $('announce');
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 
-  function applyDaToFrame(frame, daId) {
-    const info = daById(daId);
-    try {
-      const doc = frame.contentDocument;
-      if (!doc || !doc.documentElement) return;
-      doc.documentElement.setAttribute('data-da', info.id);
-      doc.documentElement.setAttribute('data-theme', info.theme);
-      doc.documentElement.style.colorScheme = info.theme;
-      if (doc.body && frame.classList.contains('comp-stage-frame')) {
-        doc.body.classList.add('is-preview');
-      }
-    } catch (_) { /* même origine : sûr, ignoré si non encore prêt */ }
+  function syncIframeTheme(frame, replay = false) {
+    const slug = frame.dataset.slug;
+    if (!slug) return;
+    const theme = currentTheme();
+    const stamp = replay ? `&r=${Date.now()}` : '';
+    const nextUrl = `${slug}/demo.html?theme=${theme}${stamp}`;
+    if (!replay && frame.dataset.loadedTheme === theme && frame.getAttribute('src')) return;
+    frame.dataset.loadedTheme = theme;
+    frame.src = nextUrl;
   }
 
   /* ---------- Compteur animé [73] à l'ouverture ---------- */
@@ -39,7 +26,7 @@
   if (heroCounter) {
     heroCounter.textContent = String(CATALOG.length || 73);
     heroCounter.setAttribute('aria-label', heroCounter.textContent);
-    if (!reducedMotion && CATALOG.length) {
+    if (!reducedMotion() && CATALOG.length) {
       const target = CATALOG.length;
       const start = performance.now();
       const dur = 850;
@@ -53,70 +40,46 @@
     }
   }
 
-  /* ---------- Vitrine contextualisée (4 graphiques animés + sélecteur 6 DA + Rejouer) ---------- */
-  const ckFrame = $('ck-frame');
-  const ckTitle = $('ck-title');
-  const ckContext = $('ck-context');
-  const ckDaSel = $('ck-da');
-  const ckReplayBtn = $('ck-replay');
-  let ckSlug = 'line-chart';
-  let ckDa = 'galerie';
-  const ckMeta = {
-    'line-chart': ['Suivi croissance', 'Courbe évolutive'],
-    'sankey-diagram': ['Budget mensuel', 'Diagramme de Sankey'],
-    'calendar-heatmap': ['Assiduité 13 semaines', 'Calendrier de chaleur'],
-    'bar-chart': ['Classement rayons', 'Diagramme en barres']
-  };
+  /* ---------- Vitrine « En situation réelle » (3 onglets de contextes complets) ---------- */
+  const wsTabs = [...document.querySelectorAll('.ws-tab')];
+  const wsPanes = wsTabs.map((t) => $(t.getAttribute('aria-controls')));
+  const wsReplayBtn = $('ws-replay');
+  let activeWsIndex = 0;
 
-  function loadCockpit(replay = false) {
-    if (!ckFrame) return;
-    const info = daById(ckDa);
-    const stamp = replay ? `&r=${Date.now()}` : '';
-    ckFrame.src = `${ckSlug}/demo.html?theme=${info.theme}${stamp}`;
+  function loadWorkspacePane(idx, replay = false) {
+    const pane = wsPanes[idx];
+    if (!pane) return;
+    pane.querySelectorAll('iframe.ws-frame').forEach((frame) => syncIframeTheme(frame, replay));
   }
-  if (ckFrame) {
-    ckFrame.addEventListener('load', () => applyDaToFrame(ckFrame, ckDa));
+
+  function selectWorkspace(idx, focusTab = false) {
+    activeWsIndex = idx;
+    wsTabs.forEach((tab, k) => {
+      const on = k === idx;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (wsPanes[k]) wsPanes[k].hidden = !on;
+    });
+    if (focusTab && wsTabs[idx]) wsTabs[idx].focus();
+    loadWorkspacePane(idx, false);
   }
-  document.querySelectorAll('.ck-tab').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      ckSlug = btn.dataset.slug;
-      document.querySelectorAll('.ck-tab').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      const [ctx, label] = ckMeta[ckSlug] || ['Atelier', ckSlug];
-      if (ckContext && ckTitle) {
-        ckContext.firstChild.textContent = `${ctx} · `;
-        ckTitle.textContent = label;
-      }
-      loadCockpit(false);
+
+  wsTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectWorkspace(idx, false));
+    tab.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = (idx + 1) % wsTabs.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + wsTabs.length) % wsTabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = wsTabs.length - 1;
+      if (next !== null) { e.preventDefault(); selectWorkspace(next, true); }
     });
   });
-  if (ckDaSel) {
-    ckDaSel.addEventListener('change', () => {
-      ckDa = ckDaSel.value;
-      applyDaToFrame(ckFrame, ckDa);
-    });
-  }
-  if (ckReplayBtn) {
-    ckReplayBtn.addEventListener('click', () => loadCockpit(true));
-  }
 
-  /* ---------- Thème Sombre (défaut) / Clair dans Dynamic Island ---------- */
-  const themeBtn = $('theme-toggle');
-  if (themeBtn) {
-    const refreshTheme = () => {
-      const m = currentTheme();
-      themeBtn.setAttribute('data-mode', m);
-      themeBtn.setAttribute('aria-checked', String(m === 'dark'));
-      themeBtn.setAttribute('aria-label', m === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
-    };
-    themeBtn.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('ass-theme', next); } catch (_) {}
-      refreshTheme();
-    });
-    themeBtn.hidden = false;
-    refreshTheme();
+  if (wsReplayBtn) {
+    wsReplayBtn.addEventListener('click', () => loadWorkspacePane(activeWsIndex, true));
   }
+  loadWorkspacePane(0, false);
 
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const el = (tag, props = {}, ...children) => {
@@ -252,12 +215,10 @@
     return panel;
   }
 
-  function stage(c, initialDa) {
-    let activeDa = initialDa || 'galerie';
-    const info0 = daById(activeDa);
+  function stage(c) {
+    const theme = currentTheme();
     const s = el('div', { class: 'stage', 'data-device': 'desktop' });
-    const frame = el('iframe', { title: `Démo : ${c.name}`, loading: 'lazy', src: `${c.slug}/demo.html?theme=${info0.theme}` });
-    frame.addEventListener('load', () => applyDaToFrame(frame, activeDa));
+    const frame = el('iframe', { title: `Démo : ${c.name}`, 'data-slug': c.slug, src: `${c.slug}/demo.html?theme=${theme}` });
 
     const seg = el('div', { class: 'seg', role: 'group', 'aria-label': "Taille d'écran" });
     for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) {
@@ -267,31 +228,20 @@
       }));
     }
 
-    const daSel = el('select', { class: 'lib-sort', 'aria-label': 'Tester dans une autre direction artistique' },
-      ...DAS.map((d) => el('option', { value: d.id, text: `DA : ${d.label}` })));
-    daSel.value = activeDa;
-    daSel.addEventListener('change', () => {
-      activeDa = daSel.value;
-      applyDaToFrame(frame, activeDa);
-    });
-
     const replayBtn = el('button', {
-      type: 'button', class: 'btn btn-ghost ck-replay', text: '↻ Rejouer',
-      onclick: () => {
-        const i = daById(activeDa);
-        frame.src = `${c.slug}/demo.html?theme=${i.theme}&r=${Date.now()}`;
-      },
+      type: 'button', class: 'btn btn-ghost ws-replay', text: '↻ Rejouer',
+      onclick: () => syncIframeTheme(frame, true),
     });
 
     s.append(
       el('div', { class: 'stage-bar' },
-        el('div', { class: 'stage-controls' }, seg, daSel, replayBtn),
-        el('a', { class: 'stage-link', href: `${c.slug}/demo.html?theme=${info0.theme}`, target: '_blank', rel: 'noopener', text: 'Plein écran ↗' })),
+        el('div', { class: 'stage-controls' }, seg, replayBtn),
+        el('a', { class: 'stage-link', href: `${c.slug}/demo.html?theme=${theme}`, target: '_blank', rel: 'noopener', text: 'Plein écran ↗' })),
       el('div', { class: 'stage-view' }, frame));
     return s;
   }
 
-  /* ---------- Familles, Multi-DA & Aperçus live plafonnés ---------- */
+  /* ---------- Familles & Spécimens directs (zéro carte, zéro multi-DA artificiel) ---------- */
   const INTENTS = [
     ['Comprendre une donnée', 'Graphiques et chiffres animés à l’apparition : écarts, cibles, projections.'],
     ['Se repérer et naviguer', 'Savoir où l’on est, naviguer au clavier, retrouver une action sans surcharge.'],
@@ -306,20 +256,6 @@
   const byIntent = INTENTS.map(([n]) => CATALOG.filter((c) => c.family === n)
     .sort((a, b) => (a.status === 'ready' ? 0 : 1) - (b.status === 'ready' ? 0 : 1)));
 
-  let daMode = 'mix';
-  const cardDaMap = new Map();
-  function assignDas(shuffle = false) {
-    CATALOG.forEach((c, idx) => {
-      if (daMode === 'mix') {
-        const pick = shuffle ? DAS[Math.floor(Math.random() * DAS.length)].id : DAS[idx % DAS.length].id;
-        cardDaMap.set(c.slug, pick);
-      } else {
-        cardDaMap.set(c.slug, daMode);
-      }
-    });
-  }
-  assignDas(false);
-
   const MAX_MOUNTED = 14;
   const mountedStages = [];
 
@@ -327,11 +263,11 @@
     const w = stageEl.clientWidth || 320;
     const scale = w / 640;
     frame.style.transform = `scale(${scale.toFixed(4)})`;
-    stageEl.style.height = `${Math.round(392 * scale)}px`;
+    stageEl.style.height = `${Math.round(408 * scale)}px`;
   }
 
   function unmountStage(stageEl) {
-    const f = stageEl.querySelector('.comp-stage-frame');
+    const f = stageEl.querySelector('.specimen-frame');
     if (f) f.remove();
     const idx = mountedStages.indexOf(stageEl);
     if (idx !== -1) mountedStages.splice(idx, 1);
@@ -339,11 +275,10 @@
 
   function mountStage(stageEl) {
     const slug = stageEl.dataset.slug;
-    const daId = cardDaMap.get(slug) || 'galerie';
-    const info = daById(daId);
-    let f = stageEl.querySelector('.comp-stage-frame');
+    const theme = currentTheme();
+    let f = stageEl.querySelector('.specimen-frame');
     if (f) {
-      applyDaToFrame(f, daId);
+      syncIframeTheme(f, false);
       scaleStageFrame(stageEl, f);
       return;
     }
@@ -353,17 +288,16 @@
       unmountStage(oldest);
     }
     f = el('iframe', {
-      class: 'comp-stage-frame',
+      class: 'specimen-frame',
       tabindex: '-1',
       'aria-hidden': 'true',
+      'data-slug': slug,
+      'data-loaded-theme': theme,
       title: `Aperçu visuel ${slug}`,
-      src: `${slug}/demo.html?theme=${info.theme}`
+      src: `${slug}/demo.html?theme=${theme}`
     });
     scaleStageFrame(stageEl, f);
-    f.addEventListener('load', () => {
-      applyDaToFrame(f, cardDaMap.get(slug) || 'galerie');
-      f.classList.add('is-loaded');
-    });
+    f.addEventListener('load', () => f.classList.add('is-loaded'));
     stageEl.append(f);
     mountedStages.push(stageEl);
   }
@@ -376,37 +310,32 @@
     });
   }, { rootMargin: '180px 0px', threshold: 0.02 });
 
-  function card(c) {
+  function specimen(c) {
     const ready = c.status === 'ready';
     const num = String(indexMap.get(c.slug) || 0).padStart(2, '0');
-    const daId = cardDaMap.get(c.slug) || 'galerie';
-    const daInfo = daById(daId);
 
-    const preview = el('div', { class: 'comp-stage', 'data-slug': c.slug },
-      el('span', { class: 'da-pill', 'data-da-pill': '', text: daInfo.label }),
-      el('div', { class: 'comp-stage-ph', text: `N° ${num} · ${c.terms[0]}` }));
+    const preview = el('div', { class: 'specimen-stage', 'data-slug': c.slug },
+      el('div', { class: 'specimen-ph', text: `N° ${num} · ${c.terms[0]}` }));
     if (ready) stageIO.observe(preview);
 
-    const a = el('a', { class: 'card', href: `#${c.slug}`, 'data-slug': c.slug });
+    const a = el('a', { class: 'specimen', href: `#${c.slug}`, 'data-slug': c.slug });
     a.append(
       preview,
-      el('div', { class: 'card-top' },
-        el('span', { class: 'card-num card-tag', text: `N° ${num}` }),
-        el('span', { class: `badge${ready ? ' badge-ready' : ''}`, text: ready ? 'Démo live' : 'À venir' })),
-      el('div', {},
-        el('h3', { class: 'card-title', text: c.name }),
-        el('p', { class: 'card-question', text: c.question ? `« ${c.question} »` : c.what })),
-      el('p', { class: 'card-meta' },
-        el('span', { text: c.terms[0] }),
-        el('span', { class: 'card-cue', text: ready ? 'Ouvrir & code →' : 'Fiche →' })),
+      el('div', { class: 'specimen-meta' },
+        el('div', { class: 'specimen-top' },
+          el('span', { class: 'specimen-num', text: `N° ${num}` }),
+          el('span', { text: c.terms[0] })),
+        el('h3', { class: 'specimen-title', text: c.name }),
+        el('p', { class: 'specimen-q', text: c.question ? `« ${c.question} »` : c.what }),
+        el('span', { class: 'specimen-cue', text: ready ? 'Inspecter & code →' : 'Fiche →' })),
     );
     return a;
   }
 
   const indexView = el('div', { class: 'lib-index' });
   const sections = INTENTS.map(([name, desc], i) => {
-    const grid = el('div', { class: 'card-grid' });
-    const cards = byIntent[i].map((c) => { const k = card(c); grid.append(k); return k; });
+    const grid = el('div', { class: 'specimen-grid' });
+    const cards = byIntent[i].map((c) => { const k = specimen(c); grid.append(k); return k; });
     const count = el('span', { class: 'sec-count' });
     const sec = el('section', { class: 'lib-sec', id: `famille-${slugOf(name)}`, 'aria-labelledby': `h-${slugOf(name)}` },
       el('header', { class: 'sec-head' },
@@ -418,10 +347,6 @@
   const empty = el('p', { class: 'empty', hidden: '', text: 'Aucun composant ne correspond. Essayez le nom anglais, par exemple « waterfall » ou « kanban ».' });
 
   const q = el('input', { type: 'search', id: 'q', placeholder: 'Rechercher parmi 73 composants : line, bar, sankey, kanban…', autocomplete: 'off' });
-  const daModeSel = el('select', { id: 'da-mode', class: 'lib-sort', 'aria-label': 'Style des aperçus' },
-    el('option', { value: 'mix', text: 'Style : Mix 6 DA' }),
-    ...DAS.map((d) => el('option', { value: d.id, text: `Style : ${d.label}` })));
-  const shuffleBtn = el('button', { type: 'button', class: 'btn btn-ghost lib-shuffle', id: 'da-shuffle', text: '↻ Mélanger les DA' });
   const sortSel = el('select', { id: 'lib-sort', class: 'lib-sort', 'aria-label': 'Trier les composants' },
     el('option', { value: 'default', text: 'Tri : Familles' }),
     el('option', { value: 'alpha', text: 'Nom (A → Z)' }),
@@ -434,38 +359,22 @@
   indexView.append(
     el('div', { class: 'lib-tools' },
       el('label', { class: 'lib-search' }, el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
-      daModeSel,
-      shuffleBtn,
       sortSel),
     jump, countEl, ...sections.map((s) => s.sec), empty);
 
-  function refreshCardDas() {
-    document.querySelectorAll('.comp-stage').forEach((stageEl) => {
-      const slug = stageEl.dataset.slug;
-      const daId = cardDaMap.get(slug) || 'galerie';
-      const pill = stageEl.querySelector('[data-da-pill]');
-      if (pill) pill.textContent = daById(daId).label;
-      const f = stageEl.querySelector('.comp-stage-frame');
-      if (f) applyDaToFrame(f, daId);
+  window.addEventListener('ass:theme-change', () => {
+    loadWorkspacePane(activeWsIndex, false);
+    mountedStages.forEach((stageEl) => {
+      const f = stageEl.querySelector('.specimen-frame');
+      if (f) syncIframeTheme(f, false);
     });
-  }
-
-  daModeSel.addEventListener('change', () => {
-    daMode = daModeSel.value;
-    shuffleBtn.hidden = daMode !== 'mix';
-    assignDas(false);
-    refreshCardDas();
-  });
-  shuffleBtn.addEventListener('click', () => {
-    daMode = 'mix';
-    daModeSel.value = 'mix';
-    assignDas(true);
-    refreshCardDas();
+    const modalFrame = $('comp-dialog')?.querySelector('.stage iframe');
+    if (modalFrame) syncIframeTheme(modalFrame, false);
   });
 
   window.addEventListener('resize', () => {
     mountedStages.forEach((stageEl) => {
-      const f = stageEl.querySelector('.comp-stage-frame');
+      const f = stageEl.querySelector('.specimen-frame');
       if (f) scaleStageFrame(stageEl, f);
     });
   });
@@ -498,15 +407,19 @@
     empty.hidden = shown > 0;
     const ready = CATALOG.filter((c) => c.status === 'ready').length;
     countEl.textContent = shown === CATALOG.length
-      ? `${CATALOG.length} composants (${ready} démos live multi-DA)`
+      ? `${CATALOG.length} composants (${ready} démos live)`
       : `${shown} sur ${CATALOG.length} composants affichés`;
   }
   q.addEventListener('input', filterAndSort);
   sortSel.addEventListener('change', filterAndSort);
 
-  /* ---------- Modale détail ---------- */
+  /* ---------- Modale détail avec Transition d'élément partagé ---------- */
   const dialog = $('comp-dialog');
   let activeSlug = null;
+  let lastTriggerEl = null;
+  let lastTriggerStage = null;
+  let pendingTriggerStage = null;
+  let busy = false;
 
   function renderDetailContent(c) {
     const ready = c.status === 'ready';
@@ -526,14 +439,14 @@
       el('header', { class: 'detail-head' },
         el('h1', { id: 'd-title', tabindex: '-1', text: c.name }),
         el('p', { class: 'entry-terms' }, el('b', { text: c.terms[0] }), c.terms.length > 1 ? ` · ${c.terms.slice(1).join(' · ')}` : ''),
-        el('span', { class: `badge${ready ? ' badge-ready' : ''}`, text: ready ? 'Démo live' : 'À venir : fiche et prompt prêts' })),
+        el('span', { class: 'ev', text: ready ? 'Démo live' : 'À venir : fiche et prompt prêts' })),
     );
     if (c.question || c.twist) {
       body.append(el('div', { class: 'pitch' },
         c.question ? el('p', { class: 'pitch-q' }, el('span', { text: 'Répond à' }), el('strong', { text: `« ${c.question} »` })) : null,
         c.twist ? el('p', { class: 'pitch-t' }, el('span', { text: 'Pas de côté' }), document.createTextNode(c.twist)) : null));
     }
-    if (ready) body.append(stage(c, cardDaMap.get(c.slug) || 'galerie'));
+    if (ready) body.append(stage(c));
 
     body.append(el('div', { class: 'devices' },
       el('section', {}, el('h2', { text: 'Sur ordinateur' }), el('p', { text: c.what })),
@@ -570,15 +483,71 @@
     saveLot();
   }
 
-  let busy = false;
+  function findSpecimenStage(slug) {
+    return document.querySelector(`.specimen[data-slug="${slug}"] .specimen-stage`);
+  }
+
+  function flipAnimateDialog(fromRect, opening) {
+    if (!fromRect || typeof dialog.animate !== 'function') return;
+    const toRect = dialog.getBoundingClientRect();
+    if (!toRect.width || !toRect.height) return;
+    const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
+    const dy = (fromRect.top + fromRect.height / 2) - (toRect.top + toRect.height / 2);
+    const sx = Math.max(0.25, Math.min(1, fromRect.width / toRect.width));
+    const sy = Math.max(0.2, Math.min(1, fromRect.height / toRect.height));
+    const fromTf = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+    const toTf = 'translate(0, 0) scale(1, 1)';
+    dialog.animate(
+      opening
+        ? [{ transform: fromTf, opacity: 0.4 }, { transform: toTf, opacity: 1 }]
+        : [{ transform: toTf, opacity: 1 }, { transform: fromTf, opacity: 0.4 }],
+      { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+  }
+
   async function openDialog(c) {
     if (busy) return;
-    activeSlug = c.slug;
-    document.title = `${c.name} — Agent Skills Suite`;
-    renderDetailContent(c);
-    if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
-    $('d-title')?.focus({ preventScroll: true });
+    busy = true;
+    try {
+      activeSlug = c.slug;
+      document.title = `${c.name} — Agent Skills Suite`;
+
+      const sourceStage = (pendingTriggerStage && pendingTriggerStage.isConnected)
+        ? pendingTriggerStage
+        : findSpecimenStage(c.slug);
+      pendingTriggerStage = null;
+      lastTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      lastTriggerStage = sourceStage;
+
+      const canVT = Boolean(document.startViewTransition) && !reducedMotion() && document.visibilityState === 'visible' && sourceStage && !dialog.open;
+      if (canVT) {
+        let modalTarget = null;
+        sourceStage.style.viewTransitionName = 'comp-morph-stage';
+        try {
+          const vt = document.startViewTransition(() => {
+            sourceStage.style.viewTransitionName = '';
+            renderDetailContent(c);
+            if (!dialog.open) dialog.showModal();
+            modalTarget = dialog.querySelector('.stage') || dialog.querySelector('.dialog-body');
+            if (modalTarget) modalTarget.style.viewTransitionName = 'comp-morph-stage';
+          });
+          await vt.finished.catch(() => {});
+        } finally {
+          sourceStage.style.viewTransitionName = '';
+          if (modalTarget) modalTarget.style.viewTransitionName = '';
+        }
+      } else {
+        const fromRect = !reducedMotion() && sourceStage && !dialog.open ? sourceStage.getBoundingClientRect() : null;
+        renderDetailContent(c);
+        if (!dialog.open) dialog.showModal();
+        if (fromRect) flipAnimateDialog(fromRect, true);
+      }
+
+      dialog.scrollTop = 0;
+      $('d-title')?.focus({ preventScroll: true });
+    } finally {
+      busy = false;
+    }
   }
 
   function clearHashIfComponent() {
@@ -586,14 +555,51 @@
     if (CATALOG.some((x) => x.slug === id)) history.replaceState(null, '', location.pathname + location.search);
   }
 
-  function closeDialog(after) {
+  async function closeDialog(after) {
     if (!dialog.open || busy) { if (after) after(); return; }
+    busy = true;
+    const slug = activeSlug;
     activeSlug = null;
     document.title = '73 composants vivants — Agent Skills Suite';
     clearHashIfComponent();
-    dialog.close();
-    if (after) after();
+
+    const returnStage = (lastTriggerStage && lastTriggerStage.isConnected) ? lastTriggerStage : (slug ? findSpecimenStage(slug) : null);
+    const modalTarget = dialog.querySelector('.stage') || dialog.querySelector('.dialog-body');
+    const canVT = Boolean(document.startViewTransition) && !reducedMotion() && document.visibilityState === 'visible' && !after && returnStage && modalTarget;
+
+    try {
+      if (canVT) {
+        modalTarget.style.viewTransitionName = 'comp-morph-stage';
+        try {
+          const vt = document.startViewTransition(() => {
+            modalTarget.style.viewTransitionName = '';
+            dialog.close();
+            returnStage.style.viewTransitionName = 'comp-morph-stage';
+          });
+          await vt.finished.catch(() => {});
+        } finally {
+          modalTarget.style.viewTransitionName = '';
+          returnStage.style.viewTransitionName = '';
+        }
+      } else {
+        dialog.close();
+      }
+      if (after) after();
+      else if (lastTriggerEl && lastTriggerEl.isConnected) lastTriggerEl.focus({ preventScroll: true });
+    } finally {
+      lastTriggerEl = null;
+      lastTriggerStage = null;
+      busy = false;
+    }
   }
+
+  dialog.addEventListener('cancel', (e) => {
+    if (busy) { e.preventDefault(); return; }
+    if (document.startViewTransition && !reducedMotion() && lastTriggerStage?.isConnected) {
+      e.preventDefault();
+      closeDialog();
+    }
+  });
 
   dialog.addEventListener('close', () => {
     if (activeSlug) {
@@ -602,6 +608,19 @@
       clearHashIfComponent();
     }
   });
+
+  /* Mémorise le plateau d'origine cliqué pour la transition partagée */
+  document.addEventListener('click', (e) => {
+    const spec = e.target.closest('.specimen');
+    if (spec) {
+      pendingTriggerStage = spec.querySelector('.specimen-stage');
+      return;
+    }
+    const inspect = e.target.closest('.ws-inspect');
+    if (inspect) {
+      pendingTriggerStage = inspect.closest('.ws-panel');
+    }
+  }, true);
 
   view.replaceChildren(indexView);
   function route() {

@@ -14,7 +14,6 @@
   const countEl = document.getElementById('know-count');
   const listEl = document.getElementById('know-list');
   const tocEl = document.getElementById('know-toc-nav');
-  const themeBtn = document.getElementById('theme-toggle');
 
   const srcDlg = document.getElementById('source-dialog');
   const srcNiv = document.getElementById('src-dlg-niv');
@@ -88,23 +87,7 @@
     });
   }
 
-  if (themeBtn) {
-    const refreshTheme = () => {
-      const m = currentTheme();
-      themeBtn.setAttribute('data-mode', m);
-      themeBtn.setAttribute('aria-checked', String(m === 'dark'));
-      themeBtn.setAttribute('aria-label', m === 'dark' ? 'Passer en thème clair' : 'Passer en thème sombre');
-    };
-    themeBtn.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('ass-theme', next); } catch {}
-      refreshTheme();
-      syncFrames();
-    });
-    themeBtn.hidden = false;
-    refreshTheme();
-  }
+  window.addEventListener('ass:theme-change', syncFrames);
 
   let currentChapter = '';
   const chapters = [];

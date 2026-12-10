@@ -88,6 +88,14 @@
       mask-image: radial-gradient(ellipse 76% 72% at 50% 34%, black 22%, transparent 78%);
       -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 34%, black 22%, transparent 78%);
     }
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.92;
+    }
     .hero-beam-live {
       position: absolute;
       inset: 0;
@@ -202,26 +210,28 @@
     }
     .hero-actions-row .cmd { max-width: 100%; }
     .hero-prompt-btn {
-      border: 0;
-      border-radius: var(--r-pill);
-      padding: 13px 20px;
+      min-height: 50px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-sm);
+      padding: 0 20px;
       font-size: 0.9375rem;
       font-weight: 700;
-      background: var(--surface);
+      background: transparent;
       color: var(--brass);
-      box-shadow: var(--shadow-card);
       cursor: pointer;
       max-width: 100%;
       white-space: normal;
       line-height: 1.25;
-      transition: background-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+      transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
     }
-    .hero-prompt-btn:hover { background: var(--surface-2); }
+    .hero-prompt-btn:hover { background: var(--brass-soft); border-color: var(--brass); color: var(--text); }
+    :root[data-theme="light"] .hero-prompt-btn { color: var(--accent); }
+    :root[data-theme="light"] .hero-prompt-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
     .hero-telemetry {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 14px;
+      gap: 14px 22px;
       flex-wrap: wrap;
       font-family: var(--mono);
       font-size: 0.875rem;
@@ -230,96 +240,88 @@
     }
     .telemetry-val { color: var(--text); font-weight: 700; }
 
-    /* Mode d'emploi immédiat en 3 repères clairs (remplace le scroll horizontal) */
+    /* Mode d'emploi éditorial sans cartes : séparé uniquement par des filets */
     .hero-steps {
-      margin: 8px auto 0;
-      padding: 18px 0 0;
+      margin: 18px auto 0;
+      padding: 0;
       border-top: 1px solid var(--line);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      gap: 0;
       text-align: left;
       list-style: none;
     }
     .hero-steps li {
       display: grid;
       gap: 4px;
-      padding: 12px 14px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
+      padding: 18px 20px 4px;
+      border-left: 1px solid var(--line);
     }
+    .hero-steps li:first-child { border-left: 0; padding-left: 0; }
+    .hero-steps li:last-child { padding-right: 0; }
     .hero-step-n {
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      font-weight: 700;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
       color: var(--brass);
     }
-    .hero-steps strong { font-size: 0.9375rem; color: var(--text); }
+    .hero-steps strong { font-size: 0.9375rem; color: var(--text); margin-top: 4px; }
     .hero-steps span:last-child { font-size: 0.875rem; color: var(--text-2); }
 
-    /* ====== [01] MÊME PROMPT, DEUX RÉSULTATS (APERÇU VISUEL RÉEL + ANIMATIONS) ====== */
+    /* ====== [01] MÊME PROMPT, DEUX RÉSULTATS : VRAIS ÉCRANS APPLICATIFS EN CONTEXTE ====== */
     .tabs {
       display: inline-flex;
-      gap: 4px;
-      padding: 4px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
+      gap: 20px;
+      border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
     .tabs [role="tab"] {
       border: 0;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
       background: transparent;
-      color: var(--text-2);
-      padding: 9px 14px;
-      border-radius: var(--r-sm);
+      color: var(--text-3);
+      padding: 10px 2px;
       font-size: 0.9375rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+      transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
     }
+    .tabs [role="tab"]:hover { color: var(--text); }
     .tabs [role="tab"][aria-selected="true"] {
-      background: var(--accent);
-      color: var(--accent-ink);
+      color: var(--text);
+      border-bottom-color: var(--accent);
     }
 
-    .scenario { display: grid; gap: 20px; }
+    .scenario { display: grid; gap: 22px; }
     .prompt-bar {
       display: flex;
       align-items: baseline;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 14px 18px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
       margin: 0;
       font-size: 1rem;
       font-weight: 700;
     }
     .prompt-label {
-      padding: 3px 10px;
-      border-radius: var(--r-sm);
-      background: var(--brass-soft);
-      color: var(--brass);
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 12px; /* slop-ok: étiquette compacte prompt */
       font-weight: 700;
       text-transform: uppercase;
+      color: var(--brass);
     }
 
     .compare {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      align-items: stretch;
+      gap: 28px;
+      align-items: start;
     }
     .pane {
-      background: var(--surface);
-      border-radius: var(--r-md);
-      box-shadow: var(--shadow-card);
-      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -328,86 +330,130 @@
     .pane-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 10px;
       flex-wrap: wrap;
     }
     .pane-tag {
-      padding: 4px 10px;
-      border-radius: var(--r-pill);
       font-family: var(--mono);
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       font-weight: 700;
     }
-    .pane-before .pane-tag { background: var(--bad-soft); color: var(--bad); }
-    .pane-after .pane-tag { background: var(--good-soft); color: var(--good); }
+    .pane-before .pane-tag { color: var(--bad); }
+    .pane-after .pane-tag { color: var(--good); }
     .pane-sub { font-size: 0.875rem; color: var(--text-3); }
 
-    /* Maquette "Sans la suite" : volontairement pauvre + annotée par 3 marqueurs rouges */
-    .mock-screen {
-      border-radius: var(--r-sm);
-      padding: 16px;
-      background: var(--bg-2);
+    /* Cadre fenêtre applicative réaliste (sans carte générique) */
+    .app-win {
+      border-radius: var(--r-md);
+      background: var(--bg);
+      box-shadow: var(--shadow-cmd);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .app-win-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px; /* slop-ok: barre d'adresse navigateur */
+      color: var(--text-3);
+    }
+    .app-win-dots { display: inline-flex; gap: 6px; }
+    .app-win-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); display: block; }
+    .app-win-body {
       display: grid;
-      gap: 12px;
-      position: relative;
+      grid-template-columns: 112px minmax(0, 1fr);
+      min-height: 296px;
     }
-    .mock-slop {
-      background: var(--code-bg);
-      color: var(--code-text);
+    .app-win-body--single { grid-template-columns: minmax(0, 1fr); }
+    .app-side {
+      padding: 14px 12px;
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px; /* slop-ok: menu latéral compact d'aperçu */
+      color: var(--text-3);
     }
-    .mock-slop-top {
+    .app-side strong { color: var(--text); font-family: var(--mono); font-size: 0.875rem; margin-bottom: 6px; }
+    .app-side span { padding: 4px 6px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-side .is-on { background: var(--surface-2); color: var(--text); font-weight: 700; }
+    .app-main { padding: 16px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+
+    /* Écran Avant (vrai tableau de bord slop IA typique) */
+    .app-slop-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-    }
-    .mock-slop-badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-      font-size: 0.875rem;
-      font-weight: 700;
-    }
-    .mock-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .mock-kpi-box {
-      padding: 10px;
-      border-radius: 6px;
-      background: var(--surface);
-      display: grid;
-      gap: 2px;
-    }
-    .mock-kpi-box small { color: var(--text-3); font-size: 0.875rem; }
-    .mock-kpi-box strong { font-size: 1.1rem; }
-    .mock-slop-empty {
-      height: 76px;
-      border-radius: 6px;
-      background: var(--bg-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 0 12px;
-      color: var(--text-3);
-      font-size: 0.875rem;
-    }
-    .mock-slop-btns {
-      display: flex;
-      gap: 8px;
-    }
-    .mock-slop-btn {
-      padding: 8px 14px;
-      border-radius: 6px;
-      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: linear-gradient(115deg, rgba(139, 92, 246, 0.25), rgba(236, 72, 153, 0.22)); /* slop-ok: démo volontaire de gradient slop IA */
       color: var(--text);
       font-size: 0.875rem;
       font-weight: 700;
     }
+    .slop-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .slop-kpi {
+      padding: 9px;
+      border-radius: 6px;
+      background: var(--surface);
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+    .slop-kpi small { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .slop-kpi strong { font-size: 1rem; font-weight: 700; }
+    .slop-bars-wrap {
+      padding: 12px;
+      border-radius: 6px;
+      background: var(--surface);
+      display: grid;
+      gap: 8px;
+    }
+    .slop-bars-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: var(--text-3); }
+    .slop-bars {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: end;
+      gap: 8px;
+      height: 82px;
+      padding-top: 8px;
+    }
+    .slop-bars span {
+      display: block;
+      height: var(--h, 50%);
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #a78bfa, #ec4899); /* slop-ok: barres arc-en-ciel de contre-exemple slop */
+      opacity: 0.85;
+    }
+    .slop-pricing {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(236, 72, 153, 0.14)); /* slop-ok: encart néon de contre-exemple slop */
+      border-radius: 8px;
+    }
+    .slop-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .slop-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: #7c3aed; /* slop-ok: bouton violet de contre-exemple slop */
+      color: #ffffff; /* slop-ok: texte blanc de contre-exemple slop */
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
     .err-pin {
       display: inline-grid;
       place-items: center;
@@ -417,39 +463,55 @@
       background: var(--accent);
       color: var(--accent-ink);
       font-family: var(--mono);
-      font-size: 0.75rem; /* slop-ok: repère numéroté compact */
+      font-size: 12px; /* slop-ok: repère numéroté compact */
       font-weight: 700;
       vertical-align: middle;
       margin-left: 4px;
+      flex-shrink: 0;
     }
 
-    /* Maquette "Avec la suite" : vraie hiérarchie + graphique tracé gauche->droite */
-    .mock-pro {
-      background: var(--bg);
-      color: var(--text);
-      box-shadow: var(--shadow-card);
-    }
-    .mock-pro-head {
+    /* Écran Après (vrai SaaS fonctionnel et interactif) */
+    .pro-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 10px;
       flex-wrap: wrap;
     }
+    .pro-periods {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      overflow: hidden;
+    }
+    .pro-period-btn {
+      border: 0;
+      border-left: 1px solid var(--line);
+      background: transparent;
+      color: var(--text-2);
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 12px; /* slop-ok: sélecteur période compact */
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pro-period-btn:first-child { border-left: 0; }
+    .pro-period-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
     .mock-pro-val {
       font-family: var(--serif);
       font-size: 1.75rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      margin: 0;
+      line-height: 1.05;
+      margin: 2px 0 0;
     }
     .mock-delta-good {
       font-family: var(--mono);
-      font-size: 0.875rem;
+      font-size: 12px; /* slop-ok: delta KPI compact */
       font-weight: 700;
       color: var(--good);
     }
-    .mock-chart-svg { width: 100%; height: 82px; display: block; overflow: visible; }
+    .mock-chart-svg { width: 100%; height: 92px; display: block; overflow: visible; }
     .mock-chart-target { stroke: var(--brass); stroke-dasharray: 4 3; stroke-width: 1.2; opacity: 0.85; }
     .mock-chart-path {
       fill: none;
@@ -463,6 +525,17 @@
       animation: hero-line-draw 820ms var(--ease) backwards; /* slop-ok: animation d'entrée progressive de graphique */
     }
     @keyframes hero-line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    .pro-rows {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 12px; /* slop-ok: détail segments SaaS compact */
+      font-variant-numeric: tabular-nums;
+    }
+    .pro-rows span { display: block; color: var(--text-3); }
+    .pro-rows strong { color: var(--text); font-family: var(--mono); }
     .mock-pro-foot {
       display: flex;
       justify-content: space-between;
@@ -476,58 +549,68 @@
     }
     .mock-pro-form {
       display: grid;
-      gap: 10px;
+      gap: 12px;
+      padding: 6px 0;
     }
     .mock-pro-seg {
       display: inline-flex;
       gap: 4px;
       padding: 3px;
-      border-radius: var(--r-pill);
-      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
       justify-self: start;
       font-size: 0.875rem;
     }
-    .mock-pro-seg span { padding: 4px 10px; border-radius: var(--r-pill); color: var(--text-2); font-weight: 700; }
-    .mock-pro-seg .is-on { background: var(--surface); color: var(--text); }
+    .mock-pro-seg button {
+      border: 0;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-2);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mock-pro-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .mock-pro-price { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .mock-pro-cta {
       justify-self: start;
-      padding: 9px 16px;
-      border-radius: var(--r-pill);
+      padding: 10px 18px;
+      border: 0;
+      border-radius: var(--r-sm);
       background: var(--accent);
       color: var(--accent-ink);
       font-size: 0.875rem;
       font-weight: 700;
+      cursor: pointer;
     }
 
     .flags {
       list-style: none;
-      margin: auto 0 0;
+      margin: 4px 0 0;
       padding: 0;
+      border-top: 1px solid var(--line);
       display: grid;
-      gap: 6px;
+      gap: 0;
     }
     .flags li {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: var(--r-sm);
+      align-items: baseline;
+      gap: 10px;
+      padding: 9px 2px;
+      border-bottom: 1px solid var(--line);
       font-size: 0.875rem;
       font-weight: 700;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       transition: opacity var(--dur) var(--ease), transform 320ms var(--ease-drama); /* slop-ok: révélation d'erreur au défilement */
     }
     .flags li.is-flagged { opacity: 1; transform: translateY(0); }
-    .flags-bad li { background: var(--bad-soft); color: var(--bad); }
-    .flags-good li { background: var(--good-soft); color: var(--good); }
+    .flags-bad li { color: var(--bad); }
+    .flags-good li { color: var(--good); }
     .flag-code {
       font-family: var(--mono);
-      font-size: 14px;
+      font-size: 12px; /* slop-ok: code constat compact */
       font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--bg);
       flex-shrink: 0;
     }
 
@@ -630,25 +713,17 @@
     .layer-cost { grid-column: 2; font-variant-numeric: tabular-nums; font: 700 1.35rem/1.2 var(--mono); color: var(--text); }
     .ctx-note { margin: 16px 0 0; font-size: 0.875rem; color: var(--text-3); }
 
-    /* ====== [03] PROFIL PROJET ====== */
-    .profile {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: start;
-    }
     .seg {
       display: inline-flex;
       gap: 4px;
       padding: 4px;
-      border-radius: var(--r-md);
+      border-radius: var(--r-sm);
       background: var(--surface);
       box-shadow: var(--shadow-card);
-      margin: 14px 0 18px;
     }
     .seg button {
       border: 0;
-      border-radius: var(--r-sm);
+      border-radius: 4px;
       background: transparent;
       color: var(--text-2);
       padding: 8px 14px;
@@ -656,33 +731,8 @@
       cursor: pointer;
     }
     .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
-    .levels { margin: 0; display: grid; gap: 10px; }
-    .levels > div {
-      padding: 14px 16px;
-      border-radius: var(--r-sm);
-      background: var(--surface);
-      opacity: 0.65;
-      transition: opacity var(--fast) var(--ease);
-    }
-    .levels > div.is-on { opacity: 1; box-shadow: var(--shadow-card); border-left: 3px solid var(--brass); }
-    .levels dt { font-weight: 700; margin-bottom: 4px; }
-    .levels dd { margin: 0; color: var(--text-2); font-size: 0.9375rem; }
 
-    .profile-file {
-      margin: 0;
-      padding: 22px;
-      border-radius: var(--r-md);
-      background: var(--code-bg);
-      color: var(--code-text);
-      box-shadow: var(--shadow-cmd);
-      overflow-x: auto;
-      font-size: 0.9375rem;
-      line-height: 1.7;
-    }
-    .profile-file .c { color: var(--code-dim); }
-    .profile-file .v { color: var(--brass); font-weight: 700; }
-
-    /* ====== [04] ÉCHELLE DE PREUVE N1 → N6 SUR UNE SEULE LIGNE ====== */
+    /* ====== [03] ÉCHELLE DE PREUVE N1 → N6 SUR UNE SEULE LIGNE ====== */
     .scale {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -867,16 +917,22 @@
     @media (max-width: 900px) {
       .hero-startup { min-height: auto; padding: 28px 0 40px; }
       .hero-frame { padding: 24px 12px; }
-      .hero-steps, .compare, .comp-teaser, .layers, .profile, .packs-grid { grid-template-columns: 1fr; }
-      .comp-teaser > *, .profile > *, .compare > *, .layers > *, .packs-grid > * { min-width: 0; }
+      .hero-steps, .compare, .comp-teaser, .layers, .packs-grid { grid-template-columns: 1fr; }
+      .hero-steps li { border-left: 0; border-top: 1px solid var(--line); padding: 14px 0; }
+      .hero-steps li:first-child { border-top: 0; }
+      .comp-teaser > *, .compare > *, .layers > *, .packs-grid > * { min-width: 0; }
       .track summary { grid-template-columns: 1fr auto; gap: 6px 12px; }
       .track .t-desc { grid-column: 1 / -1; }
     }
     @media (max-width: 600px) {
       .hero-prompt-btn { width: 100%; }
+      .app-win-body { grid-template-columns: 1fr; }
+      .app-side { display: none; }
+      .slop-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pro-rows { grid-template-columns: 1fr; }
       .comp-teaser { padding: 18px; }
       .comp-teaser .btn { white-space: normal; text-align: center; line-height: 1.25; padding: 10px 14px; max-width: 100%; }
-      .comp-mini-pair, .scale, .mock-kpis { grid-template-columns: 1fr; }
+      .comp-mini-pair, .scale { grid-template-columns: 1fr; }
       .scale li { border-left: 0; }
       .track::before { display: none; }
       .track-item, .track-branch { padding-left: 0; }
@@ -933,10 +989,11 @@
   </header>
 
   <main id="contenu">
-    <!-- HÉROS 100dvh : UTILISER EN 1 GESTE + MOT ROTATIF SANS SAUT + 3 REPÈRES CLAIRS -->
+    <!-- HÉROS 100dvh : FOND RÉACTIF + UTILISER EN 1 GESTE + MOT ROTATIF SANS SAUT -->
     <section id="haut" class="hero-startup" aria-labelledby="hero-title">
       <div class="hero-beam-live" aria-hidden="true"></div>
       <div class="hero-grid-bg" aria-hidden="true"></div>
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="shell">
         <div class="hero-frame">
           <span class="corner corner-tl" aria-hidden="true"></span>
@@ -961,7 +1018,7 @@
             </div>
             <div class="hero-telemetry">
               <span><strong class="telemetry-val" data-count="24">24</strong> skills autonomes</span>
-              <span><strong class="telemetry-val" data-count="107">107</strong> fiches sourcées</span>
+              <span><strong class="telemetry-val" data-count="111">111</strong> fiches sourcées</span>
               <span><strong class="telemetry-val" data-count="73">73</strong> composants vivants</span>
               <span><strong class="telemetry-val">0</strong> dépendance</span>
             </div>
@@ -969,17 +1026,17 @@
 
           <ol class="hero-steps" aria-label="Comment l'utiliser en 3 étapes">
             <li>
-              <span class="hero-step-n">01 · INSTALLER</span>
+              <span class="hero-step-n">01</span>
               <strong>Collez la commande ou le prompt</strong>
               <span>Votre assistant installe la suite et crée votre profil projet.</span>
             </li>
             <li>
-              <span class="hero-step-n">02 · CIBLER</span>
+              <span class="hero-step-n">02</span>
               <strong>Parlez normalement</strong>
               <span>Il n'ouvre que le skill et la fiche utiles (~5 % du corpus).</span>
             </li>
             <li>
-              <span class="hero-step-n">03 · PROUVER</span>
+              <span class="hero-step-n">03</span>
               <strong>Il vérifie avant de conclure</strong>
               <span>Contrôles locaux WCAG AA, captures et statut honnête Exécuté / Non fait.</span>
             </li>
@@ -988,7 +1045,7 @@
       </div>
     </section>
 
-    <!-- [01] MÊME PROMPT, DEUX RÉSULTATS : VRAI APERÇU VISUEL + GRAPHIQUE ANIMÉ -->
+    <!-- [01] MÊME PROMPT, DEUX RÉSULTATS : VRAIS ÉCRANS APPLICATIFS INTERACTIFS -->
     <section id="demo" class="section section-alt" aria-labelledby="demo-title">
       <div class="shell">
         <div class="section-head">
@@ -1003,59 +1060,112 @@
         </div>
 
         <article class="scenario" id="sc-kpi" role="tabpanel" aria-labelledby="tab-kpi" tabindex="0">
-          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>Ajoute une carte de suivi des revenus récurrents à mon tableau de bord.</span></p>
+          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>Ajoute un écran de suivi des revenus récurrents à mon SaaS Atelier Kora.</span></p>
           <div class="compare">
             <div class="pane pane-before">
               <div class="pane-head">
                 <span class="pane-tag">Sans la suite</span>
-                <span class="pane-sub">Slop visuel typique</span>
+                <span class="pane-sub">Slop IA typique</span>
               </div>
-              <div class="mock-screen mock-slop" aria-label="Aperçu sans la suite : chiffres isolés sans courbe ni seuil">
-                <div class="mock-slop-top">
-                  <span class="mock-slop-badge">AI Analytics ✨ <span class="err-pin" aria-hidden="true">1</span></span>
-                  <small>Dashboard</small>
+              <div class="app-win" aria-label="Aperçu écran généré sans la suite : bandeau néon et chiffres isolés">
+                <div class="app-win-bar">
+                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>sans-suite.app/dashboard</span>
+                  <span>v0</span>
                 </div>
-                <div class="mock-kpis">
-                  <div class="mock-kpi-box"><small>Revenus</small><strong>42800</strong></div>
-                  <div class="mock-kpi-box"><small>Croissance</small><strong>+12% <span class="err-pin" aria-hidden="true">2</span></strong></div>
-                  <div class="mock-kpi-box"><small>Score</small><strong>94%</strong></div>
+                <div class="app-win-body">
+                  <aside class="app-side" aria-hidden="true">
+                    <strong>SaaS AI</strong>
+                    <span class="is-on">Dashboard</span>
+                    <span>AI Magic ✨</span>
+                    <span>Analytics</span>
+                    <span>Settings</span>
+                  </aside>
+                  <div class="app-main">
+                    <div class="app-slop-banner">
+                      <span>AI Revenue Analytics ✨</span>
+                      <span class="err-pin" aria-hidden="true">1</span>
+                    </div>
+                    <div class="slop-kpis">
+                      <div class="slop-kpi"><small>Revenue</small><strong>42800</strong></div>
+                      <div class="slop-kpi"><small>Growth</small><strong>+12% <span class="err-pin" aria-hidden="true">2</span></strong></div>
+                      <div class="slop-kpi"><small>Score</small><strong>94%</strong></div>
+                      <div class="slop-kpi"><small>Users</small><strong>1240</strong></div>
+                    </div>
+                    <div class="slop-bars-wrap">
+                      <div class="slop-bars-head"><span>Overview</span><span><span class="err-pin" aria-hidden="true">3</span></span></div>
+                      <div class="slop-bars" aria-hidden="true">
+                        <span style="--h:38%"></span>
+                        <span style="--h:64%"></span>
+                        <span style="--h:49%"></span>
+                        <span style="--h:82%"></span>
+                        <span style="--h:58%"></span>
+                        <span style="--h:91%"></span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="mock-slop-empty">Espace graphique vide ou décoratif <span class="err-pin" aria-hidden="true">3</span></div>
               </div>
               <ul class="flags flags-bad" data-scroll-flags aria-label="Erreurs relevées">
-                <li><span class="flag-code">✕ 01</span><span>Badge décoratif « AI ✨ » et jargon sans information</span></li>
-                <li><span class="flag-code">✕ 02</span><span>Chiffres bruts sans unité ni période comparée (« +12 % de quoi ? »)</span></li>
-                <li><span class="flag-code">✕ 03</span><span>Aucune courbe d'évolution ni seuil d'alerte actionnable</span></li>
+                <li><span class="flag-code">✕ 01</span><span>Dégradé violet générique et badge « AI ✨ » sans information</span></li>
+                <li><span class="flag-code">✕ 02</span><span>Chiffres bruts sans unité, ni devise, ni période comparée</span></li>
+                <li><span class="flag-code">✕ 03</span><span>Barres décoratives sans axe, ni légende, ni seuil d'alerte</span></li>
               </ul>
             </div>
 
             <div class="pane pane-after">
               <div class="pane-head">
                 <span class="pane-tag">Avec ux-dataviz-admin + ux-ui-design</span>
-                <span class="pane-sub">Calibré &amp; lisible</span>
+                <span class="pane-sub">Cockpit réel &amp; interactif</span>
               </div>
-              <div class="mock-screen mock-pro" aria-label="Aperçu avec la suite : chiffre tabulaire, objectif et courbe animée">
-                <div class="mock-pro-head">
-                  <div>
-                    <small style="color:var(--text-2);font-weight:700">Revenu récurrent (MRR)</small>
-                    <p class="mock-pro-val">42 800 €</p>
-                  </div>
-                  <span class="mock-delta-good">↑ +12 % vs oct. · Objectif 40 000 € dépassé</span>
+              <div class="app-win" aria-label="Aperçu écran interactif avec la suite : sélecteur de période, cible et courbe animée">
+                <div class="app-win-bar">
+                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>atelier-kora.app/revenus</span>
+                  <span>Données fictives</span>
                 </div>
-                <svg class="mock-chart-svg" viewBox="0 0 320 82" aria-hidden="true">
-                  <line class="mock-chart-target" x1="4" y1="30" x2="316" y2="30"/>
-                  <text x="6" y="22" text-anchor="start" fill="var(--brass)" font-family="var(--mono)" font-size="11">Cible 40 k€</text>
-                  <path class="mock-chart-path" pathLength="1" d="M6 68 L68 58 L130 62 L192 40 L254 28 L314 14"/>
-                </svg>
-                <div class="mock-pro-foot">
-                  <span>Seuil d'alerte : agir si &lt; 38 000 €</span>
-                  <span class="ev">[N2 / N4]</span>
+                <div class="app-win-body">
+                  <aside class="app-side" aria-hidden="true">
+                    <strong>Kora</strong>
+                    <span class="is-on">Revenus</span>
+                    <span>Abonnés</span>
+                    <span>Factures</span>
+                    <span>Alertes</span>
+                  </aside>
+                  <div class="app-main">
+                    <div class="pro-head">
+                      <div>
+                        <small style="color:var(--text-2);font-weight:700" id="demo-kpi-label">MRR net · 30 derniers jours</small>
+                        <p class="mock-pro-val" id="demo-kpi-val">42 800 €</p>
+                        <span class="mock-delta-good" id="demo-kpi-delta">↑ +12,4 % vs oct. · Cible 40 000 € dépassée</span>
+                      </div>
+                      <div class="pro-periods" role="group" aria-label="Changer la période du tableau de bord">
+                        <button type="button" class="pro-period-btn" data-demo-period="30j" aria-pressed="true">30 j</button>
+                        <button type="button" class="pro-period-btn" data-demo-period="90j" aria-pressed="false">90 j</button>
+                        <button type="button" class="pro-period-btn" data-demo-period="12m" aria-pressed="false">12 mois</button>
+                      </div>
+                    </div>
+                    <svg class="mock-chart-svg" viewBox="0 0 320 92" aria-hidden="true">
+                      <line class="mock-chart-target" id="demo-chart-target-line" x1="4" y1="32" x2="316" y2="32"/>
+                      <text id="demo-chart-target-txt" x="6" y="23" text-anchor="start" fill="var(--brass)" font-family="var(--mono)" font-size="11">Cible 40 k€</text>
+                      <path class="mock-chart-path" id="demo-chart-path" pathLength="1" d="M6 76 L68 64 L130 68 L192 44 L254 30 L314 14"/>
+                    </svg>
+                    <div class="pro-rows">
+                      <div><span>Nouveaux Pro</span><strong id="demo-row-1">+6 400 €</strong></div>
+                      <div><span>Extensions</span><strong id="demo-row-2">+2 150 €</strong></div>
+                      <div><span>Attrition nette</span><strong id="demo-row-3">−950 €</strong></div>
+                    </div>
+                    <div class="mock-pro-foot">
+                      <span id="demo-kpi-alert">Seuil d'alerte : agir si &lt; 38 000 €</span>
+                      <span class="ev">[N2 / N4]</span>
+                    </div>
+                  </div>
                 </div>
               </div>
               <ul class="flags flags-good" data-scroll-flags aria-label="Apports vérifiés">
-                <li><span class="flag-code">✓ 01</span><span>Chiffres tabulaires formatés et période de référence explicite</span></li>
-                <li><span class="flag-code">✓ 02</span><span>Courbe tracée de gauche à droite + repère d'objectif clair</span></li>
-                <li><span class="flag-code">✓ 03</span><span>Décision associée écrite directement sous l'indicateur</span></li>
+                <li><span class="flag-code">✓ 01</span><span>Période sélectionnable en direct, chiffres tabulaires et unité explicite</span></li>
+                <li><span class="flag-code">✓ 02</span><span>Courbe animée gauche → droite avec repère de cible visuel</span></li>
+                <li><span class="flag-code">✓ 03</span><span>Détail du calcul et seuil d'action directement exploitables</span></li>
               </ul>
             </div>
           </div>
@@ -1069,15 +1179,26 @@
                 <span class="pane-tag">Sans la suite</span>
                 <span class="pane-sub">Hiérarchie absente</span>
               </div>
-              <div class="mock-screen mock-slop">
-                <div class="mock-slop-top">
-                  <strong>Upgrade Now</strong>
-                  <span class="mock-slop-badge">Best Value</span>
+              <div class="app-win">
+                <div class="app-win-bar">
+                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>sans-suite.app/upgrade</span>
+                  <span>v0</span>
                 </div>
-                <p style="margin:0;font-size:0.875rem;color:#8A93B2">Unlock infinite AI power in one click. <span class="err-pin" aria-hidden="true">1</span></p>
-                <div class="mock-slop-btns">
-                  <span class="mock-slop-btn">Go <span class="err-pin" aria-hidden="true">2</span></span>
-                  <span class="mock-slop-btn">Start <span class="err-pin" aria-hidden="true">3</span></span>
+                <div class="app-win-body app-win-body--single">
+                  <div class="app-main">
+                    <div class="slop-pricing">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                        <strong>Upgrade Now</strong>
+                        <span style="font-size:0.875rem;font-weight:700">Best Value 🚀</span>
+                      </div>
+                      <p style="margin:0;font-size:0.9375rem;color:var(--text-2)">Unlock infinite AI power in one click. <span class="err-pin" aria-hidden="true">1</span></p>
+                      <div class="slop-btns">
+                        <span class="slop-btn">Go <span class="err-pin" aria-hidden="true">2</span></span>
+                        <span class="slop-btn">Start <span class="err-pin" aria-hidden="true">3</span></span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
               <ul class="flags flags-bad" data-scroll-flags aria-label="Erreurs relevées">
@@ -1090,14 +1211,26 @@
             <div class="pane pane-after">
               <div class="pane-head">
                 <span class="pane-tag">Avec ux-ui-design + ux-forms-navigation</span>
-                <span class="pane-sub">Clair &amp; accessible</span>
+                <span class="pane-sub">Clair &amp; interactif</span>
               </div>
-              <div class="mock-screen mock-pro">
-                <div class="mock-pro-form">
-                  <div class="mock-pro-seg" aria-label="Rythme de facturation"><span class="is-on">Annuel (−20 %)</span><span>Mensuel</span></div>
-                  <p style="margin:0;font-weight:700">Plan Pro — 19 € / mois, sans engagement</p>
-                  <p style="margin:0;font-size:0.875rem;color:var(--text-2)">Exports illimités, historique 12 mois, résiliation en 1 clic.</p>
-                  <span class="mock-pro-cta">Passer au plan Pro</span>
+              <div class="app-win">
+                <div class="app-win-bar">
+                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>atelier-kora.app/abonnement</span>
+                  <span>Données fictives</span>
+                </div>
+                <div class="app-win-body app-win-body--single">
+                  <div class="app-main">
+                    <div class="mock-pro-form">
+                      <div class="mock-pro-seg" role="group" aria-label="Rythme de facturation">
+                        <button type="button" data-demo-bill="annual" aria-pressed="true">Annuel (−20 %)</button>
+                        <button type="button" data-demo-bill="monthly" aria-pressed="false">Mensuel</button>
+                      </div>
+                      <p class="mock-pro-price" id="demo-price">Plan Pro — 19 € / mois</p>
+                      <p style="margin:0;font-size:0.875rem;color:var(--text-2)" id="demo-bill-note">228 € facturés par an · Exports illimités, historique 12 mois, résiliation en 1 clic.</p>
+                      <button type="button" class="mock-pro-cta" id="demo-cta-btn">Passer au plan Pro</button>
+                    </div>
+                  </div>
                 </div>
               </div>
               <ul class="flags flags-good" data-scroll-flags aria-label="Apports vérifiés">
@@ -1111,15 +1244,15 @@
       </div>
     </section>
 
-    <!-- BANDEAU VERS LES 73 COMPOSANTS LIVE MULTI-DA -->
+    <!-- BANDEAU VERS LES 73 COMPOSANTS LIVE EN CONTEXTE -->
     <section class="section" aria-labelledby="teaser-title" data-reveal>
       <div class="shell">
         <div class="comp-teaser">
           <div>
-            <p class="kicker" aria-hidden="true">[Composants &amp; Graphiques vivants]</p>
-            <h2 id="teaser-title">73 composants prêts, testés dans 6 directions artistiques.</h2>
-            <p>Chaque graphique se construit à l'apparition (courbes, barres, Sankey, heatmap) et chaque composant existe dans des styles distincts prêts à copier sans dépendance.</p>
-            <a class="btn btn-primary" href="composants/">Explorer les 73 composants vivants →</a>
+            <p class="kicker" aria-hidden="true">[Composants &amp; Tableaux de bord]</p>
+            <h2 id="teaser-title">73 composants prêts, montrés dans de vraies interfaces.</h2>
+            <p>Cockpits SaaS, suivi Ops et tableaux de production avec données factices : chaque graphique se trace à l'apparition et s'inspecte par transition partagée.</p>
+            <a class="btn btn-primary" href="composants/">Explorer les 73 composants →</a>
           </div>
           <div class="comp-mini-pair" aria-hidden="true">
             <div class="comp-mini-card">
@@ -1153,12 +1286,12 @@
         </div>
 
         <div class="window">
-          <div class="window-bar" role="img" aria-label="Sur 174 795 mots, une tâche de formulaire lit environ 9 116 mots : 1 938 de résumés, 3 707 pour le skill et son registre, 3 471 pour une fiche.">
+          <div class="window-bar" role="img" aria-label="Sur 180 925 mots, une tâche de formulaire lit environ 9 116 mots : 1 938 de résumés, 3 707 pour le skill et son registre, 3 471 pour une fiche.">
             <span class="seg-fill seg-1"></span>
             <span class="seg-fill seg-2"></span>
             <span class="seg-fill seg-3"></span>
           </div>
-          <div class="window-scale" aria-hidden="true"><span>0</span><span>toute la suite : 174 795 mots</span></div>
+          <div class="window-scale" aria-hidden="true"><span>0</span><span>toute la suite : 180 925 mots</span></div>
         </div>
 
         <ol class="layers">
@@ -1174,7 +1307,7 @@
           </li>
           <li>
             <span class="layer-num">03</span>
-            <div><h3>Il lit une seule fiche</h3><p>Celle des formulaires, sans charger les 106 autres fiches du corpus.</p></div>
+            <div><h3>Il lit une seule fiche</h3><p>Celle des formulaires, sans charger les 110 autres fiches du corpus.</p></div>
             <span class="layer-cost">~3 471 mots</span>
           </li>
         </ol>
@@ -1182,43 +1315,12 @@
       </div>
     </section>
 
-    <!-- [03] PROFIL PROJET INTERACTIF -->
-    <section class="section" aria-labelledby="profile-title" data-reveal>
-      <div class="shell profile">
-        <div class="profile-text">
-          <p class="kicker" aria-hidden="true">[03] Profil projet</p>
-          <div class="head-title"><h2 id="profile-title">Réglez une fois. <span class="dim">Tous les skills s'adaptent.</span></h2></div>
-          <p style="margin-top:12px;color:var(--text-2)">Au démarrage, <code>start-here</code> enregistre votre contexte et votre niveau de rigueur dans <code>.agents/profile.md</code>.</p>
-          <div class="seg" role="radiogroup" aria-label="Niveau d'exigence" hidden>
-            <button type="button" role="radio" aria-checked="false" data-level="legere">Légère</button>
-            <button type="button" role="radio" aria-checked="true" data-level="standard">Standard</button>
-            <button type="button" role="radio" aria-checked="false" data-level="stricte">Stricte</button>
-          </div>
-          <dl class="levels">
-            <div data-level-desc="legere"><dt>Légère : prototype, outil perso</dt><dd>Va à l'essentiel : libellés visibles, champs obligatoires, confirmation claire. Zéro documentation lourde.</dd></div>
-            <div data-level-desc="standard" class="is-on"><dt>Standard : projet suivi</dt><dd>Ajoute erreurs ciblées, tests clavier/mobile et mention d'information sur les données.</dd></div>
-            <div data-level-desc="stricte"><dt>Stricte : production, données sensibles</dt><dd>Chaque choix sourcé, conservation des données appliquée dans le code et rapport complet des preuves.</dd></div>
-          </dl>
-        </div>
-
-<pre class="profile-file" aria-label="Exemple de fichier .agents/profile.md"><code><span class="c"># .agents/profile.md — relu par chaque skill</span>
-Stade : <span class="v">développement</span>
-Type : <span class="v">application web</span>
-Stack : <span class="v">HTML, CSS, JS autonomes</span>
-
-<span class="c">## Réglages</span>
-Exigence : <span class="v" id="profile-level">standard</span>
-Budget : <span class="v">0 €/mois</span>
-Accessibilité : <span class="v">WCAG 2.2 AA</span></code></pre>
-      </div>
-    </section>
-
-    <!-- [04] NIVEAUX DE PREUVE N1 → N6 SUR UNE SEULE LIGNE -->
-    <section id="preuves" class="section section-alt" aria-labelledby="ev-title" data-reveal>
+    <!-- [03] NIVEAUX DE PREUVE N1 → N6 SUR UNE SEULE LIGNE -->
+    <section id="preuves" class="section" aria-labelledby="ev-title" data-reveal>
       <div class="shell">
         <div class="section-head">
           <div class="head-title">
-            <p class="kicker" aria-hidden="true">[04] Hiérarchie des preuves</p>
+            <p class="kicker" aria-hidden="true">[03] Hiérarchie des preuves</p>
             <h2 id="ev-title">Une préférence n'est pas une norme.</h2>
           </div>
           <p>En cas de conflit, le niveau le plus solide l'emporte. <a href="connaissances/">Lire les sources dans Connaissances →</a></p>
@@ -1235,12 +1337,12 @@ Accessibilité : <span class="v">WCAG 2.2 AA</span></code></pre>
       </div>
     </section>
 
-    <!-- [05] LES 24 SKILLS EN LISTE STRUCTURÉE (.track) -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
+    <!-- [04] LES 24 SKILLS EN LISTE STRUCTURÉE (.track) -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
       <div class="shell">
         <div class="section-head">
           <div class="head-title">
-            <p class="kicker" aria-hidden="true">[05] Les 24 skills et prompts</p>
+            <p class="kicker" aria-hidden="true">[04] Les 24 skills et prompts</p>
             <h2 id="skills-title">Vingt-quatre skills. <span class="dim">Un prompt prêt pour chacun.</span></h2>
           </div>
           <p>Ouvrez un skill, copiez son prompt ou basculez en mode navigateur si votre IA n'a pas l'installation locale.</p>
@@ -1342,12 +1444,12 @@ Construis la matrice consignes/grille, cite uniquement des sources vérifiées e
       </div>
     </section>
 
-    <!-- [06] QUESTIONS FRÉQUENTES CONDENSÉES + PROMPT COMPLET ACCESSIBLE -->
-    <section id="faq" class="section section-alt" aria-labelledby="faq-title">
+    <!-- [05] QUESTIONS FRÉQUENTES CONDENSÉES + PROMPT COMPLET ACCESSIBLE -->
+    <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="shell">
         <div class="section-head">
           <div class="head-title">
-            <p class="kicker" aria-hidden="true">[06] Questions rapides</p>
+            <p class="kicker" aria-hidden="true">[05] Questions rapides</p>
             <h2 id="faq-title">L'essentiel avant de démarrer.</h2>
           </div>
           <p>Toutes les instructions restent copiables directement en haut de page.</p>
@@ -1399,27 +1501,38 @@ Ne modifie aucun autre fichier du projet sans me demander.</pre>
     </div>
   </footer>
 
-  <!-- Dynamic Island : navigation épurée commune -->
-  <nav class="island-nav" aria-label="Navigation du site">
-    <a class="island-home" href="#haut" aria-current="page" aria-label="Accueil">
-      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-        <line x1="10" y1="22" x2="22" y2="10" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="square"/>
-        <circle cx="22" cy="10" r="2.5" fill="var(--accent)"/>
-      </svg>
-    </a>
-    <a class="island-link" href="composants/">Composants</a>
-    <a class="island-link" href="connaissances/">Connaissances</a>
-    <span class="island-sep" aria-hidden="true"></span>
-    <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="true" aria-label="Basculer entre thème sombre et clair" hidden>
-      <span class="theme-thumb" aria-hidden="true">
-        <svg class="ic-moon" viewBox="0 0 24 24" width="15" height="15"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        <svg class="ic-sun" viewBox="0 0 24 24" width="15" height="15"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg>
+  <!-- Dock organique flottant : tuiles lisibles, grossissement en cloche -->
+  <nav class="site-dock island-nav" data-site-dock aria-label="Navigation du site">
+    <a class="dock-item" href="#haut" aria-current="page">
+      <span class="dock-tile" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
       </span>
+      <span class="dock-lbl">Accueil</span>
+    </a>
+    <a class="dock-item" href="composants/">
+      <span class="dock-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </span>
+      <span class="dock-lbl">Composants</span>
+    </a>
+    <a class="dock-item" href="connaissances/">
+      <span class="dock-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      </span>
+      <span class="dock-lbl">Connaissances</span>
+    </a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" class="dock-item theme-dock" id="theme-toggle" role="switch" aria-checked="true" aria-label="Passer en thème clair" hidden>
+      <span class="dock-tile" aria-hidden="true">
+        <svg class="ic-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg>
+      </span>
+      <span class="dock-lbl">Clair</span>
     </button>
   </nav>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <script src="site-shell.js"></script>
   <script src="app.js"></script>
   <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->
   <script src="feedback/feedback.js"></script>
