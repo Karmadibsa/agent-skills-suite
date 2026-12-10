@@ -3,6 +3,7 @@
    transition d'élément partagé vers la modale et lot. */
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
+  const STYLES = window.DESIGN_STYLES || [];
   const TOTAL = CATALOG.length || 76;
   const DEFAULT_TITLE = `${TOTAL} composants vivants — Agent Skills Suite`;
   const LOT_KEY = 'ass-component-lot';
@@ -623,7 +624,7 @@
     return a;
   }
 
-  const indexView = el('div', { class: 'lib-index' });
+  const indexView = el('div', { class: 'lib-index', id: 'panel-components', role: 'tabpanel', 'aria-labelledby': 'tab-components' });
   const sections = INTENTS.map(([name, desc], i) => {
     const grid = el('div', { class: 'specimen-grid' });
     const cards = byIntent[i].map((c) => { const k = specimen(c); grid.append(k); return k; });
@@ -926,15 +927,168 @@
     }
   }, true);
 
-  view.replaceChildren(indexView);
+  /* ---------- Studio des 10 Styles & Directions Artistiques (vrai site live) ---------- */
+  let activeDaId = STYLES[0]?.id || 'swiss-flat';
+  const stylesView = el('div', { class: 'da-studio', id: 'panel-styles', role: 'tabpanel', 'aria-labelledby': 'tab-styles', hidden: '' });
+  let selectStyle = () => {};
+  let daLoaded = false;
+
+  if (STYLES.length) {
+    const picker = el('div', { class: 'da-picker', role: 'tablist', 'aria-label': 'Choisir une direction artistique' });
+    const stageEl = el('div', { class: 'stage da-live-stage', 'data-device': 'desktop' });
+    const daFrame = el('iframe', {
+      class: 'da-live-frame',
+      title: 'Site vitrine Agent Skills Suite en direction artistique live',
+    });
+    const fullLink = el('a', { class: 'stage-link', href: `../?da=${activeDaId}`, target: '_blank', rel: 'noopener', text: 'Ouvrir le site entier ↗' });
+    const copyDaBtn = el('button', {
+      type: 'button',
+      class: 'btn btn-primary',
+      text: 'Copier ce brief DA pour mon IA',
+      onclick: (e) => {
+        const cur = STYLES.find((s) => s.id === activeDaId) || STYLES[0];
+        copy(cur.prompt, e.currentTarget, 'Brief DA copié ✓');
+      },
+    });
+    const devSeg = el('div', { class: 'seg', role: 'group', 'aria-label': "Taille d'écran" });
+    for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) {
+      devSeg.append(el('button', {
+        type: 'button',
+        'aria-pressed': String(device === 'desktop'),
+        text: label,
+        onclick: (e) => {
+          stageEl.dataset.device = device;
+          devSeg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+        },
+      }));
+    }
+    const activeBadge = el('span', { class: 'da-stage-name' });
+
+    stageEl.append(
+      el('div', { class: 'stage-bar' },
+        el('div', { class: 'stage-controls' }, devSeg, activeBadge),
+        el('div', { class: 'stage-controls' }, fullLink, copyDaBtn)),
+      el('div', { class: 'stage-view' }, daFrame),
+    );
+
+    const analysisBox = el('article', { class: 'da-analysis' });
+    const pickButtons = new Map();
+
+    STYLES.forEach((st) => {
+      const b = el('button', {
+        type: 'button',
+        role: 'tab',
+        class: 'da-pick-btn',
+        'aria-selected': String(st.id === activeDaId),
+        onclick: () => {
+          selectStyle(st.id, true);
+          history.replaceState(null, '', `#da-${st.id}`);
+        },
+      }, el('span', { class: 'da-pick-num', text: st.num }), el('span', { text: st.nom }));
+      pickButtons.set(st.id, b);
+      picker.append(b);
+    });
+
+    selectStyle = (id, forceLoad = false) => {
+      const st = STYLES.find((s) => s.id === id) || STYLES[0];
+      activeDaId = st.id;
+      pickButtons.forEach((b, key) => b.setAttribute('aria-selected', String(key === st.id)));
+      activeBadge.textContent = `${st.num} · ${st.nom}`;
+      fullLink.href = `../?da=${st.id}`;
+
+      const wantSrc = `../?retours=0&nointro=1&da=${st.id}`;
+      if ((forceLoad || !stylesView.hidden) && daFrame.getAttribute('src') !== wantSrc) {
+        daFrame.src = wantSrc;
+        daLoaded = true;
+      }
+
+      const compChips = (st.composants || []).map((cp) =>
+        el('a', { class: 'da-comp-link', href: `#${cp.slug}`, text: `${cp.nom} →` })
+      );
+
+      analysisBox.replaceChildren(
+        el('header', { class: 'da-analysis-head' },
+          el('div', {},
+            el('p', { class: 'da-num', text: `${st.num} · Thème ${st.mode === 'light' ? 'clair' : 'sombre'}` }),
+            el('h2', { text: st.nom }),
+            el('p', { class: 'da-terms', text: st.termes }))),
+        el('div', { class: 'da-analysis-grid' },
+          el('section', {}, el('h3', { text: 'Pourquoi ça fonctionne' }), el('p', { text: st.pourquoi })),
+          el('section', {}, el('h3', { text: 'Ce qui le rend spécial' }), el('p', { text: st.special })),
+          el('section', {}, el('h3', { text: "Comment c'est construit" }), el('p', { text: st.technique })),
+          el('section', {}, el('h3', { text: 'Limites & pièges anti-slop' }), el('p', { text: st.limite }))),
+        compChips.length
+          ? el('div', { class: 'da-comps' }, el('span', { class: 'da-comps-lbl', text: 'Composants typiques :' }), ...compChips)
+          : null,
+        el('details', { class: 'prompt-preview' },
+          el('summary', { text: "Voir le brief exact copié pour l'IA" }),
+          el('pre', { class: 'cust-preview-code', text: st.prompt })),
+      );
+    };
+
+    stylesView.append(
+      el('p', {
+        class: 'da-studio-lead',
+        text: "Choisissez une direction artistique : le vrai site vitrine Agent Skills Suite s'adapte en direct ci-dessous avec sa typographie, ses couleurs, ses rayons et son modelé exact.",
+      }),
+      picker,
+      stageEl,
+      analysisBox,
+    );
+    selectStyle(activeDaId, false);
+  }
+
+  const tabComp = $('tab-components');
+  const tabStyles = $('tab-styles');
+
+  function setMode(mode, daId) {
+    const isStyles = mode === 'styles' && STYLES.length > 0;
+    indexView.hidden = isStyles;
+    stylesView.hidden = !isStyles;
+    if (tabComp) tabComp.setAttribute('aria-selected', String(!isStyles));
+    if (tabStyles) tabStyles.setAttribute('aria-selected', String(isStyles));
+    if (isStyles) {
+      selectStyle(daId || activeDaId, !daLoaded || Boolean(daId));
+      document.title = '10 Styles & Directions Artistiques — Agent Skills Suite';
+    } else if (!activeSlug) {
+      document.title = DEFAULT_TITLE;
+    }
+  }
+
+  tabComp?.addEventListener('click', () => {
+    setMode('components');
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+  tabStyles?.addEventListener('click', () => {
+    setMode('styles');
+    history.replaceState(null, '', `#da-${activeDaId}`);
+  });
+
+  view.replaceChildren(indexView, stylesView);
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
-    const c = CATALOG.find((x) => x.slug === id);
-    if (c) openDialog(c);
-    else {
+    if (id === 'styles-da' || id === 'repertoire-da') {
       if (dialog.open) dialog.close();
       activeSlug = null;
-      document.title = DEFAULT_TITLE;
+      setMode('styles');
+      saveLot();
+      return;
+    }
+    if (id.startsWith('da-') && STYLES.some((s) => s.id === id.slice(3))) {
+      if (dialog.open) dialog.close();
+      activeSlug = null;
+      setMode('styles', id.slice(3));
+      saveLot();
+      return;
+    }
+    const c = CATALOG.find((x) => x.slug === id);
+    if (c) {
+      setMode('components');
+      openDialog(c);
+    } else {
+      if (dialog.open) dialog.close();
+      activeSlug = null;
+      setMode('components');
       if (id) document.getElementById(id)?.scrollIntoView();
     }
     saveLot();

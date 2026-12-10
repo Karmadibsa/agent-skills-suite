@@ -93,6 +93,7 @@
     const focusables = [...items, ...(themeBtn ? [themeBtn] : [])];
     const tiles = items.map((el) => el.querySelector('.dock-tile'));
     const blob = notch.querySelector('.dock-blob');
+    const blobHome = notch.querySelector('.dock-blob-home');
     const activeItem = () => notch.querySelector('.dock-item[aria-current="page"]');
     const bell = (d, range) => (d >= range ? 0 : (1 + Math.cos((Math.PI * d) / range)) / 2);
 
@@ -112,7 +113,21 @@
       return { x: item.offsetLeft, w: item.offsetWidth };
     }
 
+    function placeHomeBlob() {
+      if (!blobHome) return;
+      const act = activeItem();
+      if (!act) {
+        blobHome.style.opacity = '0';
+        return;
+      }
+      const b = boxFor(act);
+      blobHome.style.opacity = '1';
+      blobHome.style.width = `${b.w.toFixed(1)}px`;
+      blobHome.style.transform = `translate3d(${b.x.toFixed(1)}px, 0, 0)`;
+    }
+
     function snapTo(item) {
+      placeHomeBlob();
       if (blob) {
         if (!item) {
           visible = false;
@@ -174,14 +189,20 @@
       const k = 1 - Math.exp(-dt / 42);
       const dx = tarX - curX;
       const dw = tarW - curW;
+      const stepX = dx * k;
       let moving = Math.abs(dx) >= 0.25 || Math.abs(dw) >= 0.25;
 
-      curX = Math.abs(dx) < 0.25 ? tarX : curX + dx * k;
+      curX = Math.abs(dx) < 0.25 ? tarX : curX + stepX;
       curW = Math.abs(dw) < 0.25 ? tarW : curW + dw * k;
 
       if (blob) {
+        const stretch = Math.abs(dx) < 0.25 ? 0 : Math.min(0.32, Math.abs(stepX) * 0.032);
+        const sx = (1 + stretch).toFixed(3);
+        const sy = (1 - stretch * 0.35).toFixed(3);
         blob.style.width = `${curW.toFixed(1)}px`;
-        blob.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+        blob.style.transform = stretch > 0.005
+          ? `translate3d(${curX.toFixed(1)}px, 0, 0) scale(${sx}, ${sy})`
+          : `translate3d(${curX.toFixed(1)}px, 0, 0)`;
       }
 
       tiles.forEach((tile, i) => {

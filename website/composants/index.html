@@ -55,7 +55,11 @@
     <header class="lib-head">
       <div class="lib-hero-frame">
         <h1><span class="mono-mark">[<span id="comp-hero-count" data-count="76">76</span>]</span> composants vivants.</h1>
-        <p class="lib-lead">Chaque composant s'affiche en direct et en entier ci-dessous, dans le thème actif du site. Cliquez pour l'ouvrir par transition d'élément partagé, ajuster ses réglages propres et copier le prompt exact pour votre IA.</p>
+        <p class="lib-lead">Chaque composant s'affiche en direct et en entier ci-dessous, dans le thème actif du site. Explorez les 76 composants autonomes ou basculez sur les <strong>10 Styles &amp; DA</strong> appliqués en direct au vrai site vitrine.</p>
+      </div>
+      <div class="lib-view-tabs" role="tablist" aria-label="Mode d'exploration">
+        <button type="button" role="tab" class="lib-tab" id="tab-components" aria-controls="panel-components" aria-selected="true">76 composants</button>
+        <button type="button" role="tab" class="lib-tab" id="tab-styles" aria-controls="panel-styles" aria-selected="false">10 Styles &amp; DA (site live)</button>
       </div>
     </header>
 
@@ -90,9 +94,10 @@
   <!-- Dock architectural en encoche soudée au bord bas + bulle satellite Thème -->
   <nav class="site-dock island-nav" data-site-dock aria-label="Navigation du site">
     <div class="dock-notch">
+      <svg class="dock-goo-defs" width="0" height="0" aria-hidden="true"><defs><filter id="site-dock-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" result="goo"/></filter></defs></svg>
       <svg class="dock-shoulder dock-shoulder-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0 L0 24 L24 24 A24 24 0 0 1 0 0 Z" fill="currentColor"/></svg>
       <svg class="dock-shoulder dock-shoulder-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0 L0 24 L24 24 A24 24 0 0 1 0 0 Z" fill="currentColor"/></svg>
-      <span class="dock-blob" aria-hidden="true"></span>
+      <span class="dock-liquid" aria-hidden="true"><span class="dock-blob-home"></span><span class="dock-blob"></span></span>
       <a class="dock-item" href="../">
         <span class="dock-tile" aria-hidden="true">
           <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
@@ -131,6 +136,7 @@
   <p class="visually-hidden" id="announce" aria-live="polite"></p>
 
   <script src="../site-shell.js"></script>
+  <script src="../styles-da.js"></script>
   <script src="catalog.js"></script>
   <script src="library.js"></script>
   <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->

@@ -44,7 +44,8 @@
   --dock-surface: #F5F3EE;
   --dock-fg: #11161A;
   --dock-fg-dim: #46525A;
-  --dock-blob: rgba(17, 22, 26, 0.11);
+  --dock-blob: #11161A;
+  --dock-blob-alpha: 0.13;
   --dock-accent: #C82323;
   --dock-tip-bg: #11161A;
   --dock-tip-fg: #F7F5F0;
@@ -106,7 +107,8 @@
   --dock-surface: #11161A;
   --dock-fg: #F7F5F0;
   --dock-fg-dim: #B9C5CC;
-  --dock-blob: rgba(255, 255, 255, 0.14);
+  --dock-blob: #FFFFFF;
+  --dock-blob-alpha: 0.18;
   --dock-accent: #EAB86B;
   --dock-tip-bg: #11161A;
   --dock-tip-fg: #F7F5F0;
@@ -294,18 +296,24 @@ button, input, select { font-family: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 12px max(8px, env(safe-area-inset-bottom));
-  border-radius: 22px 22px 0 0;
+  padding: 6px 14px max(8px, env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
   background: var(--dock-surface);
   color: var(--dock-fg);
   filter: var(--dock-drop);
   touch-action: none;
 }
+.dock-goo-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
 .dock-shoulder {
   position: absolute;
   bottom: 0;
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 18px;
   color: var(--dock-surface);
   pointer-events: none;
   display: block;
@@ -317,17 +325,27 @@ button, input, select { font-family: inherit; }
 .dock-shoulder-right {
   left: calc(100% - 0.5px);
 }
+.dock-liquid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: var(--dock-blob-alpha);
+  filter: url(#site-dock-goo);
+}
+.dock-blob-home,
 .dock-blob {
   position: absolute;
-  top: 6px;
+  top: 7px;
   left: 0;
-  height: calc(100% - 14px);
+  height: calc(100% - 15px);
   width: 0;
-  border-radius: 15px;
+  border-radius: 999px;
   background: var(--dock-blob);
-  pointer-events: none;
   opacity: 0;
-  z-index: 0;
+  transform-origin: center center;
   transition: opacity 200ms var(--ease);
 }
 
@@ -625,14 +643,15 @@ dialog.cmdk-dialog::backdrop { background: var(--backdrop); }
 @media (max-width: 520px) {
   .site-dock.island-nav { height: 54px; }
   .dock-notch { gap: 2px; padding: 5px 10px max(6px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
-  .dock-shoulder { width: 12px; height: 12px; }
-  .dock-blob { top: 5px; height: calc(100% - 11px); border-radius: 13px; }
+  .dock-shoulder { width: 14px; height: 12px; }
+  .dock-blob-home, .dock-blob { top: 5px; height: calc(100% - 11px); }
   .dock-item { width: 44px; height: 42px; border-radius: 13px; }
   .dock-tile svg { width: 18px; height: 18px; }
   .dock-satellite { right: 10px; bottom: max(8px, env(safe-area-inset-bottom)); width: 44px; height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dock-liquid { filter: none; }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

@@ -10,6 +10,34 @@
 }
 .lib-lead { max-width: 64ch; margin: var(--s3) 0 0; color: var(--text-2); font-size: 1.0625rem; }
 
+/* Onglets d'exploration : 76 composants vs Studio 10 Styles & DA */
+.lib-view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.lib-tab {
+  min-height: 44px;
+  padding: 8px 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-3);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.lib-tab:hover { color: var(--text); }
+.lib-tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--brass);
+}
+:root[data-theme="light"] .lib-tab[aria-selected="true"] { border-bottom-color: var(--accent); }
+
 /* ---------- Outils d'index avec vrai champ de saisie reconnaissable ---------- */
 .lib-tools {
   display: flex;
@@ -488,15 +516,133 @@
 .lot-actions { display: flex; gap: 8px; }
 .empty { padding: 32px 0; color: var(--text-2); border-top: 1px solid var(--line); }
 
+/* ---------- Studio des 10 Styles & Directions Artistiques (site live) ---------- */
+.da-studio[hidden], .lib-index[hidden] { display: none; }
+.da-studio { padding: var(--s4) 0 var(--s6); display: grid; gap: 20px; }
+.da-studio-lead { margin: 0; max-width: 64ch; color: var(--text-2); }
+.da-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.da-pick-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.da-pick-btn:hover { border-color: var(--text-3); color: var(--text); }
+.da-pick-btn[aria-selected="true"] {
+  border-color: var(--brass);
+  background: var(--surface-2);
+  color: var(--text);
+}
+:root[data-theme="light"] .da-pick-btn[aria-selected="true"] { border-color: var(--accent); }
+.da-pick-num {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--brass);
+}
+:root[data-theme="light"] .da-pick-num { color: var(--accent); }
+.da-stage-name {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.da-live-stage .stage-view iframe.da-live-frame {
+  height: 600px;
+}
+.da-live-stage[data-device="phone"] .stage-view iframe.da-live-frame {
+  width: 375px;
+  height: 560px;
+}
+.da-analysis {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 20px;
+}
+.da-analysis-head .da-num {
+  margin: 0 0 4px;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--brass);
+}
+:root[data-theme="light"] .da-analysis-head .da-num { color: var(--accent); }
+.da-analysis-head h2 {
+  margin: 0;
+  font: 600 clamp(1.5rem, 2.8vw, 2.2rem)/1.1 var(--serif);
+}
+.da-terms {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+.da-analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+}
+.da-analysis-grid section {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.da-analysis-grid h3 {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--brass);
+}
+:root[data-theme="light"] .da-analysis-grid h3 { color: var(--accent); }
+.da-analysis-grid p {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+.da-comps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.da-comps-lbl {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-3);
+}
+.da-comp-link {
+  color: var(--brass);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+:root[data-theme="light"] .da-comp-link { color: var(--accent); }
+
 @media (max-width: 760px) {
-  .pitch, .devices { grid-template-columns: 1fr; }
+  .pitch, .devices, .da-analysis-grid { grid-template-columns: 1fr; }
   .stage .seg { display: none; }
-  .stage-view iframe { height: 320px; }
+  .stage-view iframe, .da-live-stage .stage-view iframe.da-live-frame { height: 420px; }
   .dialog-body { padding: 18px 16px 32px; }
   .specimen-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .specimen-stage, .specimen-frame, .lib-jump a, .lib-search, .cust-swatch { transition: none; }
+  .specimen-stage, .specimen-frame, .lib-jump a, .lib-search, .cust-swatch, .lib-tab, .da-pick-btn { transition: none; }
   .specimen:hover .specimen-stage { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
