@@ -1,41 +1,79 @@
-/* 10 Directions Artistiques complètes appliquées au vrai site vitrine via ?da=<id>.
-   Chaque thème redéfinit couleurs, typographie, rayons, modelé d'élévation et cadence
-   sans aucun impact sur la direction par défaut du site. */
+/* 6 Directions Artistiques majeures appliquées en direct au vrai site vitrine via ?da=<id>.
+   Chaque thème redéfinit couleurs, typographie, rayons, physique des contrôles et grille
+   sans jamais altérer le thème par défaut du site. */
 
-:root[data-da-preview="swiss-flat"] {
-  color-scheme: light;
-  --bg: #F6F5F0;
-  --bg-2: #ECE9E0;
-  --surface: #FFFFFF;
-  --surface-2: #E4E0D5;
-  --line: #11161A;
-  --line-strong: #11161A;
-  --text: #11161A;
-  --text-2: #273036;
-  --text-3: #3D4850;
-  --accent: #D92B2B;
-  --accent-hover: #B11E1E;
-  --accent-ink: #FFFFFF;
-  --accent-soft: rgba(217, 43, 43, 0.14);
-  --brass: #D92B2B;
-  --brass-ink: #FFFFFF;
-  --focus: #D92B2B;
-  --serif: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r-sm: 0px;
-  --r-md: 0px;
-  --r-lg: 0px;
-  --beam: none;
-  --grid: rgba(17, 22, 26, 0.08);
-  --shadow-card: inset 0 0 0 2px #11161A;
-  --shadow-cmd: inset 0 0 0 2px #11161A;
-  --shadow-modal: inset 0 0 0 2px #11161A;
-  --nav-glass: rgba(246, 245, 240, 0.94);
-  --dock-surface: #11161A;
-  --dock-fg: #F6F5F0;
-  --dock-fg-dim: #D4D1C7;
-  --dock-accent: #D92B2B;
+/* DA-01 · Liquid Glass (réf. Apple iOS 26 / macOS Tahoe / visionOS) */
+:root[data-da-preview="liquid-glass"] {
+  color-scheme: dark;
+  --bg: #081526;
+  --bg-2: #0D2038;
+  --surface: rgba(255, 255, 255, 0.11);
+  --surface-2: rgba(255, 255, 255, 0.18);
+  --line: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(255, 255, 255, 0.36);
+  --text: #FFFFFF;
+  --text-2: #E2E8F0;
+  --text-3: #CBD5E1;
+  --accent: #38BDF8;
+  --accent-hover: #0EA5E9;
+  --accent-ink: #062135;
+  --accent-soft: rgba(56, 189, 248, 0.22);
+  --brass: #7DD3FC;
+  --brass-ink: #062135;
+  --focus: #7DD3FC;
+  --serif: "Atkinson Hyperlegible", -apple-system, system-ui, sans-serif;
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --beam:
+    radial-gradient(circle at 16% 12%, rgba(56, 189, 248, 0.36), transparent 46%),
+    radial-gradient(circle at 84% 18%, rgba(16, 185, 129, 0.28), transparent 46%),
+    radial-gradient(circle at 50% 78%, rgba(245, 158, 11, 0.18), transparent 52%);
+  --grid: rgba(255, 255, 255, 0.04);
+  --shadow-card: inset 0 1px 1px rgba(255, 255, 255, 0.44), inset 0 0 0 1px rgba(255, 255, 255, 0.20), 0 18px 40px rgba(3, 10, 22, 0.44);
+  --shadow-cmd: inset 0 1px 1px rgba(255, 255, 255, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 22px 48px rgba(3, 10, 22, 0.50);
+  --shadow-modal: inset 0 1px 1px rgba(255, 255, 255, 0.50), 0 28px 68px rgba(3, 10, 22, 0.68);
+  --nav-glass: rgba(8, 21, 38, 0.58);
+  --dock-surface: rgba(255, 255, 255, 0.86);
+  --dock-fg: #081526;
+  --dock-fg-dim: #1E3A5F;
+  --dock-accent: #0284C7;
 }
 
+/* DA-02 · Liquid Design — Metaballs / Gooey (Dynamic Island / tension de surface) */
+:root[data-da-preview="liquid-design"] {
+  color-scheme: dark;
+  --bg: #0A0F1F;
+  --bg-2: #111936;
+  --surface: #172145;
+  --surface-2: #212E5E;
+  --line: rgba(251, 113, 133, 0.22);
+  --line-strong: rgba(251, 113, 133, 0.40);
+  --text: #F8FAFC;
+  --text-2: #CBD5E1;
+  --text-3: #94A3B8;
+  --accent: #F43F5E;
+  --accent-hover: #E11D48;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(244, 63, 94, 0.22);
+  --brass: #FB7185;
+  --brass-ink: #0A0F1F;
+  --focus: #FB7185;
+  --r-sm: 16px;
+  --r-md: 24px;
+  --r-lg: 32px;
+  --beam:
+    radial-gradient(ellipse 75% 55% at 50% 0%, rgba(244, 63, 94, 0.26), rgba(56, 189, 248, 0.12) 54%, transparent 76%);
+  --grid: rgba(255, 255, 255, 0.04);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(4, 7, 18, 0.48);
+  --shadow-cmd: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(251, 113, 133, 0.28), 0 20px 44px rgba(4, 7, 18, 0.52);
+  --nav-glass: rgba(10, 15, 31, 0.86);
+  --dock-surface: #F8FAFC;
+  --dock-fg: #0A0F1F;
+  --dock-accent: #F43F5E;
+}
+
+/* DA-03 · Néo-Brutalisme (réf. Gumroad / Figma Config / Poolsuite) */
 :root[data-da-preview="neo-brutalism"] {
   color-scheme: light;
   --bg: #FFFBEB;
@@ -70,13 +108,83 @@
   --dock-accent: #FDE047;
 }
 
+/* DA-04 · Style Suisse & Aplats (réf. Josef Müller-Brockmann / SBB CFF FFS) */
+:root[data-da-preview="swiss-flat"] {
+  color-scheme: light;
+  --bg: #F6F5F0;
+  --bg-2: #ECE9E0;
+  --surface: #FFFFFF;
+  --surface-2: #E4E0D5;
+  --line: #11161A;
+  --line-strong: #11161A;
+  --text: #11161A;
+  --text-2: #273036;
+  --text-3: #3D4850;
+  --accent: #D92B2B;
+  --accent-hover: #B11E1E;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(217, 43, 43, 0.14);
+  --brass: #D92B2B;
+  --brass-ink: #FFFFFF;
+  --focus: #D92B2B;
+  --serif: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --r-sm: 0px;
+  --r-md: 0px;
+  --r-lg: 0px;
+  --beam: none;
+  --grid: rgba(17, 22, 26, 0.08);
+  --shadow-card: inset 0 0 0 2px #11161A;
+  --shadow-cmd: inset 0 0 0 2px #11161A;
+  --shadow-modal: inset 0 0 0 2px #11161A;
+  --nav-glass: rgba(246, 245, 240, 0.96);
+  --dock-surface: #11161A;
+  --dock-fg: #F6F5F0;
+  --dock-fg-dim: #D4D1C7;
+  --dock-accent: #D92B2B;
+}
+
+/* DA-05 · Industriel / Instrument (réf. Dieter Rams Braun ET66 / Teenage Engineering) */
+:root[data-da-preview="industrial"] {
+  color-scheme: light;
+  --bg: #E3E3DD;
+  --bg-2: #D8D8D0;
+  --surface: #F2F2ED;
+  --surface-2: #D2D2C9;
+  --line: rgba(24, 24, 27, 0.20);
+  --line-strong: rgba(24, 24, 27, 0.36);
+  --text: #18181B;
+  --text-2: #3F3F46;
+  --text-3: #52525B;
+  --accent: #EA580C;
+  --accent-hover: #C2410C;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(234, 88, 12, 0.14);
+  --brass: #C2410C;
+  --brass-ink: #FFFFFF;
+  --focus: #EA580C;
+  --serif: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --beam: none;
+  --grid: rgba(24, 24, 27, 0.06);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(24, 24, 27, 0.16), 0 4px 12px rgba(24, 24, 27, 0.10);
+  --shadow-cmd: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(24, 24, 27, 0.22), 0 8px 20px rgba(24, 24, 27, 0.16);
+  --nav-glass: rgba(227, 227, 221, 0.94);
+  --dock-surface: #18181B;
+  --dock-fg: #F4F4F0;
+  --dock-fg-dim: #D4D4CC;
+  --dock-accent: #EA580C;
+}
+
+/* DA-06 · Éditorial & Galerie (réf. Stripe Press / Monocle / catalogues MoMA) */
 :root[data-da-preview="editorial-galerie"] {
   color-scheme: light;
   --bg: #FAF6EE;
   --bg-2: #F2ECE1;
   --surface: #FFFFFF;
   --surface-2: #EBE3D5;
-  --line: rgba(22, 19, 16, 0.15);
+  --line: rgba(22, 19, 16, 0.16);
   --line-strong: rgba(22, 19, 16, 0.34);
   --text: #161310;
   --text-2: #4A433B;
@@ -93,225 +201,59 @@
   --r-lg: 6px;
   --beam: none;
   --grid: rgba(22, 19, 16, 0.03);
-  --shadow-card: inset 0 0 0 1px rgba(22, 19, 16, 0.14);
+  --shadow-card: inset 0 0 0 1px rgba(22, 19, 16, 0.16);
   --shadow-cmd: inset 0 0 0 1px rgba(22, 19, 16, 0.24);
   --nav-glass: rgba(250, 246, 238, 0.92);
 }
 
-:root[data-da-preview="liquid-design"] {
-  color-scheme: dark;
-  --bg: #0B1020;
-  --bg-2: #121932;
-  --surface: #182242;
-  --surface-2: #22305B;
-  --line: rgba(255, 255, 255, 0.14);
-  --line-strong: rgba(251, 113, 133, 0.36);
-  --text: #F8FAFC;
-  --text-2: #CBD5E1;
-  --text-3: #94A3B8;
-  --accent: #F43F5E;
-  --accent-hover: #E11D48;
-  --accent-ink: #FFFFFF;
-  --accent-soft: rgba(244, 63, 94, 0.22);
-  --brass: #FB7185;
-  --brass-ink: #0B1020;
-  --focus: #FB7185;
-  --r-sm: 16px;
-  --r-md: 24px;
-  --r-lg: 32px;
-  --beam: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(244, 63, 94, 0.26), rgba(56, 189, 248, 0.10) 54%, transparent 76%);
-  --grid: rgba(255, 255, 255, 0.04);
-  --shadow-card: 0 16px 38px rgba(4, 7, 18, 0.45);
-  --shadow-cmd: inset 0 0 0 1px rgba(251, 113, 133, 0.30), 0 18px 42px rgba(4, 7, 18, 0.50);
-  --nav-glass: rgba(11, 16, 32, 0.88);
-  --dock-surface: #F8FAFC;
-  --dock-fg: #0B1020;
-  --dock-accent: #F43F5E;
+/* ===== RÈGLES STRUCTURELLES & PHYSIQUES PROPRES À CHAQUE DA SUR LE VRAI SITE ===== */
+
+/* Liquid Glass : verre optique UNIQUEMENT sur les contrôles flottants, capsules concentriques */
+:root[data-da-preview="liquid-glass"] body {
+  background-image: var(--beam);
+  background-attachment: fixed;
+}
+:root[data-da-preview="liquid-glass"] .topbar,
+:root[data-da-preview="liquid-glass"] .cmd,
+:root[data-da-preview="liquid-glass"] .hero-prompt-btn,
+:root[data-da-preview="liquid-glass"] .seg,
+:root[data-da-preview="liquid-glass"] .tabs,
+:root[data-da-preview="liquid-glass"] .pack-card,
+:root[data-da-preview="liquid-glass"] .comp-teaser {
+  backdrop-filter: blur(22px) saturate(1.85);
+  -webkit-backdrop-filter: blur(22px) saturate(1.85);
+}
+:root[data-da-preview="liquid-glass"] .btn,
+:root[data-da-preview="liquid-glass"] .hero-prompt-btn,
+:root[data-da-preview="liquid-glass"] .seg,
+:root[data-da-preview="liquid-glass"] .tabs {
+  border-radius: var(--r-pill);
 }
 
-:root[data-da-preview="liquid-glass"] {
-  color-scheme: dark;
-  --bg: #0C1B2A;
-  --bg-2: #12283D;
-  --surface: rgba(255, 255, 255, 0.11);
-  --surface-2: rgba(255, 255, 255, 0.18);
-  --line: rgba(255, 255, 255, 0.22);
-  --line-strong: rgba(255, 255, 255, 0.36);
-  --text: #FFFFFF;
-  --text-2: #E2E8F0;
-  --text-3: #CBD5E1;
-  --accent: #38BDF8;
-  --accent-hover: #0EA5E9;
-  --accent-ink: #082F49;
-  --accent-soft: rgba(56, 189, 248, 0.22);
-  --brass: #7DD3FC;
-  --brass-ink: #082F49;
-  --focus: #7DD3FC;
-  --r-sm: 12px;
-  --r-md: 18px;
-  --r-lg: 24px;
-  --beam: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.34), transparent 46%), radial-gradient(circle at 82% 16%, rgba(16, 185, 129, 0.26), transparent 46%), radial-gradient(circle at 50% 78%, rgba(245, 158, 11, 0.18), transparent 52%);
-  --grid: rgba(255, 255, 255, 0.05);
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 18px 40px rgba(4, 10, 20, 0.42);
-  --shadow-cmd: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 20px 48px rgba(4, 10, 20, 0.48);
-  --nav-glass: rgba(12, 27, 42, 0.65);
-  --dock-surface: rgba(255, 255, 255, 0.88);
-  --dock-fg: #0C1B2A;
-  --dock-accent: #0284C7;
+/* Liquid Design : géométrie souple organique et tension au survol */
+:root[data-da-preview="liquid-design"] .btn,
+:root[data-da-preview="liquid-design"] .cmd,
+:root[data-da-preview="liquid-design"] .hero-prompt-btn,
+:root[data-da-preview="liquid-design"] .shot-pill,
+:root[data-da-preview="liquid-design"] .seg,
+:root[data-da-preview="liquid-design"] .tabs {
+  border-radius: var(--r-pill);
 }
+:root[data-da-preview="liquid-design"] .btn:hover { transform: scale(1.03); }
+:root[data-da-preview="liquid-design"] .btn:active { transform: scale(0.95); }
 
-:root[data-da-preview="industrial"] {
-  color-scheme: light;
-  --bg: #E6E6E1;
-  --bg-2: #DADAD3;
-  --surface: #F4F4F0;
-  --surface-2: #D4D4CC;
-  --line: rgba(24, 24, 27, 0.18);
-  --line-strong: rgba(24, 24, 27, 0.34);
-  --text: #18181B;
-  --text-2: #3F3F46;
-  --text-3: #52525B;
-  --accent: #EA580C;
-  --accent-hover: #C2410C;
-  --accent-ink: #FFFFFF;
-  --accent-soft: rgba(234, 88, 12, 0.14);
-  --brass: #C2410C;
-  --brass-ink: #FFFFFF;
-  --focus: #EA580C;
-  --serif: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --r-sm: 4px;
-  --r-md: 6px;
-  --r-lg: 8px;
-  --beam: none;
-  --grid: rgba(24, 24, 27, 0.06);
-  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.90), inset 0 -1px 0 rgba(24, 24, 27, 0.16), 0 4px 12px rgba(24, 24, 27, 0.08);
-  --shadow-cmd: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 20px rgba(24, 24, 27, 0.14);
-  --nav-glass: rgba(230, 230, 225, 0.92);
+/* Néo-Brutalisme : ombres décalées dures flou 0 + enfoncement mécanique physique */
+:root[data-da-preview="neo-brutalism"] .topbar { border-bottom: 2px solid var(--line); }
+:root[data-da-preview="neo-brutalism"] .btn-primary,
+:root[data-da-preview="neo-brutalism"] .hero-prompt-btn,
+:root[data-da-preview="neo-brutalism"] .shot-btn {
+  box-shadow: var(--shadow-cmd);
 }
-
-:root[data-da-preview="clinical-utility"] {
-  color-scheme: light;
-  --bg: #F8FAFC;
-  --bg-2: #F1F5F9;
-  --surface: #FFFFFF;
-  --surface-2: #E2E8F0;
-  --line: rgba(15, 23, 42, 0.10);
-  --line-strong: rgba(15, 23, 42, 0.22);
-  --text: #0F172A;
-  --text-2: #475569;
-  --text-3: #64748B;
-  --accent: #1D4ED8;
-  --accent-hover: #1E40AF;
-  --accent-ink: #FFFFFF;
-  --accent-soft: rgba(29, 78, 216, 0.10);
-  --brass: #1D4ED8;
-  --brass-ink: #FFFFFF;
-  --focus: #1D4ED8;
-  --serif: "Atkinson Hyperlegible", system-ui, sans-serif;
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 10px;
-  --beam: none;
-  --grid: rgba(15, 23, 42, 0.03);
-  --shadow-card: inset 0 0 0 1px rgba(15, 23, 42, 0.10);
-  --shadow-cmd: inset 0 0 0 1px rgba(15, 23, 42, 0.18);
-  --nav-glass: rgba(248, 250, 252, 0.94);
+:root[data-da-preview="neo-brutalism"] .btn-primary:active,
+:root[data-da-preview="neo-brutalism"] .hero-prompt-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-card);
 }
-
-:root[data-da-preview="organic-craft"] {
-  color-scheme: light;
-  --bg: #EFF3EC;
-  --bg-2: #E2EAE0;
-  --surface: #FAFDF8;
-  --surface-2: #D8E4D5;
-  --line: rgba(19, 38, 27, 0.14);
-  --line-strong: rgba(19, 38, 27, 0.28);
-  --text: #13261B;
-  --text-2: #3D5647;
-  --text-3: #4E6B5A;
-  --accent: #15803D;
-  --accent-hover: #166534;
-  --accent-ink: #FFFFFF;
-  --accent-soft: rgba(21, 128, 61, 0.12);
-  --brass: #92400E;
-  --brass-ink: #FFFFFF;
-  --focus: #15803D;
-  --r-sm: 12px;
-  --r-md: 18px;
-  --r-lg: 26px;
-  --beam: radial-gradient(ellipse 72% 48% at 50% -4%, rgba(21, 128, 61, 0.12), rgba(146, 64, 14, 0.05) 48%, transparent 74%);
-  --grid: rgba(19, 38, 27, 0.04);
-  --nav-glass: rgba(239, 243, 236, 0.90);
-}
-
-:root[data-da-preview="terminal-tech"] {
-  color-scheme: dark;
-  --bg: #070B09;
-  --bg-2: #0B120F;
-  --surface: #0F1915;
-  --surface-2: #162620;
-  --line: rgba(52, 211, 153, 0.22);
-  --line-strong: rgba(52, 211, 153, 0.44);
-  --text: #ECFDF5;
-  --text-2: #A7F3D0;
-  --text-3: #6EE7B7;
-  --accent: #10B981;
-  --accent-hover: #059669;
-  --accent-ink: #04120C;
-  --accent-soft: rgba(16, 185, 129, 0.18);
-  --brass: #34D399;
-  --brass-ink: #04120C;
-  --focus: #34D399;
-  --serif: "JetBrains Mono", ui-monospace, monospace;
-  --font: "JetBrains Mono", ui-monospace, monospace;
-  --r-sm: 2px;
-  --r-md: 2px;
-  --r-lg: 4px;
-  --beam: none;
-  --grid: rgba(52, 211, 153, 0.07);
-  --shadow-card: inset 0 0 0 1px rgba(52, 211, 153, 0.28);
-  --shadow-cmd: inset 0 0 0 1px rgba(52, 211, 153, 0.42);
-  --nav-glass: rgba(7, 11, 9, 0.94);
-  --dock-surface: #ECFDF5;
-  --dock-fg: #070B09;
-  --dock-accent: #059669;
-}
-
-:root[data-da-preview="kinetic-typo"] {
-  color-scheme: dark;
-  --bg: #09090B;
-  --bg-2: #121215;
-  --surface: #18181B;
-  --surface-2: #27272A;
-  --line: rgba(255, 255, 255, 0.14);
-  --line-strong: rgba(255, 255, 255, 0.28);
-  --text: #FAFAFA;
-  --text-2: #D4D4D8;
-  --text-3: #A1A1AA;
-  --accent: #EF4444;
-  --accent-hover: #DC2626;
-  --accent-ink: #FFFFFF;
-  --accent-soft: rgba(239, 68, 68, 0.18);
-  --brass: #EF4444;
-  --brass-ink: #FFFFFF;
-  --focus: #EF4444;
-  --r-sm: 4px;
-  --r-md: 8px;
-  --r-lg: 12px;
-  --beam: none;
-  --grid: rgba(255, 255, 255, 0.04);
-  --nav-glass: rgba(9, 9, 11, 0.90);
-}
-
-/* Règles structurelles propres à chaque famille (100 % variables CSS) */
-:root[data-da-preview="swiss-flat"] .topbar { border-top: 6px solid var(--accent); }
-:root[data-da-preview="swiss-flat"] .hero-frame { text-align: left; }
-:root[data-da-preview="swiss-flat"] .hero-sub { margin-left: 0; }
-:root[data-da-preview="swiss-flat"] .hero-actions-row,
-:root[data-da-preview="swiss-flat"] .hero-telemetry { justify-content: flex-start; }
-
-:root[data-da-preview="neo-brutalism"] .btn-primary { box-shadow: var(--shadow-cmd); }
-:root[data-da-preview="neo-brutalism"] .btn-primary:active { transform: translate(2px, 2px); }
 :root[data-da-preview="neo-brutalism"] .hero-steps li {
   background: var(--surface-2);
   box-shadow: var(--shadow-card);
@@ -320,30 +262,44 @@
   border-top: 0;
 }
 
+/* Style Suisse : bande signal rouge 6px, grille asymétrique fer à gauche, 0px partout */
+:root[data-da-preview="swiss-flat"] .topbar {
+  border-top: 6px solid var(--accent);
+  border-bottom: 2px solid var(--line);
+}
+:root[data-da-preview="swiss-flat"] .hero-frame { text-align: left; }
+:root[data-da-preview="swiss-flat"] .hero-sub { margin-left: 0; }
+:root[data-da-preview="swiss-flat"] .hero-actions-row,
+:root[data-da-preview="swiss-flat"] .hero-telemetry { justify-content: flex-start; }
+:root[data-da-preview="swiss-flat"] .section { border-top: 2px solid var(--line); }
+
+/* Industriel / Instrument : châssis alu, touches biseautées + chiffres tabulaires */
+:root[data-da-preview="industrial"] .kicker,
+:root[data-da-preview="industrial"] .hero-step-n,
+:root[data-da-preview="industrial"] .telemetry-val {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-da-preview="industrial"] .btn,
+:root[data-da-preview="industrial"] .hero-prompt-btn {
+  box-shadow: var(--shadow-cmd);
+}
+:root[data-da-preview="industrial"] .btn:active,
+:root[data-da-preview="industrial"] .hero-prompt-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Éditorial & Galerie : filets d'imprimerie et rythme posé */
 :root[data-da-preview="editorial-galerie"] .section-alt {
   background: var(--bg);
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
 }
 
-:root[data-da-preview="liquid-design"] .btn,
-:root[data-da-preview="liquid-design"] .cmd,
-:root[data-da-preview="liquid-design"] .hero-prompt-btn,
-:root[data-da-preview="liquid-design"] .shot-pill,
-:root[data-da-preview="liquid-design"] .seg { border-radius: var(--r-pill); }
-
-:root[data-da-preview="liquid-glass"] .topbar,
-:root[data-da-preview="liquid-glass"] .pack-card,
-:root[data-da-preview="liquid-glass"] .comp-teaser,
-:root[data-da-preview="liquid-glass"] .cmd,
-:root[data-da-preview="liquid-glass"] .hero-prompt-btn,
-:root[data-da-preview="liquid-glass"] .dock-notch {
-  backdrop-filter: blur(20px) saturate(1.45);
-  -webkit-backdrop-filter: blur(20px) saturate(1.45);
+@media (prefers-reduced-motion: reduce) {
+  :root[data-da-preview] * {
+    transition: none;
+    transform: none;
+  }
 }
-
-:root[data-da-preview="kinetic-typo"] .hero-title {
-  font-size: clamp(2.8rem, 7.2vw, 5.8rem);
-  letter-spacing: -0.03em;
-}
-:root[data-da-preview="kinetic-typo"] .rot-word { font-style: italic; }

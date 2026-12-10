@@ -13,14 +13,45 @@
   const announce = $('announce');
   const reducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  let activeCatalogDa = 'default';
+  const getCatalogDa = () => (activeCatalogDa !== 'default' ? STYLES.find((s) => s.id === activeCatalogDa) || null : null);
+
+  function applyDaToFrame(frame, stageEl = null) {
+    if (!frame) return;
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      const root = doc.documentElement;
+      const da = getCatalogDa();
+      if (da) {
+        root.setAttribute('data-da', da.id);
+        root.setAttribute('data-theme', da.mode);
+        root.style.colorScheme = da.mode;
+      } else {
+        const theme = currentTheme();
+        root.removeAttribute('data-da');
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+      }
+    } catch (_) {}
+    if (stageEl) {
+      delete frame.dataset.cw;
+      delete frame.dataset.ch;
+      fitSpecimenFrame(stageEl, frame);
+    }
+  }
 
   function syncIframeTheme(frame, replay = false) {
     const slug = frame.dataset.slug;
     if (!slug) return;
-    const theme = currentTheme();
+    const da = getCatalogDa();
+    const theme = da ? da.mode : currentTheme();
     const stamp = replay ? `&r=${Date.now()}` : '';
     const nextUrl = `${slug}/demo.html?theme=${theme}${stamp}`;
-    if (!replay && frame.dataset.loadedTheme === theme && frame.getAttribute('src')) return;
+    if (!replay && frame.dataset.loadedTheme === theme && frame.getAttribute('src')) {
+      applyDaToFrame(frame);
+      return;
+    }
     frame.dataset.loadedTheme = theme;
     frame.src = nextUrl;
   }
@@ -211,26 +242,32 @@
   }
   const promptFor = (c) => {
     const custom = customPromptLines(c);
+    const da = getCatalogDa();
     return [
       `Ajoute à ce projet le composant « ${c.name} ».`,
       '',
       details(c),
+      ...(da ? ['', `Direction artistique choisie : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
       ...(custom.length ? ['', "Personnalisation choisie (à appliquer dès l'intégration) :", ...custom] : []),
       '',
       'Contraintes :',
       ...RULES.map((r) => `- ${r}`),
     ].join('\n');
   };
-  const promptForLot = (items) => [
-    `Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`,
-    '',
-    ...items.map((c, i) => {
-      const custom = customPromptLines(c);
-      return `${i + 1}. ${c.name}\n${details(c, '   ')}${custom.length ? `\n   Personnalisation choisie :\n${custom.map((l) => `   ${l}`).join('\n')}` : ''}\n`;
-    }),
-    'Contraintes communes :',
-    ...RULES.map((r) => `- ${r}`),
-  ].join('\n');
+  const promptForLot = (items) => {
+    const da = getCatalogDa();
+    return [
+      `Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`,
+      ...(da ? ['', `Direction artistique commune : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
+      '',
+      ...items.map((c, i) => {
+        const custom = customPromptLines(c);
+        return `${i + 1}. ${c.name}\n${details(c, '   ')}${custom.length ? `\n   Personnalisation choisie :\n${custom.map((l) => `   ${l}`).join('\n')}` : ''}\n`;
+      }),
+      'Contraintes communes :',
+      ...RULES.map((r) => `- ${r}`),
+    ].join('\n');
+  };
 
   async function copy(text, button, doneLabel = 'Copié ✓') {
     try { await navigator.clipboard.writeText(text); }
@@ -325,10 +362,14 @@
   }
 
   function stage(c) {
-    const theme = currentTheme();
+    const da = getCatalogDa();
+    const theme = da ? da.mode : currentTheme();
     const s = el('div', { class: 'stage', 'data-device': 'desktop' });
     const frame = el('iframe', { title: `Démo : ${c.name}`, 'data-slug': c.slug, src: `${c.slug}/demo.html?theme=${theme}` });
-    frame.addEventListener('load', () => applyCustomizations(frame, c));
+    frame.addEventListener('load', () => {
+      applyDaToFrame(frame);
+      applyCustomizations(frame, c);
+    });
 
     const seg = el('div', { class: 'seg', role: 'group', 'aria-label': "Taille d'écran" });
     for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) {
@@ -565,11 +606,11 @@
 
   function mountStage(stageEl) {
     const slug = stageEl.dataset.slug;
-    const theme = currentTheme();
+    const da = getCatalogDa();
+    const theme = da ? da.mode : currentTheme();
     let f = stageEl.querySelector('.specimen-frame');
     if (f) {
-      syncIframeTheme(f, false);
-      fitSpecimenFrame(stageEl, f);
+      applyDaToFrame(f, stageEl);
       return;
     }
     while (mountedStages.length >= MAX_MOUNTED) {
@@ -587,7 +628,7 @@
       src: `${slug}/demo.html?theme=${theme}`
     });
     f.addEventListener('load', () => {
-      fitSpecimenFrame(stageEl, f);
+      applyDaToFrame(f, stageEl);
       f.classList.add('is-loaded');
     });
     stageEl.append(f);
@@ -648,7 +689,56 @@
     ...INTENTS.map(([n], i) => el('a', { href: `#famille-${slugOf(n)}` }, document.createTextNode(n + ' '), el('span', { text: String(byIntent[i].length) }))));
   const countEl = el('p', { class: 'lib-count', 'aria-live': 'polite' });
 
+  /* ---------- Sélecteur DA global en tête de /composants/ + Dossier approfondi ---------- */
+  const daGlobalRow = el('div', { class: 'da-global-row', role: 'group', 'aria-label': 'Appliquer une direction artistique aux 76 composants' });
+  const daActiveHint = el('span', { class: 'da-active-hint', text: 'Thème du site' });
+  const daDossier = el('article', { class: 'da-dossier', hidden: '' });
+  const daGlobalButtons = new Map();
+
+  let setCatalogDa = () => {};
+
+  if (STYLES.length) {
+    const defBtn = el('button', {
+      type: 'button',
+      class: 'da-chip da-chip-default',
+      'aria-pressed': 'true',
+      onclick: () => setCatalogDa('default'),
+    }, el('span', { class: 'da-chip-copy' }, el('span', { class: 'da-chip-name', text: 'Par défaut' }), el('span', { class: 'da-chip-ref', text: 'Thème du site' })));
+    daGlobalButtons.set('default', defBtn);
+    daGlobalRow.append(defBtn);
+
+    STYLES.forEach((st) => {
+      const sw = el('span', { class: 'da-swatch', 'aria-hidden': 'true' });
+      if (st.swatches && st.swatches.length >= 2) {
+        sw.style.setProperty('--sw-a', st.swatches[0]);
+        sw.style.setProperty('--sw-b', st.swatches[1]);
+      }
+      const b = el('button', {
+        type: 'button',
+        class: 'da-chip',
+        'aria-pressed': 'false',
+        onclick: () => setCatalogDa(st.id),
+      },
+        sw,
+        el('span', { class: 'da-chip-copy' },
+          el('span', { class: 'da-chip-name', text: st.nom }),
+          el('span', { class: 'da-chip-ref', text: st.refShort })),
+      );
+      daGlobalButtons.set(st.id, b);
+      daGlobalRow.append(b);
+    });
+  }
+
+  const daGlobalBar = el('section', { class: 'da-global-bar', 'aria-label': 'Directions artistiques applicables en direct' },
+    el('div', { class: 'da-global-head' },
+      el('p', { class: 'da-global-kicker', text: 'Direction artistique des 76 composants' }),
+      daActiveHint),
+    daGlobalRow,
+    daDossier,
+  );
+
   indexView.append(
+    STYLES.length ? daGlobalBar : null,
     el('div', { class: 'lib-tools' },
       el('label', { class: 'lib-search' }, makeSearchIcon(), el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
       sortSel),
@@ -738,17 +828,23 @@
         c.twist ? el('p', { class: 'pitch-t' }, el('span', { text: 'Pas de côté' }), document.createTextNode(c.twist)) : null));
     }
 
+    const daAtRender = getCatalogDa();
+    const defaultPromptText = daAtRender ? `Copier le prompt (${daAtRender.nom})` : 'Copier le prompt';
     const promptBtn = el('button', {
       type: 'button',
       class: 'btn btn-primary',
-      text: 'Copier le prompt',
+      text: defaultPromptText,
       onclick: (e) => {
         const isCustom = customPromptLines(c).length > 0;
         copy(promptFor(c), e.currentTarget, isCustom ? 'Prompt personnalisé copié ✓' : 'Prompt copié ✓');
       },
     });
     const updatePromptLabel = (count) => {
-      promptBtn.textContent = count > 0 ? 'Copier le prompt personnalisé' : 'Copier le prompt';
+      const curDa = getCatalogDa();
+      if (count > 0 && curDa) promptBtn.textContent = `Copier le prompt (${curDa.nom} + perso)`;
+      else if (count > 0) promptBtn.textContent = 'Copier le prompt personnalisé';
+      else if (curDa) promptBtn.textContent = `Copier le prompt (${curDa.nom})`;
+      else promptBtn.textContent = 'Copier le prompt';
     };
 
     if (ready) {
@@ -927,11 +1023,92 @@
     }
   }, true);
 
-  /* ---------- Studio des 10 Styles & Directions Artistiques (vrai site live) ---------- */
-  let activeDaId = STYLES[0]?.id || 'swiss-flat';
+  /* ---------- Studio des 6 Styles & Directions Artistiques (vrai site live) ---------- */
+  let activeDaId = STYLES[0]?.id || 'liquid-glass';
   const stylesView = el('div', { class: 'da-studio', id: 'panel-styles', role: 'tabpanel', 'aria-labelledby': 'tab-styles', hidden: '' });
   let selectStyle = () => {};
   let daLoaded = false;
+
+  const tabComp = $('tab-components');
+  const tabStyles = $('tab-styles');
+
+  function renderDaDossierContent(st, includeApplyBtn = false) {
+    const refs = (st.references || []).map((r) => el('span', { class: 'da-ref-tag', text: r }));
+    return [
+      el('header', { class: 'da-analysis-head' },
+        el('div', {},
+          el('p', { class: 'da-num', text: `${st.num} · Thème ${st.mode === 'light' ? 'clair' : 'sombre'} · Réf. ${st.refShort}` }),
+          el('h2', { text: st.nom }),
+          el('p', { class: 'da-terms', text: st.termes })),
+        el('div', { class: 'da-dossier-actions' },
+          includeApplyBtn
+            ? el('button', {
+                type: 'button',
+                class: 'btn btn-primary',
+                text: `Appliquer aux ${TOTAL} composants →`,
+                onclick: () => {
+                  setCatalogDa(st.id);
+                  setMode('components');
+                  history.replaceState(null, '', location.pathname + location.search);
+                },
+              })
+            : el('button', {
+                type: 'button',
+                class: 'btn btn-primary',
+                text: `Voir le vrai site en ${st.nom} →`,
+                onclick: () => {
+                  setMode('styles', st.id);
+                  history.replaceState(null, '', `#da-${st.id}`);
+                },
+              }),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-ghost',
+            text: 'Copier le brief DA',
+            onclick: (e) => copy(st.prompt, e.currentTarget, 'Brief DA copié ✓'),
+          }))),
+      refs.length
+        ? el('div', { class: 'da-refs' }, el('span', { class: 'da-comps-lbl', text: 'Références réelles :' }), ...refs)
+        : null,
+      el('div', { class: 'da-analysis-grid' },
+        el('section', {}, el('h3', { text: 'Ce qui définit vraiment cette DA' }), el('p', { text: st.anatomie || st.special })),
+        el('section', {}, el('h3', { text: 'Pourquoi ça fonctionne' }), el('p', { text: st.pourquoi })),
+        el('section', {}, el('h3', { text: "Où l'utiliser (cas réels)" }), el('p', { text: st.ouUtiliser || st.technique })),
+        el('section', {}, el('h3', { text: 'Pourquoi 3 lignes CSS ne suffisent pas' }), el('p', { text: st.piegeCss || st.limite }))),
+    ].filter(Boolean);
+  }
+
+  setCatalogDa = (daId) => {
+    const valid = daId !== 'default' && STYLES.some((s) => s.id === daId);
+    activeCatalogDa = valid ? daId : 'default';
+    daGlobalButtons.forEach((btn, key) => btn.setAttribute('aria-pressed', String(key === activeCatalogDa)));
+
+    const st = getCatalogDa();
+    daActiveHint.textContent = st ? `${st.num} · ${st.nom} (${st.refShort})` : 'Thème du site';
+
+    document.querySelectorAll('.specimen-stage').forEach((stageEl) => {
+      if (st) stageEl.dataset.activeDa = st.id;
+      else delete stageEl.dataset.activeDa;
+    });
+
+    mountedStages.forEach((stageEl) => {
+      const f = stageEl.querySelector('.specimen-frame');
+      if (f) applyDaToFrame(f, stageEl);
+    });
+    const modalFrame = $('comp-dialog')?.querySelector('.stage iframe');
+    if (modalFrame) applyDaToFrame(modalFrame);
+
+    if (st) {
+      activeDaId = st.id;
+      daDossier.hidden = false;
+      daDossier.replaceChildren(...renderDaDossierContent(st, false));
+      announce.textContent = `Direction artistique ${st.nom} appliquée aux composants`;
+    } else {
+      daDossier.hidden = true;
+      daDossier.replaceChildren();
+      announce.textContent = 'Direction artistique réinitialisée sur le thème du site';
+    }
+  };
 
   if (STYLES.length) {
     const picker = el('div', { class: 'da-picker', role: 'tablist', 'aria-label': 'Choisir une direction artistique' });
@@ -975,6 +1152,11 @@
     const pickButtons = new Map();
 
     STYLES.forEach((st) => {
+      const sw = el('span', { class: 'da-swatch', 'aria-hidden': 'true' });
+      if (st.swatches && st.swatches.length >= 2) {
+        sw.style.setProperty('--sw-a', st.swatches[0]);
+        sw.style.setProperty('--sw-b', st.swatches[1]);
+      }
       const b = el('button', {
         type: 'button',
         role: 'tab',
@@ -984,7 +1166,7 @@
           selectStyle(st.id, true);
           history.replaceState(null, '', `#da-${st.id}`);
         },
-      }, el('span', { class: 'da-pick-num', text: st.num }), el('span', { text: st.nom }));
+      }, sw, el('span', { class: 'da-pick-num', text: st.num }), el('span', { text: st.nom }));
       pickButtons.set(st.id, b);
       picker.append(b);
     });
@@ -1007,21 +1189,12 @@
       );
 
       analysisBox.replaceChildren(
-        el('header', { class: 'da-analysis-head' },
-          el('div', {},
-            el('p', { class: 'da-num', text: `${st.num} · Thème ${st.mode === 'light' ? 'clair' : 'sombre'}` }),
-            el('h2', { text: st.nom }),
-            el('p', { class: 'da-terms', text: st.termes }))),
-        el('div', { class: 'da-analysis-grid' },
-          el('section', {}, el('h3', { text: 'Pourquoi ça fonctionne' }), el('p', { text: st.pourquoi })),
-          el('section', {}, el('h3', { text: 'Ce qui le rend spécial' }), el('p', { text: st.special })),
-          el('section', {}, el('h3', { text: "Comment c'est construit" }), el('p', { text: st.technique })),
-          el('section', {}, el('h3', { text: 'Limites & pièges anti-slop' }), el('p', { text: st.limite }))),
+        ...renderDaDossierContent(st, true),
         compChips.length
-          ? el('div', { class: 'da-comps' }, el('span', { class: 'da-comps-lbl', text: 'Composants typiques :' }), ...compChips)
+          ? el('div', { class: 'da-comps' }, el('span', { class: 'da-comps-lbl', text: 'Composants signatures :' }), ...compChips)
           : null,
         el('details', { class: 'prompt-preview' },
-          el('summary', { text: "Voir le brief exact copié pour l'IA" }),
+          el('summary', { text: "Voir le brief complet copié pour l'IA" }),
           el('pre', { class: 'cust-preview-code', text: st.prompt })),
       );
     };
@@ -1029,7 +1202,7 @@
     stylesView.append(
       el('p', {
         class: 'da-studio-lead',
-        text: "Choisissez une direction artistique : le vrai site vitrine Agent Skills Suite s'adapte en direct ci-dessous avec sa typographie, ses couleurs, ses rayons et son modelé exact.",
+        text: "Inspectez le vrai site vitrine Agent Skills Suite dans chacune des 6 Directions Artistiques — avec références réelles, physique d'interaction et pièges à éviter.",
       }),
       picker,
       stageEl,
@@ -1037,9 +1210,6 @@
     );
     selectStyle(activeDaId, false);
   }
-
-  const tabComp = $('tab-components');
-  const tabStyles = $('tab-styles');
 
   function setMode(mode, daId) {
     const isStyles = mode === 'styles' && STYLES.length > 0;
@@ -1049,7 +1219,7 @@
     if (tabStyles) tabStyles.setAttribute('aria-selected', String(isStyles));
     if (isStyles) {
       selectStyle(daId || activeDaId, !daLoaded || Boolean(daId));
-      document.title = '10 Styles & Directions Artistiques — Agent Skills Suite';
+      document.title = '6 Styles & Directions Artistiques — Agent Skills Suite';
     } else if (!activeSlug) {
       document.title = DEFAULT_TITLE;
     }

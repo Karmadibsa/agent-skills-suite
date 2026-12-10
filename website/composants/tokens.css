@@ -1,6 +1,5 @@
-/* Socle commun de variables de la bibliothèque de composants (issue #1 · Porte 6 Lot 1).
-   Aligné sur la direction « Galerie d'Épreuve — Édition Startup » : surfaces, élévation,
-   rayons, typographie, mouvement et graphiques. Chaque composant consomme var(--ui-*, <secours>). */
+/* Socle commun de variables de la bibliothèque de composants.
+   Consommé par les 76 composants autonomes et enrichi par les 6 Directions Artistiques complètes. */
 :root {
   /* Typographie studio (Atkinson Hyperlegible + Fraunces + JetBrains Mono) */
   --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -8,187 +7,408 @@
   --ui-font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Surfaces et texte (suivent color-scheme: light dark / data-theme) */
-  --ui-bg: light-dark(#F5F3EE, #0E161B);             /* fond exact du plateau ou de l'atelier sombre */
-  --ui-surface: light-dark(#FFFFFF, #111B21);        /* surface posée (carte, barre, panneau) */
-  --ui-text: light-dark(#11161A, #F7F5F0);           /* texte principal */
-  --ui-muted: light-dark(#46525A, #B9C5CC);          /* texte secondaire et métadonnées */
-  --ui-line: light-dark(rgba(17, 22, 26, 0.12), rgba(255, 255, 255, 0.13)); /* filet fin de séparation */
-  --ui-accent: light-dark(#C82323, #EAB86B);         /* action principale signal / laiton sombre */
-  --ui-accent-text: light-dark(#FFFFFF, #080D10);    /* texte posé sur --ui-accent */
-  --ui-danger: light-dark(#B42318, #FCA5A5);         /* erreur, alerte ou suppression */
-  --ui-success: light-dark(#1E824C, #6EE7B7);        /* confirmation et état sain */
-  --ui-scrim: light-dark(rgba(8, 13, 16, 0.42), rgba(4, 7, 9, 0.68)); /* voile derrière modale ou tiroir */
+  --ui-bg: light-dark(#F5F3EE, #0E161B);
+  --ui-surface: light-dark(#FFFFFF, #111B21);
+  --ui-text: light-dark(#11161A, #F7F5F0);
+  --ui-muted: light-dark(#46525A, #B9C5CC);
+  --ui-line: light-dark(rgba(17, 22, 26, 0.12), rgba(255, 255, 255, 0.13));
+  --ui-accent: light-dark(#C82323, #EAB86B);
+  --ui-accent-text: light-dark(#FFFFFF, #080D10);
+  --ui-danger: light-dark(#B42318, #FCA5A5);
+  --ui-success: light-dark(#1E824C, #6EE7B7);
+  --ui-scrim: light-dark(rgba(8, 13, 16, 0.42), rgba(4, 7, 9, 0.68));
 
-  /* Élévation : 3 niveaux au plus (une ombre = un calque au-dessus, pas de filet en plus) */
-  --ui-shadow-1: light-dark(0 4px 14px rgba(17, 22, 26, 0.06), 0 6px 18px rgba(0, 0, 0, 0.34));    /* posé / détaché */
-  --ui-shadow-2: light-dark(0 12px 28px rgba(17, 22, 26, 0.12), 0 14px 34px rgba(0, 0, 0, 0.50));  /* flottant (menu, infobulle, dock) */
-  --ui-shadow-3: light-dark(0 24px 60px rgba(8, 13, 16, 0.24), 0 28px 72px rgba(0, 0, 0, 0.68)); /* au-dessus de tout (modale, feuille) */
+  /* Élévation : 3 niveaux au plus */
+  --ui-shadow-1: light-dark(0 4px 14px rgba(17, 22, 26, 0.06), 0 6px 18px rgba(0, 0, 0, 0.34));
+  --ui-shadow-2: light-dark(0 12px 28px rgba(17, 22, 26, 0.12), 0 14px 34px rgba(0, 0, 0, 0.50));
+  --ui-shadow-3: light-dark(0 24px 60px rgba(8, 13, 16, 0.24), 0 28px 72px rgba(0, 0, 0, 0.68));
 
   /* Rayons concentriques */
-  --ui-radius-s: 6px;   /* champs, badges, petits boutons */
-  --ui-radius-m: 12px;  /* cartes, panneaux, boutons principaux */
-  --ui-radius-l: 18px;  /* modales, feuilles, grands conteneurs */
+  --ui-radius-s: 6px;
+  --ui-radius-m: 12px;
+  --ui-radius-l: 18px;
 
-  /* Mouvement : courbes et durées d'interface (geste <= 300 ms) */
+  /* Mouvement */
   --ui-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ui-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
   --ui-dur-fast: 120ms;
   --ui-dur: 200ms;
   --ui-dur-slow: 300ms;
 
-  /* Graphiques : palette ordonnée calibrée WCAG en clair et en sombre */
+  /* Graphiques calibrés WCAG en clair et en sombre */
   --ui-chart-1: light-dark(#C82323, #F08A7A);
   --ui-chart-2: light-dark(#1D4ED8, #7BA6F7);
   --ui-chart-3: light-dark(#1E824C, #6EE7B7);
   --ui-chart-4: light-dark(#B45309, #EAB86B);
   --ui-chart-5: light-dark(#475569, #94A3B8);
   --ui-chart-neutral: light-dark(#C7C3B8, #4A5861);
+
+  /* Jetons matériels DA (neutres par défaut) */
+  --ui-da-bg-image: none;
+  --ui-da-surface-shadow: none;
+  --ui-da-btn-shadow: none;
+  --ui-da-btn-press-shadow: none;
+  --ui-da-well-bg: var(--ui-surface);
+  --ui-da-well-shadow: none;
+  --ui-da-top-rule: none;
+  --ui-da-ctrl-bg: var(--ui-surface);
 }
 
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
-/* 6 Directions Artistiques complètes pour tester les composants en contexte (catalogue & modale) */
-:root[data-da="galerie"] {
+/* =====================================================================
+   LES 6 DIRECTIONS ARTISTIQUES DE RÉFÉRENCE (matière, physique, grille)
+   ===================================================================== */
+
+/* DA-01 · Liquid Glass (réf. Apple iOS 26 / macOS Tahoe / visionOS) */
+:root[data-da="liquid-glass"] {
   color-scheme: dark;
-  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ui-font-display: 'Fraunces', Georgia, serif;
-  --ui-bg: #0E161B;
-  --ui-surface: #131E25;
-  --ui-text: #F7F5F0;
-  --ui-muted: #B6C3CA;
-  --ui-line: rgba(255, 255, 255, 0.14);
-  --ui-accent: #EAB86B;
-  --ui-accent-text: #080D10;
-  --ui-danger: #FCA5A5;
-  --ui-success: #6EE7B7;
-  --ui-radius-s: 6px;
-  --ui-radius-m: 12px;
-  --ui-radius-l: 18px;
-  --ui-chart-1: #F08A7A;
-  --ui-chart-2: #7BA6F7;
-  --ui-chart-3: #6EE7B7;
-  --ui-chart-4: #EAB86B;
+  --ui-font-ui: 'Atkinson Hyperlegible', -apple-system, system-ui, sans-serif;
+  --ui-font-display: 'Atkinson Hyperlegible', -apple-system, system-ui, sans-serif;
+  --ui-bg: #081526;
+  --ui-surface: rgba(255, 255, 255, 0.12);
+  --ui-text: #F8FAFC;
+  --ui-muted: #CBD5E1;
+  --ui-line: rgba(255, 255, 255, 0.24);
+  --ui-accent: #38BDF8;
+  --ui-accent-text: #062135;
+  --ui-danger: #FB7185;
+  --ui-success: #34D399;
+  --ui-radius-s: 14px;
+  --ui-radius-m: 20px;
+  --ui-radius-l: 28px;
+  --ui-shadow-1: inset 0 1px 1px rgba(255, 255, 255, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.20), 0 10px 28px rgba(3, 10, 22, 0.45);
+  --ui-shadow-2: inset 0 1px 1px rgba(255, 255, 255, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 18px 44px rgba(3, 10, 22, 0.56);
+  --ui-shadow-3: inset 0 1px 1px rgba(255, 255, 255, 0.52), 0 28px 72px rgba(3, 10, 22, 0.72);
+  --ui-chart-1: #38BDF8;
+  --ui-chart-2: #34D399;
+  --ui-chart-3: #FBBF24;
+  --ui-chart-4: #A78BFA;
   --ui-chart-5: #94A3B8;
-  --ui-chart-neutral: #4A5861;
+  --ui-chart-neutral: rgba(255, 255, 255, 0.22);
+  --ui-da-bg-image:
+    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.36), transparent 46%),
+    radial-gradient(circle at 82% 24%, rgba(16, 185, 129, 0.28), transparent 46%),
+    radial-gradient(circle at 52% 88%, rgba(245, 158, 11, 0.22), transparent 52%);
+  --ui-da-surface-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.46), inset 0 -1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.22), 0 18px 40px rgba(3, 10, 22, 0.46);
+  --ui-da-btn-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.52), inset 0 0 0 1px rgba(255, 255, 255, 0.26), 0 8px 20px rgba(3, 10, 22, 0.34);
+  --ui-da-ctrl-bg: rgba(255, 255, 255, 0.16);
+  --ui-da-well-bg: rgba(8, 21, 38, 0.62);
 }
 
-:root[data-da="editorial"] {
+/* DA-02 · Liquid Design (Metaballs / Gooey · Tension de surface) */
+:root[data-da="liquid-design"] {
+  color-scheme: dark;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-font-display: 'Fraunces', Georgia, serif;
+  --ui-bg: #0A0F1F;
+  --ui-surface: #151E3B;
+  --ui-text: #F8FAFC;
+  --ui-muted: #CBD5E1;
+  --ui-line: rgba(251, 113, 133, 0.26);
+  --ui-accent: #F43F5E;
+  --ui-accent-text: #FFFFFF;
+  --ui-danger: #FB7185;
+  --ui-success: #34D399;
+  --ui-radius-s: 16px;
+  --ui-radius-m: 24px;
+  --ui-radius-l: 32px;
+  --ui-chart-1: #F43F5E;
+  --ui-chart-2: #38BDF8;
+  --ui-chart-3: #34D399;
+  --ui-chart-4: #FBBF24;
+  --ui-chart-5: #A78BFA;
+  --ui-chart-neutral: #2B3968;
+  --ui-da-bg-image:
+    radial-gradient(ellipse 75% 58% at 22% 10%, rgba(244, 63, 94, 0.24), transparent 56%),
+    radial-gradient(ellipse 65% 50% at 84% 84%, rgba(56, 189, 248, 0.18), transparent 58%);
+  --ui-da-surface-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(251, 113, 133, 0.24), 0 18px 42px rgba(4, 7, 18, 0.52);
+  --ui-da-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(4, 7, 18, 0.44);
+  --ui-da-ctrl-bg: #1D284D;
+  --ui-da-well-bg: #0C1327;
+}
+
+/* DA-03 · Néo-Brutalisme (réf. Gumroad / Figma Config / Poolsuite) */
+:root[data-da="neo-brutalism"] {
   color-scheme: light;
-  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-bg: #FFFBEB;
+  --ui-surface: #FFFFFF;
+  --ui-text: #111111;
+  --ui-muted: #27272A;
+  --ui-line: #111111;
+  --ui-accent: #2563EB;
+  --ui-accent-text: #FFFFFF;
+  --ui-danger: #DC2626;
+  --ui-success: #15803D;
+  --ui-radius-s: 4px;
+  --ui-radius-m: 4px;
+  --ui-radius-l: 6px;
+  --ui-shadow-1: inset 0 0 0 2px #111111, 4px 4px 0 0 #111111;
+  --ui-shadow-2: inset 0 0 0 2px #111111, 6px 6px 0 0 #111111;
+  --ui-shadow-3: inset 0 0 0 2px #111111, 8px 8px 0 0 #111111;
+  --ui-chart-1: #2563EB;
+  --ui-chart-2: #EA580C;
+  --ui-chart-3: #16A34A;
+  --ui-chart-4: #CA8A04;
+  --ui-chart-5: #111111;
+  --ui-chart-neutral: #FDE047;
+  --ui-da-bg-image: radial-gradient(rgba(17, 17, 17, 0.14) 1px, transparent 1px);
+  --ui-da-surface-shadow: inset 0 0 0 2px #111111, 5px 5px 0 0 #111111;
+  --ui-da-btn-shadow: inset 0 0 0 2px #111111, 3px 3px 0 0 #111111;
+  --ui-da-btn-press-shadow: inset 0 0 0 2px #111111, 1px 1px 0 0 #111111;
+  --ui-da-ctrl-bg: #FDE047;
+  --ui-da-well-bg: #FEF9C3;
+  --ui-da-well-shadow: inset 0 0 0 2px #111111;
+}
+
+/* DA-04 · Style Suisse & Aplats (réf. Josef Müller-Brockmann / SBB CFF FFS) */
+:root[data-da="swiss-flat"] {
+  color-scheme: light;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-bg: #F6F5F0;
+  --ui-surface: #FFFFFF;
+  --ui-text: #11161A;
+  --ui-muted: #3A434B;
+  --ui-line: #11161A;
+  --ui-accent: #D92B2B;
+  --ui-accent-text: #FFFFFF;
+  --ui-danger: #B42318;
+  --ui-success: #15803D;
+  --ui-radius-s: 0px;
+  --ui-radius-m: 0px;
+  --ui-radius-l: 0px;
+  --ui-shadow-1: none;
+  --ui-shadow-2: inset 0 0 0 2px #11161A;
+  --ui-shadow-3: inset 0 0 0 2px #11161A;
+  --ui-chart-1: #D92B2B;
+  --ui-chart-2: #11161A;
+  --ui-chart-3: #1D4ED8;
+  --ui-chart-4: #B45309;
+  --ui-chart-5: #526069;
+  --ui-chart-neutral: #D8D4C9;
+  --ui-da-bg-image: linear-gradient(to right, rgba(17, 22, 26, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(17, 22, 26, 0.06) 1px, transparent 1px);
+  --ui-da-surface-shadow: inset 0 3px 0 0 #D92B2B, inset 0 0 0 1px #11161A;
+  --ui-da-btn-shadow: inset 0 0 0 1.5px #11161A;
+  --ui-da-ctrl-bg: #FFFFFF;
+  --ui-da-well-bg: #ECE9E0;
+  --ui-da-well-shadow: inset 0 0 0 1px #11161A;
+}
+
+/* DA-05 · Industriel / Instrument (réf. Dieter Rams Braun ET66 / Teenage Engineering) */
+:root[data-da="industrial"] {
+  color-scheme: light;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-bg: #E3E3DD;
+  --ui-surface: #F2F2ED;
+  --ui-text: #18181B;
+  --ui-muted: #45454C;
+  --ui-line: rgba(24, 24, 27, 0.22);
+  --ui-accent: #EA580C;
+  --ui-accent-text: #FFFFFF;
+  --ui-danger: #DC2626;
+  --ui-success: #15803D;
+  --ui-radius-s: 4px;
+  --ui-radius-m: 6px;
+  --ui-radius-l: 10px;
+  --ui-shadow-1: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(24, 24, 27, 0.16), 0 3px 8px rgba(24, 24, 27, 0.10);
+  --ui-shadow-2: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 10px 24px rgba(24, 24, 27, 0.16);
+  --ui-shadow-3: 0 22px 48px rgba(24, 24, 27, 0.24);
+  --ui-chart-1: #EA580C;
+  --ui-chart-2: #18181B;
+  --ui-chart-3: #15803D;
+  --ui-chart-4: #1D4ED8;
+  --ui-chart-5: #52525B;
+  --ui-chart-neutral: #C9C9C0;
+  --ui-da-bg-image: linear-gradient(to right, rgba(24, 24, 27, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(24, 24, 27, 0.045) 1px, transparent 1px);
+  --ui-da-surface-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 0 0 1px rgba(24, 24, 27, 0.16), 0 4px 10px rgba(24, 24, 27, 0.12);
+  --ui-da-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -2px 0 rgba(24, 24, 27, 0.20), inset 0 0 0 1px rgba(24, 24, 27, 0.22), 0 2px 4px rgba(24, 24, 27, 0.14);
+  --ui-da-btn-press-shadow: inset 0 2px 4px rgba(24, 24, 27, 0.24), inset 0 0 0 1px rgba(24, 24, 27, 0.26);
+  --ui-da-ctrl-bg: #EBEBE5;
+  --ui-da-well-bg: #D8D8D0;
+  --ui-da-well-shadow: inset 0 2px 5px rgba(24, 24, 27, 0.16), inset 0 0 0 1px rgba(24, 24, 27, 0.18);
+}
+
+/* DA-06 · Éditorial & Galerie (réf. Stripe Press / Monocle / catalogues MoMA) */
+:root[data-da="editorial-galerie"] {
+  color-scheme: light;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --ui-font-display: 'Fraunces', Georgia, serif;
   --ui-bg: #FAF6EE;
   --ui-surface: #FFFFFF;
   --ui-text: #161310;
-  --ui-muted: #5A534A;
-  --ui-line: rgba(22, 19, 16, 0.14);
-  --ui-accent: #B91C1C;
+  --ui-muted: #524B42;
+  --ui-line: rgba(22, 19, 16, 0.18);
+  --ui-accent: #9F1239;
   --ui-accent-text: #FFFFFF;
   --ui-danger: #991B1B;
   --ui-success: #15803D;
   --ui-radius-s: 2px;
   --ui-radius-m: 4px;
-  --ui-radius-l: 8px;
-  --ui-chart-1: #B91C1C;
+  --ui-radius-l: 6px;
+  --ui-shadow-1: inset 0 0 0 1px rgba(22, 19, 16, 0.14);
+  --ui-shadow-2: inset 0 0 0 1px rgba(22, 19, 16, 0.20), 0 10px 26px rgba(22, 19, 16, 0.08);
+  --ui-shadow-3: 0 24px 56px rgba(22, 19, 16, 0.16);
+  --ui-chart-1: #9F1239;
   --ui-chart-2: #1D4ED8;
   --ui-chart-3: #15803D;
   --ui-chart-4: #B45309;
   --ui-chart-5: #52525B;
-  --ui-chart-neutral: #D6D0C4;
+  --ui-chart-neutral: #DDD5C6;
+  --ui-da-surface-shadow: inset 0 1px 0 rgba(22, 19, 16, 0.24), inset 0 -1px 0 rgba(22, 19, 16, 0.12);
+  --ui-da-btn-shadow: inset 0 0 0 1px rgba(22, 19, 16, 0.26);
+  --ui-da-ctrl-bg: #FAF6EE;
+  --ui-da-well-bg: #F3EDE0;
+  --ui-da-well-shadow: inset 0 0 0 1px rgba(22, 19, 16, 0.16);
 }
 
-:root[data-da="clinique"] {
-  color-scheme: light;
-  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ui-font-display: 'Atkinson Hyperlegible', system-ui, sans-serif;
-  --ui-bg: #F3F6FA;
-  --ui-surface: #FFFFFF;
-  --ui-text: #0F172A;
-  --ui-muted: #475569;
-  --ui-line: rgba(15, 23, 42, 0.12);
-  --ui-accent: #1D4ED8;
-  --ui-accent-text: #FFFFFF;
-  --ui-danger: #DC2626;
-  --ui-success: #059669;
-  --ui-radius-s: 6px;
-  --ui-radius-m: 10px;
-  --ui-radius-l: 14px;
-  --ui-chart-1: #1D4ED8;
-  --ui-chart-2: #0284C7;
-  --ui-chart-3: #059669;
-  --ui-chart-4: #D97706;
-  --ui-chart-5: #64748B;
-  --ui-chart-neutral: #CBD5E1;
+/* =====================================================================
+   TRANSFORMATIONS MATÉRIELLES ET STRUCTURELLES DANS CHAQUE DÉMO
+   ===================================================================== */
+
+:root[data-da] body {
+  background-color: var(--ui-bg);
+  background-image: var(--ui-da-bg-image);
+  color: var(--ui-text);
+  font-family: var(--ui-font-ui);
 }
 
-:root[data-da="terminal"] {
-  color-scheme: dark;
-  --ui-font-ui: 'JetBrains Mono', ui-monospace, monospace;
-  --ui-font-display: 'JetBrains Mono', ui-monospace, monospace;
-  --ui-bg: #080D0B;
-  --ui-surface: #0F1814;
-  --ui-text: #E6F5EC;
-  --ui-muted: #8FB39E;
-  --ui-line: rgba(52, 211, 153, 0.22);
-  --ui-accent: #34D399;
-  --ui-accent-text: #06110C;
-  --ui-danger: #FB7185;
-  --ui-success: #34D399;
-  --ui-radius-s: 4px;
-  --ui-radius-m: 6px;
-  --ui-radius-l: 10px;
-  --ui-chart-1: #34D399;
-  --ui-chart-2: #38BDF8;
-  --ui-chart-3: #FBBF24;
-  --ui-chart-4: #F472B6;
-  --ui-chart-5: #94A3B8;
-  --ui-chart-neutral: #1F352B;
+:root[data-da="neo-brutalism"] body { background-size: 20px 20px; }
+:root[data-da="swiss-flat"] body { background-size: 32px 32px; }
+:root[data-da="industrial"] body { background-size: 24px 24px; }
+:root[data-da="liquid-glass"] body,
+:root[data-da="liquid-design"] body { background-attachment: fixed; }
+
+/* Typographie & lisibilité selon la DA */
+:root[data-da] :is(h1, h2, h3, .bars-title, .cp-item) {
+  font-family: var(--ui-font-display);
+}
+:root[data-da="industrial"] :is(td, th, .bars-value, .nt-val, output, kbd, code) {
+  font-family: var(--ui-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-da="swiss-flat"] :is(h1, h2, h3, .bars-title) {
+  letter-spacing: -0.025em;
+  font-weight: 700;
 }
 
-:root[data-da="atelier"] {
-  color-scheme: dark;
-  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ui-font-display: 'Fraunces', Georgia, serif;
-  --ui-bg: #181412;
-  --ui-surface: #231D1A;
-  --ui-text: #F6EFE7;
-  --ui-muted: #BFB3A6;
-  --ui-line: rgba(251, 146, 60, 0.22);
-  --ui-accent: #FB923C;
-  --ui-accent-text: #140B05;
-  --ui-danger: #FCA5A5;
-  --ui-success: #4ADE80;
-  --ui-radius-s: 8px;
-  --ui-radius-m: 16px;
-  --ui-radius-l: 22px;
-  --ui-chart-1: #FB923C;
-  --ui-chart-2: #FACC15;
-  --ui-chart-3: #4ADE80;
-  --ui-chart-4: #60A5FA;
-  --ui-chart-5: #A8A29E;
-  --ui-chart-neutral: #443933;
+/* Liquid Glass : verre optique sur contrôles et panneaux flottants au-dessus du fond maillé */
+:root[data-da="liquid-glass"] :is(.dt-card, figure[data-snippet], dl[data-snippet], section[data-snippet], article[data-snippet], table[data-snippet], ul[data-snippet], ol[data-snippet], form[data-snippet], dialog, .cp-trigger) {
+  background: var(--ui-surface);
+  border-color: transparent;
+  border-radius: var(--ui-radius-m);
+  box-shadow: var(--ui-da-surface-shadow);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+}
+:root[data-da="liquid-glass"] :is(figure[data-snippet], dl[data-snippet], form[data-snippet]) { padding: 18px 20px; }
+:root[data-da="liquid-glass"] :is(.demo-btn, button:not(.cc-action):not([role="tab"]), input:not([type="range"]), select) {
+  background: var(--ui-da-ctrl-bg);
+  border-color: transparent;
+  border-radius: 999px;
+  box-shadow: var(--ui-da-btn-shadow);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
 }
 
-:root[data-da="botanique"] {
-  color-scheme: light;
-  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ui-font-display: 'Fraunces', Georgia, serif;
-  --ui-bg: #EEF3EE;
-  --ui-surface: #FAFDF9;
-  --ui-text: #13241B;
-  --ui-muted: #475D50;
-  --ui-line: rgba(19, 36, 27, 0.14);
-  --ui-accent: #15803D;
-  --ui-accent-text: #FFFFFF;
-  --ui-danger: #DC2626;
-  --ui-success: #15803D;
-  --ui-radius-s: 8px;
-  --ui-radius-m: 14px;
-  --ui-radius-l: 20px;
-  --ui-chart-1: #15803D;
-  --ui-chart-2: #0F766E;
-  --ui-chart-3: #CA8A04;
-  --ui-chart-4: #C2410C;
-  --ui-chart-5: #64748B;
-  --ui-chart-neutral: #CBD8CC;
+/* Liquid Design : capsules souples, tension organique et surface douce */
+:root[data-da="liquid-design"] :is(.dt-card, figure[data-snippet], dl[data-snippet], section[data-snippet], article[data-snippet], table[data-snippet], ul[data-snippet], ol[data-snippet], form[data-snippet], dialog) {
+  background: var(--ui-surface);
+  border-color: transparent;
+  border-radius: var(--ui-radius-l);
+  box-shadow: var(--ui-da-surface-shadow);
+}
+:root[data-da="liquid-design"] :is(figure[data-snippet], dl[data-snippet], form[data-snippet]) { padding: 18px 20px; }
+:root[data-da="liquid-design"] :is(.demo-btn, button:not(.cc-action), input:not([type="range"]), select) {
+  border-radius: 999px;
+  transition: transform 200ms var(--ui-ease-out), background-color 200ms var(--ui-ease-out);
+}
+:root[data-da="liquid-design"] :is(.demo-btn, button:not(.cc-action)):hover { transform: scale(1.03); }
+:root[data-da="liquid-design"] :is(.demo-btn, button:not(.cc-action)):active { transform: scale(0.95); }
+
+/* Néo-Brutalisme : aplats francs, filets 2px + ombre dure sans flou + écrasement au clic */
+:root[data-da="neo-brutalism"] :is(.dt-card, figure[data-snippet], dl[data-snippet], section[data-snippet], article[data-snippet], table[data-snippet], ul[data-snippet], ol[data-snippet], form[data-snippet], dialog) {
+  background: var(--ui-surface);
+  border-color: transparent;
+  border-radius: var(--ui-radius-m);
+  box-shadow: var(--ui-da-surface-shadow);
+}
+:root[data-da="neo-brutalism"] :is(figure[data-snippet], dl[data-snippet], form[data-snippet]) { padding: 18px 20px; }
+:root[data-da="neo-brutalism"] :is(.demo-btn, .cp-trigger, button.is-primary, button[aria-pressed="true"], input:not([type="range"]), select) {
+  background: var(--ui-da-ctrl-bg);
+  color: var(--ui-text);
+  border-color: transparent;
+  border-radius: var(--ui-radius-s);
+  box-shadow: var(--ui-da-btn-shadow);
+  font-weight: 700;
+}
+:root[data-da="neo-brutalism"] :is(.demo-btn, .cp-trigger, button:not(.cc-action)):active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--ui-da-btn-press-shadow);
+}
+
+/* Style Suisse : angles à 0 px, filets noirs nets, bande signal haute, zéro ombre */
+:root[data-da="swiss-flat"] :is(*, .dt-card, figure[data-snippet], dl[data-snippet], section[data-snippet], table[data-snippet], form[data-snippet], dialog, .demo-btn, button:not(.cc-action), input, select) {
+  border-radius: 0px;
+}
+:root[data-da="swiss-flat"] :is(.dt-card, figure[data-snippet], dl[data-snippet], section[data-snippet], article[data-snippet], table[data-snippet], ul[data-snippet], ol[data-snippet], form[data-snippet], dialog) {
+  background: var(--ui-surface);
+  border-color: transparent;
+  box-shadow: var(--ui-da-surface-shadow);
+}
+:root[data-da="swiss-flat"] :is(figure[data-snippet], dl[data-snippet], form[data-snippet]) { padding: 20px 20px 18px; }
+:root[data-da="swiss-flat"] :is(.demo-btn, .cp-trigger, button:not(.cc-action):not([role="tab"]), input:not([type="range"]), select) {
+  border-color: transparent;
+  box-shadow: var(--ui-da-btn-shadow);
+}
+
+/* Industriel / Instrument : châssis alu mat, cuvettes encastrées vs touches biseautées tactiles */
+:root[data-da="industrial"] :is(.dt-card, figure[data-snippet], dl[data-snippet], section[data-snippet], article[data-snippet], table[data-snippet], ul[data-snippet], ol[data-snippet], form[data-snippet], dialog) {
+  background: var(--ui-surface);
+  border-color: transparent;
+  border-radius: var(--ui-radius-m);
+  box-shadow: var(--ui-da-surface-shadow);
+}
+:root[data-da="industrial"] :is(figure[data-snippet], dl[data-snippet], form[data-snippet]) { padding: 18px 20px; }
+:root[data-da="industrial"] :is(.demo-btn, .cp-trigger, button:not(.cc-action)) {
+  background: var(--ui-da-ctrl-bg);
+  border-color: transparent;
+  border-radius: var(--ui-radius-s);
+  box-shadow: var(--ui-da-btn-shadow);
+  font-weight: 700;
+}
+:root[data-da="industrial"] :is(.demo-btn, .cp-trigger, button:not(.cc-action)):active {
+  transform: translateY(1px);
+  box-shadow: var(--ui-da-btn-press-shadow);
+}
+:root[data-da="industrial"] :is(input:not([type="range"]), select, textarea, pre, kbd) {
+  background: var(--ui-da-well-bg);
+  border-color: transparent;
+  box-shadow: var(--ui-da-well-shadow);
+}
+
+/* Éditorial & Galerie : papier chaud d'archive, filets d'imprimerie et serif soigné */
+:root[data-da="editorial-galerie"] :is(.dt-card, figure[data-snippet], dl[data-snippet], section[data-snippet], article[data-snippet], table[data-snippet], ul[data-snippet], ol[data-snippet], form[data-snippet]) {
+  background: var(--ui-surface);
+  border-color: transparent;
+  border-radius: var(--ui-radius-s);
+  box-shadow: var(--ui-da-surface-shadow);
+}
+:root[data-da="editorial-galerie"] :is(figure[data-snippet], dl[data-snippet], form[data-snippet]) { padding: 20px 22px; }
+:root[data-da="editorial-galerie"] :is(.demo-btn, .cp-trigger, input:not([type="range"]), select) {
+  background: var(--ui-da-ctrl-bg);
+  border-color: transparent;
+  border-radius: var(--ui-radius-s);
+  box-shadow: var(--ui-da-btn-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-da] :is(button, .demo-btn, .cp-trigger) {
+    transition: none;
+    transform: none;
+  }
 }

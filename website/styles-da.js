@@ -1,165 +1,155 @@
-/* Répertoire complet des 10 Styles & Directions Artistiques avec analyse approfondie
-   (pourquoi ça fonctionne, ce qui le rend spécial, technique, limites, composants associés et brief IA). */
+/* Répertoire approfondi des 6 Directions Artistiques majeures :
+   références réelles, anatomie optique/structurelle, psychologie, cas d'usage,
+   pièges du « faux CSS superficiel » et brief IA complet. */
 window.DESIGN_STYLES = [
   {
-    id: 'swiss-flat',
+    id: 'liquid-glass',
     num: 'DA-01',
-    nom: 'Style Suisse & Aplats géométriques',
-    termes: 'Swiss International Style · Flat Color-Blocking · Bauhaus Grid',
-    mode: 'light',
-    pourquoi: "Supprimer toute décoration d'ombre ou de relief force l'œil à s'appuyer uniquement sur les proportions, les alignements et l'échelle typographique. La hiérarchie est comprise instantanément et toute approximation de placement devient impossible à masquer.",
-    special: "Une grille orthogonale apparente à angles vifs (0 px), structurée par des filets noirs francs et de grands aplats mats où une unique couleur signal prend tout le relief.",
-    technique: "display: grid strict, bordure supérieure d'accent, border-radius: 0, zéro box-shadow, sans-serif droit aligné à gauche.",
-    limite: "Éviter les cartes molles arrondies, les ombres floues et les blocs centrés en cascade qui cassent l'alignement vertical.",
-    composants: [
-      { slug: 'bar-chart', nom: 'Diagramme en barres' },
-      { slug: 'data-table', nom: 'Tableau de données dense' },
-      { slug: 'segmented-control', nom: 'Contrôle segmenté' }
+    nom: 'Liquid Glass',
+    refShort: 'Apple iOS 26 / macOS Tahoe',
+    termes: 'Apple Liquid Glass · Specular Refraction · Layered Floating Chrome',
+    mode: 'dark',
+    swatches: ['#0B1B2E', '#38BDF8'],
+    references: [
+      'Apple iOS 26 & macOS Tahoe (.glassEffect)',
+      'visionOS — Dynamic Material & arêtes spéculaires',
+      'Barres de navigation & Control Center iOS 26'
     ],
-    prompt: "Adopte une direction Style Suisse (Swiss International / Flat Color-Blocking) : grands aplats mats sans ombre ni dégradé, angles droits (0 px), grille stricte séparée par filets 1–2 px, titres alignés à gauche et 1 seule couleur primaire."
-  },
-  {
-    id: 'neo-brutalism',
-    num: 'DA-02',
-    nom: 'Néo-Brutalisme maîtrisé',
-    termes: 'Neo-Brutalism · Hard-Edge Graphic · Offset Solid Shadow',
-    mode: 'light',
-    pourquoi: "La bordure franche (2 px) couplée à une ombre pleine sans flou (0 px blur) crée un modèle physique immédiat d'objet découpé : l'utilisateur reconnaît en 50 ms ce qui est cliquable et ressent un appui franc grâce au décalage mécanique.",
-    special: "Des ombres dures noires (4px 4px 0) qui s'écrasent au clic, sur un fond crème réchauffé par une ou deux teintes franches assumées.",
-    technique: "inset 0 0 0 2px + box-shadow décalée sans flou, angles vifs 4 px, translation +2 px / +2 px à l'état :active.",
-    limite: "Limiter strictement à 2 couleurs saturées ; à éviter sur les outils critiques médicaux ou bancaires où la tension graphique fatigue.",
+    anatomie: "Séparation stricte des couches : le verre n'habille QUE les commandes flottantes (barres, onglets, boutons, docks), jamais de grands murs de texte. L'optique combine 3 passes : flou saturé (blur(20px) saturate(1.8)) qui laisse réfracter un fond chromatique riche dessous, liseré spéculaire supérieur net (inset 0 1px 1px) qui accroche la lumière, et rayons strictement concentriques (R_ext = R_int + padding).",
+    pourquoi: "La hiérarchie se lit par profondeur optique plutôt que par une bordure opaque : l'œil sépare en un instant le calque d'action (flottant devant) du contenu (qui glisse dessous), tout en conservant le contexte coloré de la scène.",
+    ouUtiliser: "Lecteurs média, barres d'outils flottantes, docks, contrôles HUD posés au-dessus d'une photo, d'une carte géographique ou d'une ambiance lumineuse riche.",
+    piegeCss: "Mettre backdrop-filter: blur(8px) sur des cartes blanches au-dessus d'un fond gris plat ne fait PAS du Liquid Glass : s'il n'y a ni contraste chromatique dessous, ni liseré spéculaire haut, ni géométrie concentrique, ni tri fonctionnel des couches, on obtient juste un voile boueux illisible (slop S6).",
+    technique: "Fond maillé chromatique en dessous, surface translucide graduée + backdrop-filter: blur(20px) saturate(1.8), arête spéculaire top 1px inset blanche, capsules concentriques 999px sur les contrôles, texte >= 4,5:1 garanti.",
     composants: [
-      { slug: 'corner-cutout-card', nom: 'Carte à encoche d\'angle' },
-      { slug: 'kanban-board', nom: 'Kanban à glisser-déposer' }
+      { slug: 'dock-magnification', nom: 'Dock avec magnification' },
+      { slug: 'live-activity-pill', nom: "Pastille d'activité en cours" },
+      { slug: 'command-palette', nom: 'Palette de commandes' }
     ],
-    prompt: "Adopte une direction Néo-Brutaliste maîtrisée (Neo-Brutalism) : bordures noires nettes 2 px, ombres portées sans flou (4px 4px 0), 2 accents francs maximum et enfoncement mécanique net au clic."
-  },
-  {
-    id: 'editorial-galerie',
-    num: 'DA-03',
-    nom: 'Éditorial / Presse & Galerie',
-    termes: 'Editorial Print Magazine · Gallery Exhibition · Serif Display + Hairlines',
-    mode: 'light',
-    pourquoi: "La largeur de colonne calibrée (55–75 ch), les blancs généreux et le contraste entre un serif d'exposition (voix) et un sans-serif neutre (service) donnent une lecture calme et crédible sans enfermer chaque paragraphe dans une boîte.",
-    special: "Le rythme d'un catalogue d'exposition imprimé : des filets fins 1 px structurent la page à la place des cartes et la chasse fixe numérote chaque bloc.",
-    technique: "Couple serif expressif (Fraunces) + sans-serif hyperlisible + monospace tabulaire, séparation par filets sans ombre.",
-    limite: "Bannir les pastilles colorées en pluie et les grilles de 3 cartes identiques (slop S18).",
-    composants: [
-      { slug: 'reading-map', nom: 'Sommaire qui suit la lecture' },
-      { slug: 'annotated-story', nom: 'Graphique raconté pas à pas' }
-    ],
-    prompt: "Adopte une direction Éditoriale & Galerie (Editorial Print Magazine) : grands titres serif expressifs, filets fins 1 px à la place des cartes, largeur de lecture 62ch et indexation en monospace tabulaire."
+    prompt: "Applique la direction Liquid Glass (réf. Apple iOS 26 / macOS Tahoe / visionOS) : sépare strictement la couche de contenu (nette et contrastée) des commandes flottantes en verre. Sur ces contrôles uniquement, combine fond chromatique riche dessous + backdrop-filter: blur(20px) saturate(1.8) + liseré spéculaire supérieur net (inset 0 1px 1px) + ombre profonde douce + rayons strictement concentriques (capsules 999 px sur les boutons). N'empile jamais deux couches de verre l'une sur l'autre et vérifie un contraste texte >= 4,5:1."
   },
   {
     id: 'liquid-design',
-    num: 'DA-04',
-    nom: 'Liquid Design — Metaballs / Gooey Effect',
+    num: 'DA-02',
+    nom: 'Liquid Design (Metaballs / Gooey)',
+    refShort: 'Dynamic Island / Tension de surface',
     termes: 'Liquid Design · Metaballs UI · SVG Gooey Effect · Surface-Tension Morph',
     mode: 'dark',
-    pourquoi: "Le mouvement imite la tension de surface physique : deux gouttes proches s'attirent, tendent un pont liquide puis fusionnent ou se détachent net. Le cerveau perçoit immédiatement l'origine et le lien d'une action sans flèche ni texte.",
-    special: "Un filtre SVG en deux passes (flou gaussien + recoupe alpha nette) appliqué uniquement aux formes de fond, pendant que les icônes restent parfaitement nettes au-dessus.",
-    technique: "Calque décoratif filter: url(#goo) (feGaussianBlur + feColorMatrix alpha 19 -8) synchronisé avec des boutons accessibles, coupé en prefers-reduced-motion.",
-    limite: "Parcimonie absolue : à réserver strictement au menu ou au grand mot d'ouverture (1 à 2 endroits max), jamais partout.",
-    composants: [
-      { slug: 'gooey-menu', nom: 'Menu goutte (Liquid Design / Metaballs)' },
-      { slug: 'notch-dock', nom: 'Dock latéral en encoche' }
+    swatches: ['#0B1020', '#F43F5E'],
+    references: [
+      'Apple Dynamic Island (morphing fluide)',
+      'Active Theory / Lusion (studios interactifs)',
+      'Interfaces organiques à tension de surface'
     ],
-    prompt: "Applique un accent Liquid Design (Metaballs / Gooey Effect) uniquement sur le menu principal ou le mot-titre : formes simples floutées puis recoupées net à l'alpha (feGaussianBlur + feColorMatrix) avec icônes nettes superposées, coupé sous prefers-reduced-motion."
+    anatomie: "Un modèle physique de tension de surface : deux formes proches s'attirent, tendent un pont liquide visqueux puis fusionnent ou se détachent net. Techniquement, un calque de silhouettes est flouté puis recoupé au seuil alpha par un filtre SVG (<feGaussianBlur> + <feColorMatrix>), pendant que les icônes et libellés restent parfaitement nets sur une couche séparée.",
+    pourquoi: "Le pont liquide matérialise la continuité d'état entre le déclencheur et sa cible : l'utilisateur voit d'où vient un menu ou une pilule active sans avoir besoin de flèche ni de bulle explicative.",
+    ouUtiliser: "Exclusivement sur 1 ou 2 moments focaux d'une interface : menu flottant d'actions, dock actif ou mot-clé héroïque d'une marque créative ou produit dynamique.",
+    piegeCss: "Arrondir tous les boutons en 999px ou poser des taches floues décoratives statiques en fond n'a rien de Liquid Design. De même, appliquer le filtre SVG sur le texte le rend immédiatement illisible : seul le calque géométrique sous-jacent fusionne, avec arrêt complet en prefers-reduced-motion.",
+    technique: "Calque séparé sous filter: url(#goo) (feGaussianBlur 5.5 + feColorMatrix alpha 19 -8), étirement directionnel léger lié à la vélocité, capsules organiques 999px et courbes d'aisance exponentielles.",
+    composants: [
+      { slug: 'gooey-menu', nom: 'Menu goutte (Metaballs)' },
+      { slug: 'notch-dock', nom: 'Dock latéral en encoche' },
+      { slug: 'magnetic-button', nom: 'Bouton magnétique' }
+    ],
+    prompt: "Adopte une direction Liquid Design (Metaballs / Gooey Effect) réservée avec parcimonie à 1–2 éléments clés (menu d'actions ou mot-titre) : calque de formes sous filtre SVG (<feGaussianBlur> + <feColorMatrix> alpha serré) qui tendent un pont par tension de surface, icônes et textes 100 % nets au-dessus, grandes capsules 999 px et repli immobile sous prefers-reduced-motion."
   },
   {
-    id: 'liquid-glass',
-    num: 'DA-05',
-    nom: 'Liquid Glass — Verre optique',
-    termes: 'Optical Liquid Glass · Specular Glassmorphism · Layered Frosted HUD',
-    mode: 'dark',
-    pourquoi: "La hiérarchie se fait par profondeur optique plutôt que par une bordure dure : l'arête lumineuse supérieure et le flou saturé laissent deviner la matière colorée dessous tout en isolant un plan lisible pour agir.",
-    special: "Une fine lame translucide à reflet spéculaire supérieur sur un arrière-plan riche — bien distincte du Liquid Design (gouttes qui fusionnent) et du faux glassmorphism sans contraste (S6).",
-    technique: "backdrop-filter: blur(20px) saturate(1.45), fine bordure inset lumineuse en haut, contraste texte >= 4,5:1 vérifié sur fond mouvant.",
-    limite: "Jamais deux couches de verre empilées ni effet flou sur un fond plat uni qui n'a rien à réfracter.",
-    composants: [
-      { slug: 'dock-magnification', nom: 'Dock avec magnification' },
-      { slug: 'live-activity-pill', nom: 'Pastille d\'activité en cours' }
+    id: 'neo-brutalism',
+    num: 'DA-03',
+    nom: 'Néo-Brutalisme',
+    refShort: 'Gumroad / Figma Config',
+    termes: 'Neo-Brutalism · Hard-Edge Graphic · Offset Solid Shadow · Mechanical Crush',
+    mode: 'light',
+    swatches: ['#FDE047', '#2563EB'],
+    references: [
+      'Gumroad (refonte 2022–2025)',
+      'Figma Config (système d’affiches & badges)',
+      'Poolsuite & Bloomberg Businessweek'
     ],
-    prompt: "Utilise une direction Liquid Glass optique : barres et panneaux translucides (backdrop-filter blur(20px) saturate(1.45) + fine arête spéculaire inset en haut) sur fond riche contrasté, sans jamais empiler deux couches de verre."
+    anatomie: "Structure hyper-visible inspirée de l'imprimé et des affiches découpées : traits noirs francs de 2 px, ombres portées dures sans aucun flou (4px 4px 0 #111), aplats saturés nets sans dégradé et physique d'écrasement mécanique au clic (:active translate(2px, 2px) réduisant le décalage d'ombre).",
+    pourquoi: "Le modèle physique d'étiquette ou de touche imprimée supprime toute ambiguïté d'affordance : en 50 ms l'utilisateur sépare ce qui est cliquable (ombre décalée épaisse) de ce qui est posé à plat, et ressent un vrai déclic tactile.",
+    ouUtiliser: "Outils créatifs indépendants, plateformes créateurs, produits communautaires ou événementiels, tableaux et catalogues à forte personnalité.",
+    piegeCss: "Coller une ombre noire sur une boîte blanche ou multiplier 6 couleurs fluo transforme vite l'écran en tract illisible. Un vrai Néo-Brutalisme calibre hiérarchiquement le papier crème/blanc, 2 teintes franches max, le poids des filets et l'écrasement exact au clic.",
+    technique: "inset 0 0 0 2px + ombre décalée blur 0 (4px 4px 0), écrasement physique au :active (translate(2px, 2px)), zéro dégradé mou, typographie sans-serif dense et contraste maximal.",
+    composants: [
+      { slug: 'corner-cutout-card', nom: "Carte à encoche d'angle" },
+      { slug: 'kanban-board', nom: 'Kanban à glisser-déposer' },
+      { slug: 'bar-chart', nom: 'Diagramme en barres' }
+    ],
+    prompt: "Adopte une direction Néo-Brutaliste maîtrisée (réf. Gumroad / Figma Config) : fond papier crème, contours noirs nets 2 px, ombres portées dures sans flou (4px 4px 0 #111), 2 teintes franches maximum (ex. jaune vif et bleu franc) sans dégradé, et écrasement mécanique physique au clic (translate(2px, 2px) réduisant l'ombre)."
+  },
+  {
+    id: 'swiss-flat',
+    num: 'DA-04',
+    nom: 'Style Suisse & Aplats',
+    refShort: 'Müller-Brockmann / SBB CFF FFS',
+    termes: 'Swiss International Style · Modular Asymmetric Grid · Objective Clarity',
+    mode: 'light',
+    swatches: ['#F6F5F0', '#D92B2B'],
+    references: [
+      'Josef Müller-Brockmann (Grid Systems)',
+      'Signalétique SBB CFF FFS (chemins de fer suisses)',
+      'Massimo Vignelli (NYC Subway) & Bloomberg'
+    ],
+    anatomie: "Aucune béquille décorative : zéro ombre, zéro bord arrondi (0 px partout), zéro dégradé. Tout repose sur une grille modulaire mathématique souvent asymétrique, des alignements stricts au fer à gauche, un blanc tournant généreux, une sans-serif droite lisible et 1 seule couleur signal rouge suisse.",
+    pourquoi: "Quand on retire ombres et effets, la moindre faute d'alignement ou de proportion saute aux yeux. En contrepartie, l'œil parcourt la hiérarchie en ligne droite à vitesse maximale sans fatigue visuelle.",
+    ouUtiliser: "Tableaux de données denses, finance/analytics, architecture, documentation technique, signalétique produit exigeant une autorité calme.",
+    piegeCss: "Mettre simplement border-radius: 0 et du rouge ne suffit pas : si la page reste centrée en blocs symétriques avec de petites cartes, elle perd toute la tension de la grille modulaire asymétrique et l'usage structurel du vide.",
+    technique: "Angles vifs 0 px partout, display: grid strict avec filets noirs 1–2 px, bande signal haute 3–6 px, fer à gauche sur tous les titres, tabular-nums systématique, zéro box-shadow.",
+    composants: [
+      { slug: 'data-table', nom: 'Tableau de données dense' },
+      { slug: 'bar-chart', nom: 'Diagramme en barres' },
+      { slug: 'segmented-control', nom: 'Contrôle segmenté' }
+    ],
+    prompt: "Adopte une direction Style Suisse / International (réf. Josef Müller-Brockmann / SBB CFF FFS) : grille modulaire asymétrique stricte, alignement net au fer à gauche, blanc tournant généreux, border-radius: 0 px partout, zéro box-shadow, filets noirs structurels 1–2 px et 1 seule couleur signal rouge suisse avec chiffres en tabular-nums."
   },
   {
     id: 'industrial',
-    num: 'DA-06',
-    nom: 'Industriel / Instrument & Braun',
-    termes: 'Industrial Hardware · Dieter Rams Aesthetic · Tactile Instrument Panel',
+    num: 'DA-05',
+    nom: 'Industriel / Instrument',
+    refShort: 'Dieter Rams (Braun) / Teenage Eng.',
+    termes: 'Dieter Rams Aesthetic · Braun ET66 · Teenage Engineering · Tactile Hardware',
     mode: 'light',
-    pourquoi: "Reprendre la grammaire d'un appareil calibré (surfaces mates, unités écrites, chiffres stables, bouton tactile franc) permet à l'utilisateur de transférer immédiatement ses réflexes du réel vers l'écran.",
-    special: "Des surfaces aluminium/graphite à biseau subtil, des métriques alignées en tabular-nums et une seule couleur instrument (orange/rouge) réservée à l'action vitale.",
-    technique: "Sans-serif droit, tabular-nums systématique, ombre basse + reflet haut inset 1 px, rayons sobres (4–8 px).",
-    limite: "Chaque diode, étiquette ou repère chiffré doit représenter un état réel du système, jamais du décor.",
+    swatches: ['#E3E3DD', '#EA580C'],
+    references: [
+      'Dieter Rams — Calculatrice Braun ET66 & Radio T3',
+      'Teenage Engineering OP-1 / OB-4',
+      'Nothing OS & matériel audio de studio'
+    ],
+    anatomie: "L'écran traité comme une façade d'instrument calibré : châssis aluminium mat (#E3E3DD) finement quadrillé, distinction franche entre les cuvettes encastrées (écrans de mesure, champs sombres) et les touches physiques biseautées (reflet supérieur blanc 1 px + ombre basse) qui s'enfoncent au clic. Chiffres en monospace tabular-nums avec unités écrites et unique orange sécurité Braun.",
+    pourquoi: "L'utilisateur transfère immédiatement ses réflexes d'objets réels (interrupteur franc, cadran gradué, voyant d'état utile) vers le logiciel, réduisant l'apprentissage et inspirant une confiance mécanique immédiate.",
+    ouUtiliser: "Outils audio/vidéo, simulateurs financiers ou physiques, monitoring infrastructure/IoT, configurations techniques précises.",
+    piegeCss: "Ajouter du monospace et des faux voyants LED décoratifs qui ne reflètent aucun état réel tombe dans le gadget esthétique. Chaque diode, graduation ou touche en relief doit correspondre à une vraie grandeur ou commande.",
+    technique: "Châssis gris pierre mat, touches biseautées (inset haut blanc + ombre basse courte) à course tactile :active, cuvettes encastrées (inset dark shadow), monospace tabular-nums + unités explicites, 1 orange sécurité (#EA580C).",
     composants: [
       { slug: 'what-if-slider', nom: 'Simulateur à curseur' },
-      { slug: 'intensity-zones', nom: 'Zones d\'intensité' }
+      { slug: 'intensity-zones', nom: "Zones d'intensité" },
+      { slug: 'notch-dock', nom: 'Dock latéral en encoche' }
     ],
-    prompt: "Adopte une direction Industrielle / Instrument (Dieter Rams / Braun) : surfaces mates aluminium, chiffres en font-variant-numeric: tabular-nums avec unités écrites, commandes tactiles calibrées et 1 seul accent fonctionnel orange."
+    prompt: "Adopte une direction Industrielle / Instrument (réf. Dieter Rams Braun ET66 / Teenage Engineering) : châssis mat aluminium (#E3E3DD), distinction nette entre cuvettes encastrées (écrans et champs) et touches tactiles biseautées qui s'enfoncent au clic, typographie technique en tabular-nums avec unités écrites et 1 seul accent fonctionnel orange sécurité (#EA580C) pour les commandes vitales."
   },
   {
-    id: 'clinical-utility',
-    num: 'DA-07',
-    nom: 'Clinique / Utilitaire dense',
-    termes: 'Precision Utility · High-Density SaaS · Linear / Vercel Minimal',
+    id: 'editorial-galerie',
+    num: 'DA-06',
+    nom: 'Éditorial & Galerie',
+    refShort: 'Stripe Press / Monocle',
+    termes: 'Editorial Print · Exhibition Catalogue · Serif Display + Hairlines',
     mode: 'light',
-    pourquoi: "Abaisser la température émotionnelle et retirer les ornements libère toute l'attention pour le scan rapide, la comparaison de lignes et l'exécution répétée sur de longues journées de travail.",
-    special: "Une netteté chirurgicale portée par des filets de 1 px, des transitions quasi instantanées (<= 160 ms) et des raccourcis clavier visibles.",
-    technique: "Neutres froids, filets 1 px nets, sans-serif droit haute lisibilité, animations courtes GPU uniquement.",
-    limite: "À réserver aux interfaces métier ; sur une page vitrine pure, elle paraîtra trop froide si rien ne lui donne d'accroche.",
-    composants: [
-      { slug: 'data-table', nom: 'Tableau de données dense' },
-      { slug: 'filter-chips', nom: 'Filtres en pastilles et vues enregistrées' }
+    swatches: ['#FAF6EE', '#9F1239'],
+    references: [
+      'Stripe Press (édition technique soignée)',
+      'Monocle & The New Yorker',
+      "Catalogues d'exposition MoMA / Fondation Beyeler"
     ],
-    prompt: "Adopte une direction Utilitaire Clinique (High-Density SaaS) : neutres froids séparés par filets 1 px, sans-serif lisible en tabular-nums, transitions sèches <= 160 ms et zéro ombre décorative."
-  },
-  {
-    id: 'organic-craft',
-    num: 'DA-08',
-    nom: 'Organique / Artisanal & Papier',
-    termes: 'Warm Organic Tactile · Craft Paper · Concentric Botanical',
-    mode: 'light',
-    pourquoi: "Les neutres naturels (lin, argile, encre végétale) abaissent la dureté des écrans, et les rayons strictement concentriques (R_ext = R_int + padding) créent une douceur géométrique constante et rassurante.",
-    special: "Des courbes généreuses emboîtées au millimètre et une palette végétale chaude qui reste accessible sans jamais utiliser les verts fluo clichés.",
-    technique: "Rayons concentriques (12 / 18 / 26 px), serif chaleureux, grain papier très discret (<= 4 %).",
-    limite: "Toujours vérifier le contraste texte >= 4,5:1 sur fonds teintés et éviter les tons pastel illisibles.",
+    anatomie: "Le calme typographique d'un bel ouvrage imprimé sur papier ivoire d'archive (#FAF6EE) : fort contraste d'échelle entre un serif expressif pour la voix (Fraunces), un sans-serif neutre pour lire et du monospace tabulaire pour indexer ([01]). Des filets d'imprimerie de 1 px remplacent les boîtes fermées.",
+    pourquoi: "Retirer les boîtes inutiles et calibrer la colonne entre 58 et 68 caractères repose l'œil, donne du poids intellectuel aux textes et permet de faire dialoguer texte long, notes marginales et schémas sans friction.",
+    ouUtiliser: "Portfolios d'auteur, documentation vivante, essais, produits éditoriaux, présentations de projets exigeants.",
+    piegeCss: "Mettre une police serif sur fond beige avec des grilles de 3 cartes identiques et des pastilles colorées détruit immédiatement l'effet éditorial : on obtient un modèle générique déguisé. L'éditorial vit par ses filets, ses marges asymétriques et ses silences.",
+    technique: "Papier ivoire chaud, serif expressif en grands corps, sans-serif haute lisibilité, indexation monospace tabulaire, filets 1 px à la place des cartes, encre bordeaux retenue (#9F1239).",
     composants: [
-      { slug: 'progress-rings', nom: 'Anneaux de progression concentriques' },
-      { slug: 'waffle-chart', nom: 'Gaufre de proportions' }
+      { slug: 'reading-map', nom: 'Sommaire qui suit la lecture' },
+      { slug: 'annotated-story', nom: 'Graphique raconté pas à pas' },
+      { slug: 'scroll-reveal', nom: 'Révélation progressive au scroll' }
     ],
-    prompt: "Adopte une direction Organique & Papier (Warm Tactile Craft) : palette chaude naturelle lin et encre forêt, coins arrondis concentriques généreux (R_ext = R_int + padding) et rythme fluide sans verts néons clichés."
-  },
-  {
-    id: 'terminal-tech',
-    num: 'DA-09',
-    nom: 'Terminal / Monospace Technique',
-    termes: 'Technical Monospace · CLI Precision · Observability Console',
-    mode: 'dark',
-    pourquoi: "Aliner chaque caractère sur la même chasse fixe permet à l'œil de repérer immédiatement les décalages de colonnes, horodatages et codes d'erreur en lecture périphérique.",
-    special: "Une écriture technique rigoureuse structurée par crochets [01] et filets verts précis sur charbon mat, sans tomber dans la fausse fenêtre décorative.",
-    technique: "JetBrains Mono partout, angles nets 2 px, contrastes élevés >= 7:1, statuts triple-codés.",
-    limite: "Ne jamais dessiner de fausse barre macOS ou faux prompt terminal factice (règle S31 Interface Potemkine).",
-    composants: [
-      { slug: 'status-history', nom: 'Historique d\'état en barrettes' },
-      { slug: 'version-diff', nom: 'Comparateur de versions' }
-    ],
-    prompt: "Adopte une direction Technique Monospace (CLI Precision) : chasse fixe structurée par crochets [01] et horodatages réels, angles nets 2 px, contraste élevé sur charbon sans fausse fenêtre terminal décorative."
-  },
-  {
-    id: 'kinetic-typo',
-    num: 'DA-10',
-    nom: 'Cinétique / Typo-First',
-    termes: 'Kinetic Typography · Motion-Led Display · Fluid Screen Transitions',
-    mode: 'dark',
-    pourquoi: "Confier la hiérarchie et le rythme aux mots eux-mêmes donne une personnalité immédiate tout en gardant une architecture de page très simple, donc très rapide à comprendre.",
-    special: "Une typographie monumentale mise en mouvement au GPU (sans saut de largeur lors du changement de mot) et des transitions fluides entre vues.",
-    technique: "Conteneur à largeur stabilisée (sizer), GPU transform/opacity/clip-path, fluid screen transitions, arrêt total sous prefers-reduced-motion.",
-    limite: "Ne jamais animer le corps de texte à lire ; limiter le mouvement aux accroches et passages d'écran.",
-    composants: [
-      { slug: 'magnetic-button', nom: 'Bouton magnétique' },
-      { slug: 'tilt-card', nom: 'Carte inclinée en 3D' }
-    ],
-    prompt: "Adopte une direction Cinétique Typo-First (Motion-Led) : typographie d'affichage monumentale stable en largeur, fluid screen transitions (soft fade + slight slide, cubic-bezier(0.22, 1, 0.36, 1)) et repli immobile complet sous prefers-reduced-motion."
+    prompt: "Adopte une direction Éditoriale & Galerie (réf. Stripe Press / Monocle / catalogues MoMA) : fond papier ivoire chaud (#FAF6EE), fort contraste typographique entre serif d'exposition (Fraunces) et sans-serif neutre, filets fins 1 px à la place des cartes fermées, colonnes calibrées à 60–68 ch et numérotation muséale en monospace tabulaire."
   }
 ];

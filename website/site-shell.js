@@ -89,6 +89,8 @@
   const dock = document.querySelector('[data-site-dock]');
   if (dock) {
     const notch = dock.querySelector('.dock-notch') || dock;
+    const bgSvg = notch.querySelector('.dock-notch-bg');
+    const bgPath = notch.querySelector('.dock-notch-path');
     const items = [...notch.querySelectorAll('.dock-item')];
     const focusables = [...items, ...(themeBtn ? [themeBtn] : [])];
     const tiles = items.map((el) => el.querySelector('.dock-tile'));
@@ -263,8 +265,32 @@
       focusables[next].focus();
     });
 
-    const syncDock = () => snapTo(hoverItem || activeItem());
+    function updateNotchShape() {
+      if (!bgSvg || !bgPath) return;
+      const w = Math.round(notch.offsetWidth);
+      const h = Math.round(notch.offsetHeight);
+      if (!w || !h) return;
+      const rawS = window.innerWidth <= 520 ? 14 : 22;
+      const s = Math.min(rawS, Math.floor(h * 0.4));
+      const r = Math.min(window.innerWidth <= 520 ? 18 : 24, Math.floor(h - s));
+      const totalW = w + 2 * s;
+      bgSvg.style.width = `${totalW}px`;
+      bgSvg.style.height = `${h}px`;
+      bgSvg.style.left = `${-s}px`;
+      bgSvg.setAttribute('viewBox', `0 0 ${totalW} ${h}`);
+      const d = `M 0 ${h} A ${s} ${s} 0 0 0 ${s} ${h - s} L ${s} ${r} A ${r} ${r} 0 0 1 ${s + r} 0 L ${s + w - r} 0 A ${r} ${r} 0 0 1 ${s + w} ${r} L ${s + w} ${h - s} A ${s} ${s} 0 0 0 ${totalW} ${h} Z`;
+      bgPath.setAttribute('d', d);
+      notch.classList.add('has-svg');
+    }
+
+    const syncDock = () => {
+      updateNotchShape();
+      snapTo(hoverItem || activeItem());
+    };
     window.addEventListener('resize', syncDock);
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(updateNotchShape).observe(notch);
+    }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncDock);
     syncDock();
   }

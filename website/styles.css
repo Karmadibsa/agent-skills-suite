@@ -293,6 +293,7 @@ button, input, select { font-family: inherit; }
   bottom: 0;
   transform: translateX(-50%);
   pointer-events: auto;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -303,27 +304,29 @@ button, input, select { font-family: inherit; }
   filter: var(--dock-drop);
   touch-action: none;
 }
+.dock-notch.has-svg {
+  background: transparent;
+  filter: none;
+}
 .dock-goo-defs {
   position: absolute;
   width: 0;
   height: 0;
   pointer-events: none;
 }
-.dock-shoulder {
+.dock-notch-bg {
   position: absolute;
-  bottom: 0;
-  width: 22px;
-  height: 18px;
-  color: var(--dock-surface);
+  top: 0;
+  left: 0;
   pointer-events: none;
+  z-index: -1;
+  overflow: visible;
   display: block;
+  filter: var(--dock-drop);
 }
-.dock-shoulder-left {
-  right: calc(100% - 0.5px);
-  transform: scaleX(-1);
-}
-.dock-shoulder-right {
-  left: calc(100% - 0.5px);
+.dock-notch-path {
+  fill: var(--dock-surface);
+  transition: fill 260ms var(--ease);
 }
 .dock-liquid {
   position: absolute;
@@ -643,7 +646,6 @@ dialog.cmdk-dialog::backdrop { background: var(--backdrop); }
 @media (max-width: 520px) {
   .site-dock.island-nav { height: 54px; }
   .dock-notch { gap: 2px; padding: 5px 10px max(6px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
-  .dock-shoulder { width: 14px; height: 12px; }
   .dock-blob-home, .dock-blob { top: 5px; height: calc(100% - 11px); }
   .dock-item { width: 44px; height: 42px; border-radius: 13px; }
   .dock-tile svg { width: 18px; height: 18px; }

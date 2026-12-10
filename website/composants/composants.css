@@ -516,7 +516,119 @@
 .lot-actions { display: flex; gap: 8px; }
 .empty { padding: 32px 0; color: var(--text-2); border-top: 1px solid var(--line); }
 
-/* ---------- Studio des 10 Styles & Directions Artistiques (site live) ---------- */
+/* ---------- Sélecteur DA global en tête des 76 composants & Dossier approfondi ---------- */
+.da-global-bar {
+  margin: var(--s3) 0 var(--s2);
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.da-global-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.da-global-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--brass);
+}
+:root[data-theme="light"] .da-global-kicker { color: var(--accent); }
+.da-active-hint {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--text-3);
+}
+.da-global-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.da-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-2);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.da-chip:hover { border-color: var(--text-3); color: var(--text); }
+.da-chip[aria-pressed="true"] {
+  border-color: var(--brass);
+  background: var(--surface-2);
+  color: var(--text);
+}
+:root[data-theme="light"] .da-chip[aria-pressed="true"] { border-color: var(--accent); }
+.da-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(135deg, var(--sw-a, var(--bg-2)) 50%, var(--sw-b, var(--accent)) 50%);
+}
+.da-chip-copy {
+  display: grid;
+  gap: 1px;
+}
+.da-chip-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.da-chip-ref {
+  font-family: var(--mono);
+  font-size: 12px; /* slop-ok: référence produit courte dans sélecteur */
+  color: var(--text-3);
+  line-height: 1.2;
+}
+.da-dossier {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.da-dossier[hidden] { display: none; }
+.da-analysis-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px 20px;
+}
+.da-dossier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.da-refs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.da-ref-tag {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 13px; /* slop-ok: référence produit vérifiée */
+  color: var(--text-2);
+}
+
+/* ---------- Studio des 6 Styles & Directions Artistiques (site live) ---------- */
 .da-studio[hidden], .lib-index[hidden] { display: none; }
 .da-studio { padding: var(--s4) 0 var(--s6); display: grid; gap: 20px; }
 .da-studio-lead { margin: 0; max-width: 64ch; color: var(--text-2); }
@@ -529,7 +641,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 13px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -642,7 +754,7 @@
   .specimen-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .specimen-stage, .specimen-frame, .lib-jump a, .lib-search, .cust-swatch, .lib-tab, .da-pick-btn { transition: none; }
+  .specimen-stage, .specimen-frame, .lib-jump a, .lib-search, .cust-swatch, .lib-tab, .da-pick-btn, .da-chip { transition: none; }
   .specimen:hover .specimen-stage { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
