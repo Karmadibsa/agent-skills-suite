@@ -142,7 +142,7 @@
         }
         const center = it.offsetLeft + it.offsetWidth / 2;
         const d = Math.abs(pointerX - center);
-        tarS[i] = 1 + 0.24 * bell(d, 110);
+        tarS[i] = 1 + 0.34 * bell(d, 100);
       });
     }
 

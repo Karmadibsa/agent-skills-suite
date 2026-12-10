@@ -3,7 +3,7 @@
    transition d'élément partagé vers la modale et lot. */
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
-  const TOTAL = CATALOG.length || 75;
+  const TOTAL = CATALOG.length || 76;
   const DEFAULT_TITLE = `${TOTAL} composants vivants — Agent Skills Suite`;
   const LOT_KEY = 'ass-component-lot';
 

@@ -1,0 +1,165 @@
+/* Menu goutte (Liquid Design / Metaballs) — styles autonomes.
+   Deux calques synchronisés : .gm-blobs (filtré par #gm-goo : flou gaussien + recoupe alpha nette)
+   pour la fusion liquide par tension de surface, et de vrais boutons nets par-dessus.
+   À réserver à 1–2 points focaux maximum (menu d'action ou élément vedette). */
+:root {
+  --gm-orb: var(--ui-accent, light-dark(#C82323, #EAB86B));
+  --gm-orb-fg: var(--ui-accent-text, light-dark(#FFFFFF, #080D10));
+  --gm-sub: var(--ui-text, light-dark(#11161A, #F7F5F0));
+  --gm-sub-fg: var(--ui-bg, light-dark(#F5F3EE, #0E161B));
+  --gm-focus: var(--ui-accent, light-dark(#C82323, #EAB86B));
+
+  --gm-size: 58px;
+  --gm-sat-size: 46px;
+  --gm-spread: 74px;
+  --gm-dur: 420ms;
+}
+
+.gm-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 276px;
+  width: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gm-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.gm-stage {
+  position: relative;
+  width: var(--gm-size);
+  height: var(--gm-size);
+  transform: translate3d(var(--gm-ox, 0px), var(--gm-oy, 36px), 0);
+  transition: transform var(--ui-dur, 220ms) var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* Calque décoratif filtré : formes pleines qui fusionnent au voisinage */
+.gm-blobs {
+  position: absolute;
+  inset: -180px;
+  pointer-events: none;
+  filter: url(#gm-goo);
+}
+
+.gm-blob-main,
+.gm-blob-sat {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 999px;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.gm-blob-main {
+  width: var(--gm-size);
+  height: var(--gm-size);
+  background: var(--gm-orb);
+  transition: transform var(--gm-dur) cubic-bezier(0.22, 1, 0.36, 1); /* slop-ok: tension de surface gooey */
+}
+
+.gm-wrap[data-open="true"] .gm-blob-main {
+  transform: translate3d(-50%, -50%, 0) scale(0.92);
+}
+
+.gm-blob-sat {
+  width: var(--gm-sat-size);
+  height: var(--gm-sat-size);
+  background: var(--gm-orb);
+  transition:
+    transform var(--gm-dur) cubic-bezier(0.22, 1, 0.36, 1), /* slop-ok: décrochage élastique de goutte */
+    background-color var(--ui-dur, 200ms) var(--ui-ease-out, ease-out);
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+
+.gm-wrap[data-open="true"] .gm-blob-sat {
+  background: var(--gm-sub);
+  transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px)), 0);
+}
+
+/* Boutons réels synchronisés par-dessus : icônes 100 % nettes et accessibles */
+.gm-main,
+.gm-sat {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gm-main {
+  z-index: 3;
+  width: var(--gm-size);
+  height: var(--gm-size);
+  color: var(--gm-orb-fg);
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.gm-main svg {
+  width: 24px;
+  height: 24px;
+  transition: transform var(--ui-dur, 240ms) var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.gm-wrap[data-open="true"] .gm-main svg {
+  transform: rotate(45deg);
+}
+
+.gm-sat {
+  z-index: 2;
+  width: var(--gm-sat-size);
+  height: var(--gm-sat-size);
+  color: var(--gm-sub-fg);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0) scale(0.5);
+  transition:
+    transform var(--gm-dur) cubic-bezier(0.22, 1, 0.36, 1), /* slop-ok: synchro exacte avec le calque goutte */
+    opacity 160ms ease-out;
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+
+.gm-wrap[data-open="true"] .gm-sat {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px)), 0) scale(1);
+}
+
+.gm-sat svg {
+  width: 19px;
+  height: 19px;
+}
+
+.gm-main:focus-visible,
+.gm-sat:focus-visible {
+  outline: 2px solid var(--gm-focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-blobs {
+    filter: none;
+  }
+
+  .gm-stage,
+  .gm-blob-main,
+  .gm-blob-sat,
+  .gm-main svg,
+  .gm-sat {
+    transition: none;
+    transition-delay: 0ms;
+  }
+}

@@ -41,13 +41,15 @@
   --brand-ink: #FFFFFF;
   --focus: #EAB86B;
   --nav-glass: rgba(8, 13, 16, 0.84);
-  --dock-surface: #070C0F;
-  --dock-fg: #F7F5F0;
-  --dock-fg-dim: #B9C5CC;
-  --dock-blob: rgba(234, 184, 107, 0.17);
-  --dock-accent: #EAB86B;
-  --dock-drop: drop-shadow(0 -6px 22px rgba(0, 0, 0, 0.50));
-  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 12px 32px rgba(0, 0, 0, 0.56);
+  --dock-surface: #F5F3EE;
+  --dock-fg: #11161A;
+  --dock-fg-dim: #46525A;
+  --dock-blob: rgba(17, 22, 26, 0.11);
+  --dock-accent: #C82323;
+  --dock-tip-bg: #11161A;
+  --dock-tip-fg: #F7F5F0;
+  --dock-drop: drop-shadow(0 -6px 24px rgba(0, 0, 0, 0.55));
+  --shadow-dock: 0 10px 28px rgba(0, 0, 0, 0.45);
   --backdrop: rgba(4, 7, 9, 0.78);
   --beam: radial-gradient(ellipse 72% 48% at 50% -4%, rgba(234, 184, 107, 0.22), rgba(200, 35, 35, 0.08) 46%, transparent 74%);
   --grid: rgba(255, 255, 255, 0.06);
@@ -106,8 +108,10 @@
   --dock-fg-dim: #B9C5CC;
   --dock-blob: rgba(255, 255, 255, 0.14);
   --dock-accent: #EAB86B;
+  --dock-tip-bg: #11161A;
+  --dock-tip-fg: #F7F5F0;
   --dock-drop: drop-shadow(0 -4px 18px rgba(17, 22, 26, 0.18));
-  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 28px rgba(17, 22, 26, 0.24);
+  --shadow-dock: 0 10px 28px rgba(17, 22, 26, 0.24);
   --backdrop: rgba(8, 13, 16, 0.48);
   --beam: radial-gradient(ellipse 72% 48% at 50% -4%, rgba(200, 35, 35, 0.10), rgba(148, 86, 8, 0.06) 46%, transparent 74%);
   --grid: rgba(17, 22, 26, 0.055);
@@ -254,26 +258,43 @@ button, input, select { font-family: inherit; }
   transition: background-color 420ms var(--ease), color 420ms var(--ease), border-color 420ms var(--ease), box-shadow 420ms var(--ease); /* slop-ok: fondu de bascule clair-sombre */
 }
 
-/* ---------- Dock architectural en encoche soudée au bord bas + bulle satellite Thème ---------- */
+/* ---------- Transitions fluides entre écrans (smooth page transitions) ---------- */
+@view-transition { navigation: auto; }
+@keyframes vt-page-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes vt-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+:root:not([data-theme-anim="1"])::view-transition-old(root) {
+  animation: vt-page-out 180ms var(--ease) both;
+}
+:root:not([data-theme-anim="1"])::view-transition-new(root) {
+  animation: vt-page-in 240ms var(--ease) both;
+}
+
+/* ---------- Dock architectural centré au millimètre + mots au survol + bulle Thème à droite ---------- */
 .site-dock.island-nav {
   position: fixed;
-  left: 50%;
+  left: 0;
+  right: 0;
   bottom: 0;
-  transform: translateX(-50%);
+  height: 58px;
   z-index: 85;
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 20px;
-  max-width: 100vw;
   pointer-events: none;
 }
 .dock-notch {
-  position: relative;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 12px max(7px, env(safe-area-inset-bottom));
+  padding: 6px 12px max(8px, env(safe-area-inset-bottom));
   border-radius: 22px 22px 0 0;
   background: var(--dock-surface);
   color: var(--dock-fg);
@@ -300,26 +321,25 @@ button, input, select { font-family: inherit; }
   position: absolute;
   top: 6px;
   left: 0;
-  height: calc(100% - 13px);
+  height: calc(100% - 14px);
   width: 0;
   border-radius: 15px;
   background: var(--dock-blob);
   pointer-events: none;
   opacity: 0;
   z-index: 0;
-  transition: opacity 220ms var(--ease);
+  transition: opacity 200ms var(--ease);
 }
 
 .dock-item {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-width: 76px;
-  padding: 6px 11px 7px;
+  width: 50px;
+  height: 44px;
+  padding: 0;
   border: 0;
   border-radius: 15px;
   background: transparent;
@@ -328,23 +348,42 @@ button, input, select { font-family: inherit; }
   text-decoration: none;
   cursor: pointer;
   flex-shrink: 0;
-  transition: color 220ms var(--ease);
+  transition: color 200ms var(--ease);
 }
 .dock-item:hover { color: var(--dock-fg); }
 .dock-tile {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   color: currentColor;
   transform-origin: center bottom;
 }
-.dock-tile svg { width: 18px; height: 18px; }
+.dock-tile svg { width: 20px; height: 20px; }
+
+/* Libellé masqué au repos, visible et agrandi au survol ou focus clavier */
 .dock-lbl {
-  font-size: 12px; /* slop-ok: étiquette compacte de dock */
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--dock-tip-bg);
+  color: var(--dock-tip-fg);
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
   white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-dock);
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(0.84);
+  transition: opacity 180ms var(--ease), transform 220ms var(--ease);
+}
+.dock-item:hover .dock-lbl,
+.dock-item:focus-visible .dock-lbl {
+  opacity: 1;
+  transform: translate(-50%, -4px) scale(1.06);
 }
 
 .dock-item[aria-current="page"] { color: var(--dock-accent); }
@@ -352,7 +391,7 @@ button, input, select { font-family: inherit; }
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 1px;
+  bottom: 2px;
   width: 14px;
   height: 3px;
   margin-left: -7px;
@@ -360,15 +399,16 @@ button, input, select { font-family: inherit; }
   background: var(--dock-accent);
 }
 
-/* Bulle satellite détachée (bascule de thème : origine de la révélation circulaire) */
+/* Bulle satellite Thème ancrée tout en bas à droite sans désaxer l'encoche */
 .dock-satellite {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
   pointer-events: auto;
   display: grid;
   place-items: center;
-  flex: none;
   width: 46px;
   height: 46px;
-  margin-bottom: max(7px, env(safe-area-inset-bottom));
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -379,7 +419,7 @@ button, input, select { font-family: inherit; }
   transition: transform 200ms var(--ease);
 }
 .dock-satellite[hidden] { display: none; }
-.dock-satellite:hover { transform: translateY(-2px) scale(1.06); }
+.dock-satellite:hover { transform: translateY(-2px) scale(1.08); }
 .dock-satellite:active { transform: scale(0.95); }
 .dock-satellite svg { width: 20px; height: 20px; }
 
@@ -583,14 +623,13 @@ dialog.cmdk-dialog::backdrop { background: var(--backdrop); }
 }
 
 @media (max-width: 520px) {
-  .site-dock.island-nav { gap: 13px; }
-  .dock-notch { gap: 2px; padding: 5px 8px max(6px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
-  .dock-shoulder { width: 10px; height: 10px; }
+  .site-dock.island-nav { height: 54px; }
+  .dock-notch { gap: 2px; padding: 5px 10px max(6px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
+  .dock-shoulder { width: 12px; height: 12px; }
   .dock-blob { top: 5px; height: calc(100% - 11px); border-radius: 13px; }
-  .dock-item { min-width: 0; padding: 5px 8px 6px; border-radius: 13px; }
-  .dock-tile { width: 20px; height: 18px; }
-  .dock-tile svg { width: 16px; height: 16px; }
-  .dock-satellite { width: 42px; height: 42px; margin-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .dock-item { width: 44px; height: 42px; border-radius: 13px; }
+  .dock-tile svg { width: 18px; height: 18px; }
+  .dock-satellite { right: 10px; bottom: max(8px, env(safe-area-inset-bottom)); width: 44px; height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -598,4 +637,5 @@ dialog.cmdk-dialog::backdrop { background: var(--backdrop); }
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

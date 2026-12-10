@@ -186,6 +186,7 @@ Direction artistique d'une interface sans slop — modèle de lumière et élév
 | `ux-art-direction/references/07-monde-visuel-et-planches.md` | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copie ([MB-01], [ORI-01]), outil `scripts/tirage_direction.mjs` | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
 | `ux-art-direction/references/08-composition-matiere-et-critique-visuelle.md` | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 3 tests visuels éliminatoires sur captures | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
 | `ux-art-direction/references/09-sens-des-couleurs.md` | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de preuve honnêtes et protocole de test en 4 étapes | Question sur le sens ou l'effet d'une couleur, choix de teinte identitaire ou hésitation sur une palette |
+| `ux-art-direction/references/10-repertoire-styles-et-da.md` | Répertoire de 10 styles & DA nommés (Suisse/Aplats, Néo-Brutalisme, Éditorial, Liquid Design / Metaballs, Liquid Glass, Industriel, Clinique, Organique, Terminal, Cinétique) avec… | Nommer une DA précise dès le brief, comparer plusieurs esthétiques ou combiner un style avec parcimonie |
 
 ## ux-component-library
 

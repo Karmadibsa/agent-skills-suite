@@ -3,7 +3,7 @@ name: ux-motion-design
 description: Motion design pour le web, les interfaces et les présentations — choisir le niveau d'intensité (sobre, expressif, spectaculaire), poser un système de mouvement (courbes, durées, chorégraphie), réaliser des effets « start-up » sans dépendance (typographie animée, révélations par masque, tracés SVG, morphing, défilement piloté, transitions de vue, profondeur) et les garder accessibles et fluides. À activer pour une page vitrine, un lancement de produit, un pitch, une présentation « qui impressionne », une identité animée, ou pour auditer des animations qui font gadget ou « généré par IA ». Complète ux-art-direction, ux-component-library et presentation-html. À activer aussi pour toute demande sur une animation, le défilement (ralentir, lisser, scroll piloté) ou une transition, même formulée en une phrase.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
   standard: "agentskills.io"
   order: "2-ux-motion-design"
 ---
@@ -71,4 +71,5 @@ Ce skill complète le maître `ux-ui-design` : quand une page web est livrée, p
 - **Aucun clignotement** de plus de trois fois par seconde [N1 WCAG 2.3.1].
 - **Construction progressive obligatoire des graphiques** : tout graphique (courbe, barres, cascade, calendrier de chaleur, Sankey, jauge, treemap) se dessine à son apparition de gauche à droite ou depuis zéro en 450–850 ms sans boucle, et s'affiche directement complet sous `prefers-reduced-motion: reduce` [N4, N1 WCAG 2.3.3].
 - **Révélation circulaire ancrée au geste (`origin-anchored circular View Transition` / `radial clip-path reveal`)** : pour une transition globale satisfaisante (thème clair ↔ sombre, bascule de contexte), ancrer l'onde exactement sur le bouton cliqué (`clip-path: circle(0 at cx cy)` → `circle(R at cx cy)` sur `::view-transition-new(root)`), réagir à 0 ms sans `ease-in` mou puis décélérer longuement en **`cubic-bezier(0.22, 1, 0.36, 1)`** (jamais `transition: all`), sans aucun saut de mise en page ni boîte parasite.
+- **Transitions fluides entre écrans (`fluid screen transitions` / `smooth page transitions` / `seamless view transitions`)** : au changement de vue, d'onglet ou de route (`@view-transition { navigation: auto; }` ou *route transition*), enchaîner un **`soft fade + slight slide`** (`180–260 ms`, `cubic-bezier(0.22, 1, 0.36, 1)`, déplacement `6–10 px`) ou un *smooth morph* ciblé — jamais de coupure sèche ni linéaire, et désactivé sous `prefers-reduced-motion: reduce`.
 - **Rien d'emprunté** : pas de fichiers d'animation, de polices ni de visuels d'une autre marque ; on s'inspire d'un mouvement, on ne le copie pas.

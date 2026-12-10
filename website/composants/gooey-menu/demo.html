@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Démo — Menu goutte (Liquid Design / Metaballs)</title>
+<script>
+  const t = new URLSearchParams(location.search).get('theme');
+  document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark';
+  const a = new URLSearchParams(location.search).get('accent');
+  if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a);
+</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="gooey.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--ui-bg, light-dark(#F5F3EE, #0E161B));
+    color: var(--ui-text, light-dark(#11161A, #F7F5F0));
+    font: 15px/1.5 var(--ui-font-ui, system-ui, -apple-system, sans-serif);
+  }
+  .demo-shell {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    width: min(360px, 100%);
+    text-align: center;
+  }
+  .demo-note {
+    margin: 0;
+    color: var(--ui-muted, light-dark(#46525A, #B9C5CC));
+    font-size: 0.875rem;
+  }
+  .demo-status {
+    margin: 0;
+    font-family: var(--ui-font-mono, ui-monospace, monospace);
+    font-size: 0.875rem;
+  }
+</style>
+</head>
+<body>
+  <main class="demo-shell">
+    <div class="gm-wrap" data-gooey-menu data-dir="fan" data-fusion="medium" data-open="true" data-snippet>
+      <svg class="gm-defs" aria-hidden="true">
+        <defs>
+          <filter id="gm-goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo"/>
+          </filter>
+        </defs>
+      </svg>
+
+      <div class="gm-stage">
+        <div class="gm-blobs" aria-hidden="true">
+          <span class="gm-blob-sat"></span>
+          <span class="gm-blob-sat"></span>
+          <span class="gm-blob-sat"></span>
+          <span class="gm-blob-main"></span>
+        </div>
+
+        <button type="button" class="gm-sat" aria-label="Nouveau">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button type="button" class="gm-sat" aria-label="Partager">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/>
+            <path d="m8.3 10.9 7.4-4.2M8.3 13.1l7.4 4.2"/>
+          </svg>
+        </button>
+        <button type="button" class="gm-sat" aria-label="Favori">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 4 2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8Z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="gm-main" aria-label="Ouvrir le menu d'actions" aria-expanded="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <p class="demo-status" id="gm-status" role="status" aria-live="polite">Cliquez sur le bouton central pour fusionner ou séparer les gouttes.</p>
+    <p class="demo-note">Liquid Design (Metaballs) : à réserver à 1 ou 2 points focaux seulement.</p>
+  </main>
+
+  <script src="gooey.js"></script>
+  <script>
+    const st = document.getElementById('gm-status');
+    document.addEventListener('gooey:select', (e) => {
+      st.textContent = `Action choisie : ${e.detail.label}`;
+    });
+  </script>
+</body>
+</html>

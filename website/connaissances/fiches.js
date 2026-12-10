@@ -148,13 +148,13 @@ window.CONNAISSANCES_FICHES = [
     nature: 'principe',
     chapitre: 'II. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Garder ses repères quand une vue s\'ouvre (View Transitions & Révélation circulaire)',
-    resume: 'Relier la vignette de départ au panneau détaillé, ou déclencher une Révélation circulaire ancrée au geste (origin-anchored circular View Transition) avec décélération ease-out exponentielle.',
+    titre: 'Garder ses repères quand une vue s\'ouvre (View Transitions, Révélation circulaire & Transitions fluides)',
+    resume: 'Relier l\'élément cliqué au détail, ancrer une Révélation circulaire au geste, ou enchaîner des transitions fluides entre écrans (fluid screen transitions / soft fade + slight slide).',
     niveau: '[N4]',
     article: [
-      { h: 'Le principe', p: 'Un saut sec coupe le fil mental. Relier l\'élément cliqué au panneau ouvert conserve le repère spatial. Pour une bascule globale (thème clair ↔ sombre), la « Révélation circulaire ancrée au geste » (radial clip-path reveal : clip-path: circle(0 → R at cx cy)) part du bouton cliqué, réagit à 0 ms puis décélère en cubic-bezier(0.22, 1, 0.36, 1) : zéro latence perçue, contrairement à ease-in.' },
-      { h: 'Ce que ça change concrètement', p: 'L\'API native document.startViewTransition transforme l\'ouverture d\'une fiche ou la bascule complète du thème en un mouvement GPU unifié sans saut de mise en page ni clignotement.' },
-      { h: 'La limite à garder en tête', p: 'N\'animer qu\'un seul élément nommé ou une seule vue racine ::view-transition-new(root), nettoyer viewTransitionName après coup et couper net si prefers-reduced-motion est actif.' }
+      { h: 'Le principe', p: 'Une coupure sèche ou une animation linéaire brise le fil mental. Relier la vignette au panneau (View Transition) conserve le repère ; pour passer d\'un écran à l\'autre, utiliser des « transitions fluides entre écrans » (smooth page transitions / soft fade + slight slide en 180–260 ms avec cubic-bezier(0.22, 1, 0.36, 1)). Pour une bascule globale (thème clair ↔ sombre), la « Révélation circulaire ancrée au geste » (radial clip-path reveal) jaillit exactement du bouton cliqué sans ease-in.' },
+      { h: 'Ce que ça change concrètement', p: 'Pour guider votre IA, nommez exactement l\'effet voulu : « fluid screen transitions » / « smooth page transitions (soft fade + slight slide) », « smooth morph / smart animate », ou « origin-anchored circular View Transition ».' },
+      { h: 'La limite à garder en tête', p: 'Jamais plus de 300 ms pour un changement de vue, jamais de courbe linéaire ou ease-in molle, un seul élément morphé à la fois et arrêt complet sous prefers-reduced-motion.' }
     ],
     source: 'Spécification W3C CSS View Transitions Level 1.',
     sources: [
@@ -391,5 +391,110 @@ window.CONNAISSANCES_FICHES = [
     ],
     skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
     composant: { slug: 'what-if-slider', nom: 'Simulateur à curseur', contexte: 'Prévision budgétaire · Hypothèse d\'épargne', legende: 'Recalcul en direct avec scénario initial visible en repère.' }
+  }
+];
+
+/* Répertoire des 10 styles & directions artistiques nommés pour briefer une IA avec exactitude. */
+window.CONNAISSANCES_STYLES = [
+  {
+    id: 'swiss-flat',
+    num: 'DA-01',
+    nom: 'Style Suisse & Aplats géométriques',
+    termes: 'Swiss International Style · Flat Color-Blocking · Bauhaus Grid',
+    resume: 'Grille apparente au cordeau, grands aplats mats sans ombre ni dégradé, alignement typographique strict et une seule couleur signal.',
+    technique: 'display: grid, filets 1 px, border-radius 0–4 px, zéro box-shadow.',
+    limite: 'Éviter les cartes molles arrondies, ombres floues ou textes centrés en cascade.',
+    prompt: 'Adopte une direction Style Suisse (Swiss International / Flat Color-Blocking) : grands aplats mats sans ombre ni dégradé, grille stricte séparée par filets 1 px, titres alignés à gauche, 1 seule couleur primaire.'
+  },
+  {
+    id: 'neo-brutalism',
+    num: 'DA-02',
+    nom: 'Néo-Brutalisme maîtrisé',
+    termes: 'Neo-Brutalism · Hard-Edge Graphic · Offset Solid Shadow',
+    resume: 'Contours francs de 2 px, ombres portées nettes à flou zéro et typographie affirmée avec retour mécanique au clic.',
+    technique: 'border: 2px solid + box-shadow 4px 4px 0 0 (zéro blur) ; décalage au :active.',
+    limite: 'Limité à 2 couleurs franches max ; déconseillé sur les outils santé/banque critiques.',
+    prompt: 'Adopte une direction Néo-Brutaliste maîtrisée (Neo-Brutalism) : bordures nettes 2 px, ombres portées sans flou (offset 4px 4px 0), 2 accents francs maximum, enfoncement mécanique net au clic.'
+  },
+  {
+    id: 'editorial-galerie',
+    num: 'DA-03',
+    nom: 'Éditorial / Presse & Galerie',
+    termes: 'Editorial Print Magazine · Gallery Exhibition · Serif Display + Hairlines',
+    resume: 'Grands titres serif expressifs, colonnes aérées (55–75 ch), filets fins 1 px et cotes en monospace tabulaire.',
+    technique: 'Couple Fraunces/serif d\'exposition + sans-serif hyperlisible + jetons noir/ivoire.',
+    limite: 'Ne pas encombrer avec des badges pilules colorés ni des grilles de 3 cartes identiques.',
+    prompt: 'Adopte une direction Éditoriale & Galerie (Editorial Print Magazine) : grands titres serif expressifs, filets fins sans cartes fermées, largeur de lecture 62ch, indexation en monospace.'
+  },
+  {
+    id: 'liquid-design',
+    num: 'DA-04',
+    nom: 'Liquid Design — Metaballs / Gooey Effect',
+    termes: 'Liquid Design · Metaballs UI · SVG Gooey Effect · Surface-Tension Morph',
+    resume: 'Imite la tension de surface physique : deux gouttes proches s\'attirent, forment un pont liquide puis fusionnent ou se détachent net.',
+    technique: 'Calque de formes simples floutées (<feGaussianBlur>) puis recoupées net à l\'alpha (<feColorMatrix>), icônes nettes par-dessus.',
+    limite: 'À réserver strictement à 1 ou 2 endroits clés (le menu ou le grand mot), rien d\'autre.',
+    composant: 'gooey-menu',
+    prompt: 'Applique un accent Liquid Design (Metaballs / Gooey Effect) uniquement sur le menu principal ou le mot-titre : formes simples floutées puis recoupées net à l\'alpha (feGaussianBlur + feColorMatrix) avec icônes nettes superposées, coupé sous prefers-reduced-motion.'
+  },
+  {
+    id: 'liquid-glass',
+    num: 'DA-05',
+    nom: 'Liquid Glass — Verre optique',
+    termes: 'Optical Liquid Glass · Specular Glassmorphism · Layered Frosted HUD',
+    resume: 'Surfaces translucides à arête lumineuse supérieure (refraction/flou sur fond réel contrasté), distinct du Liquid Design.',
+    technique: 'backdrop-filter: blur(18px) saturate(1.35) + liseré inset supérieur 1 px + contraste >= 4,5:1.',
+    limite: 'Jamais deux couches de verre empilées ni flou gratuit sur fond uni (règle S6).',
+    prompt: 'Utilise un style Liquid Glass optique uniquement sur les barres flottantes : backdrop-filter blur(18px) saturate(1.35), fine arête spéculaire inset, aucune couche de verre empilée et contraste >= 4,5:1 garanti.'
+  },
+  {
+    id: 'industrial',
+    num: 'DA-06',
+    nom: 'Industriel / Instrument & Braun',
+    termes: 'Industrial Hardware · Dieter Rams Aesthetic · Tactile Instrument Panel',
+    resume: 'Précision mécanique, cadrans mats, repères gravés, unités écrites et chiffres alignés en tabular-nums.',
+    technique: 'Surfaces mates calibrées, 1 accent d\'alerte fonctionnel, états pressés/relâchés nets.',
+    limite: 'Chaque bouton ou diode doit correspondre à un état réel, jamais décoratif.',
+    prompt: 'Adopte une direction Industrielle / Instrument (Dieter Rams / Braun) : surfaces mates structurées, chiffres en font-variant-numeric: tabular-nums, unités explicites et un seul accent fonctionnel.'
+  },
+  {
+    id: 'clinical-utility',
+    num: 'DA-07',
+    nom: 'Clinique / Utilitaire dense',
+    termes: 'Precision Utility · High-Density SaaS · Linear / Vercel Minimal',
+    resume: 'Neutralité maximale, scan rapide par filets de 1 px, raccourcis clavier visibles et gestes rapides.',
+    technique: 'Transitions <= 160 ms, tableaux et filtres compacts, zéro ombre superflue.',
+    limite: 'Éviter la froideur absolue sur un site vitrine : c\'est une DA d\'outil quotidien.',
+    prompt: 'Adopte une direction Utilitaire Clinique (High-Density SaaS) : surfaces neutres séparées par filets 1 px, transitions sèches <= 160 ms, tabular-nums et raccourcis clavier visibles.'
+  },
+  {
+    id: 'organic-craft',
+    num: 'DA-08',
+    nom: 'Organique / Artisanal & Papier',
+    termes: 'Warm Organic Tactile · Craft Paper · Concentric Botanical',
+    resume: 'Teintes naturelles (lin, argile, sauge, encre chaude), arrondis généreux concentriques et rythme respirant.',
+    technique: 'Rayons concentriques (R_ext = R_int + padding), grain léger <= 4 % opacité.',
+    limite: 'Bannir les verts néons « écologie » clichés et garder un contraste net >= 4,5:1.',
+    prompt: 'Adopte une direction Organique & Papier (Warm Tactile Craft) : palette chaude naturelle papier/encre, coins arrondis concentriques généreux et rythme fluide sans précipitation.'
+  },
+  {
+    id: 'terminal-tech',
+    num: 'DA-09',
+    nom: 'Terminal / Monospace Technique',
+    termes: 'Technical Monospace · CLI Precision · Observability Console',
+    resume: 'Grille rigoureuse en chasse fixe, crochets repères [01], horodatages nets et zéro fausse « matrice verte ».',
+    technique: 'JetBrains Mono sur métriques et repères, statuts triple-codés couleur + texte + icône.',
+    limite: 'Ne jamais simuler une fausse fenêtre terminal décorative (règle S31 Potemkine).',
+    prompt: 'Adopte une direction Technique Monospace (CLI Precision) : chasse fixe structurée par crochets et horodatages réels, contraste net sans néon vert cliché ni fausse fenêtre décorative.'
+  },
+  {
+    id: 'kinetic-typo',
+    num: 'DA-10',
+    nom: 'Cinétique / Typo-First',
+    termes: 'Kinetic Typography · Motion-Led Display · Fluid Screen Transitions',
+    resume: 'La typographie et les transitions fluides entre écrans portent le spectacle sans surcharge d\'effets.',
+    technique: 'Masques GPU (transform, clip-path), rotations de mots sans saut de largeur, smooth page transitions.',
+    limite: 'Toujours offrir un mode immobile irréprochable sous prefers-reduced-motion: reduce.',
+    prompt: 'Adopte une direction Cinétique Typo-First (Motion-Led) : typographie d\'affichage monumentale stable en largeur, fluid screen transitions (soft fade + slight slide, cubic-bezier(0.22, 1, 0.36, 1)) et coupe totale sous prefers-reduced-motion.'
   }
 ];

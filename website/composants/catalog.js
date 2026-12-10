@@ -2150,5 +2150,77 @@ window.COMPONENT_CATALOG = [
         "default": "default"
       }
     ]
+  },
+  {
+    "slug": "gooey-menu",
+    "family": "Donner du caractère",
+    "status": "ready",
+    "name": "Menu goutte (Liquid Design / Metaballs)",
+    "terms": [
+      "gooey menu",
+      "metaballs menu",
+      "liquid design effect",
+      "svg gooey filter"
+    ],
+    "question": "Comment donner à une action phare une sensation liquide organique (tension de surface) sans dégrader la lisibilité ?",
+    "twist": "Deux calques synchronisés : des gouttes floutées puis recoupées net à l'alpha pour souder le pont liquide, et de vrais boutons nets au-dessus.",
+    "what": "Un bouton rond central libère 3 bulles satellites qui s'étirent et se détachent avec un effet goutte (metaballs / gooey effect) puis refusionnent en revenant au centre.",
+    "use": "Menu d'actions flottant ponctuel ou moment signature fort — à limiter strictement à 1 ou 2 points focaux par site (menu ou grand mot).",
+    "avoid": "Plusieurs menus gouttes sur le même écran, formulaires, tableaux de données, texte ou icônes floutés directement dans le filtre.",
+    "phone": "Bouton central 58 px, bulles satellites 46 px écartées sans sortir du cadre, fermeture au toucher extérieur.",
+    "reduced": "Le filtre gooey est désactivé et les bulles apparaissent sur place sans mouvement élastique.",
+    "keyboard": "Bouton avec aria-expanded, navigation par Tab entre les actions ouvertes, Échap referme et rend le focus.",
+    "note": "Comportement attendu : calque décoratif SVG filter: url(#gm-goo) séparé des icônes nettes, 3 directions d'ouverture (éventail, vertical, horizontal) et tension de surface réglable.",
+    "code": {
+      "css": "gooey.css",
+      "js": "gooey.js",
+      "note": "Réglez data-dir (fan|up|right), data-fusion (low|medium|high) et --gm-spread sur [data-gooey-menu]. Écoutez l'événement 'gooey:select'."
+    },
+    "controls": [
+      {
+        "id": "dir",
+        "label": "Direction d'ouverture",
+        "type": "segmented",
+        "target": "[data-gooey-menu]",
+        "attr": "data-dir",
+        "default": "fan",
+        "options": [
+          { "value": "fan", "label": "Éventail" },
+          { "value": "up", "label": "Vertical" },
+          { "value": "right", "label": "Horizontal" }
+        ]
+      },
+      {
+        "id": "fusion",
+        "label": "Tension de surface",
+        "type": "segmented",
+        "target": "[data-gooey-menu]",
+        "attr": "data-fusion",
+        "default": "medium",
+        "options": [
+          { "value": "low", "label": "Subtile" },
+          { "value": "medium", "label": "Équilibrée" },
+          { "value": "high", "label": "Visqueuse" }
+        ]
+      },
+      {
+        "id": "spread",
+        "label": "Écartement des gouttes",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--gm-spread",
+        "unit": "px",
+        "default": 74,
+        "min": 54,
+        "max": 88,
+        "step": 2
+      },
+      {
+        "id": "accent",
+        "label": "Couleur du bouton central",
+        "type": "accent",
+        "default": "default"
+      }
+    ]
   }
 ];
