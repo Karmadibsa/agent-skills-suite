@@ -1,4 +1,4 @@
-/* Treize principes vérifiés avec sources cliquables et fiches de détail. */
+/* Quatorze fiches (11 principes, 3 conseils) vérifiées avec sources cliquables. */
 window.CONNAISSANCES_FICHES = [
   {
     id: 'charge-cognitive-hick',
@@ -148,13 +148,13 @@ window.CONNAISSANCES_FICHES = [
     nature: 'principe',
     chapitre: 'II. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Garder ses repères quand une vue s\'ouvre (View Transitions)',
-    resume: 'Relier la vignette de départ au panneau détaillé évite à l\'utilisateur de perdre l\'endroit d\'où il vient.',
+    titre: 'Garder ses repères quand une vue s\'ouvre (View Transitions & Révélation circulaire)',
+    resume: 'Relier la vignette de départ au panneau détaillé, ou déclencher une Révélation circulaire ancrée au geste (origin-anchored circular View Transition) avec décélération ease-out exponentielle.',
     niveau: '[N4]',
     article: [
-      { h: 'Le principe', p: 'Un saut sec vers une autre vue coupe le fil mental et oblige à re-scanner toute la grille au retour. Relier uniquement l\'élément cliqué au panneau ouvert conserve le repère spatial.' },
-      { h: 'Ce que ça change concrètement', p: 'L\'API native document.startViewTransition transforme l\'ouverture sans casser la gestion du focus clavier.' },
-      { h: 'La limite à garder en tête', p: 'N\'animer qu\'un seul élément principal à la fois (jamais toute la page), nettoyer viewTransitionName après la transition et couper net si prefers-reduced-motion est actif.' }
+      { h: 'Le principe', p: 'Un saut sec coupe le fil mental. Relier l\'élément cliqué au panneau ouvert conserve le repère spatial. Pour une bascule globale (thème clair ↔ sombre), la « Révélation circulaire ancrée au geste » (radial clip-path reveal : clip-path: circle(0 → R at cx cy)) part du bouton cliqué, réagit à 0 ms puis décélère en cubic-bezier(0.22, 1, 0.36, 1) : zéro latence perçue, contrairement à ease-in.' },
+      { h: 'Ce que ça change concrètement', p: 'L\'API native document.startViewTransition transforme l\'ouverture d\'une fiche ou la bascule complète du thème en un mouvement GPU unifié sans saut de mise en page ni clignotement.' },
+      { h: 'La limite à garder en tête', p: 'N\'animer qu\'un seul élément nommé ou une seule vue racine ::view-transition-new(root), nettoyer viewTransitionName après coup et couper net si prefers-reduced-motion est actif.' }
     ],
     source: 'Spécification W3C CSS View Transitions Level 1.',
     sources: [
@@ -276,6 +276,40 @@ window.CONNAISSANCES_FICHES = [
     ],
     skill: { label: 'ux-dataviz-admin · fiche 11', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md' },
     composant: { slug: 'data-freshness', nom: 'Badge de fraîcheur des données', contexte: 'Synchronisation connecteur · État cache', legende: 'Horodatage net, simulation d\'ancienneté et relance immédiate.' }
+  },
+  {
+    id: 'interface-potemkine',
+    num: '11',
+    nature: 'principe',
+    chapitre: 'III. Données et sincérité — Principes',
+    domaine: 'Méthode',
+    titre: 'Bannir l\'Interface Potemkine (fausses maquettes HTML, règle S31)',
+    resume: 'Ne jamais bricoler un faux mini-écran décoratif en HTML : soit une vraie capture vérifiée, soit un vrai composant manipulable, soit rien.',
+    niveau: '[N3]',
+    article: [
+      { h: 'Le principe', p: 'En architecture logicielle et design produit, on appelle « Interface Potemkine » (fake-hero / fake-dashboard mockup) une façade HTML qui imite un écran d\'application — fausses fenêtres, boutons inertes, faux graphiques ou chiffres creux — sans vrai produit fonctionnel derrière.' },
+      { h: 'Ce que ça change concrètement', p: 'La règle S31 d\'Agent Skills Suite l\'interdit absolument : pour prouver un rendu, on montre soit une capture réelle d\'écran généré et vérifié dans un navigateur, soit un composant autonome réellement cliquable et testable avec son code exact.' },
+      { h: 'La limite à garder en tête', p: 'Utiliser des données factices (synthetic-data) dans un composant vivant reste parfaitement sain dès lors qu\'on affiche la mention « fictif » et que chaque contrôle fonctionne réellement au clavier, à la souris et au doigt.' }
+    ],
+    source: 'Agent Skills Suite · Registre central 00B & Règle S31 (15-signatures-slop-detectables.md).',
+    sources: [
+      {
+        label: '15-signatures-slop-detectables.md · Signature S31',
+        niveau: '[N3]',
+        url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/15-signatures-slop-detectables.md',
+        ceQuelleDit: 'Définit l\'Interface Potemkine (S31) — mini-dashboard HTML décoratif avec boutons factices ou valeurs « [nombre] » — comme un défaut éliminatoire de slop IA.',
+        application: 'Remplacement des faux écrans HTML par des captures 1440×900 vérifiées sur l\'accueil et par 75 vrais composants manipulables dans /composants/.'
+      },
+      {
+        label: '00B — Registre central · Règle SLOP-02',
+        niveau: '[N3]',
+        url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/00B-registre-central-regles.md',
+        ceQuelleDit: 'Impose l\'audit systématique S1–S33 avant toute livraison UI, sans dérogation silencieuse.',
+        application: 'Interdiction de montrer un faux code ou un aperçu simulé à la place d\'un vrai rendu vérifié.'
+      }
+    ],
+    skill: { label: 'ux-ui-design · fiche 15 (S31)', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/15-signatures-slop-detectables.md' },
+    composant: { slug: 'corner-cutout-card', nom: 'Carte à encoche d\'angle', contexte: 'Composant vivant #75 · Aucun décor factice', legende: 'Vrai composant manipulable et personnalisable avec son code autonome.' }
   },
   {
     id: 'objectif-bullet-chart',

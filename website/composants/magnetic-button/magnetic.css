@@ -11,7 +11,7 @@
   min-height: 52px;
   padding: 0 28px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--mag-radius, 999px);
   background: var(--mag-bg);
   color: var(--mag-text);
   font: 600 1rem/1 system-ui, sans-serif;

@@ -41,9 +41,13 @@
   --brand-ink: #FFFFFF;
   --focus: #EAB86B;
   --nav-glass: rgba(8, 13, 16, 0.84);
-  --dock-glass: rgba(16, 25, 32, 0.90);
-  --dock-blob: rgba(234, 184, 107, 0.16);
-  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 46px rgba(0, 0, 0, 0.62);
+  --dock-surface: #070C0F;
+  --dock-fg: #F7F5F0;
+  --dock-fg-dim: #B9C5CC;
+  --dock-blob: rgba(234, 184, 107, 0.17);
+  --dock-accent: #EAB86B;
+  --dock-drop: drop-shadow(0 -6px 22px rgba(0, 0, 0, 0.50));
+  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.10), 0 12px 32px rgba(0, 0, 0, 0.56);
   --backdrop: rgba(4, 7, 9, 0.78);
   --beam: radial-gradient(ellipse 72% 48% at 50% -4%, rgba(234, 184, 107, 0.22), rgba(200, 35, 35, 0.08) 46%, transparent 74%);
   --grid: rgba(255, 255, 255, 0.06);
@@ -97,9 +101,13 @@
   --code-val: #EAB86B;
   --focus: #C82323;
   --nav-glass: rgba(245, 243, 238, 0.88);
-  --dock-glass: rgba(255, 255, 255, 0.92);
-  --dock-blob: rgba(200, 35, 35, 0.11);
-  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 0 1px rgba(17, 22, 26, 0.14), 0 16px 40px rgba(17, 22, 26, 0.18);
+  --dock-surface: #11161A;
+  --dock-fg: #F7F5F0;
+  --dock-fg-dim: #B9C5CC;
+  --dock-blob: rgba(255, 255, 255, 0.14);
+  --dock-accent: #EAB86B;
+  --dock-drop: drop-shadow(0 -4px 18px rgba(17, 22, 26, 0.18));
+  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 28px rgba(17, 22, 26, 0.24);
   --backdrop: rgba(8, 13, 16, 0.48);
   --beam: radial-gradient(ellipse 72% 48% at 50% -4%, rgba(200, 35, 35, 0.10), rgba(148, 86, 8, 0.06) 46%, transparent 74%);
   --grid: rgba(17, 22, 26, 0.055);
@@ -246,31 +254,55 @@ button, input, select { font-family: inherit; }
   transition: background-color 420ms var(--ease), color 420ms var(--ease), border-color 420ms var(--ease), box-shadow 420ms var(--ease); /* slop-ok: fondu de bascule clair-sombre */
 }
 
-/* ---------- Dock organique pur (une seule capsule, pastille liquide glissante, zéro card dans card) ---------- */
+/* ---------- Dock architectural en encoche soudée au bord bas + bulle satellite Thème ---------- */
 .site-dock.island-nav {
   position: fixed;
   left: 50%;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  bottom: 0;
   transform: translateX(-50%);
   z-index: 85;
   display: inline-flex;
+  align-items: flex-end;
+  gap: 20px;
+  max-width: 100vw;
+  pointer-events: none;
+}
+.dock-notch {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
   align-items: center;
-  gap: 2px;
-  max-width: calc(100vw - 16px);
-  padding: 6px;
-  border-radius: 28px;
-  background: var(--dock-glass);
-  backdrop-filter: blur(18px) saturate(1.35);
-  -webkit-backdrop-filter: blur(18px) saturate(1.35);
-  box-shadow: var(--shadow-dock);
+  gap: 4px;
+  padding: 6px 12px max(7px, env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: var(--dock-surface);
+  color: var(--dock-fg);
+  filter: var(--dock-drop);
+  touch-action: none;
+}
+.dock-shoulder {
+  position: absolute;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--dock-surface);
+  pointer-events: none;
+  display: block;
+}
+.dock-shoulder-left {
+  right: calc(100% - 0.5px);
+  transform: scaleX(-1);
+}
+.dock-shoulder-right {
+  left: calc(100% - 0.5px);
 }
 .dock-blob {
   position: absolute;
   top: 6px;
   left: 0;
-  height: calc(100% - 12px);
+  height: calc(100% - 13px);
   width: 0;
-  border-radius: 22px; /* concentrique : 22px + 6px padding = 28px */
+  border-radius: 15px;
   background: var(--dock-blob);
   pointer-events: none;
   opacity: 0;
@@ -286,29 +318,28 @@ button, input, select { font-family: inherit; }
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-width: 74px;
-  padding: 7px 10px 8px;
+  min-width: 76px;
+  padding: 6px 11px 7px;
   border: 0;
-  border-radius: 22px;
+  border-radius: 15px;
   background: transparent;
-  color: var(--text-2);
+  color: var(--dock-fg-dim);
   font-family: var(--font);
   text-decoration: none;
   cursor: pointer;
   flex-shrink: 0;
   transition: color 220ms var(--ease);
 }
-.dock-item:hover { color: var(--text); }
+.dock-item:hover { color: var(--dock-fg); }
 .dock-tile {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 22px;
+  width: 22px;
+  height: 20px;
   color: currentColor;
-  transition: transform 280ms var(--ease);
+  transform-origin: center bottom;
 }
-.dock-item:hover .dock-tile { transform: translateY(-2px) scale(1.08); }
-.dock-tile svg { width: 19px; height: 19px; }
+.dock-tile svg { width: 18px; height: 18px; }
 .dock-lbl {
   font-size: 12px; /* slop-ok: étiquette compacte de dock */
   font-weight: 700;
@@ -316,37 +347,45 @@ button, input, select { font-family: inherit; }
   white-space: nowrap;
 }
 
-.dock-item[aria-current="page"] { color: var(--brass); }
+.dock-item[aria-current="page"] { color: var(--dock-accent); }
 .dock-item[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 2px;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  border-radius: 50%;
-  background: var(--brass);
+  bottom: 1px;
+  width: 14px;
+  height: 3px;
+  margin-left: -7px;
+  border-radius: 999px;
+  background: var(--dock-accent);
 }
-:root[data-theme="light"] .dock-item[aria-current="page"] { color: var(--accent); }
-:root[data-theme="light"] .dock-item[aria-current="page"]::after { background: var(--accent); }
 
-.dock-sep {
-  position: relative;
-  z-index: 1;
-  align-self: center;
-  width: 1px;
-  height: 28px;
-  margin: 0 3px;
-  background: var(--line);
-  flex-shrink: 0;
+/* Bulle satellite détachée (bascule de thème : origine de la révélation circulaire) */
+.dock-satellite {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  margin-bottom: max(7px, env(safe-area-inset-bottom));
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dock-surface);
+  color: var(--dock-accent);
+  box-shadow: var(--shadow-dock);
+  cursor: pointer;
+  transition: transform 200ms var(--ease);
 }
+.dock-satellite[hidden] { display: none; }
+.dock-satellite:hover { transform: translateY(-2px) scale(1.06); }
+.dock-satellite:active { transform: scale(0.95); }
+.dock-satellite svg { width: 20px; height: 20px; }
 
 .theme-dock .ic-sun,
 .theme-dock[data-mode="light"] .ic-moon { display: none; }
 .theme-dock[data-mode="light"] .ic-sun { display: block; }
-.theme-dock .dock-tile { color: var(--brass); }
-:root[data-theme="light"] .theme-dock .dock-tile { color: var(--accent); }
 
 .cmd {
   display: flex;
@@ -543,13 +582,15 @@ dialog.cmdk-dialog::backdrop { background: var(--backdrop); }
   .topbar-actions .fbk-entry .btn { width: 36px; height: 36px; min-height: 36px; }
 }
 
-@media (max-width: 440px) {
-  .site-dock.island-nav { gap: 1px; padding: 5px; border-radius: 22px; max-width: calc(100vw - 12px); }
-  .dock-blob { top: 5px; height: calc(100% - 10px); border-radius: 17px; }
-  .dock-item { min-width: 0; padding: 5px 7px 6px; border-radius: 17px; }
+@media (max-width: 520px) {
+  .site-dock.island-nav { gap: 13px; }
+  .dock-notch { gap: 2px; padding: 5px 8px max(6px, env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; }
+  .dock-shoulder { width: 10px; height: 10px; }
+  .dock-blob { top: 5px; height: calc(100% - 11px); border-radius: 13px; }
+  .dock-item { min-width: 0; padding: 5px 8px 6px; border-radius: 13px; }
   .dock-tile { width: 20px; height: 18px; }
   .dock-tile svg { width: 16px; height: 16px; }
-  .dock-sep { height: 22px; margin: 0 1px; }
+  .dock-satellite { width: 42px; height: 42px; margin-bottom: max(6px, env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

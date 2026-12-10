@@ -3,7 +3,7 @@
    transition d'élément partagé vers la modale et lot. */
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
-  const TOTAL = CATALOG.length || 74;
+  const TOTAL = CATALOG.length || 75;
   const DEFAULT_TITLE = `${TOTAL} composants vivants — Agent Skills Suite`;
   const LOT_KEY = 'ass-component-lot';
 
@@ -73,7 +73,7 @@
     return svg;
   }
 
-  /* ---------- Personnalisation en direct + injection dans le prompt IA ---------- */
+  /* ---------- Personnalisation contextuelle + injection dans le prompt IA ---------- */
   const ACCENT_PRESETS = [
     { id: 'default', label: 'Thème du site', hex: null, ink: null },
     { id: 'signal', label: 'Signal', hex: '#C82323', ink: '#FFFFFF' },
@@ -82,18 +82,6 @@
     { id: 'emeraude', label: 'Émeraude', hex: '#0F766E', ink: '#FFFFFF' },
     { id: 'corail', label: 'Corail', hex: '#D9480F', ink: '#FFFFFF' },
     { id: 'prune', label: 'Prune', hex: '#7E22CE', ink: '#FFFFFF' },
-  ];
-  const RADIUS_PRESETS = [
-    { id: 'default', label: 'Par défaut' },
-    { id: 'sharp', label: 'Net', s: '2px', m: '4px', l: '8px', desc: 'rayons nets (2 / 4 / 8 px)' },
-    { id: 'balanced', label: 'Équilibré', s: '6px', m: '12px', l: '18px', desc: 'rayons équilibrés (6 / 12 / 18 px)' },
-    { id: 'soft', label: 'Organique', s: '10px', m: '18px', l: '26px', desc: 'rayons organiques (10 / 18 / 26 px)' },
-  ];
-  const MOTION_PRESETS = [
-    { id: 'default', label: 'Par défaut' },
-    { id: 'snappy', label: 'Vif', fast: '80ms', dur: '140ms', slow: '210ms', desc: 'rythme vif (80–210 ms)' },
-    { id: 'ample', label: 'Ample', fast: '160ms', dur: '260ms', slow: '380ms', desc: 'rythme ample (160–380 ms)' },
-    { id: 'still', label: 'Immobile', fast: '0ms', dur: '0ms', slow: '0ms', desc: 'immobile (0 ms)' },
   ];
 
   const customStates = new Map();
@@ -113,7 +101,7 @@
   function defaultCustomState(c) {
     const params = {};
     for (const ctrl of c.controls || []) params[ctrl.id] = String(ctrl.default);
-    return { accent: 'default', customHex: '#1D4ED8', radius: 'default', motion: 'default', params };
+    return { customHex: '#1D4ED8', params };
   }
 
   function getCustomState(c) {
@@ -121,25 +109,27 @@
     return customStates.get(c.slug);
   }
 
-  function resolveAccent(state) {
-    if (state.accent === 'default') return null;
-    if (state.accent === 'custom') return { label: `Perso ${state.customHex.toUpperCase()}`, hex: state.customHex.toUpperCase(), ink: contrastInk(state.customHex) };
-    return ACCENT_PRESETS.find((p) => p.id === state.accent) || null;
+  function resolveAccent(val, customHex) {
+    if (!val || val === 'default') return null;
+    if (val === 'custom') return { label: `Perso ${customHex.toUpperCase()}`, hex: customHex.toUpperCase(), ink: contrastInk(customHex) };
+    return ACCENT_PRESETS.find((p) => p.id === val) || null;
   }
 
   function customPromptLines(c) {
+    if (!Array.isArray(c.controls) || !c.controls.length) return [];
     const st = getCustomState(c);
     const lines = [];
-    const acc = resolveAccent(st);
-    if (acc) lines.push(`- Couleur accent : ${acc.label} (--ui-accent: ${acc.hex}; --ui-accent-text: ${acc.ink}).`);
-    const rad = RADIUS_PRESETS.find((r) => r.id === st.radius);
-    if (rad && rad.id !== 'default') lines.push(`- Arrondis : ${rad.desc} (--ui-radius-s: ${rad.s}; --ui-radius-m: ${rad.m}; --ui-radius-l: ${rad.l}).`);
-    const mot = MOTION_PRESETS.find((m) => m.id === st.motion);
-    if (mot && mot.id !== 'default') lines.push(`- Mouvement : ${mot.desc} (--ui-dur-fast: ${mot.fast}; --ui-dur: ${mot.dur}; --ui-dur-slow: ${mot.slow}).`);
 
-    for (const ctrl of c.controls || []) {
+    for (const ctrl of c.controls) {
       const val = String(st.params[ctrl.id] ?? ctrl.default);
       if (val === String(ctrl.default)) continue;
+
+      if (ctrl.type === 'accent') {
+        const acc = resolveAccent(val, st.customHex);
+        if (acc) lines.push(`- ${ctrl.label} : ${acc.label} (--ui-accent: ${acc.hex}; --ui-accent-text: ${acc.ink}).`);
+        continue;
+      }
+
       let readable = `${val}${ctrl.unit || ''}`;
       if (ctrl.type === 'segmented' && ctrl.options) {
         readable = ctrl.options.find((o) => String(o.value) === val)?.label || readable;
@@ -153,47 +143,29 @@
   }
 
   function applyCustomizations(frame, c) {
+    if (!Array.isArray(c.controls) || !c.controls.length) return;
     try {
       const doc = frame.contentDocument;
       if (!doc || !doc.documentElement) return;
       const root = doc.documentElement;
       const st = getCustomState(c);
 
-      const acc = resolveAccent(st);
-      if (acc) {
-        root.style.setProperty('--ui-accent', acc.hex);
-        root.style.setProperty('--ui-accent-text', acc.ink);
-        root.style.setProperty('--ui-chart-1', acc.hex);
-      } else {
-        root.style.removeProperty('--ui-accent');
-        root.style.removeProperty('--ui-accent-text');
-        root.style.removeProperty('--ui-chart-1');
-      }
-
-      const rad = RADIUS_PRESETS.find((r) => r.id === st.radius);
-      if (rad && rad.id !== 'default') {
-        root.style.setProperty('--ui-radius-s', rad.s);
-        root.style.setProperty('--ui-radius-m', rad.m);
-        root.style.setProperty('--ui-radius-l', rad.l);
-      } else {
-        root.style.removeProperty('--ui-radius-s');
-        root.style.removeProperty('--ui-radius-m');
-        root.style.removeProperty('--ui-radius-l');
-      }
-
-      const mot = MOTION_PRESETS.find((m) => m.id === st.motion);
-      if (mot && mot.id !== 'default') {
-        root.style.setProperty('--ui-dur-fast', mot.fast);
-        root.style.setProperty('--ui-dur', mot.dur);
-        root.style.setProperty('--ui-dur-slow', mot.slow);
-      } else {
-        root.style.removeProperty('--ui-dur-fast');
-        root.style.removeProperty('--ui-dur');
-        root.style.removeProperty('--ui-dur-slow');
-      }
-
-      for (const ctrl of c.controls || []) {
+      for (const ctrl of c.controls) {
         const val = String(st.params[ctrl.id] ?? ctrl.default);
+        if (ctrl.type === 'accent') {
+          const acc = resolveAccent(val, st.customHex);
+          if (acc) {
+            root.style.setProperty('--ui-accent', acc.hex);
+            root.style.setProperty('--ui-accent-text', acc.ink);
+            root.style.setProperty('--ui-chart-1', acc.hex);
+          } else {
+            root.style.removeProperty('--ui-accent');
+            root.style.removeProperty('--ui-accent-text');
+            root.style.removeProperty('--ui-chart-1');
+          }
+          continue;
+        }
+
         const targets = (!ctrl.target || ctrl.target === ':root') ? [root] : [...doc.querySelectorAll(ctrl.target)];
         for (const t of targets) {
           if (ctrl.cssVar) {
@@ -397,13 +369,12 @@
         previewPre.textContent = ['Personnalisation choisie (à appliquer dès l’intégration) :', ...lines].join('\n');
         previewSummary.textContent = `Consignes ajoutées au prompt IA (${count})`;
       } else {
-        const levers = [
-          '- Couleur accent (--ui-accent) & contraste du texte (--ui-accent-text)',
-          '- Rayons des coins (--ui-radius-s / -m / -l)',
-          '- Rythme du mouvement (--ui-dur-fast / --ui-dur / --ui-dur-slow)',
-          ...(c.controls || []).map((ctrl) => `- ${ctrl.label} (${ctrl.cssVar || ctrl.attr})`),
-        ];
-        previewPre.textContent = `Aucun réglage modifié pour l'instant.\nLeviers disponibles sur ce composant :\n${levers.join('\n')}`;
+        const levers = (c.controls || []).map((ctrl) =>
+          ctrl.type === 'accent'
+            ? `- ${ctrl.label} (--ui-accent / --ui-accent-text)`
+            : `- ${ctrl.label} (${ctrl.cssVar || ctrl.attr})`
+        );
+        previewPre.textContent = `Aucun réglage modifié pour l'instant.\nLeviers propres à ce composant :\n${levers.join('\n')}`;
         previewSummary.textContent = "Leviers personnalisables pour l'IA";
       }
       onUpdatePrompt(count);
@@ -418,82 +389,45 @@
       const st = getCustomState(c);
       controlsWrap.replaceChildren();
 
-      /* 1. Accent universel + couleur libre */
-      const swatchRow = el('div', { class: 'cust-swatches', role: 'group', 'aria-label': 'Couleur accent' });
-      for (const p of ACCENT_PRESETS) {
-        const dot = el('span', { class: 'cust-swatch-dot', 'aria-hidden': 'true' });
-        if (p.hex) dot.style.setProperty('--swatch', p.hex);
-        else dot.dataset.default = 'true';
-        const btn = el('button', {
-          type: 'button',
-          class: 'cust-swatch',
-          'aria-pressed': String(st.accent === p.id),
-          'aria-label': `Accent ${p.label}`,
-          onclick: () => {
-            st.accent = p.id;
-            swatchRow.querySelectorAll('.cust-swatch').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-            btn.setAttribute('aria-pressed', 'true');
-            commit();
-          },
-        }, dot, el('span', { text: p.label }));
-        swatchRow.append(btn);
-      }
-      const colorInput = el('input', {
-        type: 'color',
-        class: 'cust-color-input',
-        value: st.customHex,
-        'aria-label': 'Choisir une couleur accent sur mesure',
-        oninput: () => {
-          st.customHex = colorInput.value;
-          st.accent = 'custom';
-          swatchRow.querySelectorAll('.cust-swatch').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-          commit();
-        },
-      });
-      const colorLabel = el('label', { class: 'cust-color-wrap' }, colorInput, el('span', { text: 'Sur mesure' }));
-      swatchRow.append(colorLabel);
-      controlsWrap.append(el('div', { class: 'cust-field cust-field-wide' }, el('span', { class: 'cust-label', text: 'Couleur accent' }), swatchRow));
-
-      /* 2. Rayons universels */
-      const radSeg = el('div', { class: 'seg cust-seg', role: 'group', 'aria-label': 'Rayons des coins' });
-      for (const r of RADIUS_PRESETS) {
-        const b = el('button', {
-          type: 'button',
-          'aria-pressed': String(st.radius === r.id),
-          text: r.label,
-          onclick: () => {
-            st.radius = r.id;
-            radSeg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-            commit();
-          },
-        });
-        radSeg.append(b);
-      }
-      controlsWrap.append(el('div', { class: 'cust-field' }, el('span', { class: 'cust-label', text: 'Rayons des coins' }), radSeg));
-
-      /* 3. Rythme de mouvement universel */
-      const motSeg = el('div', { class: 'seg cust-seg', role: 'group', 'aria-label': "Vitesse d'animation" });
-      for (const m of MOTION_PRESETS) {
-        const b = el('button', {
-          type: 'button',
-          'aria-pressed': String(st.motion === m.id),
-          text: m.label,
-          onclick: () => {
-            st.motion = m.id;
-            motSeg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-            commit();
-          },
-        });
-        motSeg.append(b);
-      }
-      controlsWrap.append(el('div', { class: 'cust-field' }, el('span', { class: 'cust-label', text: "Vitesse d'animation" }), motSeg));
-
-      /* 4. Paramètres spécifiques déclarés dans catalog.js */
       for (const ctrl of c.controls || []) {
         const cur = String(st.params[ctrl.id] ?? ctrl.default);
         const cid = `cust-${c.slug}-${ctrl.id}`;
 
-        if (ctrl.type === 'segmented' && ctrl.options) {
+        if (ctrl.type === 'accent') {
+          const swatchRow = el('div', { class: 'cust-swatches', role: 'group', 'aria-labelledby': cid });
+          for (const p of ACCENT_PRESETS) {
+            const dot = el('span', { class: 'cust-swatch-dot', 'aria-hidden': 'true' });
+            if (p.hex) dot.style.setProperty('--swatch', p.hex);
+            else dot.dataset.default = 'true';
+            const btn = el('button', {
+              type: 'button',
+              class: 'cust-swatch',
+              'aria-pressed': String(cur === p.id),
+              'aria-label': `${ctrl.label} : ${p.label}`,
+              onclick: () => {
+                st.params[ctrl.id] = p.id;
+                swatchRow.querySelectorAll('.cust-swatch').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+                btn.setAttribute('aria-pressed', 'true');
+                commit();
+              },
+            }, dot, el('span', { text: p.label }));
+            swatchRow.append(btn);
+          }
+          const colorInput = el('input', {
+            type: 'color',
+            class: 'cust-color-input',
+            value: st.customHex,
+            'aria-label': `${ctrl.label} sur mesure`,
+            oninput: () => {
+              st.customHex = colorInput.value;
+              st.params[ctrl.id] = 'custom';
+              swatchRow.querySelectorAll('.cust-swatch').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+              commit();
+            },
+          });
+          swatchRow.append(el('label', { class: 'cust-color-wrap' }, colorInput, el('span', { text: 'Sur mesure' })));
+          controlsWrap.append(el('div', { class: 'cust-field cust-field-wide' }, el('span', { class: 'cust-label', id: cid, text: ctrl.label }), swatchRow));
+        } else if (ctrl.type === 'segmented' && ctrl.options) {
           const seg = el('div', { class: 'seg cust-seg', role: 'group', 'aria-labelledby': cid });
           for (const opt of ctrl.options) {
             const b = el('button', {
@@ -818,7 +752,10 @@
 
     if (ready) {
       const { stageEl, frame } = stage(c);
-      body.append(stageEl, customizerPanel(c, frame, updatePromptLabel));
+      body.append(stageEl);
+      if (Array.isArray(c.controls) && c.controls.length > 0) {
+        body.append(customizerPanel(c, frame, updatePromptLabel));
+      }
     }
 
     body.append(el('div', { class: 'devices' },

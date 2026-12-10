@@ -1,0 +1,215 @@
+/* Carte à encoche d'angle (corner cutout card) — styles autonomes.
+   Une encoche concave épouse concentriquement le bouton d'action placé dans le coin
+   (validation ou fermeture ×) grâce à deux raccordements en S tangents au bord. */
+:root {
+  --cc-surface: var(--ui-surface, light-dark(#FFFFFF, #152129));
+  --cc-accent: var(--ui-accent, light-dark(#2563EB, #60A5FA));
+  --cc-accent-fg: var(--ui-accent-text, light-dark(#FFFFFF, #080D10));
+  --cc-surface-selected: color-mix(in srgb, var(--cc-accent) 11%, var(--cc-surface));
+  --cc-border: var(--ui-line, light-dark(rgba(17, 22, 26, 0.22), rgba(255, 255, 255, 0.20)));
+  --cc-hover: var(--ui-line, light-dark(rgba(17, 22, 26, 0.08), rgba(255, 255, 255, 0.12)));
+  --cc-text: var(--ui-text, light-dark(#11161A, #F7F5F0));
+  --cc-muted: var(--ui-muted, light-dark(#46525A, #B9C5CC));
+  --cc-transparent: transparent;
+
+  --cc-btn-size: 40px;
+  --cc-inset: 4px;
+  --cc-gap: 7px;
+  --cc-shoulder: 14px;
+  --cc-radius: 22px;
+}
+
+.cc-card {
+  position: relative;
+  width: min(380px, 100%);
+  min-height: 176px;
+  box-sizing: border-box;
+  color: var(--cc-text);
+  font-family: var(--ui-font-ui, system-ui, -apple-system, sans-serif);
+  transition:
+    opacity var(--ui-dur, 200ms) var(--ui-ease-out, ease-out),
+    transform var(--ui-dur, 200ms) var(--ui-ease-out, ease-out);
+}
+
+.cc-card[data-action="check"] {
+  cursor: pointer;
+}
+
+.cc-card[data-dismissed="true"] {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.cc-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cc-card[data-corner="top-right"] .cc-shape {
+  transform: scaleX(-1);
+}
+
+.cc-path {
+  fill: var(--cc-surface);
+  stroke: var(--cc-border);
+  stroke-width: 1.5;
+  transition:
+    fill var(--ui-dur, 200ms) var(--ui-ease-out, ease-out),
+    stroke var(--ui-dur, 200ms) var(--ui-ease-out, ease-out);
+}
+
+.cc-card[data-selected="true"] .cc-path {
+  fill: var(--cc-surface-selected);
+  stroke: var(--cc-accent);
+}
+
+.cc-card[data-outline="false"] .cc-path {
+  stroke: var(--cc-transparent);
+}
+
+.cc-action {
+  position: absolute;
+  top: var(--cc-inset);
+  left: var(--cc-inset);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--cc-btn-size);
+  height: var(--cc-btn-size);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cc-surface);
+  color: var(--cc-muted);
+  box-shadow: var(--ui-shadow-1, 0 4px 14px rgba(0, 0, 0, 0.14));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out),
+    background-color var(--ui-dur, 200ms) var(--ui-ease-out, ease-out),
+    color var(--ui-dur, 200ms) var(--ui-ease-out, ease-out);
+}
+
+.cc-card[data-corner="top-right"] .cc-action {
+  left: auto;
+  right: var(--cc-inset);
+}
+
+.cc-action:hover {
+  transform: scale(1.06);
+  color: var(--cc-text);
+  background: var(--cc-hover);
+}
+
+.cc-action:active {
+  transform: scale(0.95);
+}
+
+.cc-card[data-action="check"][data-selected="true"] .cc-action {
+  background: var(--cc-accent);
+  color: var(--cc-accent-fg);
+}
+
+.cc-card[data-action="close"] .cc-action:hover {
+  background: var(--cc-accent);
+  color: var(--cc-accent-fg);
+}
+
+.cc-action:focus-visible {
+  outline: 2px solid var(--cc-accent);
+  outline-offset: 2px;
+}
+
+.cc-action svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cc-ic-close {
+  display: none;
+}
+
+.cc-card[data-action="close"] .cc-ic-check {
+  display: none;
+}
+
+.cc-card[data-action="close"] .cc-ic-close {
+  display: block;
+}
+
+.cc-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: space-between;
+  gap: 24px;
+  min-height: 176px;
+  padding: 20px 22px 22px;
+  box-sizing: border-box;
+}
+
+.cc-top {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 28px;
+  padding-left: calc(var(--cc-btn-size) + var(--cc-gap) + 12px);
+}
+
+.cc-card[data-corner="top-right"] .cc-top {
+  justify-content: flex-start;
+  padding-left: 0;
+  padding-right: calc(var(--cc-btn-size) + var(--cc-gap) + 12px);
+}
+
+.cc-price {
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.cc-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.cc-title {
+  margin: 0;
+  font-family: var(--ui-font-display, Georgia, serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cc-desc {
+  margin: 0;
+  color: var(--cc-muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 560px) {
+  :root {
+    --cc-btn-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-card,
+  .cc-path,
+  .cc-action {
+    transition: none;
+  }
+
+  .cc-action:hover,
+  .cc-action:active {
+    transform: none;
+  }
+}

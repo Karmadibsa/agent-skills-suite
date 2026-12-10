@@ -51,6 +51,12 @@ window.COMPONENT_CATALOG = [
         "max": 220,
         "step": 10,
         "unit": "px"
+      },
+      {
+        "id": "accent",
+        "label": "Couleur de focus",
+        "type": "accent",
+        "default": "default"
       }
     ]
   },
@@ -97,6 +103,19 @@ window.COMPONENT_CATALOG = [
         "max": 160,
         "step": 10,
         "unit": "px"
+      },
+      {
+        "id": "btnRadius",
+        "label": "Forme du bouton",
+        "type": "segmented",
+        "target": ":root",
+        "cssVar": "--mag-radius",
+        "default": "999px",
+        "options": [
+          { "value": "8px", "label": "Rectangle" },
+          { "value": "14px", "label": "Adouci" },
+          { "value": "999px", "label": "Pilule" }
+        ]
       }
     ]
   },
@@ -144,6 +163,18 @@ window.COMPONENT_CATALOG = [
         "min": 0,
         "max": 0.55,
         "step": 0.05
+      },
+      {
+        "id": "cardRadius",
+        "label": "Rayon de la carte",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--tilt-radius",
+        "unit": "px",
+        "default": 16,
+        "min": 6,
+        "max": 28,
+        "step": 2
       }
     ]
   },
@@ -180,6 +211,12 @@ window.COMPONENT_CATALOG = [
         "min": 140,
         "max": 420,
         "step": 20
+      },
+      {
+        "id": "accent",
+        "label": "Couleur du projecteur",
+        "type": "accent",
+        "default": "default"
       }
     ]
   },
@@ -767,6 +804,12 @@ window.COMPONENT_CATALOG = [
         "min": 140,
         "max": 280,
         "step": 10
+      },
+      {
+        "id": "accent",
+        "label": "Couleur de l'anneau principal",
+        "type": "accent",
+        "default": "default"
       }
     ]
   },
@@ -825,6 +868,12 @@ window.COMPONENT_CATALOG = [
         "min": 12,
         "max": 36,
         "step": 2
+      },
+      {
+        "id": "accent",
+        "label": "Couleur de la barre clé",
+        "type": "accent",
+        "default": "default"
       }
     ]
   },
@@ -862,6 +911,12 @@ window.COMPONENT_CATALOG = [
         "min": 200,
         "max": 420,
         "step": 20
+      },
+      {
+        "id": "accent",
+        "label": "Couleur de la série principale",
+        "type": "accent",
+        "default": "default"
       }
     ]
   },
@@ -1186,7 +1241,21 @@ window.COMPONENT_CATALOG = [
       "css": "segmented.css",
       "js": "segmented.js",
       "note": "Placez 2 à 4 boutons [role='radio'] dans .seg-ctrl[data-segmented] ; écoutez l'événement 'segmented:change' (detail.value)."
-    }
+    },
+    "controls": [
+      {
+        "id": "segRadius",
+        "label": "Rayon de la pilule",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--seg-radius",
+        "unit": "px",
+        "default": 10,
+        "min": 4,
+        "max": 24,
+        "step": 2
+      }
+    ]
   },
   {
     "slug": "toast-stack",
@@ -1979,6 +2048,106 @@ window.COMPONENT_CATALOG = [
         "offValue": "false",
         "onLabel": "Affichée",
         "offLabel": "Masquée"
+      },
+      {
+        "id": "accent",
+        "label": "Couleur accent de l'encoche",
+        "type": "accent",
+        "default": "default"
+      }
+    ]
+  },
+  {
+    "slug": "corner-cutout-card",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Carte à encoche d'angle",
+    "terms": [
+      "inverted corner cutout card",
+      "concave corner badge card",
+      "notched corner card",
+      "cutout close button card"
+    ],
+    "question": "Comment loger une validation ou une croix de fermeture dans le coin d'une carte sans casser sa silhouette ?",
+    "twist": "Une découpe concave concentrique embrasse le bouton circulaire grâce à deux raccordements en S tangents au bord.",
+    "what": "Une carte à bord continu ou plein fond dont un angle supérieur s'incurve vers l'intérieur autour d'un bouton rond (coche de sélection ou croix de fermeture ×). Le tracé SVG s'ajuste automatiquement à la taille de la carte et à l'écartement souhaité.",
+    "use": "Option additionnelle sélectionnable (garantie, tarif), panneau refermable par croix intégrée à l'angle, carte produit mise en avant.",
+    "avoid": "Cartes denses à plus de 3 lignes d'informations, plusieurs boutons dans le même angle.",
+    "phone": "Le bouton d'angle passe à 44 × 44 px pour rester confortable au doigt sans rogner le prix ni le titre.",
+    "reduced": "Aucune transition d'échelle ni de remplissage : l'état sélectionné ou fermé change immédiatement.",
+    "keyboard": "Le bouton d'angle reste un vrai <button> focalisable au clavier (aria-pressed en mode coche, fermeture nette en mode croix).",
+    "note": "Comportement attendu : raccordement C1 tangent aux deux bords de l'angle, bouton rond concentrique à l'encoche (--cc-gap) et support coche ou croix (data-action).",
+    "code": {
+      "css": "corner-cutout.css",
+      "js": "corner-cutout.js",
+      "note": "Réglez data-action (check|close), data-corner (top-left|top-right) et data-outline (true|false) sur .cc-card[data-corner-cutout], et ajustez --cc-gap ou --cc-shoulder en CSS."
+    },
+    "controls": [
+      {
+        "id": "action",
+        "label": "Bouton d'angle",
+        "type": "segmented",
+        "target": "[data-corner-cutout]",
+        "attr": "data-action",
+        "default": "check",
+        "options": [
+          { "value": "check", "label": "Coche (✓)" },
+          { "value": "close", "label": "Croix fermer (×)" }
+        ]
+      },
+      {
+        "id": "corner",
+        "label": "Angle de l'encoche",
+        "type": "segmented",
+        "target": "[data-corner-cutout]",
+        "attr": "data-corner",
+        "default": "top-left",
+        "options": [
+          { "value": "top-left", "label": "Haut gauche" },
+          { "value": "top-right", "label": "Haut droite" }
+        ]
+      },
+      {
+        "id": "gap",
+        "label": "Jeu autour du bouton",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--cc-gap",
+        "unit": "px",
+        "default": 7,
+        "min": 4,
+        "max": 16,
+        "step": 1
+      },
+      {
+        "id": "shoulder",
+        "label": "Arrondi d'épaule (S)",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--cc-shoulder",
+        "unit": "px",
+        "default": 14,
+        "min": 6,
+        "max": 24,
+        "step": 2
+      },
+      {
+        "id": "outline",
+        "label": "Liseré extérieur",
+        "type": "toggle",
+        "target": "[data-corner-cutout]",
+        "attr": "data-outline",
+        "default": "true",
+        "onValue": "true",
+        "offValue": "false",
+        "onLabel": "Affiché",
+        "offLabel": "Masqué"
+      },
+      {
+        "id": "accent",
+        "label": "Couleur de sélection",
+        "type": "accent",
+        "default": "default"
       }
     ]
   }

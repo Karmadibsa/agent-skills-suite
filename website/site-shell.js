@@ -85,17 +85,25 @@
     themeBtn.addEventListener('click', () => toggleTheme(themeBtn));
   }
 
-  /* ---------- 2. Dock organique à pastille liquide (ressort amorti exponentiel) ---------- */
+  /* ---------- 2. Encoche de navigation (pastille liquide + effet loupe en cloche + clavier) ---------- */
   const dock = document.querySelector('[data-site-dock]');
   if (dock) {
-    const items = [...dock.querySelectorAll('.dock-item')];
-    const blob = dock.querySelector('.dock-blob');
-    const activeItem = () => dock.querySelector('.dock-item[aria-current="page"]');
+    const notch = dock.querySelector('.dock-notch') || dock;
+    const items = [...notch.querySelectorAll('.dock-item')];
+    const focusables = [...items, ...(themeBtn ? [themeBtn] : [])];
+    const tiles = items.map((el) => el.querySelector('.dock-tile'));
+    const blob = notch.querySelector('.dock-blob');
+    const activeItem = () => notch.querySelector('.dock-item[aria-current="page"]');
+    const bell = (d, range) => (d >= range ? 0 : (1 + Math.cos((Math.PI * d) / range)) / 2);
+
     let hoverItem = null;
+    let pointerX = null;
     let curX = 0;
     let curW = 0;
     let tarX = 0;
     let tarW = 0;
+    const curS = items.map(() => 1);
+    const tarS = items.map(() => 1);
     let visible = false;
     let raf = 0;
     let last = 0;
@@ -105,38 +113,56 @@
     }
 
     function snapTo(item) {
-      if (!blob) return;
-      if (!item) {
-        visible = false;
-        blob.style.opacity = '0';
-        return;
+      if (blob) {
+        if (!item) {
+          visible = false;
+          blob.style.opacity = '0';
+        } else {
+          const b = boxFor(item);
+          curX = tarX = b.x;
+          curW = tarW = b.w;
+          visible = true;
+          blob.style.opacity = '1';
+          blob.style.width = `${curW.toFixed(1)}px`;
+          blob.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+        }
       }
-      const b = boxFor(item);
-      curX = tarX = b.x;
-      curW = tarW = b.w;
-      visible = true;
-      blob.style.opacity = '1';
-      blob.style.width = `${curW.toFixed(1)}px`;
-      blob.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+      tiles.forEach((tile, i) => {
+        curS[i] = tarS[i] = 1;
+        if (tile) tile.style.transform = '';
+      });
+    }
+
+    function updateMagnification() {
+      const reduced = reducedMotion();
+      items.forEach((it, i) => {
+        if (reduced || pointerX === null) {
+          tarS[i] = 1;
+          return;
+        }
+        const center = it.offsetLeft + it.offsetWidth / 2;
+        const d = Math.abs(pointerX - center);
+        tarS[i] = 1 + 0.24 * bell(d, 110);
+      });
     }
 
     function moveBlobTo(item) {
-      if (!blob) return;
-      if (!item) {
-        visible = false;
-        blob.style.opacity = '0';
-        raf = 0;
-        return;
+      if (blob) {
+        if (!item) {
+          visible = false;
+          blob.style.opacity = '0';
+        } else {
+          const b = boxFor(item);
+          tarX = b.x;
+          tarW = b.w;
+          if (!visible || reducedMotion()) {
+            snapTo(item);
+            return;
+          }
+          blob.style.opacity = '1';
+        }
       }
-      const b = boxFor(item);
-      tarX = b.x;
-      tarW = b.w;
-      if (!visible || reducedMotion()) {
-        snapTo(item);
-        return;
-      }
-      blob.style.opacity = '1';
-      if (!raf) {
+      if (!raf && !reducedMotion()) {
         last = performance.now();
         raf = requestAnimationFrame(tick);
       }
@@ -148,19 +174,45 @@
       const k = 1 - Math.exp(-dt / 42);
       const dx = tarX - curX;
       const dw = tarW - curW;
+      let moving = Math.abs(dx) >= 0.25 || Math.abs(dw) >= 0.25;
 
-      if (Math.abs(dx) < 0.25 && Math.abs(dw) < 0.25) {
-        curX = tarX;
-        curW = tarW;
-        raf = 0;
-      } else {
-        curX += dx * k;
-        curW += dw * k;
+      curX = Math.abs(dx) < 0.25 ? tarX : curX + dx * k;
+      curW = Math.abs(dw) < 0.25 ? tarW : curW + dw * k;
+
+      if (blob) {
+        blob.style.width = `${curW.toFixed(1)}px`;
+        blob.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+      }
+
+      tiles.forEach((tile, i) => {
+        const ds = tarS[i] - curS[i];
+        if (Math.abs(ds) >= 0.005) {
+          curS[i] += ds * k;
+          moving = true;
+        } else {
+          curS[i] = tarS[i];
+        }
+        if (tile) {
+          if (Math.abs(curS[i] - 1) < 0.005) tile.style.transform = '';
+          else {
+            const lift = (curS[i] - 1) * 14;
+            tile.style.transform = `translateY(${-lift.toFixed(2)}px) scale(${curS[i].toFixed(3)})`;
+          }
+        }
+      });
+
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    }
+
+    notch.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      pointerX = e.clientX - notch.getBoundingClientRect().left;
+      updateMagnification();
+      if (!raf && !reducedMotion()) {
+        last = performance.now();
         raf = requestAnimationFrame(tick);
       }
-      blob.style.width = `${curW.toFixed(1)}px`;
-      blob.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
-    }
+    });
 
     items.forEach((it) => {
       it.addEventListener('pointerenter', (e) => {
@@ -173,19 +225,21 @@
       });
     });
 
-    dock.addEventListener('pointerleave', () => {
+    notch.addEventListener('pointerleave', () => {
       hoverItem = null;
+      pointerX = null;
+      updateMagnification();
       moveBlobTo(activeItem());
     });
 
     dock.addEventListener('keydown', (e) => {
-      const idx = items.indexOf(document.activeElement);
+      const idx = focusables.indexOf(document.activeElement);
       if (idx < 0) return;
-      const n = items.length;
+      const n = focusables.length;
       const next = { ArrowRight: (idx + 1) % n, ArrowLeft: (idx - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
       if (next === undefined) return;
       e.preventDefault();
-      items[next].focus();
+      focusables[next].focus();
     });
 
     const syncDock = () => snapTo(hoverItem || activeItem());

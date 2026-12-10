@@ -2,10 +2,12 @@
    bouton Copier pour mon IA, sommaire collant, cartes de sources et démos live. */
 (() => {
   const FICHES = window.CONNAISSANCES_FICHES || [];
+  const nbP = FICHES.filter((f) => f.nature !== 'conseil').length;
+  const nbC = FICHES.filter((f) => f.nature === 'conseil').length;
   const NATURES = [
     ['tous', 'Tout'],
-    ['principe', 'Principes (10)'],
-    ['conseil', 'Conseils (3)']
+    ['principe', `Principes (${nbP})`],
+    ['conseil', `Conseils (${nbC})`]
   ];
   const DOMAINES = ['Tous', 'Interface', 'Données', 'Méthode'];
   const qEl = document.getElementById('know-q');

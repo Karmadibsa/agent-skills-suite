@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Démo — Carte à encoche d'angle</title>
+<script>
+  const t = new URLSearchParams(location.search).get('theme');
+  document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark';
+  const a = new URLSearchParams(location.search).get('accent');
+  if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a);
+</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="corner-cutout.css">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--ui-bg, light-dark(#F5F3EE, #0E161B));
+    color: var(--ui-text, light-dark(#11161A, #F7F5F0));
+    font: 15px/1.5 var(--ui-font-ui, system-ui, -apple-system, sans-serif);
+  }
+  .demo-wrap {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    width: min(380px, 100%);
+  }
+  .demo-restore {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--ui-line, light-dark(rgba(17, 22, 26, 0.2), rgba(255, 255, 255, 0.2)));
+    border-radius: 8px;
+    background: var(--ui-surface, light-dark(#FFFFFF, #152129));
+    color: inherit;
+    font: 600 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
+    cursor: pointer;
+  }
+  .demo-status {
+    margin: 0;
+    color: var(--ui-muted, light-dark(#46525A, #B9C5CC));
+    font-size: 0.875rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <main class="demo-wrap">
+    <article class="cc-card" data-corner-cutout data-action="check" data-corner="top-left" data-selected="true" data-outline="true" data-snippet>
+      <svg class="cc-shape" aria-hidden="true">
+        <path class="cc-path" d=""/>
+      </svg>
+      <button type="button" class="cc-action" aria-label="Option sélectionnée" aria-pressed="true">
+        <svg class="cc-ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12.5 9.5 17 19 7.5"/>
+        </svg>
+        <svg class="cc-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18"/>
+        </svg>
+      </button>
+      <div class="cc-body">
+        <div class="cc-top">
+          <span class="cc-price">49 €</span>
+        </div>
+        <div class="cc-copy">
+          <h2 class="cc-title">Garantie étendue</h2>
+          <p class="cc-desc">Deux années supplémentaires de réparation incluse, pièces et main-d'œuvre.</p>
+        </div>
+      </div>
+    </article>
+
+    <button type="button" class="demo-restore" id="cc-restore" hidden>Réafficher la carte</button>
+    <p class="demo-status" id="cc-status" role="status" aria-live="polite">Option sélectionnée (49 €).</p>
+  </main>
+
+  <script src="corner-cutout.js"></script>
+  <script>
+    const card = document.querySelector('[data-corner-cutout]');
+    const restore = document.getElementById('cc-restore');
+    const status = document.getElementById('cc-status');
+
+    card.addEventListener('cornercutout:toggle', (e) => {
+      status.textContent = e.detail.selected ? 'Option sélectionnée (49 €).' : 'Option désélectionnée.';
+    });
+    card.addEventListener('cornercutout:dismiss', () => {
+      restore.hidden = false;
+      status.textContent = 'Carte fermée via la croix dans l’encoche.';
+    });
+    restore.addEventListener('click', () => {
+      card.dataset.dismissed = 'false';
+      restore.hidden = true;
+      status.textContent = 'Carte réaffichée.';
+    });
+  </script>
+</body>
+</html>

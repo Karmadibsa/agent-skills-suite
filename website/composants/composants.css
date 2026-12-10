@@ -481,7 +481,7 @@
 .pager-next { text-align: right; }
 .pager span { color: var(--text-3); font-size: 0.875rem; }
 
-.lot-bar { position: fixed; left: 0; right: 0; bottom: 92px; z-index: 40; padding: 12px 0; background: var(--surface); box-shadow: var(--shadow-modal); border-top: 1px solid var(--line); }
+.lot-bar { position: fixed; left: 0; right: 0; bottom: 78px; z-index: 40; padding: 12px 0; background: var(--surface); box-shadow: var(--shadow-modal); border-top: 1px solid var(--line); }
 .lot-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .lot-text { margin: 0; min-width: 0; flex: 1 1 240px; }
 .lot-names { color: var(--text-3); }

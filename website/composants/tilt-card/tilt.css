@@ -15,7 +15,7 @@
   width: min(340px, 86vw);
   aspect-ratio: 1.586; /* format carte bancaire */
   padding: 22px;
-  border-radius: 16px;
+  border-radius: var(--tilt-radius, 16px);
   background: linear-gradient(135deg, var(--tilt-bg), var(--tilt-bg-2));
   color: var(--tilt-text);
   transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));

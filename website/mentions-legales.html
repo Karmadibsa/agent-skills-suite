@@ -108,32 +108,32 @@
   </footer>
 
   <nav class="site-dock island-nav" data-site-dock aria-label="Navigation du site">
-    <span class="dock-blob" aria-hidden="true"></span>
-    <a class="dock-item" href="./">
-      <span class="dock-tile" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
-      </span>
-      <span class="dock-lbl">Accueil</span>
-    </a>
-    <a class="dock-item" href="composants/">
-      <span class="dock-tile" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-      </span>
-      <span class="dock-lbl">Composants</span>
-    </a>
-    <a class="dock-item" href="connaissances/">
-      <span class="dock-tile" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-      </span>
-      <span class="dock-lbl">Connaissances</span>
-    </a>
-    <span class="dock-sep" aria-hidden="true"></span>
-    <button type="button" class="dock-item theme-dock" id="theme-toggle" role="switch" aria-checked="true" aria-label="Passer en thème clair" hidden>
-      <span class="dock-tile" aria-hidden="true">
-        <svg class="ic-moon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-        <svg class="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg>
-      </span>
-      <span class="dock-lbl">Clair</span>
+    <div class="dock-notch">
+      <svg class="dock-shoulder dock-shoulder-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0 L0 24 L24 24 A24 24 0 0 1 0 0 Z" fill="currentColor"/></svg>
+      <svg class="dock-shoulder dock-shoulder-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0 L0 24 L24 24 A24 24 0 0 1 0 0 Z" fill="currentColor"/></svg>
+      <span class="dock-blob" aria-hidden="true"></span>
+      <a class="dock-item" href="./">
+        <span class="dock-tile" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
+        </span>
+        <span class="dock-lbl">Accueil</span>
+      </a>
+      <a class="dock-item" href="composants/">
+        <span class="dock-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </span>
+        <span class="dock-lbl">Composants</span>
+      </a>
+      <a class="dock-item" href="connaissances/">
+        <span class="dock-tile" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span class="dock-lbl">Connaissances</span>
+      </a>
+    </div>
+    <button type="button" class="dock-satellite theme-dock" id="theme-toggle" role="switch" aria-checked="true" aria-label="Passer en thème clair" hidden>
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg>
     </button>
   </nav>
   <script src="site-shell.js"></script>
