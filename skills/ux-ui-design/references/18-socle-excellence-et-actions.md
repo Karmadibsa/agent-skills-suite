@@ -35,8 +35,18 @@ Quand l'utilisateur demande d'ajuster une interface avec l'une de ces quatre int
 | **`épurer`** | Supprimer tout élément qui ne porte ni action ni information (sur-titres, cartes imbriquées, ombres redondantes, textes creux) | Ne pas supprimer d'état d'erreur, de libellé ou de repère utile | Chaque bloc restant se justifie par une tâche utilisateur |
 | **`finition`** | Aligner les rayons concentriques, calibres d'ombres 2 couches et arêtes lumineuses `inset`, micro-typographie (`tabular-nums`, interlignes), états hover/focus/disabled et repli mobile `320–375 px` | Ne pas changer de direction artistique ni ajouter de section | Zéro constat `code_check` fort et zéro défaut sur captures `1440`/`375 px` |
 
-## 4. Sources et crédits
+## 4. Boucle de finition navigateur en 5 passes (« Break the UI »)
+
+Avant de déclarer un écran ou un composant fini, jouer ces 5 vérifications dans un vrai navigateur (captures `1440×900` et `375×812 px`) :
+
+1. **Casser avec les cas extrêmes** : injecter des libellés très longs (`min-width: 0` + `text-overflow: ellipsis` sur flex/grid, `tabular-nums` sur montants `0` vs `99 999`), des états vides (`0` élément) et la largeur minimale (`320 px`).
+2. **Supprimer le scintillement au chargement** : aucune poussée de mise en page (`CLS <= 0.1`), délai `150–300 ms` avant indicateur + maintien `300–500 ms` (`LOAD-01`), copier-coller actif sur tous les `<input>`.
+3. **Vérifier le ressenti mobile natif** : zones de clic `>= 44 px` sur tactile (`24 px` minimum WCAG AA), champs `>= 16 px` sur iOS (zéro zoom involontaire), `touch-action: manipulation`, `overscroll-behavior: contain` sur modales/tiroirs.
+4. **Revoir chaque animation** : ordre `CSS → Web Animations API → JS`, interruptibilité immédiate, jamais `transition: all`, tracé progressif des graphiques (450–850 ms), et arrêt net sous `prefers-reduced-motion: reduce`.
+5. **Corriger la géométrie fine** : rayons concentriques (`R_externe = R_interne + padding`), étendue des focus rings (`outline-offset: 2px`), zéro interface Potemkine (`S31`).
+
+## 5. Sources et crédits
 
 - Principes Apple HIG / WWDC26 (Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplicity, Craft, Delight) — adoption interne [N5].
 - ISO 9241-210:2019 — Ergonomie de l'interaction homme-système, conception centrée sur l'opérateur humain (https://www.iso.org/standard/77520.html) [N3, norme volontaire].
-- Commandes d'action inspirées d'Impeccable (Paul Bakaus, Apache 2.0), protocoles rédigés pour la suite.
+- Commandes d'action inspirées d'Impeccable (Paul Bakaus, Apache 2.0), boucle de finition inspirée d'aiforui.dev/polish & make-interfaces-feel-better (références d'ingénierie UI, protocoles rédigés pour la suite).

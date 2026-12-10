@@ -11,6 +11,8 @@ Référentiel séparé des `SKILL.md` pour garder la fenêtre de contexte légè
 | `VoltAgent/awesome-design-md` | Exemples de structure `DESIGN.md` par famille visuelle | Étudier le format, ne jamais cloner une marque existante |
 | `google-labs-code/stitch-skills` | Prototypage / génération d'écrans dirigée par spec design | Toujours repasser par `slop_check.mjs` / `code_check.mjs` |
 | `a2ui-project/a2ui` | Réponses d'agent rendues en composants UI structurés plutôt qu'en texte brut | Valider chaque composant côté client (zéro code injecté) |
+| Références & briques code (`inspora.design`, `uizze.com`, `ibelick/extract-taste`, `transitions.dev`) | Extraire l'ADN visuel de vraies références et partir de vrais composants en code plutôt que d'un écran vierge (système Machina `@EXM7777`) | Ne jamais recopier de marque/actifs (`[ORI-01]`) ; vérifier les licences et repasser `slop_check.mjs` / `code_check.mjs` |
+| Finition & ergonomie (`jakubkrehel/make-interfaces-feel-better`, `emilkowalski/skills`, `aiforui.dev/polish`) | Rayons concentriques (`S32`), chiffres tabulaires, boucle navigateur « Break the UI » en 5 passes et physique `ease-out` | Règles intégrées directement dans `ux-ui-design` (`15`, `18`, `20`) et `ux-motion-design` |
 
 ## 2. Débogage navigateur & QA
 

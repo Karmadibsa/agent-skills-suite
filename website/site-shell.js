@@ -1,4 +1,4 @@
-/* Agent Skills Suite — Socle partagé : Dock organique flottant + transition fluide clair/sombre.
+/* Agent Skills Suite — Socle partagé : Dock organique à pastille liquide + transition fluide clair/sombre.
    Zéro dépendance, interruption immédiate sur mouvement réduit. */
 (() => {
   'use strict';
@@ -85,73 +85,97 @@
     themeBtn.addEventListener('click', () => toggleTheme(themeBtn));
   }
 
-  /* ---------- 2. Dock organique flottant (grossissement GPU par courbe en cloche) ---------- */
+  /* ---------- 2. Dock organique à pastille liquide (ressort amorti exponentiel) ---------- */
   const dock = document.querySelector('[data-site-dock]');
   if (dock) {
     const items = [...dock.querySelectorAll('.dock-item')];
-    const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const bell = (d, range) => (d >= range ? 0 : (1 + Math.cos(Math.PI * d / range)) / 2);
-
-    const state = items.map((el) => ({ el, f: 0, target: 0 }));
-    let pointerX = null;
+    const blob = dock.querySelector('.dock-blob');
+    const activeItem = () => dock.querySelector('.dock-item[aria-current="page"]');
+    let hoverItem = null;
+    let curX = 0;
+    let curW = 0;
+    let tarX = 0;
+    let tarW = 0;
+    let visible = false;
     let raf = 0;
     let last = 0;
 
-    function measureTargets() {
-      const mobile = window.innerWidth < 640 || reducedMotion() || !finePointer;
-      if (mobile || pointerX === null) {
-        state.forEach((s) => { s.target = 0; });
+    function boxFor(item) {
+      return { x: item.offsetLeft, w: item.offsetWidth };
+    }
+
+    function snapTo(item) {
+      if (!blob) return;
+      if (!item) {
+        visible = false;
+        blob.style.opacity = '0';
         return;
       }
-      const range = 148;
-      state.forEach((s) => {
-        const r = s.el.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        s.target = bell(Math.abs(pointerX - cx), range);
-      });
+      const b = boxFor(item);
+      curX = tarX = b.x;
+      curW = tarW = b.w;
+      visible = true;
+      blob.style.opacity = '1';
+      blob.style.width = `${curW.toFixed(1)}px`;
+      blob.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
     }
 
-    function tick(now) {
-      const dt = Math.min(48, now - last);
-      last = now;
-      const k = 1 - Math.exp(-dt / 55);
-      let moving = false;
-
-      for (const s of state) {
-        const diff = s.target - s.f;
-        if (Math.abs(diff) < 0.004) s.f = s.target;
-        else { s.f += diff * k; moving = true; }
-
-        if (s.f <= 0.001) {
-          s.el.style.transform = '';
-          s.el.style.zIndex = '';
-        } else {
-          const lift = -9 * s.f;
-          const scale = 1 + 0.22 * s.f;
-          s.el.style.transform = `translateY(${lift.toFixed(2)}px) scale(${scale.toFixed(3)})`;
-          s.el.style.zIndex = s.f > 0.45 ? '2' : '1';
-        }
+    function moveBlobTo(item) {
+      if (!blob) return;
+      if (!item) {
+        visible = false;
+        blob.style.opacity = '0';
+        raf = 0;
+        return;
       }
-      raf = moving ? requestAnimationFrame(tick) : 0;
-    }
-
-    function schedule() {
-      measureTargets();
+      const b = boxFor(item);
+      tarX = b.x;
+      tarW = b.w;
+      if (!visible || reducedMotion()) {
+        snapTo(item);
+        return;
+      }
+      blob.style.opacity = '1';
       if (!raf) {
         last = performance.now();
         raf = requestAnimationFrame(tick);
       }
     }
 
-    dock.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') return;
-      pointerX = e.clientX;
-      schedule();
+    function tick(now) {
+      const dt = Math.min(48, now - last);
+      last = now;
+      const k = 1 - Math.exp(-dt / 42);
+      const dx = tarX - curX;
+      const dw = tarW - curW;
+
+      if (Math.abs(dx) < 0.25 && Math.abs(dw) < 0.25) {
+        curX = tarX;
+        curW = tarW;
+        raf = 0;
+      } else {
+        curX += dx * k;
+        curW += dw * k;
+        raf = requestAnimationFrame(tick);
+      }
+      blob.style.width = `${curW.toFixed(1)}px`;
+      blob.style.transform = `translate3d(${curX.toFixed(1)}px, 0, 0)`;
+    }
+
+    items.forEach((it) => {
+      it.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        hoverItem = it;
+        moveBlobTo(it);
+      });
+      it.addEventListener('focus', () => {
+        if (it.matches(':focus-visible')) moveBlobTo(it);
+      });
     });
 
     dock.addEventListener('pointerleave', () => {
-      pointerX = null;
-      schedule();
+      hoverItem = null;
+      moveBlobTo(activeItem());
     });
 
     dock.addEventListener('keydown', (e) => {
@@ -163,5 +187,10 @@
       e.preventDefault();
       items[next].focus();
     });
+
+    const syncDock = () => snapTo(hoverItem || activeItem());
+    window.addEventListener('resize', syncDock);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncDock);
+    syncDock();
   }
 })();

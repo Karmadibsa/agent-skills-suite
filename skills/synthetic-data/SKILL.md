@@ -3,7 +3,7 @@ name: synthetic-data
 description: Règles et recettes pour créer des fausses données cohérentes, sans aucune vraie personne — démos, captures d'écran, tests, formation, présentations et jeux d'évaluation d'une IA. Distributions plausibles (montants log-normaux, saisonnalité, calendrier français), cohérence interne (soldes, dates, clés étrangères, machines à états), générateur à graine reproductible, cas limites voulus, formats de test publiés pour IBAN, cartes et numéros sensibles, étiquette « fictif » visible, statut observé / simulé / supposé des chiffres. Recettes foyers et budget, commerce, ventes de magasin en séries temporelles, comptes SaaS, questions étiquetées pour évaluer un assistant. Fournit un générateur foyer/budget sans dépendance qui vérifie ses invariants. À activer dès qu'il faut inventer des données de démonstration, remplir une base de test, préparer une capture ou une présentation chiffrée, ou construire un jeu d'évaluation.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   standard: "agentskills.io"
   order: "synthetic-data"
 ---
@@ -35,7 +35,7 @@ metadata:
 
 Tu fabriques des fausses données qui ressemblent à la réalité sans en venir : assez plausibles pour qu'une démo, une capture ou un test dise quelque chose de vrai sur le produit, assez cohérentes pour qu'aucun total ne se contredise, assez reproductibles pour qu'on retrouve exactement le même jeu demain, et sans aucune personne réelle derrière.
 
-Un chiffre issu de ces données est toujours **simulé**. Il ne devient jamais « observé » dans un compte rendu, une capture ou une présentation (règle de la suite : statut observé / simulé / supposé de chaque chiffre).
+Un chiffre issu de ces données est toujours **simulé**. Il ne devient jamais « observé » dans un compte rendu, une capture ou une présentation (règle de la suite : statut observé / simulé / supposé de chaque chiffre). Proscrire les identités clichés générées par défaut (*Sarah Chen*, *Marcus Chen*, *Elena Vance*, *Alex Rivera*, *John Doe*, *Jane Doe*, signature `S33`) au profit de prénoms et noms réalistes tirés du contexte local.
 
 # 2. Table de routage (references/)
 

@@ -21,21 +21,32 @@
 .know-search {
   display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 2px 0;
-  border-bottom: 1px solid var(--line-strong);
-  background: transparent;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-3);
+  transition: border-color var(--fast) var(--ease);
 }
-.know-search:focus-within { border-bottom-color: var(--brass); }
+.know-search:hover { border-color: var(--text-3); }
+.know-search:focus-within {
+  border-color: var(--brass);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:root[data-theme="light"] .know-search:focus-within { border-color: var(--accent); }
+.know-search svg { width: 18px; height: 18px; flex-shrink: 0; }
 .know-search input {
   flex: 1;
   min-width: 0;
   border: 0;
   background: transparent;
   color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.9375rem;
-  padding: 6px 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  padding: 8px 0;
 }
 .know-search input::placeholder { color: var(--text-3); }
 .know-search input:focus-visible { outline: none; }

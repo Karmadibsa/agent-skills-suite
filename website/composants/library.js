@@ -1,5 +1,5 @@
-/* Bibliothèque de 73 composants : espaces de travail réels avec données factices,
-   spécimens directs sans cartes (montage paresseux plafonné), transition d'élément partagé et lot. */
+/* Bibliothèque de 73 composants : spécimens directs sans cartes cadrés à 100 %,
+   montage paresseux plafonné, transition d'élément partagé vers la modale et lot. */
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
   const LOT_KEY = 'ass-component-lot';
@@ -40,47 +40,6 @@
     }
   }
 
-  /* ---------- Vitrine « En situation réelle » (3 onglets de contextes complets) ---------- */
-  const wsTabs = [...document.querySelectorAll('.ws-tab')];
-  const wsPanes = wsTabs.map((t) => $(t.getAttribute('aria-controls')));
-  const wsReplayBtn = $('ws-replay');
-  let activeWsIndex = 0;
-
-  function loadWorkspacePane(idx, replay = false) {
-    const pane = wsPanes[idx];
-    if (!pane) return;
-    pane.querySelectorAll('iframe.ws-frame').forEach((frame) => syncIframeTheme(frame, replay));
-  }
-
-  function selectWorkspace(idx, focusTab = false) {
-    activeWsIndex = idx;
-    wsTabs.forEach((tab, k) => {
-      const on = k === idx;
-      tab.setAttribute('aria-selected', String(on));
-      tab.tabIndex = on ? 0 : -1;
-      if (wsPanes[k]) wsPanes[k].hidden = !on;
-    });
-    if (focusTab && wsTabs[idx]) wsTabs[idx].focus();
-    loadWorkspacePane(idx, false);
-  }
-
-  wsTabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => selectWorkspace(idx, false));
-    tab.addEventListener('keydown', (e) => {
-      let next = null;
-      if (e.key === 'ArrowRight') next = (idx + 1) % wsTabs.length;
-      else if (e.key === 'ArrowLeft') next = (idx - 1 + wsTabs.length) % wsTabs.length;
-      else if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = wsTabs.length - 1;
-      if (next !== null) { e.preventDefault(); selectWorkspace(next, true); }
-    });
-  });
-
-  if (wsReplayBtn) {
-    wsReplayBtn.addEventListener('click', () => loadWorkspacePane(activeWsIndex, true));
-  }
-  loadWorkspacePane(0, false);
-
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const el = (tag, props = {}, ...children) => {
     const n = document.createElement(tag);
@@ -94,6 +53,22 @@
     return n;
   };
   const demoUrl = (c) => new URL(`${c.slug}/demo.html`, location.href).href;
+
+  function makeSearchIcon() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', '11'); c.setAttribute('cy', '11'); c.setAttribute('r', '7');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'm20 20-3.5-3.5');
+    svg.append(c, p);
+    return svg;
+  }
 
   /* ---------- Prompts ---------- */
   const RULES = [
@@ -229,7 +204,7 @@
     }
 
     const replayBtn = el('button', {
-      type: 'button', class: 'btn btn-ghost ws-replay', text: '↻ Rejouer',
+      type: 'button', class: 'btn btn-ghost', text: '↻ Rejouer',
       onclick: () => syncIframeTheme(frame, true),
     });
 
@@ -241,7 +216,7 @@
     return s;
   }
 
-  /* ---------- Familles & Spécimens directs (zéro carte, zéro multi-DA artificiel) ---------- */
+  /* ---------- Familles & Spécimens directs (100 % du composant visible dans son cadre) ---------- */
   const INTENTS = [
     ['Comprendre une donnée', 'Graphiques et chiffres animés à l’apparition : écarts, cibles, projections.'],
     ['Se repérer et naviguer', 'Savoir où l’on est, naviguer au clavier, retrouver une action sans surcharge.'],
@@ -259,11 +234,35 @@
   const MAX_MOUNTED = 14;
   const mountedStages = [];
 
-  function scaleStageFrame(stageEl, frame) {
-    const w = stageEl.clientWidth || 320;
-    const scale = w / 640;
-    frame.style.transform = `scale(${scale.toFixed(4)})`;
-    stageEl.style.height = `${Math.round(408 * scale)}px`;
+  function fitSpecimenFrame(stageEl, frame) {
+    const sw = stageEl.clientWidth || 320;
+    const sh = stageEl.clientHeight || Math.round(sw * 10 / 16);
+    let cw = Number(frame.dataset.cw) || 640;
+    let ch = Number(frame.dataset.ch) || 400;
+
+    try {
+      const doc = frame.contentDocument;
+      if (doc && doc.body) {
+        doc.body.classList.add('is-preview');
+        doc.documentElement.style.overflow = 'hidden';
+        const center = doc.querySelector('.demo-center');
+        if (center) center.style.minHeight = '0';
+        frame.style.width = '680px';
+        frame.style.height = '420px';
+        cw = Math.max(680, doc.documentElement.scrollWidth, doc.body.scrollWidth);
+        ch = Math.max(420, doc.documentElement.scrollHeight, doc.body.scrollHeight);
+        if (center) center.style.minHeight = `${ch}px`;
+        frame.dataset.cw = String(cw);
+        frame.dataset.ch = String(ch);
+      }
+    } catch (_) {}
+
+    frame.style.width = `${cw}px`;
+    frame.style.height = `${ch}px`;
+    const scale = Math.min((sw - 6) / cw, (sh - 6) / ch);
+    const tx = Math.max(0, Math.round((sw - cw * scale) / 2));
+    const ty = Math.max(0, Math.round((sh - ch * scale) / 2));
+    frame.style.transform = `translate(${tx}px, ${ty}px) scale(${scale.toFixed(4)})`;
   }
 
   function unmountStage(stageEl) {
@@ -279,7 +278,7 @@
     let f = stageEl.querySelector('.specimen-frame');
     if (f) {
       syncIframeTheme(f, false);
-      scaleStageFrame(stageEl, f);
+      fitSpecimenFrame(stageEl, f);
       return;
     }
     while (mountedStages.length >= MAX_MOUNTED) {
@@ -296,8 +295,10 @@
       title: `Aperçu visuel ${slug}`,
       src: `${slug}/demo.html?theme=${theme}`
     });
-    scaleStageFrame(stageEl, f);
-    f.addEventListener('load', () => f.classList.add('is-loaded'));
+    f.addEventListener('load', () => {
+      fitSpecimenFrame(stageEl, f);
+      f.classList.add('is-loaded');
+    });
     stageEl.append(f);
     mountedStages.push(stageEl);
   }
@@ -358,12 +359,11 @@
 
   indexView.append(
     el('div', { class: 'lib-tools' },
-      el('label', { class: 'lib-search' }, el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
+      el('label', { class: 'lib-search' }, makeSearchIcon(), el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
       sortSel),
     jump, countEl, ...sections.map((s) => s.sec), empty);
 
   window.addEventListener('ass:theme-change', () => {
-    loadWorkspacePane(activeWsIndex, false);
     mountedStages.forEach((stageEl) => {
       const f = stageEl.querySelector('.specimen-frame');
       if (f) syncIframeTheme(f, false);
@@ -375,7 +375,7 @@
   window.addEventListener('resize', () => {
     mountedStages.forEach((stageEl) => {
       const f = stageEl.querySelector('.specimen-frame');
-      if (f) scaleStageFrame(stageEl, f);
+      if (f) fitSpecimenFrame(stageEl, f);
     });
   });
 
@@ -609,16 +609,10 @@
     }
   });
 
-  /* Mémorise le plateau d'origine cliqué pour la transition partagée */
   document.addEventListener('click', (e) => {
     const spec = e.target.closest('.specimen');
     if (spec) {
       pendingTriggerStage = spec.querySelector('.specimen-stage');
-      return;
-    }
-    const inspect = e.target.closest('.ws-inspect');
-    if (inspect) {
-      pendingTriggerStage = inspect.closest('.ws-panel');
     }
   }, true);
 

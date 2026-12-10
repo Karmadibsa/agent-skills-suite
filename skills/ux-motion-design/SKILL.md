@@ -3,7 +3,7 @@ name: ux-motion-design
 description: Motion design pour le web, les interfaces et les présentations — choisir le niveau d'intensité (sobre, expressif, spectaculaire), poser un système de mouvement (courbes, durées, chorégraphie), réaliser des effets « start-up » sans dépendance (typographie animée, révélations par masque, tracés SVG, morphing, défilement piloté, transitions de vue, profondeur) et les garder accessibles et fluides. À activer pour une page vitrine, un lancement de produit, un pitch, une présentation « qui impressionne », une identité animée, ou pour auditer des animations qui font gadget ou « généré par IA ». Complète ux-art-direction, ux-component-library et presentation-html. À activer aussi pour toute demande sur une animation, le défilement (ralentir, lisser, scroll piloté) ou une transition, même formulée en une phrase.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
   standard: "agentskills.io"
   order: "2-ux-motion-design"
 ---
@@ -70,4 +70,5 @@ Ce skill complète le maître `ux-ui-design` : quand une page web est livrée, p
 - **Rien en boucle sur le contenu à lire** ; une boucle d'ambiance (fond, couverture) reste lente, discrète, et s'arrête au mouvement réduit ou après 5 secondes si elle attire l'œil [N1 WCAG 2.2.2].
 - **Aucun clignotement** de plus de trois fois par seconde [N1 WCAG 2.3.1].
 - **Construction progressive obligatoire des graphiques** : tout graphique (courbe, barres, cascade, calendrier de chaleur, Sankey, jauge, treemap) se dessine à son apparition de gauche à droite ou depuis zéro en 450–850 ms sans boucle, et s'affiche directement complet sous `prefers-reduced-motion: reduce` [N4, N1 WCAG 2.3.3].
+- **Physique d'une transition satisfaisante (ancrée + `ease-out` exponentiel)** : une transition réussie part du point précis du geste (`clip-path: circle(... at cx cy)` ou origine de l'élément déclencheur), répond immédiatement à la milliseconde près puis décélère longuement en **`cubic-bezier(0.22, 1, 0.36, 1)`** ou **`cubic-bezier(0.16, 1, 0.3, 1)`** (jamais `ease-in` qui paraît lent au démarrage, ni `transition: all`), sans aucun saut de mise en page ni boîte parasite.
 - **Rien d'emprunté** : pas de fichiers d'animation, de polices ni de visuels d'une autre marque ; on s'inspire d'un mouvement, on ne le copie pas.

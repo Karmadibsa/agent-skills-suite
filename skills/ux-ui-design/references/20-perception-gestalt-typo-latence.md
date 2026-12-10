@@ -35,7 +35,7 @@ Appliquer les trois seuils de Jakob Nielsen (*Response Times: The 3 Important Li
 | **100 ms – 1 s** | Délai perçu, fil de pensée maintenu | État `disabled`/occupé subtil sur le bouton ou mise à jour optimiste ; éviter le flash d'un squelette fugace |
 | **> 1 s (et > 10 s)** | Rupture d'attention | Squelette structuré (forme proche du contenu final) ou barre de progression + estimation/annulation au-delà de 10 s |
 
-**Garde-fou** : ne jamais afficher de squelette pour une action qui répond sous `200 ms` (introduit un clignotement perçu comme plus lent qu'une attente blanche brève) et toujours conserver la hauteur du conteneur pour éviter tout saut de mise en page (`CLS <= 0.1`).
+**Garde-fou anti-scintillement et saisie** : appliquer un **délai d'apparition de `150–300 ms`** avant d'afficher un indicateur de chargement, puis un **maintien minimal de `300–500 ms`** une fois affiché (évite le flash blanc puis clignotement perçu comme plus lent qu'une attente brève). Conserver la hauteur du conteneur (`CLS <= 0.1`) et **ne jamais désactiver le copier-coller (`paste`) dans un champ de saisie**.
 
 ## Contre-exemples courants
 

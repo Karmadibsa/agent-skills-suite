@@ -269,14 +269,23 @@
     .hero-steps strong { font-size: 0.9375rem; color: var(--text); margin-top: 4px; }
     .hero-steps span:last-child { font-size: 0.875rem; color: var(--text-2); }
 
-    /* ====== [01] MÊME PROMPT, DEUX RÉSULTATS : VRAIS ÉCRANS APPLICATIFS EN CONTEXTE ====== */
+    /* ====== [01] MÊME PROMPT, VRAIES CAPTURES AVANT / APRÈS (ZÉRO POTEMKINE) ====== */
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-bottom: 18px;
+    }
     .tabs {
       display: inline-flex;
       gap: 20px;
       border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
-    .tabs [role="tab"] {
+    .tabs [role="tab"],
+    .view-switch button {
       border: 0;
       border-bottom: 2px solid transparent;
       margin-bottom: -1px;
@@ -288,10 +297,19 @@
       cursor: pointer;
       transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
     }
-    .tabs [role="tab"]:hover { color: var(--text); }
-    .tabs [role="tab"][aria-selected="true"] {
+    .tabs [role="tab"]:hover,
+    .view-switch button:hover { color: var(--text); }
+    .tabs [role="tab"][aria-selected="true"],
+    .view-switch button[aria-pressed="true"] {
       color: var(--text);
       border-bottom-color: var(--accent);
+    }
+    :root[data-theme="dark"] .tabs [role="tab"][aria-selected="true"],
+    :root[data-theme="dark"] .view-switch button[aria-pressed="true"] { border-bottom-color: var(--brass); }
+    .view-switch {
+      display: inline-flex;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
     }
 
     .scenario { display: grid; gap: 22px; }
@@ -324,7 +342,7 @@
     .pane {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       min-width: 0;
     }
     .pane-head {
@@ -343,246 +361,121 @@
     .pane-after .pane-tag { color: var(--good); }
     .pane-sub { font-size: 0.875rem; color: var(--text-3); }
 
-    /* Cadre fenêtre applicative réaliste (sans carte générique) */
-    .app-win {
-      border-radius: var(--r-md);
-      background: var(--bg);
-      box-shadow: var(--shadow-cmd);
-      overflow: hidden;
-      min-width: 0;
-    }
-    .app-win-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 14px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 12px; /* slop-ok: barre d'adresse navigateur */
-      color: var(--text-3);
-    }
-    .app-win-dots { display: inline-flex; gap: 6px; }
-    .app-win-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); display: block; }
-    .app-win-body {
-      display: grid;
-      grid-template-columns: 112px minmax(0, 1fr);
-      min-height: 296px;
-    }
-    .app-win-body--single { grid-template-columns: minmax(0, 1fr); }
-    .app-side {
-      padding: 14px 12px;
-      border-right: 1px solid var(--line);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px; /* slop-ok: menu latéral compact d'aperçu */
-      color: var(--text-3);
-    }
-    .app-side strong { color: var(--text); font-family: var(--mono); font-size: 0.875rem; margin-bottom: 6px; }
-    .app-side span { padding: 4px 6px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .app-side .is-on { background: var(--surface-2); color: var(--text); font-weight: 700; }
-    .app-main { padding: 16px; display: grid; gap: 14px; align-content: start; min-width: 0; }
-
-    /* Écran Avant (vrai tableau de bord slop IA typique) */
-    .app-slop-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      background: linear-gradient(115deg, rgba(139, 92, 246, 0.25), rgba(236, 72, 153, 0.22)); /* slop-ok: démo volontaire de gradient slop IA */
-      color: var(--text);
-      font-size: 0.875rem;
-      font-weight: 700;
-    }
-    .slop-kpis {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .slop-kpi {
-      padding: 9px;
-      border-radius: 6px;
-      background: var(--surface);
-      display: grid;
-      gap: 2px;
-      min-width: 0;
-    }
-    .slop-kpi small { font-size: 12px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .slop-kpi strong { font-size: 1rem; font-weight: 700; }
-    .slop-bars-wrap {
-      padding: 12px;
-      border-radius: 6px;
-      background: var(--surface);
-      display: grid;
-      gap: 8px;
-    }
-    .slop-bars-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; color: var(--text-3); }
-    .slop-bars {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      align-items: end;
-      gap: 8px;
-      height: 82px;
-      padding-top: 8px;
-    }
-    .slop-bars span {
+    .shot-btn {
+      position: relative;
       display: block;
-      height: var(--h, 50%);
-      border-radius: 4px 4px 0 0;
-      background: linear-gradient(180deg, #a78bfa, #ec4899); /* slop-ok: barres arc-en-ciel de contre-exemple slop */
-      opacity: 0.85;
-    }
-    .slop-pricing {
-      padding: 18px;
-      display: grid;
-      gap: 12px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(236, 72, 153, 0.14)); /* slop-ok: encart néon de contre-exemple slop */
-      border-radius: 8px;
-    }
-    .slop-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .slop-btn {
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: #7c3aed; /* slop-ok: bouton violet de contre-exemple slop */
-      color: #ffffff; /* slop-ok: texte blanc de contre-exemple slop */
-      font-size: 0.875rem;
-      font-weight: 700;
-    }
-
-    .err-pin {
-      display: inline-grid;
-      place-items: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-family: var(--mono);
-      font-size: 12px; /* slop-ok: repère numéroté compact */
-      font-weight: 700;
-      vertical-align: middle;
-      margin-left: 4px;
-      flex-shrink: 0;
-    }
-
-    /* Écran Après (vrai SaaS fonctionnel et interactif) */
-    .pro-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .pro-periods {
-      display: inline-flex;
+      width: 100%;
+      padding: 0;
       border: 1px solid var(--line);
       border-radius: var(--r-sm);
+      background: var(--bg);
       overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color var(--fast) var(--ease), transform 320ms var(--ease); /* slop-ok: léger soulèvement au survol */
     }
-    .pro-period-btn {
-      border: 0;
-      border-left: 1px solid var(--line);
-      background: transparent;
-      color: var(--text-2);
-      padding: 5px 10px;
+    .shot-btn:hover { border-color: var(--brass); transform: translateY(-2px); }
+    .shot-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .shot-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--nav-glass);
+      color: var(--text);
       font-family: var(--mono);
-      font-size: 12px; /* slop-ok: sélecteur période compact */
+      font-size: 12px; /* slop-ok: repère agrandir capture */
       font-weight: 700;
-      cursor: pointer;
+      opacity: 0.92;
     }
-    .pro-period-btn:first-child { border-left: 0; }
-    .pro-period-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-    .mock-pro-val {
-      font-family: var(--serif);
-      font-size: 1.75rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.05;
-      margin: 2px 0 0;
+
+    /* Mode comparateur rideau glissant */
+    .curtain-stage {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--bg);
+      overflow: hidden;
+      --split: 52%;
     }
-    .mock-delta-good {
+    .curtain-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      user-select: none;
+    }
+    .curtain-after {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 0 0 var(--split));
+    }
+    .curtain-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split);
+      width: 2px;
+      background: var(--brass);
+      pointer-events: none;
+    }
+    .curtain-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--brass);
+      color: var(--brass-ink);
       font-family: var(--mono);
-      font-size: 12px; /* slop-ok: delta KPI compact */
+      font-size: 12px; /* slop-ok: poignée rideau avant après */
       font-weight: 700;
-      color: var(--good);
+      white-space: nowrap;
     }
-    .mock-chart-svg { width: 100%; height: 92px; display: block; overflow: visible; }
-    .mock-chart-target { stroke: var(--brass); stroke-dasharray: 4 3; stroke-width: 1.2; opacity: 0.85; }
+    .curtain-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+    .curtain-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
     .mock-chart-path {
       fill: none;
-      stroke: var(--good);
+      stroke: var(--brass);
       stroke-width: 2.5;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 1;
-    }
-    .pane-after.is-flagged-anim .mock-chart-path {
       animation: hero-line-draw 820ms var(--ease) backwards; /* slop-ok: animation d'entrée progressive de graphique */
     }
     @keyframes hero-line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-    .pro-rows {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      font-size: 12px; /* slop-ok: détail segments SaaS compact */
-      font-variant-numeric: tabular-nums;
-    }
-    .pro-rows span { display: block; color: var(--text-3); }
-    .pro-rows strong { color: var(--text); font-family: var(--mono); }
-    .mock-pro-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 8px;
-      border-top: 1px solid var(--line);
-      font-size: 0.875rem;
-      color: var(--text-2);
-    }
-    .mock-pro-form {
-      display: grid;
-      gap: 12px;
-      padding: 6px 0;
-    }
-    .mock-pro-seg {
-      display: inline-flex;
-      gap: 4px;
-      padding: 3px;
-      border: 1px solid var(--line);
-      border-radius: var(--r-sm);
-      justify-self: start;
-      font-size: 0.875rem;
-    }
-    .mock-pro-seg button {
-      border: 0;
-      padding: 6px 12px;
-      border-radius: 4px;
-      background: transparent;
-      color: var(--text-2);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .mock-pro-seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
-    .mock-pro-price { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-    .mock-pro-cta {
-      justify-self: start;
-      padding: 10px 18px;
-      border: 0;
-      border-radius: var(--r-sm);
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-size: 0.875rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
 
     .flags {
       list-style: none;
@@ -601,8 +494,8 @@
       font-size: 0.875rem;
       font-weight: 700;
       opacity: 0;
-      transform: translateY(8px);
-      transition: opacity var(--dur) var(--ease), transform 320ms var(--ease-drama); /* slop-ok: révélation d'erreur au défilement */
+      transform: translateY(10px);
+      transition: opacity 420ms var(--ease-drama), transform 420ms var(--ease-drama); /* slop-ok: révélation d'erreur au défilement */
     }
     .flags li.is-flagged { opacity: 1; transform: translateY(0); }
     .flags-bad li { color: var(--bad); }
@@ -613,6 +506,33 @@
       font-weight: 700;
       flex-shrink: 0;
     }
+
+    /* Lightbox native de capture réelle */
+    dialog.shot-lightbox {
+      width: min(1240px, calc(100vw - 24px));
+      max-height: calc(100dvh - 24px);
+      border: 0;
+      border-radius: var(--r-md);
+      padding: 0;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-modal);
+      overflow: auto;
+    }
+    dialog.shot-lightbox::backdrop { background: var(--backdrop); backdrop-filter: blur(4px); }
+    .shot-lb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .shot-lb-img { display: block; width: 100%; height: auto; }
 
     /* ====== BANDEAU COMPACT VERS LES 73 COMPOSANTS ====== */
     .comp-teaser {
@@ -903,12 +823,34 @@
     .faq-list summary { cursor: pointer; font-weight: 700; font-size: 1.0625rem; }
     .faq-list p { margin: 12px 0 0; color: var(--text-2); }
 
+    /* Révélation fluide et échelonnée sur toute la page (même signature ease-out que la bascule de thème) */
     [data-reveal] {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 420ms var(--ease), transform 420ms var(--ease-drama); /* slop-ok: entrée de section au défilement */
+      transform: translateY(22px);
+      transition: opacity 620ms var(--ease-drama), transform 620ms var(--ease-drama); /* slop-ok: apparition douce au défilement */
     }
     [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+
+    [data-stagger="wait"] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 560ms var(--ease-drama), transform 560ms var(--ease-drama); /* slop-ok: entrée progressive échelonnée au scroll */
+      transition-delay: var(--stagger-delay, 0ms);
+    }
+    [data-stagger="in"] {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 560ms var(--ease-drama), transform 560ms var(--ease-drama); /* slop-ok: entrée progressive échelonnée au scroll */
+      transition-delay: var(--stagger-delay, 0ms);
+    }
+    details[open] > .t-more,
+    details[open] > p {
+      animation: details-open 280ms var(--ease);
+    }
+    @keyframes details-open {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     @media (max-width: 1024px) {
       .scale { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -926,10 +868,6 @@
     }
     @media (max-width: 600px) {
       .hero-prompt-btn { width: 100%; }
-      .app-win-body { grid-template-columns: 1fr; }
-      .app-side { display: none; }
-      .slop-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .pro-rows { grid-template-columns: 1fr; }
       .comp-teaser { padding: 18px; }
       .comp-teaser .btn { white-space: normal; text-align: center; line-height: 1.25; padding: 10px 14px; max-width: 100%; }
       .comp-mini-pair, .scale { grid-template-columns: 1fr; }
@@ -941,7 +879,8 @@
     @media (prefers-reduced-motion: reduce) {
       .intro-curtain, .progress { display: none !important; }
       .rot-slot, .rot-word, .mini-bar-fill, .mock-chart-path, .seg-fill { transition: none !important; animation: none !important; }
-      .flags li, [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .flags li, [data-reveal], [data-stagger] { opacity: 1 !important; transform: none !important; transition: none !important; }
+      details[open] > .t-more, details[open] > p { animation: none !important; }
     }
   </style>
 </head>
@@ -1045,204 +984,176 @@
       </div>
     </section>
 
-    <!-- [01] MÊME PROMPT, DEUX RÉSULTATS : VRAIS ÉCRANS APPLICATIFS INTERACTIFS -->
+    <!-- [01] MÊME PROMPT, VRAIES CAPTURES AVANT / APRÈS ISSU DE NOS BANCS RÉELS -->
     <section id="demo" class="section section-alt" aria-labelledby="demo-title">
       <div class="shell">
         <div class="section-head">
           <div class="head-title">
-            <p class="kicker" aria-hidden="true">[01] Avant / Après sur le même prompt</p>
-            <h2 id="demo-title">Même demande. <span class="dim">Ce que change la suite.</span></h2>
+            <p class="kicker" aria-hidden="true">[01] Vraies captures comparatives (sans vs avec la suite)</p>
+            <h2 id="demo-title">Même prompt. <span class="dim">Vrais écrans mesurés à 1440 px.</span></h2>
           </div>
-          <div class="tabs" role="tablist" aria-label="Choisir un cas visuel" hidden>
-            <button type="button" role="tab" id="tab-kpi" aria-controls="sc-kpi" aria-selected="true">Tableau de bord KPI</button>
-            <button type="button" role="tab" id="tab-cta" aria-controls="sc-cta" aria-selected="false" tabindex="-1">Écran tarifs</button>
+          <p>Aucune maquette bricolée : voici trois applications générées sur exactement la même fiche produit, sans skill puis avec la suite.</p>
+        </div>
+
+        <div class="demo-controls">
+          <div class="tabs" role="tablist" aria-label="Choisir un cas réel mesuré" hidden>
+            <button type="button" role="tab" id="tab-bunbu" aria-controls="sc-bunbu" aria-selected="true">Bunbu (Sport duo)</button>
+            <button type="button" role="tab" id="tab-myrte" aria-controls="sc-myrte" aria-selected="false" tabindex="-1">Myrte (Activité douce)</button>
+            <button type="button" role="tab" id="tab-mixbrary" aria-controls="sc-mixbrary" aria-selected="false" tabindex="-1">Mixbrary (Outil DJ)</button>
+          </div>
+          <div class="view-switch" role="group" aria-label="Mode d'inspection des captures">
+            <button type="button" id="mode-side" data-demo-view="side" aria-pressed="true">Côte à côte</button>
+            <button type="button" id="mode-curtain" data-demo-view="curtain" aria-pressed="false">Rideau glissant</button>
           </div>
         </div>
 
-        <article class="scenario" id="sc-kpi" role="tabpanel" aria-labelledby="tab-kpi" tabindex="0">
-          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>Ajoute un écran de suivi des revenus récurrents à mon SaaS Atelier Kora.</span></p>
-          <div class="compare">
+        <!-- Cas 1 : Bunbu -->
+        <article class="scenario" id="sc-bunbu" role="tabpanel" aria-labelledby="tab-bunbu" tabindex="0">
+          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>« Bunbu — séance en binôme, téléphone au sol et mains occupées. Pouvoir savoir quel exercice faire, à qui revient le tour, et prolonger un repos sans perdre le fil. »</span></p>
+          <div class="compare" data-view-side>
             <div class="pane pane-before">
               <div class="pane-head">
-                <span class="pane-tag">Sans la suite</span>
-                <span class="pane-sub">Slop IA typique</span>
+                <span class="pane-tag">Sans aucun skill</span>
+                <span class="pane-sub">Capture 1440×900 · rendu brut</span>
               </div>
-              <div class="app-win" aria-label="Aperçu écran généré sans la suite : bandeau néon et chiffres isolés">
-                <div class="app-win-bar">
-                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span>sans-suite.app/dashboard</span>
-                  <span>v0</span>
-                </div>
-                <div class="app-win-body">
-                  <aside class="app-side" aria-hidden="true">
-                    <strong>SaaS AI</strong>
-                    <span class="is-on">Dashboard</span>
-                    <span>AI Magic ✨</span>
-                    <span>Analytics</span>
-                    <span>Settings</span>
-                  </aside>
-                  <div class="app-main">
-                    <div class="app-slop-banner">
-                      <span>AI Revenue Analytics ✨</span>
-                      <span class="err-pin" aria-hidden="true">1</span>
-                    </div>
-                    <div class="slop-kpis">
-                      <div class="slop-kpi"><small>Revenue</small><strong>42800</strong></div>
-                      <div class="slop-kpi"><small>Growth</small><strong>+12% <span class="err-pin" aria-hidden="true">2</span></strong></div>
-                      <div class="slop-kpi"><small>Score</small><strong>94%</strong></div>
-                      <div class="slop-kpi"><small>Users</small><strong>1240</strong></div>
-                    </div>
-                    <div class="slop-bars-wrap">
-                      <div class="slop-bars-head"><span>Overview</span><span><span class="err-pin" aria-hidden="true">3</span></span></div>
-                      <div class="slop-bars" aria-hidden="true">
-                        <span style="--h:38%"></span>
-                        <span style="--h:64%"></span>
-                        <span style="--h:49%"></span>
-                        <span style="--h:82%"></span>
-                        <span style="--h:58%"></span>
-                        <span style="--h:91%"></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <ul class="flags flags-bad" data-scroll-flags aria-label="Erreurs relevées">
-                <li><span class="flag-code">✕ 01</span><span>Dégradé violet générique et badge « AI ✨ » sans information</span></li>
-                <li><span class="flag-code">✕ 02</span><span>Chiffres bruts sans unité, ni devise, ni période comparée</span></li>
-                <li><span class="flag-code">✕ 03</span><span>Barres décoratives sans axe, ni légende, ni seuil d'alerte</span></li>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/bunbu-avant.webp" data-lightbox-title="Bunbu — sans aucun skill (1440×900)">
+                <img class="shot-img" src="assets/comparaison/bunbu-avant.webp" alt="Capture Bunbu générée sans skill : colonne étroite centrée sur fond noir avec cartes sombres bordées jaune." width="1200" height="750">
+                <span class="shot-zoom-hint">Agrandir ↗</span>
+              </button>
+              <ul class="flags flags-bad" data-scroll-flags aria-label="Limites constatées">
+                <li><span class="flag-code">✕ 01</span><span>Colonne centrée de 500 px entourée de 65 % de vide à 1440 px</span></li>
+                <li><span class="flag-code">✕ 02</span><span>Pas de bouton « +15 s » ni « Passer » visibles pendant l'effort</span></li>
+                <li><span class="flag-code">✕ 03</span><span>Cartes empilées trop petites quand le téléphone est posé au sol</span></li>
               </ul>
             </div>
 
             <div class="pane pane-after">
               <div class="pane-head">
-                <span class="pane-tag">Avec ux-dataviz-admin + ux-ui-design</span>
-                <span class="pane-sub">Cockpit réel &amp; interactif</span>
+                <span class="pane-tag">Avec Agent Skills Suite</span>
+                <span class="pane-sub">Capture 1440×900 · même prompt</span>
               </div>
-              <div class="app-win" aria-label="Aperçu écran interactif avec la suite : sélecteur de période, cible et courbe animée">
-                <div class="app-win-bar">
-                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span>atelier-kora.app/revenus</span>
-                  <span>Données fictives</span>
-                </div>
-                <div class="app-win-body">
-                  <aside class="app-side" aria-hidden="true">
-                    <strong>Kora</strong>
-                    <span class="is-on">Revenus</span>
-                    <span>Abonnés</span>
-                    <span>Factures</span>
-                    <span>Alertes</span>
-                  </aside>
-                  <div class="app-main">
-                    <div class="pro-head">
-                      <div>
-                        <small style="color:var(--text-2);font-weight:700" id="demo-kpi-label">MRR net · 30 derniers jours</small>
-                        <p class="mock-pro-val" id="demo-kpi-val">42 800 €</p>
-                        <span class="mock-delta-good" id="demo-kpi-delta">↑ +12,4 % vs oct. · Cible 40 000 € dépassée</span>
-                      </div>
-                      <div class="pro-periods" role="group" aria-label="Changer la période du tableau de bord">
-                        <button type="button" class="pro-period-btn" data-demo-period="30j" aria-pressed="true">30 j</button>
-                        <button type="button" class="pro-period-btn" data-demo-period="90j" aria-pressed="false">90 j</button>
-                        <button type="button" class="pro-period-btn" data-demo-period="12m" aria-pressed="false">12 mois</button>
-                      </div>
-                    </div>
-                    <svg class="mock-chart-svg" viewBox="0 0 320 92" aria-hidden="true">
-                      <line class="mock-chart-target" id="demo-chart-target-line" x1="4" y1="32" x2="316" y2="32"/>
-                      <text id="demo-chart-target-txt" x="6" y="23" text-anchor="start" fill="var(--brass)" font-family="var(--mono)" font-size="11">Cible 40 k€</text>
-                      <path class="mock-chart-path" id="demo-chart-path" pathLength="1" d="M6 76 L68 64 L130 68 L192 44 L254 30 L314 14"/>
-                    </svg>
-                    <div class="pro-rows">
-                      <div><span>Nouveaux Pro</span><strong id="demo-row-1">+6 400 €</strong></div>
-                      <div><span>Extensions</span><strong id="demo-row-2">+2 150 €</strong></div>
-                      <div><span>Attrition nette</span><strong id="demo-row-3">−950 €</strong></div>
-                    </div>
-                    <div class="mock-pro-foot">
-                      <span id="demo-kpi-alert">Seuil d'alerte : agir si &lt; 38 000 €</span>
-                      <span class="ev">[N2 / N4]</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <ul class="flags flags-good" data-scroll-flags aria-label="Apports vérifiés">
-                <li><span class="flag-code">✓ 01</span><span>Période sélectionnable en direct, chiffres tabulaires et unité explicite</span></li>
-                <li><span class="flag-code">✓ 02</span><span>Courbe animée gauche → droite avec repère de cible visuel</span></li>
-                <li><span class="flag-code">✓ 03</span><span>Détail du calcul et seuil d'action directement exploitables</span></li>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/bunbu-apres.webp" data-lightbox-title="Bunbu — avec Agent Skills Suite (1440×900)">
+                <img class="shot-img" src="assets/comparaison/bunbu-apres.webp" alt="Capture Bunbu avec la suite : écran fendu 50/50 haute visibilité avec chrono géant à gauche et exercices + actions +15 s, Pause, Passer à droite." width="1200" height="750">
+                <span class="shot-zoom-hint">Agrandir ↗</span>
+              </button>
+              <ul class="flags flags-good" data-scroll-flags aria-label="Gains mesurés">
+                <li><span class="flag-code">✓ 01</span><span>Plein écran 50/50 : chrono géant lisible à 3 m (téléphone au sol)</span></li>
+                <li><span class="flag-code">✓ 02</span><span>Contrôles directs adaptés au contexte (+15 s, Pause, Passer, son SVG)</span></li>
+                <li><span class="flag-code">✓ 03</span><span>Mention explicite « Données fictives » appliquée en haut à droite</span></li>
               </ul>
             </div>
           </div>
+
+          <div class="curtain-stage" data-view-curtain hidden>
+            <img src="assets/comparaison/bunbu-avant.webp" alt="Avant : Bunbu sans skill">
+            <img class="curtain-after" src="assets/comparaison/bunbu-apres.webp" alt="Après : Bunbu avec Agent Skills Suite">
+            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
+            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Bunbu">
+            <div class="curtain-labels"><span>← Sans aucun skill</span><span>Avec la suite →</span></div>
+          </div>
         </article>
 
-        <article class="scenario" id="sc-cta" role="tabpanel" aria-labelledby="tab-cta" tabindex="0" hidden>
-          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>Fais-moi un encart clair pour passer à l'offre Pro.</span></p>
-          <div class="compare">
+        <!-- Cas 2 : Myrte -->
+        <article class="scenario" id="sc-myrte" role="tabpanel" aria-labelledby="tab-myrte" tabindex="0" hidden>
+          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>« Myrte — suivi d'activité douce. Retrouver sa séance du jour, activer le plan de secours ou choisir le repos sans culpabilité, et voir ses proches. »</span></p>
+          <div class="compare" data-view-side>
             <div class="pane pane-before">
               <div class="pane-head">
-                <span class="pane-tag">Sans la suite</span>
-                <span class="pane-sub">Hiérarchie absente</span>
+                <span class="pane-tag">Sans aucun skill</span>
+                <span class="pane-sub">Capture 1440×900 · rendu brut</span>
               </div>
-              <div class="app-win">
-                <div class="app-win-bar">
-                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span>sans-suite.app/upgrade</span>
-                  <span>v0</span>
-                </div>
-                <div class="app-win-body app-win-body--single">
-                  <div class="app-main">
-                    <div class="slop-pricing">
-                      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-                        <strong>Upgrade Now</strong>
-                        <span style="font-size:0.875rem;font-weight:700">Best Value 🚀</span>
-                      </div>
-                      <p style="margin:0;font-size:0.9375rem;color:var(--text-2)">Unlock infinite AI power in one click. <span class="err-pin" aria-hidden="true">1</span></p>
-                      <div class="slop-btns">
-                        <span class="slop-btn">Go <span class="err-pin" aria-hidden="true">2</span></span>
-                        <span class="slop-btn">Start <span class="err-pin" aria-hidden="true">3</span></span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <ul class="flags flags-bad" data-scroll-flags aria-label="Erreurs relevées">
-                <li><span class="flag-code">✕ 01</span><span>Promesse vague, prix et fréquence absents</span></li>
-                <li><span class="flag-code">✕ 02</span><span>Deux boutons primaires identiques sans hiérarchie</span></li>
-                <li><span class="flag-code">✕ 03</span><span>Libellés vides (« Go », « Start ») au lieu de l'action réelle</span></li>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/myrte-avant.webp" data-lightbox-title="Myrte — sans aucun skill (1440×900)">
+                <img class="shot-img" src="assets/comparaison/myrte-avant.webp" alt="Capture Myrte sans skill : colonne étroite centrée sur fond beige avec boutons empilés verticalement." width="1200" height="750" loading="lazy">
+                <span class="shot-zoom-hint">Agrandir ↗</span>
+              </button>
+              <ul class="flags flags-bad" data-scroll-flags aria-label="Limites constatées">
+                <li><span class="flag-code">✕ 01</span><span>Colonne unique 480 px perdue dans 70 % de marges vides</span></li>
+                <li><span class="flag-code">✕ 02</span><span>Vert cliché bien-être appliqué par automatisme</span></li>
+                <li><span class="flag-code">✕ 03</span><span>Semaine tronquée et encadrée en bas de page sans bilan visible</span></li>
               </ul>
             </div>
 
             <div class="pane pane-after">
               <div class="pane-head">
-                <span class="pane-tag">Avec ux-ui-design + ux-forms-navigation</span>
-                <span class="pane-sub">Clair &amp; interactif</span>
+                <span class="pane-tag">Avec Agent Skills Suite</span>
+                <span class="pane-sub">Capture 1440×900 · même prompt</span>
               </div>
-              <div class="app-win">
-                <div class="app-win-bar">
-                  <span class="app-win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span>atelier-kora.app/abonnement</span>
-                  <span>Données fictives</span>
-                </div>
-                <div class="app-win-body app-win-body--single">
-                  <div class="app-main">
-                    <div class="mock-pro-form">
-                      <div class="mock-pro-seg" role="group" aria-label="Rythme de facturation">
-                        <button type="button" data-demo-bill="annual" aria-pressed="true">Annuel (−20 %)</button>
-                        <button type="button" data-demo-bill="monthly" aria-pressed="false">Mensuel</button>
-                      </div>
-                      <p class="mock-pro-price" id="demo-price">Plan Pro — 19 € / mois</p>
-                      <p style="margin:0;font-size:0.875rem;color:var(--text-2)" id="demo-bill-note">228 € facturés par an · Exports illimités, historique 12 mois, résiliation en 1 clic.</p>
-                      <button type="button" class="mock-pro-cta" id="demo-cta-btn">Passer au plan Pro</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <ul class="flags flags-good" data-scroll-flags aria-label="Apports vérifiés">
-                <li><span class="flag-code">✓ 01</span><span>Prix transparent, unité et condition de sortie visibles</span></li>
-                <li><span class="flag-code">✓ 02</span><span>Choix binaire lisible (loi de Hick [N2])</span></li>
-                <li><span class="flag-code">✓ 03</span><span>Bouton d'action unique nommé par ce qu'il déclenche</span></li>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/myrte-apres.webp" data-lightbox-title="Myrte — avec Agent Skills Suite (1440×900)">
+                <img class="shot-img" src="assets/comparaison/myrte-apres.webp" alt="Capture Myrte avec la suite : 3 colonnes nettes (semaine à gauche, séance et 3 choix au centre, bilan et proches à droite)." width="1200" height="750" loading="lazy">
+                <span class="shot-zoom-hint">Agrandir ↗</span>
+              </button>
+              <ul class="flags flags-good" data-scroll-flags aria-label="Gains mesurés">
+                <li><span class="flag-code">✓ 01</span><span>Grille 3 colonnes exploitant 1440 px : semaine, séance et proches d'un seul coup d'œil</span></li>
+                <li><span class="flag-code">✓ 02</span><span>Hiérarchie typographique sans empilement de cartes ni décor gratuit</span></li>
+                <li><span class="flag-code">✓ 03</span><span>Partage « accord mutuel » explicité sur chaque proche</span></li>
               </ul>
             </div>
+          </div>
+
+          <div class="curtain-stage" data-view-curtain hidden>
+            <img src="assets/comparaison/myrte-avant.webp" alt="Avant : Myrte sans skill" loading="lazy">
+            <img class="curtain-after" src="assets/comparaison/myrte-apres.webp" alt="Après : Myrte avec Agent Skills Suite" loading="lazy">
+            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
+            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Myrte">
+            <div class="curtain-labels"><span>← Sans aucun skill</span><span>Avec la suite →</span></div>
+          </div>
+        </article>
+
+        <!-- Cas 3 : Mixbrary -->
+        <article class="scenario" id="sc-mixbrary" role="tabpanel" aria-labelledby="tab-mixbrary" tabindex="0" hidden>
+          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>« Mixbrary — outil DJ Windows pour trier ses remixes. Distinguer le genre du remix de celui de l'artiste et prévisualiser le dossier cible. »</span></p>
+          <div class="compare" data-view-side>
+            <div class="pane pane-before">
+              <div class="pane-head">
+                <span class="pane-tag">Sans aucun skill</span>
+                <span class="pane-sub">Capture 1440×900 · rendu brut</span>
+              </div>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/mixbrary-avant.webp" data-lightbox-title="Mixbrary — sans aucun skill (1440×900)">
+                <img class="shot-img" src="assets/comparaison/mixbrary-avant.webp" alt="Capture Mixbrary sans skill : cartes sombres bordées de bleu cyan dans une autre carte, avec emoji ampoule." width="1200" height="750" loading="lazy">
+                <span class="shot-zoom-hint">Agrandir ↗</span>
+              </button>
+              <ul class="flags flags-bad" data-scroll-flags aria-label="Limites constatées">
+                <li><span class="flag-code">✕ 01</span><span>Cartes dans des cartes + bordures néon cyan/bleu répétitives</span></li>
+                <li><span class="flag-code">✕ 02</span><span>Bouton « Valider et passer au suivant » désactivé et sans repère d'étape</span></li>
+                <li><span class="flag-code">✕ 03</span><span>Emoji 💡 décoratif et densité confuse dans la colonne droite</span></li>
+              </ul>
+            </div>
+
+            <div class="pane pane-after">
+              <div class="pane-head">
+                <span class="pane-tag">Avec Agent Skills Suite</span>
+                <span class="pane-sub">Capture 1440×900 · même prompt</span>
+              </div>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/mixbrary-apres.webp" data-lightbox-title="Mixbrary — avec Agent Skills Suite (1440×900)">
+                <img class="shot-img" src="assets/comparaison/mixbrary-apres.webp" alt="Capture Mixbrary avec la suite : vrai poste de travail 3 colonnes avec flux numéroté « 1. Qui est ce morceau / 2. Quel genre », aperçu chemin avant/après et protection vie privée." width="1200" height="750" loading="lazy">
+                <span class="shot-zoom-hint">Agrandir ↗</span>
+              </button>
+              <ul class="flags flags-good" data-scroll-flags aria-label="Gains mesurés">
+                <li><span class="flag-code">✓ 01</span><span>Poste 3 colonnes structuré : file à gauche, « 1. Qui / 2. Quel genre »</span></li>
+                <li><span class="flag-code">✓ 02</span><span>Chemin utilisateur masqué par défaut (<code>C:\Users\•••••</code>, vie privée [N1])</span></li>
+                <li><span class="flag-code">✓ 03</span><span>Aperçu « DEPUIS → VERS » exact avant tout déplacement de fichier</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="curtain-stage" data-view-curtain hidden>
+            <img src="assets/comparaison/mixbrary-avant.webp" alt="Avant : Mixbrary sans skill" loading="lazy">
+            <img class="curtain-after" src="assets/comparaison/mixbrary-apres.webp" alt="Après : Mixbrary avec Agent Skills Suite" loading="lazy">
+            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
+            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Mixbrary">
+            <div class="curtain-labels"><span>← Sans aucun skill</span><span>Avec la suite →</span></div>
           </div>
         </article>
       </div>
     </section>
+
+    <dialog class="shot-lightbox" id="shot-lightbox" closedby="any" aria-labelledby="shot-lb-title">
+      <div class="shot-lb-head">
+        <span id="shot-lb-title">Capture réelle</span>
+        <button type="button" class="btn btn-ghost" id="shot-lb-close">Fermer</button>
+      </div>
+      <img class="shot-lb-img" id="shot-lb-img" src="" alt="">
+    </dialog>
 
     <!-- BANDEAU VERS LES 73 COMPOSANTS LIVE EN CONTEXTE -->
     <section class="section" aria-labelledby="teaser-title" data-reveal>
@@ -1338,7 +1249,7 @@
     </section>
 
     <!-- [04] LES 24 SKILLS EN LISTE STRUCTURÉE (.track) -->
-    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
+    <section id="skills" class="section section-alt" aria-labelledby="skills-title" data-reveal>
       <div class="shell">
         <div class="section-head">
           <div class="head-title">
@@ -1445,7 +1356,7 @@ Construis la matrice consignes/grille, cite uniquement des sources vérifiées e
     </section>
 
     <!-- [05] QUESTIONS FRÉQUENTES CONDENSÉES + PROMPT COMPLET ACCESSIBLE -->
-    <section id="faq" class="section" aria-labelledby="faq-title">
+    <section id="faq" class="section" aria-labelledby="faq-title" data-reveal>
       <div class="shell">
         <div class="section-head">
           <div class="head-title">
@@ -1503,6 +1414,7 @@ Ne modifie aucun autre fichier du projet sans me demander.</pre>
 
   <!-- Dock organique flottant : tuiles lisibles, grossissement en cloche -->
   <nav class="site-dock island-nav" data-site-dock aria-label="Navigation du site">
+    <span class="dock-blob" aria-hidden="true"></span>
     <a class="dock-item" href="#haut" aria-current="page">
       <span class="dock-tile" aria-hidden="true">
         <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>

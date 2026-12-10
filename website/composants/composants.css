@@ -1,8 +1,8 @@
-/* Bibliothèque de composants : vrais contextes d'application + spécimens directs sans cartes
+/* Bibliothèque de composants : index direct sans cartes + cadrage 100 % du composant
    + transition d'élément partagé vers la fiche détaillée. */
 
 .lib { padding: var(--s7) 0 var(--s9); }
-.lib-hero-frame { max-width: 74ch; margin: 0 0 var(--s5); }
+.lib-hero-frame { max-width: 74ch; margin: 0 0 var(--s4); }
 .lib-head h1 {
   margin: 0;
   font: 600 clamp(2.2rem, 4.4vw, 3.5rem)/1.05 var(--serif);
@@ -10,155 +10,55 @@
 }
 .lib-lead { max-width: 64ch; margin: var(--s3) 0 0; color: var(--text-2); font-size: 1.0625rem; }
 
-/* ---------- Vitrine « En situation réelle » (3 contextes complets avec données factices) ---------- */
-.live-studio {
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  background: var(--bg-2);
-  overflow: hidden;
-  margin-bottom: var(--s7);
-}
-.ws-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px 20px;
-  flex-wrap: wrap;
-  padding: 0 18px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-.ws-tabs {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.ws-tab {
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--text-3);
-  padding: 14px 2px;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
-}
-.ws-tab:hover { color: var(--text); }
-.ws-tab[aria-selected="true"] {
-  color: var(--text);
-  border-bottom-color: var(--accent);
-}
-:root[data-theme="dark"] .ws-tab[aria-selected="true"] { border-bottom-color: var(--brass); }
-.ws-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 8px 0;
-}
-.ws-fiction-note {
-  font-family: var(--mono);
-  font-size: 12px; /* slop-ok: mention données factices */
-  font-weight: 700;
-  color: var(--text-3);
-}
-.ws-replay { min-height: 36px; padding: 0 12px; }
-
-.ws-pane[hidden] { display: none; }
-.ws-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-bottom: 1px solid var(--line);
-  background: var(--bg);
-}
-.ws-kpis > div {
-  display: grid;
-  gap: 3px;
-  padding: 14px 18px;
-  border-left: 1px solid var(--line);
-  font-variant-numeric: tabular-nums;
-}
-.ws-kpis > div:first-child { border-left: 0; }
-.ws-kpis span { font-size: 12px; /* slop-ok: libellé KPI compact */ color: var(--text-3); }
-.ws-kpis strong { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.1; color: var(--text); }
-.ws-kpis small { font-family: var(--mono); font-size: 12px; /* slop-ok: sous-titre KPI compact */ color: var(--text-2); }
-.ws-good { color: var(--good) !important; }
-
-.ws-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-}
-.ws-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.ws-panel {
-  background: var(--bg-2);
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.ws-panel--wide { grid-column: 1 / -1; }
-.ws-panel-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 10px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  font-size: 0.875rem;
-  color: var(--text-2);
-}
-.ws-inspect {
-  color: var(--brass);
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-:root[data-theme="light"] .ws-inspect { color: var(--accent); }
-.ws-inspect:hover { text-decoration: underline; }
-.ws-frame { display: block; width: 100%; height: 320px; border: 0; background: var(--bg-2); }
-
-/* ---------- Outils d'index sans cartes ni pilules ---------- */
+/* ---------- Outils d'index avec vrai champ de saisie reconnaissable ---------- */
 .lib-tools {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  margin: var(--s4) 0 var(--s3);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
+  gap: 12px 18px;
+  margin: var(--s4) 0 var(--s4);
 }
 .lib-search {
-  flex: 1 1 280px;
+  flex: 1 1 320px;
   display: flex;
   align-items: center;
-  min-height: 44px;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-3);
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease);
 }
+.lib-search:hover { border-color: var(--text-3); }
+.lib-search:focus-within {
+  border-color: var(--brass);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+:root[data-theme="light"] .lib-search:focus-within { border-color: var(--accent); }
+.lib-search svg { width: 18px; height: 18px; flex-shrink: 0; }
 .lib-search input {
   flex: 1;
   min-width: 0;
   border: 0;
   background: transparent;
   color: var(--text);
-  font-family: var(--mono);
-  font-size: 0.9375rem;
-  padding: 6px 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  padding: 8px 0;
 }
 .lib-search input::placeholder { color: var(--text-3); }
 .lib-search input:focus-visible { outline: none; }
-.lib-search:focus-within { box-shadow: inset 0 -2px 0 var(--brass); }
 
 .lib-sort {
-  min-height: 38px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: transparent;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
   color: var(--text);
   font-family: var(--mono);
   font-size: 0.875rem;
@@ -193,7 +93,7 @@
 .lib-jump a:hover { color: var(--text); border-bottom-color: var(--brass); }
 .lib-jump span { font-family: var(--mono); font-size: 0.875rem; color: var(--brass); font-variant-numeric: tabular-nums; }
 
-/* ---------- Spécimens directs (zéro carte, zéro ombre, plateau live + légende ouverte) ---------- */
+/* ---------- Spécimens directs (zéro carte, zéro ombre, cadrage 100 % du composant) ---------- */
 .lib-sec { padding: var(--s6) 0 var(--s4); scroll-margin-top: 76px; }
 .lib-sec[hidden] { display: none; }
 .sec-head {
@@ -210,7 +110,7 @@
 .sec-count { color: var(--brass); font: 700 0.875rem/1 var(--mono); font-variant-numeric: tabular-nums; }
 .sec-head p { margin: 0; color: var(--text-2); max-width: 54ch; }
 
-.specimen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 30px 22px; }
+.specimen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px 24px; }
 .specimen {
   display: flex;
   flex-direction: column;
@@ -224,12 +124,13 @@
 
 .specimen-stage {
   position: relative;
-  height: 204px;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
+  border-radius: 8px;
   background: var(--bg-2);
   overflow: hidden;
-  transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  transition: border-color var(--fast) var(--ease), transform 320ms var(--ease); /* slop-ok: léger soulèvement de vignette au survol */
 }
 .specimen:hover .specimen-stage {
   border-color: var(--brass);
@@ -253,12 +154,12 @@
   top: 0;
   left: 0;
   width: 640px;
-  height: 408px;
+  height: 400px;
   border: 0;
   transform-origin: top left;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 240ms var(--ease);
+  transition: opacity 260ms var(--ease);
 }
 .specimen-frame.is-loaded { opacity: 1; }
 
@@ -309,7 +210,7 @@
 
 /* Transition d'élément partagé vers la fiche modale */
 ::view-transition-group(comp-morph-stage) {
-  animation-duration: 320ms; /* slop-ok: transition d'élément partagé FLIP */
+  animation-duration: 340ms; /* slop-ok: transition d'élément partagé FLIP */
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -403,24 +304,15 @@
 .lot-actions { display: flex; gap: 8px; }
 .empty { padding: 32px 0; color: var(--text-2); border-top: 1px solid var(--line); }
 
-@media (max-width: 900px) {
-  .ws-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ws-kpis > div { border-bottom: 1px solid var(--line); }
-  .ws-grid, .ws-grid--two { grid-template-columns: 1fr; }
-}
 @media (max-width: 760px) {
   .pitch, .devices { grid-template-columns: 1fr; }
   .stage .seg { display: none; }
-  .stage-view iframe, .ws-frame { height: 300px; }
+  .stage-view iframe { height: 320px; }
   .dialog-body { padding: 18px 16px 32px; }
   .specimen-grid { grid-template-columns: 1fr; }
 }
-@media (max-width: 480px) {
-  .ws-kpis { grid-template-columns: 1fr; }
-  .ws-kpis > div { border-left: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .ws-tab, .specimen-stage, .specimen-frame, .lib-jump a { transition: none; }
+  .specimen-stage, .specimen-frame, .lib-jump a, .lib-search { transition: none; }
   .specimen:hover .specimen-stage { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

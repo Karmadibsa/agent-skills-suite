@@ -41,8 +41,9 @@
   --brand-ink: #FFFFFF;
   --focus: #EAB86B;
   --nav-glass: rgba(8, 13, 16, 0.84);
-  --dock-glass: rgba(18, 28, 35, 0.90);
-  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(234, 184, 107, 0.28), 0 18px 46px rgba(0, 0, 0, 0.62);
+  --dock-glass: rgba(16, 25, 32, 0.90);
+  --dock-blob: rgba(234, 184, 107, 0.16);
+  --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 46px rgba(0, 0, 0, 0.62);
   --backdrop: rgba(4, 7, 9, 0.78);
   --beam: radial-gradient(ellipse 72% 48% at 50% -4%, rgba(234, 184, 107, 0.22), rgba(200, 35, 35, 0.08) 46%, transparent 74%);
   --grid: rgba(255, 255, 255, 0.06);
@@ -97,6 +98,7 @@
   --focus: #C82323;
   --nav-glass: rgba(245, 243, 238, 0.88);
   --dock-glass: rgba(255, 255, 255, 0.92);
+  --dock-blob: rgba(200, 35, 35, 0.11);
   --shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 0 0 1px rgba(17, 22, 26, 0.14), 0 16px 40px rgba(17, 22, 26, 0.18);
   --backdrop: rgba(8, 13, 16, 0.48);
   --beam: radial-gradient(ellipse 72% 48% at 50% -4%, rgba(200, 35, 35, 0.10), rgba(148, 86, 8, 0.06) 46%, transparent 74%);
@@ -244,7 +246,7 @@ button, input, select { font-family: inherit; }
   transition: background-color 420ms var(--ease), color 420ms var(--ease), border-color 420ms var(--ease), box-shadow 420ms var(--ease); /* slop-ok: fondu de bascule clair-sombre */
 }
 
-/* ---------- Dock organique flottant (tuiles lisibles, grossissement en cloche, point actif laiton) ---------- */
+/* ---------- Dock organique pur (une seule capsule, pastille liquide glissante, zéro card dans card) ---------- */
 .site-dock.island-nav {
   position: fixed;
   left: 50%;
@@ -252,83 +254,74 @@ button, input, select { font-family: inherit; }
   transform: translateX(-50%);
   z-index: 85;
   display: inline-flex;
-  align-items: flex-end;
-  gap: 6px;
+  align-items: center;
+  gap: 2px;
   max-width: calc(100vw - 16px);
-  padding: 8px 10px 10px;
-  border-radius: 24px;
+  padding: 6px;
+  border-radius: 28px;
   background: var(--dock-glass);
   backdrop-filter: blur(18px) saturate(1.35);
   -webkit-backdrop-filter: blur(18px) saturate(1.35);
   box-shadow: var(--shadow-dock);
 }
-:root[data-theme="light"] .site-dock.island-nav {
-  background: var(--dock-glass);
-  box-shadow: var(--shadow-dock);
+.dock-blob {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  height: calc(100% - 12px);
+  width: 0;
+  border-radius: 22px; /* concentrique : 22px + 6px padding = 28px */
+  background: var(--dock-blob);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 220ms var(--ease);
 }
 
 .dock-item {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-width: 72px;
-  padding: 4px 6px 8px;
+  gap: 3px;
+  min-width: 74px;
+  padding: 7px 10px 8px;
   border: 0;
-  border-radius: 16px;
+  border-radius: 22px;
   background: transparent;
   color: var(--text-2);
   font-family: var(--font);
   text-decoration: none;
   cursor: pointer;
   flex-shrink: 0;
-  transform-origin: center bottom;
-  transition: color var(--fast) var(--ease);
+  transition: color 220ms var(--ease);
 }
 .dock-item:hover { color: var(--text); }
 .dock-tile {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 13px;
-  background: var(--surface-2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px var(--line);
-  color: var(--text);
-  transition: background-color var(--fast) var(--ease), color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+  width: 24px;
+  height: 22px;
+  color: currentColor;
+  transition: transform 280ms var(--ease);
 }
-:root[data-theme="light"] .dock-tile {
-  background: var(--bg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px var(--line);
-}
-.dock-item:hover .dock-tile {
-  background: var(--surface);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px var(--brass);
-}
-:root[data-theme="light"] .dock-item:hover .dock-tile {
-  box-shadow: inset 0 0 0 1px var(--accent);
-}
+.dock-item:hover .dock-tile { transform: translateY(-2px) scale(1.08); }
 .dock-tile svg { width: 19px; height: 19px; }
 .dock-lbl {
-  font-size: 12px; /* slop-ok: étiquette compacte de tuile de dock */
+  font-size: 12px; /* slop-ok: étiquette compacte de dock */
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
 }
 
 .dock-item[aria-current="page"] { color: var(--brass); }
-.dock-item[aria-current="page"] .dock-tile {
-  background: var(--brass);
-  color: var(--brass-ink);
-  box-shadow: var(--shadow-card);
-}
 .dock-item[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 1px;
+  bottom: 2px;
   width: 5px;
   height: 5px;
   margin-left: -2.5px;
@@ -336,19 +329,16 @@ button, input, select { font-family: inherit; }
   background: var(--brass);
 }
 :root[data-theme="light"] .dock-item[aria-current="page"] { color: var(--accent); }
-:root[data-theme="light"] .dock-item[aria-current="page"] .dock-tile {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: var(--shadow-card);
-}
 :root[data-theme="light"] .dock-item[aria-current="page"]::after { background: var(--accent); }
 
 .dock-sep {
+  position: relative;
+  z-index: 1;
   align-self: center;
   width: 1px;
-  height: 36px;
-  margin: 0 2px 6px;
-  background: var(--line-strong);
+  height: 28px;
+  margin: 0 3px;
+  background: var(--line);
   flex-shrink: 0;
 }
 
@@ -554,11 +544,12 @@ dialog.cmdk-dialog::backdrop { background: var(--backdrop); }
 }
 
 @media (max-width: 440px) {
-  .site-dock.island-nav { gap: 2px; padding: 6px 6px 8px; border-radius: 20px; max-width: calc(100vw - 12px); }
-  .dock-item { min-width: 0; padding: 3px 5px 6px; }
-  .dock-tile { width: 34px; height: 34px; border-radius: 10px; }
+  .site-dock.island-nav { gap: 1px; padding: 5px; border-radius: 22px; max-width: calc(100vw - 12px); }
+  .dock-blob { top: 5px; height: calc(100% - 10px); border-radius: 17px; }
+  .dock-item { min-width: 0; padding: 5px 7px 6px; border-radius: 17px; }
+  .dock-tile { width: 20px; height: 18px; }
   .dock-tile svg { width: 16px; height: 16px; }
-  .dock-sep { height: 28px; margin: 0 1px 4px; }
+  .dock-sep { height: 22px; margin: 0 1px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

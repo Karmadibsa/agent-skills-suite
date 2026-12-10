@@ -55,115 +55,8 @@
     <header class="lib-head">
       <div class="lib-hero-frame">
         <h1><span class="mono-mark">[<span id="comp-hero-count" data-count="73">73</span>]</span> composants vivants.</h1>
-        <p class="lib-lead">D'abord en situation réelle dans trois espaces de travail complets avec données factices, puis directement en spécimens ouverts — cliquez pour ouvrir avec transition d'élément partagé.</p>
+        <p class="lib-lead">Chaque composant s'affiche en direct et en entier ci-dessous, dans le thème actif du site. Cliquez sur n'importe lequel pour l'ouvrir par transition d'élément partagé et copier son code.</p>
       </div>
-
-      <!-- Vitrine contextualisée : 3 vrais tableaux de bord avec données factices -->
-      <section class="live-studio" aria-label="Exemples en situation réelle">
-        <div class="ws-head">
-          <div class="ws-tabs" role="tablist" aria-label="Choisir un contexte d'application">
-            <button type="button" role="tab" class="ws-tab" id="ws-tab-saas" aria-controls="ws-saas" aria-selected="true">Cockpit SaaS · Atelier Kora</button>
-            <button type="button" role="tab" class="ws-tab" id="ws-tab-ops" aria-controls="ws-ops" aria-selected="false" tabindex="-1">Fiabilité &amp; Ops · Infra Studio</button>
-            <button type="button" role="tab" class="ws-tab" id="ws-tab-produit" aria-controls="ws-produit" aria-selected="false" tabindex="-1">Pilotage Produit · Équipe Produit</button>
-          </div>
-          <div class="ws-actions">
-            <span class="ws-fiction-note">Données factices</span>
-            <button type="button" class="btn btn-ghost ws-replay" id="ws-replay">↻ Rejouer les animations</button>
-          </div>
-        </div>
-
-        <!-- Contexte 1 : Cockpit SaaS -->
-        <div class="ws-pane" id="ws-saas" role="tabpanel" aria-labelledby="ws-tab-saas">
-          <div class="ws-kpis">
-            <div><span>MRR net (nov.)</span><strong>42 800 €</strong><small class="ws-good">↑ +12,4 % vs oct.</small></div>
-            <div><span>Objectif trimestriel</span><strong>107 % atteint</strong><small>Cible 40 000 €</small></div>
-            <div><span>Conversion essai → Pro</span><strong>18,6 %</strong><small class="ws-good">+2,1 pts sur 30 j</small></div>
-            <div><span>Attrition nette</span><strong>2,1 %</strong><small>Seuil alerte &lt; 3,5 %</small></div>
-          </div>
-          <div class="ws-grid">
-            <article class="ws-panel">
-              <div class="ws-panel-bar">
-                <span>Tendance revenus · <code>line-chart</code></span>
-                <a href="#line-chart" class="ws-inspect" data-inspect-slug="line-chart">Inspecter &amp; code ↗</a>
-              </div>
-              <iframe class="ws-frame" data-slug="line-chart" title="Démo live line-chart dans Cockpit SaaS"></iframe>
-            </article>
-            <article class="ws-panel">
-              <div class="ws-panel-bar">
-                <span>Ventilation budget · <code>sankey-diagram</code></span>
-                <a href="#sankey-diagram" class="ws-inspect" data-inspect-slug="sankey-diagram">Inspecter &amp; code ↗</a>
-              </div>
-              <iframe class="ws-frame" data-slug="sankey-diagram" title="Démo live sankey-diagram dans Cockpit SaaS"></iframe>
-            </article>
-            <article class="ws-panel ws-panel--wide">
-              <div class="ws-panel-bar">
-                <span>Entonnoir d'acquisition · <code>funnel-chart</code></span>
-                <a href="#funnel-chart" class="ws-inspect" data-inspect-slug="funnel-chart">Inspecter &amp; code ↗</a>
-              </div>
-              <iframe class="ws-frame" data-slug="funnel-chart" title="Démo live funnel-chart dans Cockpit SaaS"></iframe>
-            </article>
-          </div>
-        </div>
-
-        <!-- Contexte 2 : Fiabilité & Ops -->
-        <div class="ws-pane" id="ws-ops" role="tabpanel" aria-labelledby="ws-tab-ops" hidden>
-          <div class="ws-kpis">
-            <div><span>Disponibilité 90 j</span><strong>99,94 %</strong><small class="ws-good">SLO 99,90 % tenu</small></div>
-            <div><span>Latence API p95</span><strong>112 ms</strong><small>Budget &lt; 200 ms</small></div>
-            <div><span>Déploiements / sem.</span><strong>14</strong><small>0 rollback critique</small></div>
-            <div><span>Budget requêtes</span><strong>68 % utilisé</strong><small>Fin de mois +11 j</small></div>
-          </div>
-          <div class="ws-grid">
-            <article class="ws-panel">
-              <div class="ws-panel-bar">
-                <span>Historique des services · <code>status-history</code></span>
-                <a href="#status-history" class="ws-inspect" data-inspect-slug="status-history">Inspecter &amp; code ↗</a>
-              </div>
-              <iframe class="ws-frame" data-slug="status-history" title="Démo live status-history dans Infra Studio"></iframe>
-            </article>
-            <article class="ws-panel">
-              <div class="ws-panel-bar">
-                <span>Cadence d'incidents · <code>calendar-heatmap</code></span>
-                <a href="#calendar-heatmap" class="ws-inspect" data-inspect-slug="calendar-heatmap">Inspecter &amp; code ↗</a>
-              </div>
-              <iframe class="ws-frame" data-slug="calendar-heatmap" title="Démo live calendar-heatmap dans Infra Studio"></iframe>
-            </article>
-            <article class="ws-panel ws-panel--wide">
-              <div class="ws-panel-bar">
-                <span>Projection de quota · <code>quota-forecast</code></span>
-                <a href="#quota-forecast" class="ws-inspect" data-inspect-slug="quota-forecast">Inspecter &amp; code ↗</a>
-              </div>
-              <iframe class="ws-frame" data-slug="quota-forecast" title="Démo live quota-forecast dans Infra Studio"></iframe>
-            </article>
-          </div>
-        </div>
-
-        <!-- Contexte 3 : Pilotage Produit -->
-        <div class="ws-pane" id="ws-produit" role="tabpanel" aria-labelledby="ws-tab-produit" hidden>
-          <div class="ws-kpis">
-            <div><span>Cycle actif</span><strong>Sprint 14</strong><small>Reste 4 jours ouvrés</small></div>
-            <div><span>Tickets livrés</span><strong>18 / 21</strong><small class="ws-good">86 % complété</small></div>
-            <div><span>Temps médian revue</span><strong>3 h 20</strong><small>Cible &lt; 6 h</small></div>
-            <div><span>Dette bloquante</span><strong>0</strong><small class="ws-good">Audits au vert</small></div>
-          </div>
-          <div class="ws-grid ws-grid--two">
-            <article class="ws-panel">
-              <div class="ws-panel-bar">
-                <span>Tableau de flux · <code>kanban-board</code></span>
-                <a href="#kanban-board" class="ws-inspect" data-inspect-slug="kanban-board">Inspecter &amp; code ↗</a>
-              </div>
-              <iframe class="ws-frame" data-slug="kanban-board" title="Démo live kanban-board dans Pilotage Produit"></iframe>
-            </article>
-            <article class="ws-panel">
-              <div class="ws-panel-bar">
-                <span>Répartition par lot · <code>stacked-bars</code></span>
-                <a href="#stacked-bars" class="ws-inspect" data-inspect-slug="stacked-bars">Inspecter &amp; code ↗</a>
-              </div>
-              <iframe class="ws-frame" data-slug="stacked-bars" title="Démo live stacked-bars dans Pilotage Produit"></iframe>
-            </article>
-          </div>
-        </div>
-      </section>
     </header>
 
     <div id="view"></div>
@@ -196,6 +89,7 @@
 
   <!-- Dock organique flottant -->
   <nav class="site-dock island-nav" data-site-dock aria-label="Navigation du site">
+    <span class="dock-blob" aria-hidden="true"></span>
     <a class="dock-item" href="../">
       <span class="dock-tile" aria-hidden="true">
         <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>

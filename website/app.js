@@ -1,6 +1,6 @@
 /* Agent Skills Suite — Accueil court & dynamique (Galerie Startup).
-   Fond réactif canvas, mot rotatif mesuré sans saut, démos Avant/Après interactives,
-   entièrement coupés sous prefers-reduced-motion: reduce. */
+   Fond réactif canvas, mot rotatif mesuré sans saut, comparateur réel Avant/Après,
+   révélations fluides et échelonnées au scroll, coupées sous prefers-reduced-motion: reduce. */
 (() => {
   'use strict';
 
@@ -29,7 +29,7 @@
     let dpr = 1;
     let heroVisible = true;
     let raf = 0;
-    const ptr = { x: 0.5, y: 0.36, tx: 0.5, ty: 0.36, active: false };
+    const ptr = { x: 0.5, y: 0.36, tx: 0.5, ty: 0.36 };
 
     function resizeCanvas() {
       const rect = heroSec.getBoundingClientRect();
@@ -52,7 +52,6 @@
       const mx = ptr.x * cw;
       const my = ptr.y * ch;
 
-      /* Halo doux réactif au pointeur */
       const rad = Math.max(260, Math.min(cw * 0.42, 480));
       const g = ctx.createRadialGradient(mx, my, 0, mx, my, rad);
       if (isLight) {
@@ -67,7 +66,6 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, cw, ch);
 
-      /* Repères d'atelier réactifs aux nœuds de la grille */
       const step = 56;
       const cols = Math.ceil(cw / step) + 1;
       const rows = Math.ceil(ch / step) + 1;
@@ -120,12 +118,10 @@
       const rect = heroSec.getBoundingClientRect();
       ptr.tx = Math.max(0, Math.min(1, (e.clientX - rect.left) / (rect.width || 1)));
       ptr.ty = Math.max(0, Math.min(1, (e.clientY - rect.top) / (rect.height || 1)));
-      ptr.active = true;
     });
     heroSec.addEventListener('pointerleave', () => {
       ptr.tx = 0.5;
       ptr.ty = 0.36;
-      ptr.active = false;
     });
 
     if ('IntersectionObserver' in window) {
@@ -272,7 +268,7 @@
     }
   }
 
-  /* ---------- 5. Onglets & contrôles interactifs Avant / Après ---------- */
+  /* ---------- 5. Comparateur vrai Avant / Après (onglets + rideau + lightbox) ---------- */
   function setupTabs(list) {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
     const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
@@ -302,96 +298,37 @@
   }
   document.querySelectorAll('[role="tablist"]').forEach(setupTabs);
 
-  const DEMO_PERIODS = {
-    '30j': {
-      label: 'MRR net · 30 derniers jours',
-      val: '42 800 €',
-      delta: '↑ +12,4 % vs oct. · Cible 40 000 € dépassée',
-      targetY: 32,
-      targetText: 'Cible 40 k€',
-      path: 'M6 76 L68 64 L130 68 L192 44 L254 30 L314 14',
-      r1: '+6 400 €',
-      r2: '+2 150 €',
-      r3: '−950 €',
-      alert: 'Seuil d\'alerte : agir si < 38 000 €'
-    },
-    '90j': {
-      label: 'Revenus · 90 derniers jours',
-      val: '124 500 €',
-      delta: '↑ +18,1 % vs T2 · Cible 118 000 € dépassée',
-      targetY: 38,
-      targetText: 'Cible 118 k€',
-      path: 'M6 78 L68 70 L130 58 L192 52 L254 34 L314 16',
-      r1: '+18 900 €',
-      r2: '+6 400 €',
-      r3: '−2 700 €',
-      alert: 'Seuil d\'alerte : agir si < 110 000 €'
-    },
-    '12m': {
-      label: 'ARR cumulé · 12 derniers mois',
-      val: '486 000 €',
-      delta: '↑ +34,0 % sur 1 an · Cible 450 000 € dépassée',
-      targetY: 28,
-      targetText: 'Cible 450 k€',
-      path: 'M6 82 L68 72 L130 60 L192 48 L254 32 L314 10',
-      r1: '+74 200 €',
-      r2: '+28 500 €',
-      r3: '−11 400 €',
-      alert: 'Seuil d\'alerte : agir si < 420 000 €'
-    }
-  };
-
-  document.querySelectorAll('[data-demo-period]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const data = DEMO_PERIODS[btn.dataset.demoPeriod];
-      if (!data) return;
-      document.querySelectorAll('[data-demo-period]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      document.getElementById('demo-kpi-label').textContent = data.label;
-      document.getElementById('demo-kpi-val').textContent = data.val;
-      document.getElementById('demo-kpi-delta').textContent = data.delta;
-      document.getElementById('demo-row-1').textContent = data.r1;
-      document.getElementById('demo-row-2').textContent = data.r2;
-      document.getElementById('demo-row-3').textContent = data.r3;
-      document.getElementById('demo-kpi-alert').textContent = data.alert;
-
-      const tLine = document.getElementById('demo-chart-target-line');
-      const tTxt = document.getElementById('demo-chart-target-txt');
-      const pEl = document.getElementById('demo-chart-path');
-      if (tLine) { tLine.setAttribute('y1', String(data.targetY)); tLine.setAttribute('y2', String(data.targetY)); }
-      if (tTxt) { tTxt.setAttribute('y', String(data.targetY - 9)); tTxt.textContent = data.targetText; }
-      if (pEl) {
-        pEl.setAttribute('d', data.path);
-        const pane = pEl.closest('.pane-after');
-        if (pane && !reducedMotion()) {
-          pane.classList.remove('is-flagged-anim');
-          void pEl.getBoundingClientRect();
-          pane.classList.add('is-flagged-anim');
-        }
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-demo-bill]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const annual = btn.dataset.demoBill === 'annual';
-      document.querySelectorAll('[data-demo-bill]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      const priceEl = document.getElementById('demo-price');
-      const noteEl = document.getElementById('demo-bill-note');
-      if (priceEl) priceEl.textContent = annual ? 'Plan Pro — 19 € / mois' : 'Plan Pro — 24 € / mois';
-      if (noteEl) {
-        noteEl.textContent = annual
-          ? '228 € facturés par an · Exports illimités, historique 12 mois, résiliation en 1 clic.'
-          : '24 € facturés chaque mois, sans engagement · Résiliation en 1 clic.';
-      }
-    });
-  });
-
-  const demoCtaBtn = document.getElementById('demo-cta-btn');
-  if (demoCtaBtn) {
-    demoCtaBtn.addEventListener('click', () => toast('Aperçu interactif : action claire nommée avant le clic'));
+  const viewBtns = [...document.querySelectorAll('[data-demo-view]')];
+  function setDemoView(mode) {
+    viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.demoView === mode)));
+    document.querySelectorAll('[data-view-side]').forEach((el) => { el.hidden = mode !== 'side'; });
+    document.querySelectorAll('[data-view-curtain]').forEach((el) => { el.hidden = mode !== 'curtain'; });
   }
+  viewBtns.forEach((btn) => btn.addEventListener('click', () => setDemoView(btn.dataset.demoView)));
 
-  /* ---------- 6. Drapeaux d'erreur & tracé de la courbe au défilement ---------- */
+  document.querySelectorAll('.curtain-range').forEach((range) => {
+    const stage = range.closest('.curtain-stage');
+    range.addEventListener('input', () => {
+      if (stage) stage.style.setProperty('--split', `${range.value}%`);
+    });
+  });
+
+  const lightbox = document.getElementById('shot-lightbox');
+  const lbImg = document.getElementById('shot-lb-img');
+  const lbTitle = document.getElementById('shot-lb-title');
+  const lbClose = document.getElementById('shot-lb-close');
+  document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!lightbox || !lbImg || !lbTitle) return;
+      lbImg.src = btn.dataset.lightboxSrc;
+      lbImg.alt = btn.dataset.lightboxTitle || 'Capture complète';
+      lbTitle.textContent = btn.dataset.lightboxTitle || 'Capture réelle';
+      lightbox.showModal();
+    });
+  });
+  if (lbClose && lightbox) lbClose.addEventListener('click', () => lightbox.close());
+
+  /* ---------- 6. Constats au scroll ---------- */
   function triggerFlagsIn(scope) {
     const items = [...scope.querySelectorAll('[data-scroll-flags] li')];
     items.forEach((li, idx) => {
@@ -399,9 +336,8 @@
         li.classList.add('is-flagged');
         return;
       }
-      setTimeout(() => li.classList.add('is-flagged'), idx * 130);
+      setTimeout(() => li.classList.add('is-flagged'), idx * 110);
     });
-    scope.querySelectorAll('.pane-after').forEach((p) => p.classList.add('is-flagged-anim'));
   }
 
   const demoSec = document.getElementById('demo');
@@ -417,7 +353,7 @@
             demoIO.disconnect();
           }
         });
-      }, { threshold: 0.22 });
+      }, { threshold: 0.18 });
       demoIO.observe(demoSec);
     }
   }
@@ -483,20 +419,66 @@
     modeWrap.hidden = false;
   }
 
-  /* ---------- 9. Révélations GPU & barre de lecture ---------- */
+  /* ---------- 9. Révélations GPU douces et échelonnées sur toute la page + barre de lecture ---------- */
   const revealEls = [...document.querySelectorAll('[data-reveal]')];
+  const staggerTargets = [...document.querySelectorAll('.layers li, .scale li, .pack-card, .track-item, .faq-list details')];
+
+  function sweepVisibleOnScroll() {
+    if (reducedMotion()) return;
+    const limit = window.innerHeight * 0.98;
+    revealEls.forEach((el) => {
+      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= limit) {
+        el.classList.add('is-visible');
+      }
+    });
+    let burst = 0;
+    staggerTargets.forEach((el) => {
+      if (el.getAttribute('data-stagger') === 'wait' && el.getBoundingClientRect().top <= limit) {
+        el.style.setProperty('--stagger-delay', `${Math.min(180, burst * 36)}ms`);
+        burst++;
+        el.setAttribute('data-stagger', 'in');
+      }
+    });
+  }
+
   if (reducedMotion()) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
+    staggerTargets.forEach((el) => el.setAttribute('data-stagger', 'in'));
   } else {
     const revIO = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           entry.target.classList.add('is-visible');
           revIO.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
-    revealEls.forEach((el) => revIO.observe(el));
+    }, { threshold: 0.04, rootMargin: '0px 0px -3% 0px' });
+    revealEls.forEach((el) => {
+      if (el.getBoundingClientRect().top <= window.innerHeight * 0.96) el.classList.add('is-visible');
+      else revIO.observe(el);
+    });
+
+    const foldY = window.innerHeight * 0.96;
+    const stagIO = new IntersectionObserver((entries) => {
+      let burst = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight) return;
+        const delay = Math.min(180, burst * 36);
+        burst++;
+        entry.target.style.setProperty('--stagger-delay', `${delay}ms`);
+        entry.target.setAttribute('data-stagger', 'in');
+        stagIO.unobserve(entry.target);
+      });
+    }, { threshold: 0.04, rootMargin: '0px 0px -3% 0px' });
+
+    staggerTargets.forEach((el) => {
+      if (el.getBoundingClientRect().top > foldY) {
+        el.setAttribute('data-stagger', 'wait');
+        stagIO.observe(el);
+      } else {
+        el.setAttribute('data-stagger', 'in');
+      }
+    });
   }
 
   function updateReadingBar() {
@@ -512,9 +494,13 @@
       requestAnimationFrame(() => {
         ticking = false;
         updateReadingBar();
+        sweepVisibleOnScroll();
       });
     }
   }, { passive: true });
-  window.addEventListener('resize', updateReadingBar);
+  window.addEventListener('resize', () => {
+    updateReadingBar();
+    sweepVisibleOnScroll();
+  });
   updateReadingBar();
 })();
