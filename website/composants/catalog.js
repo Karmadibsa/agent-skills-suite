@@ -26,7 +26,33 @@ window.COMPONENT_CATALOG = [
       "css": "dock.css",
       "js": "dock.js",
       "note": "Collez le HTML là où vous voulez le dock, puis chargez dock.css et dock.js. Les couleurs se règlent avec les variables --dock-* en haut du CSS ; branchez vos actions sur le clic de chaque bouton."
-    }
+    },
+    "controls": [
+      {
+        "id": "max",
+        "label": "Taille max au survol",
+        "type": "range",
+        "target": "[data-dock]",
+        "attr": "data-max",
+        "default": 80,
+        "min": 56,
+        "max": 104,
+        "step": 4,
+        "unit": "px"
+      },
+      {
+        "id": "range",
+        "label": "Portée de la vague",
+        "type": "range",
+        "target": "[data-dock]",
+        "attr": "data-range",
+        "default": 140,
+        "min": 80,
+        "max": 220,
+        "step": 10,
+        "unit": "px"
+      }
+    ]
   },
   {
     "slug": "magnetic-button",
@@ -47,7 +73,32 @@ window.COMPONENT_CATALOG = [
       "css": "magnetic.css",
       "js": "magnetic.js",
       "note": "Ajoutez data-magnetic (force, 0.35 par défaut) et data-radius (zone d'attraction en px) sur un bouton ou un lien, avec le libellé dans .mag-label. Le déplacement est plafonné à 14 px."
-    }
+    },
+    "controls": [
+      {
+        "id": "strength",
+        "label": "Force magnétique",
+        "type": "range",
+        "target": "[data-magnetic]",
+        "attr": "data-magnetic",
+        "default": 0.35,
+        "min": 0.1,
+        "max": 0.65,
+        "step": 0.05
+      },
+      {
+        "id": "radius",
+        "label": "Rayon d'attraction",
+        "type": "range",
+        "target": "[data-magnetic]",
+        "attr": "data-radius",
+        "default": 80,
+        "min": 40,
+        "max": 160,
+        "step": 10,
+        "unit": "px"
+      }
+    ]
   },
   {
     "slug": "tilt-card",
@@ -69,7 +120,32 @@ window.COMPONENT_CATALOG = [
       "css": "tilt.css",
       "js": "tilt.js",
       "note": "Placez la carte .tilt dans un .tilt-wrap (qui porte la perspective). data-tilt règle l'inclinaison maximale en degrés. Le contenu reste un vrai lien ou bouton."
-    }
+    },
+    "controls": [
+      {
+        "id": "tilt",
+        "label": "Inclinaison max",
+        "type": "range",
+        "target": "[data-tilt]",
+        "attr": "data-tilt",
+        "default": 8,
+        "min": 2,
+        "max": 16,
+        "step": 1,
+        "unit": "deg"
+      },
+      {
+        "id": "glare",
+        "label": "Intensité du reflet",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--tilt-glare-max",
+        "default": 0.28,
+        "min": 0,
+        "max": 0.55,
+        "step": 0.05
+      }
+    ]
   },
   {
     "slug": "spotlight-card",
@@ -91,7 +167,21 @@ window.COMPONENT_CATALOG = [
       "css": "spotlight.css",
       "js": "spotlight.js",
       "note": "Mettez data-spotlight sur la grille et la classe .spot sur chaque carte. La couleur de la lumière se règle avec --spot-light ; un lien dans le titre rend toute la carte cliquable."
-    }
+    },
+    "controls": [
+      {
+        "id": "spotSize",
+        "label": "Diamètre du faisceau",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--spot-size",
+        "unit": "px",
+        "default": 260,
+        "min": 140,
+        "max": 420,
+        "step": 20
+      }
+    ]
   },
   {
     "slug": "parallax-layers",
@@ -664,7 +754,21 @@ window.COMPONENT_CATALOG = [
       "css": "rings.css",
       "js": "rings.js",
       "note": "Un anneau par li de .rings-legend, de l'extérieur vers l'intérieur : data-value, data-goal, data-unit et --ring pour la couleur. element.update([v1, v2, v3]) change les valeurs. Épaisseur et écart avec data-stroke et data-gap."
-    }
+    },
+    "controls": [
+      {
+        "id": "ringsSize",
+        "label": "Diamètre des anneaux",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--rings-size",
+        "unit": "px",
+        "default": 200,
+        "min": 140,
+        "max": 280,
+        "step": 10
+      }
+    ]
   },
   {
     "slug": "chat-layout",
@@ -708,7 +812,21 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "bars.css",
       "note": "Sans JS : --bars-max sur la liste (plus grande valeur), --v sur chaque li, classe is-focus sur la barre à mettre en avant. Triez les données avant de les écrire."
-    }
+    },
+    "controls": [
+      {
+        "id": "barHeight",
+        "label": "Épaisseur des barres",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--bars-h",
+        "unit": "px",
+        "default": 22,
+        "min": 12,
+        "max": 36,
+        "step": 2
+      }
+    ]
   },
   {
     "slug": "line-chart",
@@ -731,7 +849,21 @@ window.COMPONENT_CATALOG = [
       "css": "line.css",
       "js": "line.js",
       "note": "Les données sont dans le script JSON .line-json (unit, zero, labels, series). La première série est mise en avant, les autres en retrait. Hauteur avec --line-height ; redessinée quand la largeur change."
-    }
+    },
+    "controls": [
+      {
+        "id": "lineHeight",
+        "label": "Hauteur du tracé",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--line-height",
+        "unit": "px",
+        "default": 320,
+        "min": 200,
+        "max": 420,
+        "step": 20
+      }
+    ]
   },
   {
     "slug": "sankey-diagram",
@@ -1746,5 +1878,108 @@ window.COMPONENT_CATALOG = [
       "js": "reading.js",
       "note": "Le script lit les h2[id] dans [data-reader], estime la durée à 230 mots/min et met à jour aria-current=\"location\" ainsi que les barres de progression."
     }
+  },
+  {
+    "slug": "notch-dock",
+    "family": "Se repérer et naviguer",
+    "status": "ready",
+    "name": "Dock latéral en encoche",
+    "terms": [
+      "edge-docked side dock",
+      "notch dock",
+      "concave corner dock",
+      "satellite dock"
+    ],
+    "question": "Comment garder une navigation latérale expressive et soudée au bord sans manger la largeur utile ?",
+    "twist": "Une encoche soudée au bord par deux arrondis inversés en S, prolongée par une bulle détachée et un effet loupe au survol.",
+    "what": "Une pilule verticale ancrée à même le bord gauche ou droit de la fenêtre, raccordée par deux épaules concaves sans coupure ni carte flottante. Les icônes grossissent en courbe en cloche au survol et un bouton satellite circulaire complète l'encoche en dessous.",
+    "use": "Portfolio, outil créatif, application pleine largeur où chaque pixel compte et où les repères restent toujours à portée de main.",
+    "avoid": "Navigation profonde à plus de 6 rubriques, barre contenant des libellés permanents ou du texte long.",
+    "phone": "L'encoche descend se souder au bord inférieur au centre avec ses deux épaules concaves latérales, les cibles passent à 44 px et la bulle détachée vient se placer à droite.",
+    "reduced": "Effet loupe et transitions coupés net : seul le fond contrasté et l'indicateur de page active signalent l'élément focalisé ou sélectionné.",
+    "keyboard": "Tabindex itinérant sur les boutons d'icônes (flèches haut/bas sur ordinateur, gauche/droite sur mobile, Origine et Fin) ; bulle détachée avec aria-pressed.",
+    "note": "Comportement attendu : 5 icônes au plus, SVG d'arrondis inversés héritant de --nd-surface, effet loupe sur courbe en cloche pilotable en direct et bulle détachée optionnelle.",
+    "code": {
+      "css": "notch-dock.css",
+      "js": "notch-dock.js",
+      "note": "Réglez data-side (left|right), data-mag (facteur loupe), data-satellite (true|false) et data-surface (obsidian|surface|accent) sur [data-notch-dock], ainsi que --nd-shoulder et --nd-icon en CSS."
+    },
+    "controls": [
+      {
+        "id": "side",
+        "label": "Bord d'ancrage",
+        "type": "segmented",
+        "target": "[data-notch-dock]",
+        "attr": "data-side",
+        "default": "left",
+        "options": [
+          { "value": "left", "label": "Gauche" },
+          { "value": "right", "label": "Droite" }
+        ]
+      },
+      {
+        "id": "surface",
+        "label": "Finition de l'encoche",
+        "type": "segmented",
+        "target": "[data-notch-dock]",
+        "attr": "data-surface",
+        "default": "obsidian",
+        "options": [
+          { "value": "obsidian", "label": "Obsidienne" },
+          { "value": "surface", "label": "Surface du site" },
+          { "value": "accent", "label": "Couleur accent" }
+        ]
+      },
+      {
+        "id": "mag",
+        "label": "Effet loupe",
+        "type": "segmented",
+        "target": "[data-notch-dock]",
+        "attr": "data-mag",
+        "default": "1.32",
+        "options": [
+          { "value": "1.0", "label": "Aucun" },
+          { "value": "1.22", "label": "Subtil" },
+          { "value": "1.32", "label": "Standard" },
+          { "value": "1.48", "label": "Appuyé" }
+        ]
+      },
+      {
+        "id": "shoulder",
+        "label": "Arrondis inversés",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--nd-shoulder",
+        "unit": "px",
+        "default": 18,
+        "min": 8,
+        "max": 30,
+        "step": 2
+      },
+      {
+        "id": "iconSize",
+        "label": "Taille des icônes",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--nd-icon",
+        "unit": "px",
+        "default": 42,
+        "min": 36,
+        "max": 52,
+        "step": 2
+      },
+      {
+        "id": "satellite",
+        "label": "Bulle détachée",
+        "type": "toggle",
+        "target": "[data-notch-dock]",
+        "attr": "data-satellite",
+        "default": "true",
+        "onValue": "true",
+        "offValue": "false",
+        "onLabel": "Affichée",
+        "offLabel": "Masquée"
+      }
+    ]
   }
 ];

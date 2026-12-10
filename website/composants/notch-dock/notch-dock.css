@@ -1,0 +1,372 @@
+/* Dock latéral en encoche (notch dock) — styles autonomes.
+   Soudé au bord gauche ou droit de l'écran avec arrondis inversés en S,
+   bulle détachée en dessous et effet loupe au survol. */
+:root {
+  --nd-obsidian-surface: #0D1317;
+  --nd-obsidian-fg: #F5F3EE;
+  --nd-obsidian-dim: rgba(245, 243, 238, 0.72);
+  --nd-obsidian-hover: rgba(255, 255, 255, 0.14);
+
+  --nd-surface-bg: var(--ui-surface, light-dark(#FFFFFF, #111B21));
+  --nd-surface-fg: var(--ui-text, light-dark(#11161A, #F7F5F0));
+  --nd-surface-dim: var(--ui-muted, light-dark(#46525A, #B9C5CC));
+  --nd-surface-hover: var(--ui-line, light-dark(rgba(17, 22, 26, 0.10), rgba(255, 255, 255, 0.14)));
+
+  --nd-surface: var(--nd-obsidian-surface);
+  --nd-fg: var(--nd-obsidian-fg);
+  --nd-fg-dim: var(--nd-obsidian-dim);
+  --nd-hover: var(--nd-obsidian-hover);
+
+  --nd-accent: var(--ui-accent, light-dark(#C82323, #EAB86B));
+  --nd-accent-fg: var(--ui-accent-text, light-dark(#FFFFFF, #080D10));
+  --nd-tip-bg: var(--ui-text, light-dark(#11161A, #F7F5F0));
+  --nd-tip-fg: var(--ui-bg, light-dark(#F5F3EE, #0E161B));
+
+  --nd-shoulder: 18px;
+  --nd-radius: var(--ui-radius-l, 20px);
+  --nd-icon: 42px;
+  --nd-gap: 6px;
+}
+
+.nd-wrap[data-surface="surface"] {
+  --nd-surface: var(--nd-surface-bg);
+  --nd-fg: var(--nd-surface-fg);
+  --nd-fg-dim: var(--nd-surface-dim);
+  --nd-hover: var(--nd-surface-hover);
+}
+
+.nd-wrap[data-surface="accent"] {
+  --nd-surface: var(--nd-accent);
+  --nd-fg: var(--nd-accent-fg);
+  --nd-fg-dim: var(--nd-accent-fg);
+  --nd-hover: var(--nd-obsidian-hover);
+}
+
+.nd-wrap {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nd-wrap[data-side="right"] {
+  left: auto;
+  right: 0;
+  align-items: flex-end;
+}
+
+.nd-notch {
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nd-gap);
+  padding: 10px 8px;
+  background: var(--nd-surface);
+  color: var(--nd-fg);
+  border-radius: 0 var(--nd-radius) var(--nd-radius) 0;
+  touch-action: none;
+  transition: background-color var(--ui-dur, 200ms) var(--ui-ease-out, ease-out);
+}
+
+.nd-wrap[data-side="right"] .nd-notch {
+  border-radius: var(--nd-radius) 0 0 var(--nd-radius);
+}
+
+/* Arrondis inversés en S : raccord concave entre l'encoche et le bord d'écran */
+.nd-shoulder {
+  position: absolute;
+  left: 0;
+  width: var(--nd-shoulder);
+  height: var(--nd-shoulder);
+  color: var(--nd-surface);
+  pointer-events: none;
+  display: block;
+}
+
+.nd-shoulder-top {
+  bottom: calc(100% - 0.5px);
+}
+
+.nd-shoulder-bottom {
+  top: calc(100% - 0.5px);
+  transform: scaleY(-1);
+}
+
+.nd-wrap[data-side="right"] .nd-shoulder {
+  left: auto;
+  right: 0;
+}
+
+.nd-wrap[data-side="right"] .nd-shoulder-top {
+  transform: scaleX(-1);
+}
+
+.nd-wrap[data-side="right"] .nd-shoulder-bottom {
+  transform: scale(-1, -1);
+}
+
+/* Boutons d'icônes */
+.nd-item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--nd-icon);
+  height: var(--nd-icon);
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--nd-radius) - 6px);
+  background: transparent;
+  color: var(--nd-fg-dim);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out),
+    background-color var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out);
+}
+
+.nd-item svg {
+  width: 46%;
+  height: 46%;
+  pointer-events: none;
+}
+
+.nd-item:hover,
+.nd-item[data-active="true"] {
+  color: var(--nd-fg);
+  background: var(--nd-hover);
+}
+
+.nd-item[aria-current="page"] {
+  color: var(--nd-fg);
+  background: var(--nd-hover);
+}
+
+.nd-item::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  width: 4px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--nd-accent);
+  transform: translateY(-50%) scaleY(0);
+  opacity: 0;
+  transition:
+    transform var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out),
+    opacity var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out);
+}
+
+.nd-wrap[data-side="right"] .nd-item::before {
+  left: auto;
+  right: -4px;
+}
+
+.nd-item[aria-current="page"]::before {
+  transform: translateY(-50%) scaleY(1);
+  opacity: 1;
+}
+
+.nd-item:active {
+  opacity: 0.85;
+}
+
+.nd-item:focus-visible {
+  outline: 2px solid var(--nd-accent);
+  outline-offset: 2px;
+}
+
+/* Bulle détachée (bouton satellite) */
+.nd-satellite {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--nd-surface);
+  color: var(--nd-fg);
+  box-shadow: var(--ui-shadow-2, 0 12px 28px rgba(0, 0, 0, 0.24));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out),
+    background-color var(--ui-dur, 200ms) var(--ui-ease-out, ease-out),
+    color var(--ui-dur, 200ms) var(--ui-ease-out, ease-out);
+}
+
+.nd-wrap[data-side="right"] .nd-satellite {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+.nd-wrap[data-satellite="false"] .nd-satellite {
+  display: none;
+}
+
+.nd-satellite svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nd-satellite:hover {
+  transform: scale(1.06);
+}
+
+.nd-satellite:active {
+  transform: scale(0.95);
+}
+
+.nd-satellite[aria-pressed="true"] {
+  background: var(--nd-accent);
+  color: var(--nd-accent-fg);
+}
+
+.nd-satellite:focus-visible {
+  outline: 2px solid var(--nd-accent);
+  outline-offset: 3px;
+}
+
+/* Infobulle flottante */
+.nd-tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 25;
+  padding: 6px 12px;
+  border-radius: var(--ui-radius-s, 6px);
+  background: var(--nd-tip-bg);
+  color: var(--nd-tip-fg);
+  font: 600 14px/1.3 var(--ui-font-ui, system-ui, sans-serif);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--ui-shadow-2, 0 12px 28px rgba(0, 0, 0, 0.22));
+  opacity: 0;
+  transform: translateY(-50%) scale(0.96);
+  transition:
+    opacity var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out),
+    transform var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out);
+}
+
+.nd-tip[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* Repli mobile : l'encoche vient se souder en bas au centre avec la bulle à côté */
+@media (max-width: 560px) {
+  .nd-wrap {
+    top: auto;
+    left: 50%;
+    right: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 100vw;
+  }
+
+  .nd-wrap[data-side="right"] {
+    left: 50%;
+    right: auto;
+    align-items: flex-end;
+  }
+
+  .nd-notch {
+    flex-direction: row;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: var(--nd-radius) var(--nd-radius) 0 0;
+  }
+
+  .nd-wrap[data-side="right"] .nd-notch {
+    border-radius: var(--nd-radius) var(--nd-radius) 0 0;
+  }
+
+  .nd-item {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nd-item::before {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: -2px;
+    width: 14px;
+    height: 4px;
+    transform: translateX(-50%) scaleX(0);
+  }
+
+  .nd-wrap[data-side="right"] .nd-item::before {
+    left: 50%;
+    right: auto;
+  }
+
+  .nd-item[aria-current="page"]::before {
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  .nd-shoulder {
+    top: auto;
+    bottom: 0;
+  }
+
+  .nd-shoulder-top,
+  .nd-wrap[data-side="right"] .nd-shoulder-top {
+    left: auto;
+    right: calc(100% - 0.5px);
+    transform: scaleX(-1);
+  }
+
+  .nd-shoulder-bottom,
+  .nd-wrap[data-side="right"] .nd-shoulder-bottom {
+    left: calc(100% - 0.5px);
+    right: auto;
+    transform: none;
+  }
+
+  .nd-satellite,
+  .nd-wrap[data-side="right"] .nd-satellite {
+    margin: 0 0 6px 0;
+    flex: none;
+  }
+
+  .nd-tip {
+    transform: translate(-50%, -100%) scale(0.96);
+  }
+
+  .nd-tip[data-visible="true"] {
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nd-notch,
+  .nd-item,
+  .nd-item::before,
+  .nd-satellite,
+  .nd-tip {
+    transition: none;
+  }
+
+  .nd-satellite:hover,
+  .nd-satellite:active {
+    transform: none;
+  }
+}

@@ -3,10 +3,11 @@
 :root {
   --spot-surface: var(--ui-surface, light-dark(#ffffff, #1b1b1a));
   --spot-border: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)));
-  --spot-light: light-dark(rgba(47, 111, 222, 0.55), rgba(109, 156, 240, 0.7));
-  --spot-glow: light-dark(rgba(47, 111, 222, 0.06), rgba(109, 156, 240, 0.08));
-  --spot-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
   --spot-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --spot-light: color-mix(in srgb, var(--spot-focus) 65%, transparent);
+  --spot-glow: color-mix(in srgb, var(--spot-focus) 10%, transparent);
+  --spot-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --spot-size: 260px;
 }
 .spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
 .spot {
@@ -25,7 +26,7 @@
   padding: 1px;
   border-radius: inherit;
   background:
-    radial-gradient(260px circle at var(--spot-x, -999px) var(--spot-y, -999px), var(--spot-light), transparent 60%),
+    radial-gradient(var(--spot-size, 260px) circle at var(--spot-x, -999px) var(--spot-y, -999px), var(--spot-light), transparent 60%),
     var(--spot-border);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); /* slop-ok: masque alpha CSS, pas une couleur affichée */
   -webkit-mask-composite: xor;
@@ -38,7 +39,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(320px circle at var(--spot-x, -999px) var(--spot-y, -999px), var(--spot-glow), transparent 60%);
+  background: radial-gradient(calc(var(--spot-size, 260px) * 1.25) circle at var(--spot-x, -999px) var(--spot-y, -999px), var(--spot-glow), transparent 60%);
   opacity: var(--spot-on, 0);
   transition: opacity 200ms ease-out;
 }

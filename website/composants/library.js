@@ -1,7 +1,10 @@
-/* Bibliothèque de 73 composants : spécimens directs sans cartes cadrés à 100 %,
-   montage paresseux plafonné, transition d'élément partagé vers la modale et lot. */
+/* Bibliothèque de composants : spécimens directs sans cartes cadrés à 100 %,
+   personnalisation en direct avec injection dans le prompt IA,
+   transition d'élément partagé vers la modale et lot. */
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
+  const TOTAL = CATALOG.length || 74;
+  const DEFAULT_TITLE = `${TOTAL} composants vivants — Agent Skills Suite`;
   const LOT_KEY = 'ass-component-lot';
 
   const $ = (id) => document.getElementById(id);
@@ -21,10 +24,10 @@
     frame.src = nextUrl;
   }
 
-  /* ---------- Compteur animé [73] à l'ouverture ---------- */
+  /* ---------- Compteur animé à l'ouverture ---------- */
   const heroCounter = $('comp-hero-count');
   if (heroCounter) {
-    heroCounter.textContent = String(CATALOG.length || 73);
+    heroCounter.textContent = String(TOTAL);
     heroCounter.setAttribute('aria-label', heroCounter.textContent);
     if (!reducedMotion() && CATALOG.length) {
       const target = CATALOG.length;
@@ -70,6 +73,144 @@
     return svg;
   }
 
+  /* ---------- Personnalisation en direct + injection dans le prompt IA ---------- */
+  const ACCENT_PRESETS = [
+    { id: 'default', label: 'Thème du site', hex: null, ink: null },
+    { id: 'signal', label: 'Signal', hex: '#C82323', ink: '#FFFFFF' },
+    { id: 'laiton', label: 'Laiton', hex: '#EAB86B', ink: '#080D10' },
+    { id: 'cobalt', label: 'Cobalt', hex: '#1D4ED8', ink: '#FFFFFF' },
+    { id: 'emeraude', label: 'Émeraude', hex: '#0F766E', ink: '#FFFFFF' },
+    { id: 'corail', label: 'Corail', hex: '#D9480F', ink: '#FFFFFF' },
+    { id: 'prune', label: 'Prune', hex: '#7E22CE', ink: '#FFFFFF' },
+  ];
+  const RADIUS_PRESETS = [
+    { id: 'default', label: 'Par défaut' },
+    { id: 'sharp', label: 'Net', s: '2px', m: '4px', l: '8px', desc: 'rayons nets (2 / 4 / 8 px)' },
+    { id: 'balanced', label: 'Équilibré', s: '6px', m: '12px', l: '18px', desc: 'rayons équilibrés (6 / 12 / 18 px)' },
+    { id: 'soft', label: 'Organique', s: '10px', m: '18px', l: '26px', desc: 'rayons organiques (10 / 18 / 26 px)' },
+  ];
+  const MOTION_PRESETS = [
+    { id: 'default', label: 'Par défaut' },
+    { id: 'snappy', label: 'Vif', fast: '80ms', dur: '140ms', slow: '210ms', desc: 'rythme vif (80–210 ms)' },
+    { id: 'ample', label: 'Ample', fast: '160ms', dur: '260ms', slow: '380ms', desc: 'rythme ample (160–380 ms)' },
+    { id: 'still', label: 'Immobile', fast: '0ms', dur: '0ms', slow: '0ms', desc: 'immobile (0 ms)' },
+  ];
+
+  const customStates = new Map();
+
+  function contrastInk(hex) {
+    const m = /^#([0-9a-f]{6})$/i.exec(hex || '');
+    if (!m) return '#FFFFFF';
+    const n = parseInt(m[1], 16);
+    const chan = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+      const v = c / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    const lum = 0.2126 * chan[0] + 0.7152 * chan[1] + 0.0722 * chan[2];
+    return lum > 0.36 ? '#080D10' : '#FFFFFF';
+  }
+
+  function defaultCustomState(c) {
+    const params = {};
+    for (const ctrl of c.controls || []) params[ctrl.id] = String(ctrl.default);
+    return { accent: 'default', customHex: '#1D4ED8', radius: 'default', motion: 'default', params };
+  }
+
+  function getCustomState(c) {
+    if (!customStates.has(c.slug)) customStates.set(c.slug, defaultCustomState(c));
+    return customStates.get(c.slug);
+  }
+
+  function resolveAccent(state) {
+    if (state.accent === 'default') return null;
+    if (state.accent === 'custom') return { label: `Perso ${state.customHex.toUpperCase()}`, hex: state.customHex.toUpperCase(), ink: contrastInk(state.customHex) };
+    return ACCENT_PRESETS.find((p) => p.id === state.accent) || null;
+  }
+
+  function customPromptLines(c) {
+    const st = getCustomState(c);
+    const lines = [];
+    const acc = resolveAccent(st);
+    if (acc) lines.push(`- Couleur accent : ${acc.label} (--ui-accent: ${acc.hex}; --ui-accent-text: ${acc.ink}).`);
+    const rad = RADIUS_PRESETS.find((r) => r.id === st.radius);
+    if (rad && rad.id !== 'default') lines.push(`- Arrondis : ${rad.desc} (--ui-radius-s: ${rad.s}; --ui-radius-m: ${rad.m}; --ui-radius-l: ${rad.l}).`);
+    const mot = MOTION_PRESETS.find((m) => m.id === st.motion);
+    if (mot && mot.id !== 'default') lines.push(`- Mouvement : ${mot.desc} (--ui-dur-fast: ${mot.fast}; --ui-dur: ${mot.dur}; --ui-dur-slow: ${mot.slow}).`);
+
+    for (const ctrl of c.controls || []) {
+      const val = String(st.params[ctrl.id] ?? ctrl.default);
+      if (val === String(ctrl.default)) continue;
+      let readable = `${val}${ctrl.unit || ''}`;
+      if (ctrl.type === 'segmented' && ctrl.options) {
+        readable = ctrl.options.find((o) => String(o.value) === val)?.label || readable;
+      } else if (ctrl.type === 'toggle') {
+        readable = val === String(ctrl.onValue) ? (ctrl.onLabel || 'Activé') : (ctrl.offLabel || 'Désactivé');
+      }
+      const tech = ctrl.cssVar ? `${ctrl.cssVar}: ${val}${ctrl.unit || ''}` : `${ctrl.attr}="${val}"`;
+      lines.push(`- ${ctrl.label} : ${readable} (${tech}).`);
+    }
+    return lines;
+  }
+
+  function applyCustomizations(frame, c) {
+    try {
+      const doc = frame.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      const root = doc.documentElement;
+      const st = getCustomState(c);
+
+      const acc = resolveAccent(st);
+      if (acc) {
+        root.style.setProperty('--ui-accent', acc.hex);
+        root.style.setProperty('--ui-accent-text', acc.ink);
+        root.style.setProperty('--ui-chart-1', acc.hex);
+      } else {
+        root.style.removeProperty('--ui-accent');
+        root.style.removeProperty('--ui-accent-text');
+        root.style.removeProperty('--ui-chart-1');
+      }
+
+      const rad = RADIUS_PRESETS.find((r) => r.id === st.radius);
+      if (rad && rad.id !== 'default') {
+        root.style.setProperty('--ui-radius-s', rad.s);
+        root.style.setProperty('--ui-radius-m', rad.m);
+        root.style.setProperty('--ui-radius-l', rad.l);
+      } else {
+        root.style.removeProperty('--ui-radius-s');
+        root.style.removeProperty('--ui-radius-m');
+        root.style.removeProperty('--ui-radius-l');
+      }
+
+      const mot = MOTION_PRESETS.find((m) => m.id === st.motion);
+      if (mot && mot.id !== 'default') {
+        root.style.setProperty('--ui-dur-fast', mot.fast);
+        root.style.setProperty('--ui-dur', mot.dur);
+        root.style.setProperty('--ui-dur-slow', mot.slow);
+      } else {
+        root.style.removeProperty('--ui-dur-fast');
+        root.style.removeProperty('--ui-dur');
+        root.style.removeProperty('--ui-dur-slow');
+      }
+
+      for (const ctrl of c.controls || []) {
+        const val = String(st.params[ctrl.id] ?? ctrl.default);
+        const targets = (!ctrl.target || ctrl.target === ':root') ? [root] : [...doc.querySelectorAll(ctrl.target)];
+        for (const t of targets) {
+          if (ctrl.cssVar) {
+            if (val === String(ctrl.default)) t.style.removeProperty(ctrl.cssVar);
+            else t.style.setProperty(ctrl.cssVar, `${val}${ctrl.unit || ''}`);
+          } else if (ctrl.attr) {
+            t.setAttribute(ctrl.attr, val);
+          }
+        }
+      }
+
+      if (frame.contentWindow) {
+        frame.contentWindow.dispatchEvent(new frame.contentWindow.CustomEvent('ass:customize', { detail: st }));
+      }
+    } catch (_) {}
+  }
+
   /* ---------- Prompts ---------- */
   const RULES = [
     "Suis la pile du projet (HTML, CSS et JS sans dépendance si rien n'est imposé) et reprends ses couleurs, polices et espacements.",
@@ -95,8 +236,28 @@
       c.status === 'ready' ? `${indent}Démo et code de référence : ${demoUrl(c)}` : '',
     ].filter(Boolean).join('\n');
   }
-  const promptFor = (c) => [`Ajoute à ce projet le composant « ${c.name} ».`, '', details(c), '', 'Contraintes :', ...RULES.map((r) => `- ${r}`)].join('\n');
-  const promptForLot = (items) => [`Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`, '', ...items.map((c, i) => `${i + 1}. ${c.name}\n${details(c, '   ')}\n`), 'Contraintes communes :', ...RULES.map((r) => `- ${r}`)].join('\n');
+  const promptFor = (c) => {
+    const custom = customPromptLines(c);
+    return [
+      `Ajoute à ce projet le composant « ${c.name} ».`,
+      '',
+      details(c),
+      ...(custom.length ? ['', "Personnalisation choisie (à appliquer dès l'intégration) :", ...custom] : []),
+      '',
+      'Contraintes :',
+      ...RULES.map((r) => `- ${r}`),
+    ].join('\n');
+  };
+  const promptForLot = (items) => [
+    `Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`,
+    '',
+    ...items.map((c, i) => {
+      const custom = customPromptLines(c);
+      return `${i + 1}. ${c.name}\n${details(c, '   ')}${custom.length ? `\n   Personnalisation choisie :\n${custom.map((l) => `   ${l}`).join('\n')}` : ''}\n`;
+    }),
+    'Contraintes communes :',
+    ...RULES.map((r) => `- ${r}`),
+  ].join('\n');
 
   async function copy(text, button, doneLabel = 'Copié ✓') {
     try { await navigator.clipboard.writeText(text); }
@@ -194,6 +355,7 @@
     const theme = currentTheme();
     const s = el('div', { class: 'stage', 'data-device': 'desktop' });
     const frame = el('iframe', { title: `Démo : ${c.name}`, 'data-slug': c.slug, src: `${c.slug}/demo.html?theme=${theme}` });
+    frame.addEventListener('load', () => applyCustomizations(frame, c));
 
     const seg = el('div', { class: 'seg', role: 'group', 'aria-label': "Taille d'écran" });
     for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) {
@@ -213,7 +375,201 @@
         el('div', { class: 'stage-controls' }, seg, replayBtn),
         el('a', { class: 'stage-link', href: `${c.slug}/demo.html?theme=${theme}`, target: '_blank', rel: 'noopener', text: 'Plein écran ↗' })),
       el('div', { class: 'stage-view' }, frame));
-    return s;
+    return { stageEl: s, frame };
+  }
+
+  function customizerPanel(c, frame, onUpdatePrompt) {
+    const wrap = el('section', { class: 'customizer', 'aria-labelledby': `cust-h-${c.slug}` });
+    const badge = el('span', { class: 'cust-badge' });
+    const resetBtn = el('button', { type: 'button', class: 'btn btn-ghost cust-reset', text: 'Réinitialiser' });
+    const previewPre = el('pre', { class: 'cust-preview-code' });
+    const previewSummary = el('summary', { text: "Voir ce qui sera précisé à l'IA" });
+    const previewDetails = el('details', { class: 'prompt-preview' }, previewSummary, previewPre);
+    const controlsWrap = el('div', { class: 'cust-grid' });
+
+    function refreshMeta() {
+      const lines = customPromptLines(c);
+      const count = lines.length;
+      badge.textContent = count ? `${count} réglage${count > 1 ? 's' : ''} actif${count > 1 ? 's' : ''}` : 'Valeurs par défaut';
+      badge.dataset.active = count > 0 ? 'true' : 'false';
+      resetBtn.hidden = count === 0;
+      if (count > 0) {
+        previewPre.textContent = ['Personnalisation choisie (à appliquer dès l’intégration) :', ...lines].join('\n');
+        previewSummary.textContent = `Consignes ajoutées au prompt IA (${count})`;
+      } else {
+        const levers = [
+          '- Couleur accent (--ui-accent) & contraste du texte (--ui-accent-text)',
+          '- Rayons des coins (--ui-radius-s / -m / -l)',
+          '- Rythme du mouvement (--ui-dur-fast / --ui-dur / --ui-dur-slow)',
+          ...(c.controls || []).map((ctrl) => `- ${ctrl.label} (${ctrl.cssVar || ctrl.attr})`),
+        ];
+        previewPre.textContent = `Aucun réglage modifié pour l'instant.\nLeviers disponibles sur ce composant :\n${levers.join('\n')}`;
+        previewSummary.textContent = "Leviers personnalisables pour l'IA";
+      }
+      onUpdatePrompt(count);
+    }
+
+    function commit() {
+      applyCustomizations(frame, c);
+      refreshMeta();
+    }
+
+    function buildControls() {
+      const st = getCustomState(c);
+      controlsWrap.replaceChildren();
+
+      /* 1. Accent universel + couleur libre */
+      const swatchRow = el('div', { class: 'cust-swatches', role: 'group', 'aria-label': 'Couleur accent' });
+      for (const p of ACCENT_PRESETS) {
+        const dot = el('span', { class: 'cust-swatch-dot', 'aria-hidden': 'true' });
+        if (p.hex) dot.style.setProperty('--swatch', p.hex);
+        else dot.dataset.default = 'true';
+        const btn = el('button', {
+          type: 'button',
+          class: 'cust-swatch',
+          'aria-pressed': String(st.accent === p.id),
+          'aria-label': `Accent ${p.label}`,
+          onclick: () => {
+            st.accent = p.id;
+            swatchRow.querySelectorAll('.cust-swatch').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+            btn.setAttribute('aria-pressed', 'true');
+            commit();
+          },
+        }, dot, el('span', { text: p.label }));
+        swatchRow.append(btn);
+      }
+      const colorInput = el('input', {
+        type: 'color',
+        class: 'cust-color-input',
+        value: st.customHex,
+        'aria-label': 'Choisir une couleur accent sur mesure',
+        oninput: () => {
+          st.customHex = colorInput.value;
+          st.accent = 'custom';
+          swatchRow.querySelectorAll('.cust-swatch').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          commit();
+        },
+      });
+      const colorLabel = el('label', { class: 'cust-color-wrap' }, colorInput, el('span', { text: 'Sur mesure' }));
+      swatchRow.append(colorLabel);
+      controlsWrap.append(el('div', { class: 'cust-field cust-field-wide' }, el('span', { class: 'cust-label', text: 'Couleur accent' }), swatchRow));
+
+      /* 2. Rayons universels */
+      const radSeg = el('div', { class: 'seg cust-seg', role: 'group', 'aria-label': 'Rayons des coins' });
+      for (const r of RADIUS_PRESETS) {
+        const b = el('button', {
+          type: 'button',
+          'aria-pressed': String(st.radius === r.id),
+          text: r.label,
+          onclick: () => {
+            st.radius = r.id;
+            radSeg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            commit();
+          },
+        });
+        radSeg.append(b);
+      }
+      controlsWrap.append(el('div', { class: 'cust-field' }, el('span', { class: 'cust-label', text: 'Rayons des coins' }), radSeg));
+
+      /* 3. Rythme de mouvement universel */
+      const motSeg = el('div', { class: 'seg cust-seg', role: 'group', 'aria-label': "Vitesse d'animation" });
+      for (const m of MOTION_PRESETS) {
+        const b = el('button', {
+          type: 'button',
+          'aria-pressed': String(st.motion === m.id),
+          text: m.label,
+          onclick: () => {
+            st.motion = m.id;
+            motSeg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+            commit();
+          },
+        });
+        motSeg.append(b);
+      }
+      controlsWrap.append(el('div', { class: 'cust-field' }, el('span', { class: 'cust-label', text: "Vitesse d'animation" }), motSeg));
+
+      /* 4. Paramètres spécifiques déclarés dans catalog.js */
+      for (const ctrl of c.controls || []) {
+        const cur = String(st.params[ctrl.id] ?? ctrl.default);
+        const cid = `cust-${c.slug}-${ctrl.id}`;
+
+        if (ctrl.type === 'segmented' && ctrl.options) {
+          const seg = el('div', { class: 'seg cust-seg', role: 'group', 'aria-labelledby': cid });
+          for (const opt of ctrl.options) {
+            const b = el('button', {
+              type: 'button',
+              'aria-pressed': String(cur === String(opt.value)),
+              text: opt.label,
+              onclick: () => {
+                st.params[ctrl.id] = String(opt.value);
+                seg.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+                commit();
+              },
+            });
+            seg.append(b);
+          }
+          controlsWrap.append(el('div', { class: 'cust-field' }, el('span', { class: 'cust-label', id: cid, text: ctrl.label }), seg));
+        } else if (ctrl.type === 'range') {
+          const out = el('output', { class: 'cust-range-val', for: cid, text: `${cur}${ctrl.unit ? ` ${ctrl.unit}` : ''}` });
+          const input = el('input', {
+            type: 'range',
+            id: cid,
+            class: 'cust-range',
+            min: String(ctrl.min),
+            max: String(ctrl.max),
+            step: String(ctrl.step ?? 1),
+            value: cur,
+            oninput: () => {
+              st.params[ctrl.id] = input.value;
+              out.textContent = `${input.value}${ctrl.unit ? ` ${ctrl.unit}` : ''}`;
+              commit();
+            },
+          });
+          controlsWrap.append(el('div', { class: 'cust-field' },
+            el('div', { class: 'cust-range-head' }, el('label', { class: 'cust-label', for: cid, text: ctrl.label }), out),
+            input));
+        } else if (ctrl.type === 'toggle') {
+          const on = cur === String(ctrl.onValue);
+          const sw = el('button', {
+            type: 'button',
+            id: cid,
+            class: 'btn btn-ghost cust-toggle',
+            role: 'switch',
+            'aria-checked': String(on),
+            text: on ? (ctrl.onLabel || 'Activé') : (ctrl.offLabel || 'Désactivé'),
+            onclick: () => {
+              const nextOn = st.params[ctrl.id] !== String(ctrl.onValue);
+              st.params[ctrl.id] = nextOn ? String(ctrl.onValue) : String(ctrl.offValue);
+              sw.setAttribute('aria-checked', String(nextOn));
+              sw.textContent = nextOn ? (ctrl.onLabel || 'Activé') : (ctrl.offLabel || 'Désactivé');
+              commit();
+            },
+          });
+          controlsWrap.append(el('div', { class: 'cust-field' }, el('label', { class: 'cust-label', for: cid, text: ctrl.label }), sw));
+        }
+      }
+    }
+
+    resetBtn.addEventListener('click', () => {
+      customStates.set(c.slug, defaultCustomState(c));
+      buildControls();
+      commit();
+      announce.textContent = 'Personnalisation réinitialisée';
+    });
+
+    buildControls();
+    refreshMeta();
+
+    wrap.append(
+      el('div', { class: 'cust-head' },
+        el('div', { class: 'cust-title-row' },
+          el('h2', { id: `cust-h-${c.slug}`, text: 'Personnaliser en direct' }),
+          badge),
+        resetBtn),
+      controlsWrap,
+      previewDetails,
+    );
+    return wrap;
   }
 
   /* ---------- Familles & Spécimens directs (100 % du composant visible dans son cadre) ---------- */
@@ -347,7 +703,7 @@
   });
   const empty = el('p', { class: 'empty', hidden: '', text: 'Aucun composant ne correspond. Essayez le nom anglais, par exemple « waterfall » ou « kanban ».' });
 
-  const q = el('input', { type: 'search', id: 'q', placeholder: 'Rechercher parmi 73 composants : line, bar, sankey, kanban…', autocomplete: 'off' });
+  const q = el('input', { type: 'search', id: 'q', placeholder: `Rechercher parmi ${TOTAL} composants : notch, line, bar, sankey, kanban…`, autocomplete: 'off' });
   const sortSel = el('select', { id: 'lib-sort', class: 'lib-sort', 'aria-label': 'Trier les composants' },
     el('option', { value: 'default', text: 'Tri : Familles' }),
     el('option', { value: 'alpha', text: 'Nom (A → Z)' }),
@@ -430,7 +786,7 @@
 
     const closeBtn = el('button', { type: 'button', class: 'btn btn-ghost dialog-close', 'aria-label': 'Fermer le panneau', text: 'Fermer', onclick: () => closeDialog() });
     const crumbs = el('nav', { class: 'crumbs', 'aria-label': "Fil d'Ariane" },
-      el('a', { href: '#', text: '73 composants', onclick: (e) => { e.preventDefault(); closeDialog(); } }),
+      el('a', { href: '#', text: `${TOTAL} composants`, onclick: (e) => { e.preventDefault(); closeDialog(); } }),
       el('span', { 'aria-hidden': 'true', text: ' / ' }),
       el('a', { href: `#famille-${slugOf(c.family)}`, text: c.family, onclick: (e) => { e.preventDefault(); const fid = `famille-${slugOf(c.family)}`; closeDialog(() => document.getElementById(fid)?.scrollIntoView()); } }));
 
@@ -446,7 +802,24 @@
         c.question ? el('p', { class: 'pitch-q' }, el('span', { text: 'Répond à' }), el('strong', { text: `« ${c.question} »` })) : null,
         c.twist ? el('p', { class: 'pitch-t' }, el('span', { text: 'Pas de côté' }), document.createTextNode(c.twist)) : null));
     }
-    if (ready) body.append(stage(c));
+
+    const promptBtn = el('button', {
+      type: 'button',
+      class: 'btn btn-primary',
+      text: 'Copier le prompt',
+      onclick: (e) => {
+        const isCustom = customPromptLines(c).length > 0;
+        copy(promptFor(c), e.currentTarget, isCustom ? 'Prompt personnalisé copié ✓' : 'Prompt copié ✓');
+      },
+    });
+    const updatePromptLabel = (count) => {
+      promptBtn.textContent = count > 0 ? 'Copier le prompt personnalisé' : 'Copier le prompt';
+    };
+
+    if (ready) {
+      const { stageEl, frame } = stage(c);
+      body.append(stageEl, customizerPanel(c, frame, updatePromptLabel));
+    }
 
     body.append(el('div', { class: 'devices' },
       el('section', {}, el('h2', { text: 'Sur ordinateur' }), el('p', { text: c.what })),
@@ -460,7 +833,7 @@
     if (!ready && c.note) body.append(el('p', { class: 'idea-note', text: c.note }));
 
     const actions = el('div', { class: 'entry-actions' },
-      el('button', { type: 'button', class: 'btn btn-primary', text: 'Copier le prompt', onclick: (e) => copy(promptFor(c), e.currentTarget, 'Prompt copié ✓') }),
+      promptBtn,
       el('button', { type: 'button', class: 'btn btn-ghost btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', text: 'Ajouter au lot', onclick: () => toggleLot(c.slug) }));
     if (!ready && c.issue) actions.append(el('a', { class: 'btn btn-ghost', href: `https://github.com/Karmadibsa/agent-skills-suite/issues/${c.issue}`, text: `Suivi : issue #${c.issue}` }));
     body.append(actions);
@@ -560,7 +933,7 @@
     busy = true;
     const slug = activeSlug;
     activeSlug = null;
-    document.title = '73 composants vivants — Agent Skills Suite';
+    document.title = DEFAULT_TITLE;
     clearHashIfComponent();
 
     const returnStage = (lastTriggerStage && lastTriggerStage.isConnected) ? lastTriggerStage : (slug ? findSpecimenStage(slug) : null);
@@ -604,7 +977,7 @@
   dialog.addEventListener('close', () => {
     if (activeSlug) {
       activeSlug = null;
-      document.title = '73 composants vivants — Agent Skills Suite';
+      document.title = DEFAULT_TITLE;
       clearHashIfComponent();
     }
   });
@@ -624,7 +997,7 @@
     else {
       if (dialog.open) dialog.close();
       activeSlug = null;
-      document.title = '73 composants vivants — Agent Skills Suite';
+      document.title = DEFAULT_TITLE;
       if (id) document.getElementById(id)?.scrollIntoView();
     }
     saveLot();

@@ -12,7 +12,7 @@
 .bars-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 10px 12px; align-items: center; }
 .bars-list li { display: contents; }
 .bars-label { text-align: right; }
-.bars-track { display: block; height: 22px; border-radius: 4px; background: var(--bars-track); overflow: hidden; }
+.bars-track { display: block; height: var(--bars-h, 22px); border-radius: 4px; background: var(--bars-track); overflow: hidden; }
 .bars-bar { display: block; height: 100%; width: 100%; transform: scaleX(calc(var(--v) / var(--bars-max))); transform-origin: left; border-radius: 4px; background: var(--bars-bar); }
 .bars-value { font-variant-numeric: tabular-nums; color: var(--bars-muted); }
 .bars-list li.is-focus .bars-bar { background: var(--bars-focus); }
@@ -29,7 +29,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .bars-bar {
     transition: transform var(--ui-dur-slow, 300ms) var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
-    animation: bars-grow 620ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
+    animation: bars-grow 620ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards; /* slop-ok: tracé progressif d'entrée du diagramme en barres */
   }
   .bars-list li:nth-child(2) .bars-bar { animation-delay: 55ms; }
   .bars-list li:nth-child(3) .bars-bar { animation-delay: 110ms; }

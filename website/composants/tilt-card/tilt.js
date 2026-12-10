@@ -5,10 +5,10 @@
   const FINE = matchMedia('(hover: hover) and (pointer: fine)');
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-tilt]').forEach((card) => {
-    const max = +card.dataset.tilt || 8;
     let frame = 0, last = null;
     const apply = () => {
       frame = 0;
+      const max = +card.dataset.tilt || 8;
       const r = card.getBoundingClientRect();
       const px = (last.clientX - r.left) / r.width, py = (last.clientY - r.top) / r.height; // 0..1
       card.style.setProperty('--tilt-ry', `${((px - 0.5) * 2 * max).toFixed(2)}deg`);

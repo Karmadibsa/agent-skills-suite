@@ -4,6 +4,8 @@
   --tilt-bg-2: var(--ui-chart-2, light-dark(#3c6e9e, #4a7cab));
   --tilt-text: var(--ui-text, #f4f7fb);
   --tilt-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --tilt-glare-ink: #ffffff;
+  --tilt-glare-max: 0.28;
 }
 .tilt-wrap { perspective: 900px; }
 .tilt {
@@ -26,7 +28,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%), rgba(255, 255, 255, 0.28), transparent 55%);
+  background: radial-gradient(circle at var(--tilt-gx, 50%) var(--tilt-gy, 50%), color-mix(in srgb, var(--tilt-glare-ink) calc(var(--tilt-glare-max, 0.28) * 100%), transparent), transparent 55%);
   opacity: var(--tilt-glare, 0);
   transition: opacity 300ms ease-out;
   pointer-events: none;
