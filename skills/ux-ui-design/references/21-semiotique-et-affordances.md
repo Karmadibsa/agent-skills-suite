@@ -37,3 +37,18 @@ Au lieu d'empiler réglages, statistiques secondaires et explications longues au
 - **Puce statique « Nouveau » en forme de bouton bleu** sur une ligne non cliquable : trompe l'affordance.
 - **Écran d'accueil affichant 14 réglages, 6 badges et 3 paragraphes d'aide** sans `<details>` ni onglets : brise la divulgation progressive.
 - **Même icône de flèche** utilisée à la fois pour « trier », « déplier » et « ouvrir un lien externe ».
+
+## 4. Test des 5 secondes sur les interactions ludiques [N3]
+
+Si une métaphore ou interaction ludique sert à porter une information utile (ex. tampon à appliquer soi-même pour révéler une compétence), appliquer le test des 5 secondes :
+- si le visiteur ne comprend pas sans explication, ou si l'information essentielle reste cachée tant qu'on n'a pas agi, remplacer par une forme connue immédiatement lisible (liste cochée avec repère d'où c'est fait, étiquette d'état) ;
+- **le jeu s'ajoute par-dessus une information déjà lisible, jamais à sa place**.
+
+## 5. Gabarit concret — Page de liens (« link in bio » / rencontre) [N3]
+
+Pour une page de liens destinée au téléphone (salon, QR code, bio) plutôt qu'une série de pastilles penchées et ambiguës :
+1. **Grammaire en trois signes sur chaque ligne** : l'**icône** dit *quoi* (CV, LinkedIn, mail, téléchargement), le **texte** dit *pourquoi*, et le **signe à droite** annonce ce qui va se passer (`↗` autre site, `↓` téléchargement, `→` ouvrir/copier).
+2. **Hiérarchie tactile nette** : les 2 actions principales en grandes tuiles avec une vraie affordance de bouton (arête basse foncée qui s'enfonce au toucher) plutôt que des badges plats.
+3. **Tenue sur un écran de téléphone** (`375×664` sans défilement obligé), QR code affichable en plein écran pour le partage en personne, et fiche vCard n'incluant pas le numéro de téléphone si le propriétaire le refuse.
+
+Gabarit prêt à adapter : `assets/gabarits/page-liens-rencontre.html`.

@@ -10,6 +10,7 @@ Voir les [trois démonstrations en contexte](07-demonstration-en-contexte.md) po
 | --- | --- | --- | --- |
 | Une lentille courbe les lignes du fond au bord du verre | **liquid glass** | verre liquide, réfraction, lentille optique | verre dépoli, qui diffuse le fond |
 | Un reflet traverse en même temps les montants et les libellés | **shared shimmer** | reflet commun, squelette synchronisé | un dégradé par barre |
+| Un reflet oblique glisse brièvement sur un bouton d'appel | **button sheen** | reflet sur bouton, sweep shine | filtre gooey ou reflet devant le texte |
 | Un schéma évolue à mesure qu’on lit les étapes | **scrollytelling** | récit au défilement, section commentée | défilement forcé |
 
 ## Pointeur
@@ -67,5 +68,15 @@ Voir les [trois démonstrations en contexte](07-demonstration-en-contexte.md) po
 | Une bande qui défile en boucle | **infinite marquee** | ticker, logo cloud | carrousel (défilement par étapes) |
 | Une grille de blocs de tailles différentes | **bento grid** | bento layout | grille de cartes identiques (refusée par défaut) |
 | Des formes de couleur qui se fondent en fond | **mesh gradient** | aurora background | refusé par défaut, sauf identité qui le justifie |
+
+## Objets manipulables et métaphores réelles
+
+| Ce qu’on voit | Nom de référence | Autres noms | À ne pas confondre avec |
+| --- | --- | --- | --- |
+| Un autocollant se décolle du coin au toucher en montrant son dos papier | **peelable sticker** | sticker peel, fold-back sticker | carte retournée à plat |
+| Un avatar ou personnage suit l'action sans boucle infinie | **reactive mascot** | interactive avatar, spring character | mascotte qui s'agite en boucle |
+| Une invite de commande interactive dans une modale respectant les codes shell | **accessible mock terminal** | interactive web terminal | bloc de code statique aux couleurs du site |
+
+Règle anti-répétition : dès que plus de 5 éléments reçoivent le même effet d'entrée ou de pli, prévoir au moins 3 variantes qui tournent et borner la déformation sous `20 %`.
 
 Si l'effet n'est dans aucun tableau : décrire ce qu'on voit avec les questions de la fiche `01`, chercher le nom avec ces mots-clés, et ajouter la ligne ici une fois le nom vérifié.

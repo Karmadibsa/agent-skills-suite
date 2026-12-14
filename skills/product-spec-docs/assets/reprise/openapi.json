@@ -1,0 +1,122 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Cartographie fictive, simulation locale sans serveur",
+    "version": "1.0"
+  },
+  "paths": {
+    "/flux": {
+      "get": {
+        "operationId": "lire",
+        "responses": {
+          "200": {
+            "description": "Liste des flux",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Flux"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "FLOW-GLPI-UNAVAILABLE",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Probleme"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "ajouter",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Flux"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Flux simulé sans persistance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Flux"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "FLOW-SAME-ENDPOINT",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Probleme"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Flux": {
+        "type": "object",
+        "required": [
+          "source",
+          "destination"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "destination": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Probleme": {
+        "type": "object",
+        "required": [
+          "title",
+          "code",
+          "status",
+          "traceId",
+          "aide"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "traceId": {
+            "type": "string"
+          },
+          "aide": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

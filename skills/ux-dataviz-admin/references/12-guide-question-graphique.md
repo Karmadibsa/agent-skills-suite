@@ -30,6 +30,7 @@ Ne jamais choisir un graphique pour sa variété visuelle. Partir de la question
 
 ## Erreurs fréquentes des agents
 
+- **Chiffres non questionnés avant affichage [N6]** : avant de retenir une statistique ou un KPI, écrire pour chacun « **compare quoi / comparaison juste ou biaisée / à quoi ça sert** ». Écarter les moyennes qui mélangent des activités ou versions différentes ; pour un suivi temporel d'épreuve ou de tâche, afficher l'écart réel en minutes et secondes (`mm:ss`) plutôt qu'un pourcentage trompeur.
 - **Camembert à 8 parts** : impossible à comparer à l'œil ; convertir en barres horizontales triées par valeur décroissante.
 - **Double axe Y sans justification** : crée des croisements visuels trompeurs ; séparer en deux graphiques empilés partageant le même axe X.
 - **Dégradés décoratifs et ombres sur les barres SVG** : nuisent à la lecture nette du sommet de barre et à la lisibilité sur fond clair/sombre.

@@ -122,6 +122,27 @@ Idées reformulées et créditées (*Dinggao*, `@VaneAILab` & *Liquid Glass*, `h
 - **Lisibilité protégée sur fond mouvant** : tout texte posé sur une surface animée ou réfractive conserve un voile ou halo sombre discret garantissant un contraste >= 4,5:1 [N1].
 - **Un geste physique par type de widget** : molette à crans et inertie douce, timeline continue, graphe qui pousse depuis sa base zéro, sélecteur à indicateur glissant — ne jamais appliquer la même transition fade générique à tous les widgets (veille `ui-motion` : outil externe non encore audité, licence et code à vérifier avant usage).
 
+### Défilement : piloté vs déclenché à durée fixe [N2, N3]
+
+Pour ne pas couper un geste en plein vol quand la personne défile vite, choisir explicitement le mode selon la nature de l'animation :
+
+| Type de geste | Mode à choisir | Comportement | Règle d'usage |
+| --- | --- | --- | --- |
+| **Continu / progression** (décor, texte progressif, barre d'avancement, parallaxe légère) | **Piloté** (*scrubbed* sur position) | Suit le défilement avec lissage réversible | S'inverse en remontant ; ne jamais piéger le focus |
+| **Geste à début et fin** (coller, tamponner, poser un objet, cliquer) | **Déclenché à durée fixe** (`700–800 ms`) | Le défilement **déclenche** l'animation complète ; remonter **annule** | Un seul objet déclenché à la fois, toujours interruptible |
+
+### Règle anti-répétition [N6]
+
+- Dès qu'un même effet s'applique à **plus de 5 éléments** d'une page, prévoir **au moins 3 variantes** qui tournent (angle d'accroche, rythme, geste d'entrée : ex. lissé, plaqué, accroché puis redressé, glissé puis pressé).
+- **Amplitude minimale lisible** : démarrer par la plus petite déformation perceptible (profondeur de pli `<= 20 %` de l'objet, grossissement `<= 1,15` plutôt que `1,5`) et n'augmenter que si l'effet disparaît à l'œil.
+
+### Mouvements « appli mobile » proposés d'office en niveau expressif [N6]
+
+Sur une application mobile au niveau `expressif`, la partition propose d'office au propriétaire (toujours avec sa version immobile) :
+1. **Entrée par étapes** (`stagger`) à l'arrivée sur chaque écran clé ;
+2. **Glissement suivi du doigt** pour tout contenu découpé en pages (semaines, mois, fiches), avec boutons Précédent/Suivant équivalents ;
+3. **Signal discret ponctuel** sur l'action principale uniquement si l'écran risque de laisser hésiter.
+
 ## 8. Sources
 
 - Chang, B.-W. & Ungar, D. (1993). Animation: From cartoons to the user interface. *Proc. UIST '93*, 45–55.

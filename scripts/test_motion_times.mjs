@@ -35,3 +35,28 @@ test('K5 distingue durée et délai, sans couper les listes dans les fonctions',
     rmdirSync(dir);
   }
 });
+
+test('K9 signale une animation sur ::before quand prefers-reduced-motion ne couvre que *', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'k9-'));
+  const bad = join(dir, 'bad.css');
+  const good = join(dir, 'good.css');
+  try {
+    writeFileSync(bad, `.btn::before { animation: shine 240ms ease-out; }\n@media (prefers-reduced-motion: reduce) { * { animation: none; } }`);
+    writeFileSync(good, `.btn::before { animation: shine 240ms ease-out; }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after, ::backdrop { animation: none; } }`);
+    const badRes = JSON.parse(execFileSync(process.execPath, [detector, bad, '--only', 'K9', '--json']));
+    assert.equal(badRes.findings.length, 1);
+    assert.equal(badRes.findings[0].id, 'K9');
+    const goodRes = JSON.parse(execFileSync(process.execPath, [detector, good, '--only', 'K9', '--json']));
+    assert.equal(goodRes.findings.length, 0);
+  } finally {
+    unlinkSync(bad);
+    unlinkSync(good);
+    rmdirSync(dir);
+  }
+});
+
+test('Le gabarit page-liens-rencontre.html passe code_check sans constat', () => {
+  const gabarit = fileURLToPath(new URL('../skills/ux-ui-design/assets/gabarits/page-liens-rencontre.html', import.meta.url));
+  const result = JSON.parse(execFileSync(process.execPath, [detector, gabarit, '--json']));
+  assert.deepEqual(result.findings, []);
+});

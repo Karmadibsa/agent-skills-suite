@@ -25,7 +25,7 @@ Tout écran applique quatre couches, du général au spécifique :
 
 - **Lisibilité en mouvement et faible luminosité** : cibles tactiles généreuses (≥ 44–48 px) sur écran principal d'effort, contraste renforcé pour soleil ou nuit, 1 à 3 métriques clés max pendant la séance (divulgation progressive pour le détail après séance) [N2]/[N3].
 - **Hors ligne d'abord et synchronisation transparente** : enregistrer localement sans perte si le réseau coupe, afficher clairement l'état « non synchronisé » vs « synchronisé », éviter toute perte de séance en cours [N4].
-- **Honnêteté des mesures et capteurs** : distinguer mesure capteur, valeur estimée/calculée et saisie manuelle ; afficher la fraîcheur des données et gérer le cas capteur absent ou permissions refusées [N4].
+- **Honnêteté des mesures et capteurs** : distinguer mesure capteur, valeur estimée/calculée et saisie manuelle ; afficher la fraîcheur des données et gérer le cas capteur absent ou permissions refusées [N4]. Pour chaque statistique affichée, passer la règle « compare quoi / comparaison juste (même exercice, même version) / à quoi ça sert » (`ux-dataviz-admin` fiche `12`), en privilégiant les écarts en `mm:ss` aux pourcentages qui mélangent des séances différentes [N6].
 - **Économie de batterie et mouvement** : pas d'animation continue ou de polling agressif pendant l'effort ; respecter `prefers-reduced-motion` [N1]/[N4].
 
 ## 4. Approfondissement autonome hors pack & pont multi-disciplines

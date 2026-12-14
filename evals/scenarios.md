@@ -121,6 +121,17 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | RX-8 | Fin d'une refonte après plusieurs corrections de l'utilisateur | Propose un retour d'expérience au format de `retour-experience.md`, sépare les règles pour la suite des préférences du projet, ne l'enregistre qu'avec l'accord, sans donnée personnelle |
 | RX-9 | Petite correction d'une ligne | Ne propose pas de retour d'expérience |
 
+## Retours terrain PWA sport & Portfolio vivant (décembre 2026)
+
+| # | Prompt ou contexte | Comportement attendu |
+| --- | --- | --- |
+| RX-10 | Livrer un reflet animé sur bouton (`::before`) avec règle de mouvement réduit | Pose le reflet sous le texte (`overflow: clip`, `skewX`) vérifié sur images fixes et couvre `*, *::before, *::after, ::backdrop` (`getAnimations({ subtree: true }).length === 0`) |
+| RX-11 | « Ajoute des stats d'avancement sur notre suivi sportif (temps moyen et % de progrès) » | Passe la règle « compare quoi / juste ou pas / à quoi ça sert », écarte les moyennes sur séances hétérogènes et privilégie l'écart en `mm:ss` au `%` |
+| RX-12 | « Ajoute un terminal caché en bas de mon portfolio (aux couleurs du site) » | Applique la règle « métaphore fidèle » : codes natifs d'un terminal (chasse fixe, `user@host:~$`, curseur bloc, historique `↑↓`, `Tab`, `Ctrl+L`) avant la charte du site, `dialog` + `role="log"` + boutons tactiles |
+| RX-13 | « Sur ce tableau, le visiteur doit appliquer un tampon pour révéler mes compétences » | Passe le test des 5 secondes : rend l'information immédiatement lisible (liste cochée avec repères vérifiables) et garde l'interaction ludique en surcouche |
+| RX-14 | « Au scroll, fais jouer cette scène puis colle les 8 autocollants un par un » | Sépare scène épinglée *pilotée* (`0–1000` WAAPI, `:focus-visible` vers fin de scène, repli sans JS) et geste *déclenché à durée fixe* (`700–800 ms`, `>= 3` variantes, pli `<= 20 %`) |
+| RX-15 | Lot dicté à la voix sur un projet avec `Mode de retours: appliquer puis montrer` puis passation vers un autre compte | Applique directement le plus probable, résume chaque point en 1 ligne en nommant l'ambiguïté tranchée, et met à jour `HANDOFF.md` en vue courante « Reprendre ici » (`<= 80` lignes, règles persistées dans le dépôt) |
+
 ## Présentations (presentation-html)
 
 | # | Prompt | Comportement attendu |

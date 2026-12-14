@@ -190,3 +190,12 @@ Spécifications d'interaction et directives d'expérience utilisateur pour le gu
 | Couleur pleine et contraste AA pour chaque type | Mesure des couleurs rendues |
 | Aucune notification ne masque une action | Test à 375 px et 1440 px |
 | Les erreurs ne disparaissent pas seules | Test manuel |
+
+### Nom visible sur les objets illustrés manipulables [N3]
+
+Tout objet illustré ou décoratif que la personne peut déplacer, retourner ou décoller affiche son nom :
+- au survol à la souris ;
+- au toucher sur téléphone, pendant environ `1,8 s` ;
+- via un libellé accessible (`aria-label` ou texte caché) s'il est focalisable au clavier (WCAG 1.1.1).
+
+Une seule étiquette partagée suffit, placée au-dessus de l'objet et maintenue dans les limites de l'écran.

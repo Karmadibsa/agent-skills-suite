@@ -15,14 +15,21 @@ Certaines personnes ressentent des vertiges, des nausées ou des migraines face 
 | Ambiance en boucle | Arrêtée |
 | Tracé SVG | Tracé complet directement |
 
-Écrire la règle au même endroit que l'effet :
+Écrire la règle **globale** et locale au même endroit que l'effet, en incluant impérativement les pseudo-éléments (`*` seul ne coupe pas `::before` ni `::after`) [N3, WCAG 2.3.3] :
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .kinetic .w > span, .reveal, .draw { animation: none; }
+  *, *::before, *::after, ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   .draw { stroke-dashoffset: 0; }
 }
 ```
+
+Critère vérifiable en navigateur : sous `prefers-reduced-motion: reduce`, `document.documentElement.getAnimations({ subtree: true }).length === 0` sur chaque écran.
 
 Critères WCAG 2.2 concernés :
 
@@ -43,6 +50,7 @@ Critères WCAG 2.2 concernés :
 - Une animation pilotée par le JS passe par `requestAnimationFrame` et ne lit pas la mise en page (`getBoundingClientRect`) après l'avoir modifiée dans la même image.
 - Arrêter ce qui n'est pas visible : `IntersectionObserver`, `document.hidden`.
 - Budget : 60 images par seconde, soit environ 16 ms par image ; tester sur un ordinateur modeste et un téléphone d'entrée de gamme, pas seulement sur la machine de développement.
+- **3D (`Three.js`) vs 2D illustrée [N4, N6]** : ne proposer de la 3D temps réel que si des modèles soignés et le budget de dépendances existent (sinon préférer une 2D illustrée travaillée, plus qualitative et sans dépendance lourde). Avec `Three.js`, précompiler les shaders à l'avance (`renderer.compileAsync`) pour qu'une lumière ajoutée à l'apparition d'un objet ne fige jamais la page (`> 100 ms`).
 
 ## 3. Comportement
 
@@ -66,6 +74,7 @@ Chaque ligne avec son statut (Exécuté, Lu dans le code, Simulé, Non fait) et 
 | 7 | Clavier : le focus rend visible ce qu'il touche | Parcours à la touche Tab |
 | 8 | Aucun clignotement > 3 par seconde ; boucles d'ambiance pausables ou arrêtées après 5 s | Observation, lecture du code |
 | 9 | Clichés de la fiche `01` §5 absents, ou justifiés par écrit | Relecture des captures côte à côte |
+| 10 | Scènes pilotées, tactiles longs et reflets propres | Captures à plusieurs instants (planche contact 375 et 1440 px) ; glisser au doigt simulé par CDP (`Input.dispatchTouchEvent`) ; sans JS et `getAnimations().length === 0` en mouvement réduit via [`assets/verif-mouvement.mjs`](../assets/verif-mouvement.mjs). **Ranger les scripts adaptés dans `scripts/verif/` du dépôt, jamais dans un dossier temporaire** [N4] |
 
 ## 5. Sources
 

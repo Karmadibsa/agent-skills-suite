@@ -121,15 +121,18 @@ Création de présentations et soutenances en HTML qui impressionnent dès le pr
 
 ## product-spec-docs
 
-Référentiel d'ingénierie des exigences (ISO/IEC/IEEE 29148), de rédaction de cahier des charges exécutable par IA (00 — LIRE EN PREMIER, statuts verrouillés, BDD/Gherkin, ADR, Changelog) et de structuration GitHub (README, Issues, PR, lots atomiques). À activ…
+Rédiger ou auditer une documentation vivante, aide intégrée, guide métier, procédure de reprise humaine sans IA, dossier de maintenance, contrat documenté ou export hors ligne. Aussi pour spécifications, critères BDD, ADR, README et lots Git. Pour une panne e…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `product-spec-docs/references/00-index-hierarchie-sources.md` | Règle du 00 — LIRE EN PREMIER, périmètre négatif, hiérarchie des 6 sources de vérité, statuts de décision et lien avec les Gates du Skill 0. | Toujours obligatoire à l'activation. |
+| `product-spec-docs/references/00-index-hierarchie-sources.md` | Règle du 00 — LIRE EN PREMIER, périmètre négatif, hiérarchie des 6 sources de vérité, statuts de décision et lien avec les Gates du Skill 0. | Spécification complète. |
 | `product-spec-docs/references/01-personas-user-stories-bdd.md` | Personas ancrés sur des faits terrain (Cooper / NN/g), User Stories (INVEST), parcours utilisateurs et critères d'acceptation Gherkin (nominal, alternatif, erreur). | Lors de la définition des besoins et scénarios utilisateurs. |
 | `product-spec-docs/references/02-regles-metier-donnees-edge-cases.md` | Règles métier déterministes (RM-XX avec exemple chiffré + contre-exemple), exigences non fonctionnelles (NFR), Modèle Conceptuel de Données (MCD Mermaid + automates d'états) et ma… | Lors du verrouillage de la logique métier, des données et des cas limites. |
 | `product-spec-docs/references/03-adr-changelog-memoire-projet.md` | Carnet de décisions (ADR immuables), Glossaire Métier Unique (Ubiquitous Language), gestion des baselines documentaires, CHANGELOG.md (Keep a Changelog + SemVer) et protocole docs… | Pour la gouvernance long terme et la continuité inter-sessions IA. |
 | `product-spec-docs/references/04-lots-atomiques-git-readme.md` | Découpage en Lots Atomiques (1 lot = 1 micro-session IA), Definition of Ready / Done, matrice de traçabilité (US ↔ RM ↔ BDD ↔ LOT ↔ Test), README.md 1-command, labels GitHub et te… | Lors de la préparation du dépôt Git et du plan d'exécution développeur. |
+| `product-spec-docs/references/05-documentation-vivante.md` | Profils, manifeste, modèles par public, preuve de couverture et audit. | Documentation humaine ou aide intégrée. |
+| `product-spec-docs/references/06-portail-contrats-exports.md` | Recherche française, API, droits, erreur, exports et pilote hors ligne. | Centre d’aide, référence API, catalogue d’erreurs ou portabilité. |
+| `product-spec-docs/references/07-reprise-humaine.md` | Vues d’architecture, maintenance, recette sans assistance et mesures. | Passation, diagnostic, diagrammes ou première modification. |
 
 ## project-discovery-validation
 
@@ -187,6 +190,7 @@ Définir une identité visuelle, une charte graphique, des pistes de design, une
 | `ux-art-direction/references/08-composition-matiere-et-critique-visuelle.md` | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 3 tests visuels éliminatoires sur captures | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
 | `ux-art-direction/references/09-sens-des-couleurs.md` | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de preuve honnêtes et protocole de test en 4 étapes | Question sur le sens ou l'effet d'une couleur, choix de teinte identitaire ou hésitation sur une palette |
 | `ux-art-direction/references/10-repertoire-styles-et-da.md` | Répertoire approfondi des 6 directions artistiques majeures (Liquid Glass Apple, Liquid Design / Metaballs, Néo-Brutalisme Gumroad, Style Suisse Müller-Brockmann, Industriel Diete… | Nommer une DA précise dès le brief, comparer plusieurs esthétiques ou appliquer un style cohérent de bout en bout |
+| `ux-art-direction/references/11-illustrations-objets-et-metaphores.md` | Illustrations d'objets (silhouette 48 px, registre adulte vs enfantin, planche côte à côte) et règle « métaphore fidèle » (codes d'un terminal ou objet connu avant la charte du si… | Illustrations, autocollants, badges dessinés, terminal factice ou écran imitant un objet réel |
 
 ## ux-component-library
 
@@ -247,9 +251,9 @@ Nommer, concevoir, régler ou auditer les animations d’interface et de présen
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `ux-motion-design/references/01-principes-systeme-choregraphie.md` | Les trois niveaux d'intensité, principes d'animation adaptés à l'écran, jetons de courbes et de durées, chorégraphie (décalage, chevauchement, hiérarchie), clichés à éviter | Toujours, avant le premier effet : choisir le niveau et poser le système |
-| `ux-motion-design/references/02-techniques-recettes.md` | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (View Transitions), FLIP, défilement piloté, profondeur, compteurs, mouvement d'ambiance, quand uti… | Au moment de réaliser un effet |
-| `ux-motion-design/references/03-accessibilite-performance-recette.md` | Mouvement réduit, troubles vestibulaires, WCAG 2.2.2 / 2.3.1 / 2.3.3, propriétés qui ne coûtent rien au navigateur, budget d'images, grille de recette | Avant de livrer, et pour auditer des animations existantes |
+| `ux-motion-design/references/01-principes-systeme-choregraphie.md` | Les trois niveaux d'intensité, mode piloté vs déclenché à durée fixe, anti-répétition, gestes appli mobile, courbes et durées, chorégraphie, clichés à éviter | Toujours, avant le premier effet : choisir le niveau et poser le système |
+| `ux-motion-design/references/02-techniques-recettes.md` | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (`view-transition-name` transitoire), FLIP, scènes épinglées, reflet sur bouton, autocollant décoll… | Au moment de réaliser un effet |
+| `ux-motion-design/references/03-accessibilite-performance-recette.md` | Mouvement réduit (`*, *::before, *::after, ::backdrop`), troubles vestibulaires, WCAG 2.2/2.3, 3D vs 2D, recette scènes/tactile (`scripts/verif/`) | Avant de livrer, et pour auditer des animations existantes |
 
 ## ux-ui-design
 

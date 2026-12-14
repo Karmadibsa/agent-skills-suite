@@ -38,7 +38,11 @@ L'anti-slop bannit les effets gratuits (`S4` halos violets, `S6` verre flou part
 | **Lumière et élévation** | Ombre noire opaque étalée sur toutes les cartes (`0 10px 30px #0004`) | Élévation calibrée en **2 couches maximum** (contact sec `1–2 px` + diffusion douce très légère) réservée aux plans réellement surélevés, + arête lumineuse supérieure `inset 0 1px 0 rgba(255,255,255,0.75)` (clair) ou `0.08` (sombre) |
 | **Séparation et bordures** | Empilement `border: 1px` + grande ombre (`K3`) ou cartes dans des cartes (`S18`) | Tracer l'arête dans la variable `--shadow-*` via `inset 0 0 0 1px ...`, ou choisir franchement : filet `1 px` pour cloisonner, ombre calibrée pour faire flotter |
 
-> **Hygiène `code_check.mjs` [N4] :** déclarer toutes les couleurs, ombres et échelles dans des variables CSS (`:root` ou bloc thème de la planche) pour éviter `K1`/`K2`, maintenir `letter-spacing >= -0.03em` (`K13`), ne jamais placer de sur-titre juste avant `<h1>` (`K30`), et prévoir `@media (prefers-reduced-motion: reduce)` (`K9`).
+> **Hygiène `code_check.mjs` [N4] :** déclarer toutes les couleurs (translucides comprises), ombres et échelles dans des variables CSS (`:root` ou bloc thème de la planche) pour éviter `K1`/`K2`, maintenir `letter-spacing >= -0.03em` (`K13`), ne jamais placer de sur-titre juste avant `<h1>` (`K30`), et prévoir `@media (prefers-reduced-motion: reduce)` couvrant `*, *::before, *::after, ::backdrop` (`K9`).
+
+### Un seul plan porte le contenu (figure-fond) [N2]
+
+Dans une scène ou un écran animé, **un seul plan porte l'information**. Le décor arrière évoque le thème (repères de viseur, grille discrète, matière calme) mais ne rivalise pas avec un contenu manipulable : éviter de poser une photographie riche en plein écran directement derrière des objets interactifs ou autocollants, sauf si la zone qui les porte reste dégagée.
 
 ---
 

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "ajouter-flux",
+    "titre": "Ajouter un flux",
+    "module": "Flux",
+    "version": "1.0",
+    "langue": "fr",
+    "roles": [
+      "metier",
+      "admin"
+    ],
+    "alias": [
+      "créer un flux",
+      "nouvelle liaison"
+    ],
+    "resume": "Déclarer une source et une destination distinctes dans la simulation.",
+    "etapes": [
+      "Choisir deux applications différentes.",
+      "Exécuter python flux.py ajouter CRM ERP dans le dossier du pilote.",
+      "Vérifier le résultat 201. Le pilote ne conserve aucune donnée."
+    ],
+    "source": "POST /flux",
+    "statut": "à vérifier",
+    "responsable": null,
+    "verification": null
+  },
+  {
+    "id": "corriger-flux",
+    "titre": "Corriger une liaison refusée",
+    "module": "Flux",
+    "version": "1.0",
+    "langue": "fr",
+    "roles": [
+      "metier",
+      "admin"
+    ],
+    "alias": [
+      "erreur de saisie"
+    ],
+    "resume": "FLOW-SAME-ENDPOINT indique que les deux applications sont identiques.",
+    "etapes": [
+      "Conserver la source puis corriger la destination.",
+      "Réessayer avec CRM et ERP. Le résultat attendu est 201."
+    ],
+    "source": "FLOW-SAME-ENDPOINT",
+    "statut": "à vérifier",
+    "responsable": null,
+    "verification": null
+  },
+  {
+    "id": "synchroniser-glpi",
+    "titre": "Contrôler la synchronisation GLPI",
+    "module": "Exploitation",
+    "version": "1.0",
+    "langue": "fr",
+    "roles": [
+      "admin"
+    ],
+    "alias": [
+      "import glpi",
+      "sync glpi"
+    ],
+    "resume": "Vérifier la lecture du catalogue fictif sans modifier les applications.",
+    "etapes": [
+      "Exécuter python flux.py lire --panne pour simuler une interruption.",
+      "Repérer le statut 503. Refaire la lecture sans --panne et vérifier le statut 200."
+    ],
+    "source": "GET /flux",
+    "statut": "à vérifier",
+    "responsable": null,
+    "verification": null
+  },
+  {
+    "id": "lire-flux",
+    "titre": "Lire les flux avec GET /flux",
+    "module": "Intégration",
+    "version": "1.0",
+    "langue": "fr",
+    "roles": [
+      "integration",
+      "admin"
+    ],
+    "alias": [
+      "route api",
+      "liste des flux"
+    ],
+    "resume": "GET /flux retourne la liste de démonstration. La simulation ne nécessite aucun accès réseau.",
+    "etapes": [
+      "Depuis le dossier du pilote, exécuter python flux.py lire.",
+      "Vérifier le statut 200 et le tableau de flux. Le champ source désigne le producteur."
+    ],
+    "source": "GET /flux",
+    "statut": "à vérifier",
+    "responsable": null,
+    "verification": null
+  },
+  {
+    "id": "incident-glpi",
+    "titre": "Diagnostiquer FLOW-GLPI-UNAVAILABLE",
+    "module": "Exploitation",
+    "version": "1.0",
+    "langue": "fr",
+    "roles": [
+      "support",
+      "admin"
+    ],
+    "alias": [
+      "dépannage",
+      "incident catalogue"
+    ],
+    "resume": "Le catalogue GLPI ne répond plus. La lecture a échoué et aucune écriture n’a été lancée.",
+    "etapes": [
+      "Rechercher le traceId de la réponse 503 dans le journal de la simulation.",
+      "Vérifier le composant GLPI dans l’événement. Rejouer la lecture sans --panne.",
+      "Si le statut reste 503, arrêter les essais et transmettre le code et la référence au responsable du service."
+    ],
+    "source": "FLOW-GLPI-UNAVAILABLE",
+    "statut": "à vérifier",
+    "responsable": null,
+    "verification": null
+  },
+  {
+    "id": "ancien-guide",
+    "titre": "Consultation ancienne version",
+    "module": "Archives",
+    "version": "0.9",
+    "langue": "fr",
+    "roles": [
+      "admin"
+    ],
+    "alias": [
+      "historique"
+    ],
+    "resume": "Ancienne version conservée uniquement pour éprouver le filtrage.",
+    "etapes": [
+      "Ouvrir les archives du projet."
+    ],
+    "source": "GET /flux",
+    "statut": "à vérifier",
+    "responsable": null,
+    "verification": null
+  }
+]

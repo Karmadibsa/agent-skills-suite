@@ -96,7 +96,7 @@ function changerDeVue(afficher) {
 
 Repères techniques [MDN sur les transitions de vue](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) et [le décalage d’animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay).
 
-- **Même page** : `document.startViewTransition(() => mettreAJour())`, avec `view-transition-name` sur l'objet qui persiste (composant « Transition d'élément partagé »).
+- **Même page** : `document.startViewTransition(() => mettreAJour())`, avec `view-transition-name` posé **uniquement pendant la transition** puis retiré dans `.finished` (laissé en permanence, `view-transition-name` crée une isolation qui empêche `backdrop-filter` / le verre optique de lire le fond) [N4].
 - **Entre pages** : `@view-transition { navigation: auto; }` dans les deux pages, même `view-transition-name` de part et d'autre.
 - **Changement de chapitre** : deux couches plutôt qu'un balayage. La vue sortante reste au-dessus, s'estompe et recule légèrement (`opacity` 1 → 0, `scale` 1 → 0,965, 400 ms environ) ; la vue entrante est déjà en place dessous, opaque, et joue ses propres entrées. Le fond ne disparaît jamais, donc aucun flash.
 
@@ -128,7 +128,11 @@ el.animate([{ transform: `translate(${first.left - last.left}px, ${first.top - l
 
 - **Apparition à l'entrée** : `animation-timeline: view(); animation-range: entry 10% cover 30%;` (composant « Apparition au défilement » pour le repli JS).
 - **Progression** : `animation-timeline: scroll(root)` (composant « Barre de progression de lecture »).
-- **Scène épinglée** : `position: sticky` + progression calculée (composant « Section épinglée qui défile à l'horizontale »).
+- **Scène épinglée pilotée par le défilement `[N4]`** :
+  - `position: sticky` avec échelle normalisée `0 → 1000` pilotant des animations Web (`el.animate`) mises en pause via `.currentTime` et lissage exponentiel réversible ;
+  - **une seule animation à étapes (`offset`)** par propriété et par élément (sinon deux animations de `transform` s'écrasent) ;
+  - **clavier et ancre** : quand `:focus-visible` touche un élément encore masqué dans la scène, sauter immédiatement à la fin de la scène ; chaque lien du menu pointe vers une ancre de fin de scène (jamais un écran vide), et tout recalculer au redimensionnement ;
+  - **sans JS ni mouvement réduit** : ne poser la classe d'activation de scène qu'en présence de JS *et* `prefers-reduced-motion: no-preference`, afin que tout le texte reste lisible et immobile par défaut.
 - **Parallaxe** : plans à des vitesses différentes, amplitude réduite sur téléphone, supprimée en mouvement réduit (composant « Parallaxe multicouche »).
 
 Règle : le défilement reste natif. On anime *en fonction* du défilement, on ne le remplace pas.
@@ -149,6 +153,19 @@ Règle : le défilement reste natif. On anime *en fonction* du défilement, on n
   - Barres / cascade / entonnoir / bullet / empilées : `scaleX` / `scaleY` depuis zéro avec léger décalage (`35–55 ms`) sans rejouer sur `ResizeObserver`.
   - Heatmaps / gaufres / treemaps : fondu + échelle légère balayée colonne par colonne (`--col` / `--i`) ; sous `prefers-reduced-motion: reduce`, état final direct sans animation.
 
-## 10. Avec un outil de montage (After Effects, Figma, Rive)
+## 11. Reflet animé sur bouton (`button sheen`) [N6]
 
-Quand une animation est conçue dans un outil, exporter la partition (courbes, durées, décalages) en jetons CSS plutôt qu'une vidéo : le site reste net, léger et accessible. Une vidéo se réserve aux séquences filmées ou trop complexes, avec une image fixe de repli et sans lecture automatique sonore.
+- Dessiner le reflet en dégradé à bords doux incliné (`skewX(-20deg)`) sur un calque ou pseudo-élément **sous** le libellé (texte en `position: relative; z-index: 1`), découpé par `overflow: clip` sur le bouton — jamais via un filtre SVG `goo` sur le bouton qui déformerait ses coins.
+- Vérifier sur **6 images fixes** espacées dans le cycle d'animation (animations mises en pause) que le texte reste net et les coins arrondis intacts.
+
+## 12. Autocollant décollable (`peelable sticker`) [N4]
+
+- **Géométrie animable** : pli découpé par un `clip-path: polygon(...)` à **4 points constants** ; dos papier obtenu par symétrie axiale le long de la droite du pli.
+- **Performance à 60 fps** : convertir les illustrations SVG complexes en **WebP** avant le pli (évite au navigateur de redessiner le vectoriel à chaque image), cuire l'ombre dans l'image (pas de `filter: drop-shadow` animé) et lire les bords réels sur pixels opaques.
+- **Tactile et clavier** : poser `touch-action: pan-y` pour ne jamais bloquer le défilement au doigt (1er toucher décolle, 2e pose ; appui maintenu permet de glisser) et `Entrée` au clavier pour décoller/recoller.
+
+## 13. Personnage ou mascotte interactif [N1, N6]
+
+- **Réactif, pas en spectacle** : zéro animation en boucle infinie ; réagit aux actions (survol, prise en main, saisie, secousse) par ressort amorti, revient au repos avec `Échap`, et reste totalement fixe sous `prefers-reduced-motion: reduce`.
+- **Morphing et synchronisation** : toutes les expressions SVG partagent exactement le même nombre de points dans le même ordre ; synchroniser les états partagés (ex. lunettes retirées) entre occurrences et fournir un **bouton clavier équivalent** (WCAG 2.1.1, 2.2.2).
+- **Chorégraphie avec objets** : calculer les points de contact des mains sur le bord réel de chaque objet (masque alpha + matrice de rotation, écart `<= 6 px`, jamais « dans le vide ») et interrompre toute la séquence au premier clic ou appui de l'utilisateur.

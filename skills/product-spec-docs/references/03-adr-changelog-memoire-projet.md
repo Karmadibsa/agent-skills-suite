@@ -139,29 +139,28 @@ Afin de garantir une continuité de contexte sans perte d'information lors du ch
 
 ### 5.1 Protocole de reprise à froid et portabilité multi-outils (#53)
 
-1. **Vérifier avant de croire la passation** : à l'ouverture d'une session vierge, croiser `docs/HANDOFF.md` avec `git status`, `git log -n 10` et l'état réel des fichiers et tests. Si un ADR, la passation et le code se contredisent, **signaler la contradiction** à l'utilisateur avant d'agir (ne jamais choisir silencieusement).
-2. **Ne jamais hériter d'un « vert » non prouvé** : un test déclaré validé dans une passation ancienne ou sans commande/date vérifiée reste `Non fait` tant qu'il n'a pas été relancé.
-3. **Portabilité sans mémoire native partagée** : la mémoire automatique d'un outil (ex. `CLAUDE.md` / mémoire Claude Code) ne se partage pas avec Cursor, Codex ou Gemini CLI. Les décisions durables vivent dans les fichiers versionnés du dépôt (`.agents/profile.md`, `docs/adr/`, `docs/HANDOFF.md`).
+Voir aussi `skills/start-here/references/passation-et-changement-outil.md`.
+
+1. **Commencer par « Reprendre ici » (vue courante réécrite, pas un journal)** : `docs/HANDOFF.md` s'ouvre toujours sur l'état actuel réécrit à chaque session (jamais un journal chronologique dont le haut est périmé) : statut vérifié (`Exécuté` vs `Non fait` / non testé sur téléphone), manière de travailler du propriétaire (`Mode de retours`), **toutes les règles du propriétaire**, carte des fichiers, **tableau `issue → skills → fiches`**, commandes exactes et pièges connus.
+2. **Vérifier avant de croire la passation** : à l'ouverture d'une session vierge, croiser `docs/HANDOFF.md` avec `git status`, `git log -n 10` et l'état réel des fichiers et tests. Si un ADR, la passation et le code se contredisent, **signaler la contradiction** à l'utilisateur avant d'agir (ne jamais choisir silencieusement).
+3. **Ne jamais hériter d'un « vert » non prouvé** : un test déclaré validé dans une passation ancienne ou sans commande/date vérifiée reste `Non fait` tant qu'il n'a pas été relancé.
+4. **Portabilité sans mémoire native partagée** : la mémoire automatique d'un outil (`CLAUDE.md` / mémoire locale) ne se partage pas avec d'autres comptes ou outils (Cursor, Codex, Gemini CLI). Toute règle formulée en conversation est recopiée le jour même dans `.agents/profile.md` ou `docs/HANDOFF.md`, un `CLAUDE.md` / `AGENTS.md` court y renvoie, et les décisions en attente sont regroupées dans **un seul ticket récapitulatif**.
 
 ### Template de Passation
 
-```
-# Session Handoff — [Date et Heure UTC]
-- **Modèle IA / Outil utilisé :** [ex: Claude 3.5 Sonnet / GPT-4o / Codex]
-- **Branche & Commit Git courant :** [ex: main @ a1b2c3d]
-> **Règle de Reprise de Contexte :** Toute nouvelle session d'IA doit impérativement relire attentivement le document `00 — LIRE EN PREMIER` ainsi que le fichier `docs/HANDOFF.md` avant toute intervention ou modification dans la base de code.
-## 1. Travaux Réalisés & Validés
-- Implémentation du composant de création d'Espace de Travail (`src/components/workspace/CreateWorkspace.tsx`).
-- Rédaction de l'ADR-004 sur l'utilisation de PostgreSQL pour le stockage local.
-- Validation des tests unitaires sur le module d'authentification (100% pass).
-## 2. Décisions Arborescentes Prises
-- Choix de maintenir la gestion des rôles au niveau de l'Espace de Travail (voir ADR-005).
-## 3. Priorités pour le Prochain Démarrage
-- Interconnecter l'interface utilisateur du module Livrables avec l'API backend.
-- Corriger le bug d'affichage sur les listes déroulantes de Jalons.
-## 4. Périmètre Protégé (Fichiers critiques à ne pas altérer)
-- `src/config/auth.ts` (Configuration de sécurité validée par audit).
-- `docs/adr/ADR-001-architecture-base.md` (Décision socle immuable).
+```markdown
+# Reprendre ici — [Date] (`<branche> @ <sha>`)
+- **Priorité immédiate :** <tâche / issue #N>
+- **Règles du propriétaire :** <mode de retours, interdits, vie privée, styles refusés>
+- **État vérifié (`Exécuté` vs `Non testé`) :** <commandes lancées + résultat | restes non testés>
+
+## Tableau issue → skills → fiches
+| Issue / Chantier | Skill principal | Fiches à charger | État |
+| --- | --- | --- | --- |
+
+## Carte des fichiers, commandes et pièges connus
+- <chemins clés, commandes de dev/test/vérif, pièges environnement>
+- **Décisions en attente :** <lien vers le ticket unique>
 ```
 
 ## 6. Grille de Validation QA (6 Points de Contrôle)

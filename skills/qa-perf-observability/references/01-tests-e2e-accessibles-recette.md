@@ -151,3 +151,9 @@ Toute PR contenant des tests automatisés E2E doit être évaluée selon la gril
 | 5 | Couverture Accessibilité | Passage de l'audit @axe-core/playwright sans erreur bloquante sur le parcours. | [ ] Validé |
 | 6 | Exécution Multi-Écrans | Test exécuté et validé sur les viewports Mobile (375×812) et Desktop (1440×900). | [ ] Validé |
 | 7 | Gestion des Erreurs | Validation des cas d'erreur (saisies invalides, coupure réseau) et affichage des messages utilisateur. | [ ] Validé |
+
+## 6. Fiabilité sur machine chargée et scripts persistés [N4, N6]
+
+- **Attentes sur condition (`>= 10 s`), jamais délai fixe** : sur poste chargé, un serveur local peut répondre en 1 à 3 s ; mesurer sa latence avant de conclure à un bug et utiliser `expect(...).toBeVisible()` ou `waitFor` avec au moins `10 s` de marge.
+- **Suites longues découpées** : si une passe complète risque de dépasser le délai d'outil, découper en lots courts ou lancer en arrière-plan, en imprimant toujours les résultats partiels au fil de l'eau.
+- **Scripts de recette versionnés dans `scripts/verif/`** : ne jamais laisser les scripts Playwright/CDP sur mesure (geste tactile `Input.dispatchTouchEvent`, secousse, planche contact multi-états) dans un dossier temporaire ; les ranger dans `scripts/verif/` du dépôt pour survivre aux changements de session ou de compte.

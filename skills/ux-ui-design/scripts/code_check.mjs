@@ -72,7 +72,7 @@ function motionTimes(prop, value) {
 }
 const px = (v) => { const n = parseFloat(v); if (/rem$|em$/.test(v)) return n * 16; if (/px$/.test(v)) return n; return NaN; };
 const TEXT_SEL = /(^|[\s,>+~])(body|p|li|dd|td|th|blockquote|figcaption|label)(?![\w-])(?![^,]*::?(before|after|marker))/;
-let motionSeen = null, reducedSeen = false;
+let motionSeen = null, reducedSeen = false, pseudoAnimSeen = null, reducedCoversPseudo = false;
 
 /** Parcourt un CSS : appelle visit(selector, prop, value, line, atRules, blockDecls) pour chaque déclaration. */
 function walkCss(css, lineOffset, visit, onBlock) {
@@ -117,8 +117,12 @@ function checkCss(css, file, raw, lineOffset = 0) {
     if (/^(transition|animation)(-timing-function)?$/.test(prop) && /(^|[\s,])ease-in(?!-)/.test(value)) {
       add('K4', 'fort', file, line, ex, 'ease-in fait démarrer lentement : une interface doit répondre tout de suite (ease-out, ou ease-in-out pour un déplacement).', raw);
     }
+    const inReduced = at.some((a) => /prefers-reduced-motion/i.test(a) && /reduce/i.test(a));
+    if (inReduced && /::(before|after)\b/i.test(sel) && /(animation|transition)/i.test(prop)) {
+      reducedCoversPseudo = true;
+    }
     // K5 : le second temps d’un raccourci CSS est le délai avant le départ.
-    if (/^(transition|animation)(-duration|-delay)?$/.test(prop)) {
+    if (/^(transition|animation)(-duration|-delay|-name)?$/.test(prop)) {
       const { duration, delay } = motionTimes(prop, value);
       const signals = [];
       if (duration > 300) signals.push('Durée de ' + duration + ' ms');
@@ -126,6 +130,9 @@ function checkCss(css, file, raw, lineOffset = 0) {
       if (signals.length) add('K5', 'à vérifier', file, line, ex,
         signals.join(' · ') + '. Vérifier le temps d’accès à la donnée et le bénéfice du mouvement.', raw);
       if (motionSeen === null && duration > 0) motionSeen = { file, line };
+      if (!inReduced && pseudoAnimSeen === null && /::(before|after)\b/i.test(sel) && !/^(none|unset|initial)\b/i.test(value) && (duration > 0 || /^animation(-name)?$/.test(prop))) {
+        pseudoAnimSeen = { file, line, ex: `${sel} { ${ex} }` };
+      }
     }
     // K6 : transition: all
     if ((prop === 'transition' && /(^|,)\s*all\b/.test(value)) || (prop === 'transition-property' && /\ball\b/.test(value))) {
@@ -220,6 +227,7 @@ for (const f of files) {
   else checkMarkup(raw, f);
 }
 if (motionSeen && !reducedSeen) add('K9', 'fort', motionSeen.file, motionSeen.line, 'transition / animation', 'Le projet anime mais ne gère prefers-reduced-motion nulle part.', '');
+if (pseudoAnimSeen && !reducedCoversPseudo) add('K9', 'à vérifier', pseudoAnimSeen.file, pseudoAnimSeen.line, pseudoAnimSeen.ex, 'Animation ou transition sur pseudo-élément (::before / ::after) sans règle explicitant *::before / *::after dans prefers-reduced-motion: reduce (* seul ne les coupe pas).', '');
 
 const order = { fort: 0, 'à vérifier': 1 };
 findings.sort((a, b) => order[a.severity] - order[b.severity] || a.file.localeCompare(b.file) || a.line - b.line);
