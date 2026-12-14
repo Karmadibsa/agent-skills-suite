@@ -43,6 +43,8 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 
 ## Les 25 skills
 
+Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une forme de contrôles. La collection permet de réunir des composants et les conseils choisis dans le manuel. Relisez la consigne compacte ou détaillée avant de la copier. Le compteur compare des caractères. Le nombre de tokens dépend du modèle.
+
 | Skill | À utiliser pour |
 | --- | --- |
 | [start-here](skills/start-here/SKILL.md) | Point d'entrée : diagnostic du projet, profil, choix du skill suivant |

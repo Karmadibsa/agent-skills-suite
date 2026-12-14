@@ -15,7 +15,7 @@
     (function () {
       var d = document.documentElement, t = null;
       try { t = localStorage.getItem('ass-theme'); } catch (e) {}
-      d.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark');
+      d.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'light');
     })();
   </script>
   <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="composants.css">
   <link rel="stylesheet" href="../feedback/feedback.css">
+  <link rel="stylesheet" href="../da-themes.css">
+  <link rel="stylesheet" href="../edition.css">
 </head>
 <body>
   <a href="#contenu" class="skip-link">Aller au contenu</a>
@@ -40,13 +42,20 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <a href="../" class="wordmark" translate="no" aria-label="Agent Skills Suite, accueil">
-        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
-          <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="currentColor"><ellipse cx="20" cy="20" rx="6" ry="20"/><ellipse cx="20" cy="20" rx="6" ry="20" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="6" ry="20" transform="rotate(90 20 20)"/><ellipse cx="20" cy="20" rx="6" ry="20" transform="rotate(135 20 20)"/></g>
         </svg>
-        <span>agent-skills<span class="wordmark-dim">/suite</span></span>
+        <span>Agent Skills</span>
       </a>
+      <nav class="edition-nav" aria-label="Explorer">
+        <a href="../composants/">Collection</a>
+        <a href="../connaissances/">Connaissances</a>
+        <a href="../#skills">Les skills</a>
+      </nav>
+      <button class="mix-open" type="button" popovertarget="mix" aria-label="Studio de styles">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h7m5 0h6M1 14h3m5 0h10"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="6.5" cy="14" r="2.5"/></svg>
+        Studio
+      </button>
       <div class="topbar-actions"></div>
     </div>
   </header>
@@ -54,16 +63,16 @@
   <main id="contenu" class="shell lib">
     <header class="lib-head">
       <div class="lib-hero-frame">
-        <h1><span class="mono-mark">[<span id="comp-hero-count" data-count="80">80</span>]</span> composants vivants.</h1>
-        <p class="lib-lead">Chaque composant s'affiche en direct et en entier ci-dessous. Appliquez l'une des <strong>6 Directions Artistiques</strong> directement à tous les composants ou inspectez le vrai site vitrine dans cette esthétique.</p>
+        <h1>La <em>collection.</em></h1>
+        <p class="lib-lead">Essayez un composant, réglez ses détails et ajoutez-le à votre sélection. Le Studio permet de mélanger styles, courbes et typographies.</p>
       </div>
       <div class="lib-view-tabs" role="tablist" aria-label="Mode d'exploration">
         <button type="button" role="tab" class="lib-tab" id="tab-components" aria-controls="panel-components" aria-selected="true">80 composants</button>
-        <button type="button" role="tab" class="lib-tab" id="tab-styles" aria-controls="panel-styles" aria-selected="false">6 Styles &amp; DA (site live)</button>
+        <button type="button" role="tab" class="lib-tab" id="tab-styles" aria-controls="panel-styles" aria-selected="false">6 styles à essayer</button>
       </div>
     </header>
 
-    <p class="lib-lead"><a href="../connaissances/#transition-de-vue">Essayer les transitions de vue</a> · <a href="../connaissances/#entree-en-cascade">Comparer les entrées en cascade</a></p>
+
     <div id="view"></div>
   </main>
 
@@ -149,7 +158,10 @@
       <div id="lot-options"></div>
       <a href="../connaissances/" target="_blank" rel="noopener">Parcourir les connaissances dans un nouvel onglet ↗</a>
     </fieldset>
-    <label for="lot-preview">Aperçu de la consigne</label>
+    <label for="lot-format">Format de la consigne</label>
+    <select id="lot-format"><option value="compact">Compact</option><option value="full">Détaillé</option></select>
+    <p id="lot-length" role="status"></p>
+    <label for="lot-preview" class="visually-hidden">Aperçu de la consigne</label>
     <textarea readonly rows="6" id="lot-preview"></textarea>
     <button type="button" class="btn btn-primary" id="lot-copy">Copier la consigne</button>
     <span role="status" id="lot-status"></span>
@@ -157,8 +169,9 @@
   <dialog id="comp-dialog" class="comp-dialog" closedby="any" aria-labelledby="d-title"></dialog>
   <p class="visually-hidden" id="announce" aria-live="polite"></p>
 
-  <script src="../site-shell.js"></script>
   <script src="../styles-da.js"></script>
+  <script src="../studio.js"></script>
+  <script src="../site-shell.js"></script>
   <script src="../connaissances/fiches.js"></script>
   <script src="../connaissances/selection.js"></script>
   <script src="catalog.js"></script>

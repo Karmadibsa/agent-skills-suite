@@ -82,6 +82,7 @@
 
   if (themeBtn) {
     syncThemeBtn();
+    window.addEventListener('studio-change',syncThemeBtn);
     themeBtn.addEventListener('click', () => toggleTheme(themeBtn));
   }
 

@@ -79,6 +79,13 @@ export async function testKnowledge(browser, base) {
       await find('#lot-options input[value="entree-en-cascade"]').check();
       assert.match(await preview.inputValue(),/View Transitions/);
       assert.match(await preview.inputValue(),/staggered animation/);
+      const compact = await preview.inputValue();
+      await find('#lot-format').selectOption('full');
+      const full = await preview.inputValue();
+      assert.ok(compact.length < full.length);
+      console.log('Sélection · compact '+compact.length+' · détaillé '+full.length+' caractères');
+      await find('#lot-format').selectOption('compact');
+      assert.equal(await preview.inputValue(),compact);
       await find('#lot-items button').first().click();
       assert.equal(await find('#lot-items li').count(),1);
       assert.doesNotMatch(await preview.inputValue(),/seat-map/);

@@ -53,6 +53,8 @@ if (['--flows', '--journey', '--charts', '--knowledge'].some((arg) => process.ar
   try {
     if (process.argv.includes('--knowledge')) {
       const { testKnowledge } = await import('./test_knowledge.mjs');
+      const { testStudio } = await import('./test_studio.mjs');
+      await testStudio(browser, base);
       await testKnowledge(browser, base);
     }
     if (process.argv.includes('--charts')) {

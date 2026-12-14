@@ -33,6 +33,7 @@
         root.setAttribute('data-theme', theme);
         root.style.colorScheme = theme;
       }
+      window.studio.customizeFrame(frame);
     } catch (_) {}
     if (stageEl) {
       delete frame.dataset.cw;
@@ -54,25 +55,6 @@
     }
     frame.dataset.loadedTheme = theme;
     frame.src = nextUrl;
-  }
-
-  /* ---------- Compteur animé à l'ouverture ---------- */
-  const heroCounter = $('comp-hero-count');
-  if (heroCounter) {
-    heroCounter.textContent = String(TOTAL);
-    heroCounter.setAttribute('aria-label', heroCounter.textContent);
-    if (!reducedMotion() && CATALOG.length) {
-      const target = CATALOG.length;
-      const start = performance.now();
-      const dur = 850;
-      const tick = (now) => {
-        const k = Math.min(1, (now - start) / dur);
-        heroCounter.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(tick);
-        else heroCounter.textContent = String(target);
-      };
-      requestAnimationFrame(tick);
-    }
   }
 
   const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -248,18 +230,36 @@
       '',
       details(c),
       ...(da ? ['', `Direction artistique choisie : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
+      ...(window.studio.brief() ? ['Priorité aux choix du Studio · '+window.studio.brief()] : []),
       ...(custom.length ? ['', "Personnalisation choisie (à appliquer dès l'intégration) :", ...custom] : []),
       '',
       'Contraintes :',
       ...RULES.map((r) => `- ${r}`),
     ].join('\n');
   };
+  function compactBrief(items,extra) {
+    const da = getCatalogDa();
+    return [
+      'Adapte à la pile et aux jetons du projet. Vérifie chaque composant avant de passer au suivant.',
+      da && 'Direction artistique commune · '+da.nom+' — '+da.anatomie,
+      window.studio.brief() && 'Priorité Studio · '+window.studio.brief(),
+      ...items.map(c => [
+        c.name+' — '+c.what, 'Éviter · '+c.avoid,
+        'Mobile · '+c.phone, 'Clavier · '+c.keyboard, 'Mouvement réduit · '+c.reduced,
+        ...customPromptLines(c), c.status === 'ready' && demoUrl(c)
+      ].filter(Boolean).join('\n')),
+      ...extra.map(f => f.titre+' — '+f.article.map(a=>a.p).join(' ')),
+      extra.some(f=>f.composant.motion) && 'Conserver les choix validés. Sinon proposer le geste et une alternative immobile. Préserver le focus.',
+      'Respecte le mouvement réduit. Vérifie clavier, souris et tactile. Signale les contrôles non réalisés.'
+    ].filter(Boolean).join('\n');
+  }
   const promptForLot = (items) => {
     const da = getCatalogDa();
     return [
       items.length === 1 ? 'Intègre et vérifie le composant suivant dans ce projet.' :
         `Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`,
       ...(da ? ['', `Direction artistique commune : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
+      ...(window.studio.brief() ? ['Priorité aux choix du Studio · '+window.studio.brief()] : []),
       '',
       ...items.map((c, i) => {
         const custom = customPromptLines(c);
@@ -318,9 +318,14 @@
   function updatePrompt() {
     const items = lot.map(slug => CATALOG.find(c => c.slug === slug));
     const extra = options.filter(f => chosen.has(f.id));
-    $('lot-preview').value = promptForLot(items) + (extra.length ? '\n\n' + guidance.consigne(extra) : '');
+    const long = promptForLot(items) + (extra.length ? '\n\n' + guidance.consigne(extra) : '');
+    const prompt = $('lot-format').value === 'compact' ? compactBrief(items,extra) : long;
+    $('lot-preview').value = prompt;
+    const gain = Math.round(100*(1-prompt.length/long.length));
+    $('lot-length').textContent = prompt.length.toLocaleString('fr-FR')+' caractères'+(gain > 0 ? ' · '+gain+' % de texte en moins' : '');
     $('lot-status').textContent = '';
   }
+  $('lot-format').onchange = updatePrompt;
   function showOptions() {
     const saved = guidance.lire();
     const available = window.CONNAISSANCES_FICHES.filter(f => f.composant.motion || saved.includes(f));
@@ -369,7 +374,7 @@
     returnToCatalog();
   };
   $('lot-review').onclick = () => {
-    $('lot-style').textContent = 'Style · '+(getCatalogDa()?.nom || 'Thème du projet');
+    $('lot-style').textContent = ['Style', getCatalogDa()?.nom || 'Thème du projet',window.studio.brief()].filter(Boolean).join(' · ');
     showOptions();
     renderItems();
     editor.showModal();
@@ -802,7 +807,7 @@
   });
   const empty = el('p', { class: 'empty', hidden: '', text: 'Aucun composant ne correspond. Essayez le nom anglais, par exemple « waterfall » ou « kanban ».' });
 
-  const q = el('input', { type: 'search', id: 'q', placeholder: `Rechercher parmi ${TOTAL} composants : notch, line, bar, sankey, kanban…`, autocomplete: 'off' });
+  const q = el('input', { type: 'search', id: 'q', placeholder: 'Rechercher par usage, par exemple choisir une place…', autocomplete: 'off' });
   const sortSel = el('select', { id: 'lib-sort', class: 'lib-sort', 'aria-label': 'Trier les composants' },
     el('option', { value: 'default', text: 'Tri : Familles' }),
     el('option', { value: 'alpha', text: 'Nom (A → Z)' }),
@@ -815,7 +820,7 @@
   /* ---------- Sélecteur DA global en tête de /composants/ + Dossier approfondi ---------- */
   const daGlobalRow = el('div', { class: 'da-global-row', role: 'group', 'aria-label': `Appliquer une direction artistique aux ${TOTAL} composants` });
   const daActiveHint = el('span', { class: 'da-active-hint', text: 'Thème du site' });
-  const daDossier = el('article', { class: 'da-dossier', hidden: '' });
+  const daDossier = el('details', { class: 'da-dossier', hidden: '' });
   const daGlobalButtons = new Map();
 
   let setCatalogDa = () => {};
@@ -844,7 +849,7 @@
       },
         sw,
         el('span', { class: 'da-chip-copy' },
-          el('span', { class: 'da-chip-name', text: st.nom }),
+          el('span', { class: 'da-chip-name', text: st.nom.split(/ [(/&]/)[0] }),
           el('span', { class: 'da-chip-ref', text: st.refShort })),
       );
       daGlobalButtons.set(st.id, b);
@@ -854,7 +859,7 @@
 
   const daGlobalBar = el('section', { class: 'da-global-bar', 'aria-label': 'Directions artistiques applicables en direct' },
     el('div', { class: 'da-global-head' },
-      el('p', { class: 'da-global-kicker', text: `Direction artistique des ${TOTAL} composants` }),
+      el('p', { class: 'da-global-kicker', text: 'Essayer un style' }),
       daActiveHint),
     daGlobalRow,
     daDossier,
@@ -1166,7 +1171,8 @@
   });
 
   dialog.addEventListener('close', () => {
-    if (!dialog.open && activeSlug) {
+    // Un événement close différé peut appartenir à la vue précédente.
+    if (!dialog.open && !busy && activeSlug) {
       activeSlug = null;
       document.title = DEFAULT_TITLE;
       clearHashIfComponent();
@@ -1235,7 +1241,8 @@
     ].filter(Boolean);
   }
 
-  setCatalogDa = (daId) => {
+  setCatalogDa = (daId, fromStudio=false) => {
+    if (!fromStudio) return window.studio.choose(daId);
     const valid = daId !== 'default' && STYLES.some((s) => s.id === daId);
     activeCatalogDa = valid ? daId : 'default';
     daGlobalButtons.forEach((btn, key) => btn.setAttribute('aria-pressed', String(key === activeCatalogDa)));
@@ -1258,7 +1265,7 @@
     if (st) {
       activeDaId = st.id;
       daDossier.hidden = false;
-      daDossier.replaceChildren(...renderDaDossierContent(st, false));
+      daDossier.replaceChildren(el('summary',{text:'Comprendre ce style'}), ...renderDaDossierContent(st, false));
       announce.textContent = `Direction artistique ${st.nom} appliquée aux composants`;
     } else {
       daDossier.hidden = true;
@@ -1464,6 +1471,8 @@
     saveLot();
   }
   addEventListener('hashchange', route);
+  window.addEventListener('studio-change',e => setCatalogDa(e.detail.palette,true));
+  if (window.studio.palette() !== 'default') setCatalogDa(window.studio.palette(),true);
   filterAndSort();
   route();
 })();

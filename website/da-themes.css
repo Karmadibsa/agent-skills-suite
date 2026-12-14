@@ -1,4 +1,4 @@
-/* 6 Directions Artistiques majeures appliquées en direct au vrai site vitrine via ?da=<id>.
+/* 6 Directions Artistiques majeures appliquées en direct par le Studio ou via ?da=<id>.
    Chaque thème redéfinit couleurs, typographie, rayons, physique des contrôles et grille
    sans jamais altérer le thème par défaut du site. */
 
@@ -300,6 +300,5 @@
 @media (prefers-reduced-motion: reduce) {
   :root[data-da-preview] * {
     transition: none;
-    transform: none;
   }
 }

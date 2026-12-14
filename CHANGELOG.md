@@ -4,6 +4,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+### Vitrine et contexte du 14 décembre 2026
+
+- Volume 3D manipulable, encres superposables et composition typographique réglable remplacent l’introduction chronométrée.
+- Nouvelle direction éditoriale. Le Studio mélange six styles avec des choix indépendants de typographie et de formes. Le réglage est local au navigateur.
+- Le format compact de la sélection conserve les composants, personnalisations, limites, conseils cochés et contraintes d’accessibilité. Comparaison en caractères avec la version détaillée.
+- Bloc commun des 25 skills ramené de 3 135 à 1 685 caractères. Lecture ciblée des références et réutilisation des décisions du projet.
+- Correction d’un événement de fermeture tardif qui effaçait l’adresse de la nouvelle fiche lors d’un aller-retour rapide.
+
 ### Mouvement et connaissances du 14 décembre 2026
 
 - `ux-ui-design` 3.13.0 et `ux-motion-design` 1.5.0 examinent la transition de vue et l’entrée en cascade dès la conception. Le profil distingue les deux décisions, y compris pour un affichage immédiat.

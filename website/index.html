@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agent-skills-suite.am-creative.fr/">
   <meta property="og:title" content="Agent Skills Suite">
-  <meta property="og:description" content="Votre IA code vite. Faites-la penser juste.">
+  <meta property="og:description" content="Explorez 80 composants et composez une direction artistique pour votre interface.">
   <link rel="canonical" href="https://agent-skills-suite.am-creative.fr/">
   <meta name="color-scheme" content="dark light">
   <script>
@@ -24,7 +24,7 @@
         return;
       }
       try { t = localStorage.getItem('ass-theme'); } catch (e) {}
-      d.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark');
+      d.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'light');
     })();
   </script>
   <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
@@ -35,250 +35,6 @@
   <link rel="stylesheet" href="da-themes.css">
   <link rel="stylesheet" href="feedback/feedback.css">
   <style>
-    /* ====== RIDEAU D'OUVERTURE STARTUP (1 fois/session, sans bouton passer, Échap/clic) ====== */
-    .intro-curtain {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: var(--beam), var(--bg);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      transform: translateY(0);
-      transition: transform 540ms var(--ease-drama), opacity var(--dur) var(--ease); /* slop-ok: levée de rideau d'ouverture startup */
-    }
-    .intro-curtain.is-leaving { transform: translateY(-100%); pointer-events: none; }
-    .intro-curtain.is-done { display: none; }
-    .intro-core {
-      width: min(440px, 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 18px;
-    }
-    .intro-logo-svg .logo-corner { stroke-dasharray: 28; stroke-dashoffset: 28; animation: draw-bracket 540ms var(--ease) forwards; /* slop-ok: tracé d'ouverture */ }
-    .intro-logo-svg .logo-needle { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw-needle 460ms var(--ease) 240ms forwards; /* slop-ok: index ouverture */ }
-    .intro-logo-svg .logo-dot { opacity: 0; animation: fade-dot 260ms var(--ease) 540ms forwards; /* slop-ok: point ouverture */ }
-    .intro-wordmark { opacity: 0; transform: translateY(10px); animation: word-rise 420ms var(--ease-drama) 320ms forwards; /* slop-ok: marque ouverture */ }
-    @keyframes draw-bracket { to { stroke-dashoffset: 0; } }
-    @keyframes draw-needle { to { stroke-dashoffset: 0; } }
-    @keyframes fade-dot { to { opacity: 1; } }
-    @keyframes word-rise { to { opacity: 1; transform: translateY(0); } }
-    .intro-status {
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      color: var(--text-2);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-    }
-    .intro-status strong { color: var(--brass); }
-    .intro-ready { font-family: var(--mono); font-size: 0.875rem; color: var(--good); font-weight: 700; min-height: 22px; }
-    .intro-bar-track { width: 260px; height: 3px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
-    .intro-bar-fill { width: 100%; height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0.05); transition: transform 1150ms var(--ease-drama); /* slop-ok: barre GPU séquence ouverture */ }
-
-    /* ====== HÉROS PLEIN ÉCRAN (100dvh) + MOT ROTATIF FLUIDE SANS SAUT ====== */
-    .hero-startup {
-      min-height: calc(100dvh - 64px);
-      padding: 32px 0 92px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-grid-bg {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 56px 56px;
-      background-position: center top;
-      mask-image: radial-gradient(ellipse 76% 72% at 50% 34%, black 22%, transparent 78%);
-      -webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 34%, black 22%, transparent 78%);
-    }
-    .hero-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.92;
-    }
-    .hero-beam-live {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: var(--beam);
-    }
-
-    .hero-frame {
-      position: relative;
-      width: 100%;
-      max-width: 1040px;
-      min-width: 0;
-      margin: 0 auto;
-      padding: 36px 28px 30px;
-      text-align: center;
-    }
-    .corner {
-      position: absolute;
-      width: 18px;
-      height: 18px;
-      pointer-events: none;
-      border-color: var(--line-strong);
-      border-style: solid;
-      border-width: 0;
-    }
-    .corner-tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
-    .corner-tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
-    .corner-bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
-    .corner-br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
-
-    .hero-title {
-      margin: 0 0 18px;
-      font-family: var(--serif);
-      font-size: clamp(2rem, 5.4vw, 4.75rem);
-      font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: var(--text);
-    }
-    @media (min-width: 780px) {
-      .hero-line-nowrap { white-space: nowrap; }
-    }
-    .hero-br { color: var(--accent); font-family: var(--mono); font-weight: 700; }
-
-    /* Largeur animée fluide sur le conteneur du mot pour que le reste de la phrase glisse sans jamais sauter */
-    .rot-slot {
-      position: relative;
-      display: inline-flex;
-      justify-content: center;
-      align-items: baseline;
-      vertical-align: baseline;
-      font-family: var(--mono);
-      font-size: 0.88em;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--brass);
-      overflow: hidden;
-      padding-inline: 2px;
-      transition: width 360ms var(--ease); /* slop-ok: transition de largeur fluide mot rotatif */
-    }
-    .rot-sizer {
-      position: absolute;
-      left: 0;
-      top: 0;
-      visibility: hidden;
-      pointer-events: none;
-      white-space: nowrap;
-      padding-inline: 2px;
-    }
-    .rot-word {
-      display: inline-block;
-      white-space: nowrap;
-      transition: transform 280ms var(--ease), opacity 220ms var(--ease);
-    }
-    .rot-word.is-out { opacity: 0; transform: translateY(-34%); }
-    .rot-word.is-enter { opacity: 0; transform: translateY(34%); transition: none; }
-    .rot-word.is-in { opacity: 1; transform: translateY(0); }
-
-    body.is-intro-active .hero-title,
-    body.is-intro-active .hero-sub,
-    body.is-intro-active .hero-launchpad,
-    body.is-intro-active .hero-steps {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-    .hero-title, .hero-sub, .hero-launchpad, .hero-steps {
-      transition: transform 520ms var(--ease-drama), opacity var(--dur) var(--ease); /* slop-ok: révélation post-rideau */
-    }
-
-    .hero-sub {
-      margin: 0 auto 24px;
-      max-width: 56ch;
-      font-size: clamp(1rem, 1.25vw, 1.15rem);
-      line-height: 1.55;
-      color: var(--text-2);
-    }
-    .hero-launchpad {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      margin-bottom: 28px;
-    }
-    .hero-actions-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-    .hero-actions-row .cmd { max-width: 100%; }
-    .hero-prompt-btn {
-      min-height: 50px;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--r-sm);
-      padding: 0 20px;
-      font-size: 0.9375rem;
-      font-weight: 700;
-      background: transparent;
-      color: var(--brass);
-      cursor: pointer;
-      max-width: 100%;
-      white-space: normal;
-      line-height: 1.25;
-      transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), color var(--fast) var(--ease);
-    }
-    .hero-prompt-btn:hover { background: var(--brass-soft); border-color: var(--brass); color: var(--text); }
-    :root[data-theme="light"] .hero-prompt-btn { color: var(--accent); }
-    :root[data-theme="light"] .hero-prompt-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--text); }
-    .hero-telemetry {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px 22px;
-      flex-wrap: wrap;
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      color: var(--text-3);
-      font-variant-numeric: tabular-nums;
-    }
-    .telemetry-val { color: var(--text); font-weight: 700; }
-
-    /* Mode d'emploi éditorial sans cartes : séparé uniquement par des filets */
-    .hero-steps {
-      margin: 18px auto 0;
-      padding: 0;
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0;
-      text-align: left;
-      list-style: none;
-    }
-    .hero-steps li {
-      display: grid;
-      gap: 4px;
-      padding: 18px 20px 4px;
-      border-left: 1px solid var(--line);
-    }
-    .hero-steps li:first-child { border-left: 0; padding-left: 0; }
-    .hero-steps li:last-child { padding-right: 0; }
-    .hero-step-n {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 600;
-      line-height: 1;
-      color: var(--brass);
-    }
-    .hero-steps strong { font-size: 0.9375rem; color: var(--text); margin-top: 4px; }
-    .hero-steps span:last-child { font-size: 0.875rem; color: var(--text-2); }
-
     /* ====== [01] MÊME PROMPT, VRAIES CAPTURES AVANT / APRÈS (ZÉRO POTEMKINE) ====== */
     .demo-controls {
       display: flex;
@@ -544,124 +300,6 @@
     }
     .shot-lb-img { display: block; width: 100%; height: auto; }
 
-    /* ====== BANDEAU COMPACT VERS LES 80 COMPOSANTS ====== */
-    .comp-teaser {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: center;
-      padding: 28px;
-      border-radius: var(--r-lg);
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
-    }
-    .comp-teaser h2 {
-      margin: 0 0 10px;
-      font-family: var(--serif);
-      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-      line-height: 1.12;
-    }
-    .comp-teaser p { margin: 0 0 18px; color: var(--text-2); }
-    .comp-mini-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .comp-mini-card {
-      padding: 14px;
-      border-radius: var(--r-md);
-      background: var(--bg-2);
-      display: grid;
-      gap: 10px;
-    }
-    .comp-mini-card small { font-family: var(--mono); font-size: 0.75rem; color: var(--brass); font-weight: 700; }
-    .mini-bars { display: grid; gap: 7px; }
-    .mini-bar-row { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: center; font-size: 0.875rem; color: var(--text-2); }
-    .mini-bar-track { height: 10px; border-radius: 4px; background: var(--surface); overflow: hidden; }
-    .mini-bar-fill {
-      display: block;
-      height: 100%;
-      width: var(--w, 60%);
-      background: var(--brass);
-      transform-origin: left center;
-      animation: mini-bar-grow 700ms var(--ease) backwards; /* slop-ok: animation d'entrée progressive de graphique */
-    }
-    .mini-bar-row:first-child .mini-bar-fill { background: var(--accent); }
-    @keyframes mini-bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-    /* ====== [02] 175 000 MOTS : GRANDE BARRE DÉCOUPÉE D'ORIGINE ====== */
-    .window { margin-bottom: var(--s6); }
-    .window-bar {
-      position: relative;
-      display: flex;
-      height: 72px;
-      border-radius: var(--r-md);
-      box-shadow: var(--shadow-card);
-      background: repeating-linear-gradient(90deg, var(--surface) 0 12px, var(--surface-2) 12px 13px);
-      overflow: hidden;
-    }
-    .seg-fill {
-      height: 100%;
-      transform-origin: left center;
-      border-right: 1px solid var(--bg);
-      transition: transform 600ms var(--ease); /* slop-ok: déploiement progressif de la jauge */
-    }
-    .seg-1 { width: 1.11%; min-width: 8px; background: var(--brass); }
-    .seg-2 { width: 2.12%; min-width: 16px; background: var(--accent); transition-delay: 140ms; }
-    .seg-3 { width: 1.99%; min-width: 24px; background: var(--good); transition-delay: 280ms; }
-    [data-reveal]:not(.is-visible) .seg-fill { transform: scaleX(0); }
-    .window-scale {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 8px;
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      color: var(--text-3);
-    }
-    .layers {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .layers li {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 6px 14px;
-      padding: 18px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
-      border-top: 2px solid var(--line);
-    }
-    .layers li:nth-child(3) { border-top-color: var(--good); }
-    .layer-num { grid-row: 1 / span 2; font: 700 0.875rem/1.5 var(--mono); color: var(--brass); }
-    .layers h3 { margin: 0; font-family: var(--serif); font-size: 1.1rem; }
-    .layers p { margin: 4px 0 0; color: var(--text-2); font-size: 0.9375rem; }
-    .layer-cost { grid-column: 2; font-variant-numeric: tabular-nums; font: 700 1.35rem/1.2 var(--mono); color: var(--text); }
-    .ctx-note { margin: 16px 0 0; font-size: 0.875rem; color: var(--text-3); }
-
-    .seg {
-      display: inline-flex;
-      gap: 4px;
-      padding: 4px;
-      border-radius: var(--r-sm);
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
-    }
-    .seg button {
-      border: 0;
-      border-radius: 4px;
-      background: transparent;
-      color: var(--text-2);
-      padding: 8px 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
-
     /* ====== [03] ÉCHELLE DE PREUVE N1 → N6 SUR UNE SEULE LIGNE ====== */
     .scale {
       display: grid;
@@ -893,26 +531,9 @@
       details[open] > .t-more, details[open] > p { animation: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="./edition.css">
 </head>
 <body>
-  <!-- SÉQUENCE D'OUVERTURE STARTUP (1 fois/session, sans bouton passer, Échap/clic) -->
-  <div class="intro-curtain is-done" id="intro-curtain" role="dialog" aria-label="Introduction animée" aria-modal="true">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-    <div class="intro-core">
-      <svg class="intro-logo-svg" viewBox="0 0 32 32" width="84" height="84" aria-hidden="true">
-        <path class="logo-corner" d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/>
-        <line class="logo-needle" x1="10" y1="22" x2="22" y2="10" stroke="var(--accent)" stroke-width="3" stroke-linecap="square"/>
-        <circle class="logo-dot" cx="22" cy="10" r="2.4" fill="var(--brass)"/>
-      </svg>
-      <div class="wordmark intro-wordmark" aria-hidden="true">agent-skills<span class="wordmark-dim">/suite</span></div>
-      <p class="intro-status">CALIBRAGE ATELIER · <strong id="intro-counter">00</strong> SKILLS · <strong id="intro-demos">00</strong> DÉMOS · <strong id="intro-fort">0</strong> FORT</p>
-      <div class="intro-bar-track" aria-hidden="true">
-        <div class="intro-bar-fill" id="intro-bar-fill"></div>
-      </div>
-      <p class="intro-ready" id="intro-ready" aria-live="polite"></p>
-    </div>
-  </div>
-
   <a href="#contenu" class="skip-link">Aller au contenu</a>
 
   <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
@@ -925,72 +546,69 @@
   <header class="topbar">
     <div class="shell topbar-inner">
       <a href="#haut" class="wordmark" translate="no" aria-label="Agent Skills Suite, accueil">
-        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
-          <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="currentColor"><ellipse cx="20" cy="20" rx="6" ry="20"/><ellipse cx="20" cy="20" rx="6" ry="20" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="6" ry="20" transform="rotate(90 20 20)"/><ellipse cx="20" cy="20" rx="6" ry="20" transform="rotate(135 20 20)"/></g>
         </svg>
-        <span>agent-skills<span class="wordmark-dim">/suite</span></span>
+        <span>Agent Skills</span>
       </a>
+      <nav class="edition-nav" aria-label="Explorer">
+        <a href="./composants/">Collection</a>
+        <a href="./connaissances/">Connaissances</a>
+        <a href="./#skills">Les skills</a>
+      </nav>
+      <button class="mix-open" type="button" popovertarget="mix" aria-label="Studio de styles">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h7m5 0h6M1 14h3m5 0h10"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="6.5" cy="14" r="2.5"/></svg>
+        Studio
+      </button>
       <div class="topbar-actions"></div>
     </div>
     <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main id="contenu">
-    <!-- HÉROS 100dvh : FOND RÉACTIF + UTILISER EN 1 GESTE + MOT ROTATIF SANS SAUT -->
-    <section id="haut" class="hero-startup" aria-labelledby="hero-title">
-      <div class="hero-beam-live" aria-hidden="true"></div>
-      <div class="hero-grid-bg" aria-hidden="true"></div>
-      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="shell">
-        <div class="hero-frame">
-          <span class="corner corner-tl" aria-hidden="true"></span>
-          <span class="corner corner-tr" aria-hidden="true"></span>
-          <span class="corner corner-bl" aria-hidden="true"></span>
-          <span class="corner corner-br" aria-hidden="true"></span>
-
-          <h1 id="hero-title" class="hero-title">
-            <span>Votre IA code vite.</span><br>
-            <span class="hero-line-nowrap">Faites-la <span class="hero-br">[</span><span class="rot-slot" id="hero-rot" data-rotate="penser,vérifier,chercher,structurer,douter"><span class="rot-sizer" aria-hidden="true">penser</span><span class="rot-word is-in">penser</span></span><span class="hero-br">]</span> juste.</span>
-          </h1>
-          <p class="hero-sub">Vingt-cinq skills sourcés pour concevoir des interfaces accessibles, challenger vos idées et vérifier le code localement — zéro dépendance.</p>
-
-          <div class="hero-launchpad">
-            <div class="hero-actions-row">
-              <div class="cmd">
-                <span class="cmd-prompt" aria-hidden="true">$</span>
-                <code class="cmd-text">npx skills add Karmadibsa/agent-skills-suite</code>
-                <button type="button" class="btn btn-primary copy-btn" data-copy="npx skills add Karmadibsa/agent-skills-suite">Copier</button>
-              </div>
-              <button type="button" class="hero-prompt-btn copy-btn" data-copy-target="p-oneshot" data-label="Copier le prompt auto pour laisser l'IA tout faire">Copier le prompt auto (laisser l'IA faire)</button>
-            </div>
-            <div class="hero-telemetry">
-              <span><strong class="telemetry-val" data-count="25">25</strong> skills autonomes</span>
-              <span><strong class="telemetry-val" data-count="117">117</strong> fiches de référence</span>
-              <span><strong class="telemetry-val" id="demo-total" data-count="80">80</strong> composants vivants</span>
-              <span><strong class="telemetry-val">0</strong> dépendance</span>
-            </div>
-          </div>
-
-          <ol class="hero-steps" aria-label="Comment l'utiliser en 3 étapes">
-            <li>
-              <span class="hero-step-n">01</span>
-              <strong>Collez la commande ou le prompt</strong>
-              <span>Votre assistant installe la suite et crée votre profil projet.</span>
-            </li>
-            <li>
-              <span class="hero-step-n">02</span>
-              <strong>Parlez normalement</strong>
-              <span>Il n'ouvre que le skill et la fiche utiles (~5 % du corpus).</span>
-            </li>
-            <li>
-              <span class="hero-step-n">03</span>
-              <strong>Il vérifie avant de conclure</strong>
-              <span>Contrôles locaux WCAG AA, captures et statut honnête Exécuté / Non fait.</span>
-            </li>
-          </ol>
+    <!-- Trois expériences au choix. Le volume est facultatif sur les appareils sans WebGL. -->
+    <section id="haut" class="cover" aria-labelledby="hero-title">
+      <div class="cover-copy">
+        <h1 id="hero-title">Du relief <br>pour vos<br><em>interfaces.</em></h1>
+        <p>Essayez 80 composants, mélangez les styles et donnez à votre IA une direction précise.</p>
+        <div class="cover-actions">
+          <a class="explore" href="composants/">Explorer la collection <span aria-hidden="true">↗</span></a>
+          <a href="#skills">Installer les skills</a>
         </div>
+      </div>
+      <figure class="cover-visual" aria-label="Expériences de design">
+        <div class="exhibit" id="volume">
+          <canvas id="sculpture" tabindex="0" role="group" aria-label="Ruban noué en trois dimensions. Faites glisser ou utilisez les flèches pour le tourner. Accueil pour recentrer."></canvas>
+          <button type="button" class="turn" aria-label="Faire pivoter la sculpture">↻</button>
+        </div>
+        <div class="exhibit" id="encres" hidden>
+          <section class="proof" data-proof aria-label="Épreuve de sérigraphie">
+            <svg class="proof-print" viewBox="0 0 310 380" role="img" aria-label="Superposition de deux plaques circulaires">
+              <g fill="currentColor" data-pass="blue"><circle cx="128" cy="121" r="105"/><path d="M23 122h62v240H23zm88 0h18v240h-18zm43 0h5v240h-5z"/></g>
+              <g fill="currentColor" data-pass="red"><circle cx="180" cy="256" r="105"/><path d="M255 18h30v238h-30zm-48 0h18v238h-18zm-31 0h6v238h-6z"/></g>
+            </svg>
+            <div class="inks"><button type="button" aria-pressed="true" data-ink="blue">Bleu</button><button type="button" aria-pressed="true" data-ink="red">Rouge</button></div>
+            <p class="visually-hidden" role="status">Deux encres superposées.</p>
+          </section>
+        </div>
+        <div class="exhibit" id="lettres" hidden>
+          <p aria-label="Matière, forme, rythme"><span>Matière</span><span>Forme</span><span>Rythme</span></p>
+          <label>Graisse <input type="range" min="100" max="900" step="50" value="500" aria-label="Graisse du caractère"></label>
+        </div>
+        <figcaption class="exhibit-switch" role="group" aria-label="Choisir une expérience">
+          <button type="button" aria-controls="volume" aria-pressed="true">Volume</button>
+          <button type="button" aria-controls="encres" aria-pressed="false">Encres</button>
+          <button type="button" aria-controls="lettres" aria-pressed="false">Lettres</button>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="selection shell" aria-labelledby="picks">
+      <div class="selection-head"><h2 id="picks">À essayer <em>maintenant.</em></h2>
+      <a href="composants/">Toute la collection ↗</a></div>
+      <div class="pick-grid">
+        <a href="composants/#ink-proof"><span class="proof-art" aria-hidden="true"><i></i><i></i><i></i></span><strong>Superposer les encres ↗</strong><span>Impression et couleurs</span></a>
+        <a href="composants/#seat-map"><span class="seats-art" aria-hidden="true"></span><strong>Choisir deux places ↗</strong><span>Réservation et plan de salle</span></a>
+        <a href="connaissances/#transition-de-vue"><span class="print-art" aria-hidden="true"></span><strong>Suivre une œuvre ↗</strong><span>Transition de vue et cascade</span></a>
       </div>
     </section>
 
@@ -1000,9 +618,9 @@
         <div class="section-head">
           <div class="head-title">
             <p class="kicker" aria-hidden="true">[01] Vraies captures comparatives (sans vs avec la suite)</p>
-            <h2 id="demo-title">Même prompt. <span class="dim">Vrais écrans mesurés à 1440 px.</span></h2>
+            <h2 id="demo-title">Le même projet, <em>deux regards.</em></h2>
           </div>
-          <p>Aucune maquette bricolée : voici trois applications générées sur exactement la même fiche produit, sans skill puis avec la suite.</p>
+          <p>Faites glisser le séparateur. Les deux versions partent du même brief, avec ou sans les conseils de la suite.</p>
         </div>
 
         <div class="demo-controls">
@@ -1166,73 +784,12 @@
     </dialog>
 
     <!-- BANDEAU VERS LES 80 COMPOSANTS LIVE EN CONTEXTE -->
-    <section class="section" aria-labelledby="teaser-title" data-reveal>
-      <div class="shell">
-        <div class="comp-teaser">
-          <div>
-            <p class="kicker" aria-hidden="true">[Composants &amp; Tableaux de bord]</p>
-            <h2 id="teaser-title">80 composants prêts, réglables en direct selon leur contexte.</h2>
-            <p>Réglez chaque composant dans sa démo. Le prompt reprend vos choix et les graphiques affichent leurs données dès l’ouverture.</p>
-            <a class="btn btn-primary" href="composants/">Explorer les 80 composants →</a>
-          </div>
-          <div class="comp-mini-pair" aria-hidden="true">
-            <div class="comp-mini-card">
-              <small>Ventes · bar-chart</small>
-              <div class="mini-bars">
-                <div class="mini-bar-row"><span>Frais</span><span class="mini-bar-track"><span class="mini-bar-fill" style="--w:94%"></span></span></div>
-                <div class="mini-bar-row"><span>Épic.</span><span class="mini-bar-track"><span class="mini-bar-fill" style="--w:58%;animation-delay:80ms"></span></span></div>
-                <div class="mini-bar-row"><span>Boiss.</span><span class="mini-bar-track"><span class="mini-bar-fill" style="--w:41%;animation-delay:160ms"></span></span></div>
-              </div>
-            </div>
-            <div class="comp-mini-card">
-              <small>Tendance · line-chart</small>
-              <svg viewBox="0 0 180 62" width="100%" height="62">
-                <path class="mock-chart-path" pathLength="1" d="M6 50 L40 44 L74 46 L108 26 L142 18 L174 8" style="stroke:var(--brass)"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- [02] BUDGET DE CONTEXTE : BARRE DÉCOUPÉE D'ORIGINE (72px) -->
-    <section id="contexte" class="section section-alt" aria-labelledby="ctx-title" data-reveal>
-      <div class="shell">
-        <div class="section-head">
-          <div class="head-title">
-            <p class="kicker" aria-hidden="true">[02] Sous le capot</p>
-            <h2 id="ctx-title">175 000 mots de méthode. <span class="dim">Votre IA n'en lit que ~5 %.</span></h2>
-          </div>
-          <p>Installer toute la suite ne ralentit pas votre assistant : il ne lit en détail que le skill et la fiche utiles à votre demande.</p>
-        </div>
-
-        <div class="window">
-          <div class="window-bar" role="img" aria-label="Sur 180 925 mots, une tâche de formulaire lit environ 9 116 mots : 1 938 de résumés, 3 707 pour le skill et son registre, 3 471 pour une fiche.">
-            <span class="seg-fill seg-1"></span>
-            <span class="seg-fill seg-2"></span>
-            <span class="seg-fill seg-3"></span>
-          </div>
-          <div class="window-scale" aria-hidden="true"><span>0</span><span>toute la suite : 180 925 mots</span></div>
-        </div>
-
-        <ol class="layers">
-          <li>
-            <span class="layer-num">01</span>
-            <div><h3>Il survole les résumés</h3><p>Quelques lignes par skill suffisent pour choisir la bonne porte d'entrée.</p></div>
-            <span class="layer-cost">~1 938 mots</span>
-          </li>
-          <li>
-            <span class="layer-num">02</span>
-            <div><h3>Il ouvre le bon skill</h3><p>Exemple formulaire : <code>ux-forms-navigation/SKILL.md</code> + son registre obligatoire.</p></div>
-            <span class="layer-cost">~3 707 mots</span>
-          </li>
-          <li>
-            <span class="layer-num">03</span>
-            <div><h3>Il lit une seule fiche</h3><p>Celle des formulaires, sans charger le reste du corpus.</p></div>
-            <span class="layer-cost">~3 471 mots</span>
-          </li>
-        </ol>
-        <p class="ctx-note">Comptage des mots sur <code>SKILL.md</code> et <code>references/</code> hors copies du registre ; l'ordre de grandeur compte plus que la décimale.</p>
+    <section class="section" id="contexte" aria-labelledby="ctx-title" data-reveal>
+      <div class="shell section-head">
+        <h2 id="ctx-title">Une consigne <em>à la mesure du projet.</em></h2>
+        <div><p>Dans la collection, ajoutez les composants qui vous plaisent et choisissez votre style. Gardez uniquement les conseils utiles à votre écran.</p>
+        <p>Le format compact reprend les décisions et les limites en moins de texte. Le format détaillé ajoute les références et les explications.</p>
+        <a href="composants/">Composer ma sélection ↗</a></div>
       </div>
     </section>
 
@@ -1242,7 +799,7 @@
         <div class="section-head">
           <div class="head-title">
             <p class="kicker" aria-hidden="true">[03] Hiérarchie des preuves</p>
-            <h2 id="ev-title">Une préférence n'est pas une norme.</h2>
+            <h2 id="ev-title">D’où viennent nos conseils ?</h2>
           </div>
           <p>Comment enchaîner les écrans et guider le regard ? Essayez la <a href="connaissances/#transition-de-vue">transition de vue</a> et l’<a href="connaissances/#entree-en-cascade">entrée en cascade</a>.</p>
           <p>En cas de conflit, le niveau le plus solide l'emporte. <a href="connaissances/">Lire les sources dans Connaissances →</a></p>
@@ -1265,11 +822,19 @@
         <div class="section-head">
           <div class="head-title">
             <p class="kicker" aria-hidden="true">[04] Les 25 skills et prompts</p>
-            <h2 id="skills-title">Vingt-cinq skills. <span class="dim">Un prompt prêt pour chacun.</span></h2>
+            <h2 id="skills-title">25 savoir-faire <em>à emporter.</em></h2>
           </div>
           <p>Ouvrez un skill, copiez son prompt ou basculez en mode navigateur si votre IA n'a pas l'installation locale.</p>
         </div>
 
+        <details class="start-install">
+          <summary>Installer la suite complète</summary>
+          <div class="cmd">
+            <code class="cmd-text">npx skills add Karmadibsa/agent-skills-suite</code>
+            <button type="button" class="btn btn-primary copy-btn" data-copy="npx skills add Karmadibsa/agent-skills-suite">Copier</button>
+          </div>
+          <button type="button" class="btn btn-ghost copy-btn" data-copy-target="p-oneshot">Copier les instructions pour mon IA</button>
+        </details>
         <div class="packs-grid" aria-label="Installation ciblée par pilier maître">
           <div class="pack-card">
             <span class="pack-tag">PÔLE MAÎTRE 1 · INTERFACE &amp; ANTI-SLOP</span>
@@ -1376,15 +941,15 @@ Construis la matrice consignes/grille, cite uniquement des sources vérifiées e
             <p class="kicker" aria-hidden="true">[05] Questions rapides</p>
             <h2 id="faq-title">L'essentiel avant de démarrer.</h2>
           </div>
-          <p>Toutes les instructions restent copiables directement en haut de page.</p>
+          <p>Retrouvez les commandes d’installation dans la rubrique Les skills.</p>
         </div>
         <div class="faq-list">
           <details><summary>Est-ce gratuit et utilisable sur un projet existant ?</summary><p>Oui gratuitement pour tout usage non commercial (CC BY-NC-SA 4.0 ; code et composants sous MIT). Sur un dépôt déjà commencé, <code>start-here</code> + <code>full-project-audit</code> inspectent en lecture seule avant de proposer un plan.</p></details>
-          <details><summary>Faut-il installer les 25 skills d'un coup ?</summary><p>Oui par défaut : votre assistant ne charge en détail que le skill et la fiche utiles (~5 % des ~175 000 mots), sans encombrer sa fenêtre de contexte.</p></details>
+          <details><summary>Faut-il installer les 25 skills d'un coup ?</summary><p>Vous pouvez choisir un seul skill ou un ensemble. Chaque skill indique quelles fiches consulter selon la tâche. La quantité de texte réellement lue dépend de votre assistant et du projet.</p></details>
           <details><summary>Quelle différence entre installation CLI et navigateur (ChatGPT / Gemini) ?</summary><p>En CLI (Claude Code, Cursor, Codex, Gemini CLI), les scripts locaux tournent sur votre machine. Dans le navigateur, passez le sélecteur des 25 skills sur « ChatGPT / Gemini » pour pointer directement vers les fiches GitHub.</p></details>
           <details>
-            <summary>Lire le prompt complet copié par le bouton du haut</summary>
-            <p>C'est le texte exact copié par « Copier le prompt auto » en haut de page :</p>
+            <summary>Lire la consigne d’installation complète</summary>
+            <p>Le bouton « Copier les instructions pour mon IA » reprend cette consigne.</p>
 <pre class="prompt-full" id="p-oneshot" style="margin-top:12px">Installe la suite Agent Skills dans ce projet, puis démarre :
 1. Lance : npx skills add Karmadibsa/agent-skills-suite
 2. Si Node.js n'est pas disponible, clone https://github.com/Karmadibsa/agent-skills-suite dans un dossier temporaire et copie le contenu de son dossier skills/ dans le dossier de skills de ton outil (.claude/skills/ pour Claude Code, .cursor/skills/ pour Cursor, .agents/skills/ sinon), puis supprime le dossier temporaire.
@@ -1420,7 +985,7 @@ Ne modifie aucun autre fichier du projet sans me demander.</pre>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.8c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
           GitHub
         </a>
-        <button type="button" class="footer-replay" id="replay-intro">↻ Rejouer l'ouverture</button>
+        <a href="#haut">Retour en haut ↑</a>
       </nav>
     </div>
   </footer>
@@ -1457,7 +1022,11 @@ Ne modifie aucun autre fichier du projet sans me demander.</pre>
   </nav>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
-  <script src="site-shell.js"></script>
+  <script src="./styles-da.js"></script>
+  <script src="./studio.js"></script>
+  <script src="./site-shell.js"></script>
+  <script src="composants/ink-proof/ink-proof.js"></script>
+  <script src="sculpture.js"></script>
   <script src="app.js"></script>
   <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->
   <script src="feedback/feedback.js"></script>
