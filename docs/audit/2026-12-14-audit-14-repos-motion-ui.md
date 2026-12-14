@@ -1,102 +1,123 @@
-# Audit technique des 14 dépôts GitHub · Motion, rendu 2D/3D, vidéo programmatique et UI d'agents
+# Audit technique des 14 dépôts GitHub · Code interne, fonctionnement réel et apports
 
-Date : 14 décembre 2026 · Issue de suivi : [#229](https://github.com/Karmadibsa/agent-skills-suite/issues/229) · Méthode : inspection directe des métadonnées API GitHub, fichiers `LICENSE`, arborescences sources et `README` / `SKILL.md` (aucune exécution ni copie de code tiers).
+Date : 14 décembre 2026 · Issue de suivi : [#229](https://github.com/Karmadibsa/agent-skills-suite/issues/229) · Méthode : inspection directe des métadonnées API GitHub, fichiers `LICENSE`, arborescences sources et **lecture des fichiers sources clés** de chaque dépôt (aucune exécution ni copie de code tiers).
 
 ---
 
 ## 1. Tableau synthétique des 14 dépôts inspectés
 
-| # | Dépôt | Licence vérifiée | Dernier push | Étoiles | Catégorie | Verdict d'intégration |
+| # | Dépôt | Licence vérifiée | Dernier push | Étoiles | Fichier source clé lu | Verdict d'intégration |
 |---|---|---|---|---|---|---|
-| 1 | `flohoeller/affectui` | MIT (75 gratuits + Pro hors dépôt) | 2026-12-14 | 1 470 | UI d'agents & SaaS (React 19 mono-fichier) | **Patron repris** (`[AIUI-04]` observabilité d'agents + référence fiche avant prop) |
-| 2 | `motiondivision/motion` | MIT | 2026-12-14 | 36 536 | Moteur hybride UI (React / JS / Vue) | **Patron repris** (`[ENG-01]` moteur hybride WAAPI 120 fps + rAF) |
-| 3 | `juliangarnier/anime` | MIT | 2026-12-08 | 75 826 | Moteur d'animation JS modulaire | **Patron repris** (`[ENG-04]` gestion par `scope` + média queries + modules) |
-| 4 | `remotion-dev/skills` | `NONE` dans le repo (Remotion payant > 3 pers.) | 2026-12-14 | 9 378 | Agent Skills vidéo React | **Patron partiel + alerte licence** (*Preserve user changes* dans `skill-preamble`) |
-| 5 | `airbnb/lottie-web` | MIT | 2025-09-01 | 32 977 | Lecteur JSON After Effects (Bodymovin) | **Apprentissage & garde-fous** (3 moteurs, risques JSON opaque / expressions / poids) |
-| 6 | `ManimCommunity/manim` | MIT | 2026-12-13 | 44 109 | Moteur vidéo mathématique Python | **Apprentissage conceptuel** (`ValueTracker` / `Mobject` pour vidéo hors UI web) |
-| 7 | `motion-canvas/motion-canvas` | MIT | 2026-07-02 | 21 036 | Vidéo vectorielle TS (générateurs + signaux) | **Patron repris** (`[ENG-03]` chorégraphie par flux/signaux réactifs) |
-| 8 | `konvajs/konva` | MIT (`LICENSE` ; API `NOASSERTION`) | 2026-12-09 | 15 198 | Graphe de scène Canvas2D interactif | **Matrice + alerte a11y** (hit-graph + `Transformer`, repli DOM/ARIA obligatoire) |
-| 9 | `jonobr1/two.js` | MIT | 2026-12-12 | 8 915 | API 2D agnostique (`svg`, `canvas`, `webgl`) | **Apprentissage conceptuel** (découplage scène / moteur de rendu + OpenSSF) |
-| 10 | `mattdesl/gifenc` | MIT (`experimental`) | 2024-09-19 | 504 | Encodeur GIF pur JS (~9 Ko, PnnQuant + LZW) | **Apprentissage ciblé** (export client vectoriel plat en Web Workers, sans dithering) |
-| 11 | `jeremyckahn/shifty` | MIT | 2026-12-07 | 1 742 | Moteur tweening TS *headless* (`Promise`) | **Patron repris** (`[ENG-04]` calcul pur séparé de `render` + séquences `async/await`) |
-| 12 | `lume/lume` | MIT | 2026-12-12 | 1 708 | Web Components 3D CSS3D/WebGL (`<lume-box>`) | **Apprentissage + garde-fous** (`element-behaviors`, GPU/batterie/`reduced-motion`) |
-| 13 | `CreateJS/TweenJS` | MIT | **2023-12-18** | 3 708 | Tweening JS historique | **Écarté (legacy)** ; seul concept retenu : Steps déterministes vs Actions (`[ENG-03]`) |
-| 14 | `franciscop/ola` | MIT | 2026-10-24 | 2 013 | Interpolateur temps réel (spline d'Hermite) | **Patron repris** (`[ENG-02]` conservation de vélocité `v0` sur changement de cible) |
+| 1 | `flohoeller/affectui` | MIT (75 gratuits + Pro hors dépôt) | 2026-12-14 | 1 470 | `components/decision-inbox-clean.tsx`, `skills/affectui/SKILL.md` | **Patron repris** (`[AIUI-04]` observabilité d'agents + règle prop) |
+| 2 | `motiondivision/motion` | MIT | 2026-12-14 | 36 536 | `packages/motion-dom/src/frameloop/batcher.ts` | **Patron repris** (`[ENG-01]` pipeline 8 étapes + `maxElapsed = 40 ms`) |
+| 3 | `juliangarnier/anime` | MIT | 2026-12-08 | 75 826 | `src/scope/scope.js`, `src/waapi/waapi.js` | **Patron repris** (`[ENG-04]` hiérarchie `Scope` + voie WAAPI) |
+| 4 | `remotion-dev/skills` | `NONE` dans le repo (Remotion payant > 3 pers.) | 2026-12-14 | 9 378 | `SKILL.md`, `scripts/validate-links.ts`, `remotion-license/REFERENCE.md` | **Patron partiel + alerte licence** (*Preserve user changes* dans `skill-preamble`) |
+| 5 | `airbnb/lottie-web` | MIT | 2025-09-01 | 32 977 | `player/js/renderers/SVGRenderer.js` | **Apprentissage & garde-fous** (3 renderers, `renderedFrame`, CSP/poids) |
+| 6 | `ManimCommunity/manim` | MIT | 2026-12-13 | 44 109 | `manim/mobject/value_tracker.py` | **Apprentissage conceptuel** (`ValueTracker` scalaire + `add_updater`) |
+| 7 | `motion-canvas/motion-canvas` | MIT | 2026-07-02 | 21 036 | `packages/core/src/signals/createSignal.ts`, `flow/all.ts` | **Patron repris** (`[ENG-03]` coroutines générateurs + signaux `deepLerp`) |
+| 8 | `konvajs/konva` | MIT (`LICENSE` ; API `NOASSERTION`) | 2026-12-09 | 15 198 | `src/Canvas.ts` | **Matrice + alerte a11y** (double canvas HiDPI/HitContext, repli DOM/ARIA) |
+| 9 | `jonobr1/two.js` | MIT | 2026-12-12 | 8 915 | `src/two.js`, `src/renderers/*` | **Apprentissage conceptuel** (graphe géométrique agnostique + OpenSSF) |
+| 10 | `mattdesl/gifenc` | MIT (`experimental`) | 2024-09-19 | 504 | `src/index.js`, `src/pnnquant2.js` | **Apprentissage perf** (buffers typés réutilisés hors boucle, aplats) |
+| 11 | `jeremyckahn/shifty` | MIT | 2026-12-07 | 1 742 | `src/tweenable.ts`, `src/token.ts` | **Patron repris** (`[ENG-04]` calcul pur `Promise` séparé de `render`) |
+| 12 | `lume/lume` | MIT | 2026-12-12 | 1 708 | `src/core/Element3D.ts` | **Apprentissage + garde-fous** (`element-behaviors`, GPU/batterie/`reduced-motion`) |
+| 13 | `CreateJS/TweenJS` | MIT | **2023-12-18** | 3 708 | `src/tweenjs/Tween.js` | **Écarté (legacy)** ; concept retenu : Steps déterministes vs Actions (`[ENG-03]`) |
+| 14 | `franciscop/ola` | MIT | 2026-10-24 | 2 013 | `ola.js` | **Patron repris** (`[ENG-02]` Hermite `v0` + évaluation paresseuse à la lecture) |
 
 ---
 
-## 2. Fiches d'audit détaillées par dépôt
+## 2. Fonctionnement interne réel et apports par dépôt
 
 ### 1. `flohoeller/affectui` — UI d'agents IA et composants mono-fichier React 19
-- **Mécanique observée** : chaque composant ou bloc vit dans un fichier `.tsx` autonome (`components/*.tsx`, `blocks/*.tsx`, `motion/number-ticker.tsx`, `shimmer-loader.tsx`, `text-reveal.tsx`, `grid-background.tsx`) sans Tailwind ni librairie d'animation externe, installable via `shadcn` ou MCP. Propose des paires `*` vs `*-clean.tsx`.
-- **Architecture skill (`skills/affectui/SKILL.md`)** : impose explicitement « *Read the item's reference file before writing any code; never guess a prop* », s'appuie sur `checklist.md`, `theming.md` et des exemples câblés (`example-ai-chat.md`, `example-agent-run.md`, `example-approvals.md`).
-- **Ce qui vaut pour nos skills** : les patrons d'observabilité d'agents (`agent-tree`, `tool-call-card` en 1 ligne dépliable avec durée/statut/arguments/retry, `trace-waterfall` temps/coût, `decision-inbox` d'approbations, `context-map`, `agent-handoff`). Repris conceptuellement dans `ux-ui-design/references/12-...` (`[AIUI-04]`).
-- **Limites / vigilance** : orienté exclusivement React 19 (incompatible avec notre bibliothèque native sans dépendance) ; modèle freemium (`Agent Tree` et `Trace Waterfall` sont marqués *Pro* hors du dépôt MIT).
+- **Fonctionnement interne (code lu : `components/decision-inbox-clean.tsx`, `skills/affectui/SKILL.md`)** :
+  - Chaque composant est un fichier `.tsx` autonome avec styles CSS injectés en interne (zéro Tailwind, zéro librairie d'animation externe).
+  - Dans `decision-inbox-clean.tsx`, l'état local suit `{ open, answered, gone }` par décision, formate les compteurs via `Intl.NumberFormat`, affiche une brève confirmation puis replie la ligne traitée tout en dépliant automatiquement la suivante en attente.
+  - Son skill `SKILL.md` impose : *« Read the item's reference file before writing any code; never guess a prop »*, en séparant variantes stylées (`*`) et sobres (`*-clean.tsx`) et exemples câblés (`example-ai-chat.md`, `example-agent-run.md`, `example-approvals.md`).
+- **Apport concret pour notre suite** : patrons d'observabilité d'agents repris dans `[AIUI-04]` (`12-coga-humain-ia-ethique-i18n.md`) ; renforcement de notre discipline *lire la fiche exacte avant d'inventer une API/prop*. Hors React 19 et hors dépôt MIT (items Pro payants à part).
 
-### 2. `motiondivision/motion` — Moteur hybride natif + JavaScript
-- **Mécanique observée** : monorepo structuré autour de `motion-dom`, `motion-utils`, `motion` et `framer-motion`. Associe les API navigateur GPU (`WAAPI`, `ScrollTimeline`) quand possible et bascule vers une boucle JS pour les ressorts physiques réels, mesures de mise en page (`FLIP`/layout transitions) et gestes.
-- **Ce qui vaut pour nos skills** : confirme notre règle de moteur hybride (`[ENG-01]`) — garder CSS/WAAPI natif pour `transform`/`opacity`/`clip-path` et n'engager JS que sur ressorts interruptibles, `FLIP` et valeurs numériques non CSS.
+### 2. `motiondivision/motion` — Moteur hybride 8 étapes par frame
+- **Fonctionnement interne (code lu : `packages/motion-dom/src/frameloop/batcher.ts`)** :
+  - Monorepo structuré en `motion-dom`, `motion-utils`, `motion`, `framer-motion`.
+  - Le cœur `createRenderBatcher` ordonne chaque frame `requestAnimationFrame` en **8 passes strictes** (`stepsOrder`) : `setup → read → resolveKeyframes → preUpdate → update → preRender → render → postRender`. Regrouper toutes les lectures DOM (`read`) avant toutes les écritures (`render`) élimine le *layout thrashing* (recalculs de mise en page en cascade).
+  - Applique `maxElapsed = 40 ms` pour borner le pas de temps si l'onglet revient d'arrière-plan (évite que les animations sautent brutalement à la reprise).
+- **Apport concret pour notre suite** : gravé dans `[ENG-01]` (`05-moteurs-interpolation-et-selection-outils.md`) — regrouper lectures puis écritures en 1 tick `rAF` + borner `delta <= 40 ms`, tout en préférant CSS/WAAPI natif sur `transform`/`opacity`.
 
-### 3. `juliangarnier/anime` — Moteur JS modulaire, `scope` et WAAPI
-- **Mécanique observée** : l'arborescence `src/` montre une séparation nette en modules spécialisés (`waapi/`, `layout/`, `scope/`, `draggable/`, `svg/`, `text/`, `timeline/`, `timer/`, `engine/`, `easings/`).
-- **Ce qui vaut pour nos skills** : le patron **`scope`** (`[ENG-04]`) — lier un groupe d'animations à un conteneur, des media queries ou un cycle de composant pour tout nettoyer/réinitialiser d'un coup lors d'un démontage ou passage en `prefers-reduced-motion`, et isoler les modules (`waapi` séparé du moteur général).
+### 3. `juliangarnier/anime` — Architecture modulaire par `Scope` et voie WAAPI
+- **Fonctionnement interne (code lu : `src/scope/scope.js`, `src/waapi/waapi.js`)** :
+  - Sépare proprement moteurs et domaines (`waapi/`, `layout/`, `scope/`, `draggable/`, `svg/`, `text/`, `timeline/`).
+  - La classe `Scope` s'enregistre auprès d'un éventuel scope parent (`if (scope.current) scope.current.register(this)`), lie ses instances à un élément `root` et aux *media queries*, et expose une méthode de nettoyage/réversion unique.
+- **Apport concret pour notre suite** : patron **`scope`** (`[ENG-04]`) — toute animation d'un module UI doit être rattachée à une portée nettoyable d'un bloc au démontage, au redimensionnement et au changement de `prefers-reduced-motion` (`[MEM-02]`).
 
-### 4. `remotion-dev/skills` — Skills pour vidéo React (et alerte licence)
-- **Mécanique observée** : architecture en routeur (`remotion-best-practices/SKILL.md` → sous-guides spécialisés `REFERENCE.md` : `remotion-create`, `remotion-captions`, `remotion-maps` Cesium/Mapbox/MapLibre, `remotion-markup` 3D/audio/ffmpeg/light-leaks/lottie) + scripts de validation CI (`validate-links.ts`, `sync-readme.ts`). Contient aussi une règle d'or en tête : *« Preserve user changes — If you detect a surprising change made in the meanwhile, don't overwrite it »*.
-- **Ce qui vaut pour nos skills** : (1) la règle **Preserve user changes** ajoutée à `shared/skill-preamble.md` ; (2) la séparation stricte des cas d'usage de vidéo React vs UI web.
-- **Alerte licence critique** : le dépôt GitHub `remotion-dev/skills` ne contient **aucun fichier `LICENSE`** (`NONE` via API) et `skills/remotion-license/REFERENCE.md` rappelle que **Remotion n'est gratuit que pour les particuliers et organisations de `<= 3` personnes** (licence commerciale payante au-delà). Incompatible avec un défaut « budget 0 €/mois » sans avertissement explicite (`[ENG-05]`).
+### 4. `remotion-dev/skills` — Routeur skills CI & règle *Preserve user changes*
+- **Fonctionnement interne (code lu : `skills/remotion-best-practices/SKILL.md`, `scripts/validate-links.ts`, `remotion-license/REFERENCE.md`)** :
+  - `SKILL.md` reste un routeur minimal qui délègue à des guides spécialisés (`remotion-create`, `remotion-captions`, `remotion-maps`, `remotion-markup`) ; `validate-links.ts` contrôle automatiquement chaque lien Markdown relatif en CI via regex et résolution de chemin.
+  - Pose explicitement en tête : *« Preserve user changes — If you detect a surprising change made in the meanwhile, don't overwrite it »*.
+- **Apport concret & alerte licence** : règle *Preserve user changes* ajoutée à `shared/skill-preamble.md` (propagée aux 25 skills). **Attention** : aucune `LICENSE` dans ce repo (`NONE` via API) et Remotion n'est gratuit que jusqu'à `3` personnes (`remotion-license/REFERENCE.md`).
 
-### 5. `airbnb/lottie-web` — Lecteur JSON After Effects (`SVG` / `Canvas` / `Hybrid`)
-- **Mécanique observée** : lit les exports JSON Bodymovin d'After Effects à travers trois moteurs (`SVGRenderer.js`, `CanvasRenderer.js`, `HybridRenderer.js`).
-- **Limites fortes pour un agent & le web** : poids du runtime + des JSON vectoriels complexes ; format difficilement inspectable/modifiable finement par un agent texte sans outil Adobe ; **risque sécurité/CSP** si des expressions After Effects JavaScript sont activées (`eval`/injection sur fichiers non fiables) ; dépendance au travail de motion designer dans After Effects. Pertinent uniquement pour des illustrations animées ponctuelles figées, jamais pour l'interface interactive principale (`[ENG-05]`).
+### 5. `airbnb/lottie-web` — Triple renderer SVG / Canvas / Hybrid
+- **Fonctionnement interne (code lu : `player/js/renderers/SVGRenderer.js`)** :
+  - Parse un JSON exporté par Bodymovin (After Effects) et délègue à `SVGRenderer`, `CanvasRenderer` ou `HybridRenderer`.
+  - `SVGRenderer` maintient `renderedFrame`, génère `<defs>`/`<g>` de masques et crée `<title>`/`<desc>` reliés à `aria-labelledby` si fournis en config.
+- **Apport concret & limites** : utile uniquement pour illustrations vectorielles figées venues d'After Effects ; peu inspectable/éditable par une IA textuelle, alourdit le bundle et exige de désactiver les expressions AE évaluées en JS (risque CSP/XSS, `[ENG-05]`).
 
-### 6. `ManimCommunity/manim` — Moteur vidéo mathématique déterministe (Python)
-- **Mécanique observée** : repose sur `Mobject` (objets géométriques/LaTeX), `Animation`, `Scene`, `ValueTracker` (paramètre animable relié à des *updaters*) et deux renderers (`Cairo` 2D haute précision et `OpenGL`). Produit des vidéos/frames déterministes.
-- **Ce qui vaut pour nos skills** : le concept de **`ValueTracker` + fonctions dérivées** (animer un seul paramètre scalaire dont dépendent courbes, tangentes et étiquettes synchronisées `[ENG-03]`) ; utile en génération de vidéos explicatives STEM/données côté Python, **hors jeu** pour une UI web interactive (dépendances Python, Cairo, LaTeX, FFmpeg).
+### 6. `ManimCommunity/manim` — `ValueTracker` et fonctions dérivées
+- **Fonctionnement interne (code lu : `manim/mobject/value_tracker.py`)** :
+  - `ValueTracker` hérite lui-même de `Mobject` (objet mathématique animable sans géométrie affichée). On anime ce seul nombre via `.animate` pendant que flèches, courbes et étiquettes LaTeX lisent `tracker.get_value()` via `.add_updater(...)`.
+- **Apport concret** : excellent patron mental de **source scalaire unique** pour animer graphiques et repères synchronisés (`[ENG-03]`) ; réservé côté Python aux vidéos explicatives STEM (dépendances Python/Cairo/LaTeX/FFmpeg).
 
-### 7. `motion-canvas/motion-canvas` — Générateurs TypeScript & signaux réactifs
-- **Mécanique observée** : `packages/core/src/` combine générateurs (`flow/`, `threading/`, fonctions `function*` avec `yield* all(...)` / `yield* waitFor(...)`), **signaux réactifs** (`signals/`), `scenes/`, `transitions/`, `tweening/` et un éditeur Vite temps réel pour caler visuels vectoriels et piste audio/voix off.
-- **Ce qui vaut pour nos skills** : écrire une chorégraphie complexe comme une **partition impérative lisible à étapes** (`yield*`) plutôt qu'un plat de callbacks imbriqués (`[ENG-03]`), et utiliser la réactivité par signaux pour garder plusieurs formes et repères cohérents entre images. Idéal pour démos produit et vidéos vectorielles libres (MIT, sans limite de taille d'équipe contrairement à Remotion).
+### 7. `motion-canvas/motion-canvas` — Générateurs TypeScript et signaux réactifs
+- **Fonctionnement interne (code lu : `packages/core/src/signals/createSignal.ts`, `packages/core/src/flow/all.ts`)** :
+  - `createSignal` encapsule valeur courante + fonction d'interpolation (`deepLerp` par défaut sur nombres, couleurs, vecteurs).
+  - Les scènes utilisent des coroutines générateurs TypeScript (`function*`) orchestrées par `all(...tasks)` (`yield task; yield* join(...tasks)`), permettant de jouer animations en parallèle ou en série avec une syntaxe linéaire claire synchronisée sur une timeline visuelle et audio.
+- **Apport concret** : confirme l'intérêt d'une partition lisible par flux d'étapes déterministes (`[ENG-03]`) et constitue une alternative 100 % MIT (sans limite d'effectif) pour vidéos vectorielles explicatives.
 
-### 8. `konvajs/konva` — Graphe de scène Canvas2D interactif
-- **Mécanique observée** : couche orientée objet sur HTML5 Canvas2D (`Stage → Layer → Group → Shape`), détection de clic via *hit-canvas* caché, glisser-déposer natif, `Transformer` (poignées de redimensionnement/rotation) et wrappers React/Vue/Svelte/Angular. *Note licence* : l'API GitHub remonte `NOASSERTION` mais le fichier `LICENSE` racine contient bien la **licence MIT** standard (Eric Rowell / Anton Lavrenov).
-- **Ce qui vaut pour nos skills & piège majeur** : solution de référence pour éditeurs visuels, plans de salle ou tableaux blancs à grand nombre d'objets ; mais **tout contenu Canvas reste invisible au DOM, à Tab et aux lecteurs d'écran** — exige une couche DOM/ARIA miroir ou alternative clavier complète (`ACC-06`, `[ENG-05]`).
+### 8. `konvajs/konva` — Double canvas HiDPI et *hit-graph* O(1)
+- **Fonctionnement interne (code lu : `src/Canvas.ts`)** :
+  - Instancie des enveloppes séparées pour le canvas visible (`SceneContext` mis à l'échelle par `devicePixelRatio` via `Konva.pixelRatio`) et un **canvas caché dédié au picking** (`HitContext` logique avec optimisation `willReadFrequently`), pour tester instantanément quelle forme est sous le curseur sans re-calculer toute la géométrie en JS.
+- **Apport concret & piège a11y** : référence MIT (vérifiée dans `LICENSE`) pour plans, tableaux blancs et éditeurs denses (`[ENG-04]`, `[ENG-05]`), mais impose un miroir DOM/clavier/ARIA car Canvas reste opaque aux lecteurs d'écran (`ACC-06`).
 
-### 9. `jonobr1/two.js` — API 2D agnostique (`svg` / `canvas` / `webgl`)
-- **Mécanique observée** : une scène unique (`Two`) pilotée par boucle `update` s'exécute indifféremment sur `src/renderers/svg.js`, `canvas.js` ou `webgl.js` sans réécrire les formes géométriques. Inclut une hygiène sécurité remarquable (`FUZZING_PLAN.md`, badges OpenSSF Best Practices & Scorecard).
-- **Ce qui vaut pour nos skills** : prouve l'intérêt de **découpler le modèle géométrique du moteur de rendu** (`[ENG-04]` : démarrer en SVG accessible pour faible densité, basculer sur Canvas/WebGL uniquement si le nombre d'objets sature le DOM).
+### 9. `jonobr1/two.js` — Graphe géométrique agnostique du renderer
+- **Fonctionnement interne (code lu : `src/two.js`)** :
+  - Expose une hiérarchie vectorielle unifiée (`Group`, `Path`, `Shape`, `Anchor`, `Matrix`, `Vector`, `Text`, `parseSvg`) indépendante des trois cibles (`src/renderers/svg.js`, `canvas.js`, `webgl.js`). Embarque plan de fuzzing et badges OpenSSF Scorecard.
+- **Apport concret** : modèle de découplage entre description géométrique et moteur d'affichage (`[ENG-04]` : démarrer en SVG accessible, basculer sur Canvas/WebGL uniquement si la charge DOM l'exige).
 
-### 10. `mattdesl/gifenc` — Encodeur GIF pur JS rapide (~9 Ko)
-- **Mécanique observée** : `src/` minimaliste et optimisé V8 (`pnnquant2.js` quantification PNN à <= 256 couleurs, `palettize.js`, `lzwEncode.js`, `stream.js`), distribué à ~9 Ko avant gzip, utilisable côté Node.js et navigateur avec **Web Workers** pour paralléliser par lots. Le README précise honnêtement : *experimental*, **aucun dithering**, idéal pour graphismes vectoriels/aplat plutôt que photo/vidéo.
-- **Ce qui vaut pour nos skills** : référence légère et MIT quand une application doit exporter une micro-animation vectorielle en GIF directement côté client sans FFmpeg/WASM lourd, en limitant son usage aux aplats graphiques (`[ENG-05]`).
+### 10. `mattdesl/gifenc` — Encodage GIF zéro allocation GC par frame
+- **Fonctionnement interne (code lu : `src/index.js`)** :
+  - Réutilise **hors boucle** les tampons binaires typés partagés entre toutes les images (`accum = new Uint8Array(256)`, `htab = new Int32Array(5003)`, `codetab = new Int32Array(5003)`), applique quantification PNN (`pnnquant2.js`) puis compression LZW (`lzwEncode.js`) en ~9 Ko compatible Web Workers. Statut *experimental* et absence volontaire de *dithering*.
+- **Apport concret** : patron de performance JS critique (`[ENG-04]` : **réutiliser des tableaux typés hors boucle `rAF`/encodage** pour éviter les pauses de ramasse-miettes) et option MIT légère pour export GIF d'aplats vectoriels (`[ENG-05]`).
 
-### 11. `jeremyckahn/shifty` — Tweening *headless* orienté `Promise`
-- **Mécanique observée** : `src/` sépare complètement `interpolate.ts` / `bezier.ts` / `standard-easing-functions.ts` / `token.ts` (interpolation générique de nombres et chaînes CSS avec couleurs/unités) de toute manipulation DOM. Retourne une fonction `render` libre et s'enchaîne avec `async` / `await` (`tweenable.ts`).
-- **Ce qui vaut pour nos skills** : le **découplage strict calcul mathématique / fonction `render`** (`[ENG-04]`) permet de piloter avec les mêmes courbes du DOM, un Canvas, un SVG ou un état audio sans dépendre d'un moteur particulier.
+### 11. `jeremyckahn/shifty` — Moteur de tweening *headless* `Promise`
+- **Fonctionnement interne (code lu : `src/tweenable.ts`, `src/token.ts`)** :
+  - Interpole nombres, couleurs et chaînes CSS (`token.ts`) purement en mémoire et passe les valeurs calculées à un callback `render`, sans jamais toucher au DOM directement. Retourne des `Promise` chaînées en `async/await`.
+- **Apport concret** : confirme l'isolation mathématique du moteur de progression vs couche d'affichage (`[ENG-04]`).
 
-### 12. `lume/lume` — Web Components 3D déclaratifs + `element-behaviors`
-- **Mécanique observée** : balises HTML standard (`<lume-scene>`, `<lume-box size="1 2 3">`) couplant CSS3D et WebGL, bâties sur `@lume/element` et **`element-behaviors`** (composition de comportements réutilisables attachés à n'importe quel élément HTML sans héritage multiple rigide).
-- **Ce qui vaut pour nos skills & garde-fous** : composition par *behaviors* orthogonaux pertinente ; côté 3D web (`[ENG-05]`), imposer pause hors écran (`IntersectionObserver`), arrêt complet sous `prefers-reduced-motion`, et éviter la 3D décorative qui chauffe la batterie ou bloque la lecture.
+### 12. `lume/lume` — Web Components 3D et *behaviors* composables
+- **Fonctionnement interne (code lu : `src/core/Element3D.ts`)** :
+  - Déclare scènes et solides 3D en balises HTML standard (`<lume-element3d>`, `<lume-box>`) couplant CSS3D/WebGL, étendus par **`element-behaviors`** (greffons de comportement attachés aux nœuds HTML sans héritage multiple).
+- **Apport concret** : patron de comportements composables sans héritage lourd ; encadrement strict de la 3D web (pause hors vue, coût batterie/GPU, coupure sous `prefers-reduced-motion`).
 
-### 13. `CreateJS/TweenJS` — Moteur historique à écarter, distinction Steps vs Actions à garder
-- **Mécanique observée** : dernier push datant du **18 décembre 2023**, dépendances/patterns hérités d'EaselJS/CreateJS (`bower.json`, var/ES5 dans l'API historique). En revanche, sa documentation pose une distinction conceptuelle précieuse entre **Steps déterministes** (`to`, `wait` — rejouables à n'importe quelle position temporelle *scrubbing*) et **Actions impératives** (`call`, `set`, `play`, `pause` — sans durée, non déterministes lors d'un saut dans la timeline).
-- **Verdict** : **ne pas recommander en nouvelle dépendance en 2026**, mais graver la séparation **Steps scrubbables vs Actions impératives** dans `ux-motion-design` (`[ENG-03]`).
+### 13. `CreateJS/TweenJS` — Moteur héritage, Steps vs Actions
+- **Fonctionnement interne (code lu : `src/tweenjs/Tween.js`)** :
+  - Modèle dual entre **Steps** (`to`, `wait` : fonction pure du temps, positionnable arbitrairement) et **Actions** (`call`, `set`, `play`, `pause` : effets instantanés non déterministes lors d'un saut temporel). Dépôt inactif depuis le **18 décembre 2023**.
+- **Apport concret** : ne plus l'installer en projet neuf, mais graver sa séparation Steps scrubbables / Actions impératives dans `[ENG-03]`.
 
-### 14. `franciscop/ola` — Interpolation fluide temps réel en 100 lignes (spline d'Hermite)
-- **Mécanique observée** : `ola.js` n'emploie aucune courbe CSS ni dépendance. Chaque dimension (`Single`) calcule position et dérivée première (`position(x0, v0, t1, t)` et `speed(...)` via polynôme cubique $a t^3 + b t^2 + c t + d$). Lorsqu'une nouvelle cible arrive en plein milieu d'un mouvement (`set`), il lit la **vitesse instantanée actuelle `v0`** et s'en sert comme tangente de départ de la nouvelle courbe.
-- **Ce qui vaut pour nos skills** : c'est la réponse mathématique exacte et sans dépendance au problème d'interruption au clic/curseurs/scroll (`[ENG-02]` — zéro saut ni arrêt brutal quand la cible change pendant la transition). À reproduire dans nos composants natifs sans dépendance externe.
+### 14. `franciscop/ola` — Hermite `v0` & évaluation paresseuse sans boucle
+- **Fonctionnement interne (code lu : `ola.js`)** :
+  - Implémente en ~100 lignes une spline cubique d'Hermite (`position(x0, v0, t1, t)` et sa dérivée analytique `speed(...)`).
+  - Point architectural remarquable : **`Ola` n'exécute aucune boucle `requestAnimationFrame` interne !** Il définit des accesseurs `Object.defineProperty(values, key, { get: () => value.get(new Date()), set: val => value.set(val) })` : la valeur n'est calculée **qu'au moment exact où le consommateur la lit** (*lazy evaluation*). Lors d'un `.set(val)`, il calcule position et vitesse courantes (`this.speed = this.getSpeed(now)`) pour enchaîner sans rupture de tangente.
+- **Apport concret** : pattern repris intégralement sans dépendance dans `[ENG-02]` (zéro CPU au repos, 0 à-coup lors d'une interruption en plein vol).
 
 ---
 
-## 3. Matrice « Repris / Appris / Écarté » pour nos 25 skills
+## 3. Matrice « Repris / Appris / Écarté »
 
-| Statut | Élément | Où intégré dans `agent-skills-suite` |
+| Statut | Élément & source exacte | Où intégré dans la suite |
 |---|---|---|
-| **Repris** | Moteur hybride WAAPI + rAF (`Motion`), `scope` (`Anime.js`), calcul découplé (`Shifty`) | `ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md` (`[ENG-01]`, `[ENG-04]`) |
-| **Repris** | Conservation de vélocité `v0` par spline d'Hermite (`Ola`) | `ux-motion-design/references/05-...` (`[ENG-02]`) |
-| **Repris** | Séparation Steps déterministes vs Actions impératives (`TweenJS`, `Motion Canvas`, `Manim`) | `ux-motion-design/references/05-...` (`[ENG-03]`) |
-| **Repris** | Matrice de choix d'outils + alertes licence/a11y/sécurité | `ux-motion-design/references/05-...` (`[ENG-05]`) |
-| **Repris** | Observabilité d'agents (tool-call, sous-agents, cascade temps/coût, approbations — `affectUI`) | `ux-ui-design/references/12-coga-humain-ia-ethique-i18n.md` (§2.3 `[AIUI-04]`) |
-| **Repris** | Ne pas écraser une modification locale surprenante hors session (`remotion-dev/skills`) | `shared/skill-preamble.md` (propagé aux 25 `SKILL.md`) |
-| **Écarté (dépendance)** | Installer `CreateJS/TweenJS` en projet neuf (stagnant depuis déc. 2023) | Documenté en `[ENG-05]` |
-| **Sous réserve stricte** | `remotion-dev/skills` (pas de `LICENSE`, payant > 3 pers.), `affectUI Pro` (hors repo), `Lottie` (JSON opaque + expressions CSP), `Konva` (a11y Canvas), `Lume` (GPU/3D), `gifenc` (pas de dithering) | Documenté en `[ENG-05]` et dans cet audit |
+| **Repris** | Pipeline 8 étapes + `delta <= 40 ms` (`Motion` `batcher.ts`), `Scope` (`Anime.js` `scope.js`), calcul découplé (`Shifty` / `Two.js`), buffers réutilisés (`gifenc`), double canvas (`Konva`) | `ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md` (`[ENG-01]`, `[ENG-04]`) |
+| **Repris** | Hermite `v0` + évaluation paresseuse à la lecture (`Ola` `ola.js`) | `ux-motion-design/references/05-...` (`[ENG-02]`) |
+| **Repris** | Steps scrubbables vs Actions impératives + signaux/générateurs (`TweenJS`, `Motion Canvas`, `Manim`) | `ux-motion-design/references/05-...` (`[ENG-03]`) |
+| **Repris** | Matrice de sélection d'outils + alertes licence/a11y/sécurité | `ux-motion-design/references/05-...` (`[ENG-05]`) |
+| **Repris** | Observabilité d'agents & boîtes de décision (`affectUI` `decision-inbox-clean.tsx`) | `ux-ui-design/references/12-coga-humain-ia-ethique-i18n.md` (§2.3 `[AIUI-04]`) |
+| **Repris** | *Preserve user changes* (`remotion-dev/skills`) | `shared/skill-preamble.md` (propagé aux 25 `SKILL.md`) |
+| **Diffusé en vulgarisation** | Synthèse pédagogique + mécaniques internes des 14 dépôts | `docs/connaissances/03-motion-moteurs-matieres-et-14-repos.md` (prêt `#123`/`#228`) |
+| **Écarté (dépendance)** | `CreateJS/TweenJS` (stagnant depuis déc. 2023) | Documenté en `[ENG-05]` |
+| **Sous réserve stricte** | `remotion-dev/skills` (`NONE` / > 3 pers. payant), `affectUI` Pro, `lottie-web` (CSP), `Konva` (a11y Canvas), `Lume` (GPU), `gifenc` (pas de dithering) | Documenté en `[ENG-05]` et dans cet audit |

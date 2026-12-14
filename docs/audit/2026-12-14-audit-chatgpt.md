@@ -26,10 +26,11 @@ La branche `feat/retours-skills-dec12` regroupe quatre lots successifs (sans mod
      - `project-discovery-validation/references/08-...` (`#111` co-conception honnête) ; `design-excellence-review/references/01-...` (`#66`, `#76` HEART, évaluation positive, passe finition) ; `brand-ui-redesign/references/02-...` (`#72` *Distinctive Brand Assets*, Ward et al. 2020, multi-supports).
      - `ux-component-library/references/08-qualite-et-standard-fiches.md` (`#181`, `#186` CQF 12 critères + CDS) et `06-repertoire-de-compositions.md` (`#68`, `#69`, `#178` contrat `AdvancedFilterBuilder` sans ambiguïté logique — volet démo HTML vitrine noté au backlog).
    - **Automatisation évals** : `evals/cases/vagues-fondements.yaml` (**22 cas automatisés YAML** reliés à `evals/scenarios.md`).
-5. **Lot 5 (ce commit, issue `#229`) — Veille & Audit de 14 dépôts motion / 2D-3D / vidéo / UI d'agents** :
-   - Rapport complet dépôt par dépôt dans `docs/audit/2026-12-14-audit-14-repos-motion-ui.md` (`affectui`, `motion`, `anime`, `remotion-dev/skills`, `lottie-web`, `manim`, `motion-canvas`, `konva`, `two.js`, `gifenc`, `shifty`, `lume`, `TweenJS`, `ola`).
-   - Nouvelle fiche `skills/ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md` (`[ENG-01..05]` : moteur hybride WAAPI/rAF, continuité de vélocité par Hermite, séparation steps déterministes vs actions impératives, `scope`, matrice de choix et alerte licence Remotion).
-   - Enrichissement `[AIUI-04]` (observabilité d'agents dans `12-coga-humain-ia-ethique-i18n.md`), règle *Preserve user changes* dans `shared/skill-preamble.md` (propagée aux 25 `SKILL.md`), et cas YAML `MO-2` & `CO-2`.
+5. **Lot 5 (`9342802` + ce commit, `#229` & `#228`) — Audit code source des 14 dépôts & base de connaissances NotebookLM** :
+   - Rapport complet niveau code source dans `docs/audit/2026-12-14-audit-14-repos-motion-ui.md` (`batcher.ts`, `ola.js`, `scope.js`, `Canvas.ts`, `createSignal.ts`, `all.ts`, `two.js`, `src/index.js`, `tweenable.ts`, `Element3D.ts`, `Tween.js`, `SVGRenderer.js`, `value_tracker.py`, `decision-inbox-clean.tsx`, `validate-links.ts`).
+   - `skills/ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md` (`[ENG-01..05]` : batching lecture/écriture + `delta <= 40 ms`, Hermite `v0` paresseux, steps vs actions, `scope`, buffers typés hors boucle, double canvas HiDPI/Hit, matrice outils + alerte licence Remotion).
+   - `[AIUI-04]` (observabilité d'agents dans `12-coga-humain-ia-ethique-i18n.md`), *Preserve user changes* dans `shared/skill-preamble.md` (propagé aux 25 `SKILL.md`), cas YAML `MO-2` & `CO-2`.
+   - **Base de connaissances structurée (`#123`, `#228`)** dans `docs/connaissances/` (`README.md` + 5 cahiers `01`–`05` vulgarisés, sourcés `[N1]`–`[N6]` et prêts pour import NotebookLM).
 
 ## 2. Vérifications automatiques exécutées sur la branche
 
@@ -45,7 +46,7 @@ La branche `feat/retours-skills-dec12` regroupe quatre lots successifs (sans mod
 Exécuter depuis la racine du dépôt :
 
 ```powershell
-git diff dev..feat/retours-skills-dec12 -- skills/ evals/ docs/retours-skills/ > audit-diff.patch
+git diff dev..feat/retours-skills-dec12 -- skills/ evals/ docs/retours-skills/ docs/connaissances/ docs/audit/2026-12-14-audit-14-repos-motion-ui.md > audit-diff.patch
 ```
 
 ---
