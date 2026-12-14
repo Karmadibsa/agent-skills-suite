@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu. Pour un seul formulaire, graphique, composant réutilisable ou effet, privilégier le spécialiste concerné.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "3.13.1"
+  version: "3.14.0"
   standard: "agentskills.io"
 ---
 
@@ -62,6 +62,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/21-semiotique-et-affordances.md | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation progressive en 3 étages | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque la surcharge dès le 1er niveau |
 | references/22-composer-par-le-geste.md | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans charte |
 | references/23-confiance-calibree-et-credibilite.md | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve sociale factice et friction graduée (#109) | Aide à la décision, fonction IA, scores, données sensibles ou parcours d'engagement |
+| references/24-facteurs-humains-ergonomie-et-inclusion.md | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation (#71, #91) et retour sensoriel opt-in (#95) | Usage long, prévention d'erreurs critiques, inclusion élargie ou réglage du design émotionnel |
 
 ## Skills spécialisés de la même famille
 

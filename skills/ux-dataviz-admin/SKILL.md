@@ -3,7 +3,7 @@ name: ux-dataviz-admin
 description: Créer ou revoir un dashboard, graphique, tableau de données dense ou back-office. Pour « dashboard des ventes », « comment comparer ces séries ? », choix d’échelle, indicateurs, filtrage et performance perçue des vues de données. Le stockage de ces données relève de l’API.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.5.2"
+  version: "1.6.0"
   standard: "agentskills.io"
   order: "2-ux-dataviz-admin"
 ---
@@ -46,6 +46,7 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 | references/11-mesures-kpi-et-qualite-donnees.md | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..03]), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
 | references/12-guide-question-graphique.md | Arbre question métier → graphique → composant (`kpi-tile`, `bullet-chart`, `bar-chart`, `line-chart`, `sankey-diagram`, `progress-rings`, `status-history`, `what-if-slider`, `data-freshness`), règles de lecture et pièges IA | Choix de visualisation pour un tableau de bord ou une donnée métier |
 | references/13-causalite-incertitude-et-bi.md | Couche sémantique unique, grain explicite (#158), causalité vs corrélation et biais de sélection (#164), communication de l'incertitude et effectif n (#168) | Définition de métriques BI, analyse comparative ou narration d'un tableau de bord décisionnel |
+| references/14-series-temporelles-optimisation-et-risques.md | Séries temporelles & prévisions (#162), optimisation sous contraintes (#163), risques sans fausse précision (#166) et assurance analytique (#165) | Prévisions, simulateur budgétaire/planning, analyse de risques ou comparatif de scénarios |
 
 # 3. Workflow
 

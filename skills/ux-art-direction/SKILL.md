@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Définir une identité visuelle, une charte graphique, des pistes de design, une palette, la typographie ou des planches d’ambiance. Aider à donner du caractère à un site trop générique ou à créer une page sans charte avec ux-ui-design. Conserver la charte validée lors d’une retouche locale.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.11.0"
+  version: "1.12.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -47,6 +47,7 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 | references/09-sens-des-couleurs.md | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de preuve honnêtes et protocole de test en 4 étapes | Question sur le sens ou l'effet d'une couleur, choix de teinte identitaire ou hésitation sur une palette |
 | references/10-repertoire-styles-et-da.md | Répertoire approfondi des 6 directions artistiques majeures (Liquid Glass Apple, Liquid Design / Metaballs, Néo-Brutalisme Gumroad, Style Suisse Müller-Brockmann, Industriel Dieter Rams / Braun, Éditorial Stripe Press) avec références réelles, anatomie optique/matérielle et pièges anti-slop | Nommer une DA précise dès le brief, comparer plusieurs esthétiques ou appliquer un style cohérent de bout en bout |
 | references/11-illustrations-objets-et-metaphores.md | Illustrations d'objets (silhouette 48 px, registre adulte vs enfantin, planche côte à côte) et règle « métaphore fidèle » (codes d'un terminal ou objet connu avant la charte du site) | Illustrations, autocollants, badges dessinés, terminal factice ou écran imitant un objet réel |
+| references/12-grammaires-lumiere-matieres-et-generatif.md | Grammaires graphiques (#59, #73, #113), matières optiques verre dépoli/Acrylic/Mica (#58), direction photo/lumière (#117) et design génératif borné (#116) | Explorer d'autres styles, appliquer un effet verre sûr, cadrer des médias ou coder un visuel procédural |
 
 # 3. Workflow
 

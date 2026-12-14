@@ -3,7 +3,7 @@ name: ux-motion-design
 description: Nommer, concevoir, régler ou auditer les animations d’interface et de présentation. Pour « la page se construit », « comment s’appelle cet effet de rebond ? », « ralentis cette transition », « anime le titre », « fluidifie le scroll », chorégraphie de lancement ou mouvement réduit. Intervenir quand le mouvement est le sujet de la demande.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   standard: "agentskills.io"
   order: "2-ux-motion-design"
 ---
@@ -45,6 +45,7 @@ Ce skill complète le maître `ux-ui-design` : quand une page web est livrée, p
 | references/01-principes-systeme-choregraphie.md | Les trois niveaux d'intensité, mode piloté vs déclenché à durée fixe, anti-répétition, gestes appli mobile, courbes et durées, chorégraphie, clichés à éviter | Toujours, avant le premier effet : choisir le niveau et poser le système |
 | references/02-techniques-recettes.md | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (`view-transition-name` transitoire), FLIP, scènes épinglées, reflet sur bouton, autocollant décollable, mascotte réactive | Au moment de réaliser un effet |
 | references/03-accessibilite-performance-recette.md | Mouvement réduit (`*, *::before, *::after, ::backdrop`), troubles vestibulaires, WCAG 2.2/2.3, 3D vs 2D, recette scènes/tactile (`scripts/verif/`) | Avant de livrer, et pour auditer des animations existantes |
+| references/04-principes-animation-cinema-et-espace.md | Transposition des 12 principes d'animation (#115), raccords cinématographiques (#114), profondeur et confort spatial (#107) et séquences motion (#55) | Chorégraphie expressive, transition spatiale entre vues ou présentation animée |
 
 # 3. Workflow
 

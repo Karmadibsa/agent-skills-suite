@@ -29,6 +29,7 @@ Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQ
 | `api-data-architecture/references/03-privacy-chiffrement-sauvegardes-rgpd.md` | Privacy by Design (RGPD Art. 5 & 25) & minimisation · Chiffrement au repos et en transit · Anonymisation / Soft-Delete et conservation légale · Sauvegardes, restauration et export… | Dès que l'application stocke des données utilisateurs ou sensibles |
 | `api-data-architecture/references/04-transactions-acid.md` | Garanties ACID, délimitation d'une transaction autour d'une opération métier, effets externes après validation (outbox), niveaux d'isolation PostgreSQL et SQLite, verrouillage opt… | Toute écriture multi-tables, paiement, stock, réservation, accès concurrents ou import |
 | `api-data-architecture/references/05-local-first-et-plans-bdd.md` | Plans d'exécution EXPLAIN, index composites ordonnés, zéro N+1 (#138), stockage Local-First durable, file hors ligne idempotente et résolution de conflits (#140) | Requête SQL critique, optimisation d'index, application hors ligne ou Local-First |
+| `api-data-architecture/references/06-pipelines-gouvernance-contrats-et-privacy.md` | Pipelines idempotents et lignage (#159), gouvernance & contrats de données/API (#141, #161), Privacy by Design et rétention (#154) | Import/ETL, API versionnée, dictionnaire de données ou cycle de vie RGPD |
 
 ## brand-ui-redesign
 
@@ -52,6 +53,7 @@ Socle maître de qualité logicielle, d'architecture propre (KISS, SOLID mesuré
 | `clean-code-security/references/07-securite-design-et-contrats.md` | Modèle de menaces léger, fail-closed, chaîne de dépendances (#135), préconditions aux frontières, erreurs typées sans catch silencieux (#142) | Conception d'une fonction critique, gestion d'accès, dépendance ou contrat d'erreur |
 | `clean-code-security/references/08-ingenierie-ia-prompts-et-evals.md` | Séparation consignes/données, sorties structurées validées, jeu d'eval fixe avant retouche et validité des mesures (#174, #175, #177) | Fonctionnalité LLM/agent, prompt applicatif, évaluation ou benchmark de modèle |
 | `clean-code-security/references/09-architecture-graphes-et-resilience.md` | Monolithe modulaire d'abord, graphe de dépendances acyclique (DAG), SWEBOK pragmatique, timeouts, réessais idempotents, circuit breaker et dégradation gracieuse (#129, #136, #139,… | Décision d'architecture, découpage de modules, appels réseau ou tolérance aux pannes |
+| `clean-code-security/references/10-ddd-complexite-algo-et-concurrence.md` | Exigences vérifiables (#130, #167), DDD pragmatique (#131, #132), complexité & structures adaptées (#137), concurrence, AbortController et dégradation progressive (#110, #153) | Modélisation métier complexe, goulet d'étranglement algorithmique ou accès concurrents |
 
 ## decision-reporting
 
@@ -193,6 +195,7 @@ Définir une identité visuelle, une charte graphique, des pistes de design, une
 | `ux-art-direction/references/09-sens-des-couleurs.md` | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de preuve honnêtes et protocole de test en 4 étapes | Question sur le sens ou l'effet d'une couleur, choix de teinte identitaire ou hésitation sur une palette |
 | `ux-art-direction/references/10-repertoire-styles-et-da.md` | Répertoire approfondi des 6 directions artistiques majeures (Liquid Glass Apple, Liquid Design / Metaballs, Néo-Brutalisme Gumroad, Style Suisse Müller-Brockmann, Industriel Diete… | Nommer une DA précise dès le brief, comparer plusieurs esthétiques ou appliquer un style cohérent de bout en bout |
 | `ux-art-direction/references/11-illustrations-objets-et-metaphores.md` | Illustrations d'objets (silhouette 48 px, registre adulte vs enfantin, planche côte à côte) et règle « métaphore fidèle » (codes d'un terminal ou objet connu avant la charte du si… | Illustrations, autocollants, badges dessinés, terminal factice ou écran imitant un objet réel |
+| `ux-art-direction/references/12-grammaires-lumiere-matieres-et-generatif.md` | Grammaires graphiques (#59, #73, #113), matières optiques verre dépoli/Acrylic/Mica (#58), direction photo/lumière (#117) et design génératif borné (#116) | Explorer d'autres styles, appliquer un effet verre sûr, cadrer des médias ou coder un visuel procédural |
 
 ## ux-component-library
 
@@ -219,6 +222,7 @@ Créer ou revoir un dashboard, graphique, tableau de données dense ou back-offi
 | `ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md` | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..03]), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
 | `ux-dataviz-admin/references/12-guide-question-graphique.md` | Arbre question métier → graphique → composant (`kpi-tile`, `bullet-chart`, `bar-chart`, `line-chart`, `sankey-diagram`, `progress-rings`, `status-history`, `what-if-slider`, `data… | Choix de visualisation pour un tableau de bord ou une donnée métier |
 | `ux-dataviz-admin/references/13-causalite-incertitude-et-bi.md` | Couche sémantique unique, grain explicite (#158), causalité vs corrélation et biais de sélection (#164), communication de l'incertitude et effectif n (#168) | Définition de métriques BI, analyse comparative ou narration d'un tableau de bord décisionnel |
+| `ux-dataviz-admin/references/14-series-temporelles-optimisation-et-risques.md` | Séries temporelles & prévisions (#162), optimisation sous contraintes (#163), risques sans fausse précision (#166) et assurance analytique (#165) | Prévisions, simulateur budgétaire/planning, analyse de risques ou comparatif de scénarios |
 
 ## ux-feedback-module
 
@@ -238,6 +242,7 @@ Concevoir ou corriger un formulaire, une inscription, une modale, les erreurs de
 | `ux-forms-navigation/references/10-navigation-listes-kanban-statuts.md` | Sidebar ou topbar, éviter les écrans dans les écrans, listes et kanban accessibles, statuts triple-codés, interfaces pour non-informaticiens | Navigation d'application, vues de gestion, listes, tableaux, statuts |
 | `ux-forms-navigation/references/11-formulaires-modales-espace.md` | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigations hybrides, zone utile | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | `ux-forms-navigation/references/12-guide-choix-navigation.md` | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palette de commandes et stepper ; contre-exemples et composants | Choix d'architecture de navigation ou doute entre deux patrons de bascule/parcours |
+| `ux-forms-navigation/references/13-architecture-info-wayfinding-et-voix.md` | Architecture de l'information (#103, #106), wayfinding (#118), cohérence systémique & Dieter Rams (#104, #105) et UX Writing (#74, #108) | Menus profonds, recherche, repères de navigation multi-écrans ou rédaction des libellés/erreurs |
 
 ## ux-fundamentals-audit
 
@@ -256,6 +261,7 @@ Nommer, concevoir, régler ou auditer les animations d’interface et de présen
 | `ux-motion-design/references/01-principes-systeme-choregraphie.md` | Les trois niveaux d'intensité, mode piloté vs déclenché à durée fixe, anti-répétition, gestes appli mobile, courbes et durées, chorégraphie, clichés à éviter | Toujours, avant le premier effet : choisir le niveau et poser le système |
 | `ux-motion-design/references/02-techniques-recettes.md` | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (`view-transition-name` transitoire), FLIP, scènes épinglées, reflet sur bouton, autocollant décoll… | Au moment de réaliser un effet |
 | `ux-motion-design/references/03-accessibilite-performance-recette.md` | Mouvement réduit (`*, *::before, *::after, ::backdrop`), troubles vestibulaires, WCAG 2.2/2.3, 3D vs 2D, recette scènes/tactile (`scripts/verif/`) | Avant de livrer, et pour auditer des animations existantes |
+| `ux-motion-design/references/04-principes-animation-cinema-et-espace.md` | Transposition des 12 principes d'animation (#115), raccords cinématographiques (#114), profondeur et confort spatial (#107) et séquences motion (#55) | Chorégraphie expressive, transition spatiale entre vues ou présentation animée |
 
 ## ux-ui-design
 
@@ -281,6 +287,7 @@ Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour 
 | `ux-ui-design/references/21-semiotique-et-affordances.md` | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation progressive en 3 étages | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque la surcharge dès le 1er niveau |
 | `ux-ui-design/references/22-composer-par-le-geste.md` | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans charte |
 | `ux-ui-design/references/23-confiance-calibree-et-credibilite.md` | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve sociale factice et friction graduée (#109) | Aide à la décision, fonction IA, scores, données sensibles ou parcours d'engagement |
+| `ux-ui-design/references/24-facteurs-humains-ergonomie-et-inclusion.md` | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation (#71, #91) et retour sensoriel opt-in (#95) | Usage long, prévention d'erreurs critiques, inclusion élargie ou réglage du design émotionnel |
 
 ## Compléments externes (facultatifs)
 

@@ -92,6 +92,12 @@ Ce document normatif établit les exigences transversales relatives à l'accessi
 
 - DON'T : Interrompre le flux de travail principal par des pop-ups de notation intrusives post-génération.
 
+### 2.3 Patterns d'interfaces IA & copilotes (`[AIUI-01..03]`, `#65`)
+
+- **[AIUI-01] Aperçu / diff avant application** [N3]/[N4] : lorsqu'un copilote propose d'éditer un document, une configuration ou un lot de données, montrer la comparaison avant/après et permettre l'acceptation sélective bloc par bloc.
+- **[AIUI-02] Contrôle du flux en direct** [N3] : fournir un bouton « Arrêter la génération » immédiatement focalisable au clavier pendant le streaming, plus un mécanisme « Annuler l'application » en un clic.
+- **[AIUI-03] Provenance cliquable sans théâtre artificiel** [N3] : lier toute affirmation factuelle à ses sources exactes et proscrire les faux messages d'étape inventés (« Analyse des neurones… ») qui masquent l'état réel de la file ou des outils.
+
 ## 3. Éthique du Design, Prévention des Dark Patterns & Privacy-by-Design
 
 ### 3.1 Cadre Légatif et Scientifique

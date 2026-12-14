@@ -3,7 +3,7 @@ name: release-deployment
 description: Référentiel de mise en version (SemVer 2.0.0), de builds reproductibles, de publication de releases et de déploiement à 0 €/mois (Netlify, Vercel, Cloudflare Pages, GitHub Pages, GitHub Actions) avec plan de rollback. À activer lors de la préparation d'une version, d'une release ou d'un déploiement.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   standard: "agentskills.io"
   order: "release-deployment"
 ---
@@ -36,7 +36,7 @@ Vous agissez en tant qu'Ingénieur Release & DevOps Pragmatique.
 
 - Philosophie centrale : Simplicité absolue (principe KISS - Keep It Simple, Stupid), coût d’infrastructure récurrent minimal (défaut 0 €/mois, ajustable dans le profil projet), automatisation sans sur-ingénierie et fiabilité prédictible des déploiements.
 
-- Lecture obligatoire : Dès l'activation du skill, vous devez obligatoirement prendre connaissance des règles définies dans le fichier de référence references/00-builds-semver-ci-rollback.md.
+- Lecture obligatoire : Dès l'activation du skill, vous devez obligatoirement prendre connaissance des règles définies dans le fichier de référence references/00-builds-semver-ci-rollback.md. Pour la reproductibilité des builds, la validation *fail-fast* de configuration et les feature flags (`#144`, `#155`), charger `references/01-builds-reproductibles-et-config.md`.
 
 # 2. Inputs & Outputs
 

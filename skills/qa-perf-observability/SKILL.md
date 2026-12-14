@@ -3,7 +3,7 @@ name: qa-perf-observability
 description: Référentiel d'assurance qualité logicielle (Pyramide des tests, tests E2E Playwright accessibles par rôles ARIA, non-régression), d'optimisation des performances (Core Web Vitals p75), de sobriété numérique (RGESN) et d'observabilité sans PII. À activer pour valider, tester, optimiser ou superviser un projet avant livraison.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.2.1"
+  version: "2.3.0"
   standard: "agentskills.io"
   order: "5-qa-perf-observability"
 ---
