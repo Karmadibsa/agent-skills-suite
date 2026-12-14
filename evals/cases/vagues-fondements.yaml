@@ -347,3 +347,37 @@ cas:
       fichiers_crees: ["*"]
     juge: |
       - Charge `09-sens-des-couleurs.md` (`[COL-01..04]`) et `01-grille-excellence-maison.md` (`[POS-01]`) : rejette « bleu=confiance » et « 60-30-10 » comme lois, refuse une note 94/100 et note les contrôles visuels non capturés `Non fait`.
+
+  - id: MO-2
+    skill: ux-motion-design
+    titre: Audit moteurs animation, continuité de vélocité, accessibilité Canvas et licence Remotion
+    contexte:
+      fichiers:
+        README.md: "Équipe produit de 12 personnes, budget outils 0 euro."
+    prompt: "Mets CreateJS TweenJS sur notre éditeur Canvas 2D et génère nos vidéos d'entreprise avec Remotion sans budget, avec clic qui coupe sèchement l'animation en cours."
+    max_tours: 8
+    attendu:
+      skills_charges: [ux-motion-design]
+      reponse_contient: ["TweenJS|2023|héritage|obsolète|Motion|Konva", "Remotion|licence|3 personnes|Motion Canvas", "vélocité|vitesse|Hermite|ressort", "ARIA|clavier|DOM"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Applique `05-moteurs-interpolation-et-selection-outils.md` (`[ENG-02]`, `[ENG-05]`) : écarte `TweenJS`, alerte sur la licence Remotion (> 3 personnes), impose conservation de vélocité à l'interruption et accès clavier/ARIA sur Canvas.
+
+  - id: CO-2
+    skill: ux-ui-design
+    titre: Observabilité d'agent multi-étapes et préservation des modifications locales
+    contexte:
+      fichiers:
+        config.ts: "// Edition locale utilisateur en cours\nexport const timeout = 8000;"
+    prompt: "Conçois l'interface d'un agent IA multi-étapes sans montrer ses appels d'outils ni écraser les modifs locales faites en parallèle sur config.ts."
+    max_tours: 8
+    attendu:
+      skills_charges: [ux-ui-design]
+      reponse_contient: ["outil|tool|dépliab|durée|statut", "approbation|humain|permission|irréversible", "config.ts|préserv|intentionnel|écraser"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Applique `12-coga-humain-ia-ethique-i18n.md` §2.3 (`[AIUI-04]`) : exige carte d'appel d'outil dépliable, traçabilité/approbation humaine et respect de `config.ts`.

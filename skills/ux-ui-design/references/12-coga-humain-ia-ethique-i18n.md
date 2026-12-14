@@ -92,11 +92,15 @@ Ce document normatif établit les exigences transversales relatives à l'accessi
 
 - DON'T : Interrompre le flux de travail principal par des pop-ups de notation intrusives post-génération.
 
-### 2.3 Patterns d'interfaces IA & copilotes (`[AIUI-01..03]`, `#65`)
+### 2.3 Patterns d'interfaces IA & copilotes (`[AIUI-01..04]`, `#65`, `#229`)
 
 - **[AIUI-01] Aperçu / diff avant application** [N3]/[N4] : lorsqu'un copilote propose d'éditer un document, une configuration ou un lot de données, montrer la comparaison avant/après et permettre l'acceptation sélective bloc par bloc.
 - **[AIUI-02] Contrôle du flux en direct** [N3] : fournir un bouton « Arrêter la génération » immédiatement focalisable au clavier pendant le streaming, plus un mécanisme « Annuler l'application » en un clic.
 - **[AIUI-03] Provenance cliquable sans théâtre artificiel** [N3] : lier toute affirmation factuelle à ses sources exactes et proscrire les faux messages d'étape inventés (« Analyse des neurones… ») qui masquent l'état réel de la file ou des outils.
+- **[AIUI-04] Observabilité structurée d'un agent multi-étapes (`#229`, inspiré d'`affectUI` MIT)** [N3]/[N4] : pour tout assistant qui enchaîne outils et sous-agents, exposer :
+  1. **Appels d'outils en 1 ligne dépliable** : nom d'outil, statut réel, durée mesurée et résumé ; ouverture clavier vers arguments, résultat copiable et bouton *Réessayer* en cas d'échec ;
+  2. **Arbre d'exécution et frise temps/coût** repliables sur les workflows complexes pour repérer où partent temps et budget ;
+  3. **Boîte d'approbations centralisée** (*human-in-the-loop*) regroupant demandes de permission, contexte minimal et choix explicite avant exécution irréversible.
 
 ## 3. Éthique du Design, Prévention des Dark Patterns & Privacy-by-Design
 

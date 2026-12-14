@@ -25,14 +25,18 @@ La branche `feat/retours-skills-dec12` regroupe quatre lots successifs (sans mod
      - `ux-ui-design/references/12-...` §4 (`#93` i18n CLDR `Intl.PluralRules`, bidi/RTL, séparation locale/devise) et §5 nettoyée ; `20-perception-gestalt-typo-latence.md` (`#98`, `#99`, `#102`) ; `21-semiotique-et-affordances.md` (`#101` modèles mentaux/gouffres Norman).
      - `project-discovery-validation/references/08-...` (`#111` co-conception honnête) ; `design-excellence-review/references/01-...` (`#66`, `#76` HEART, évaluation positive, passe finition) ; `brand-ui-redesign/references/02-...` (`#72` *Distinctive Brand Assets*, Ward et al. 2020, multi-supports).
      - `ux-component-library/references/08-qualite-et-standard-fiches.md` (`#181`, `#186` CQF 12 critères + CDS) et `06-repertoire-de-compositions.md` (`#68`, `#69`, `#178` contrat `AdvancedFilterBuilder` sans ambiguïté logique — volet démo HTML vitrine noté au backlog).
-   - **Automatisation évals** : `evals/cases/vagues-fondements.yaml` (**20 cas automatisés YAML** reliés à `evals/scenarios.md`).
+   - **Automatisation évals** : `evals/cases/vagues-fondements.yaml` (**22 cas automatisés YAML** reliés à `evals/scenarios.md`).
+5. **Lot 5 (ce commit, issue `#229`) — Veille & Audit de 14 dépôts motion / 2D-3D / vidéo / UI d'agents** :
+   - Rapport complet dépôt par dépôt dans `docs/audit/2026-12-14-audit-14-repos-motion-ui.md` (`affectui`, `motion`, `anime`, `remotion-dev/skills`, `lottie-web`, `manim`, `motion-canvas`, `konva`, `two.js`, `gifenc`, `shifty`, `lume`, `TweenJS`, `ola`).
+   - Nouvelle fiche `skills/ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md` (`[ENG-01..05]` : moteur hybride WAAPI/rAF, continuité de vélocité par Hermite, séparation steps déterministes vs actions impératives, `scope`, matrice de choix et alerte licence Remotion).
+   - Enrichissement `[AIUI-04]` (observabilité d'agents dans `12-coga-humain-ia-ethique-i18n.md`), règle *Preserve user changes* dans `shared/skill-preamble.md` (propagée aux 25 `SKILL.md`), et cas YAML `MO-2` & `CO-2`.
 
 ## 2. Vérifications automatiques exécutées sur la branche
 
 - `python scripts/check_skills.py --strict` : `25 skills vérifiés, 0 erreur(s), 0 avertissement(s)`.
 - `python scripts/check_skills.py --budget` : plafond maximal à `128 l.` / `~ 3678 tok` (`ux-ui-design`), sous `500 l.` / `5000 tok`.
 - `python -m unittest discover -s scripts -p 'test_check*.py'` : `42 tests OK`.
-- `python scripts/check_evals.py --couverture` : `78 cas automatisés, 157 scénarios dans les tableaux, 79 encore joués à la main`.
+- `python scripts/check_evals.py --couverture` : `80 cas automatisés, 159 scénarios dans les tableaux, 79 encore joués à la main`.
 - `python scripts/run_evals.py --dry-run` sur `vagues-fondements.yaml` : vérification YAML/CLI Claude Code sans erreur.
 - `node --test scripts/test_motion_times.mjs` : `3/3 OK`.
 
