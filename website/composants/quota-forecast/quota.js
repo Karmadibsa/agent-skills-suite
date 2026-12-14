@@ -70,6 +70,7 @@
     scenBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         scenario = btn.dataset.scenario;
+        root.dataset.updated = '';
         scenBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         render();
       });
@@ -78,6 +79,7 @@
     winBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         winDays = Number(btn.dataset.window);
+        root.dataset.updated = '';
         winBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         render();
       });

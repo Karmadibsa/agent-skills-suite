@@ -9,7 +9,7 @@
     ['principe', `Principes (${nbP})`],
     ['conseil', `Conseils (${nbC})`]
   ];
-  const DOMAINES = ['Tous', 'Interface', 'Données', 'Méthode'];
+  const DOMAINES = ['Tous', ...new Set(FICHES.map(f => f.domaine))];
   const qEl = document.getElementById('know-q');
   const natureEl = document.getElementById('know-natures');
   const filtersEl = document.getElementById('know-filters');
@@ -43,30 +43,100 @@
     return node;
   };
 
+  const ficheBlock = (f, indent = '') => [
+    `${indent}— ${f.titre} (${f.nature !== 'conseil' ? 'principe non négociable' : 'conseil selon contexte'}, ${f.niveau})`,
+    `${indent}Règle : ${f.article[0]?.p || f.resume}`,
+    f.article[1]?.p ? `${indent}Mise en œuvre : ${f.article[1].p}` : '',
+    f.article[2]?.p ? `${indent}Limite à respecter : ${f.article[2].p}` : '',
+    `${indent}Référence : ${f.skill.label} (${f.source})`
+  ].filter(Boolean).join('\n');
+
   async function copyPromptIA(f, btn) {
-    const isP = f.nature !== 'conseil';
-    const text = [
-      `Applique ce ${isP ? 'principe fondamental (non négociable)' : 'conseil pratique selon contexte'} [${f.niveau.replace(/[\[\]]/g, '')}] sur l'interface en cours :`,
-      `— ${f.titre}`,
-      `Règle : ${f.article[0]?.p || f.resume}`,
-      `Mise en œuvre : ${f.article[1]?.p || ''}`,
-      `Limite à respecter : ${f.article[2]?.p || ''}`,
-      `Référence : ${f.skill.label} (${f.source})`
-    ].filter(Boolean).join('\n');
+    const text = promptForLot([f]);
     try {
       await navigator.clipboard.writeText(text);
+      const old = btn.dataset.label || btn.textContent;
+      btn.dataset.label = old;
+      btn.textContent = 'Copié ✓';
+      lotAnnounce.textContent = 'Consigne copiée';
+      setTimeout(() => { btn.textContent = old; }, 2000);
     } catch {
-      const ta = el('textarea', { readonly: '', style: 'position:fixed;opacity:0' });
-      ta.value = text;
-      document.body.append(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
+      openBasket(text);
+      manualCopy();
     }
-    const orig = btn.textContent;
-    btn.textContent = 'Copié pour ton IA ✓';
-    setTimeout(() => { btn.textContent = orig; }, 2000);
   }
+
+  /* ---------- Lot de connaissances (comme le lot de composants) ---------- */
+  const LOT_KEY = 'ass-knowledge-lot';
+  let lot = [];
+  try { lot = JSON.parse(localStorage.getItem(LOT_KEY)) || []; } catch { lot = []; }
+  lot = [...new Set(Array.isArray(lot) ? lot : [])].filter((id) => FICHES.some((f) => f.id === id));
+  const lotBar = document.getElementById('know-lot-bar');
+  const lotCount = document.getElementById('know-lot-count');
+  const lotNames = document.getElementById('know-lot-names');
+  const lotAnnounce = document.getElementById('know-announce');
+
+  const promptForLot = (items) => {
+    const p = items.filter((f) => f.nature !== 'conseil');
+    const c = items.filter((f) => f.nature === 'conseil');
+    return [
+      'Vérifie ces connaissances sur l’interface en cours. Explique ce que tu as changé, testé ou laissé de côté.',
+      ...(items.some(f => f.composant.motion) ? ['Pour chaque mouvement choisi, applique la convention du projet. Si rien n’est décidé, propose une fois le geste et une alternative immédiate pour validation. Préserve le focus et respecte la réduction de mouvement.'] : []),
+      ...(p.length ? ['', `Principes fondamentaux à respecter partout (${p.length}) :`, ...p.map((f) => ficheBlock(f, '  '))] : []),
+      ...(c.length ? ['', `Conseils pratiques à appliquer si le contexte s'y prête (${c.length}) :`, ...c.map((f) => ficheBlock(f, '  '))] : []),
+      '',
+      'En cas de conflit, le niveau de preuve le plus solide (N1 > N2 > … > N6) l\'emporte.'
+    ].join('\n');
+  };
+
+  const basket = document.getElementById('know-basket');
+  const prompt = document.getElementById('know-prompt');
+  const status = document.getElementById('know-copy-status');
+  const clear = document.getElementById('know-lot-clear');
+  const open = document.getElementById('know-lot-open');
+  const selected = () => lot.map(id => FICHES.find(f => f.id === id));
+  function openBasket(single) {
+    status.textContent = '';
+    clear.hidden = !!single;
+    document.getElementById('basket-title').textContent = single ? 'Copie manuelle' : 'Ma sélection';
+    lotNames.replaceChildren(...(single ? [] : selected().map(f => el('li', {text:f.titre}))));
+    prompt.value = single || promptForLot(selected());
+    basket.showModal();
+  }
+  function manualCopy() {
+    prompt.focus();
+    prompt.select();
+    status.textContent = 'Copie automatique indisponible. Copiez le texte sélectionné.';
+  }
+  open.onclick = () => openBasket();
+  function saveLot() {
+    try { localStorage.setItem(LOT_KEY, JSON.stringify(lot)); } catch {}
+    if (lotBar) lotBar.hidden = lot.length === 0;
+    lotCount.textContent = `${lot.length} fiche${lot.length > 1 ? 's' : ''}`;
+    document.querySelectorAll('.know-lot-btn').forEach((b) => {
+      const inLot = lot.includes(b.dataset.id);
+      b.setAttribute('aria-pressed', String(inLot));
+      b.textContent = inLot ? 'Retirer de la sélection' : 'Ajouter à la sélection';
+    });
+  }
+  function toggleLot(id) {
+    lot = lot.includes(id) ? lot.filter((x) => x !== id) : [...lot, id];
+    saveLot();
+    if (lotAnnounce) lotAnnounce.textContent = `${lot.length} connaissance${lot.length > 1 ? 's' : ''} dans le lot`;
+  }
+  clear.onclick = () => {
+    basket.close();
+    lot = [];
+    saveLot();
+    lotAnnounce.textContent = 'Sélection vidée';
+    qEl.focus();
+  };
+  document.getElementById('know-lot-copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.value);
+      status.textContent = 'Consigne copiée';
+    } catch { manualCopy(); }
+  };
 
   function openSourceModal(srcObj, skillObj) {
     if (!srcDlg) return;
@@ -102,12 +172,13 @@
       const chapHeading = el('h2', { class: 'know-chapter-banner', text: currentChapter });
       listEl.append(chapHeading);
       tocEl.append(el('p', { class: 'toc-group-title', text: currentChapter }));
-      chapters.push({ heading: chapHeading, chap: currentChapter });
+      chapters.push({ heading: chapHeading, chap: currentChapter, label:tocEl.lastElementChild });
     }
 
-    tocEl.append(el('a', { class: 'toc-link', href: `#${f.id}` },
+    const link = el('a', { class: 'toc-link', href: `#${f.id}` },
       el('span', { class: 'toc-num', text: f.num }),
-      el('span', { text: f.titre.replace(/\s*\([^)]*\)$/, '') })));
+      el('span', { text: f.titre.replace(/\s*\([^)]*\)$/, '') }));
+    tocEl.append(link);
 
     const sourceChips = (f.sources || []).map((s) =>
       el('button', {
@@ -138,7 +209,7 @@
       ...f.article.map((sec) => el('section', { class: 'know-sec' }, el('h4', { text: sec.h }), el('p', { text: sec.p }))),
       el('div', { class: 'know-sources-bar' }, ...sourceChips, ...extLinks, skillChip));
 
-    const demoCol = el('aside', { class: 'know-demo-card', 'aria-label': `Composant intégré : ${f.composant.nom}` },
+    const demoCol = f.composant.motion ? window.creerDemoMouvement(f.composant.motion, el) : el('aside', { class: 'know-demo-card', 'aria-label': `Composant intégré : ${f.composant.nom}` },
       el('div', { class: 'know-demo-top' },
         el('span', { class: 'know-demo-ctx', text: f.composant.contexte || f.composant.nom }),
         el('a', { class: 'know-demo-link', href: `../composants/#${f.composant.slug}`, text: 'Voir fiche & code →' })),
@@ -157,6 +228,14 @@
       text: 'Copier pour mon IA',
       onclick: (e) => copyPromptIA(f, e.currentTarget)
     });
+    const lotBtn = el('button', {
+      type: 'button',
+      class: 'know-copy-ia know-lot-btn',
+      'data-id': f.id,
+      'aria-pressed': 'false',
+      text: 'Ajouter au lot',
+      onclick: () => toggleLot(f.id)
+    });
 
     const art = el('article', { class: 'know-entry', id: f.id },
       el('header', { class: 'know-entry-head' },
@@ -169,12 +248,12 @@
             el('span', { text: f.domaine }),
             el('span', { class: 'ev', text: f.niveau })),
           el('h3', { text: f.titre })),
-        copyBtn),
+        el('div', { class: 'know-entry-actions' }, copyBtn, lotBtn)),
       el('p', { class: 'know-resume', text: f.resume }),
       el('div', { class: 'know-cols' }, proseCol, demoCol));
 
     listEl.append(art);
-    entries.push({ f, node: art });
+    entries.push({ f, node: art, link });
   });
 
   if (natureEl) {
@@ -212,20 +291,33 @@
     const words = norm(qEl.value).split(/\s+/).filter(Boolean);
     let shown = 0;
     const activeChapters = new Set();
-    entries.forEach(({ f, node }) => {
+    entries.forEach(({ f, node, link }) => {
       const natOk = activeNature === 'tous' || (f.nature || 'principe') === activeNature;
       const domOk = activeDomain === 'Tous' || f.domaine === activeDomain;
       const hay = norm([f.titre, f.resume, f.domaine, f.composant.nom, f.source, ...f.article.map((a) => `${a.h} ${a.p}`)].join(' '));
       const ok = natOk && domOk && words.every((w) => hay.includes(w));
-      node.hidden = !ok;
+      node.hidden = link.hidden = !ok;
       if (ok) { shown++; activeChapters.add(f.chapitre); }
     });
-    chapters.forEach(({ heading, chap }) => { heading.hidden = !activeChapters.has(chap); });
+    chapters.forEach(({ heading, chap, label }) => { heading.hidden = label.hidden = !activeChapters.has(chap); });
+    document.getElementById('know-empty').hidden = shown !== 0;
     countEl.textContent = shown === FICHES.length
       ? `${FICHES.filter((x) => x.nature !== 'conseil').length} principes fondamentaux + ${FICHES.filter((x) => x.nature === 'conseil').length} conseils pratiques`
       : `${shown} sur ${FICHES.length} entrées affichées`;
   }
 
+  function resetFilters() {
+    qEl.value = '';
+    natureEl.firstElementChild.click();
+    filtersEl.firstElementChild.click();
+  }
+  document.getElementById('know-reset').onclick = () => { resetFilters(); qEl.focus(); };
+  document.querySelectorAll('.know-shortcuts a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (document.getElementById(link.hash.slice(1))?.hidden) resetFilters();
+    });
+  });
   qEl.addEventListener('input', applyFilter);
   applyFilter();
+  saveLot();
 })();

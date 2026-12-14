@@ -2,7 +2,7 @@
    <figure class="rings" data-rings> contenant un <svg class="rings-svg"> vide et une liste .rings-legend :
    chaque <li data-value="420" data-goal="500" style="--ring: var(--rings-1)"> donne un anneau, de l'extérieur vers l'intérieur.
    Le texte de la légende reste la source lisible (l'anneau est décoratif pour les lecteurs d'écran).
-   Les anneaux se remplissent quand ils entrent à l'écran ; element.update([v1, v2, v3]) change les valeurs. */
+   Les anneaux sont lisibles dès le rendu. element.update([v1, v2, v3]) change les valeurs. */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const make = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); return el; };
@@ -47,13 +47,11 @@
       }
     });
 
-    fig.update = (values) => { values.forEach((v, i) => { if (items[i]) items[i].dataset.value = v; }); paint(); };
-
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) { paint(); return; }
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); requestAnimationFrame(paint); }
-    }, { threshold: 0.3 });
-    io.observe(fig);
+    paint();
+    fig.update = (values) => {
+      fig.dataset.updated = '';
+      values.forEach((v, i) => { if (items[i]) items[i].dataset.value = v; });
+      paint();
+    };
   });
 })();

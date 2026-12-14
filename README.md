@@ -41,7 +41,7 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 24 skills
+## Les 25 skills
 
 | Skill | À utiliser pour |
 | --- | --- |
@@ -53,9 +53,10 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 | [ux-dataviz-admin](skills/ux-dataviz-admin/SKILL.md) | Graphiques, dashboards, back-office, performance perçue |
 | [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, monde visuel et planches d'ambiance, charte, refonte esthétique, briefs visuels |
 | [brand-ui-redesign](skills/brand-ui-redesign/SKILL.md) | Refonte globale de zéro en 6 portes : diagnostic, plateforme de marque, logo SVG, sémiotique, planches, design system, maquettes HTML et migration |
+| [ux-fundamentals-audit](skills/ux-fundamentals-audit/SKILL.md) | Vérification de bout en bout des parcours, sécurité des actions, accessibilité, divulgation progressive, transitions et retour |
 | [design-excellence-review](skills/design-excellence-review/SKILL.md) | Revue indépendante en lecture seule de l'excellence en design (8 principes maison, originalité, rendu réel) |
 | [ux-feedback-module](skills/ux-feedback-module/SKILL.md) | Module de retours contextuels « Bug ou idée ? » |
-| [ux-component-library](skills/ux-component-library/SKILL.md) | Composants soignés : piocher dans la bibliothèque, reproduire un effet vu sur une capture, l'ajouter avec démo et prompt |
+| [ux-component-library](skills/ux-component-library/SKILL.md) | Choisir des composants par usage, comparer des variantes sobres et expressives, essayer les [trois scènes hors ligne](skills/ux-component-library/references/07-demonstration-en-contexte.md) ou adapter un composant |
 | [ux-motion-design](skills/ux-motion-design/SKILL.md) | Motion design : niveau d'intensité (sobre, expressif, spectaculaire), système de mouvement, effets « start-up » sans dépendance, accessibilité et fluidité |
 | [api-data-architecture](skills/api-data-architecture/SKILL.md) | Schéma de données, migrations, contrats d'API, RGPD |
 | [clean-code-security](skills/clean-code-security/SKILL.md) | Écrire et sécuriser le code : architecture simple, OWASP, secrets, hygiène Git |
@@ -114,14 +115,14 @@ Chaque règle porte un niveau, pour ne pas présenter une préférence comme une
 ### Avec la CLI `skills`
 
 ```bash
-# Toute la suite (24 skills)
+# Toute la suite (25 skills)
 npx skills add Karmadibsa/agent-skills-suite
 
 # Pack Interface & Anti-slop
-npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library
+npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library --skill ux-fundamentals-audit
 
 # Pack Code, Qualité & Ingénierie
-npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit
+npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit --skill ux-fundamentals-audit
 
 # Un seul skill
 npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design
@@ -170,7 +171,11 @@ Chaque skill doit apparaître avec au moins une fiche. Pour un contrôle complet
 - « Utilise project-discovery-validation. Mon idée : [description]. Challenge mes fonctionnalités et propose une roadmap jusqu'au MVP. »
 - « Utilise product-spec-docs pour écrire les règles métier et les critères d'acceptation du MVP. »
 - « Utilise ux-ui-design pour concevoir l'écran principal, mobile à une main et desktop. »
+- « Audite les fondamentaux de chaque parcours, y compris le clavier, les transitions interrompues, le retour arrière et les erreurs masquées. »
+- « Utilise ux-fundamentals-audit en lecture seule. Liste d’abord les trajets attendus, puis vérifie la couverture en mode strict. Distingue les défauts reproduits des essais manquants. »
 - « Utilise full-project-audit sur ce dépôt et donne-moi les 5 corrections prioritaires. »
+
+Le [guide de vérification des parcours](skills/ux-fundamentals-audit/references/01-parcours-et-preuves.md) explique comment préparer une grille avec `--init`, la comparer à un inventaire indépendant et obtenir un bilan JSON. Le [rapport sur le catalogue](docs/audit/2026-12-12-fondamentaux-interfaces.md) montre un exemple de couverture partielle.
 
 ## Structure du dépôt
 

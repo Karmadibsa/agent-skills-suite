@@ -1,6 +1,20 @@
 # Passation — Agent Skills Suite
 
-Mise à jour : 10 décembre 2026. À lire en premier par toute nouvelle session (autre compte, autre assistant) qui reprend le projet.
+Mise à jour du 14 décembre 2026. À lire en premier par toute nouvelle session qui reprend le projet.
+
+## Mouvement et vitrine du 14 décembre 2026
+
+Le profil distingue la transition de vue et l’entrée en cascade. Le choix peut être automatique, à valider ou immédiat. `ux-ui-design` évalue les deux à la création d’écran. Cas TR-19 et TR-20. Lors d’un essai indépendant sur une galerie sans mention d’animation, le skill a proposé un agrandissement de l’estampe et le cartel immédiat. Les fiches C4 et C5 du manuel proposent des exemples rejouables et rejoignent la sélection de connaissances (#123, #189, #222). Vérifier avec `node scripts/smoke_site.mjs --knowledge`. La prochaine étape concerne l’association d’une sélection de composants avec un style et une intention de mouvement, en conservant la possibilité de les modifier séparément.
+
+## Mise à jour locale du 14 décembre 2026
+
+Priorité au skill. La refonte du parcours de sélection sur la vitrine reste une étape ultérieure. La suite comprend 25 skills et 117 fiches distinctes. Le mode E de `ux-component-library` 1.3.0 compare des solutions sur la même tâche. Ouvrir [l’atelier](../skills/ux-component-library/assets/atelier.html) en local ou lire sa [fiche](../skills/ux-component-library/references/07-demonstration-en-contexte.md). La recherche locale couvre 80 entrées de catalogue et 3 scènes indépendantes. Les idées de la fiche 06 ne sont pas des démos validées.
+
+Après modification de `website/composants/catalog.js`, lancer `python scripts/index_components.py --fix`. Vérifier avec `python scripts/test_check_selection.py` et `node scripts/test_component_studio.mjs` (Playwright, variable SMOKE_CHANNEL=chrome si nécessaire). Les issues #220 et #221 suivent le reflet commun et la détection des clés dupliquées. Les scénarios TR-18, CL-7 et CL-8 ont été préparés en simulation. Leur déclenchement réel par un modèle reste à mesurer. Aucun déploiement ni remplacement des installations utilisateur.
+
+## Mise à jour locale des 12 et 13 décembre 2026
+
+La version de travail contient 25 skills, 115 fiches de référence distinctes et 80 démos. Les issues GitHub #190 à #219 suivent les constats et les validations restantes. Le [rapport d’audit](audit/2026-12-12-fondamentaux-interfaces.md) décrit le routage, les 29 signaux de mouvement, la recette du catalogue et les limites des vérifications. `ux-fundamentals-audit` 1.1.0 couvre les passages entre écrans et complète `full-project-audit`. L’inventaire séparé et le mode strict laissent 12 contrôles ouverts sur 32 applicables pour la fiche Plan de salle. Tests ciblés avec `node scripts/smoke_site.mjs --flows --journey --charts` et `node --test scripts/test_motion_times.mjs`. Les notes du 10 décembre ci-dessous décrivent l’état antérieur, notamment pour l’installation locale et la publication.
 
 ## 1. Où on en est
 

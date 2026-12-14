@@ -4,6 +4,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+### Mouvement et connaissances du 14 décembre 2026
+
+- `ux-ui-design` 3.13.0 et `ux-motion-design` 1.5.0 examinent la transition de vue et l’entrée en cascade dès la conception. Le profil distingue les deux décisions, y compris pour un affichage immédiat.
+- La vitrine propose deux expériences sur des estampes avec retour, ralenti et version immobile. Le manuel filtre aussi le sommaire, mémorise une sélection et permet la copie manuelle de la consigne.
+
+### Atelier et choix des composants du 14 décembre 2026
+
+- `ux-component-library` 1.3.0 compare des composants par usage, avec une recherche locale, 30 pistes de composition, huit fins de page et trois démonstrations manipulables. La lentille, le chargement du relevé et le cahier se consultent sans serveur.
+- `ux-motion-design` 1.4.0 nomme les mouvements en français et anglais et décrit comment les composer et les observer au ralenti. Trois scénarios supplémentaires vérifient le routage attendu.
+- Le squelette de factures partage un reflet entre six zones. La vérification du catalogue rejette les clés dupliquées. La CI contrôle aussi l’index isolé et les interactions de l’atelier.
+
 ### Ajouté
 
 - **76ᵉ composant prêt (`gooey-menu` *Liquid Design / Metaballs*), Studio live des 10 Styles & DA dans `website/composants/` & barre de navigation fondue/liquide** : déplacement et approfondissement du répertoire des 10 Directions Artistiques (`ux-art-direction/references/10-repertoire-styles-et-da.md` `1.8.1`) vers l'onglet **« 10 Styles & DA (site live) »** (`#styles-da` / `#da-<id>`) montrant le **vrai site vitrine** restylé en direct via `website/da-themes.css` (`?da=<id>`), accompagné des rubriques *Pourquoi ça fonctionne*, *Ce qui le rend spécial*, *Comment c'est construit* et *Limites* ; nouveau menu goutte `#76` (`gooey-menu`) ; transitions fluides entre écrans (`ux-motion-design` `1.2.0` + `@view-transition`) ; barre de navigation centrée à contraste inversé, libellés au survol et calque liquide *gooey* (`#site-dock-goo`) reliant goutte active et goutte survolée.

@@ -43,6 +43,9 @@ Règles :
 - Composants : natifs | maison aux couleurs de la marque
 - Accent réservé à : <ex. une seule action principale par écran>
 - Thème sombre : prévu après la refonte | non
+- Transition de vue : automatique | à valider | immédiat
+- Entrée en cascade : automatique | à valider | immédiat
+- Portée validée : <vues concernées, repère à conserver, exceptions>
 
 ## Conventions du projet
 - Emplacements des livrables : défauts de la suite | <écarts éventuels>

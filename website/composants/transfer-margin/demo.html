@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Marge de correspondance</title>
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme');
+    document.documentElement.style.colorScheme = ['light', 'dark'].includes(theme) ? theme : 'light dark';
+  </script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="transfer-margin.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="transfer" data-transfer data-snippet aria-label="Simulation de correspondance">
+      <h2 role="status">10 min de marge</h2>
+      <p>Trajet fictif avec 6 min à pied entre les quais.</p>
+      <div class="transfer-track">
+        <strong>Arrivée quai 2</strong><time data-arrival>18:00</time>
+        <span aria-hidden="true"></span>
+      </div>
+      <div class="transfer-track">
+        <strong>À pied au quai 5</strong><time data-walk>18:06</time>
+        <span aria-hidden="true"></span>
+      </div>
+      <div class="transfer-track">
+        <strong>Départ quai 5</strong><time>18:16</time>
+        <span aria-hidden="true"></span>
+      </div>
+      <label>Retard à l’arrivée <b data-delay>0 min</b>
+        <input type="range" min="0" max="20" value="0" aria-label="Retard à l’arrivée en minutes">
+      </label>
+    </section>
+  </main>
+  <script src="transfer-margin.js"></script>
+</body>
+</html>

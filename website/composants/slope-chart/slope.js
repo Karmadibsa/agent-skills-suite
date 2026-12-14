@@ -30,7 +30,7 @@
       el('line', { x1: x2, y1: padT, x2: x2, y2: 280 - padB, class: 'sl-axis' }),
     );
 
-    const rows = DATA.map((d, idx) => {
+    const rows = DATA.map((d) => {
       const diff = d.after - d.before;
       const cls = diff >= 0 ? 'is-up' : 'is-down';
       const sign = diff >= 0 ? '+' : '−';
@@ -42,7 +42,6 @@
         role: 'button',
         'aria-label': `${d.name} : ${d.before}% à ${d.after}% (${sign}${Math.abs(diff)} pts)`,
       });
-      g.style.setProperty('--i', String(idx));
       g.append(
         el('line', { x1, y1, x2, y2, class: 'sl-stroke', pathLength: '1' }),
         el('circle', { cx: x1, cy: y1, r: 5, class: 'sl-dot' }),

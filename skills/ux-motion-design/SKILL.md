@@ -1,9 +1,9 @@
 ---
 name: ux-motion-design
-description: Motion design pour le web, les interfaces et les présentations — choisir le niveau d'intensité (sobre, expressif, spectaculaire), poser un système de mouvement (courbes, durées, chorégraphie), réaliser des effets « start-up » sans dépendance (typographie animée, révélations par masque, tracés SVG, morphing, défilement piloté, transitions de vue, profondeur) et les garder accessibles et fluides. À activer pour une page vitrine, un lancement de produit, un pitch, une présentation « qui impressionne », une identité animée, ou pour auditer des animations qui font gadget ou « généré par IA ». Complète ux-art-direction, ux-component-library et presentation-html. À activer aussi pour toute demande sur une animation, le défilement (ralentir, lisser, scroll piloté) ou une transition, même formulée en une phrase.
+description: Nommer, concevoir, régler ou auditer les animations d’interface et de présentation. Pour « la page se construit », « comment s’appelle cet effet de rebond ? », « ralentis cette transition », « anime le titre », « fluidifie le scroll », chorégraphie de lancement ou mouvement réduit. Intervenir quand le mouvement est le sujet de la demande.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.2.0"
+  version: "1.5.0"
   standard: "agentskills.io"
   order: "2-ux-motion-design"
 ---
@@ -49,13 +49,11 @@ Ce skill complète le maître `ux-ui-design` : quand une page web est livrée, p
 
 # 3. Workflow
 
-1. **Demander le niveau d'intensité** dès le départ si le projet ne le dit pas, ou livrer d'emblée **une même direction déclinée en 3 intensités sur le même contenu** (sobre, expressif, spectaculaire) pour éviter une V1 trop timide (fiche `01` §1) :
-   - **Sobre** : le mouvement explique, il ne se voit presque pas (outil métier, soutenance académique, administration).
-   - **Expressif** : le mouvement porte la marque (site vitrine, pitch, lancement) : titres animés, révélations, transitions soignées.
-   - **Spectaculaire** : le mouvement *est* le message (page d'événement, keynote produit, portfolio) : séquences longues, profondeur, défilement scénarisé.
-   Si l'utilisateur n'a pas encore vu de comparaison, montrer d'emblée les **3 intensités sur le même bloc réel** reste la méthode par défaut ; sans réponse ni exploration, partir sur **expressif** pour une vitrine ou un portfolio, **sobre** pour un outil métier, et l'écrire.
+Pour une demande de vocabulaire, nommer le geste en français et en anglais avec la fiche 01 puis s’arrêter. Pour une correction ciblée, reproduire le défaut, conserver le système existant, régler uniquement le geste demandé et vérifier interruption et mouvement réduit. La suite concerne une création d’ensemble.
+
+1. **Décider par projet**. À chaque nouvelle vue, examiner séparément le passage entre les écrans et le rythme de construction du contenu, même si seul l’un des deux est demandé. Suivre la demande et les préférences validées. En mode automatique, réaliser les gestes utiles. En mode immédiat, préserver le repère sans délai. Sans convention ou en mode à valider, proposer une fois le trajet réel, le retour et le choix entre les deux gestes, un seul ou aucun. Si l’utilisateur a délégué la décision, livrer le choix réversible adapté. Réserver la comparaison des trois intensités de la fiche 01 à une exploration demandée.
 2. **Poser le système de mouvement** avant le premier effet (fiche `01` §3) : 3 courbes, 4 durées, une règle de décalage, une signature (le geste reconnaissable de la marque : un balayage, un masque qui monte, un tracé). Les écrire en variables CSS.
-3. **Écrire la partition** : pour chaque écran ou diapo, ce qui bouge, dans quel ordre et pourquoi (une ligne par élément). C'est la chorégraphie qui fait l'effet « motion design », pas l'effet isolé.
+3. **Écrire la partition**. Pour chaque changement, nommer ce qui sort, ce qui reste et ce qui arrive. Si la personne cherche le nom d’un effet, répondre directement avec les termes français et anglais de la fiche 01. Pour explorer une entrée, montrer des variantes combinables sur le même contenu, rejouables à vitesse réelle et au ralenti ×4.
 4. **Réaliser** avec les recettes de la fiche `02`, sans dépendance par défaut : CSS, Web Animations API, View Transitions, animations pilotées par le défilement.
 5. **Prévoir la version immobile** de chaque effet (fiche `03` §1) en même temps que l'effet, pas après.
 6. **Recetter** avec la grille de la fiche `03` §4 : fluidité, mouvement réduit, clavier, interruption, premier affichage. Chaque ligne avec son statut (Exécuté, Lu dans le code, Simulé, Non fait).
@@ -69,7 +67,7 @@ Ce skill complète le maître `ux-ui-design` : quand une page web est livrée, p
 - **Mouvement réduit respecté** : avec `prefers-reduced-motion: reduce`, l'état final s'affiche directement (fondus courts tolérés), sans parallaxe, zoom ni rotation [N1 WCAG 2.3.3, N3].
 - **Rien en boucle sur le contenu à lire** ; une boucle d'ambiance (fond, couverture) reste lente, discrète, et s'arrête au mouvement réduit ou après 5 secondes si elle attire l'œil [N1 WCAG 2.2.2].
 - **Aucun clignotement** de plus de trois fois par seconde [N1 WCAG 2.3.1].
-- **Construction progressive obligatoire des graphiques** : tout graphique (courbe, barres, cascade, calendrier de chaleur, Sankey, jauge, treemap) se dessine à son apparition de gauche à droite ou depuis zéro en 450–850 ms sans boucle, et s'affiche directement complet sous `prefers-reduced-motion: reduce` [N4, N1 WCAG 2.3.3].
-- **Révélation circulaire ancrée au geste (`origin-anchored circular View Transition` / `radial clip-path reveal`)** : pour une transition globale satisfaisante (thème clair ↔ sombre, bascule de contexte), ancrer l'onde exactement sur le bouton cliqué (`clip-path: circle(0 at cx cy)` → `circle(R at cx cy)` sur `::view-transition-new(root)`), réagir à 0 ms sans `ease-in` mou puis décélérer longuement en **`cubic-bezier(0.22, 1, 0.36, 1)`** (jamais `transition: all`), sans aucun saut de mise en page ni boîte parasite.
-- **Transitions fluides entre écrans (`fluid screen transitions` / `smooth page transitions` / `seamless view transitions`)** : au changement de vue, d'onglet ou de route (`@view-transition { navigation: auto; }` ou *route transition*), enchaîner un **`soft fade + slight slide`** (`180–260 ms`, `cubic-bezier(0.22, 1, 0.36, 1)`, déplacement `6–10 px`) ou un *smooth morph* ciblé — jamais de coupure sèche ni linéaire, et désactivé sous `prefers-reduced-motion: reduce`.
+- **Graphiques**. Sur un suivi opérationnel, une actualisation ou en mouvement réduit, rendre les valeurs finales immédiatement. Pour raconter une évolution, une construction progressive unique (450–850 ms, sans boucle) peut guider le regard. Garder les chiffres lisibles pendant le tracé.
+- **Transition de vue** (*View Transitions*). Garder un point d’appui entre les écrans, par exemple la même couverture de la liste à la fiche. Pour un parcours fréquent, une sélection maintenue et un changement immédiat peuvent suffire. Pour un changement de thème, une révélation circulaire ancrée au geste reste une option de marque. Prévoir un chemin fonctionnel sans API.
+- **Entrée en cascade** (*staggered animation*). Grouper le contenu secondaire dans l’ordre de lecture. Un premier affichage éditorial peut combiner transition et cascade courte. Les erreurs, actions urgentes, filtres et données actualisées restent immédiats. Vérifier la durée totale, délais compris. Aucun décalage en mouvement réduit.
 - **Rien d'emprunté** : pas de fichiers d'animation, de polices ni de visuels d'une autre marque ; on s'inspire d'un mouvement, on ne le copie pas.

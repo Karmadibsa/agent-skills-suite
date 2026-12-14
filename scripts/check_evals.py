@@ -55,6 +55,7 @@ CONTEXT_KEYS = {"skills": (str, list), "profil": str, "fichiers": dict, "git": b
 
 # Contrôles déterministes, vocabulaire fermé.
 ATTENDU_KEYS = {
+    "premier_skill": str,
     "skills_charges": list,  # skills chargés (outil Skill ou lecture de leur SKILL.md)
     "fichiers_crees": list,  # motifs glob relatifs au projet, chacun doit exister après la session
     "fichiers_inchanges": list,  # chemins préparés qui doivent rester identiques ; "*" = tous
@@ -230,6 +231,9 @@ def validate_case(case, skills: set[str], rows: dict[str, dict]) -> list[str]:
     interdit = case.get("interdit", {})
     _check_block(attendu, ATTENDU_KEYS, f"{where}.attendu", errors)
     _check_block(interdit, INTERDIT_KEYS, f"{where}.interdit", errors)
+    first = attendu.get("premier_skill")
+    if isinstance(first, str) and first not in skills:
+        errors.append(f"{where}.attendu.premier_skill : skill « {first} » absent de skills/")
     for block, name in ((attendu, "attendu"), (interdit, "interdit")):
         for s in block.get("skills_charges", []) if isinstance(block.get("skills_charges", []), list) else []:
             if s not in skills:

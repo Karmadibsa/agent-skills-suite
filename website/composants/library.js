@@ -4,7 +4,7 @@
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
   const STYLES = window.DESIGN_STYLES || [];
-  const TOTAL = CATALOG.length || 76;
+  const TOTAL = CATALOG.length;
   const DEFAULT_TITLE = `${TOTAL} composants vivants — Agent Skills Suite`;
   const LOT_KEY = 'ass-component-lot';
 
@@ -219,7 +219,7 @@
   const RULES = [
     "Suis la pile du projet (HTML, CSS et JS sans dépendance si rien n'est imposé) et reprends ses couleurs, polices et espacements.",
     "N'utilise aucun élément d'une autre marque ou d'un autre site : ni icônes, ni polices, ni images, ni code copié ailleurs que dans la démo de référence.",
-    "Anime seulement transform et opacity, garde les animations interruptibles ; sur les graphiques, anime le tracé d'entrée (450–850 ms) uniquement sous prefers-reduced-motion: no-preference.",
+    "Anime seulement transform et opacity, garde les animations interruptibles ; réserve le tracé progressif aux graphiques narratifs sous prefers-reduced-motion: no-preference.",
     "Préserve exactement les proportions, la hiérarchie et les jetons : n'ajoute ni néons, ni dégradés génériques, ni effets verre gratuits, ni cartes imbriquées non demandées.",
     "Vérifie le résultat à la souris, au doigt, au clavier et avec prefers-reduced-motion, puis dis précisément ce que tu as testé et ce qui reste à tester.",
   ];
@@ -310,16 +310,18 @@
     if (!res.ok) throw new Error(res.status);
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
     const snippet = doc.querySelector('[data-snippet]');
-    if (snippet) {
-      snippet.removeAttribute('data-snippet');
-      files.push({ name: 'HTML', text: snippet.outerHTML.replace(/\n {2}/g, '\n').trim() });
-    }
+    if (!snippet) throw new Error('Extrait HTML absent');
+    snippet.removeAttribute('data-snippet');
+    files.push({ name: 'HTML', text: snippet.outerHTML.replace(/\n {2}/g, '\n').trim() });
     for (const [label, path] of [['CSS', c.code?.css], ['JS', c.code?.js]]) {
       if (!path) continue;
       const r = await fetch(`${c.slug}/${path}`);
-      if (r.ok) files.push({ name: label, text: (await r.text()).trim() });
+      if (!r.ok) throw new Error(r.status);
+      files.push({ name: label, text: (await r.text()).trim() });
     }
-    return files;
+    const tokens = await fetch('tokens.css');
+    if (!tokens.ok) throw new Error(tokens.status);
+    return { files, tokens: await tokens.text() };
   }
 
   function codePanel(c, id) {
@@ -328,27 +330,50 @@
     panel.load = async () => {
       if (loaded) return;
       loaded = true;
-      panel.replaceChildren(el('p', { class: 'code-note', text: 'Chargement du code…' }));
-      let files;
-      try { files = await loadCode(c); }
-      catch { panel.replaceChildren(el('p', { class: 'code-note', text: "Ouvrez depuis un serveur local pour charger le code source." })); loaded = false; return; }
+      panel.replaceChildren(el('p', { class: 'code-note', role: 'status', text: 'Chargement du code…' }));
+      let files, tokens;
+      try { ({ files, tokens } = await loadCode(c)); }
+      catch {
+        loaded = false;
+        const text = location.protocol === 'file:'
+          ? 'Ouvrez la bibliothèque depuis un serveur local pour charger le code source.'
+          : 'Le code complet est indisponible. Vérifiez la connexion puis réessayez.';
+        const retry = el('button', {
+          type: 'button', class: 'btn btn-ghost', text: 'Réessayer',
+          onclick: () => {
+            document.querySelector(`[aria-controls="${id}"]`)?.focus();
+            panel.load();
+          },
+        });
+        panel.replaceChildren(el('p', { class: 'code-note', role: 'alert', text }), retry);
+        return;
+      }
       const pre = el('pre', { role: 'tabpanel', tabindex: '0' });
       const code = el('code');
       pre.append(code);
       let current = 0;
       const tabs = files.map((f, i) => el('button', {
-        type: 'button', role: 'tab', 'aria-selected': i === 0, text: f.name,
+        type: 'button', role: 'tab', id: `${id}-tab-${i}`, 'aria-controls': id + '-source', 'aria-selected': i === 0, text: f.name,
+        onkeydown: (event) => {
+          const index = { ArrowLeft: (i + files.length - 1) % files.length, ArrowRight: (i + 1) % files.length, Home: 0, End: files.length - 1 }[event.key];
+          if (index === undefined) return;
+          event.preventDefault();
+          select(index);
+          tabs[index].focus();
+        },
         onclick: () => select(i),
       }));
       function select(i) {
         current = i;
         tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+        pre.id = id + '-source';
+        pre.setAttribute('aria-labelledby', tabs[i].id);
         code.textContent = files[i].text;
       }
       const copyBtn = el('button', { type: 'button', class: 'btn btn-ghost', text: 'Copier ce fichier', onclick: (e) => copy(files[current].text, e.currentTarget) });
       const single = () => {
         const get = (n) => files.find((f) => f.name === n)?.text || '';
-        return ['<!doctype html>', '<html lang="fr">', '<head>', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', `<title>${c.name}</title>`, '<style>', ':root { color-scheme: light dark; }', get('CSS'), '</style>', '</head>', '<body>', get('HTML'), get('JS') ? `<script>\n${get('JS')}\n<\/script>` : '', '</body>', '</html>'].filter(Boolean).join('\n');
+        return ['<!doctype html>', '<html lang="fr">', '<head>', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', `<title>${c.name}</title>`, '<style>', tokens, ':root { color-scheme: light dark; } * { box-sizing: border-box; } body { background: var(--ui-bg); color: var(--ui-text); font: 1rem/1.55 var(--ui-font-ui); }', get('CSS'), '</style>', '</head>', '<body>', get('HTML'), get('JS') ? `<script>\n${get('JS')}\n<\/script>` : '', '</body>', '</html>'].filter(Boolean).join('\n');
       };
       const singleBtn = el('button', { type: 'button', class: 'btn btn-ghost', text: 'Tout en un fichier', onclick: (e) => copy(single(), e.currentTarget, 'HTML complet copié') });
       panel.replaceChildren(
@@ -366,7 +391,15 @@
     const theme = da ? da.mode : currentTheme();
     const s = el('div', { class: 'stage', 'data-device': 'desktop' });
     const frame = el('iframe', { title: `Démo : ${c.name}`, 'data-slug': c.slug, src: `${c.slug}/demo.html?theme=${theme}` });
+    const notice = el('p', { class: 'stage-notice', role: 'status', text: 'Chargement de la démo…' });
     frame.addEventListener('load', () => {
+      const loaded = frame.contentDocument?.querySelector('[data-snippet]');
+      // Sur file://, le navigateur peut interdire la lecture du document enfant.
+      const failed = !loaded && location.protocol !== 'file:';
+      frame.hidden = failed;
+      notice.hidden = !failed;
+      notice.textContent = failed ? 'Démo indisponible. Utilisez « Rejouer » pour réessayer.' : '';
+      if (failed) return;
       applyDaToFrame(frame);
       applyCustomizations(frame, c);
     });
@@ -381,14 +414,18 @@
 
     const replayBtn = el('button', {
       type: 'button', class: 'btn btn-ghost', text: '↻ Rejouer',
-      onclick: () => syncIframeTheme(frame, true),
+      onclick: () => {
+        notice.hidden = false;
+        notice.textContent = 'Chargement de la démo…';
+        syncIframeTheme(frame, true);
+      },
     });
 
     s.append(
       el('div', { class: 'stage-bar' },
         el('div', { class: 'stage-controls' }, seg, replayBtn),
         el('a', { class: 'stage-link', href: `${c.slug}/demo.html?theme=${theme}`, target: '_blank', rel: 'noopener', text: 'Plein écran ↗' })),
-      el('div', { class: 'stage-view' }, frame));
+      notice, el('div', { class: 'stage-view' }, frame));
     return { stageEl: s, frame };
   }
 
@@ -550,7 +587,7 @@
 
   /* ---------- Familles & Spécimens directs (100 % du composant visible dans son cadre) ---------- */
   const INTENTS = [
-    ['Comprendre une donnée', 'Graphiques et chiffres animés à l’apparition : écarts, cibles, projections.'],
+    ['Comprendre une donnée', 'Comparer des valeurs, situer une cible et explorer le détail d’un écart.'],
     ['Se repérer et naviguer', 'Savoir où l’on est, naviguer au clavier, retrouver une action sans surcharge.'],
     ['Saisir et agir', 'Choisir, filtrer, trier, valider d’un geste accessible à la souris, au doigt et au clavier.'],
     ["Informer d'un état", 'Hors ligne, enregistré, annulable, fraîcheur réelle sans couleur seule.'],
@@ -690,7 +727,7 @@
   const countEl = el('p', { class: 'lib-count', 'aria-live': 'polite' });
 
   /* ---------- Sélecteur DA global en tête de /composants/ + Dossier approfondi ---------- */
-  const daGlobalRow = el('div', { class: 'da-global-row', role: 'group', 'aria-label': 'Appliquer une direction artistique aux 76 composants' });
+  const daGlobalRow = el('div', { class: 'da-global-row', role: 'group', 'aria-label': `Appliquer une direction artistique aux ${TOTAL} composants` });
   const daActiveHint = el('span', { class: 'da-active-hint', text: 'Thème du site' });
   const daDossier = el('article', { class: 'da-dossier', hidden: '' });
   const daGlobalButtons = new Map();
@@ -731,7 +768,7 @@
 
   const daGlobalBar = el('section', { class: 'da-global-bar', 'aria-label': 'Directions artistiques applicables en direct' },
     el('div', { class: 'da-global-head' },
-      el('p', { class: 'da-global-kicker', text: 'Direction artistique des 76 composants' }),
+      el('p', { class: 'da-global-kicker', text: `Direction artistique des ${TOTAL} composants` }),
       daActiveHint),
     daGlobalRow,
     daDossier,
@@ -777,7 +814,7 @@
       let n = 0;
       sorted.forEach((k) => {
         const c = CATALOG.find((x) => x.slug === k.dataset.slug);
-        const hay = norm([c.name, c.family, c.what, c.question || '', c.slug, ...c.terms].join(' '));
+        const hay = norm([c.name, c.family, c.what, c.use, c.twist, c.question || '', c.slug, ...c.terms].join(' '));
         const ok = words.every((w) => hay.includes(w));
         k.hidden = !ok; if (ok) n++;
       });
@@ -801,6 +838,29 @@
   let lastTriggerStage = null;
   let pendingTriggerStage = null;
   let busy = false;
+  let activeTransition = null;
+  let pendingAction = null;
+
+  // Finir la mise à jour du DOM avant de rejouer la dernière intention.
+  function handleSkippedTransition(transition) {
+    // Une interruption avant la première image rejette ready, même si finished réussit.
+    transition.ready.catch((error) => {
+      if (error.name !== 'AbortError') console.error(error);
+    });
+  }
+
+  function interruptWith(action) {
+    pendingAction = action;
+    activeTransition?.skipTransition();
+  }
+
+  function finishTransition() {
+    activeTransition = null;
+    busy = false;
+    const next = pendingAction;
+    pendingAction = null;
+    if (next) next();
+  }
 
   function renderDetailContent(c) {
     const ready = c.status === 'ready';
@@ -923,8 +983,10 @@
         ? pendingTriggerStage
         : findSpecimenStage(c.slug);
       pendingTriggerStage = null;
-      lastTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      lastTriggerStage = sourceStage;
+      if (!dialog.open) {
+        lastTriggerEl = document.activeElement === document.body ? $('q') : document.activeElement;
+        lastTriggerStage = sourceStage;
+      }
 
       const canVT = Boolean(document.startViewTransition) && !reducedMotion() && document.visibilityState === 'visible' && sourceStage && !dialog.open;
       if (canVT) {
@@ -935,9 +997,12 @@
             sourceStage.style.viewTransitionName = '';
             renderDetailContent(c);
             if (!dialog.open) dialog.showModal();
+            $('d-title')?.focus({ preventScroll: true });
             modalTarget = dialog.querySelector('.stage') || dialog.querySelector('.dialog-body');
             if (modalTarget) modalTarget.style.viewTransitionName = 'comp-morph-stage';
           });
+          handleSkippedTransition(vt);
+          activeTransition = vt;
           await vt.finished.catch(() => {});
         } finally {
           sourceStage.style.viewTransitionName = '';
@@ -947,13 +1012,13 @@
         const fromRect = !reducedMotion() && sourceStage && !dialog.open ? sourceStage.getBoundingClientRect() : null;
         renderDetailContent(c);
         if (!dialog.open) dialog.showModal();
+        $('d-title')?.focus({ preventScroll: true });
         if (fromRect) flipAnimateDialog(fromRect, true);
       }
 
       dialog.scrollTop = 0;
-      $('d-title')?.focus({ preventScroll: true });
     } finally {
-      busy = false;
+      finishTransition();
     }
   }
 
@@ -963,7 +1028,11 @@
   }
 
   async function closeDialog(after) {
-    if (!dialog.open || busy) { if (after) after(); return; }
+    if (busy) {
+      if (activeSlug) interruptWith(() => closeDialog(after));
+      return;
+    }
+    if (!dialog.open) { if (after) after(); return; }
     busy = true;
     const slug = activeSlug;
     activeSlug = null;
@@ -983,6 +1052,8 @@
             dialog.close();
             returnStage.style.viewTransitionName = 'comp-morph-stage';
           });
+          handleSkippedTransition(vt);
+          activeTransition = vt;
           await vt.finished.catch(() => {});
         } finally {
           modalTarget.style.viewTransitionName = '';
@@ -992,24 +1063,24 @@
         dialog.close();
       }
       if (after) after();
-      else if (lastTriggerEl && lastTriggerEl.isConnected) lastTriggerEl.focus({ preventScroll: true });
+      // Ne pas reprendre le focus si une autre action a déjà suivi la fermeture native.
+      else if (document.activeElement === document.body && lastTriggerEl?.isConnected) {
+        lastTriggerEl.focus({ preventScroll: true });
+      }
     } finally {
       lastTriggerEl = null;
       lastTriggerStage = null;
-      busy = false;
+      finishTransition();
     }
   }
 
   dialog.addEventListener('cancel', (e) => {
-    if (busy) { e.preventDefault(); return; }
-    if (document.startViewTransition && !reducedMotion() && lastTriggerStage?.isConnected) {
-      e.preventDefault();
-      closeDialog();
-    }
+    e.preventDefault();
+    closeDialog();
   });
 
   dialog.addEventListener('close', () => {
-    if (activeSlug) {
+    if (!dialog.open && activeSlug) {
       activeSlug = null;
       document.title = DEFAULT_TITLE;
       clearHashIfComponent();
@@ -1048,8 +1119,8 @@
                 text: `Appliquer aux ${TOTAL} composants →`,
                 onclick: () => {
                   setCatalogDa(st.id);
-                  setMode('components');
-                  history.replaceState(null, '', location.pathname + location.search);
+                  changePanel(tabComp);
+                  tabComp.scrollIntoView({ block: 'center' });
                 },
               })
             : el('button', {
@@ -1057,8 +1128,8 @@
                 class: 'btn btn-primary',
                 text: `Voir le vrai site en ${st.nom} →`,
                 onclick: () => {
-                  setMode('styles', st.id);
-                  history.replaceState(null, '', `#da-${st.id}`);
+                  changePanel(tabStyles, st.id);
+                  tabStyles.scrollIntoView({ block: 'center' });
                 },
               }),
           el('button', {
@@ -1215,8 +1286,11 @@
     const isStyles = mode === 'styles' && STYLES.length > 0;
     indexView.hidden = isStyles;
     stylesView.hidden = !isStyles;
-    if (tabComp) tabComp.setAttribute('aria-selected', String(!isStyles));
-    if (tabStyles) tabStyles.setAttribute('aria-selected', String(isStyles));
+    for (const tab of [tabComp, tabStyles]) {
+      const selected = tab === (isStyles ? tabStyles : tabComp);
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    }
     if (isStyles) {
       selectStyle(daId || activeDaId, !daLoaded || Boolean(daId));
       document.title = '6 Styles & Directions Artistiques — Agent Skills Suite';
@@ -1225,17 +1299,53 @@
     }
   }
 
-  tabComp?.addEventListener('click', () => {
-    setMode('components');
-    history.replaceState(null, '', location.pathname + location.search);
-  });
-  tabStyles?.addEventListener('click', () => {
-    setMode('styles');
-    history.replaceState(null, '', `#da-${activeDaId}`);
-  });
+  // L’en-tête et les onglets restent fixes pendant le changement de panneau.
+  let panelTransition = null;
+  let modeRevision = 0;
+  function changePanel(tab, daId) {
+    const revision = ++modeRevision;
+    const styles = tab === tabStyles;
+    panelTransition?.skipTransition();
+    tab.focus({ preventScroll: true });
+    const commit = () => {
+      if (revision !== modeRevision) return;
+      setMode(styles ? 'styles' : 'components', daId);
+      history.replaceState(null, '', styles ? `#da-${activeDaId}` : location.pathname + location.search);
+    };
+    if (tab.getAttribute('aria-selected') === 'true' || reducedMotion() || !document.startViewTransition) {
+      commit();
+      return;
+    }
+    const root = document.documentElement;
+    root.dataset.panelDirection = styles ? 'next' : 'previous';
+    const transition = document.startViewTransition(commit);
+    handleSkippedTransition(transition);
+    panelTransition = transition;
+    transition.finished.finally(() => {
+      if (panelTransition !== transition) return;
+      panelTransition = null;
+      delete root.dataset.panelDirection;
+    });
+  }
+
+  for (const tab of [tabComp, tabStyles]) {
+    tab.addEventListener('click', () => changePanel(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const other = tab === tabComp ? tabStyles : tabComp;
+      changePanel(event.key === 'Home' ? tabComp : event.key === 'End' ? tabStyles : other);
+    });
+  }
 
   view.replaceChildren(indexView, stylesView);
   function route() {
+    modeRevision++;
+    panelTransition?.skipTransition();
+    if (busy) {
+      interruptWith(route);
+      return;
+    }
     const id = decodeURIComponent(location.hash.slice(1));
     if (id === 'styles-da' || id === 'repertoire-da') {
       if (dialog.open) dialog.close();
@@ -1252,6 +1362,10 @@
       return;
     }
     const c = CATALOG.find((x) => x.slug === id);
+    if (!c && !id && dialog.open) {
+      closeDialog();
+      return;
+    }
     if (c) {
       setMode('components');
       openDialog(c);

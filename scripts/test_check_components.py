@@ -7,6 +7,7 @@ import io
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import check_components as cc
@@ -16,11 +17,20 @@ ENTRY = {
     "terms": ["demo x"], "what": "a", "use": "b", "avoid": "c", "phone": "d", "reduced": "e", "keyboard": "f",
     "code": {"css": "x.css", "js": "x.js", "note": "Collez le HTML."},
 }
-DEMO = '<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="x.css"><div data-snippet></div><script src="x.js"></script>'
-CSS = ":root { --x: light-dark(#fff, #000); } @media (prefers-reduced-motion: reduce) { * { animation: none; } }"
+DEMO = '<meta name="viewport" content="width=device-width"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="x.css"><div data-snippet></div><script src="x.js"></script>'
+CSS = ":root { --x: var(--ui-bg, light-dark(#fff, #000)); } @media (prefers-reduced-motion: reduce) { * { animation: none; } }"
 
 
 class CheckComponentsTest(unittest.TestCase):
+    def test_duplicate_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "catalog.js"
+            catalog.write_text(cc.PREFIX + '[{"slug":"demo","question":"A","question":"B"}]', encoding="utf-8")
+            errors = []
+            with patch.object(cc, "CATALOG", catalog):
+                cc.load_catalog(errors)
+            self.assertEqual(errors, ["catalog.js : champ en double « question » dans demo"])
+
     def run_on(self, entries, files=None):
         with tempfile.TemporaryDirectory() as tmp:
             lib = Path(tmp)
@@ -43,6 +53,12 @@ class CheckComponentsTest(unittest.TestCase):
     def test_valid_ready_entry(self):
         code, out = self.run_on([ENTRY], self.files())
         self.assertEqual(code, 0, out)
+
+    def test_missing_shared_tokens(self):
+        html = DEMO.replace('<link rel="stylesheet" href="../tokens.css">', '')
+        code, out = self.run_on([ENTRY], self.files(**{"demo-x/demo.html": html}))
+        self.assertEqual(code, 1)
+        self.assertIn("ne charge pas ../tokens.css", out)
 
     def test_idea_needs_no_folder(self):
         code, out = self.run_on([{**ENTRY, "status": "idea", "code": None}])

@@ -1,9 +1,9 @@
 ---
 name: ux-dataviz-admin
-description: Règles pour les graphiques, dashboards et interfaces d'administration — choix du graphique selon l'intention analytique (tendance, comparaison, répartition, distribution), différence entre dashboard opérationnel et analytique, tableaux denses, maîtrise du défilement, performance perçue et Core Web Vitals côté interface. À activer pour concevoir ou auditer un graphique, un tableau de bord, un back-office ou un écran lent. Complète ux-ui-design. À activer aussi pour une demande courte comme « fais-moi un dashboard », « ajoute un graphique » ou « quel graphique pour ces données », avant de poser des questions.
+description: Créer ou revoir un dashboard, graphique, tableau de données dense ou back-office. Pour « dashboard des ventes », « comment comparer ces séries ? », choix d’échelle, indicateurs, filtrage et performance perçue des vues de données. Le stockage de ces données relève de l’API.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.4.1"
+  version: "1.5.1"
   standard: "agentskills.io"
   order: "2-ux-dataviz-admin"
 ---
@@ -35,13 +35,13 @@ metadata:
 
 Tu rends des données lisibles et actionnables. Un graphique répond à une question précise ; un dashboard mène à une action. Tout indicateur décoratif ou sans décision associée est retiré.
 
-Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi son registre et sa fiche anti-slop, puis vérifier chaque écran produit avec ses `scripts/code_check.mjs`, `scripts/slop_check.mjs` et captures page entière (`1440`/`375 px`) ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
+Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et vérifier le cas demandé. Pour un écran complet, partager le brief et la recette de `ux-ui-design` si disponible (accessibilité, `scripts/code_check.mjs`, `scripts/slop_check.mjs`, captures 1440 et 375 px). Ne lancer cette recette qu’une fois pour le livrable.
 
 # 2. Table de routage (references/)
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
-| references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Toujours, avant toute décision |
+| references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Arbitrage entre règles, audit formel ou demande de preuve |
 | references/09-admin-dataviz-performance-scroll.md | Grammaire des graphiques (Cleveland & McGill), back-office et dashboards, limitation du scroll, Core Web Vitals, chargement progressif | Graphique, dashboard, tableau de données, back-office, performance perçue |
 | references/10-graphiques-decisionnels.md | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de sensibilité avec point de bascule calculé, série datée avec rupture d'axe | Graphique qui aide à décider (coût, options, incertitude, seuil), dans un tableau de bord ou une présentation |
 | references/11-mesures-kpi-et-qualite-donnees.md | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..03]), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
@@ -63,4 +63,4 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 - Pas de chiffre inventé dans une maquette présentée comme réelle.
 - Chaque graphique a un équivalent textuel ou tabulaire accessible.
 - Squelette de chargement aux dimensions finales pour éviter tout décalage de mise en page.
-- **Animation d'entrée progressive obligatoire sur tout graphique** : chaque visualisation de données se construit à son apparition dans la fenêtre (courbe tracée de gauche à droite, barres poussant depuis zéro avec léger décalage, carte de chaleur balayée colonne par colonne, Sankey déployé de gauche à droite par étape), en durée finie (450–850 ms), sans boucle, et instantanément à l'état final sous `prefers-reduced-motion: reduce` [N4, N1 WCAG 2.3.3].
+- **Graphiques**. Sur un suivi opérationnel, une actualisation ou en mouvement réduit, rendre les valeurs finales immédiatement. Pour raconter une évolution, une construction progressive unique (450–850 ms, sans boucle) peut guider le regard. Garder les chiffres lisibles pendant le tracé.

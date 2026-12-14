@@ -80,13 +80,42 @@
     const mobList = root.querySelector('[data-mobile-list]');
     const readout = root.querySelector('[data-readout]');
 
-    let stack = [TREE];
+    const stack = [TREE];
+    const currentView = () => canvasEl.getClientRects().length ? canvasEl : mobList;
+    let movement;
+
+    // Reprendre la même branche même quand la carte devient une liste entre deux gestes.
+    const navigate = (depth, item, trigger) => {
+      if (!item && depth >= stack.length - 1) return;
+      movement?.cancel();
+      const oldRect = (trigger || currentView()).getBoundingClientRect();
+      const previous = stack[depth + 1];
+      stack.length = depth + 1;
+      if (item) stack.push(item);
+      render();
+      const view = currentView();
+      const branch = [...view.querySelectorAll('button')].find((b) => b.branch === previous);
+      const location = crumbEl.querySelector('[aria-current]');
+      (item ? location : branch || location).focus();
+      if (!view.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      // Le contour du poste s’ouvre sur le détail puis se replie sur ce même poste.
+      const target = item ? view : branch;
+      if (!target) return;
+      const end = target.getBoundingClientRect();
+      if (!end.width || !end.height) return;
+      const transform = `translate(${oldRect.left - end.left}px, ${oldRect.top - end.top}px) scale(${oldRect.width / end.width}, ${oldRect.height / end.height})`;
+      movement = target.animate([
+        { transform, opacity: 0.6, transformOrigin: 'top left' },
+        { transform: 'none', opacity: 1, transformOrigin: 'top left' },
+      ], { duration: 230, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    };
 
     const render = () => {
       const current = stack[stack.length - 1];
       const total = sumNode(current) || 1;
       const children = (current.children || [])
-        .map((c) => ({ ...c, total: sumNode(c) }))
+        .map((c) => ({ ...c, branch: c, total: sumNode(c) }))
         .sort((a, b) => b.total - a.total);
 
       crumbEl.innerHTML = '';
@@ -96,10 +125,7 @@
         b.className = 'tm-crumb-btn';
         b.textContent = node.name;
         if (idx === stack.length - 1) b.setAttribute('aria-current', 'location');
-        b.addEventListener('click', () => {
-          stack = stack.slice(0, idx + 1);
-          render();
-        });
+        b.addEventListener('click', () => navigate(idx));
         crumbEl.append(b);
       });
       upBtn.hidden = stack.length <= 1;
@@ -113,6 +139,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tm-box';
+        btn.branch = item.branch;
         btn.dataset.tone = String(item.tone ?? 0);
         btn.style.left = `${x.toFixed(2)}%`;
         btn.style.top = `${y.toFixed(2)}%`;
@@ -124,8 +151,7 @@
 
         btn.addEventListener('click', () => {
           if (item.children && item.children.length) {
-            stack.push(item);
-            render();
+            navigate(stack.length - 1, item.branch, btn);
           } else {
             readout.innerHTML = `<strong>${item.name}</strong> : ${nf.format(item.total)} € (${pct} % de « ${current.name} »).`;
           }
@@ -144,12 +170,12 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tm-mob-row';
+        btn.branch = item.branch;
         btn.innerHTML = `<span class="tm-mob-top"><strong>${item.name}</strong><span>${nf.format(item.total)} € (${pct} %)</span></span>
           <span class="tm-mob-track" aria-hidden="true"><span class="tm-mob-fill" style="transform:scaleX(${(item.total / maxVal).toFixed(3)})"></span></span>`;
         btn.addEventListener('click', () => {
           if (item.children && item.children.length) {
-            stack.push(item);
-            render();
+            navigate(stack.length - 1, item.branch, btn);
           } else {
             readout.innerHTML = `<strong>${item.name}</strong> : ${nf.format(item.total)} € (${pct} %).`;
           }
@@ -162,13 +188,12 @@
     };
 
     upBtn.addEventListener('click', () => {
-      if (stack.length > 1) { stack.pop(); render(); }
+      if (stack.length > 1) navigate(stack.length - 2);
     });
     root.addEventListener('keydown', (e) => {
       if (e.key === 'Backspace' && stack.length > 1) {
         e.preventDefault();
-        stack.pop();
-        render();
+        navigate(stack.length - 2);
       }
     });
 

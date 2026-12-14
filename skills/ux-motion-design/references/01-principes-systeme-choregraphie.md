@@ -1,6 +1,6 @@
 # 01 — Principes, système de mouvement et chorégraphie
 
-Statut : référentiel Motion design · Skill : ux-motion-design. Sources au §7.
+Statut : référentiel Motion design · Skill : ux-motion-design. Sources au §8.
 
 ## 1. Trois niveaux d'intensité
 
@@ -10,7 +10,7 @@ Statut : référentiel Motion design · Skill : ux-motion-design. Sources au §7
 | **Expressif** (en présentation : « éditorial motion ») | Porte la marque et rythme la lecture | Site vitrine, pitch, lancement, page produit | En plus : titres animés mot à mot, révélations par masque, tracés SVG, transitions de chapitre en balayage, profondeur à l'entrée, compteurs |
 | **Spectaculaire** | Est le message lui-même | Keynote produit, page d'événement, portfolio, ouverture de film | En plus : séquences longues pilotées par le défilement, scènes en couches, typographie plein écran, mouvement d'ambiance sur les écrans de respiration |
 
-Le niveau se choisit au début, s'écrit dans le brief (ou le profil projet) et peut être présenté en **une direction déclinée en 3 intensités sur le même contenu** (méthode par défaut dès que la sensibilité visuelle de l'utilisateur n'est pas encore calibrée, pour éviter une V1 trop sage). Il suit le public **et** la préférence du demandeur : un jury académique demande des preuves solides, pas forcément une mise en scène sobre. Il peut varier selon les zones : une page vitrine spectaculaire en haut, sobre dans le formulaire. [N5]
+Choisir le niveau selon le public et la préférence déjà exprimée. Pour une exploration demandée, comparer les trois intensités sur le même contenu. Pour une réalisation courante, proposer le geste utile et son alternative immobile si la décision est ouverte. Une même vitrine peut réserver une entrée expressive à l’affiche et garder le formulaire immédiat. [N5]
 
 ## 2. Principes d'animation, adaptés à l'écran
 
@@ -55,6 +55,20 @@ Repères publiés : Material Design 3 propose par exemple une courbe « emphasiz
 Plus l'objet est grand ou plus il parcourt de distance, plus la durée s'allonge ; un mouvement d'interface reste le plus souvent entre 100 et 500 ms [Laubheimer 2020, N3]. Les présentations et les ouvertures de page s'autorisent plus long, parce que le public n'attend pas pour agir.
 
 ### Décalage (stagger)
+
+Quand la personne dit « l’écran se construit », identifier d’abord ce qui change. Plusieurs effets peuvent coexister.
+
+| Ce qu’on perçoit | Terme français | Terme anglais |
+| --- | --- | --- |
+| Le titre, la synthèse puis les actions arrivent dans l’ordre de lecture | Entrée en cascade, apparition décalée | Staggered animation, stagger, cascade reveal |
+| Un objet dépasse légèrement sa taille finale avant de se poser | Dépassement, effet ressort | Overshoot, spring easing |
+| Une forme ou une valeur se remplit en suivant le récit | Construction progressive | Progressive build, draw-on, count-up |
+| La vue sortante cède la place à la suivante sans coupure | Transition de vue | View Transitions, route transition |
+| Une miniature devient le détail du même objet | Transformation d’un élément partagé | Shared element transition, morphing |
+
+Pour explorer le geste, proposer une maquette rejouable avant intégration sur les blocs réels de chaque écran. Conserver les données de départ et offrir des commandes indépendantes pour la cascade, le ressort et le remplissage. Comparer à vitesse réelle puis au ralenti ×4. Rejouer aussi la sortie et interrompre au milieu. Une demande de vocabulaire seule ne nécessite aucune maquette.
+
+Exemple [N5] pour un écran mobile. Garder la navigation fixe, décaler trois groupes de 50 ms, les faire entrer sur 240 ms et réserver le dépassement de 2 % au repère sélectionné. Durée totale de 340 ms, à viser sous 600 ms dans ce contexte. Au retour, le détail se replie vers le repère. Pour une consultation répétée, afficher les valeurs immédiatement. Ne pas rejouer le montage au rafraîchissement. Les commandes répondent dès le départ. Préférer transform et opacity, supprimer les déplacements et délais en mouvement réduit.
 
 - 30–60 ms entre des mots, 60–120 ms entre des blocs, jamais plus de 6 à 8 éléments décalés d'affilée : au-delà, le dernier arrive trop tard.
 - Le décalage n'aide pas à suivre des objets qui bougent ensemble [Chevalier et al. 2014, N2] : il sert le rythme de lecture, pas la compréhension. Le garder court.

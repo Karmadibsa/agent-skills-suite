@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Épreuve deux encres</title>
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme');
+    document.documentElement.style.colorScheme = ['light', 'dark'].includes(theme) ? theme : 'light dark';
+  </script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="ink-proof.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="proof" data-proof data-snippet aria-label="Épreuve de sérigraphie">
+      <svg class="proof-print" viewBox="0 0 310 380" role="img" aria-label="Composition abstraite de disques et de lignes en surimpression">
+        <g fill="currentColor" data-pass="blue">
+          <circle cx="128" cy="121" r="105"/>
+          <path d="M23 122h62v240H23zm88 0h18v240h-18zm43 0h5v240h-5z"/>
+        </g>
+        <g fill="currentColor" data-pass="red">
+          <circle cx="180" cy="256" r="105"/>
+          <path d="M255 18h30v238h-30zm-48 0h18v238h-18zm-31 0h6v238h-6z"/>
+        </g>
+      </svg>
+      <div>
+        <h2>Deux encres, <br>trois tons.</h2>
+        <p>Retirez une passe pour voir ce que chaque encre imprime.</p>
+        <button type="button" aria-pressed="true" data-ink="blue">Bleu outremer</button>
+        <button type="button" aria-pressed="true" data-ink="red">Rouge vermillon</button>
+        <p role="status">Le violet apparaît au croisement des deux encres.</p>
+      </div>
+    </section>
+  </main>
+  <script src="ink-proof.js"></script>
+</body>
+</html>

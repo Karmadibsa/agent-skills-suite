@@ -38,13 +38,10 @@
     data.labels.forEach((l, i) => { const r = body.insertRow(); const th = document.createElement('th'); th.scope = 'row'; th.textContent = l; r.append(th); data.series.forEach((s) => { r.insertCell().textContent = fmt(s.values[i]); }); });
     det.append(table); fig.append(det);
 
-    let svg, geo, idx = -1, drawn = false;
+    let svg, geo, idx = -1;
     const draw = () => {
       const W = plot.clientWidth, H = plot.clientHeight;
       if (!W) return;
-      const animate = !drawn;
-      drawn = true;
-      plot.classList.toggle('is-anim', animate);
       const M = { t: 10, r: W < 480 ? 56 : 76, b: 26, l: 44 };
       const all = data.series.flatMap((s) => s.values);
       let lo = data.zero ? 0 : Math.min(...all), hi = Math.max(...all);
@@ -70,7 +67,6 @@
         const s = data.series[k];
         const p = mk('path', { class: 'line-path', pathLength: '1', d: s.values.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ') }, svg);
         p.style.stroke = colors[k];
-        p.style.setProperty('--i', String(k));
       });
       // Libellés au bout des lignes, écartés s'ils se chevauchent
       const ends = data.series.map((s, k) => ({ k, y: y(s.values[n - 1]) })).sort((a, b) => a.y - b.y);

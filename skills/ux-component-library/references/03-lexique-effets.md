@@ -2,6 +2,16 @@
 
 Pour répondre à « comment ça s'appelle ? ». Le terme en gras est le nom de référence à mettre en premier dans `terms` ; les autres servent à la recherche.
 
+## Matière, attente et récit
+
+Voir les [trois démonstrations en contexte](07-demonstration-en-contexte.md) pour comparer les rendus et les replis.
+
+| Ce qu’on voit | Nom de référence | Autres noms | À ne pas confondre avec |
+| --- | --- | --- | --- |
+| Une lentille courbe les lignes du fond au bord du verre | **liquid glass** | verre liquide, réfraction, lentille optique | verre dépoli, qui diffuse le fond |
+| Un reflet traverse en même temps les montants et les libellés | **shared shimmer** | reflet commun, squelette synchronisé | un dégradé par barre |
+| Un schéma évolue à mesure qu’on lit les étapes | **scrollytelling** | récit au défilement, section commentée | défilement forcé |
+
 ## Pointeur
 
 | Ce qu'on voit | Nom de référence | Autres noms | À ne pas confondre avec |

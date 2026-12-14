@@ -391,5 +391,43 @@ window.CONNAISSANCES_FICHES = [
     ],
     skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
     composant: { slug: 'what-if-slider', nom: 'Simulateur à curseur', contexte: 'Prévision budgétaire · Hypothèse d\'épargne', legende: 'Recalcul en direct avec scénario initial visible en repère.' }
+  },
+  {
+    id: 'transition-de-vue', num: 'C4', nature: 'conseil', domaine: 'Mouvement',
+    chapitre: 'V. Mouvement et continuité',
+    titre: 'Transition de vue (View Transitions)',
+    resume: 'Comment passer de la galerie à une œuvre sans perdre sa place ? Suivez le disque rouge à l’aller, puis revenez à la collection.',
+    niveau: '[N5]',
+    article: [
+      { h: 'Le repère', p: 'Gardez un élément reconnaissable pendant le changement d’écran. Ici, la même estampe quitte la liste et prend sa place dans la fiche.' },
+      { h: 'Le retour', p: 'Préservez les filtres et la position. Au retour, rendez le focus à l’œuvre choisie. Une nouvelle action interrompt le mouvement en cours.' },
+      { h: 'Quand rester instantané', p: 'Respectez le choix du projet. Sans prise en charge des View Transitions ou en mouvement réduit, changez de vue immédiatement. Le titre et la sélection restent identifiables.' }
+    ],
+    source: 'MDN · View Transition API',
+    sources: [{ label: 'View Transition API', niveau: '[N3]',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API',
+      ceQuelleDit: 'Cette API permet d’animer des changements de contenu au sein d’un document ou entre documents.',
+      application: 'La démo nomme uniquement l’estampe de la collection. Le reste de la page conserve sa position.' }],
+    skill: { label: 'ux-motion-design · fiche 02', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/02-techniques-recettes.md' },
+    composant: { motion: 'view', nom: 'Galerie d’estampes', contexte: 'Collection et fiche' }
+  },
+  {
+    id: 'entree-en-cascade', num: 'C5', nature: 'conseil', domaine: 'Mouvement',
+    chapitre: 'V. Mouvement et continuité',
+    titre: 'Entrée en cascade (staggered animation)',
+    resume: 'Comment construire une page sous les yeux du lecteur ? Sur cette fiche d’exposition, le titre, la date et le lieu arrivent dans l’ordre de lecture.',
+    niveau: '[N5]',
+    article: [
+      { h: 'Le rythme', p: 'Une entrée en cascade, ou stagger, décale le début de quelques apparitions. Regroupez les éléments qui se lisent ensemble.' },
+      { h: 'La première visite', p: 'Essayez trois groupes de 240 ms, espacés de 50 ms. Le dernier finit après 340 ms. Comparez au ralenti, puis à vitesse normale. Ces durées sont un exemple.' },
+      { h: 'Quand rester instantané', p: 'Gardez les commandes, les erreurs et les données urgentes disponibles. Au retour, au filtrage ou en mouvement réduit, affichez le résultat sans délai.' }
+    ],
+    source: 'MDN · animation-delay',
+    sources: [{ label: 'Décalage des animations CSS', niveau: '[N3]',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay',
+      ceQuelleDit: 'Chaque animation peut commencer après un délai choisi indépendamment de sa durée.',
+      application: 'La démo utilise trois départs à 0, 50 et 100 ms. Le ralenti multiplie les délais et la durée par quatre.' }],
+    skill: { label: 'ux-motion-design · fiche 01', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/01-principes-systeme-choregraphie.md' },
+    composant: { motion: 'stagger', nom: 'Invitation à une exposition', contexte: 'Titre, date et lieu' }
   }
 ];

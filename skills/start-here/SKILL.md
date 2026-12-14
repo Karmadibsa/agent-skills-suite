@@ -1,9 +1,9 @@
 ---
 name: start-here
-description: Point d'entrée de la suite Agent Skills. Diagnostique l'état d'un projet (idée, cadrage, développement, production, reprise d'un dépôt existant), crée ou met à jour le profil projet .agents/profile.md, puis indique quel skill charger et dans quel ordre. À activer au début d'une session sur un projet, quand on ne sait pas quel skill utiliser, pour reprendre un projet existant ou pour adapter la suite à un nouveau contexte. Exemples de demandes, « fais le point sur ce dépôt », « on continue », « par où je commence ? ». Use it to start a project, onboard an existing repository or pick the right skill.
+description: Orienter dans la suite Agent Skills, diagnostiquer un projet ou créer et mettre à jour .agents/profile.md. Pour « par où commencer ? », « quel skill choisir ? », « on reprend ce dépôt », « fais le point sur le projet ». Si le livrable est déjà précis, passer directement au skill du domaine. Use for project onboarding and skill selection.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.4.0"
+  version: "1.6.0"
   standard: "agentskills.io"
   order: "entry-point"
 ---
@@ -96,6 +96,8 @@ Repérer aussi : type de produit, plateforme cible, stack, données sensibles, p
 
 Remplir `.agents/profile.md` à partir de `references/profile-template.md`.
 
+Sur un projet d’interface, relever séparément la transition de vue et l’entrée en cascade. Si le choix reste ouvert, proposer au moment de concevoir le premier écran un exemple adapté et un affichage immédiat. Conserver « à valider » tant que le choix n’est pas tranché. Réutiliser la décision dans sa portée sans la redemander pour chaque page. Le mouvement réduit prime sur les deux effets. Omettre ces réglages pour un projet sans interface.
+
 - Déduire tout ce qui peut l'être du dépôt.
 - Proposer le niveau de rigueur avec le tableau « Choisir le niveau de rigueur » du modèle, en une phrase de justification.
 - Poser **au plus trois questions** à l'utilisateur, uniquement sur ce qui change la suite du travail et ne peut pas être déduit. Les plus utiles : la rigueur voulue, la présence de données sensibles, le budget d'infrastructure.
@@ -104,22 +106,25 @@ Remplir `.agents/profile.md` à partir de `references/profile-template.md`.
 
 ## Étape 4 : recommander le skill suivant
 
-| Situation | Skill à charger | Puis |
+Choisir selon le livrable demandé. La dernière colonne indique un complément éventuel. Un problème local reste chez son spécialiste, même si le contexte mentionne un site, un dashboard ou une marque. Exemple, « sur mon dashboard, ralentis la transition du menu » relève de `ux-motion-design`. Pour plusieurs livrables explicites, traiter chacun sans relancer le diagnostic.
+
+| Situation | Skill à charger | Complément si nécessaire |
 | --- | --- | --- |
 | Idée ou nouvelle fonctionnalité à challenger | `project-discovery-validation` | `product-spec-docs` |
 | Périmètre validé, il faut des règles et des critères d'acceptation | `product-spec-docs` | skill du domaine concerné |
-| Écran, composant, parcours ou accessibilité | `ux-ui-design` | `qa-perf-observability` |
+| Page ou écran entier, mise en page, audit d’accessibilité | `ux-ui-design` | `qa-perf-observability` |
 | Formulaire, navigation, liste, adaptation mobile ou desktop | `ux-forms-navigation` | `ux-ui-design` pour le socle |
 | Graphique, dashboard, back-office | `ux-dataviz-admin` | `qa-perf-observability` |
 | Identité visuelle, charte, refonte esthétique | `ux-art-direction` | `ux-ui-design` |
 | Refonte globale de zéro (image de marque, logo, moodboard, design system et maquettes) | `brand-ui-redesign` | `design-excellence-review` |
 | Module de retours « Bug ou idée ? » | `ux-feedback-module` | `qa-perf-observability` |
-| Effet ou composant « qui a du caractère », capture d'un composant à reproduire, bibliothèque de composants | `ux-component-library` | `ux-ui-design` |
-| Animations, motion design, site ou pitch « qui impressionne », style start-up | `ux-motion-design` | `ux-art-direction` |
+| Choix de composants pour un parcours, variantes sobres ou expressives d’un bloc, démo en contexte, adaptation de kit ou capture d’un composant | `ux-component-library` | `ux-ui-design` pour l’écran entier |
+| Animation, transition, rythme du défilement, chorégraphie de pitch | `ux-motion-design` | `ux-art-direction` |
 | Schéma de données, migration, API, RGPD | `api-data-architecture` | `clean-code-security` |
 | Écriture, refactorisation ou sécurisation de code | `clean-code-security` | `qa-perf-observability` |
 | Tests, performance, logs, recette | `qa-perf-observability` | `release-deployment` |
 | Reprise d'un dépôt existant ou état des lieux | `full-project-audit` | lots de remédiation par domaine |
+| Audit des fondamentaux d’une interface, continuité et retour entre écrans | `ux-fundamentals-audit` | `full-project-audit` si le dépôt entier est concerné |
 | Évaluer positivement l'excellence d'une interface (principes maison, rendu, utilité) | `design-excellence-review` | corrections ciblées dans `ux-ui-design` |
 | Préparer une version ou un déploiement | `release-deployment` | `maintenance-incident` |
 | Incident, bug en production, restauration | `maintenance-incident` | `qa-perf-observability` |

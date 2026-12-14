@@ -298,3 +298,61 @@ dialog.src-dialog::backdrop { background: var(--backdrop); backdrop-filter: blur
 @media (prefers-reduced-motion: reduce) {
   .know-pill, .src-chip, .know-copy-ia { transition: none; }
 }
+
+/* Sélection consultable depuis chaque fiche. */
+.know [hidden] { display:none !important }
+.know-layout > div, .know-cols > *, .know-entry-head > * { min-width:0 }
+.know-shortcuts, .know-entry-actions, .print-tools, #know-lot-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
+.know-shortcuts { margin-top:1rem }
+.know-shortcuts a { padding-block:6px }
+.know-entry-actions button, .print-tools button, #know-lot-bar button { min-height:44px; white-space:normal; text-align:left }
+.know-lot-btn[aria-pressed=true], #know-lot-copy { background:var(--text); color:var(--bg) }
+#know-lot-bar { position:sticky; top:64px; z-index:5; justify-content:space-between; padding:6px 0; border-block:1px solid var(--line); background:var(--bg); margin-bottom:18px }
+.know-entry, .know-entry button, .print-tools select { scroll-margin-block:140px 110px }
+#know-lot-bar:not([hidden]) ~ .know-layout .know-toc { top:140px }
+#know-lot-bar:not([hidden]) ~ .know-layout .know-toc nav { max-height:calc(100dvh - 260px) }
+#know-basket { color:var(--text); background:var(--bg); border:1px solid var(--line); padding:clamp(16px,4vw,36px); width:min(600px,94vw); max-height:90dvh }
+#know-basket::backdrop { background:var(--backdrop) }
+#know-basket form { float:right }
+#know-basket h2 { font:600 1.65rem var(--serif); margin:0 0 20px }
+#know-prompt { color:inherit; background:var(--surface); padding:12px; margin:10px 0 18px; border:1px solid var(--line-strong); font:inherit; display:block; width:100%; resize:vertical }
+#know-copy-status { margin-bottom:0 }
+
+/* Deux tirages sur le même papier. */
+.print-demo { --paper:#f5e7c7; --print:#102c40; --sun:#c73b25; container-type:inline-size }
+.print-tools { padding:12px; justify-content:space-between }
+.print-tools select { min-height:44px; max-width:100%; font:inherit; padding:4px 8px; background:var(--surface); color:var(--text); border:1px solid var(--line-strong); border-radius:var(--r-sm) }
+.print-scene { display:grid; grid-template-columns:1fr; gap:14px; align-content:center; min-height:360px; background:var(--paper); color:var(--print); padding:6cqw }
+.print-label { font:600 .94rem var(--mono); border-bottom:1px solid currentColor; padding-bottom:10px }
+.print-sun {
+  position:relative; isolation:isolate; overflow:hidden; width:100%; height:130px;
+  background:radial-gradient(circle at 64% 57%,var(--sun) 0 43px,transparent 44px),
+    repeating-linear-gradient(0deg,#0f304421 0 1px,transparent 1px 5px),#edc486;
+}
+.print-sun::after,.print-sun::before { content:""; position:absolute; inset:50% -20% -40%; transform:rotate(9deg); border-radius:50%;
+  background:repeating-radial-gradient(ellipse at 40% 120%, var(--print) 0 4px,var(--paper) 4.5px 5px) }
+.print-sun::after { inset:68% -25% -60%; transform:rotate(-8deg); background:repeating-radial-gradient(ellipse at 70% 135%,var(--print) 0 5px,#89b5af 5.5px 6px) }
+.print-view:not(.is-detail) { grid-template-columns:34% 1fr; align-items:center }
+.print-view .print-label { grid-column:1/-1 }
+.print-view:not(.is-detail) .print-sun { background-size:210px 130px; background-position:65% center }
+.print-description { display:grid; gap:5px; font-size:1rem; line-height:1.25 }
+.print-description strong { font:600 clamp(1.6rem,8cqw,2.1rem)/1.08 var(--serif); letter-spacing:-.03em }
+.print-invite { --sun:#f6cb44; --print:#182e51; --paper:#e9e9d8; --sky:#779aac }
+.print-invite .print-sun { background-color:var(--sky); background-position:100% center; transform:scaleX(-1) }
+@media (prefers-reduced-motion:no-preference) {
+  :root[data-print-motion] .print-view .print-sun { view-transition-name:estampe }
+  :root[data-print-motion]::view-transition-old(root) { animation:none; opacity:0 }
+  :root[data-print-motion]::view-transition-new(root) { animation:none }
+  :root[data-print-motion]::view-transition-group(estampe) { animation-duration:300ms; animation-timing-function:var(--ease) }
+  :root[data-print-motion="4"]::view-transition-group(estampe) { animation-duration:1200ms } /* slop-ok: démonstration au ralenti demandée */
+  .print-description.play > * { animation:print-in calc(240ms * var(--pace)) var(--ease) backwards }
+  .print-description.play > :nth-child(2) { animation-delay:calc(50ms * var(--pace)) }
+  .print-description.play > :nth-child(3) { animation-delay:calc(100ms * var(--pace)) }
+}
+@keyframes print-in { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:none } }
+@media (max-width:480px) {
+  .know-entry-actions { gap:8px }
+  .know-entry-actions button { padding:6px 10px }
+  .print-tools { gap:8px }
+  .print-tools button, .print-tools select { flex:1 1 124px }
+}

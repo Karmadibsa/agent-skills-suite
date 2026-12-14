@@ -30,6 +30,10 @@ class ValidateCase(unittest.TestCase):
     def test_valid(self):
         self.assertEqual(ce.validate_case(case(), SKILLS, ROWS), [])
 
+    def test_unknown_first_skill(self):
+        errs = ce.validate_case(case(attendu={"premier_skill": "inconnu"}), SKILLS, ROWS)
+        self.assertTrue(any("premier_skill" in e for e in errs))
+
     def test_unknown_skill(self):
         errs = ce.validate_case(case(skill="inexistant"), SKILLS, ROWS)
         self.assertTrue(any("absent de skills/" in e for e in errs))
@@ -75,6 +79,16 @@ def stream(*events):
 
 
 class ParseAndCheck(unittest.TestCase):
+    def test_first_skill_is_not_alphabetical(self):
+        for log, wanted, ok in [(self.out, "start-here", True),
+                                (self.out, "presentation-html", False),
+                                ("", "start-here", False)]:
+            run = re_.parse_stream(log)
+            checks = re_.deterministic_checks(case(attendu={"premier_skill": wanted}), run,
+                                              {"crees": [], "modifies": []}, {}, {}, Path("."))
+            self.assertEqual([c["ok"] for c in checks], [ok])
+
+
     def setUp(self):
         self.out = stream(
             {"type": "system", "subtype": "init", "skills": ["start-here"]},

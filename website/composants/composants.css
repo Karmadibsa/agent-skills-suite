@@ -10,7 +10,7 @@
 }
 .lib-lead { max-width: 64ch; margin: var(--s3) 0 0; color: var(--text-2); font-size: 1.0625rem; }
 
-/* Onglets d'exploration : 76 composants vs Studio 10 Styles & DA */
+/* Onglets d'exploration : catalogue et studio de styles */
 .lib-view-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -272,6 +272,15 @@
   border-bottom: 1px solid var(--line);
 }
 .dialog-close { flex: none; }
+.comp-dialog .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; padding-block: 8px; }
+.comp-dialog :is(.dialog-body, .crumbs, .crumbs a, .entry-terms, .stage, .pitch > *, .facts > *) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 32rem) {
+  .dialog-top { flex-wrap: wrap-reverse; justify-content: flex-end; padding: 10px 16px; }
+  .dialog-top .crumbs { flex: 1 1 10rem; }
+}
 .dialog-body { padding: 26px 28px 40px; }
 .crumbs { display: flex; flex-wrap: wrap; gap: 6px; color: var(--text-3); font-size: 0.9375rem; }
 .crumbs a { color: var(--text-2); text-decoration: none; font-weight: 700; }
@@ -295,6 +304,8 @@
 .seg button { min-height: 32px; padding: 0 12px; border: 0; border-radius: 4px; background: none; color: var(--text-2); font-size: 0.875rem; font-weight: 700; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .stage-link { color: var(--brass); font-size: 0.875rem; font-weight: 700; text-decoration: none; }
+.stage-view iframe[hidden] { display: none; }
+.stage-notice { margin: 0; padding: 1rem; color: var(--text); }
 .stage-view { display: flex; justify-content: center; background: var(--bg-2); }
 .stage-view iframe { display: block; width: 100%; height: 460px; border: 0; background: var(--bg-2); }
 .stage[data-device="phone"] .stage-view { padding: 20px 0; }
@@ -497,9 +508,15 @@
 .entry-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .code { margin-top: 16px; border-radius: var(--r-sm); background: var(--code-bg); color: var(--code-text); overflow: hidden; box-shadow: var(--shadow-cmd); }
 .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-.code-tabs { display: flex; gap: 4px; }
+.code-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .code-tabs [role="tab"] { min-height: 32px; padding: 0 12px; border: 0; border-radius: 4px; background: none; color: var(--code-dim); font: 700 0.875rem/1 var(--mono); cursor: pointer; }
-.code-tabs [role="tab"][aria-selected="true"] { background: var(--surface-2); color: var(--code-text); }
+.code-tabs [role="tab"][aria-selected="true"] {
+  background: var(--code-text);
+  color: var(--code-bg);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.code :focus-visible { outline-color: var(--code-val); }
 .code-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .code pre { margin: 0; max-height: 400px; overflow: auto; padding: 16px; font-size: 0.875rem; line-height: 1.55; }
 .code-note { margin: 0; padding: 12px 16px; color: var(--code-dim); font-size: 0.875rem; border-top: 1px solid var(--line); }
@@ -516,7 +533,7 @@
 .lot-actions { display: flex; gap: 8px; }
 .empty { padding: 32px 0; color: var(--text-2); border-top: 1px solid var(--line); }
 
-/* ---------- Sélecteur DA global en tête des 76 composants & Dossier approfondi ---------- */
+/* ---------- Sélecteur DA global en tête des 80 composants & Dossier approfondi ---------- */
 .da-global-bar {
   margin: var(--s3) 0 var(--s2);
   padding: 12px 0;
@@ -757,4 +774,22 @@
   .specimen-stage, .specimen-frame, .lib-jump a, .lib-search, .cust-swatch, .lib-tab, .da-pick-btn, .da-chip { transition: none; }
   .specimen:hover .specimen-stage { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Sortie et arrivée du contenu uniquement. Le sens suit l’ordre des onglets. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-panel-direction] #view { view-transition-name: library-panel; }
+  :root[data-panel-direction="next"] { --panel-offset: 10px; }
+  :root[data-panel-direction="previous"] { --panel-offset: -10px; }
+  :root[data-panel-direction]::view-transition-old(root) { animation: none; opacity: 0; }
+  :root[data-panel-direction]::view-transition-new(root) { animation: none; }
+  ::view-transition-group(library-panel) { animation-duration: 220ms; }
+  ::view-transition-old(library-panel) { animation: panel-out 110ms ease-out both; }
+  ::view-transition-new(library-panel) { animation: panel-in 160ms 60ms ease-out both; }
+  @keyframes panel-out {
+    to { opacity: 0; transform: translateX(calc(-1 * var(--panel-offset))); }
+  }
+  @keyframes panel-in {
+    from { opacity: 0; transform: translateX(var(--panel-offset)); }
+  }
 }

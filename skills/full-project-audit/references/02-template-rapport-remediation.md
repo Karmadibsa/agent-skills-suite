@@ -18,7 +18,12 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 - **Comptage :** `P0 : X` · `P1 : Y` · `P2 : Z` · `P3 : W`
 - **Fiches lues :** [references/00-…, references/01-…]
 ## 1 bis. Couverture (obligatoire)
-Une ligne par contrôle du profil appliqué (noyau compris), même sans constat. Bloc G dès qu'il y a une navigation.
+Une ligne par contrôle du profil appliqué (noyau compris), même sans constat. Bloc G dès qu'il y a une navigation. Pour les interfaces, joindre les parcours orientés, même les retours et les interruptions. Compter séparément couverture et écarts. Référencer les preuves partagées.
+
+| Départ → destination | Contexte et action | Contrôle | Attendu | Observé et preuve | Résultat et suite |
+| --- | --- | --- | --- | --- | --- |
+| Exemple fictif, fiche → liste | Clavier, Échap pendant l’ouverture | CHK-UX-08 | Retour à la ligne active | Non fait, navigateur indisponible | Inconnu, rejouer avec puis sans mouvement |
+
 | Contrôle | Statut | Preuve ou raison | Constats liés |
 | :--- | :--- | :--- | :--- |
 | `CHK-GOV-01` | Exécuté | `npm start` : serveur lancé sur le port 3000 | — |

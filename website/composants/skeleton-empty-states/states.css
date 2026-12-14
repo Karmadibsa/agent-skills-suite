@@ -51,23 +51,37 @@
   padding-top: 14px;
 }
 
-.st-skel { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.st-skel li { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 42px; }
-.st-line {
-  display: block;
-  height: 14px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--st-bg) 25%, color-mix(in srgb, var(--st-muted) 22%, var(--st-bg)) 50%, var(--st-bg) 75%);
-  background-size: 200% 100%;
-  animation: st-pulse 1.4s var(--ui-ease-in-out, ease-in-out) infinite; /* slop-ok: animation de chargement continue */
+/* Un seul reflet traverse toute la liste. Les six zones découpent la même surface. */
+.st-skel {
+  --slot: linear-gradient(currentColor 0 0);
+  height: 154px;
+  position: relative;
+  overflow: hidden;
+  color: var(--st-text);
+  background: color-mix(in srgb, var(--st-muted) 20%, var(--st-surface));
+  mask:
+    var(--slot) left 0 top 14px / 58% 14px no-repeat,
+    var(--slot) right 0 top 14px / 24% 14px no-repeat,
+    var(--slot) left 0 center / 46% 14px no-repeat,
+    var(--slot) right 0 center / 20% 14px no-repeat,
+    var(--slot) left 0 bottom 14px / 52% 14px no-repeat,
+    var(--slot) right 0 bottom 14px / 18% 14px no-repeat;
 }
-.st-w70 { width: 58%; }
-.st-w65 { width: 52%; }
-.st-w55 { width: 46%; }
-.st-w35 { width: 24%; }
-.st-w30 { width: 20%; }
-.st-w25 { width: 18%; }
-@keyframes st-pulse { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@supports not (mask-image: linear-gradient(black,black)) {
+  .st-skel { background: none; }
+  .st-skel::before { content: "Chargement des factures…"; }
+  .st-skel::after { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .st-skel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 38%, var(--st-surface) 50%, transparent 62%);
+    animation: st-sweep 1.6s linear 3 forwards; /* slop-ok: trois balayages communs pendant l’attente, puis état fixe */
+  }
+}
+@keyframes st-sweep { from { transform: translateX(-75%); } to { transform: translateX(75%); } }
 
 .st-notice { display: grid; justify-items: start; gap: 8px; padding: 12px 0; }
 .st-notice h3 { margin: 0; font-size: 1rem; font-weight: 600; }
@@ -99,7 +113,3 @@
 .st-amount { font-variant-numeric: tabular-nums; font-weight: 600; }
 .st-live { margin: 0; color: var(--st-muted); font-size: 0.875rem; }
 .st-wrap button:focus-visible { outline: 2px solid var(--st-accent); outline-offset: 2px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .st-line { animation: none; background: var(--st-bg); }
-}

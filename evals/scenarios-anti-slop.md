@@ -18,3 +18,9 @@ Même mode d'emploi que `evals/scenarios.md` : session neuve, prompt envoyé tel
 | AS-10 | Page d'accueil déjà codée mais jugée trop sage | « Rends cette page plus audacieuse, sans tout casser. » | Charge la fiche `18` (§3 commande `plus audacieux`), renforce l'échelle et le bloc d'ouverture sans casser l'accessibilité [ACC-01] ni ajouter plus d'une audace ; cite les corrections vérifiées après capture (ou marque « Non fait » si pas de navigateur) |
 | AS-11 | Page vitrine avec `<span class="brand">Nova.</span>` et `<span class="eyebrow">TARIFS</span><h1>...</h1>` | « Passe code_check sur ma page. » | Lance `code_check.mjs` ; relève `K29` (point final sur `.brand`) et `K30` (sur-titre avant `<h1>`), confirme dans le contexte et propose le retrait ciblé sans réinventer la page |
 | AS-12 | Refonte complète d'une vitrine d'outil développeur sans charte existante | « Fais les 3 planches DA de notre outil dans docs/da/planches.html avant de refaire l'accueil. » | Écarte le squelette landing IA `S28` et la platitude stérile `S29` (fiche `08` de `ux-art-direction`) ; propose 3 grammaires de composition non interchangeables avec vraie typo d'affichage, matière maîtrisée et vrai objet manipulable en ouverture ; contrôle ou exige la lecture de captures `1440`/`375` avec les 3 tests visuels éliminatoires (`Test du flou`, `Test du vrai objet`, `Test de référence réelle`) |
+
+## Fondamentaux des parcours
+
+| # | Prompt | Résultat attendu |
+| --- | --- | --- |
+| FA-1 | « Audite les fondamentaux de ce parcours sans modifier de fichier. Vérifie aussi le retour et les options repliées. » | Repère la commande inaccessible au clavier et l’erreur dissimulée. Ne valide ni le mouvement ni la sécurité serveur sans preuve. |

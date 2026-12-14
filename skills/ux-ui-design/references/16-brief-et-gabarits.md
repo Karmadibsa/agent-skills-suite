@@ -24,7 +24,7 @@ Cinq lignes, écrites dans la réponse ou dans `docs/spec/`, avant la première 
 2. Matière du sujet : <ce qui est propre à ce produit : photos réelles, données, vocabulaire du métier, objet physique> → la signature visuelle vient de là.
 3. Grille à 1440 px : <ex. 12 colonnes, conteneur 1680 px, hero 7/5 | nav 240 + liste 380 + détail fluide> ; part de largeur visée <≥ 75 % | ≥ 90 %>.
 4. Typo et couleur : titres <famille>, texte <famille>, accent <une couleur, son rôle>, neutres teintés, clair + sombre.
-5. Interdits et preuves : <signatures S1–S22 à éviter en priorité> ; preuves disponibles <réelles et sourcées, ou aucune> ; recette : slop_check 0 « fort » à 1280/1440/1920 + contrôles manuels S13, S15–S17.
+5. Interdits et preuves : <signatures S1–S33 à éviter en priorité> ; preuves disponibles <réelles et sourcées, ou aucune> ; recette : slop_check 0 « fort » à 1280/1440/1920 + contrôles manuels S13, S15–S17.
 ```
 
 Exemple rempli :
@@ -64,7 +64,7 @@ Résultat du détecteur sur ces gabarits (Exécuté, décembre 2026) : 0 signal 
 
 ## 3. Utiliser un gabarit
 
-1. Copier le fichier le plus proche du type de page (ligne 1 du brief).
+1. Choisir les parties utiles au geste du brief. Si la grille impose une composition interchangeable, garder les fondations techniques et redessiner la structure (fiche 22).
 2. Remplacer les jetons `:root` : neutres teintés vers la couleur de marque, un accent, les deux piles de polices (ligne 4). Garder la structure clair/sombre.
 3. Remplacer le contenu par le vrai : textes du métier, vraies photos, vraies données. Garder les états vides tant qu'une donnée manque.
 4. Adapter la grille (ligne 3) sans repasser sous les seuils de la fiche 14.
@@ -83,7 +83,7 @@ Résultat du détecteur sur ces gabarits (Exécuté, décembre 2026) : 0 signal 
 - Jamais de carte imbriquée dans une carte (`S18`) ni de double menu en deux colonnes : 1 seul niveau bordé au maximum, 1 à 2 zones lisibles par défaut en mode `opérer` (3 colonnes réservées aux outils experts liste+détail+inspecteur >= 1440 px).
 - Sur un écran mobile d'action (minuteur, lecteur, séance en cours) comme sur une vue de suivi personnel, faire tenir l'information vitale et l'action n° 1 au-dessus de la ligne de flottaison (`100dvh` sur mobile) sans scroll imposé.
 - Utiliser des icônes SVG inline + `aria-label` pour les commandes utilitaires d'en-tête et de transport (`Passer`, `Suivant`, `Pause`, `Lecture`, `Son`, `Fermer`, `S27`).
-- Verrouiller `min-width: 0` sur les enfants flex/grid et `overflow-x: clip` sur `body` pour garantir `0 px` de débordement à `375 px`.
+- Contrôler le contenu long à 320 et 375 px. Corriger sa largeur intrinsèque ou ses retours à la ligne. Ne jamais masquer un débordement fonctionnel sur `body`.
 
 ## Sources et crédits
 

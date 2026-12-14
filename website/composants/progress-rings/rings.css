@@ -21,7 +21,7 @@
 .rings-val { grid-column: 2; color: var(--rings-muted); font-variant-numeric: tabular-nums; }
 .rings-val strong { color: var(--rings-text); font-weight: 650; }
 @media (prefers-reduced-motion: no-preference) {
-  /* slop-ok: remplissage narratif d'anneaux de progression journaliers */
-  .rings-arc, .rings-lap { transition: stroke-dashoffset 1100ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .rings-lap { transition-delay: 900ms; }
+  .rings[data-updated] .rings-arc, .rings[data-updated] .rings-lap {
+    transition: stroke-dashoffset 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }

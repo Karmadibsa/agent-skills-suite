@@ -3,7 +3,7 @@ name: full-project-audit
 description: Audit 360° d'un dépôt logiciel en lecture seule (gouvernance, sécurité, architecture KISS, données/API, UX/WCAG, tests/performance) avec gravité P0–P3, preuves vérifiées et plan de remédiation par lots.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.4.0"
+  version: "2.5.0"
   standard: "agentskills.io"
   order: "transverse-audit"
 ---
@@ -44,7 +44,7 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 | Fichier | Rôle | Quand le lire |
 | --- | --- | --- |
 | references/00-methodologie-audit-gravite.md | Gravité P0–P3, règles d'honnêteté, lecture seule, KISS / Table Rase | Toujours (dès l'activation) |
-| references/01-grille-inspection-multi-domaine.md | Profils d'audit et contrôles Blocs A à F (dont CHK-UX-01 à 04) | Toujours (lors de l'inspection) |
+| references/01-grille-inspection-multi-domaine.md | Profils d'audit et contrôles Blocs A à G (dont CHK-UX-01 à 08 et Bloc G) | Toujours (lors de l'inspection) |
 | references/02-template-rapport-remediation.md | Format du rapport, correctifs P0/P1, Table Rase et lots de remédiation | Pour rédiger le rapport final |
 
 # 3. Modes et Workflow en 6 Étapes
@@ -57,11 +57,11 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 
 - Architecture, données & sécurité : vérifier le découplage métier/UI, le principe KISS, la validation des entrées, les failles d'accès/injections, le typage/migrations et la confidentialité.
 
-- UX/UI & accessibilité : vérifier CHK-UX-01 à CHK-UX-04 (clarté, anti-slop, états vide/chargement/erreur, navigation clavier, contrastes, mobile).
+- Interfaces et parcours. Pour tout périmètre comprenant une interface, appliquer CHK-UX-01 à 08 et le bloc G si navigation. Charger `ux-fundamentals-audit` s’il est installé. Sinon suivre la fiche 01 ci-dessous. Recouper les preuves de sécurité déjà collectées avec les parcours concernés. Vérifier les changements d’écran dans les deux sens et les interruptions. Un inventaire de pages ou une feuille CSS ne prouvent pas le comportement de la navigation.
 
 - Vérifications réelles sûres : lancer les commandes locales sûres que le dépôt documente (tests, linter, build, démarrage local) et noter leur résultat exact. Une commande non lancée (risquée, réseau, outil absent) devient une ligne « Non fait » avec la raison, jamais un silence.
 
-- Rapport & remédiation : produire le rapport dans docs/audit/AAAA-MM-JJ-rapport.md (sauf convention contraire du profil) selon references/02-template-rapport-remediation.md avec P0–P3, Table Rase (coûts vs risques) et lots atomiques.
+- Rapport & remédiation : rendre le rapport dans la réponse en lecture seule ou dans `docs/audit/AAAA-MM-JJ-rapport.md` si la création du fichier est demandée selon references/02-template-rapport-remediation.md avec P0–P3, Table Rase (coûts vs risques) et lots atomiques.
 
 # 4. Couverture obligatoire (porte de sortie)
 
@@ -71,6 +71,7 @@ Avant de déclarer l'audit terminé :
 
 1. Compter les contrôles du profil dans references/01-grille-inspection-multi-domaine.md et les lignes de la table : les deux nombres sont égaux.
 2. Chaque ligne « Non fait » ou « Simulé » figure dans « Reste à faire » et dans « Limites de l'audit ».
-3. Les fiches 00 et 01 figurent dans « Fiches lues ».
+3. Pour chaque changement d’état, les résultats observés et inconnus sont séparés. Une transition sans essai réel reste à vérifier. Aucun verdict global favorable si un parcours critique reste inconnu.
+4. Les fiches 00 et 01 figurent dans « Fiches lues ».
 
 Si un point manque, l'audit est rendu comme « partiel », avec la liste de ce qui manque.

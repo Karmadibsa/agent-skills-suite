@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier de composants — Éditions Traverse</title>
+<link rel="stylesheet" href="atelier.css">
+<script defer src="verre-optique.js"></script>
+<script defer src="atelier.js"></script>
+</head>
+<body>
+<header class="top">
+  <strong class="mark"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M1 4h30v6H19v18h-6V10H1zM1 14h8v14H1zm22 0h8v14h-8z"/></svg> Traverse</strong>
+  <nav aria-label="Expériences">
+    <a href="#verre">Verre</a><a href="#attente">Chargement</a><a href="#lecture">Défilement</a>
+  </nav>
+  <button id="mode" aria-pressed="false">Version sobre</button>
+</header>
+<main>
+<section id="verre" aria-labelledby="titre-verre">
+  <div class="workbench">
+    <figure>
+      <verre-optique tabindex="0" role="group" aria-label="Lentille. Utiliser les flèches ou les réglages de position." x="51" y="49" width="41" height="54" blur="0" radius="34" refraction="82" dispersion="54" highlight="86"></verre-optique>
+      <figcaption><span id="image-label">Étude textile n° 01</span><button id="png">Enregistrer le PNG ↓</button></figcaption>
+    </figure>
+    <div class="settings">
+      <p class="folio">Affiche · étude de matière</p>
+      <h1 id="titre-verre" tabindex="-1">Verre liquide</h1>
+      <p id="lens-help">Déplacez la lentille sur le pli du tissu. Passez à la grille pour observer la courbure des lignes près du bord.</p>
+      <div class="tools">
+        <button id="grid" aria-pressed="false">Grille</button>
+        <button id="choose">Ouvrir une image</button>
+        <input hidden type="file" id="photo" accept="image/png,image/jpeg,image/webp,image/avif">
+        <button id="original" hidden>Revenir au tissu</button>
+      </div>
+      <p id="file-status" class="help" role="status">Votre image reste sur cet appareil. Recadrage carré centré.</p>
+      <form id="glass-controls">
+        <fieldset>
+          <legend class="sr">Optique</legend>
+          <label>Réfraction <input type="range" name="refraction" value="82"><output>82</output></label>
+          <label>Dispersion <input type="range" name="dispersion" value="54"><output>54</output></label>
+          <label>Reflets <input type="range" name="highlight" value="86"><output>86</output></label>
+          <label>Arrondi <input type="range" name="radius" value="34"><output>34</output></label>
+          <details>
+            <summary>Format, position et flou</summary>
+            <label>Largeur (%) <input type="range" name="width" min="12" max="42" value="41"><output>41</output></label>
+            <label>Hauteur (%) <input type="range" name="height" min="12" max="56" value="54"><output>54</output></label>
+            <label>Flou <input type="range" name="blur" value="0"><output>0</output></label>
+            <label>Horizontale <input type="range" name="x" min="22" max="78" value="51"><output>51</output></label>
+            <label>Verticale <input type="range" name="y" min="29" max="71" value="49"><output>49</output></label>
+          </details>
+        </fieldset>
+        <button type="reset">Réinitialiser les réglages</button>
+        <details>
+          <summary>Réutiliser ces réglages</summary>
+          <p>Copiez ce code à côté de <code>verre-optique.js</code>. Le motif textile est inclus. Votre photo reste privée.</p>
+          <textarea id="snippet" rows="7" readonly aria-label="Code HTML de la lentille"></textarea>
+          <button type="button" id="source">Enregistrer le composant JS ↓</button>
+        </details>
+      </form>
+      <details class="guide"><summary>Quand choisir cet effet ?</summary>
+        <p>Pour une couverture ou un visuel de collection dont la matière mérite un second regard. Conservez titres et actions en dehors du verre. Pour un texte dense, une étiquette opaque suffit.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="attente" hidden aria-labelledby="titre-attente">
+  <div class="workbench">
+    <div class="invoice">
+      <p class="folio">Éditions Traverse · factures d’exemple</p>
+      <h2>Atelier des encres</h2>
+      <p id="period-label">Octobre 2026</p>
+      <div id="rows" aria-busy="false"></div>
+      <p id="invoice-status" role="status"></p>
+      <button id="retry" hidden>Réessayer</button>
+    </div>
+    <div class="settings">
+      <p class="folio">Suivi des tirages · attente</p>
+      <h1 id="titre-attente" tabindex="-1">Un seul reflet</h1>
+      <p>Chargez le relevé. La lumière passe au même endroit sur toutes les lignes, des intitulés longs aux montants courts.</p>
+      <label>Mois du relevé
+        <select id="period"><option>Octobre 2026</option><option>Novembre 2026</option></select>
+      </label>
+      <div class="tools">
+        <button class="primary" id="reload">Charger le relevé</button>
+        <button id="fail">Simuler une erreur</button>
+        <button id="empty">Voir le mois vide</button>
+      </div>
+      <p class="help">Attente simulée de 2,4 secondes. Changez de mois pendant la lecture pour interrompre la demande.</p>
+      <details class="guide"><summary>Quand préférer une ligne de texte ?</summary>
+        <p>Si la forme des résultats est inconnue, annoncez simplement le chargement. Ici, les trois lignes réservent la place des factures. Le statut reste lisible même avec la version sobre.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="lecture" hidden aria-labelledby="titre-lecture">
+  <div class="story-top">
+    <div><p class="folio">Fabrication · cahier agrafé</p>
+      <h1 id="titre-lecture" tabindex="-1">L’ordre du pli</h1>
+      <p>Faites défiler les étapes ou choisissez directement une face.</p>
+    </div>
+    <label>Pages du manuscrit <select id="pages"><option>8</option><option selected>11</option><option>16</option><option>23</option></select></label>
+  </div>
+  <div class="story">
+    <figure id="paper">
+      <div id="sheet"><div id="left"></div><div id="right"></div></div>
+      <figcaption><strong id="face"></strong><span id="position"></span></figcaption>
+      <div class="tools"><button id="prev">← Face précédente</button><button id="next">Face suivante →</button></div>
+    </figure>
+    <div id="steps"></div>
+  </div>
+  <footer><p>Maquette de lecture, pli central et pages blanches en fin de cahier. Vérifiez le sens du retournement avec votre imprimeur.</p><a href="#verre">Retour aux matières ↑</a></footer>
+</section>
+</main>
+<footer class="bottom">Atelier de composants · Projet et données fictifs · Démonstration locale</footer>
+</body>
+</html>

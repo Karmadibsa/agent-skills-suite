@@ -1,9 +1,9 @@
 ---
 name: design-excellence-review
-description: Revue indépendante de l'excellence en design d'une interface, d'un composant ou d'un design system (lecture seule par défaut). Vérifie les 8 principes internes obligatoires issus d'Apple HIG (Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplicity, Craft, Delight), les 9 piliers positifs, l'originalité sans copie [ORI-01], le mode de surface et la preuve sur rendu réel. Complète ux-ui-design et full-project-audit sans les dupliquer.
+description: Donner un avis critique indépendant en lecture seule sur le design d’une interface, d’un composant ou d’un design system. Pour « est-ce original ? », « critique le rendu sans rien modifier », évaluer la hiérarchie, le caractère et l’utilité sur preuves visuelles. Si la demande est de corriger la page, utiliser ux-ui-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   standard: "agentskills.io"
   order: "transverse-design-review"
 ---

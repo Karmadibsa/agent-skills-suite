@@ -47,15 +47,26 @@
       const labelsHtml = pts.map((p, i) => `<text x="${p[0].toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="11" fill="var(--as-muted)">${MONTHS[i]}</text>`).join('');
       const dotsHtml = pts.map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="var(--as-series)"/>`).join('');
 
-      const animCls = svg.dataset.drawn ? '' : ' class="as-path-init"';
-      svg.dataset.drawn = '1';
+      const oldBand = svg.querySelector('rect')?.getBoundingClientRect();
       svg.innerHTML = `${bandHtml}
         <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--as-line)" stroke-width="1"/>
-        <path${animCls} pathLength="1" d="${pathD}" fill="none" stroke="var(--as-series)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${pathD}" fill="none" stroke="var(--as-series)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         ${dotsHtml}
         ${focusDotHtml}
         ${labelsHtml}`;
 
+      const band = svg.querySelector('rect');
+      if (oldBand && band?.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const scale = svg.getScreenCTM()?.a;
+        const end = band.getBoundingClientRect();
+        if (scale && end.width) {
+          const dx = (oldBand.left - end.left) / scale;
+          band.animate([
+            { transform: `translateX(${dx}px) scaleX(${oldBand.width / end.width})` },
+            { transform: 'none' },
+          ], { duration: 210, easing: 'ease-out' });
+        }
+      }
       stepBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(!showAll && i === activeStep)));
       allBtn.setAttribute('aria-pressed', String(showAll));
     };

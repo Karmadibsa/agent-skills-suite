@@ -32,7 +32,7 @@ Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQ
 
 ## brand-ui-redesign
 
-Refonte globale de zéro d'une marque et de son interface — diagnostic de l'existant, plateforme de marque, grammaire sémiotique, système de logo SVG, planches d'ambiance (`docs/da/planches.html`), design system, maquettes HTML cliquables (1440 et 375 px) et p…
+Repartir de zéro sur la marque ET l’interface d’un produit existant. Refonte globale associant positionnement, logo, charte, design system, maquettes et migration. Pour une page seule, conserver le périmètre de la page.
 
 Pas de fiche listée dans la table de routage : lire le SKILL.md.
 
@@ -66,7 +66,7 @@ Rédaction de documents pour un décideur (COMEX, direction, jury décideur, cli
 
 ## design-excellence-review
 
-Revue indépendante de l'excellence en design d'une interface, d'un composant ou d'un design system (lecture seule par défaut). Vérifie les 8 principes internes obligatoires issus d'Apple HIG (Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplici…
+Donner un avis critique indépendant en lecture seule sur le design d’une interface, d’un composant ou d’un design system. Pour « est-ce original ? », « critique le rendu sans rien modifier », évaluer la hiérarchie, le caractère et l’utilité sur preuves visuel…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -79,7 +79,7 @@ Audit 360° d'un dépôt logiciel en lecture seule (gouvernance, sécurité, arc
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | `full-project-audit/references/00-methodologie-audit-gravite.md` | Gravité P0–P3, règles d'honnêteté, lecture seule, KISS / Table Rase | Toujours (dès l'activation) |
-| `full-project-audit/references/01-grille-inspection-multi-domaine.md` | Profils d'audit et contrôles Blocs A à F (dont CHK-UX-01 à 04) | Toujours (lors de l'inspection) |
+| `full-project-audit/references/01-grille-inspection-multi-domaine.md` | Profils d'audit et contrôles Blocs A à G (dont CHK-UX-01 à 08 et Bloc G) | Toujours (lors de l'inspection) |
 | `full-project-audit/references/02-template-rapport-remediation.md` | Format du rapport, correctifs P0/P1, Table Rase et lots de remédiation | Pour rédiger le rapport final |
 
 ## legal-compliance
@@ -178,7 +178,7 @@ Règles et recettes pour créer des fausses données cohérentes, sans aucune vr
 
 ## ux-art-direction
 
-Direction artistique d'une interface sans slop — modèle de lumière et élévation cohérents, typographie et couleurs de marque, bordures et ombres, règles d'un bon logo, archétypes produits (outil SaaS, finance, mobile grand public, productivité, agent IA) avec…
+Définir une identité visuelle, une charte graphique, des pistes de design, une palette, la typographie ou des planches d’ambiance. Aider à donner du caractère à un site trop générique ou à créer une page sans charte avec ux-ui-design. Conserver la charte vali…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -190,7 +190,7 @@ Direction artistique d'une interface sans slop — modèle de lumière et élév
 
 ## ux-component-library
 
-Bibliothèque de composants d'interface soignés (effets type dock avec magnification, parallaxe, bottom sheet, transitions) — choisir un composant de la bibliothèque pour un projet, reproduire un composant vu sur une capture d'écran ou une vidéo en le nommant…
+Guider le choix de composants UI, comparer une version simple et une version expressive en situation, constituer une sélection cohérente ou intégrer un composant réutilisable. Pour « quels composants iraient sur mon site ? », « montre ce bloc en contexte », «…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -198,10 +198,13 @@ Bibliothèque de composants d'interface soignés (effets type dock avec magnific
 | `ux-component-library/references/02-format-et-recette.md` | Format d'une fiche et d'une démo, conventions de code, matrice de tests, modèle de prompt, filtre anti-slop | Mode C, et pour vérifier un composant réalisé en mode B ou D |
 | `ux-component-library/references/03-lexique-effets.md` | Noms français et anglais des effets courants, mots-clés de recherche, pièges de confusion | Pour nommer un effet, en mode A, B, C ou D |
 | `ux-component-library/references/04-refonte-et-adaptation-composant.md` | Auditer un composant existant ou issu d'un autre skill/kit, garder le contrat d'API, supprimer le slop, rebrancher aux jetons du projet | Mode D : refonte d'un composant existant ou adaptation depuis un autre skill/kit |
+| `ux-component-library/references/05-choisir-par-usage.md` | Besoin → geste → composant, limites et version mobile | Choisir sans connaître le nom, explorer une alternative ou éviter un doublon |
+| `ux-component-library/references/06-repertoire-de-compositions.md` | Navigation, édition, comparaison, configuration, coordination, fins de page. Du plus simple au plus expressif | Mode E, recherche de diversité, de blocs originaux ou de variantes d’un même besoin |
+| `ux-component-library/references/07-demonstration-en-contexte.md` | Scénarios interactifs, alternatives, contrat du composant et preuves | Démontrer une interaction, combiner des composants, documenter ou évaluer une nouvelle fiche |
 
 ## ux-dataviz-admin
 
-Règles pour les graphiques, dashboards et interfaces d'administration — choix du graphique selon l'intention analytique (tendance, comparaison, répartition, distribution), différence entre dashboard opérationnel et analytique, tableaux denses, maîtrise du déf…
+Créer ou revoir un dashboard, graphique, tableau de données dense ou back-office. Pour « dashboard des ventes », « comment comparer ces séries ? », choix d’échelle, indicateurs, filtrage et performance perçue des vues de données. Le stockage de ces données re…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -213,7 +216,7 @@ Règles pour les graphiques, dashboards et interfaces d'administration — choix
 
 ## ux-feedback-module
 
-Spécification et implémentation du module de retour contextuel « Bug ou idée ? » — sélection d'un élément de la page, description, capture optionnelle, diagnostic technique anonymisé, stockage local et export ZIP ou API, avec blocage des captures sur les donn…
+Ajouter, corriger ou auditer le module de signalement contextuel « Bug ou idée ? » pour testeurs avec sélection de zone, diagnostic, capture optionnelle et export. Les messages d’erreur d’un formulaire et les incidents de production suivent leurs propres parc…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -221,7 +224,7 @@ Spécification et implémentation du module de retour contextuel « Bug ou idée
 
 ## ux-forms-navigation
 
-Règles d'ergonomie pour les formulaires, modales, navigation, listes, kanban, statuts et l'adaptation mobile à une main / desktop clavier. Choix du bon champ selon le nombre d'options, validation inline, modales stables, sidebar ou topbar, densité et optimisa…
+Concevoir ou corriger un formulaire, une inscription, une modale, les erreurs de saisie, une liste, un kanban ou la navigation. Pour « pénible sur mobile », « le clavier masque le bouton », « on se perd dans les menus ». Couvre le parcours et les interactions…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -230,9 +233,17 @@ Règles d'ergonomie pour les formulaires, modales, navigation, listes, kanban, s
 | `ux-forms-navigation/references/11-formulaires-modales-espace.md` | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigations hybrides, zone utile | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | `ux-forms-navigation/references/12-guide-choix-navigation.md` | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palette de commandes et stepper ; contre-exemples et composants | Choix d'architecture de navigation ou doute entre deux patrons de bascule/parcours |
 
+## ux-fundamentals-audit
+
+Auditer les fondamentaux d’une interface ou d’un parcours de bout en bout, en lecture seule. Pour « vérifie les indispensables », « audit UX complet », « on se perd entre les écrans », contrôler ensemble sécurité d’action, accessibilité, divulgation progressi…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `ux-fundamentals-audit/references/01-parcours-et-preuves.md` | Contrôles F01 à F10, essais contradictoires, gravité et preuves | Toute vérification des fondamentaux |
+
 ## ux-motion-design
 
-Motion design pour le web, les interfaces et les présentations — choisir le niveau d'intensité (sobre, expressif, spectaculaire), poser un système de mouvement (courbes, durées, chorégraphie), réaliser des effets « start-up » sans dépendance (typographie anim…
+Nommer, concevoir, régler ou auditer les animations d’interface et de présentation. Pour « la page se construit », « comment s’appelle cet effet de rebond ? », « ralentis cette transition », « anime le titre », « fluidifie le scroll », chorégraphie de lanceme…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -242,26 +253,27 @@ Motion design pour le web, les interfaces et les présentations — choisir le n
 
 ## ux-ui-design
 
-Socle de conception, d'implémentation et d'audit d'interfaces (Web, SaaS, mobile, desktop) — workflow en 10 étapes, registre des règles et niveaux de preuve, lois cognitives, architecture de l'information, feedback et états vides, accessibilité WCAG 2.2, anti…
+Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu.…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `ux-ui-design/references/00B-registre-central-regles.md` | Source unique de vérité, matrice des 6 niveaux de preuve ([N1] à [N6]), mécanismes d'arbitrage et résolution formelle des contradictions. | Toujours obligatoire (Lecture initiale systématique) |
-| `ux-ui-design/references/01-fondamentaux-cognitifs.md` | Psychologie cognitive appliquée : Lois de Fitts, Hick-Hyman, Cowan (4±1), Jakob, Tesler, Gestalt, Effet Doherty. | Toujours (Socle conceptuel d'ergonomie) |
-| `ux-ui-design/references/02-architecture-info-divulgation.md` | Divulgation progressive (3 niveaux), patterns de balayage visuel (F, Z, Layer-cake), microcopy fonctionnelle, hiérarchie par le vide (Spacers 8pt). | Toujours (Structure et lisibilité de page) |
+| `ux-ui-design/references/00B-registre-central-regles.md` | Source unique de vérité, matrice des 6 niveaux de preuve ([N1] à [N6]), mécanismes d'arbitrage et résolution formelle des contradictions. | Conflit de règles, revue formelle ou niveau de preuve à justifier |
+| `ux-ui-design/references/01-fondamentaux-cognitifs.md` | Psychologie cognitive appliquée : Lois de Fitts, Hick-Hyman, Cowan (4±1), Jakob, Tesler, Gestalt, Effet Doherty. | Charge cognitive, choix ou cible difficile |
+| `ux-ui-design/references/02-architecture-info-divulgation.md` | Divulgation progressive (3 niveaux), patterns de balayage visuel (F, Z, Layer-cake), microcopy fonctionnelle, hiérarchie par le vide (Spacers 8pt). | Architecture ou hiérarchie à revoir |
 | `ux-ui-design/references/03-onboarding-icones-feedback.md` | Minimisation du Time-to-First-Value (TTFV), Empty States constructifs, grammaire d'icônes, pattern Toast avec Undo, états de chargement (Skeleton UI vs Spinners). | Dès qu'il y a un parcours utilisateur, des formulaires ou des actions CRUD |
 | `ux-ui-design/references/04-accessibilite-typo-couleurs-motion.md` | Conformité WCAG 2.2 (AA/AAA), échelles typographiques fluides, palettes perceptuelles OKLCH, animations à valeur informative & gestion de prefers-reduced-motion. | Dès qu'on définit ou audite le Design System, les variables CSS ou l'accessibilité |
-| `ux-ui-design/references/07-anti-patterns-et-anti-slop.md` | Liste noire des anti-patterns d'interfaces IA, règles strictes d'éradication du slop visuel/structurel/textuel/code, grille et prompt d'audit pré-livraison. | Avant toute génération de code frontend ou revue de conception |
+| `ux-ui-design/references/07-anti-patterns-et-anti-slop.md` | Liste noire des anti-patterns d'interfaces IA, règles strictes d'éradication du slop visuel/structurel/textuel/code, grille et prompt d'audit pré-livraison. | Diagnostic de motifs génériques ou de surcharge |
 | `ux-ui-design/references/12-coga-humain-ia-ethique-i18n.md` | Recommandations cognitives W3C COGA, guidage des interactions Humain-IA, prévention des Dark Patterns, internationalisation (LTR/RTL) & gestion de l'état déconnecté. | Interfaces intégrant de l'IA, applications internationales ou public spécifique |
 | `ux-ui-design/references/13-conventions-icones-visionneuse.md` | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de visionneuse photo accessible | Dès qu'un écran utilise des actions en icône ou affiche des photos en grand |
 | `ux-ui-design/references/14-largeur-et-mise-en-page.md` | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit… | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
-| `ux-ui-design/references/15-signatures-slop-detectables.md` | Catalogue S1–S30 des signatures d'interface générée par IA (dont squelette `S28`, platitude stérile `S29` et mot coupé en titre `S30`) : pourquoi ça se voit, quoi faire à la place… | Avant toute génération d'interface et avant livraison ; audit « ça fait IA » |
+| `ux-ui-design/references/15-signatures-slop-detectables.md` | Catalogue S1–S33 des signatures d'interface générée par IA (dont squelette `S28`, platitude stérile `S29` et mot coupé en titre `S30`) : pourquoi ça se voit, quoi faire à la place… | Audit « ça fait IA » ou vérification d’un signal sur le rendu |
 | `ux-ui-design/references/16-brief-et-gabarits.md` | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lire`, `exposer`), gabarits HTML/CSS prêts à l'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
 | `ux-ui-design/references/17-audit-code-et-plans.md` | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécuta… | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 | `ux-ui-design/references/18-socle-excellence-et-actions.md` | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
 | `ux-ui-design/references/19-profils-sectoriels-socle.md` | Architecture 4 couches, packs sectoriels pilotes (santé/finance #84, sport/IoT #85) et approfondissement autonome hors pack + pont multi-disciplines | Dès qu'un produit touche un secteur spécifique, un outil métier complexe ou un projet neuf (Palier 3) |
 | `ux-ui-design/references/20-perception-gestalt-typo-latence.md` | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`55–75ch`, `tabular-nums`) et seuils de latence de Nielsen (`<= 100 ms`, `1 s`, `10 s`) | Travail fin sur le groupement visuel, la lecture longue, les chiffres ou les états d'attente |
 | `ux-ui-design/references/21-semiotique-et-affordances.md` | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation progressive en 3 étages | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque la surcharge dès le 1er niveau |
+| `ux-ui-design/references/22-composer-par-le-geste.md` | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans charte |
 
 ## Compléments externes (facultatifs)
 

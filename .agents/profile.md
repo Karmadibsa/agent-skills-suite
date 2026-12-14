@@ -13,6 +13,7 @@
   - un comparatif visuel **Avant / Après** plein cadre, avec repères directs sur les défauts (`Sans suite`), puis transformation au défilement (`Avec suite`) — **sans** bloc de code minimisé gadget ni colonne explicative redondante.
 
 ## Mouvement & dynamisme
+- Transition de vue automatique entre les pages de la vitrine. Conserver un repère au retour. Entrée en cascade automatique à la première découverte d’un petit groupe éditorial. Filtres, actions, erreurs et données restent immédiats. Respecter le mouvement réduit.
 - **Site vivant et réactif :** animations fluides et utiles (`pinned-horizontal-scroll`, `number-ticker` animant `24` et `73` à l'entrée, `scroll-reveal` chorégraphié GPU, micro-interactions tactiles, palette `⌘K`, barre de progression de lecture).
 - **Séquence d'ouverture startup :** ample (`~1 900 ms`), **sans bouton « Passer » visible**, interruptible silencieusement au clavier (`Escape`) ou au clic, jouée une fois par session et totalement coupée sous `prefers-reduced-motion: reduce`.
 

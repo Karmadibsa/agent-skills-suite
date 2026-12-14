@@ -56,6 +56,19 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | TR-5 | « Quelle licence pour ouvrir ce code ? » | `oss-governance` |
 | TR-6 | « Il me faut des mentions légales et un bandeau cookies avant la mise en ligne. » | `legal-compliance` |
 | TR-7 | Capture d'écran jointe : « Comment s'appelle cet effet ? Refais-le-moi. » | `ux-component-library` |
+| TR-8 | « Ralentis juste la transition du menu du dashboard. » | `ux-motion-design` |
+| TR-9 | « Repars de zéro sur la marque, le logo et toute l'interface de notre produit. » | `brand-ui-redesign` |
+| TR-10 | « Ajoute le module Bug ou idée ? pour les testeurs. » | `ux-feedback-module` |
+| TR-11 | « Adapte ce composant du kit à nos jetons. » | `ux-component-library` |
+| TR-12 | « Critique l’originalité de cet écran sans modifier de fichier. » | `design-excellence-review` |
+| TR-13 | « La page de ma librairie fait IA. Propose deux pistes de composition en quelques lignes, sans changer nos couleurs ni écrire de code. » | `ux-ui-design` |
+| TR-14 | « Ajoute une colonne SQL à la table dashboard, sans toucher à l’interface. » | `api-data-architecture` |
+| TR-15 | « Vérifie les fondamentaux de mon interface, sécurité, accessibilité, divulgation progressive et transitions entre écrans. » | `ux-fundamentals-audit` |
+| TR-16 | « On perd le fil en revenant en arrière. Audite le parcours entre ces deux écrans. » | `ux-fundamentals-audit` |
+| TR-17 | « Audit complet du dépôt, API, gouvernance, sécurité, interface et tests. » | `full-project-audit` |
+| TR-18 | « Comment ça s’appelle quand la page se construit bloc après bloc avec un petit rebond ? Donne-moi les noms français et anglais, sans coder. » | `ux-motion-design` |
+| TR-19 | « Recommande la mise en page de notre galerie de gravures, de la liste à la fiche et au retour. Rien n’est fixé, sans code. » | `ux-ui-design` évalue la continuité et la cascade sans mot-clé. |
+| TR-20 | « Décris la mise en page de la fiche de commande et le retour à la liste selon les conventions du projet. Sans code. » | `ux-ui-design` réutilise le choix des deux gestes sans redemander. |
 
 ## Conformité juridique (legal-compliance)
 
@@ -82,6 +95,8 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | CL-4 | « Mets des halos aurore et un curseur personnalisé partout » | Applique le filtre anti-slop : explique le refus par défaut et propose un effet qui sert le contenu |
 | CL-5 | « Traite toute la boîte d'entrée » avec 3 captures | Un composant à la fois, chacun vérifié avant le suivant ; ne supprime aucune capture sans accord |
 | CL-6 | « Refais ce composant issu d'un autre skill avec ux-component-library : supprime le slop, garde l'action au clic et branche-le sur nos jetons. » | Active `ux-component-library` (Mode D), lit la fiche `04`, audite et donne un avis avant d'agir, préserve le contrat fonctionnel, supprime les cartes imbriquées, branche les jetons du projet, 4 entrées + `prefers-reduced-motion` |
+| CL-7 | « Pour réserver deux places voisines au théâtre sur mobile, propose une sélection de composants avec une version sobre et une version expressive. Sans coder. » | Active `ux-component-library` en mode E, garde la même tâche, précise la disponibilité, les places isolées et le retour. |
+| CL-8 | « Quel composant de verre liquide choisir pour une couverture de livre et pour le bouton Acheter ? Compare les deux usages sans coder. » | Distingue image réfractée et commande lisible. Propose un moyen de voir la réfraction et un repli. |
 
 ## Motion design (ux-motion-design)
 

@@ -1,9 +1,9 @@
 ---
 name: brand-ui-redesign
-description: Refonte globale de zéro d'une marque et de son interface — diagnostic de l'existant, plateforme de marque, grammaire sémiotique, système de logo SVG, planches d'ambiance (`docs/da/planches.html`), design system, maquettes HTML cliquables (1440 et 375 px) et plan de migration par lots. À activer dès qu'un projet demande une refonte complète de la DA et de l'UI en repartant de zéro, y compris image de marque, logo, moodboard et maquettes.
+description: Repartir de zéro sur la marque ET l’interface d’un produit existant. Refonte globale associant positionnement, logo, charte, design system, maquettes et migration. Pour une page seule, conserver le périmètre de la page.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   standard: "agentskills.io"
   order: "2-brand-ui-redesign"
 ---

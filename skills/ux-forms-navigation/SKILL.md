@@ -1,9 +1,9 @@
 ---
 name: ux-forms-navigation
-description: Règles d'ergonomie pour les formulaires, modales, navigation, listes, kanban, statuts et l'adaptation mobile à une main / desktop clavier. Choix du bon champ selon le nombre d'options, validation inline, modales stables, sidebar ou topbar, densité et optimisation de l'espace, cibles tactiles. À activer quand une tâche crée ou audite un formulaire, un parcours multi-étapes, une navigation, une liste ou un écran à adapter au mobile ou au desktop. Complète ux-ui-design.
+description: Concevoir ou corriger un formulaire, une inscription, une modale, les erreurs de saisie, une liste, un kanban ou la navigation. Pour « pénible sur mobile », « le clavier masque le bouton », « on se perd dans les menus ». Couvre le parcours et les interactions, y compris au clavier.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.3.1"
+  version: "1.4.1"
   standard: "agentskills.io"
   order: "2-ux-forms-navigation"
 ---
@@ -35,19 +35,21 @@ metadata:
 
 Tu conçois ou corriges les écrans où l'utilisateur saisit, cherche ou se déplace : formulaires, modales, navigation, listes et tableaux de gestion. Tu choisis chaque composant selon les données réelles et le support (pouce sur mobile, clavier et souris sur desktop), pas selon l'habitude.
 
-Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi son registre, sa fiche accessibilité et, pour l'usage de la largeur sur desktop, sa fiche 14 (seuils de largeur utilisée par type d'écran [LAY-01], colonne de lecture [LAY-02]) et le gabarit `assets/gabarits/outil-metier.html` (barre latérale + liste + détail), puis contrôler avant livraison avec ses `scripts/code_check.mjs`, `scripts/slop_check.mjs` et captures page entière (`1440`/`375 px`) ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
+Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et vérifier le cas demandé. Pour un écran complet, partager le brief et la recette de `ux-ui-design` si disponible (accessibilité, `scripts/code_check.mjs`, `scripts/slop_check.mjs`, captures 1440 et 375 px). Ne lancer cette recette qu’une fois pour le livrable.
 
 # 2. Table de routage (references/)
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
-| references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Toujours, avant toute décision |
+| references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Arbitrage entre règles, audit formel ou demande de preuve |
 | references/05-desktop-et-mobile-une-main.md | Zone du pouce, cibles tactiles, navigation basse sur mobile ; densité, raccourcis clavier et focus sur desktop | Dès que l'écran doit fonctionner sur mobile, desktop ou les deux |
 | references/10-navigation-listes-kanban-statuts.md | Sidebar ou topbar, éviter les écrans dans les écrans, listes et kanban accessibles, statuts triple-codés, interfaces pour non-informaticiens | Navigation d'application, vues de gestion, listes, tableaux, statuts |
 | references/11-formulaires-modales-espace.md | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigations hybrides, zone utile | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | references/12-guide-choix-navigation.md | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palette de commandes et stepper ; contre-exemples et composants | Choix d'architecture de navigation ou doute entre deux patrons de bascule/parcours |
 
 # 3. Workflow
+
+Pour un changement d’étape ou une navigation créée, prévoir la transition de vue aller et retour même sans demande d’animation. Examiner séparément une entrée en cascade des explications à la première visite. Appliquer le choix du projet ou proposer une fois un exemple et sa version immédiate si le choix reste ouvert. Garder champs, erreurs et actions disponibles sans délai. Restaurer saisie, position et focus au retour. En mouvement réduit, afficher l’état final directement.
 
 1. **Lister les données réelles** : nombre d'options, longueur des valeurs, champs obligatoires, cas d'erreur. Pas de composant choisi avant cette liste.
 2. **Choisir le support prioritaire** depuis le profil projet (`Cible d'affichage`) ou le contexte ; charger `05` en conséquence.

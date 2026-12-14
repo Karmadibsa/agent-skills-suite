@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Connaissances &amp; Sources — Agent Skills Suite</title>
-  <meta name="description" content="Onze principes fondamentaux et trois conseils pratiques vérifiés d'interface et de données, avec bouton Copier pour mon IA, sources cliquables et démos.">
+  <meta name="description" content="Essayez les transitions de vue et les entrées en cascade, consultez les sources et composez votre sélection de conseils d’interface.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agent-skills-suite.am-creative.fr/connaissances/">
   <meta property="og:title" content="Connaissances &amp; Sources — Agent Skills Suite">
-  <meta property="og:description" content="Onze principes fondamentaux et trois conseils pratiques vérifiés d'interface et de données, avec bouton Copier pour mon IA, sources cliquables et démos.">
+  <meta property="og:description" content="Essayez les transitions de vue et les entrées en cascade, consultez les sources et composez votre sélection de conseils d’interface.">
   <link rel="canonical" href="https://agent-skills-suite.am-creative.fr/connaissances/">
   <meta name="color-scheme" content="dark light">
   <script>
@@ -54,7 +54,12 @@
   <main id="contenu" class="shell know">
     <header class="know-head">
       <h1>Manuel vivant des connaissances.</h1>
-      <p class="know-lead">D'un côté, les <strong>principes fondamentaux</strong> à appliquer partout sans négociation ; de l'autre, les <strong>conseils pratiques</strong> selon le contexte. <a class="know-da-jump" href="../composants/#styles-da">Explorer les 6 Styles &amp; DA en direct dans Composants →</a></p>
+      <p class="know-lead">Essayez les interactions, vérifiez leurs sources et composez une consigne pour votre projet. Les principes s’appliquent partout. Les conseils dépendent de votre usage.</p>
+      <nav class="know-shortcuts" aria-label="Accès rapides">
+        <a class="know-da-jump" href="#transition-de-vue">Tester une transition de vue</a>
+        <a class="know-da-jump" href="#entree-en-cascade">Rejouer une cascade</a>
+        <a class="know-da-jump" href="../composants/#styles-da">Comparer les styles</a>
+      </nav>
 
       <search class="know-tools">
         <label class="know-search">
@@ -70,13 +75,36 @@
       <p class="know-count" id="know-count" aria-live="polite"></p>
     </header>
 
+    <div id="know-lot-bar" hidden>
+      <strong id="know-lot-count"></strong>
+      <button id="know-lot-open" class="know-copy-ia" type="button" aria-haspopup="dialog">Voir ma sélection</button>
+    </div>
+    <p id="know-announce" role="status" class="visually-hidden"></p>
+    <dialog id="know-basket" aria-labelledby="basket-title">
+      <form method="dialog"><button class="know-copy-ia">Fermer</button></form>
+      <h2 id="basket-title">Ma sélection</h2>
+      <ul id="know-lot-names"></ul>
+      <label for="know-prompt">Consigne pour mon IA</label>
+      <textarea id="know-prompt" rows="8" readonly></textarea>
+      <div class="know-entry-actions">
+        <button class="know-copy-ia" id="know-lot-copy" type="button">Copier la consigne</button>
+        <button class="know-copy-ia" id="know-lot-clear" type="button">Vider la sélection</button>
+      </div>
+      <p role="status" id="know-copy-status"></p>
+    </dialog>
     <div class="know-layout">
       <aside class="know-toc" aria-label="Sommaire du manuel">
         <p class="toc-label">Principes &amp; Conseils</p>
         <nav id="know-toc-nav"></nav>
       </aside>
 
-      <div class="know-stream" id="know-list"></div>
+      <div>
+        <div id="know-empty" hidden>
+          <p>Aucune fiche ne correspond à ces critères.</p>
+          <button type="button" class="know-copy-ia" id="know-reset">Effacer les filtres</button>
+        </div>
+        <div class="know-stream" id="know-list"></div>
+      </div>
     </div>
   </main>
 
@@ -161,6 +189,7 @@
 
   <script src="../site-shell.js"></script>
   <script src="fiches.js"></script>
+  <script src="mouvement.js"></script>
   <script src="connaissances.js"></script>
   <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->
   <script src="../feedback/feedback.js"></script>

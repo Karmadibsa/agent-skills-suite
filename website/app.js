@@ -144,7 +144,9 @@
 
   /* ---------- 2. Rideau d'ouverture startup (1 fois/session, Échap/clic) ---------- */
   const curtain = document.getElementById('intro-curtain');
+  const skillCount = document.querySelectorAll('#skills .track-item').length;
   const introCounter = document.getElementById('intro-counter');
+  const demoCount = Number(document.getElementById('demo-total')?.dataset.count);
   const introDemos = document.getElementById('intro-demos');
   const introBar = document.getElementById('intro-bar-fill');
   const introReady = document.getElementById('intro-ready');
@@ -180,8 +182,8 @@
     const t0 = performance.now();
     function step(now) {
       const k = Math.min(1, (now - t0) / 1180);
-      introCounter.textContent = String(Math.round(k * 24)).padStart(2, '0');
-      introDemos.textContent = String(Math.round(k * 76)).padStart(2, '0');
+      introCounter.textContent = String(Math.round(k * skillCount)).padStart(2, '0');
+      introDemos.textContent = String(Math.round(k * demoCount)).padStart(2, '0');
       if (k < 1 && !curtain.classList.contains('is-leaving')) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -388,7 +390,7 @@
     });
   });
 
-  /* ---------- 8. Mode prompts 24 skills (Installé vs ChatGPT / Gemini web) ---------- */
+  /* ---------- 8. Mode prompts 25 skills (Installé vs ChatGPT / Gemini web) ---------- */
   const modeWrap = document.querySelector('.prompt-mode');
   if (modeWrap) {
     const modeRadios = [...modeWrap.querySelectorAll('[role="radio"]')];

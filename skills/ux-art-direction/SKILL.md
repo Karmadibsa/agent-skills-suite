@@ -1,9 +1,9 @@
 ---
 name: ux-art-direction
-description: Direction artistique d'une interface sans slop — modèle de lumière et élévation cohérents, typographie et couleurs de marque, bordures et ombres, règles d'un bon logo, archétypes produits (outil SaaS, finance, mobile grand public, productivité, agent IA) avec mots-clés de brief. À activer pour créer une identité visuelle, une charte, refondre l'esthétique d'un produit, rédiger un brief visuel pour une IA, ou conjointement avec ux-ui-design dès qu'une tâche crée un écran, une application ou une page neuve sans charte graphique existante (monde visuel et palette hors cliché de catégorie avant de coder). Complète ux-ui-design.
+description: Définir une identité visuelle, une charte graphique, des pistes de design, une palette, la typographie ou des planches d’ambiance. Aider à donner du caractère à un site trop générique ou à créer une page sans charte avec ux-ui-design. Conserver la charte validée lors d’une retouche locale.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.9.0"
+  version: "1.10.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -35,13 +35,13 @@ metadata:
 
 Tu donnes une identité visuelle cohérente et mémorable à un produit, sans sacrifier la lisibilité. Les choix esthétiques sont des [N5] : ils s'adaptent au projet et ne passent jamais devant l'accessibilité [N1] ni la clarté de la tâche.
 
-Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire aussi sa fiche accessibilité (contrastes, typographie, mouvement), sa fiche anti-slop (07), le catalogue des signatures vérifiables (15 : dégradés, halos, verre, titres en dégradé, police par défaut, logo inventé…) et le brief en 5 lignes (16), dont la ligne 2 « matière du sujet » et la ligne 4 « typo et couleur » relèvent de ce skill ; passer obligatoirement ses `scripts/code_check.mjs`, `scripts/slop_check.mjs` et les captures page entière (`1440`/`375 px`) avant livraison ; sinon, appliquer les règles ci-dessous et le registre fourni ici.
+Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et vérifier le cas demandé. Pour un écran complet, partager le brief et la recette de `ux-ui-design` si disponible (accessibilité, `scripts/code_check.mjs`, `scripts/slop_check.mjs`, captures 1440 et 375 px). Ne lancer cette recette qu’une fois pour le livrable.
 
 # 2. Table de routage (references/)
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
-| references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Toujours, avant toute décision |
+| references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Arbitrage entre règles, audit formel ou demande de preuve |
 | references/06-direction-artistique-logos-refs.md | Ce qui fait une DA premium, lumière et élévation, bordures, ombres, typographie, logos, archétypes produits et matrice de brief | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
 | references/07-monde-visuel-et-planches.md | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copie ([MB-01], [ORI-01]), outil `scripts/tirage_direction.mjs` | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
 | references/08-composition-matiere-et-critique-visuelle.md | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 3 tests visuels éliminatoires sur captures | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
@@ -50,9 +50,11 @@ Ce skill suit le workflow général de `ux-ui-design`. S'il est installé, lire 
 
 # 3. Workflow
 
-1. **Partir du produit** : lire obligatoirement `references/07-monde-visuel-et-planches.md` et `references/08-composition-matiere-et-critique-visuelle.md`, puis fixer public, usage, ton voulu et **écrire explicitement dès la ligne 1 de la réponse le mode de surface retenu (`persuader`, `opérer`, `lire` ou `exposer`)**. Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
+Pour une demande d’idées, proposer des pistes dans le format demandé, sans écrire de fichiers d’office. Pour un écran isolé sans charte, choisir une direction adaptée au contenu et la réaliser directement. Réserver les trois planches aux projets d’identité, aux refontes majeures ou à une demande de variantes. Respecter un choix délégué ou une consigne de livrer directement.
+
+1. **Partir du produit** : pour une nouvelle direction, lire `references/07-monde-visuel-et-planches.md` et `references/08-composition-matiere-et-critique-visuelle.md`, puis fixer public, usage, ton voulu et **préciser dans le brief le mode de surface retenu (`persuader`, `opérer`, `lire` ou `exposer`)**. Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
 1b. **Monde visuel et signature propre** avec la fiche `07` et la section 5 : mécanisme unique, ornière de la catégorie et son contraire prévisible, sept références du public, un procédé visuel qui en découle (au besoin, lancer `scripts/tirage_direction.mjs` pour casser les réflexes).
-1c. **Planches d'ambiance (`docs/da/planches.html`)** [MB-01] : pour toute nouvelle identité ou refonte graphique majeure, produire 3 planches **à architectures de composition distinctes** (fiche `08` §1, jamais 3 recolorisations du squelette IA `S28`) avec vraie typographie d'affichage, matière maîtrisée et vrai objet manipulable, puis faire choisir ou combiner par l'utilisateur (en mode non interactif, choisir et motiver). Dispenser sur un petit correctif ou une charte déjà validée.
+1c. **Planches d'ambiance (`docs/da/planches.html`)** [MB-01] : pour toute nouvelle identité ou refonte graphique majeure, produire 3 planches **à architectures de composition distinctes** (fiche `08` §1, jamais 3 recolorisations du squelette IA `S28`) avec vraie typographie d'affichage, matière maîtrisée et vrai objet manipulable, puis faire choisir ou combiner par l'utilisateur (si le choix est délégué ou en mode non interactif, choisir et motiver). Dispenser sur un petit correctif ou une charte déjà validée.
 2. **Fixer les tokens** avant les écrans : couleurs (OKLCH, neutres teintés, une couleur d'accent), échelle typographique, rayons concentriques, espacement 8 pt, élévation.
 3. **Définir un modèle de lumière unique** : une seule source, ombres calibrées à deux couches seulement pour les vrais calques, micro-grain ou arêtes lumineuses maîtrisés, bordures fines pour les séparations.
 4. **Choisir un ou deux moments forts** par page (objet interactif réel, composition asymétrique, frontispice marquant) et garder le reste calme.

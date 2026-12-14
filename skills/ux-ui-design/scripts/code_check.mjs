@@ -7,7 +7,7 @@
  *
  * Contrôles (détail et raison : fiche 17 §3) :
  *   CSS  K1 couleur en dur hors variables · K2 ombre hors échelle · K3 trait + grande ombre sur la même surface
- *        K4 ease-in · K5 durée > 300 ms · K6 transition: all · K7 animation de la mise en page (width, top…)
+ *        K4 ease-in · K5 durée ou délai > 300 ms · K6 transition: all · K7 animation de la mise en page (width, top…)
  *        K8 scale(0) · K9 aucun prefers-reduced-motion · K10 focus retiré sans remplacement
  *        K11 texte < 14 px · K12 interligne < 1,3 sur du texte courant · K13 interlettrage abusif · K14 texte en dégradé
  *        K27 sur-titre uppercase répété · K28 police système en titre
@@ -53,6 +53,23 @@ const add = (id, sev, file, line, excerpt, msg, raw) => {
 };
 
 const ms = (v) => (/ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000);
+// Les virgules de var(), steps() et cubic-bezier() ne séparent pas des effets.
+// Conserver les temps littéraux et les replis simples, sans calculer la cascade.
+function motionTimes(prop, value) {
+  let flat = value.replace(/var\(\s*--[\w-]+\s*,\s*([+-]?[\d.]+m?s)\s*\)/gi, '$1');
+  while (/\([^()]*\)/.test(flat)) flat = flat.replace(/\([^()]*\)/g, ' ');
+  let duration = 0, delay = 0;
+  for (const effect of flat.split(',')) {
+    const times = effect.toLowerCase().split(/\s+/)
+      .filter((t) => /^[+-]?(?:\d*\.)?\d+m?s$/.test(t)).map(ms);
+    if (prop.endsWith('-delay')) delay = Math.max(delay, times[0] ?? 0);
+    else {
+      duration = Math.max(duration, times[0] ?? 0);
+      delay = Math.max(delay, times[1] ?? 0);
+    }
+  }
+  return { duration, delay };
+}
 const px = (v) => { const n = parseFloat(v); if (/rem$|em$/.test(v)) return n * 16; if (/px$/.test(v)) return n; return NaN; };
 const TEXT_SEL = /(^|[\s,>+~])(body|p|li|dd|td|th|blockquote|figcaption|label)(?![\w-])(?![^,]*::?(before|after|marker))/;
 let motionSeen = null, reducedSeen = false;
@@ -76,7 +93,7 @@ function walkCss(css, lineOffset, visit, onBlock) {
       }
       buf = ''; bufLine = line;
       if (ch === '}') { const b = stack.pop(); if (b && onBlock) onBlock(b); }
-    } else { if (!buf.trim() && ch !== '\n') bufLine = line; buf += ch; }
+    } else { buf += ch; }
     if (ch === '\n') line++;
   }
 }
@@ -100,12 +117,15 @@ function checkCss(css, file, raw, lineOffset = 0) {
     if (/^(transition|animation)(-timing-function)?$/.test(prop) && /(^|[\s,])ease-in(?!-)/.test(value)) {
       add('K4', 'fort', file, line, ex, 'ease-in fait démarrer lentement : une interface doit répondre tout de suite (ease-out, ou ease-in-out pour un déplacement).', raw);
     }
-    // K5 : durée > 300 ms
-    if (/^(transition|animation)(-duration)?$/.test(prop)) {
-      const durs = (value.match(/(\d*\.?\d+)(ms|s)\b/g) || []).map(ms);
-      const d = prop.endsWith('-duration') || prop === 'animation' ? Math.max(0, ...durs) : Math.max(0, ...value.split(',').map((t) => { const m = t.match(/(\d*\.?\d+)(ms|s)\b/); return m ? ms(m[0]) : 0; }));
-      if (d > 300) add('K5', 'à vérifier', file, line, ex, `Durée de ${d} ms : au-delà de 300 ms, un geste paraît lent. Raccourcir, ou justifier avec « slop-ok: raison ».`, raw);
-      if (motionSeen === null && d > 0) motionSeen = { file, line };
+    // K5 : le second temps d’un raccourci CSS est le délai avant le départ.
+    if (/^(transition|animation)(-duration|-delay)?$/.test(prop)) {
+      const { duration, delay } = motionTimes(prop, value);
+      const signals = [];
+      if (duration > 300) signals.push('Durée de ' + duration + ' ms');
+      if (delay > 300) signals.push('Délai de départ de ' + delay + ' ms');
+      if (signals.length) add('K5', 'à vérifier', file, line, ex,
+        signals.join(' · ') + '. Vérifier le temps d’accès à la donnée et le bénéfice du mouvement.', raw);
+      if (motionSeen === null && duration > 0) motionSeen = { file, line };
     }
     // K6 : transition: all
     if ((prop === 'transition' && /(^|,)\s*all\b/.test(value)) || (prop === 'transition-property' && /\ball\b/.test(value))) {
