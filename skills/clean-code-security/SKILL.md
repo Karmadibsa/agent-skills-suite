@@ -3,7 +3,7 @@ name: clean-code-security
 description: Socle maître de qualité logicielle, d'architecture propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racine). À activer dès qu'on écrit, refactorise, audite ou sécurise du code source, y compris sur une demande courte (« vérifie la qualité du code », « refactorise ce module », « ajoute cette fonctionnalité proprement »). Oriente vers api-data-architecture, qa-perf-observability, maintenance-incident, release-deployment, synthetic-data ou oss-governance pour les sujets spécialisés.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
   standard: "agentskills.io"
   order: "4-code-security"
 ---
@@ -75,6 +75,7 @@ Les fichiers de référence du dossier references/ doivent être consultés selo
 | references/06-etats-metier-et-precision-numerique.md | Machines à états finis, transitions interdites, idempotence (#150) ; précision numérique, monnaie sans float binaire, arrondis, unités et fuseaux horaires (#152) | Statuts métier critiques, paiements, facturation, mesures physiques, dates/fuseaux |
 | references/07-securite-design-et-contrats.md | Modèle de menaces léger, fail-closed, chaîne de dépendances (#135), préconditions aux frontières, erreurs typées sans catch silencieux (#142) | Conception d'une fonction critique, gestion d'accès, dépendance ou contrat d'erreur |
 | references/08-ingenierie-ia-prompts-et-evals.md | Séparation consignes/données, sorties structurées validées, jeu d'eval fixe avant retouche et validité des mesures (#174, #175, #177) | Fonctionnalité LLM/agent, prompt applicatif, évaluation ou benchmark de modèle |
+| references/09-architecture-graphes-et-resilience.md | Monolithe modulaire d'abord, graphe de dépendances acyclique (DAG), SWEBOK pragmatique, timeouts, réessais idempotents, circuit breaker et dégradation gracieuse (#129, #136, #139, #151) | Décision d'architecture, découpage de modules, appels réseau ou tolérance aux pannes |
 
 ## Skills spécialisés de la même famille
 

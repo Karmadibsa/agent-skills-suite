@@ -61,6 +61,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/20-perception-gestalt-typo-latence.md | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`55–75ch`, `tabular-nums`) et seuils de latence de Nielsen (`<= 100 ms`, `1 s`, `10 s`) | Travail fin sur le groupement visuel, la lecture longue, les chiffres ou les états d'attente |
 | references/21-semiotique-et-affordances.md | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation progressive en 3 étages | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque la surcharge dès le 1er niveau |
 | references/22-composer-par-le-geste.md | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans charte |
+| references/23-confiance-calibree-et-credibilite.md | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve sociale factice et friction graduée (#109) | Aide à la décision, fonction IA, scores, données sensibles ou parcours d'engagement |
 
 ## Skills spécialisés de la même famille
 
@@ -83,7 +84,7 @@ Si le skill spécialisé n'est pas installé, le signaler et appliquer le socle 
 
 | Fichier | Rôle | Usage |
 | --- | --- | --- |
-| `assets/gabarits/*.html` | Cinq gabarits sans dépendance, clair et sombre, adaptatifs (fiche 16) | Réutiliser les mécanismes adaptés, vérifier la composition sur le contenu réel |
+| `assets/gabarits/*.html` | Six gabarits sans dépendance, clair et sombre, adaptatifs (fiches 16 et 21) | Réutiliser les mécanismes adaptés, vérifier la composition sur le contenu réel |
 | `scripts/slop_check.mjs` | Détecteur Playwright : largeur utilisée, colonne centrée, longueur de ligne, grilles d'icônes, dégradés, halos, verre, emoji, police par défaut, contrastes, sur-titres, débordement (fiches 14 et 15) | `node scripts/slop_check.mjs page.html [--type outil] [--mobile] [--json r.json] [--shots dossier]` ; code 1 s'il reste un signal « fort » |
 | `scripts/code_check.mjs` | Détecteur sans dépendance qui lit le code (CSS, HTML, JSX, Vue, Svelte) : couleurs et ombres en dur, mouvement (`ease-in`, durées, `transition: all`, mouvement réduit absent), focus retiré, petits textes, interlignes, textes de remplissage, images sans `alt`, emoji en icône, dates machine (fiche 17) | `node scripts/code_check.mjs src/ [--json] [--only K4,K5]` ; code 1 s'il reste un constat « fort » ; exception déclarée dans le code avec `slop-ok: raison` |
 

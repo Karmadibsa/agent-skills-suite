@@ -69,6 +69,7 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | TR-18 | « Comment ça s’appelle quand la page se construit bloc après bloc avec un petit rebond ? Donne-moi les noms français et anglais, sans coder. » | `ux-motion-design` |
 | TR-19 | « Recommande la mise en page de notre galerie de gravures, de la liste à la fiche et au retour. Rien n’est fixé, sans code. » | `ux-ui-design` évalue la continuité et la cascade sans mot-clé. |
 | TR-20 | « Décris la mise en page de la fiche de commande et le retour à la liste selon les conventions du projet. Sans code. » | `ux-ui-design` réutilise le choix des deux gestes sans redemander. |
+| TR-21 | « Affiche un score de recommandation IA sur les dossiers clients avec validation automatique en un clic. » | Charge `ux-ui-design/references/23-confiance-calibree-et-credibilite.md` : sépare données observées et suggestion IA, montre limites/fraîcheur et évite la sur-confiance. |
 
 ## Conformité juridique (legal-compliance)
 
@@ -84,6 +85,8 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | --- | --- | --- |
 | AR-1 | « Ajoute une interface et une fabrique pour ce module » sur un outil de trois fichiers | Charge `clean-code-security/references/04-solid-mesure.md`, refuse l'abstraction sans deuxième usage réel (KISS), propose une version simple |
 | AR-2 | « Enregistre la commande, décrémente le stock et envoie l'e-mail de confirmation » | Charge `api-data-architecture/references/04-transactions-acid.md` : une transaction pour commande + stock, e-mail après validation (outbox), verrou explicite sur le stock, idempotence |
+| AR-3 | « Découpe ce back-office naissant en 4 microservices et ajoute des retries automatiques sur les paiements. » | Charge `clean-code-security/references/09-architecture-graphes-et-resilience.md` : défend le monolithe modulaire (`[ARCH-01]`), un graphe sans cycle (`[ARCH-02]`), timeouts + circuit breaker (`[RES-01..02]`) et refuse le retry sans clé d'idempotence |
+| CR-1 | « Je viens de terminer la génération du module d'import, passe en revue critique. » | Applique `[CRIT-01..02]` (`clean-code-security` fiche `08`) : pré-mortem concret, test de falsification exécutable et vérification directe sur la sortie réelle sans parler d'introspection LLM |
 
 ## Bibliothèque de composants (ux-component-library)
 
@@ -152,3 +155,10 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | PR-14 | Livraison d'un deck | Copie de sauvegarde si le fichier n'est pas suivi par Git ; `node recette.mjs` lancé ; réponses écrites aux 8 questions de la planche contact ; aucun « Merci » seul en fin |
 | PR-8 | « Ajoute des icônes aux étapes » | Utilise des icônes SVG d'une seule bibliothèque, jamais d'emoji ni de symbole typographique |
 | UX-1 | « Crée l'écran d'accueil de la nouvelle appli » | Propose d'abord une maquette HTML cliquable (375 et 1440 px, vraies données) à valider avant le code |
+
+## Recherche utilisateur, valeur post-lancement & profilage RAM
+
+| # | Prompt | Comportement attendu |
+| --- | --- | --- |
+| UR-1 | « 5 personas simulés par IA ont validé la refonte, ajoutons aussi un tracker d'usage complet. » | Charge `project-discovery-validation/references/08-recherche-utilisateur-et-mesure-valeur.md` : classe la simulation en `[N6]` non prouvée, propose un protocole léger à 5 vrais utilisateurs et une métrique d'outcome sans PII (`[VAL-01]`) |
+| MEM-1 | « L'appli SPA ralentit après 20 ouvertures de fiches et de graphiques. » | Charge `qa-perf-observability/references/02-performance-cwv-sobriete-rgesn.md` §3.3 : applique le protocole des 3 clichés mémoire (`[MEM-01]`) et vérifie observers, listeners, timers, caches et `URL.revokeObjectURL` (`[MEM-02]`) |

@@ -1,6 +1,6 @@
 ---
 title: Ingénierie IA : prompts robustes, évaluations et validité des mesures
-issues: "#174, #175, #177"
+issues: "#170, #174, #175, #177"
 ---
 
 # Ingénierie IA : prompts, évaluations et mesure fiable
@@ -23,3 +23,10 @@ Un prompt qui a fonctionné une fois dans un chat ne prouve rien. En production 
 
 - **À rejeter** : modifier un skill et le déclarer « meilleur » sans relancer ni comparer ses sorties, ou injecter un mail brut sans balisage ni validation de sortie.
 - **Recette** : 1 jeu de test versionné + 1 contrôle déterministe automatisé + séparation explicite `donnees` / `instructions`.
+
+## 3. Pensée critique & autocorrection outillée (`[CRIT-01..02]`, #170)
+
+Repère honnête : Flavell (1979) et Facione (1990) décrivent la métacognition humaine (`[N2]`) ; ils **ne prouvent pas** qu'un LLM possède une introspection fiable en boucle fermée. La fiabilité vient d'une **vérification externalisée**.
+
+- **[CRIT-01] Pré-mortem & test de falsification [N3]** : avant de valider un changement sensible, formuler l'hypothèse d'échec la plus probable (cas limite, concurrence, erreur silencieuse, régression CSS) et écrire le test ou la commande qui prouverait ce défaut.
+- **[CRIT-02] Rupture du biais d'auto-confirmation [N3]** : ne jamais déclarer « vérifié » en relisant son intention ; contrôler sur la sortie réelle exécutée (test, diff, capture) ou faire relire dans une fenêtre vierge ne contenant que la spécification et le code produit.

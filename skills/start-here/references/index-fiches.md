@@ -51,6 +51,7 @@ Socle maître de qualité logicielle, d'architecture propre (KISS, SOLID mesuré
 | `clean-code-security/references/06-etats-metier-et-precision-numerique.md` | Machines à états finis, transitions interdites, idempotence (#150) ; précision numérique, monnaie sans float binaire, arrondis, unités et fuseaux horaires (#152) | Statuts métier critiques, paiements, facturation, mesures physiques, dates/fuseaux |
 | `clean-code-security/references/07-securite-design-et-contrats.md` | Modèle de menaces léger, fail-closed, chaîne de dépendances (#135), préconditions aux frontières, erreurs typées sans catch silencieux (#142) | Conception d'une fonction critique, gestion d'accès, dépendance ou contrat d'erreur |
 | `clean-code-security/references/08-ingenierie-ia-prompts-et-evals.md` | Séparation consignes/données, sorties structurées validées, jeu d'eval fixe avant retouche et validité des mesures (#174, #175, #177) | Fonctionnalité LLM/agent, prompt applicatif, évaluation ou benchmark de modèle |
+| `clean-code-security/references/09-architecture-graphes-et-resilience.md` | Monolithe modulaire d'abord, graphe de dépendances acyclique (DAG), SWEBOK pragmatique, timeouts, réessais idempotents, circuit breaker et dégradation gracieuse (#129, #136, #139,… | Décision d'architecture, découpage de modules, appels réseau ou tolérance aux pannes |
 
 ## decision-reporting
 
@@ -148,6 +149,7 @@ Référentiel scientifique et méthodologique de cadrage produit, d'analyse de l
 | `project-discovery-validation/references/05-arbitrage-technique-stack-couts.md` | Local-First vs Cloud, coût total (TCO à 0 €/mois), dépendances externes, portabilité des données, hébergements statiques/edge gratuits (Netlify, Vercel, Cloudflare Pages, GitHub P… | Lors du choix de la stack ou de l'évaluation de faisabilité technique. |
 | `project-discovery-validation/references/06-validation-terrain-prototypes-html.md` | Protocole de maquettes HTML interactives réalistes avec module « Bug ou idée ? » embarqué et tests utilisateurs (Nielsen segmenté + The Mom Test). | Avant de passer au développement complet (Gate 2). |
 | `project-discovery-validation/references/07-anti-patterns-produit-et-cas.md` | Catalogue des 8 anti-patterns produit, 3 études de cas Avant/Après, prompt maître et protocole de benchmark (Avec vs Sans Skill 0). | Lors de tout arbitrage de périmètre MVP ou revue d'idées. |
+| `project-discovery-validation/references/08-recherche-utilisateur-et-mesure-valeur.md` | Hiérarchie stricte des preuves UX (terrain vs simulation IA), protocole test d'utilisabilité léger, Service Blueprint minimal et boucle de valeur post-lancement RGPD (#77, #122). | Avant/après lancement, préparation de tests avec de vraies personnes ou mesure de valeur produit. |
 
 ## qa-perf-observability
 
@@ -278,6 +280,7 @@ Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour 
 | `ux-ui-design/references/20-perception-gestalt-typo-latence.md` | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`55–75ch`, `tabular-nums`) et seuils de latence de Nielsen (`<= 100 ms`, `1 s`, `10 s`) | Travail fin sur le groupement visuel, la lecture longue, les chiffres ou les états d'attente |
 | `ux-ui-design/references/21-semiotique-et-affordances.md` | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation progressive en 3 étages | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque la surcharge dès le 1er niveau |
 | `ux-ui-design/references/22-composer-par-le-geste.md` | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans charte |
+| `ux-ui-design/references/23-confiance-calibree-et-credibilite.md` | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve sociale factice et friction graduée (#109) | Aide à la décision, fonction IA, scores, données sensibles ou parcours d'engagement |
 
 ## Compléments externes (facultatifs)
 

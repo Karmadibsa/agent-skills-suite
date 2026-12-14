@@ -64,6 +64,7 @@ Tu agis comme un Product Manager & Chercheur UX rigoureux, jamais comme un exéc
 | references/05-arbitrage-technique-stack-couts.md | Local-First vs Cloud, coût total (TCO à 0 €/mois), dépendances externes, portabilité des données, hébergements statiques/edge gratuits (Netlify, Vercel, Cloudflare Pages, GitHub Pages) et matrice Build vs Open Source. | Lors du choix de la stack ou de l'évaluation de faisabilité technique. |
 | references/06-validation-terrain-prototypes-html.md | Protocole de maquettes HTML interactives réalistes avec module « Bug ou idée ? » embarqué et tests utilisateurs (Nielsen segmenté + The Mom Test). | Avant de passer au développement complet (Gate 2). |
 | references/07-anti-patterns-produit-et-cas.md | Catalogue des 8 anti-patterns produit, 3 études de cas Avant/Après, prompt maître et protocole de benchmark (Avec vs Sans Skill 0). | Lors de tout arbitrage de périmètre MVP ou revue d'idées. |
+| references/08-recherche-utilisateur-et-mesure-valeur.md | Hiérarchie stricte des preuves UX (terrain vs simulation IA), protocole test d'utilisabilité léger, Service Blueprint minimal et boucle de valeur post-lancement RGPD (#77, #122). | Avant/après lancement, préparation de tests avec de vraies personnes ou mesure de valeur produit. |
 
 ## 3. Workflow Obligatoire en 7 Étapes
 
