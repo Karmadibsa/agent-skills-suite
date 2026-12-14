@@ -8,6 +8,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 - `ux-ui-design` 3.13.0 et `ux-motion-design` 1.5.0 examinent la transition de vue et l’entrée en cascade dès la conception. Le profil distingue les deux décisions, y compris pour un affichage immédiat.
 - La vitrine propose deux expériences sur des estampes avec retour, ralenti et version immobile. Le manuel filtre aussi le sommaire, mémorise une sélection et permet la copie manuelle de la consigne.
+- Le catalogue assemble le style courant, les composants et les conseils cochés dans une consigne consultable avant copie. Les éléments peuvent être retirés individuellement.
 
 ### Atelier et choix des composants du 14 décembre 2026
 

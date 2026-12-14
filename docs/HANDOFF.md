@@ -6,6 +6,8 @@ Mise à jour du 14 décembre 2026. À lire en premier par toute nouvelle session
 
 Le profil distingue la transition de vue et l’entrée en cascade. Le choix peut être automatique, à valider ou immédiat. `ux-ui-design` évalue les deux à la création d’écran. Cas TR-19 et TR-20. Lors d’un essai indépendant sur une galerie sans mention d’animation, le skill a proposé un agrandissement de l’estampe et le cartel immédiat. Les fiches C4 et C5 du manuel proposent des exemples rejouables et rejoignent la sélection de connaissances (#123, #189, #222). Vérifier avec `node scripts/smoke_site.mjs --knowledge`. La prochaine étape concerne l’association d’une sélection de composants avec un style et une intention de mouvement, en conservant la possibilité de les modifier séparément.
 
+Le premier parcours commun est disponible. Depuis le manuel, ajouter des connaissances, puis sélectionner des composants. Dans « Composer la consigne », cocher les fiches à joindre et relire le résultat. Les composants et connaissances sont mémorisés localement. Le style et les personnalisations restent propres à la page ouverte.
+
 ## Mise à jour locale du 14 décembre 2026
 
 Priorité au skill. La refonte du parcours de sélection sur la vitrine reste une étape ultérieure. La suite comprend 25 skills et 117 fiches distinctes. Le mode E de `ux-component-library` 1.3.0 compare des solutions sur la même tâche. Ouvrir [l’atelier](../skills/ux-component-library/assets/atelier.html) en local ou lire sa [fiche](../skills/ux-component-library/references/07-demonstration-en-contexte.md). La recherche locale couvre 80 entrées de catalogue et 3 scènes indépendantes. Les idées de la fiche 06 ne sont pas des démos validées.

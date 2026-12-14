@@ -1,4 +1,4 @@
-/* Quatorze fiches (11 principes, 3 conseils) vérifiées avec sources cliquables. */
+/* Principes et conseils avec sources cliquables. */
 window.CONNAISSANCES_FICHES = [
   {
     id: 'charge-cognitive-hick',

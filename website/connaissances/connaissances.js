@@ -43,13 +43,7 @@
     return node;
   };
 
-  const ficheBlock = (f, indent = '') => [
-    `${indent}— ${f.titre} (${f.nature !== 'conseil' ? 'principe non négociable' : 'conseil selon contexte'}, ${f.niveau})`,
-    `${indent}Règle : ${f.article[0]?.p || f.resume}`,
-    f.article[1]?.p ? `${indent}Mise en œuvre : ${f.article[1].p}` : '',
-    f.article[2]?.p ? `${indent}Limite à respecter : ${f.article[2].p}` : '',
-    `${indent}Référence : ${f.skill.label} (${f.source})`
-  ].filter(Boolean).join('\n');
+  const { lire, key:LOT_KEY, consigne:promptForLot } = window.selectionConnaissances;
 
   async function copyPromptIA(f, btn) {
     const text = promptForLot([f]);
@@ -67,27 +61,11 @@
   }
 
   /* ---------- Lot de connaissances (comme le lot de composants) ---------- */
-  const LOT_KEY = 'ass-knowledge-lot';
-  let lot = [];
-  try { lot = JSON.parse(localStorage.getItem(LOT_KEY)) || []; } catch { lot = []; }
-  lot = [...new Set(Array.isArray(lot) ? lot : [])].filter((id) => FICHES.some((f) => f.id === id));
+  let lot = lire().map(f => f.id);
   const lotBar = document.getElementById('know-lot-bar');
   const lotCount = document.getElementById('know-lot-count');
   const lotNames = document.getElementById('know-lot-names');
   const lotAnnounce = document.getElementById('know-announce');
-
-  const promptForLot = (items) => {
-    const p = items.filter((f) => f.nature !== 'conseil');
-    const c = items.filter((f) => f.nature === 'conseil');
-    return [
-      'Vérifie ces connaissances sur l’interface en cours. Explique ce que tu as changé, testé ou laissé de côté.',
-      ...(items.some(f => f.composant.motion) ? ['Pour chaque mouvement choisi, applique la convention du projet. Si rien n’est décidé, propose une fois le geste et une alternative immédiate pour validation. Préserve le focus et respecte la réduction de mouvement.'] : []),
-      ...(p.length ? ['', `Principes fondamentaux à respecter partout (${p.length}) :`, ...p.map((f) => ficheBlock(f, '  '))] : []),
-      ...(c.length ? ['', `Conseils pratiques à appliquer si le contexte s'y prête (${c.length}) :`, ...c.map((f) => ficheBlock(f, '  '))] : []),
-      '',
-      'En cas de conflit, le niveau de preuve le plus solide (N1 > N2 > … > N6) l\'emporte.'
-    ].join('\n');
-  };
 
   const basket = document.getElementById('know-basket');
   const prompt = document.getElementById('know-prompt');

@@ -128,15 +128,39 @@
       <p class="lot-text"><strong id="lot-count"></strong> <span id="lot-names" class="lot-names"></span></p>
       <div class="lot-actions">
         <button type="button" class="btn btn-ghost" id="lot-clear">Vider</button>
-        <button type="button" class="btn btn-primary" id="lot-copy">Copier le prompt du lot</button>
+        <button type="button" class="btn btn-primary" id="lot-review" aria-haspopup="dialog">Composer la consigne</button>
       </div>
     </div>
   </div>
+  <dialog id="manual-copy" aria-labelledby="manual-title">
+    <form method="dialog"><button class="btn btn-ghost">Fermer</button></form>
+    <h2 id="manual-title">Copie manuelle</h2>
+    <label for="manual-content">Le navigateur a bloqué la copie. Copiez le texte sélectionné.</label>
+    <textarea readonly rows="9" id="manual-content"></textarea>
+  </dialog>
+  <dialog id="lot-editor" aria-labelledby="lot-title">
+    <form method="dialog"><button class="btn btn-ghost">Fermer</button></form>
+    <h2 id="lot-title">Mon projet</h2>
+    <p id="lot-style"></p>
+    <ol id="lot-items"></ol>
+    <fieldset id="lot-guidance">
+      <legend>Conseils à joindre</legend>
+      <p>Les fiches de votre sélection et les deux gestes de mouvement sont proposés ici. Cochez uniquement ce qui convient à ce projet.</p>
+      <div id="lot-options"></div>
+      <a href="../connaissances/" target="_blank" rel="noopener">Parcourir les connaissances dans un nouvel onglet ↗</a>
+    </fieldset>
+    <label for="lot-preview">Aperçu de la consigne</label>
+    <textarea readonly rows="6" id="lot-preview"></textarea>
+    <button type="button" class="btn btn-primary" id="lot-copy">Copier la consigne</button>
+    <span role="status" id="lot-status"></span>
+  </dialog>
   <dialog id="comp-dialog" class="comp-dialog" closedby="any" aria-labelledby="d-title"></dialog>
   <p class="visually-hidden" id="announce" aria-live="polite"></p>
 
   <script src="../site-shell.js"></script>
   <script src="../styles-da.js"></script>
+  <script src="../connaissances/fiches.js"></script>
+  <script src="../connaissances/selection.js"></script>
   <script src="catalog.js"></script>
   <script src="library.js"></script>
   <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->
