@@ -4,41 +4,41 @@ Date : 14 décembre 2026 · Base : `dev` (`9d19a10`) · Branche auditée : `feat
 
 ## 1. Périmètre exact des évolutions à auditer
 
-La branche `feat/retours-skills-dec12` regroupe trois lots successifs (sans modification de `website/`, qui avance séparément) :
+La branche `feat/retours-skills-dec12` regroupe quatre lots successifs (sans modification de `website/`, qui avance séparément) :
 
 1. **Lot 1 (`14d1d5d`) — Retours terrain PWA sport (`#187`), Portfolio vivant (`#188`) & Documentation vivante (`#225`)** :
    - `shared/skill-preamble.md` propagé aux 25 `SKILL.md` (`Mode de retours`, synthèse des lots dictés, règles durables dans le dépôt).
    - `skills/product-spec-docs/` `2.1.0` (`05-documentation-vivante.md`, `06-portail-contrats-exports.md`, `07-reprise-humaine.md`, `assets/reprise/*`, routage sur 7 skills).
-   - `00B-registre-central-regles.md` (`ACC-05` pseudo-éléments + `getAnimations({ subtree: true }).length === 0`, `MOT-01` piloté vs déclenché à durée fixe + `view-transition-name` transitoire, `MET-01` métaphore fidèle).
-   - `skills/ux-ui-design/scripts/code_check.mjs` (`K9` pseudo-éléments), `skills/ux-motion-design/assets/verif-mouvement.mjs`, `skills/ux-ui-design/assets/gabarits/page-liens-rencontre.html`, `skills/ux-art-direction/references/11-illustrations-objets-et-metaphores.md`, `skills/start-here/references/passation-et-changement-outil.md`.
+   - `00B-registre-central-regles.md` (`ACC-05` pseudo-éléments + `getAnimations({ subtree: true }).length === 0`, `MOT-01`, `MET-01`), `code_check.mjs` (`K9`), `verif-mouvement.mjs`, `page-liens-rencontre.html`, `11-illustrations-objets-et-metaphores.md`, `passation-et-changement-outil.md`.
 2. **Lot 2 (`a928436`) — Grappe G6, confiance calibrée (`#109`), recherche UX/valeur (`#77`/`#122`), autocorrection (`#170`) & RAM (`#57`)** :
-   - `skills/clean-code-security/references/09-architecture-graphes-et-resilience.md` (`[ARCH-01..03]`, `[RES-01..03]`).
-   - `skills/ux-ui-design/references/23-confiance-calibree-et-credibilite.md` (`[TRUST-01..04]`).
-   - `skills/project-discovery-validation/references/08-recherche-utilisateur-et-mesure-valeur.md` (`[UXR-01..03]`, `[VAL-01..02]`).
-   - Enrichissements `[CRIT-01..02]` (`clean-code-security/references/08-...`) et `[MEM-01..02]` (`qa-perf-observability/references/02-...`).
-3. **Lot 3 (ce commit) — Vagues `M3`/`M4` en 8 lots transverses (`58` issues)** :
-   - **Packs sectoriels** (`#84`–`#87`) : `ux-ui-design/references/19-profils-sectoriels-socle.md` (`[MED-01..04]`, `[FIN-01..04]`, `[SAAS-01..03]`, `[ECOM-01..03]`).
-   - **Facteurs humains & inclusion** (`#71`, `#88`, `#90`, `#91`, `#95`, `#96`, `#100`, `#119`, `#120`) : `ux-ui-design/references/24-facteurs-humains-ergonomie-et-inclusion.md`.
-   - **IA, wayfinding & UX writing** (`#74`, `#103`–`#106`, `#108`, `#118`) : `ux-forms-navigation/references/13-architecture-info-wayfinding-et-voix.md`.
-   - **Animation/cinéma & matières/génératif** (`#55`, `#58`, `#59`, `#73`, `#107`, `#113`–`#117`) : `ux-motion-design/references/04-principes-animation-cinema-et-espace.md` et `ux-art-direction/references/12-grammaires-lumiere-matieres-et-generatif.md`.
-   - **Exigences, DDD, algo & concurrence** (`#110`, `#130`–`#132`, `#137`, `#153`, `#167`) : `clean-code-security/references/10-ddd-complexite-algo-et-concurrence.md`.
-   - **Pipelines, gouvernance, séries temporelles, risques & FinOps** (`#94`, `#133`, `#141`, `#145`, `#154`, `#159`, `#161`–`#163`, `#165`, `#166`) : `api-data-architecture/references/06-pipelines-gouvernance-contrats-et-privacy.md`, `ux-dataviz-admin/references/14-series-temporelles-optimisation-et-risques.md`, `qa-perf-observability/references/02-performance-cwv-sobriete-rgesn.md` (§3.4).
-   - **Builds reproductibles & config** (`#144`, `#155`) : `release-deployment/references/01-builds-reproductibles-et-config.md`.
-   - **Collaboration humain-IA & catalogue anti-patterns** (`#65`, `#146`, `#169`, `#171`–`#173`, `#176`, `#182`) : `start-here/references/collaboration-humain-ia-et-capitalisation.md`, `ux-ui-design/references/12-...` (§2.3 `[AIUI-01..03]`) et `ux-ui-design/references/07-...` (répertoire des 22 anti-patterns UX).
-   - **Évaluations** : `15` nouveaux scénarios ajoutés dans `evals/scenarios.md` (`RX-10..15`, `AR-3`, `CR-1`, `UR-1`, `MEM-1`, `SC-1`, `FH-1`, `IA-1`, `MO-1`, `DA-1`, `DD-1`, `DP-1`, `ST-1`, `RD-1`, `CO-1`).
+   - `clean-code-security/references/09-architecture-graphes-et-resilience.md` (approfondie au Lot 4), `ux-ui-design/references/23-confiance-calibree-et-credibilite.md`, `project-discovery-validation/references/08-recherche-utilisateur-et-mesure-valeur.md`, `[CRIT-01..02]` et `[MEM-01..02]`.
+3. **Lot 3 (`a7fa9ef`) — Vagues `M3`/`M4` en 8 lots transverses (`58` issues)** :
+   - Packs sectoriels (`#84`–`#87`), facteurs humains (`#71`, `#88`, `#90`, `#91`, `#95`, `#96`, `#100`, `#119`, `#120`), IA/wayfinding/voix (`#74`, `#103`–`#106`, `#108`, `#118`), animation/matières/génératif (`#55`, `#58`, `#59`, `#73`, `#107`, `#113`–`#117`), exigences/DDD/algo/concurrence (`#110`, `#130`–`#132`, `#137`, `#153`, `#167`), pipelines/gouvernance/séries temporelles/risques/FinOps (`#94`, `#133`, `#141`, `#145`, `#154`, `#159`, `#161`–`#163`, `#165`, `#166`), builds/config (`#144`, `#155`), collaboration humain-IA & 22 anti-patterns UX (`#65`, `#146`, `#169`, `#171`–`#173`, `#176`, `#182`).
+4. **Lot 4 (ce commit) — Corrections `00B`, approfondissement complet + 22 issues `M3`/`M4`/`M2` + 20 évals YAML** :
+   - **Corrections `00B-registre-central-regles.md`** (propagées aux 4 copies synchronisées) :
+     - `ACC-04` (`#99` `TYP-R04`) : distingue résistance aux espacements utilisateur WCAG `1.4.12` (AA) des valeurs CSS par défaut et de `1.4.8` (AAA).
+     - `LOAD-01` (`#102` `TIME-06`) : supprime le seuil arbitraire non sourcé `> 99 %` au profit de critères de réversibilité/faible risque avec *rollback* explicite.
+   - **Approfondissement réel des 11 fiches du socle `a928436`/`a7fa9ef`** : tableaux d'arbitrage, exceptions, sources vérifiées (statut d'accès explicite) et critères de recette testables sur toutes les fiches.
+   - **22 nouvelles issues traitées côté skills/spécifications** :
+     - `start-here/references/atlas-references-et-sources.md` (`#78`, `#79`, `#82`, `#83`) et `gouvernance-connaissances.md` (`#97`, `#156`, `#185`).
+     - `ux-art-direction/references/09-sens-des-couleurs.md` (`#89` Elliot/Maier 2014, Jonauskaite 2020, OKLCH, dataviz, simulation daltonisme) et `08-...` §5 (`#75` processus créatif Double Diamond/ISO).
+     - `ux-ui-design/references/12-...` §4 (`#93` i18n CLDR `Intl.PluralRules`, bidi/RTL, séparation locale/devise) et §5 nettoyée ; `20-perception-gestalt-typo-latence.md` (`#98`, `#99`, `#102`) ; `21-semiotique-et-affordances.md` (`#101` modèles mentaux/gouffres Norman).
+     - `project-discovery-validation/references/08-...` (`#111` co-conception honnête) ; `design-excellence-review/references/01-...` (`#66`, `#76` HEART, évaluation positive, passe finition) ; `brand-ui-redesign/references/02-...` (`#72` *Distinctive Brand Assets*, Ward et al. 2020, multi-supports).
+     - `ux-component-library/references/08-qualite-et-standard-fiches.md` (`#181`, `#186` CQF 12 critères + CDS) et `06-repertoire-de-compositions.md` (`#68`, `#69`, `#178` contrat `AdvancedFilterBuilder` sans ambiguïté logique — volet démo HTML vitrine noté au backlog).
+   - **Automatisation évals** : `evals/cases/vagues-fondements.yaml` (**20 cas automatisés YAML** reliés à `evals/scenarios.md`).
 
 ## 2. Vérifications automatiques exécutées sur la branche
 
 - `python scripts/check_skills.py --strict` : `25 skills vérifiés, 0 erreur(s), 0 avertissement(s)`.
-- `python scripts/check_skills.py --budget` : plafond le plus élevé à `128 l.` / `~ 3678 tok` (`ux-ui-design`), sous la limite `500 l.` / `5000 tok`.
-- `python scripts/test_check_skills.py` : `5 tests réussis`.
-- `python scripts/test_check_evals.py` : `18 tests OK`.
-- `python scripts/check_evals.py --couverture` : `58 cas automatisés, 152 scénarios dans les tableaux, 94 encore joués à la main`.
+- `python scripts/check_skills.py --budget` : plafond maximal à `128 l.` / `~ 3678 tok` (`ux-ui-design`), sous `500 l.` / `5000 tok`.
+- `python -m unittest discover -s scripts -p 'test_check*.py'` : `42 tests OK`.
+- `python scripts/check_evals.py --couverture` : `78 cas automatisés, 157 scénarios dans les tableaux, 79 encore joués à la main`.
+- `python scripts/run_evals.py --dry-run` sur `vagues-fondements.yaml` : vérification YAML/CLI Claude Code sans erreur.
 - `node --test scripts/test_motion_times.mjs` : `3/3 OK`.
 
 ## 3. Commande d'extraction du diff complet pour ChatGPT
 
-Exécuter depuis la racine du dépôt pour obtenir le diff complet hors fichiers générés si besoin :
+Exécuter depuis la racine du dépôt :
 
 ```powershell
 git diff dev..feat/retours-skills-dec12 -- skills/ evals/ docs/retours-skills/ > audit-diff.patch
@@ -50,16 +50,16 @@ git diff dev..feat/retours-skills-dec12 -- skills/ evals/ docs/retours-skills/ >
 
 ```text
 Tu es un auditeur technique et design extrêmement exigeant (aucune complaisance).
-Je vais te fournir le diff complet (et/ou des extraits) de la branche `feat/retours-skills-dec12` par rapport à `dev` du dépôt `agent-skills-suite` (25 skills portables au format agentskills.io).
+Je vais te fournir le diff complet (et/ou des extraits) de la branche `feat/retours-skills-dec12` par rapport à `dev` du dépôt `agent-skills-suite` (25 skills portables au format agentskills.io, ~94 issues traitées côté skills).
 
 Mène un audit impitoyable sur les 6 axes suivants, en citant à chaque fois le fichier exact, la ligne ou l'ID de règle concerné :
 
-1. **Contradictions internes et doublons** : certaines nouvelles règles contredisent-elles `00B-registre-central-regles.md`, un autre skill existant, ou créent-elles des doublons inutiles entre `ux-ui-design`, `ux-forms-navigation`, `ux-art-direction`, `clean-code-security`, `api-data-architecture`, `qa-perf-observability` et `start-here` ?
-2. **Honnêteté des niveaux de preuve [N1]–[N6]** : repère toute affirmation présentée comme [N1]/[N2]/[N3] alors qu'elle relève d'une convention [N4] ou d'un avis maison [N5]/[N6], ou toute référence juridique/scientifique trop vague ou risquée.
-3. **Risque de sur-spécification / rigidité** : certaines règles bloquent-elles inutilement un petit chantier ou imposent-elles un dogme là où le contexte devrait primer (ex. exceptions absentes dans les packs sectoriels, facteurs humains, DDD, UX anti-patterns) ?
+1. **Contradictions internes et doublons** : certaines nouvelles règles contredisent-elles `00B-registre-central-regles.md` (y compris nos corrections `ACC-04` et `LOAD-01`), un autre skill existant, ou créent-elles des doublons inutiles entre `ux-ui-design`, `ux-forms-navigation`, `ux-art-direction`, `ux-component-library`, `brand-ui-redesign`, `clean-code-security`, `api-data-architecture`, `qa-perf-observability` et `start-here` ?
+2. **Honnêteté des niveaux de preuve [N1]–[N6]** : repère toute affirmation présentée comme [N1]/[N2]/[N3] alors qu'elle relève d'une convention [N4] ou d'un avis maison [N5]/[N6], ou toute référence juridique/scientifique trop vague, erronée ou risquée.
+3. **Risque de sur-spécification / rigidité** : certaines règles bloquent-elles inutilement un petit chantier (Palier 1) ou imposent-elles un dogme là où le contexte devrait primer (ex. packs sectoriels, facteurs humains, DDD, anti-patterns UX, i18n) ?
 4. **Budget d'activation et routage** : les `SKILL.md` restent-ils discriminants entre eux ? Des déclencheurs dans `start-here` ou dans les tables de routage risquent-ils de charger le mauvais skill ou trop de fiches à la fois ?
-5. **Testabilité réelle** : quelles règles manquent de critère de recette mesurable ou pourraient être contournées par une IA paresseuse ? Les nouveaux scénarios de `evals/scenarios.md` piègent-ils vraiment l'agent sur un choix difficile ou sont-ils trop faciles ?
-6. **Vrais manques avant fusion dans `dev`** : quelles issues de `M3`/`M4` marquées couvertes sur cette branche méritent un complément concret (code, exemple, script de détection ou cas d'éval automatisé) avant clôture ?
+5. **Testabilité réelle & évals (`vagues-fondements.yaml`)** : les 20 nouveaux cas YAML testent-ils vraiment la discipline sans faux positifs ni regex trop faibles ? Quelles règles manquent encore de critère de recette mesurable ?
+6. **Vrais manques avant fusion dans `dev`** : que faut-il encore corriger ou compléter concrètement avant de fusionner `feat/retours-skills-dec12` dans `dev` et de lancer le banc payant `#8` / `#32` ?
 
 Format attendu :
 - Classe chaque constat par gravité (**P0 bloquant**, **P1 important**, **P2 amélioration**).

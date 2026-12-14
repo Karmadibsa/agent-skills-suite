@@ -1,41 +1,47 @@
-# 01 — Grille d'excellence maison (revue positive)
+---
+title: Grille d'excellence maison, évaluation positive et passe de finition
+issues: "#66, #70, #76, #80"
+---
 
-À charger à chaque revue `design-excellence-review` (issues #70 et #80). Objectif : vérifier positivement ce qui rend une interface remarquable, au-delà de l'absence de défauts techniques.
+# 01 — Grille d'excellence maison, évaluation positive et finition
 
-## 1. Socle interne obligatoire (8 principes Apple HIG transposés)
+À charger à chaque revue `design-excellence-review` (`#66`, `#70`, `#76`, `#80`). Objectif : vérifier positivement ce qui rend une interface remarquable, séparer exigences bloquantes et qualité contextuelle, et conduire la passe de finition visuelle sans note esthétique inventée.
 
-Décision interne obligatoire de la suite [N5] pour **toutes les plateformes**, sans imposer le style graphique Apple. En cas de tension, [N1] (accessibilité WCAG 2.2, vie privée, sécurité) prime toujours.
+## 1. Socle interne obligatoire (`DER-01..08`)
+
+Décision interne obligatoire de la suite `[N5]` pour **toutes les plateformes**, sans imposer le style graphique Apple. En cas de tension, `[N1]` (WCAG 2.2, vie privée, sécurité) prime toujours.
 
 | ID | Principe | Question d'audit | Preuve attendue | Écart type |
-| --- | --- | --- | --- | --- |
-| DER-01 | **Purpose** (Finalité) | Chaque zone sert-elle la tâche n° 1 du mode de surface ? | L'action principale est visible et nommée ; zéro bloc décoratif | Section « vitrine » générique dans un outil `opérer` |
-| DER-02 | **Agency** (Maîtrise) | L'utilisateur contrôle-t-il l'action, l'annulation et les automatismes ? | Annulation/retour, confirmation des actions destructives, contrôle des sorties IA | Action irréversible directe ou auto-déclenchée sans consentement |
-| DER-03 | **Responsibility** (Responsabilité) | Vie privée, honnêteté et sécurité sont-elles visibles ? | Aucune donnée inventée (S13), zéro fausse urgence, minimisation des saisies | Chiffres/avis factices, dark pattern, traceurs sans motif |
-| DER-04 | **Familiarity** (Familiarité) | Les commandes et repères suivent-ils les conventions du support ? | Raccourcis et contrôles standard reconnaissables sans mode d'emploi | Contrôle standard réinventé qui ralentit l'usage |
-| DER-05 | **Flexibility** (Flexibilité) | L'interface tient-elle de 320 à 1920 px, au clavier, et en mouvement réduit ? | Capture 375/1440, Tab/Esc fonctionnels, `prefers-reduced-motion` | Débordement mobile, piège clavier ou animation forcée |
-| DER-06 | **Simplicity** (Simplicité) | L'essentiel est-il dégagé sans cacher le nécessaire ? | Parcours principal direct, détails secondaires à la demande | Minimalisme vide qui masque les actions utiles |
-| DER-07 | **Craft** (Soin) | Alignements, micro-typo, états limites et tokens sont-ils finis ? | États vide/chargement/erreur complets, contraste ≥ 4,5:1, tokens cohérents | Démo parfaite sur cas idéal qui casse sur libellé long |
-| DER-08 | **Delight** (Juste plaisir) | La satisfaction vient-elle d'une réponse juste plutôt que d'effets gratuits ? | Transitions courtes ≤ 300 ms, détail tiré du métier, zéro confetti inutile | Animations lentes ou effets visuels sur tâche urgente |
+|---|---|---|---|---|
+| `DER-01` | **Purpose** (Finalité) | Chaque zone sert-elle la tâche n° 1 du mode de surface ? | Action principale visible/nommée ; zéro bloc décoratif | Section « vitrine » générique dans un outil `opérer` |
+| `DER-02` | **Agency** (Maîtrise) | L'utilisateur contrôle-t-il action, annulation et automatismes ? | Annulation/retour, confirmation destructive, contrôle IA | Action irréversible directe sans consentement |
+| `DER-03` | **Responsibility** (Responsabilité) | Vie privée, honnêteté et sécurité sont-elles visibles ? | Zéro donnée inventée (`S13`), zéro fausse urgence, minimisation | Avis factices, dark pattern, traceurs sans motif |
+| `DER-04` | **Familiarity** (Familiarité) | Commandes et repères suivent-ils les conventions du support ? | Raccourcis et contrôles standard sans mode d'emploi | Contrôle standard réinventé qui ralentit |
+| `DER-05` | **Flexibility** (Flexibilité) | Tient-elle de `320` à `1920 px`, clavier, et mouvement réduit ? | Capture `375`/`1440`, Tab/Esc, `prefers-reduced-motion` | Débordement mobile, piège clavier ou animation forcée |
+| `DER-06` | **Simplicity** (Simplicité) | L'essentiel est-il dégagé sans cacher le nécessaire ? | Parcours direct, détails secondaires au niveau 2 | Minimalisme vide qui masque les actions utiles |
+| `DER-07` | **Craft** (Soin) | Alignements, micro-typo, états limites et tokens sont-ils finis ? | États vide/chargement/erreur, contraste `>= 4,5:1`, tokens | Démo parfaite qui casse sur libellé long |
+| `DER-08` | **Delight** (Juste plaisir) | Satisfaction venue d'une réponse juste plutôt que d'effets ? | Transitions courtes `<= 300 ms`, geste tiré du métier | Animations lentes sur tâche urgente |
 
-## 2. Axes complémentaires (identité, originalité et 9 piliers)
+## 2. Évaluation positive & métriques HEART (`[POS-01..03]`, `#76`)
 
-- **Identité et anti-uniformisation [ORI-01]** : test du logo caché — en masquant le nom et le logo, reconnaît-on le produit ? Sur une nouvelle DA, `docs/da/planches.html` existe-t-il [MB-01] avec 3 architectures réellement distinctes ?
-- **Cohérence au mode de surface** : `persuader` / `exposer` osent une vraie singularité ; `opérer` / `lire` privilégient densité utile, précision et calme.
-- **Évaluation positive** : relever explicitement ce qui est déjà réussi (pour ne pas casser ce qui fonctionne lors des retouches).
+- **[POS-01] Séparer trois ordres de jugement** [N3, N4] : ne **jamais** agréger en un score factice (« UI notée 91/100 ») :
+  1. **Seuils bloquants (`[N1]`)** : sécurité, accessibilité, perte de données, bugs fonctionnels (non négociables).
+  2. **Qualité qualitative contextualisée (`[N3]/[N5]`)** : utilité, utilisabilité, originalité (`ORI-01`), identité, cohérence, finition selon le mode de surface (`opérer` ≠ `persuader`).
+  3. **Préférences artistiques (`[N5]`)** : arbitrées par le propriétaire, jamais présentées comme des défauts techniques.
+- **[POS-02] Valoriser ce qui fonctionne avant d'ajuster** [N4] : citer nommément les réussites à préserver lors d'une passe de retouche pour éviter les régressions esthétiques.
+- **[POS-03] Cadre Goals–Signals–Metrics / HEART sobre (`#76`)** [N3] : Rodden, Hutchinson & Fu (2010, CHI `doi:10.1145/1753326.1753687`, notice) — *Happiness, Engagement, Adoption, Retention, Task success* utilisés uniquement pour mesurer réussite de tâche et utilité réelle avec minimisation des données, **jamais** pour maximiser un temps passé addictif.
 
-## 2b. Trois tests visuels éliminatoires sur captures (`1440×900` et `375×812`)
+## 3. Passe de finition visuelle & 3 tests éliminatoires (`#66`)
 
-Réussir `code_check.mjs`, `slop_check.mjs` et l'absence de débordement mobile ne suffit **jamais** à accorder le verdict `Solide`. Sur les captures réelles ouvertes à l'œil, vérifier obligatoirement :
+Avant le verdict `Solide`, ouvrir les captures réelles `1440×900` et `375×812` et vérifier :
 
-1. **Test du flou (silhouette non générique)** : en réduisant la capture à 25 % ou en plissant les yeux, la composition échappe-t-elle au squelette `[H1 + 2 CTA | boîte] + 3 colonnes` (`S28`) — et, sur `planches.html`, les 3 pistes ont-elles 3 silhouettes franchement différentes ?
-2. **Test du vrai objet (anti-platitude stérile `S29`)** : le premier écran met-il en scène un artefact tangible (interface ou composant manipulable, vraie capture comparée, visuel métier) avec matière et hiérarchie typographique réelle, plutôt que des boîtes de texte bordées ?
-3. **Test de référence réelle (niveau studio)** : comparée aux meilleures références du secteur (`[ORI-01]`, sans copie), la page tient-elle sur la typographie d'affichage, la profondeur maîtrisée, le contraste et le repli mobile `375 px` ?
+1. **Test du flou** : à 25 %, la silhouette échappe au squelette IA `S28` (et 3 planches DA ont 3 architectures distinctes).
+2. **Test du vrai objet (`S29`)** : le premier écran montre un artefact manipulable/vérifiable avec matière maîtrisée plutôt que des boîtes de résumé.
+3. **Test de référence réelle** : tenue face aux références du domaine sur typo d'affichage, lumière et mobile `375 px`.
+4. **Passe de finition (`#66`)** : états `hover/focus/pressed/disabled/loading/error/empty`, libellés longs, zoom `200 %`, thème clair/sombre, `forced-colors` et `prefers-reduced-motion` vérifiés ; marquer `Non fait` tout contrôle non capturé (une capture ne remplace ni tests fonctionnels ni avis humain).
 
-Tout échec sur l'un de ces 3 tests (ou absence de captures en présence d'un navigateur utilisable) interdit le verdict `Solide` et impose une itération visuelle.
-
-## 3. Format de sortie et couverture obligatoire
+## 4. Format de sortie obligatoire
 
 1. **Synthèse** : verdict (`Solide`, `Prometteur avec écarts`, `À reprendre`), mode de surface, périmètre inspecté.
-2. **Table DER-01..DER-08 + ORI-01 + 3 tests visuels** : une ligne par principe (`Conforme`, `Écart`, `Non applicable motivé`, `Non fait`) avec la preuve exacte (`fichier:ligne`, capture ou sortie d'outil).
-3. **Plans ciblés** : au plus 5 priorités ordonnées P0–P3 (renvoyer vers `ux-ui-design` ou `ux-art-direction` pour exécution).
-4. **Reste à faire / Limites** : tout point non testé en navigateur réel ou non cliqué est explicitement listé `Non fait`.
+2. **Table `DER-01..08` + `ORI-01` + `POS-01` + 3 tests visuels + passe finition** (`Conforme` / `Écart` / `Non applicable motivé` / `Non fait`, avec preuve exacte).
+3. **Priorités ciblées** (`<= 5` actions P0–P3) et **Reste à faire / Limites** explicite.

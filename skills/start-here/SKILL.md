@@ -3,7 +3,7 @@ name: start-here
 description: Orienter dans la suite Agent Skills, diagnostiquer un projet ou créer et mettre à jour .agents/profile.md. Pour « par où commencer ? », « quel skill choisir ? », « on reprend ce dépôt », « fais le point sur le projet ». Si le livrable est déjà précis, passer directement au skill du domaine. Use for project onboarding and skill selection.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   standard: "agentskills.io"
   order: "entry-point"
 ---
@@ -176,3 +176,4 @@ Format de sortie, court :
 | references/retour-experience.md | Retour d'expérience sur les skills en fin de chantier : quand le proposer, comment le rédiger, confidentialité, modèle de fichier, partage en issue | À la fin d'un chantier conséquent, après des corrections répétées de l'utilisateur, ou sur demande |
 | references/gouvernance-connaissances.md | Traçabilité des sources, type d'accès, séparation preuve scientifique vs décision interne [N5], contrôle des IDs | Avant d'intégrer de nouvelles sources scientifiques ou règles à la suite |
 | references/collaboration-humain-ia-et-capitalisation.md | Paliers d'autonomie contrôlée (#146, #171), coordination multi-agents (#172), pédagogie & récupération ciblée (#169, #176) et capitalisation (#173) | Cadrage de workflows agents, collaboration humain-IA ou capitalisation post-chantier |
+| references/atlas-references-et-sources.md | Atlas des référentiels design GAFAM/spécialistes (#78, #79, #82) et sélection contextuelle 4 couches (#83) | Cadrage d'un projet neuf ou sectoriel, recherche de références vérifiées hors copie |

@@ -3,18 +3,29 @@ title: Confiance calibrée, crédibilité et honnêteté des interfaces
 issues: "#101, #109"
 ---
 
-# Confiance calibrée, crédibilité et honnêteté
+# 23 — Confiance calibrée, crédibilité et honnêteté
 
-Référence principale : Lee & See (2004), *Trust in automation: designing for appropriate reliance* (`Human Factors 46(1)`, `[N2]`). L'objectif d'une interface n'est **pas** de maximiser aveuglément la confiance de l'utilisateur, mais de la **calibrer** sur la fiabilité réelle du système — pour éviter à la fois le rejet injustifié et la sur-confiance dangereuse (ex. valider sans relire un résultat d'automatisation ou d'IA erroné).
+Complète `12` (Human-AI) et `21` (sémiotique). Référence fondatrice : Lee & See (2004, *Trust in automation: designing for appropriate reliance*, `Human Factors 46(1)`, notice `[N2]`). L'objectif n'est **pas** de maximiser aveuglément la confiance, mais de la **calibrer** sur la fiabilité réelle du système.
 
-## Règles opérationnelles (`[TRUST-01..04]`)
+## 1. Les trois régimes de confiance (`[TRUST-01..02]`)
 
-- **[TRUST-01] Provenance, fraîcheur et incertitude visibles [N2, N3]** : distinguer visuellement ce qui est **observé / mesuré** (avec source et horodatage réels), **estimé / calculé** (avec hypothèse ou intervalle) et **généré par IA** (à relire). Sur toute donnée datée, indiquer son âge (`Data freshness`).
-- **[TRUST-02] Limites et portée explicites [N2]** : montrer ce que le système **ne peut pas vérifier** ou les cas hors périmètre (ex. contrôle `Non fait`, capteur absent, zone non couverte) plutôt que masquer l'incertitude derrière un ton affirmatif ou une fausse précision à deux décimales.
-- **[TRUST-03] Zéro preuve sociale ou urgence fabriquée [N1, N3]** : interdiction absolue des compteurs en direct fictifs, avis clients inventés (`S13`), comptes à rebours trompeurs, cases pré-cochées ou désinscriptions cachées (`12-coga-humain-ia-ethique-i18n.md`, DGCCRF / DSA / WCAG).
-- **[TRUST-04] Friction proportionnelle au risque [N3]** : rendre les actions réversibles simples (`1 clic + Annuler`), mais poser un récapitulatif explicite (cible, montant ou impact) et une confirmation nommée avant toute action irréversible, automatisée ou coûteuse.
+| Régime | Risque concret | Correction d'interface |
+|---|---|---|
+| **Sous-confiance** *(rejet injustifié)* | La personne refait à la main un calcul juste faute d'explication | Montrer source, méthode résumée, horodatage et preuve cliquable |
+| **Confiance calibrée** *(cible)* | Sait quand valider vite, quand vérifier, et quand reprendre la main | Séparer observé / estimé / généré par IA + signaler limites |
+| **Sur-confiance** *(validation aveugle)* | Approuve une erreur critique d'IA ou une projection fragile sans relire | Mettre en évidence incertitude, cas ambigus et aperçu/diff avant validation |
 
-## Contre-exemples & recette
+- **[TRUST-01] Provenance, fraîcheur et incertitude visibles (`#109`)** [N2, N3] : distinguer visuellement par étiquette + style ce qui est **observé / mesuré** (source + horodatage réel), **estimé / calculé** (intervalle ou hypothèse) et **généré par IA** (à relire). Afficher l'âge de toute donnée synchronisée (*Data freshness*).
+- **[TRUST-02] Limites et portée explicites (`#109`)** [N2] : exposer clairement ce que le système **n'a pas pu vérifier** (`Non fait`, capteur absent, jeu incomplet, exception hors champ) plutôt qu'employer un ton péremptoire ou des décimales factices.
 
-- **À rejeter** : badge « Fiabilité 99 % · Vérifié par IA » sans méthode ni source ; mélange sans étiquette de vraies données client et de données simulées ; bouton « Tout valider automatiquement » sans aperçu des éléments douteux.
-- **Recette** : sur chaque vue d'aide à la décision, vérifier qu'une personne distingue en `< 5 s` l'origine des chiffres, leur fraîcheur et l'action de reprise manuelle en cas de doute.
+## 2. Honnêteté commerciale & friction proportionnelle (`[TRUST-03..04]`)
+
+- **[TRUST-03] Zéro preuve sociale ni urgence fabriquée (`#109`)** [N1, N3] : interdiction stricte des compteurs en direct inventés, avis clients fictifs (`S13`), comptes à rebours trompeurs, cases pré-cochées, coûts révélés au dernier écran et boutons d'opposition masqués (DSA Art. 25, DGCCRF, notice `[N1]`).
+- **[TRUST-04] Friction proportionnée au risque (`#101`, `#109`)** [N3] :
+  - **Faible risque / réversible** (archiver, trier, modifier un brouillon) → action directe en 1 clic + Toast *Annuler* (`5–8 s`).
+  - **Risque élevé / irréversible** (paiement, suppression définitive, envoi collectif, automatisme en prod) → récapitulatif explicite (cible, quantité, coût, conséquence) + confirmation nommée (`Supprimer « Dupont »`) sans pré-remplissage trompeur.
+
+## 3. Contre-exemples & recette
+
+- **À rejeter** : pastille « Fiabilité 99 % · Vérifié par IA » sans méthode ; mélange silencieux de chiffres réels et projetés ; bouton « Tout appliquer automatiquement » sans montrer les écarts.
+- **Recette** : montrer un écran d'aide à la décision `5 s` — vérifier qu'on repère l'origine des données, leur date, une limite éventuelle et comment annuler ou reprendre la main.

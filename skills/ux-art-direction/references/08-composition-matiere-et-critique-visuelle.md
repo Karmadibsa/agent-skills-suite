@@ -66,7 +66,14 @@ Avant de livrer ou soumettre une planche (`docs/da/planches.html`) ou une maquet
 2. **Test du vrai objet (matière vivante vs texte en boîte)** : au-dessus de la ligne de flottaison, le regard rencontre-t-il un objet tangible, interactif ou visuellement incarné — ou une simple boîte rectangulaire contenant 3 lignes de texte ? Si le premier écran ne montre que des phrases encadrées → **échec**.
 3. **Test de référence réelle (niveau studio)** : posée à côté des meilleures références actuelles du secteur (produits phares, studios d'édition ou sélections Mobbin analysées selon `[ORI-01]`), la maquette tient-elle la comparaison sur la typographie d'affichage, la matière, le contraste et le repli mobile `375 px` ? Si elle paraît générique, terne ou tassée → **échec, itérer sur captures avant de répondre à l'utilisateur**.
 
-## 5. Sources et crédits
+## 5. Processus créatif proportionné (`[PROC-01..02]`, `#75`)
+
+Inspiré du Double Diamond (Design Council) et d'ISO 9241-210:2019 (notices publiques `[N3]`), modulé strictement selon l'ampleur (0 cérémonie sur une retouche locale) :
+
+- **[PROC-01] Divergence puis convergence argumentée** [N3, N5] : sur création complète ou refonte, explorer **2–3 concepts réellement distincts** (grammaires différentes de la §1 + références analysées sans copie) puis arbitrer selon critères explicites (besoin, clarté, identité, accessibilité, coût/performance) avec le propriétaire avant l'implémentation de masse.
+- **[PROC-02] Prototype tôt → craft → preuve réelle** [N3] : maquetter le flux principal et ses états limites en HTML léger avec contenu crédible avant de figer le reste, puis exécuter la passe de finition visuelle (§4) et les retours terrain (`project-discovery-validation` `08`) plutôt qu'une longue suite de documents théoriques.
+
+## 6. Sources et crédits
 
 - Retour d'expérience interne de la suite sur `docs/da/planches.html` (décembre 2026) [N3]/[N5].
 - Cohérence des niveaux : accessibilité et contrastes `[ACC-01]`..`[ACC-06]` `[N1]` priment toujours sur tout choix de matière ou de composition `[N5]`.

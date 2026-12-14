@@ -5,24 +5,35 @@ issues: "#162, #163, #165, #166"
 
 # 14 — Séries temporelles, optimisation sous contraintes, risques et épistémologie
 
-Complète `11` (KPI/échelles) et `13` (causalité/incertitude) dès qu'un outil affiche des prévisions, réalise des arbitrages ou justifie une décision chiffrée (`#162`, `#163`, `#165`, `#166`).
+Complète `11` (KPI/échelles) et `13` (causalité/incertitude) dès qu'un écran affiche des prévisions, arbitre des ressources ou justifie une décision chiffrée (`#162`, `#163`, `#165`, `#166`).
 
 ## 1. Séries temporelles & prévisions vérifiables (`[TS-01..03]`)
 
-- **[TS-01] Baseline naïve de référence (`#162`)** [N2]/[N4] : comparer toute prévision à une référence simple (dernière valeur observée ou même période précédente) afin de prouver que le modèle apporte mieux qu'un calcul trivial.
-- **[TS-02] Zéro fuite du futur (*temporal leakage*) (`#162`)** [N4] : évaluer toute projection sur une fenêtre strictement chronologique (passé → futur), jamais sur un découpage aléatoire, et signaler ruptures d'historique, jours fériés ou valeurs manquantes.
-- **[TS-03] Incertitude visible sur l'horizon (`#162`)** [N3] : représenter visuellement l'écart ou intervalle de prévision qui s'élargit avec l'horizon temporel, en distinguant nettement le réalisé du projeté (style de trait + légende).
+- **[TS-01] Baseline naïve de référence (`#162`)** [N2, N4] : évaluer toute méthode prédictive face à une référence simple (dernière valeur observée *naïve* ou même période l'an passé *naïve saisonnière* ; Hyndman & Athanasopoulos `[N3]`). Si la méthode complexe ne bat pas la baseline hors échantillon, la rejeter.
+- **[TS-02] Validation chronologique sans fuite du futur (`#162`)** [N4] : interdire le découpage aléatoire (*random k-fold*) sur séries temporelles ; tester par fenêtre glissante (*rolling-origin*), noter discontinuités (changement de tarif, jour férié, capteur coupé) et distinguer erreur absolue (`MAE` robuste) et `MAPE` (inadaptée près de zéro).
+- **[TS-03] Lecture honnête de l'horizon (`#162`)** [N3] : séparer visuellement l'observé du projeté (trait plein vs tireté + bande d'incertitude qui s'élargit avec le temps), normaliser en taux/jours ouvrés si les mois comparés ont des longueurs différentes.
 
 ## 2. Optimisation sous contraintes & analyse de risques (`[RISK-01..02]`)
 
-- **[RISK-01] Contraintes, objectif et sensibilité explicites (`#163`)** [N4] : lors d'une allocation de budget, planning ou stock, montrer l'objectif optimisé, les contraintes bloquantes et au moins un test de sensibilité (« que se passe-t-il si le délai ou le coût dérive de ±20 % ? »).
-- **[RISK-02] Incertitude sans fausse précision (`#166`)** [N3]/[N5] : présenter scénarios bas / central / haut avec hypothèses nommées plutôt qu'un score de risque ou coût unique affiché à la deuxième décimale ; pour des estimations critiques, mentionner la probabilité qualitative calibrée et l'impact maximal.
+- **[RISK-01] Formulation explicite & test de sensibilité (`#163`)** [N4] :
+
+| Élément à rendre visible | Pourquoi | Erreur classique |
+|---|---|---|
+| **Objectif & unités** | Savoir ce qui est minimisé/maximisé (coût €, délai j, charge %) | Optimiser un indicateur intermédiaire sans lien métier |
+| **Contraintes dures vs souples** | Distinguer seuil bloquant (stock ≥ 0, loi) et préférence ajustable | Masquer les contraintes violées derrière un « meilleur score » |
+| **Sensibilité (±20 %)** | Vérifier si le plan tient sous variation réaliste de demande/délai | Livrer un optimum fragile à l'extrême limite de capacité |
+
+- **[RISK-02] Risques sans fausse précision (`#166`)** [N3, N5] : remplacer les notes composites opaques (`score de risque = 73,4/100`) par trois scénarios nommés (*prudent / central / optimiste*), leurs hypothèses éditables, et la probabilité/gravité séparées (matrice simple sans arithmétique factice sur échelles ordinales).
 
 ## 3. Assurance analytique & épistémologie (`[EPI-01]`)
 
-- **[EPI-01] Qualifier chaque énoncé chiffré (`#165`)** [N3] : étiqueter explicitement ce qui est **observé** (mesuré sur périmètre connu), **estimé** (reconstitué avec méthode), **simulé** (hypothèses déclarées) ou **non vérifié** ; ne jamais présenter une extrapolation comme un fait acquis.
+- **[EPI-01] Traçabilité du statut de chaque chiffre (`#165`)** [N3] : étiqueter visiblement chaque nombre critique :
+  - **Observé** : mesuré directement sur période/périmètre exact ;
+  - **Estimé** : reconstitué (moyenne, interpolation) avec règle citée ;
+  - **Simulé / Projeté** : issu d'un modèle avec hypothèses modifiables ;
+  - **Non vérifié `[N6]`** : donnée manquante ou ordre de grandeur déclaré sans mesure.
 
-## Contre-exemples & recette
+## 4. Sources & recette
 
-- **À rejeter** : prévision de ventes à 12 mois tracée en ligne pleine continue à `142 387,12 €` sans bande d'incertitude ni comparaison à une moyenne saisonnière ; simulateur de planning qui cache les goulots en cas de retard.
-- **Recette** : vérifier la séparation visuelle observé / projeté, l'affichage explicite des hypothèses modifiables et la présence d'une baseline simple sur toute courbe prédictive.
+- **Sources vérifiées** : Hyndman & Athanasopoulos (*Forecasting: Principles and Practice*, baseline naïve et validation temporelle `[N3]`), `decision-reporting` `02-chiffres-preuves-graphiques.md` (statuts observé/simulé/supposé).
+- **Recette** : sur toute courbe prédictive, vérifier comparaison à une baseline, séparation visuelle observé/projeté, bande d'intervalle non nulle et panneau éditable des hypothèses.

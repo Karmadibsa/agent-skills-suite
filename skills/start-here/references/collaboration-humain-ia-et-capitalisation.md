@@ -5,23 +5,27 @@ issues: "#146, #169, #171, #172, #173, #176"
 
 # Collaboration humain-IA, coordination, pédagogie et capitalisation
 
-Cadre transverse pour piloter autonomie des agents, répartition multi-lots, transfert pédagogique et capitalisation des connaissances (`#146`, `#169`, `#171`, `#172`, `#173`, `#176`).
+Cadre transverse pour calibrer l'autonomie des agents, éviter les conflits multi-sessions, transmettre clairement et boucler le retour d'expérience (`#146`, `#169`, `#171`, `#172`, `#173`, `#176`).
 
-## 1. Autonomie contrôlée & coordination (`[COOP-01..03]`)
+## 1. Autonomie contrôlée & validation humaine (`[COOP-01..03]`)
 
-- **[COOP-01] Paliers d'autonomie explicites (`#146`, `#171`)** [N3]/[N4] : calibrer le droit d'action selon le risque :
-  1. *Lecture & diagnostic* : libre sur le dépôt local ;
-  2. *Proposition / édition réversible* : brouillons, branches dédiées, tests locaux ;
-  3. *Action externe ou irréversible* (`push`, fusion `main`, suppression, envoi tiers, dépense) : **blocage obligatoire jusqu'à accord humain explicite**.
-- **[COOP-02] Points d'arrêt & contrôle humain calibré (`#171`)** [N3] : synthétiser hypothèses, compromis et risques avant un changement structurant plutôt que dérouler 20 modifications silencieuses ; ne jamais valider un résultat sur simple confiance auto-déclarée.
-- **[COOP-03] Séparation des périmètres multi-agents (`#172`)** [N4] : lorsqu'une tâche est découpée entre plusieurs sessions/agents, attribuer à chacun fichiers propres, critère de fin mesurable et ordre d'intégration (complète `sessions-en-parallele.md`).
+- **[COOP-01] Matrice des 3 paliers d'autonomie (`#146`, `#171`)** [N3, N4] :
 
-## 2. Pédagogie, recherche ciblée & capitalisation (`[CAP-01..02]`)
+| Palier | Actions autorisées | Garde-fou obligatoire |
+|---|---|---|
+| **1 · Lecture & diagnostic** | Explorer le dépôt, exécuter lints/tests en lecture seule, analyser journaux | Signaler périmètre lu vs non vérifié |
+| **2 · Édition réversible locale** | Modifier code/fiches sur branche dédiée, ajouter tests locaux, maquettes | Rester dans les fichiers du lot ; zéro action externe |
+| **3 · Acte externe ou irréversible** | `git push`, fusion `main`/`dev`, publication, suppression définitive, paiement | **Arrêt obligatoire** jusqu'à accord humain explicite |
 
-- **[CAP-01] Pédagogie concise & récupération ciblée (`#169`, `#176`)** [N3]/[N4] : adapter l'explication au niveau du lecteur (résumé exécutif + détail à la demande, exemples concrets) et charger uniquement les fiches strictement nécessaires via `index-fiches.md` pour préserver le contexte et l'attention.
-- **[CAP-02] Capitalisation fermant la boucle (`#173`)** [N4] : chaque incident critique ou correction répétée doit aboutir à une règle vérifiable (ou suppression d'une règle devenue nuisible) **et** à un scénario/contrôle automatisé dans `evals/` ou `scripts/`, jamais à une note perdue en fin de discussion.
+- **[COOP-02] Décision humain-dans-la-boucle calibrée (`#171`)** [N3] : devant une ambiguïté structurante (architecture, texte d'identité, suppression, compromis coût/risque), présenter les 2–3 options avec conséquences concrètes et recommandation motivée — ne jamais camoufler un choix incertain sous un aplomb artificiel ni bloquer pour des détails triviaux.
+- **[COOP-03] Coordination multi-agents sans conflit (`#172`)** [N4] : dans un découpage multi-lots (`sessions-en-parallele.md`), chaque agent reçoit fichiers propriétaires exclusifs, entrées/sorties typées, commande de test propre et ordre d'intégration par le coordinateur. Aucun agent ne touche silencieusement aux modifications locales d'un autre chantier.
 
-## Contre-exemples & recette
+## 2. Pédagogie concise, recherche ciblée & capitalisation (`[CAP-01..02]`)
 
-- **À rejeter** : agent qui pousse ou nettoie des fichiers hors périmètre sans accord ; deux sous-agents qui modifient le même fichier sans coordinateur ; chargement de 10 fiches non pertinentes ; règle ajoutée sans test ni critère vérifiable.
-- **Recette** : vérifier pour tout workflow agent les points d'arrêt avant acte irréversible, la citation exacte des fiches réellement lues et l'existence d'un scénario d'éval associé à chaque nouvelle règle structurante.
+- **[CAP-01] Pédagogie progressive & récupération ciblée (`#169`, `#176`)** [N3, N4] : structurer toute restitution en **3 couches** — verdict/réponse directe en tête (`< 4` lignes), faits et preuves (`fichier:ligne`, commande exacte), puis pistes ou limites — en adaptant le vocabulaire au lecteur (non-technique vs développeur). Pour le chargement documentaire, passer par `index-fiches.md` et ne lire que les sections utiles afin d'éviter la dilution d'attention et le gaspillage de tokens.
+- **[CAP-02] Boucle d'amélioration fermée (`#173`)** [N4] : une règle issue d'un incident ou d'un retour utilisateur (`retour-experience.md`) n'est considérée capitalisée que si elle combine : **(1)** règle datée avec contre-exemple dans `references/` ou `.agents/profile.md`, **(2)** scénario ajouté dans `evals/` ou contrôle statique dans `scripts/`, et **(3)** re-vérification lors du chantier suivant.
+
+## 3. Sources & recette
+
+- **Sources vérifiées** : Amershi et al. (2019, *Guidelines for Human-AI Interaction*, ACM CHI, notice `[N2]`), Minto (structure conclusion d'abord `[N4]`), retours multi-sessions de la suite (`HANDOFF.md` / `sessions-en-parallele.md`).
+- **Recette** : vérifier pour tout agent configuré qu'aucune action de palier 3 ne s'exécute sans accord, que seules les fiches pertinentes sont chargées, et qu'une nouvelle règle ajoutée après incident possède un test/scénario associé.

@@ -5,24 +5,34 @@ issues: "#141, #154, #159, #161"
 
 # 06 — Pipelines de données, gouvernance, contrats API et Privacy by Design
 
-Complète `02` (contrats API) et `03` (RGPD/sauvegardes) lorsque l'application intègre des flux d'import/ETL, expose des API versionnées ou gouverne des jeux de données multi-sources (`#141`, `#154`, `#159`, `#161`).
+Complète `02` (contrats API) et `03` (RGPD/sauvegardes) lorsque le système ingère des flux, expose des contrats durables ou gouverne des données partagées (`#141`, `#154`, `#159`, `#161`).
 
-## 1. Pipelines fiables & provenance (`[PIPE-01..02]`)
+## 1. Pipelines de données fiables & provenance (`[PIPE-01..02]`)
 
-- **[PIPE-01] Idempotence et rejouabilité (`#159`)** [N4] : concevoir chaque étape d'import ou de transformation pour pouvoir être rejouée sans doublon (`upsert` sur clé métier ou empreinte SHA-256) ni effet partiel invisible.
-- **[PIPE-02] Lignage et validation aux frontières (`#159`)** [N4] : conserver trace de la source, de la date d'ingestion et de la version de règle de transformation ; rejeter ou isoler en file d'anomalie (*dead-letter*) toute ligne invalide plutôt que corrompre silencieusement une agrégation.
+Architecture de référence en 4 étapes sûres pour tout import/ETL (`#159`) :
+`1. Pré-contrôle (staging + schéma)` → `2. Empreinte & déduplication` → `3. Upsert transactionnel par lots` → `4. Isolement des rejets (dead-letter) + reçu vérifié`.
 
-## 2. Gouvernance, dictionnaire & contrats (`[DGOV-01..02]`)
+- **[PIPE-01] Idempotence et rejouabilité sans doublon (`#159`)** [N4] : chaque enregistrement entrant porte une clé métier stable ou un hash (`SHA-256` sur champs canoniques) ; relancer le même fichier ou job après panne ne doit ni dupliquer les lignes ni gonfler les totaux.
+- **[PIPE-02] Lignage et séparation des rejets (`#159`)** [N4] : attacher à chaque lot source, date d'exécution, version de règle et compteurs exacts (`lues`, `insérées`, `mises à jour`, `rejetées`). Isoler les lignes invalides dans une table/file d'anomalies avec motif explicite pour reprise ciblée, sans rejouer ce qui a déjà réussi.
 
-- **[DGOV-01] Dictionnaire métier et contrat de données (`#161`)** [N4] : documenter chaque champ critique (nom canonique, type, unité, contrainte de nullabilité, source autoritaire et propriétaire) et valider tout changement de schéma par test de contrat avant déploiement.
-- **[DGOV-02] Compatibilité HTTP & dépréciation annoncée (`#141`)** [N4] : ne jamais casser un endpoint consommé sans versionnement (`/v2/` ou champ additif rétrocompatible), respecter la sémantique HTTP (`GET` sûr/idempotent, `PUT`/`DELETE` idempotents, `400`/`409`/`422`/`429` explicites) et annoncer une fenêtre de retrait.
+## 2. Gouvernance, dictionnaire & contrats API (`[DGOV-01..02]`)
 
-## 3. Privacy by Design & cycle de vie (`[PRIV-01..02]`)
+- **[DGOV-01] Dictionnaire métier & contrat de données (`#161`)** [N4] : tenir un référentiel unique pour les données critiques (nom canonique, type, unité, fuseau/monnaie, plage valide, nullabilité, source autoritaire et responsable). Interdire deux unités ou définitions implicites sous le même champ (`amount` = centimes ou décimal ?).
+- **[DGOV-02] Contrats HTTP, compatibilité et dépréciation (`#141`)** [N4] :
 
-- **[PRIV-01] Minimisation et séparation des contextes (`#154`)** [N1]/[N4] : ne collecter que les attributs strictement nécessaires à la finalité déclarée (RGPD Art. 5 & 25) ; séparer identité civile, secrets/jetons et journaux analytiques via identifiants pseudonymisés.
-- **[PRIV-02] Rétention bornée & effacement vérifiable (`#154`)** [N1]/[N4] : attacher une durée de conservation et un mécanisme réel de purge ou d'anonymisation (y compris dans exports, caches et sauvegardes documentées) ; consulter `legal-compliance` et faire valider les obligations juridiques par un conseil compétent.
+| Exigence API | Règle opérationnelle | Erreur fréquente |
+|---|---|---|
+| Sémantique HTTP | `GET`/`HEAD` sans effet de bord ; `PUT`/`DELETE` idempotents ; `POST` mutation | Action destructive ou création déclenchée sur `GET` |
+| Codes explicites | `400`/`422` validation (RFC 9457), `409` conflit, `429` avec `Retry-After` | Tout renvoyer en `200 { ok: false }` ou `500` générique |
+| Évolution compatible | Ajouter des champs optionnels sans casser l'existant ; sinon `/v2/` + `Deprecation`/`Sunset` | Renommer/supprimer un champ sans versionnement ni préavis |
+| Test de contrat | Valider schéma OpenAPI / JSON Schema en CI face aux réponses réelles | Documentation OpenAPI écrite à la main divergente du code |
 
-## Contre-exemples & recette
+## 3. Privacy by Design & cycle de vie des données (`[PRIV-01..02]`)
 
-- **À rejeter** : import CSV qui insère une seconde fois les mêmes lignes en cas de timeout ; endpoint `GET` qui déclenche une suppression ; colonne `amount` tantôt en centimes tantôt en euros ; conservation illimitée de logs nominatifs.
-- **Recette** : rejouer deux fois le même lot d'import et vérifier l'absence de doublon, tester un champ invalide isolé sans blocage silencieux, et contrôler l'expiration/purge des données personnelles de test.
+- **[PRIV-01] Minimisation & cloisonnement (`#154`)** [N1, N4] : limiter les champs collectés au strict nécessaire de la finalité (RGPD Art. 5 & 25, texte officiel) ; séparer identité civile, justificatifs d'accès et télémétrie analytique (pseudonymisation), sans PII dans logs ni URL (`?email=...`).
+- **[PRIV-02] Rétention bornée & purge complète (`#154`)** [N1, N4] : définir une durée de conservation par catégorie de donnée et implémenter la purge/anonymisation vérifiable sur tables principales, index de recherche, fichiers exportés et caches. Ne jamais déclarer la conformité RGPD complète automatiquement : faire valider par un expert/DPO selon juridiction (`legal-compliance`).
+
+## 4. Sources & recette
+
+- **Sources vérifiées** : RGPD (UE 2016/679 Art. 5 et 25, texte officiel `[N1]`), RFC 9110 (sémantique HTTP, texte officiel `[N4]`), RFC 9457 (Problem Details, texte officiel `[N4]`).
+- **Recette** : rejouer 2 fois le même import mixte (lignes valides + invalides) et vérifier `0` doublon + compte exact des rejets ; valider l'OpenAPI/JSON Schema sur un jeu de requêtes valides et invalides ; vérifier l'absence de PII dans logs et la suppression réelle d'un compte de test.

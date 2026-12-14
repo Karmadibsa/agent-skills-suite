@@ -3,7 +3,7 @@ name: ux-component-library
 description: Guider le choix de composants UI, comparer une version simple et une version expressive en situation, constituer une sélection cohérente ou intégrer un composant réutilisable. Pour « quels composants iraient sur mon site ? », « montre ce bloc en contexte », « trouve un footer original », « reproduis le composant de cette capture », « adapte le kit » ou « ajoute une démo ». Exemples interactifs de verre liquide (liquid glass), squelette à reflet commun (shimmer) et section au défilement. Pour un écran entier privilégier ux-ui-design, pour une animation seule ux-motion-design.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
   standard: "agentskills.io"
   order: "2-ux-component-library"
 ---
@@ -53,6 +53,7 @@ Le skill installé seul contient un index consultable hors ligne, des pistes de 
 | references/05-choisir-par-usage.md | Besoin → geste → composant, limites et version mobile | Choisir sans connaître le nom, explorer une alternative ou éviter un doublon |
 | references/06-repertoire-de-compositions.md | Navigation, édition, comparaison, configuration, coordination, fins de page. Du plus simple au plus expressif | Mode E, recherche de diversité, de blocs originaux ou de variantes d’un même besoin |
 | references/07-demonstration-en-contexte.md | Scénarios interactifs, alternatives, contrat du composant et preuves | Démontrer une interaction, combiner des composants, documenter ou évaluer une nouvelle fiche |
+| references/08-qualite-et-standard-fiches.md | Cadre qualité 12 critères CQF (#181) et standard universel de fiche CDS (#186) | Auditer la qualité d'un composant ou normaliser une nouvelle fiche catalogue/design system |
 
 # 3. Workflow
 

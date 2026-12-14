@@ -5,35 +5,41 @@ issues: "#58, #59, #73, #113, #116, #117"
 
 # 12 — Grammaires graphiques, matières optiques avancées et design génératif
 
-Complète `10-repertoire-styles-et-da.md` (les 6 DA prêtes à appliquer) avec d'autres grammaires historiques transposables, les matières optiques avancées (`#58`), la lumière/photo (`#117`) et le graphisme génératif (`#116`).
+Complète `10-repertoire-styles-et-da.md` (les 6 DA complètes prêtes à appliquer) avec d'autres grammaires historiques transposables (`#59`, `#73`, `#113`), le comparatif des matières optiques (`#58`), la direction photo/lumière (`#117`) et le graphisme génératif (`#116`).
 
-## 1. Grammaires graphiques transposables (`[GRAM-01..02]`)
+## 1. Grammaires graphiques transposables sans pastiche (`[GRAM-01..02]`)
 
-Au-delà des 6 DA principales de la fiche `10`, une identité peut s'appuyer sur d'autres courants (`#59`, `#73`, `#113`) à condition d'en extraire **les règles structurelles**, pas un déguisement décoratif :
+Au-delà des 6 DA de la fiche `10`, d'autres familles restent utilisables si l'on transpose leurs **règles structurelles** et non des tics visuels superficiels :
 
-| Courant / Langage | Principe structurant [N4]/[N5] | Où pertinent | Piège à éviter |
+| Courant | Règle structurelle clé [N4]/[N5] | Cas d'usage adaptés | Dérive à proscrire |
 |---|---|---|---|
-| **Bauhaus & Fonctionnalisme** | Formes géométriques élémentaires (`cercle`, `carré`, `filet`) dictées par la hiérarchie fonctionnelle | Outils éducatifs, design systems modulaires, éditeurs | Décoration géométrique qui nuit au scan |
-| **Wabi-sabi / Minimalisme japonais** | Espaces respirants généreux, asymétrie calme, tons minéraux naturels, imperfection mesurée | Lecture longue, bien-être, culture | Contraste < 4,5:1 ou gris sur gris illisible |
-| **Rétro-computing / Terminal** | Chasse fixe, bordures droites, raccourcis visibles, retours d'état nets | Outils développeurs, monitoring, jeux narratifs | Reproduire les limites d'ergonomie historiques (absence souris/accessibilité) |
-| **Art Déco / Éditorial classique** | Symétrie axiale, filets doubles, grands contrastes de corps serif/sans | Maisons d'édition, événements, musées | Ornaments répétitifs et titres illisibles sur mobile |
+| **Bauhaus / Fonctionnalisme** | Géométrie élémentaire (`cercle`, `carré`, `filet`) pilotée par l'usage | Outils modulaires, éducation, systèmes d'instrumentation | Formes primaires gratuites qui masquent la hiérarchie |
+| **Minimalisme japonais / Wabi-sabi** | Vide actif généreux, asymétrie calme, textures minérales sobres | Lecture longue, culture, bien-être | Gris sur gris `< 4,5:1` ou caricature ornementale |
+| **Rétro-computing / Terminal** | Chasse fixe, repères d'état francs, navigation clavier complète | Outils dev, CLI, consoles d'audit | Reproduire l'inaccessibilité ou les contrastes verts illisibles |
+| **Art Déco / Éditorial classique** | Symétrie axiale stricte, filets doubles, contraste serif/sans | Maisons d'édition, expositions, événements | Ornements répétés et titres cassés sur mobile |
+| **Monochromatique** | Variations calibrées d'une seule teinte + neutres | Interfaces sobres concentrées sur un média ou des chiffres | États actif/inactif impossibles à distinguer |
 
-- **[GRAM-01] Une grammaire par produit** [N5] : ne jamais mélanger deux esthétiques incompatibles sur le même écran (ex. Néo-Brutalisme + Glassmorphism) ; décliner grille, rayon, bordure, ombre et rythme ensemble.
-- **[GRAM-02] Fidélité structurale avant pastiche** [N4] : prouver le choix de style dans un **System of Rules** (tokens + espacements + comportement au `:active` / `:focus`), jamais juste en changeant 2 couleurs.
+- **[GRAM-01] Une grammaire cohérente par produit (`#59`)** [N5] : proscrire le collage hybride (ex. coins bruts `0 px` néo-brutalistes + ombres diffuses Apple + cartes en verre dépoli).
+- **[GRAM-02] Règles codées avant décor (`#73`, `#113`)** [N4] : formaliser grille, échelle de rayons concentriques (`S32`), bordures et état `:active` dans des variables dédiées avant d'habiller les écrans.
 
-## 2. Matières optiques : verre dépoli, Liquid Glass, Acrylic, Mica (`[MAT-01..02]`)
+## 2. Matières optiques : Liquid Glass, Glassmorphism, Acrylic & Mica (`[MAT-01..02]`)
 
-Complément aux exigences système de `#58` (Apple Liquid Glass, Microsoft Fluent Acrylic/Mica) :
+| Matière (`#58`) | Référence | Principe optique & couche | Repli obligatoire |
+|---|---|---|---|
+| **Liquid Glass** | Apple iOS 26 / visionOS | Flou saturé + arête spéculaire + réfraction, **contrôles flottants uniquement** | Surface opaque contrastée sous `prefers-reduced-transparency` |
+| **Acrylic** | Microsoft Fluent 2 | Flou + teinte semi-opaque + léger bruit pour surfaces transitoires (menus, tiroirs) | Couleur unie du thème hors focus ou faible GPU |
+| **Mica** | Microsoft Fluent 2 | Teinte très subtile du fond d'écran **sur la fenêtre de fond seule** (pas empilée) | Fond neutre calme pour garantir lisibilité dense |
+| **Glassmorphism** | Web général | Transparence + bordure fine sur arrière-plan contrasté | Limiter à 1–2 couches, jamais sur texte long ou tableau |
 
-- **[MAT-01] Matière réservée aux couches de contrôle** [N3]/[N4] : réserver translucidité et flou d'arrière-plan (`backdrop-filter`) aux barres flottantes, docks et menus contextuels ; garder les longs tableaux et formulaires sur fond opaque lisible.
-- **[MAT-02] Contraste garanti & repli sobre** [N1]/[N4] : vérifier le contraste ≥ 4,5:1 sur le pire arrière-plan possible (clair, sombre, image vive) en posant un voile teinté calibré + arête spéculaire ; fournir un repli opaque sous `@media (prefers-reduced-transparency: reduce)` et limiter à ≤ 2–3 surfaces floutées simultanées (GPU).
+- **[MAT-01] Règle des couches fonctionnelles (`#58`)** [N3, N4] : jamais de verre flou sur des cartes répétées ni sur des formulaires/tableaux denses ; réserver ces matières aux barres et commandes détachées passant au-dessus d'un fond suffisamment contrasté.
+- **[MAT-02] Contraste vérifié & budget GPU (`#58`)** [N1, N4] : vérifier `>= 4,5:1` sur les pires zones d'arrière-plan, ajouter un repli opaque sous `@media (prefers-reduced-transparency: reduce)` et limiter `backdrop-filter` à `<= 2–3` zones actives simultanées sur mobile.
 
-## 3. Photographie, lumière & design génératif par le code (`[GEN-01..02]`)
+## 3. Photo, lumière & design génératif par le code (`[GEN-01..02]`)
 
-- **[GEN-01] Lumière cohérente et direction photo (`#117`)** [N4] : conserver une source lumineuse unique sur toutes les ombres et reflets ; documenter cadrage, ratio, point focal et licence des images/icônes (jamais de photo d'illustration générique plaquée hors contexte).
-- **[GEN-02] Visuels procéduraux bornés (`#116`)** [N4] : un décor SVG/Canvas/WebGL généré par code doit être **déterministe** (graine reproductible ou pilotée par données réelles), suspendu hors écran (`IntersectionObserver` / `document.hidden`), arrêté sous `prefers-reduced-motion` et léger sur CPU/GPU.
+- **[GEN-01] Modèle de lumière et iconographie (`#117`)** [N4] : conserver une direction de lumière unique entre ombres, reflets et médias ; vérifier licence/crédit et éviter photos d'illustration génériques hors contexte.
+- **[GEN-02] Visuels procéduraux déterministes et bornés (`#116`)** [N4] : toute scène SVG/Canvas/WebGL générée par code utilise une graine reproductible (ou des données réelles), se met en pause hors écran (`IntersectionObserver` / `hidden`), s'immobilise sous `prefers-reduced-motion` (`ACC-05`) et respecte l'autonomie batterie (`< 60 fps` idle = `0 %` CPU quand immobile).
 
-## Contre-exemples & recette
+## 4. Sources & recette
 
-- **À rejeter** : `backdrop-filter: blur(12px)` appliqué sur 18 cartes superposées à une grille blanche ; motif génératif WebGL tournant en continu en arrière-plan d'un formulaire.
-- **Recette** : passer le rendu en `prefers-reduced-transparency` + `prefers-reduced-motion`, tester le contraste du verre sur fond très clair et très sombre, et vérifier `0` image/police sans licence documentée.
+- **Sources vérifiées** : Microsoft Fluent 2 Materials (Acrylic/Mica, notice publique `[N4]`), Apple HIG Materials / Liquid Glass (`[N4]`), W3C Media Queries Level 5 `prefers-reduced-transparency` (`[N3]`), WCAG 2.2 contrastes (`[N1]`).
+- **Recette** : inspecter la page sous `prefers-reduced-transparency` + `prefers-reduced-motion`, mesurer le contraste réel d'un texte posé sur verre face au pire fond défilant dessous, et vérifier `0 %` CPU quand une animation générative est hors vue ou en pause.

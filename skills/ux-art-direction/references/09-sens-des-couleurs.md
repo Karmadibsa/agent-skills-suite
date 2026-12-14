@@ -1,24 +1,37 @@
-# 09 — Sens des couleurs, associations culturelles et test terrain
+---
+title: Psychologie des couleurs, perception chromatique et palettes accessibles
+issues: "#89"
+---
 
-Règle d'honnêteté : il n'existe pas de « loi universelle » liant une teinte à une émotion unique ; les associations dépendent du contexte culturel, du secteur et du contraste réel `[N3, N5]`. Ne jamais présenter un stéréotype (« le bleu inspire toujours confiance ») comme un fait scientifique `[N2]`.
+# 09 — Psychologie des couleurs, perception et palettes accessibles
 
-## 1. Repères d'usage par famille chromatique
+Complète `06` (palettes) et `ux-ui-design/references/04` (WCAG/OKLCH) pour les choix chromatiques sans stéréotypes (`#89`).
 
-| Teinte / Famille | Lectures courantes (contexte occidental) | Usages justifiés | Risque / confusion fréquente | Preuve |
-| --- | --- | --- | --- | --- |
-| **Bordeaux / Lie-de-vin** | Maturité éditoriale, artisanat, culture, presse spécialisée, luxe discret | Accent éditorial, marque personnelle affirmée, fond sombre chaleureux | Trop sombre sur fond anthracite sans éclaircissement ; confusion possible avec erreur critique si voisin du rouge vif | `[N3, N5]` |
-| **Rouge signal (`#C82323`–`#DC2626`)** | Alerte, urgence, arrêt, action forte assumée (design suisse, presse, métro) | Bouton principal franc, indicateur d'erreur ou d'état critique (doublé par icône/texte) | Surcharge d'alerte s'il sert à décorer des zones non cliquables | `[N1 WCAG 1.4.1, N3]` |
-| **Bleu / Indigo** | Outil technique, institutionnel, banque, logiciel SaaS | Repère de lien, navigation structurante, graphique comparatif multi-séries | Cliché SaaS interchangeable s'il s'accompagne de dégradés violet-cyan (`S4`, `S25`) | `[N3, N5]` |
-| **Vert sapin / Émeraude** | Validation, conformité, succès, progression saine | État vérifié (`✓`), métrique en hausse, domaine environnemental sobre | Pastel menthe générique sur santé/écologie (`S25`) ; daltonisme rouge/vert si non doublé par texte/icône | `[N1 WCAG 1.4.1, N3]` |
-| **Ocre / Laiton (`#B45309`–`#EAB86B`)** | Instrument de mesure, atelier, papier ancien, distinction éditoriale sur fond sombre | Repère sur mur sombre, avertissement modéré sur fond adapté | Faible contraste sur fond blanc / crème (`<= 3:1` en texte courant si clair) | `[N1 WCAG 1.4.3, N5]` |
-| **Obsidienne / Ardoise sombre** | Focalisation, galerie, outil créatif/technique, économie d'éblouissement nocturne | Vitrine spectaculaire, outil pro, lecteur média | Noir pur `#000000` agressif ; texte secondaire gris illisible sur gris (`S7`) | `[N1, N3]` |
-| **Ivoire / Écru chaud** | Lecture longue, édition, papier physique, clarté calme | Document, portfolio, tableau éditorial | Fade et plat (`S29`) sans contraste net d'encre (`>= 7:1`) ni structure | `[N2 lisibilité, N5]` |
+## 1. Ce que dit la recherche (et ce qu'elle ne dit pas) (`[COL-01..02]`)
 
-## 2. Protocole en 4 étapes pour tester une association
+- **[COL-01] Aucun dictionnaire universel « couleur = émotion »** [N2] :
+  - Elliot & Maier (2014, *Annual Review of Psychology* 65:95–120, notice/DOI vérifié `10.1146/annurev-psych-010213-115035`) et Elliot (2015, `PMC4383146`, notice) montrent que les effets psychologiques dépendent fortement du **contexte de tâche** et soufrent de limites méthodologiques ; il est interdit d'affirmer « le bleu génère la confiance » comme loi scientifique `[N2]`.
+  - Jonauskaite et al. (2020, *Psychological Science* 31(10), notice/DOI vérifié `10.1177/0956797620948810`) relèvent des associations déclarées communes **modulées par proximité linguistique et géographique** ; une association verbale déclarée ne garantit jamais un effet comportemental sur une action d'interface.
+- **[COL-02] Repères culturels et collision sémantique** [N3, N5] : le tableau ci-dessous résume des **usages courants situés** (contexte occidental), toujours subordonnés au contraste `[ACC-01]` et au doublage d'état non chromatique (`WCAG 1.4.1` `[N1]`) :
 
-Avant de verrouiller une couleur d'identité (en mode `persuader` ou `exposer`) :
+| Teinte / Famille | Lectures fréquentes (occidental) | Usages pertinents | Collision / piège fréquent | Preuve |
+|---|---|---|---|---|
+| **Bordeaux / Lie-de-vin** | Édition, artisanat, culture, presse | Accent éditorial, marque personnelle chaude | Proche d'un fond sombre sans luminance ; confondu avec erreur critique si trop rouge | `[N3, N5]` |
+| **Rouge signal (`#C82323`–`#DC2626`)** | Alerte, arrêt, action franche (design suisse, presse) | Erreur critique, suppression ou accent assumé | Décorer des étiquettes non critiques fatigue l'alerte (`WCAG 1.4.1` si sans icône/texte) | `[N1, N3]` |
+| **Bleu / Indigo** | Outil technique, banque, SaaS B2B | Liens, sélection, séries comparatives | Cliché SaaS générique (`S4`, `S25`) s'il s'associe au dégradé violet-cyan | `[N3, N5]` |
+| **Vert sapin / Émeraude** | Validation, progression saine | Statut validé (`✓`), hausse positive | Cliché menthe sur santé/éco ; indistinguable pour daltonisme rouge/vert sans icône | `[N1, N3]` |
+| **Ocre / Laiton** | Atelier, papier chaud, mesure | Avertissement modéré, accent sur fond sombre | Contraste insuffisant (`< 4,5:1`) en texte courant sur blanc/crème | `[N1, N5]` |
+| **Obsidienne / Ardoise** | Focalisation, galerie, studio | Vitrine sombre, outil pro, lecteur média | `#000000` pur agressif ; texte gris trop faible sur fond gris (`S7`) | `[N1, N3]` |
+| **Ivoire / Écru chaud** | Lecture longue, édition, papier | Portfolio, documentation, tableau éditorial | Plat (`S29`) sans contraste net d'encre (`>= 7:1`) ni filets | `[N2, N5]` |
 
-1. **Test des contrastes réel (`[N1]`)** : mesurer chaque paire texte/fond et bordure/fond en clair et en sombre (`>= 4,5:1` texte normal, `>= 3:1` grand titre et composant UI). Si un bordeaux ou un ocre échoue sur son fond cible, ajuster la luminance OKLCH sans changer l'intention.
-2. **Test en contexte réel (jamais en carré isolé `[N3]`)** : poser la couleur à sa surface d'apparition réelle (~10 % accent, ~30 % structures, ~60 % neutres). Un bordeaux élégant sur un petit titre peut alourdir toute la page s'il couvre un panneau entier.
-3. **Test des 3 mots spontanés (`[N6]`)** : montrer une capture de l'écran d'ouverture à 3 à 5 personnes représentatives du public cible pendant 5 secondes sans commentaire et noter leurs 3 premiers adjectifs. Comparer avec l'intention posée au brief.
-4. **Test de collision sémantique (`[N1, N3]`)** : vérifier que la couleur d'identité ne se confond pas avec un état système (ex. un bordeaux d'identité voisin du rouge d'erreur exige un rouge d'alerte distinct et des icônes explicites sur les erreurs).
+## 2. Architecture chromatique, OKLCH & dataviz (`[COL-03..04]`)
+
+- **[COL-03] Séparer identité, sémantique et surface (zéro quota rigide)** [N4, N5] : définir les tokens par rôle (`--bg`, `--surface`, `--ink`, `--accent`, `--ok`, `--warn`, `--err`) avec variantes clair, sombre et `forced-colors`. **Aucune loi universelle « 60-30-10 », ni nombre fixe d'accents** (`[N5]` pur).
+- **[COL-04] Espace perceptuel OKLCH, gamuts & dataviz** [N4] : calibrer luminosité (`L`) et saturation (`C`) en CSS Color 4 `oklch()` avec repli sRGB sûr ; en dataviz, choisir séquentielle (graduée), divergente (autour d'un zéro neutre) ou catégorielle (distinction claire entre séries, doublée par motif/libellé) plutôt que des arcs-en-ciel arbitraires.
+
+## 3. Protocole de test en 4 étapes
+
+1. **Contrastes rendus réels `[N1]`** : `>= 4,5:1` texte courant, `>= 3:1` grand titre et UI (y compris `:hover`, `:focus`, fonds translucides `#58` et thèmes clair/sombre/contraste élevé).
+2. **Surface réelle `[N3]`** : tester la teinte à son échelle d'usage réelle (bouton, panneau, titre), jamais sur un petit carré isolé.
+3. **Simulation déficience visuelle `[N3]`** : vérifier protanopie/deutéranopie/tritanopie et niveaux de gris (outil indicatif, ne remplace pas de vrais utilisateurs) pour confirmer qu'aucune information ne dépend de la seule teinte.
+4. **Test des 3 mots spontanés `[N6]`** : montrer l'écran d'ouverture `5 s` à `3–5` personnes cibles sans contexte et comparer leurs adjectifs avec l'intention posée au brief.

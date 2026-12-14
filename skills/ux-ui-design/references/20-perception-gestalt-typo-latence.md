@@ -1,44 +1,38 @@
 ---
-title: Perception visuelle, typographie cognitive et latence perçue
+title: Perception visuelle (Gestalt), typographie cognitive et ergonomie temporelle
 issues: "#88, #98, #99, #102"
 ---
 
-# Perception visuelle, typographie et latence perçue
+# 20 — Perception visuelle (Gestalt), typographie cognitive et ergonomie temporelle
 
-Complément opérationnel aux règles de hiérarchie (fiche 01) et de performance (fiche 09) : comment l'œil groupe l'information, lit du texte dense et tolère l'attente.
+Complète `01` (cognition) et `04` (WCAG/OKLCH) sur trois fondements empiriques vérifiés : organisation perceptive (`#98`), lecture typographique (`#99`) et gestion du temps réel/perçu (`#102`).
 
-## 1. Lois de Gestalt appliquées à l'interface
+## 1. Gestalt, psychophysique & hiérarchie perceptive (`[PER-01..06]`, `#98`)
 
-- **Proximité avant bordures** : deux éléments séparés par `8 px` sont perçus comme un groupe plus nettement que deux éléments encadrés à `24 px`. Réduire les bordures inutiles et réguler par l'espacement (grille 4/8 px).
-- **Similitude fonctionnelle** : les contrôles qui font la même chose doivent partager forme, couleur et rôle ; inversement, ne pas styler une étiquette informative comme un bouton cliquable.
-- **Région commune modérée** : réserver les cartes bordées ou surfaces teintées aux groupes hétérogènes qui doivent former une unité autonome (formulaire, tuile KPI, panneau latéral), sans imbriquer 3 niveaux de cartes.
-- **Continuité & alignement** : garder un axe vertical gauche fort pour les libellés et listes scannables ; éviter le centrage sur les paragraphes et formulaires.
+- **Sources vérifiées** : Wagemans et al. (2012, *Psychological Bulletin* `PMC3482144` / PMID `22845751`, notice `[N2]`) ; Heer & Bostock (2010, CHI `doi:10.1145/1753326.1753357`, notice `[N2]`).
+- **[PER-01] Regrouper par sens & proximité avant bordures** [N2, N3] : utiliser l'espace (`8 px` interne vs `24 px` entre groupes) plutôt que d'enfermer chaque champ/bloc dans une carte ; éviter que couleur et proximité se contredisent.
+- **[PER-02] Hiérarchie perceptive calibrée** [N2, N3] : combiner au plus 2 variables de saillance (taille + graisse ou position + contraste) pour l'action/donnée n° 1 — ne jamais déduire l'attention réelle d'une fausse « carte de chaleur » IA (`[N6]`).
+- **[PER-03] Figure / fond fiable** [N1, N3] : vérifier superposition, ombre, verre et focus sur fond variable ; un relief décoratif ne doit jamais imiter une zone cliquable.
+- **[PER-04] Limite de la psychophysique** [N2] : ne jamais transformer Weber-Fechner ou Stevens en seuils CSS absolus (taille en px, ratio fixe) : la perception dépend de la taille angulaire, de l'écran et du contexte.
+- **[PER-05] Perception graphique** [N2] : position et longueur sur échelle commune facilitent les comparaisons précises (Heer & Bostock 2010), sans interdire aire/angle lorsque adaptés avec valeurs et légendes explicites.
+- **[PER-06] Destin commun & continuité** [N2, N3] : un mouvement groupé peut montrer une relation s'il respecte `prefers-reduced-motion`, sans jamais porter seul le sens d'un regroupement.
 
-*Sources : principes classiques de la psychologie de la Gestalt (Wertheimer / Koffka) appliqués à l'UI.*
+## 2. Typographie cognitive & fontes (`[TYP-R01..06]`, `#99`)
 
-## 2. Typographie cognitive & scan rapide
+- **Sources vérifiées** : Legge & Bigelow (2011, *Journal of Vision*, `doi:10.1167/11.5.8` / `PMC3428264`, notice `[N2]`), WCAG 2.2 `1.4.12` (AA) & `1.4.8` (AAA) `[N1]`.
+- **[TYP-R01] Taille optique ≠ `font-size` CSS** [N2] : deux polices à `16 px` varient fortement selon hauteur d'x, graisse, largeur, approche et distance de lecture ; calibrer l'échelle sur le rendu réel plutôt que copier un pixel fixe.
+- **[TYP-R02] Lisibilité, fluidité & rejet des dogmes** [N2, N3] : distinguer reconnaissance des glyphes (formulaires, chiffres `0/O`, `1/l/I`), fluidité de lecture longue et personnalité ; refuser les dogmes « sans-serif toujours meilleur sur écran » ou « police dyslexie universelle ».
+- **[TYP-R03] Échelle, `55–75 ch` & `tabular-nums`** [N3, N4] : corps long entre `55` et `75 ch` (`max-width: 65ch`), interligne proportionnel (`1.45–1.6` sur texte long), `font-variant-numeric: tabular-nums` sur compteurs/tableaux, sans troncature de données critiques.
+- **[TYP-R04] Override WCAG `1.4.12` vs `1.4.8`** [N1] : `1.4.12` (AA) teste que le texte **ne déborde ni ne disparaît** quand l'utilisateur force interligne `1.5×`, paragraphes `2×`, lettres `0.12×`, mots `0.16×` (`00B` `ACC-04`), ce qui n'oblige pas à imposer ces écarts par défaut ; tester aussi zoom `200 %`, reflow `320 px` et langues longues.
+- **[TYP-R05] Chargement des fontes sans CLS/FOIT** [N4] : privilégier WOFF2 auto-hébergé, sous-ensembles utiles, `font-display: swap` et fallback métriquement proche (`size-adjust` si besoin) pour éviter texte invisible (FOIT) et saut de page (CLS), en vérifiant la licence.
+- **[TYP-R06] Expressivité sans gêner la tâche** [N3, N5] : réserver les fontes de caractère aux titres et repères ; aucun corps critique à `12 px` comme garantie universelle.
 
-- **Longueur de ligne (`ch`)** : maintenir les blocs de lecture entre `55` et `75` caractères (`max-width: 65ch`) ; trop long augmente le coût de retour à la ligne, trop court fragmente la lecture.
-- **Interlignage proportionnel** : vise `1.45` à `1.6` pour le corps de texte (`16 px+`) et `1.1` à `1.25` pour les grands titres ; les titres serrés restent lisibles, le corps serré fatigue.
-- **Chiffres et tableaux** : activer `font-variant-numeric: tabular-nums` sur tous les compteurs, prix, durées et colonnes numériques pour aligner les unités verticalement sans saut de largeur lors d'une mise à jour.
-- **Poids et hiérarchie** : distinguer par 2 variables max à la fois (taille + graisse ou taille + couleur neutre), sans capitales longues (`ALL CAPS` freine la reconnaissance de forme des mots au-delà de 2–3 mots).
+## 3. Ergonomie temporelle, latence réelle & attente (`[TIME-01..06]`, `#102`)
 
-*Sources : Bringhurst (*The Elements of Typographic Style*), critères de lisibilité WCAG 2.2 (1.4.8 / 1.4.12).*
-
-## 3. Latence perçue & seuils de réactivité
-
-Appliquer les trois seuils de Jakob Nielsen (*Response Times: The 3 Important Limits*) :
-
-| Seuil | Perception utilisateur | Réponse attendue de l'interface |
-|---|---|---|
-| **<= 100 ms** | Réponse ressentie comme instantanée | Retour immédiat (`:active`, changement d'onglet, bascule locale) sans spinner |
-| **100 ms – 1 s** | Délai perçu, fil de pensée maintenu | État `disabled`/occupé subtil sur le bouton ou mise à jour optimiste ; éviter le flash d'un squelette fugace |
-| **> 1 s (et > 10 s)** | Rupture d'attention | Squelette structuré (forme proche du contenu final) ou barre de progression + estimation/annulation au-delà de 10 s |
-
-**Garde-fou anti-scintillement et saisie** : appliquer un **délai d'apparition de `150–300 ms`** avant d'afficher un indicateur de chargement, puis un **maintien minimal de `300–500 ms`** une fois affiché (évite le flash blanc puis clignotement perçu comme plus lent qu'une attente brève). Conserver la hauteur du conteneur (`CLS <= 0.1`) et **ne jamais désactiver le copier-coller (`paste`) dans un champ de saisie**.
-
-## Contre-exemples courants
-
-- **Encadrer chaque champ ou item de liste dans une carte individuelle** alors qu'un espace blanc et un séparateur léger suffisent.
-- **Paragraphes à `110ch`** pleine largeur sur écran 1440 px : l'utilisateur perd sa ligne au retour.
-- **Spinner plein écran pour sauvegarder un interrupteur** au lieu d'un retour immédiat et d'une gestion d'erreur ciblée.
+- **Sources vérifiées** : Jakob Nielsen (*Response Times: 3 Limits*, notice `[N3]`), Google `web.dev/articles/inp` (`INP <= 200 ms` au p75 terrain, notice `[N4]`).
+- **[TIME-01] Séparer 5 temps distincts** [N4] : (1) retour d'entrée (`:active`), (2) prochain rendu (`INP <= 200 ms` p75 — qui ne mesure ni le traitement métier complet ni la durée d'une transition), (3) réponse serveur, (4) résultat métier confirmé, (5) animation de présentation. Mesurer la distribution (`p75`/`p95`), jamais la moyenne seule.
+- **[TIME-02] Feedback gradué sans blocage** [N3] : `< 100 ms` immédiat ; `100 ms – 1 s` état occupé discret + **anti-scintillement** (`150–300 ms` délai avant apparition, puis `300–500 ms` maintien minimal `LOAD-01`) ; `> 1 s` squelette structuré ; `> 10 s` progression mesurable (**zéro barre factice**) ; ne jamais désactiver le copier-coller (`paste`).
+- **[TIME-03] Tâches longues** [N3] : indiquer étape réelle et permettre annulation, changement d'écran ou reprise selon capacité serveur (sans promettre un traitement asynchrone absent).
+- **[TIME-04] Optimistic UI stricte** [N3] : réservée aux actions réversibles à faible risque avec état *en attente* distinct d'*enregistré* et mécanisme explicite de *rollback* ; interdite sur paiements ou opérations critiques (`LOAD-01`).
+- **[TIME-05] Animations interruptibles** [N3] : réactives au clic rapide, annulables au retour arrière et coupées sous `prefers-reduced-motion` (pas de délai fixe universel type « tout à 400 ms »).
+- **[TIME-06] Recette temporelle** [N4] : simuler latences `100 ms`, `1 s`, `10 s` + timeout/échec réseau et double clic rapide pour vérifier absence de double envoi et conservation de saisie.

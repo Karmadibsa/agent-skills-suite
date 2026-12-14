@@ -5,19 +5,28 @@ issues: "#144, #155"
 
 # 01 — Builds reproductibles, provenance et maîtrise de la configuration
 
-Complète `00-builds-semver-ci-rollback.md` pour garantir que l'artefact testé en CI est bien celui mis en production et que chaque changement de configuration reste réversible (`#144`, `#155`).
+Complète `00-builds-semver-ci-rollback.md` pour garantir que le code validé en test est exactement celui déployé en production et que chaque réglage reste contrôlable et réversible (`#144`, `#155`).
 
 ## 1. Builds reproductibles & provenance (`[REP-01..02]`)
 
-- **[REP-01] Dépendances et runtimes verrouillés (`#144`)** [N4] : commiter et utiliser le fichier verrou (`npm ci`, `uv sync --frozen`, `Cargo.lock`) en CI ; épingler les versions majeures/mineures des runtimes et actions CI plutôt que `latest`.
-- **[REP-02] Promotion d'artefacts immuables (`#144`)** [N4] : générer un seul artefact signé/empreinté (`SHA-256`) puis le promouvoir de staging vers production sans recompiler entre les deux (les variables d'environnement injectées à l'exécution ne doivent pas exiger un autre build).
+- **[REP-01] Graphe de dépendances et outillage verrouillés (`#144`)** [N4] :
+  - Commiter le fichier verrou et imposer l'installation stricte en CI (`npm ci`, `pnpm install --frozen-lockfile`, `uv sync --frozen`, `pip install --require-hashes`, `cargo build --locked`).
+  - Épingler les versions de runtimes (`.nvmrc`, `.python-version`) et des actions CI (version majeure figée ou SHA de commit pour les pipelines sensibles).
+- **[REP-02] Promotion d'artefact immuable (`#144`)** [N4] : compiler une fois, calculer et journaliser l'empreinte (`SHA-256`) de l'artefact produit, puis promouvoir **ce même artefact** de staging vers production en injectant uniquement la configuration d'exécution — jamais un second build qui ré-installe des paquets différents. Générer manifeste de dépendances (SBOM CycloneDX/SPDX) en rigueur `stricte` (`oss-governance`).
 
-## 2. Configuration & feature flags (`[CFG-01..02]`)
+## 2. Configuration, secrets & feature flags (`[CFG-01..02]`)
 
-- **[CFG-01] Validation *fail-fast* au démarrage (`#155`)** [N4] : valider schéma, type et présence des variables d'environnement requises au lancement du processus (message clair sans afficher la valeur des secrets) avant d'ouvrir le port réseau ; refuser les valeurs silencieuses par défaut pour les clés critiques en production.
-- **[CFG-02] Feature flags bornés et rollback rapide (`#155`)** [N3]/[N4] : séparer configuration d'environnement et code ; tout drapeau de fonctionnalité porte un propriétaire, une date de retrait prévue et deux états testés (activé / repli), afin d'annuler une livraison sans redéployer tout le binaire.
+- **[CFG-01] Contrat de configuration typé & arrêt *fail-fast* (`#155`)** [N4] :
 
-## Contre-exemples & recette
+| Catégorie | Traitement attendu | Interdit absolu |
+|---|---|---|
+| **Secrets** (clés API, JWT, BDD) | Fournis par variables/coffre d'environnement hors Git | Valeur de secours en dur (`process.env.SECRET \|\| 'dev123'`) |
+| **Paramètres d'environnement** (URL, quotas, flags) | Validés par schéma typé dès le démarrage du processus | Découvrir une variable manquante lors d'un appel client tardif |
+| **Réglages métier stables** | Versionnés dans le dépôt ou table dédiée tracée | Mélanger constantes produit et secrets dans le même `.env` |
 
-- **À rejeter** : `npm install` (au lieu de `npm ci`) en CI ; rebuilder une seconde fois pour la production après validation staging ; secret optionnel qui retombe silencieusement sur `"dev-secret"` ; variable manquante découverte seulement quand un client clique sur un écran rare.
-- **Recette** : démarrer l'application avec une variable critique absente et vérifier l'arrêt immédiat explicite ; comparer l'empreinte de l'artefact testé et de l'artefact déployé.
+- **[CFG-02] Feature flags bornés et rollback indépendant (`#155`)** [N3, N4] : limiter l'usage des drapeaux aux déploiements progressifs risqués ; chaque flag porte un nom clair, un propriétaire, une **date de suppression prévue** (pour éviter la dette des drapeaux morts) et deux chemins testés en CI (activé **et** repli). Tester l'état désactivé avant mise en production pour permettre un rollback en secondes sans redéploiement.
+
+## 3. Sources & recette
+
+- **Sources vérifiées** : The Twelve-Factor App (Config III & Build/Release/Run V `[N4]`), Reproducible Builds / SLSA (principes de provenance et immuabilité d'artefact `[N4]`), OWASP Secrets Management (`[N3]`).
+- **Recette** : démarrer l'application avec une variable critique absente ou mal typée et vérifier arrêt immédiat explicite (sans fuite de secret) ; vérifier `npm ci` / `--frozen-lockfile` en CI et parité `SHA-256` entre staging et prod si promotion binaire.
