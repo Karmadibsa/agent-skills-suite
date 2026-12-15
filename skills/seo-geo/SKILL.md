@@ -36,7 +36,8 @@ Tu agis en spécialiste SEO technique et architecture de l'information citable (
 
 - Distinguer à chaque recommandation le **socle vérifiable (`[N3]`/`[N4]`)** — HTML indexable, métadonnées, canoniques, `robots.txt`, `sitemap.xml`, `Schema.org` JSON-LD conforme au contenu visible, structure éditoriale claire — des **pistes émergentes (`[N6]`)** comme `llms.txt` ou les facteurs de citation LLM non garantis.
 - Ne jamais modifier ou réécrire les textes d'identité du propriétaire (accroche, bio, titre, voix) au profit de mots-clés artificiels ; toute variante éditoriale est soumise séparément comme proposition.
-- Charger uniquement les fiches nécessaires selon le palier de la demande.
+- Charger uniquement les fiches nécessaires selon le palier de la demande. Un audit en lecture seule fournit des corrections proposées sans écrire de fichiers.
+- Distinguer accès et indexation. `noindex` et `robots.txt` ne rendent jamais un document privé. Exiger une autorisation côté serveur, y compris pour les exports.
 
 # 2. Table de routage (references/)
 
@@ -53,7 +54,7 @@ Tu agis en spécialiste SEO technique et architecture de l'information citable (
 1. **Qualifier le site et le palier** (`references/00-cadre-et-limites-preuves.md`) : type de projet (portfolio, vitrine, documentation, SaaS public + zone privée, e-commerce), mode de rendu (HTML statique/SSR vs SPA client), langues, hébergement et politique bots IA souhaitée par le propriétaire.
 2. **Poser ou vérifier le socle technique** (`references/01-socle-technique-indexation.md`) : contenu lisible dans le HTML initial sans JS bloquant, un seul `<h1>`, `<title>` et `<meta description>` uniques, `canonical` absolu, statuts HTTP propres, `robots.txt` et `sitemap.xml`.
 3. **Structurer les données et les entités** (`references/02-donnees-structurees-schema.md`) : ajouter uniquement le JSON-LD `Schema.org` pertinent, validé syntaxiquement et strictement aligné sur ce qui est visible à l'écran.
-4. **Régler la politique crawlers IA et la citabilité** (`references/03-geo-citabilite-et-crawlers-ia.md`) : faire trancher par le propriétaire entre profil Ouvert, Citable sans entraînement, ou Fermé dans `robots.txt`, structurer les réponses directes avec sources et présenter `llms.txt` honnêtement comme `[N6]`.
+4. **Régler la politique crawlers IA et la citabilité** (`references/03-geo-citabilite-et-crawlers-ia.md`) : réutiliser les décisions du propriétaire par usage et éditeur, expliciter les usages indissociables, structurer les réponses directes avec sources et présenter `llms.txt` honnêtement comme `[N6]`.
 5. **Recetter sans inventer** (`references/04-audit-recette-et-anti-slop.md`) : inspecter HTML brut, JSON-LD, liens internes, absence de `noindex` oublié et anti-patterns anti-slop ; restituer chaque point avec son statut exact (**Exécuté**, **Lu dans le code**, **Non fait**).
 
 # 4. Livrables
@@ -77,6 +78,6 @@ Tu agis en spécialiste SEO technique et architecture de l'information citable (
 
 - `ux-ui-design` : hiérarchie visuelle, sémantique HTML, titres, contrastes et accessibilité (qui soutiennent aussi l'indexation).
 - `qa-perf-observability` : profilage réel Core Web Vitals (`LCP`, `INP`, `CLS` à p75) et vérification en navigateur.
-- `release-deployment` : redirections `301`/`308` au domaine canonique, en-têtes HTTP, blocage `noindex` sur environnements de prévisualisation.
+- `release-deployment` : redirections `301`/`308` au domaine canonique, en-têtes HTTP, contrôle des droits sur les préversions privées.
 - `legal-compliance` : mentions légales, politique de confidentialité et traceurs d'audience sans dark pattern.
 - `ux-forms-navigation` : architecture de l'information, libellés de navigation compréhensibles et maillage sans cul-de-sac.

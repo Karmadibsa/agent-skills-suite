@@ -19,7 +19,7 @@ Avant de déclarer un chantier SEO/GEO prêt, exécuter ces vérifications sur l
 
 ### A. HTML initial & sémantique
 1. Inspecter les fichiers HTML générés (ou la réponse `curl -sS` en local) : vérifier la présence du contenu textuel principal **sans JS**, un seul `<h1>`, un `<title>` unique, une `<meta description>`, `<html lang="...">`, `<link rel="canonical">`, et les balises `og:*` + `twitter:card`.
-2. Vérifier qu'aucun `<meta name="robots" content="noindex">` n'est actif par erreur sur une page publique (et inversement présent sur staging/previews si applicable).
+2. Vérifier qu'aucun `<meta name="robots" content="noindex">` n'est actif par erreur sur une page publique (et vérifier séparément que la préversion privée refuse les accès anonymes et hors rôle).
 
 ### B. `robots.txt` & `sitemap.xml`
 1. Contrôler la syntaxe `robots.txt` (RFC 9309 : `User-agent`, `Allow`, `Disallow`, `Sitemap:`), l'absence de blocage des CSS/JS de rendu, et l'alignement exact sur le profil bots IA choisi par le propriétaire (`Ouvert`, `Citable sans entraînement`, `Fermé`).

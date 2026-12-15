@@ -9,7 +9,7 @@ Lire `.agents/profile.md` si présent, sinon inspecter le dépôt pour répondre
 | **Type de site** | Portfolio, vitrine, documentation, SaaS (pages publiques + espace connecté), e-commerce | Choisit les types `Schema.org` (`Person`, `SoftwareApplication`, `Article`…) et les URLs à exclure de l'index |
 | **Mode de rendu** | HTML statique / SSG / SSR vs SPA 100 % client-side | Vérifie si les moteurs et crawlers IA reçoivent déjà le texte dans le HTML brut initial |
 | **Domaine & langues** | Domaine canonique unique (`www` ou apex, slash final), mono vs multilingue | Fixe `<link rel="canonical">`, redirections `301`/`308` et `hreflang` |
-| **Pages non publiques** | Espace connecté, admin, recherche interne, pages preview/staging | Impose `noindex` ou authentification ; jamais dans `sitemap.xml` |
+| **Pages non publiques** | Espace connecté, admin, recherche interne, pages preview/staging | Données privées → authentification et autorisation côté serveur, pièces et exports inclus. Page publique hors recherche → `noindex` accessible au robot. Exclure les deux du sitemap. |
 | **Politique crawlers IA** | Ouvert / Citable sans entraînement / Fermé | Détermine les directives `robots.txt` selon l'intention du propriétaire |
 
 ## 2. Règles de rigueur probante (`[SEO-01]` & `[SEO-02]`)

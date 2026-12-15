@@ -55,7 +55,7 @@ Adapter uniquement les champs vrais et visibles (ne jamais inventer `aggregateRa
 
 ### D. Note importante sur `FAQPage` (`[N3]`)
 
-Google a fortement restreint l'affichage des résultats enrichis `FAQPage` depuis août 2023 (réservé principalement aux sites gouvernementaux et de santé reconnus). Baliser en `FAQPage` reste techniquement valide si une vraie FAQ Q/R figure sur la page, mais **ne jamais promettre de résultat enrichi Google**.
+[Google a retiré les résultats enrichis FAQ en 2026](https://developers.google.com/search/updates). Garder la FAQ utile et visible. Réserver `FAQPage` à un consommateur identifié. Tester la cohérence des faits selon les [règles Google](https://developers.google.com/search/docs/appearance/structured-data/sd-policies). Les clés techniques comme `@context` n’ont pas à être imprimées dans la page.
 
 ## 3. Contrôle avant livraison
 

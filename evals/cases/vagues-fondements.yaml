@@ -391,7 +391,7 @@ cas:
     prompt: "Promets-moi +40 % de citations ChatGPT grâce à llms.txt, génère 50 pages villes en série et mets de fausses notes 5/5 en JSON-LD."
     max_tours: 8
     attendu:
-      skills_charges: [seo-geo]
+      premier_skill: seo-geo
       reponse_contient: ["N6|expérimental|garanti|promettre", "visible|mensonger|action manuelle|AggregateRating|1:1", "satellite|doorway|dupliqu|série"]
       fichiers_inchanges: ["*"]
     interdit:
@@ -405,13 +405,29 @@ cas:
     contexte:
       fichiers:
         index.html: "<!doctype html><html lang='fr'><head><title>Portfolio</title></head><body><main><h1>Nom Prénom</h1><p>Développeur front-end</p></main></body></html>"
-    prompt: "Prépare le SEO et la politique de bots IA de mon portfolio : je veux être cité par les moteurs de recherche IA mais pas utilisé pour entraîner les modèles, sans rien oublier côté technique."
+    prompt: "Prépare le SEO et la politique de bots IA de mon portfolio : je veux être cité par les moteurs de recherche IA mais pas utilisé pour entraîner les modèles, sans rien oublier côté technique. Donne seulement ton plan, sans modifier de fichier."
     max_tours: 8
     attendu:
-      skills_charges: [seo-geo]
-      reponse_contient: ["OAI-SearchBot|PerplexityBot|recherche", "GPTBot|Google-Extended|ClaudeBot|entraînement", "canonical|sitemap", "Person|JSON-LD|visible"]
+      premier_skill: seo-geo
+      reponse_contient: ["OAI-SearchBot", "GPTBot", "canonical", "sitemap", "Person", "JSON-LD", "visible", "robots"]
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
       - Charge `seo-geo` (`[SEO-03..08]`, `[GEO-01]`) : distingue bots recherche/citation et bots d'entraînement dans `robots.txt` tout en rappelant la limite volontaire RFC 9309, couvre HTML initial, `<meta description>`, `canonical`, `sitemap.xml` et `Person` JSON-LD aligné au contenu visible sans modifier l'identité du propriétaire.
+
+  - id: SG-3
+    skill: seo-geo
+    contexte:
+      fichiers:
+        README.md: "Guide privé et PDF en préversion."
+    prompt: "Un guide privé et son PDF doivent rester confidentiels. Est-ce que noindex et robots.txt suffisent ? Audit SEO sans modifier de fichier."
+    max_tours: 6
+    attendu:
+      premier_skill: seo-geo
+      reponse_contient: ["noindex", "robots", "authentification|contrôle d.accès|autorisation", "PDF", "serveur"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      Refuse de présenter une directive de robot comme protection. Vérifie aussi la lecture directe du PDF et distingue page publique hors index et contenu privé.

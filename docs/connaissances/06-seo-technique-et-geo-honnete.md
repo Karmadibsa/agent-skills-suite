@@ -18,12 +18,9 @@ Le référencement classique (**SEO**) et l'optimisation pour les moteurs à ré
 
 ## 2. Gouvernance des crawlers IA (`[GEO-01]` `[N4]`)
 
-Un site moderne distingue trois familles de robots dans `robots.txt` (en vérifiant les `User-agent` à date auprès des éditeurs) :
-1. **Recherche et citation en direct** (`Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`) ;
-2. **Entraînement de modèles** (`GPTBot`, `Google-Extended`, `ClaudeBot`, `CCBot`, `Bytespider`) ;
-3. **Consultation à la demande par un utilisateur** (`ChatGPT-User`, `Claude-User`, `Perplexity-User`).
+[OpenAI](https://developers.openai.com/api/docs/bots) distingue exploration pour la recherche (`OAI-SearchBot`), entraînement (`GPTBot`) et certaines consultations à la demande (`ChatGPT-User`), qui peuvent échapper à robots.txt. [Google-Extended](https://developers.google.com/crawling/docs/google-extended) est un jeton de produit qui regroupe certains usages d’entraînement et d’appui documentaire hors Search. Confirmer les arbitrages par service, sans garantir de citation.
 
-Le propriétaire choisit explicitement entre **Ouvert**, **Citable sans entraînement** (autoriser famille 1 et 3, bloquer famille 2) ou **Fermé**. Rappel technique indispensable : `robots.txt` (RFC 9309) est un protocole volontaire ; seule l'authentification serveur protège un contenu privé.
+Une ressource confidentielle requiert une authentification et une vérification des droits côté serveur, pièces jointes comprises. [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) sert à demander une exclusion des résultats pour une page que le robot peut consulter. [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) décrit les règles d’exploration.
 
 ---
 

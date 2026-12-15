@@ -2,23 +2,18 @@
 
 Objectif : rendre le site **compréhensible, vérifiable et gouverné** face aux moteurs de recherche à réponse IA (ChatGPT Search, Perplexity, AI Overviews, Claude Search) **sans** vendre de recettes magiques ni sacrifier la maîtrise de vos données.
 
-## 1. Gouvernance explicite des crawlers IA (`[GEO-01]` `[N4]`)
+## 1. Choisir la politique par usage et par éditeur · GEO-01
 
-Ne jamais mélanger dans un seul bloc « tout bloquer » ou « tout ouvrir » sans avoir posé la question au propriétaire. On distingue **trois usages différents** (vérifier les noms exacts dans la documentation à date des éditeurs, car de nouveaux bots apparaissent régulièrement) :
+Commencer par le niveau d’accès. Une ressource privée exige authentification et contrôle des droits côté serveur pour la page, ses API, ses téléchargements et son index. Vérifier le refus sans session et avec un rôle insuffisant, puis le succès attendu avec le bon rôle. Une page publique exclue de la recherche peut employer [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing) à condition que le moteur puisse la consulter. Ni cette directive ni [robots.txt](https://www.rfc-editor.org/rfc/rfc9309.html#section-1) ne protègent un secret.
 
-| Famille d'usage | Exemples connus de User-Agent | Effet si autorisé | Effet si bloqué |
-| --- | --- | --- | --- |
-| **1. Indexation recherche & citation** | `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot` | Le site peut apparaître et être cité avec lien source dans les réponses en direct | Le site disparaît ou n'est plus rafraîchi dans ces moteurs de recherche |
-| **2. Entraînement de modèles** | `GPTBot`, `Google-Extended`, `ClaudeBot`, `CCBot`, `Bytespider` | Les contenus publics peuvent servir à entraîner ou ajuster des modèles | Les opérateurs conformes à `robots.txt` excluent le contenu des jeux d'entraînement |
-| **3. Action utilisateur à la demande** | `ChatGPT-User`, `Claude-User`, `Perplexity-User` | Un assistant mandaté par un humain peut consulter la page demandée en session | L'assistant ne peut pas ouvrir la page quand l'utilisateur lui colle l'URL |
+| Usage | Exemple documenté | Limite à transmettre |
+| --- | --- | --- |
+| Recherche automatique | `OAI-SearchBot` pour la recherche OpenAI | L’autorisation ne garantit ni citation ni position. Une URL bloquée peut rester connue. |
+| Entraînement | `GPTBot` est une préférence distincte. Pour une recherche ouverte avec opposition à l’entraînement OpenAI, autoriser le premier et refuser celui-ci. | Décrire la préférence pour cet éditeur sans promettre un effet universel ou rétroactif. |
+| Visite sur demande | `ChatGPT-User` intervient pour certaines actions de la personne. | Les règles robots peuvent ne pas s’appliquer à ces visites. |
+| Usages combinés | `Google-Extended` est un jeton de produit dans robots.txt, sans agent HTTP distinct. | Il regroupe certains usages d’entraînement et de contextualisation des réponses hors Search. L’indexation dans Google Search se traite séparément. |
 
-### Trois profils prêts à choisir avec le propriétaire
-
-1. **Profil A · Ouvert** : aucune restriction sur les bots IA publics (hors zones privées/admin).
-2. **Profil B · Citable sans entraînement** *(fréquent pour portfolios, documentations et médias)* : autoriser `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`, `ChatGPT-User` et `Claude-User` ; bloquer les bots d'entraînement (`GPTBot`, `Google-Extended`, `ClaudeBot`, `CCBot`, `Bytespider`).
-3. **Profil C · Fermé aux crawlers IA** : bloquer les crawlers IA déclarés tout en gardant `Googlebot`/`Bingbot` si le SEO classique reste voulu (attention : Google indique que bloquer `Google-Extended` n'exclut pas la recherche Google ni certaines synthèses recherche).
-
-**Limite technique à rappeler obligatoirement (`[N4]`)** : `robots.txt` (RFC 9309) est une **norme volontaire**. Les éditeurs conformes la respectent ; un scraper non coopératif l'ignore. Pour protéger un contenu réellement confidentiel, utiliser l'authentification serveur ou `X-Robots-Tag: noindex`, jamais `robots.txt` seul.
+Vérifier au moment du projet les [usages OpenAI](https://developers.openai.com/api/docs/bots) et le [périmètre Google-Extended](https://developers.google.com/crawling/docs/google-extended). Pour les autres éditeurs, rechercher leur règle actuelle avant de généraliser. Respecter les décisions déjà prises et les restrictions de chemin existantes, y compris dans les groupes spécifiques. Signaler les usages indissociables avant de changer une préférence.
 
 ## 2. Structure éditoriale extractible & citable (`[GEO-02]` `[N3]`/`[N5]`)
 
@@ -33,7 +28,7 @@ Un contenu bien conçu pour être cité par un moteur RAG/LLM est d'abord un con
 
 | Élément | Statut honnête (`[N6]`) | Règle d'usage |
 | --- | --- | --- |
-| **`/llms.txt` (et `/llms-full.txt`)** | Convention communautaire émergente (`llmstxt.org`, Jeremy Howard) : sert d'index Markdown concis avec titres et résumés vers les pages clés. **Aucune garantie** qu'il soit lu ou pondéré par Google, ChatGPT Search ou Perplexity en production. | Pertinent à coût quasi nul pour une documentation technique ou un catalogue dense déjà généré proprement ; inutile sur un petit site si cela crée un fichier statique qui dérive vite. Toujours l'indiquer comme **`[N6]` expérimental**. |
+| **`/llms.txt` (et `/llms-full.txt`)** | Convention communautaire émergente (`llmstxt.org`, Jeremy Howard) : sert d'index Markdown concis avec titres et résumés vers les pages clés. [Google Search indique que ce fichier ne change pas la visibilité ou le classement](https://developers.google.com/search/updates). Vérifier séparément les autres consommateurs. | Pertinent à coût quasi nul pour une documentation technique ou un catalogue dense déjà généré proprement ; inutile sur un petit site si cela crée un fichier statique qui dérive vite. Toujours l'indiquer comme **`[N6]` expérimental**. |
 | **Chiffres de gain GEO (« +30 % à +40 % de visibilité IA »)** | Extrapolations marketing issues d'un benchmark synthétique isolé ou de billets vendeurs non répliqués. | **Interdit** de présenter ces pourcentages comme des résultats attendus. |
 
 ## 4. Cohérence d'entité hors-site (`[GEO-04]` `[N3]`)
