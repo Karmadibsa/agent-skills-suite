@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agent Skills Suite</title>
   <meta name="description" content="Vingt-cinq skills sourcés (usage non commercial) pour que votre assistant IA conçoive des écrans accessibles, vérifie son code et prouve ce qu'il avance.">
@@ -338,7 +339,7 @@
     .scale li:nth-child(6) .ev-lg { background: transparent; border: 1px dashed var(--line-strong); color: var(--text-3); }
     .scale-more { margin: 16px 0 0; color: var(--text-2); font-size: 0.9375rem; }
 
-    /* ====== [05] LISTE STRUCTURÉE DES 25 SKILLS (.track RESTAURÉE) ====== */
+    /* ====== [05] LISTE STRUCTURÉE DES 26 SKILLS (.track RESTAURÉE) ====== */
     .packs-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -426,7 +427,7 @@
       content: "Voir le prompt";
       padding: 4px 12px;
       border: 1px solid var(--line-strong);
-      border-radius: var(--r-pill);
+      border-radius: var(--control);
       color: var(--text-2);
       font: 700 0.75rem/1.4 var(--font);
       white-space: nowrap;
@@ -560,6 +561,9 @@
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h7m5 0h6M1 14h3m5 0h10"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="6.5" cy="14" r="2.5"/></svg>
         Studio
       </button>
+      <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Thème sombre" hidden>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
+      </button>
       <div class="topbar-actions"></div>
     </div>
     <div class="progress" aria-hidden="true"></div>
@@ -572,14 +576,16 @@
         <h1 id="hero-title">Du relief <br>pour vos<br><em>interfaces.</em></h1>
         <p>Essayez 80 composants, mélangez les styles et donnez à votre IA une direction précise.</p>
         <div class="cover-actions">
-          <a class="explore" href="composants/">Explorer la collection <span aria-hidden="true">↗</span></a>
+          <a class="explore" href="composants/">Explorer la collection<span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
           <a href="#skills">Installer les skills</a>
         </div>
       </div>
       <figure class="cover-visual" aria-label="Expériences de design">
         <div class="exhibit" id="volume">
           <canvas id="sculpture" tabindex="0" role="group" aria-label="Ruban noué en trois dimensions. Faites glisser ou utilisez les flèches pour le tourner. Accueil pour recentrer."></canvas>
-          <button type="button" class="turn" aria-label="Faire pivoter la sculpture">↻</button>
+          <button type="button" class="turn" aria-label="Faire pivoter la sculpture">
+            <svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 16C7 16 2 14 2 11S7 6 14 6s12 2 12 5c0 2-3 4-7 4.5M10 12l4 4-4 4M14 1v10"/></svg>
+          </button>
         </div>
         <div class="exhibit" id="encres" hidden>
           <section class="proof" data-proof aria-label="Épreuve de sérigraphie">
@@ -596,9 +602,9 @@
           <label>Graisse <input type="range" min="100" max="900" step="50" value="500" aria-label="Graisse du caractère"></label>
         </div>
         <figcaption class="exhibit-switch" role="group" aria-label="Choisir une expérience">
-          <button type="button" aria-controls="volume" aria-pressed="true">Volume</button>
-          <button type="button" aria-controls="encres" aria-pressed="false">Encres</button>
-          <button type="button" aria-controls="lettres" aria-pressed="false">Lettres</button>
+          <button type="button" aria-controls="volume" aria-pressed="true"><span aria-hidden="true">01</span>Volume</button>
+          <button type="button" aria-controls="encres" aria-pressed="false"><span aria-hidden="true">02</span>Encres</button>
+          <button type="button" aria-controls="lettres" aria-pressed="false"><span aria-hidden="true">03</span>Lettres</button>
         </figcaption>
       </figure>
     </section>
@@ -816,13 +822,13 @@
       </div>
     </section>
 
-    <!-- [04] LES 25 SKILLS EN LISTE STRUCTURÉE (.track) -->
+    <!-- [04] LES 26 SKILLS EN LISTE STRUCTURÉE (.track) -->
     <section id="skills" class="section section-alt" aria-labelledby="skills-title" data-reveal>
       <div class="shell">
         <div class="section-head">
           <div class="head-title">
-            <p class="kicker" aria-hidden="true">[04] Les 25 skills et prompts</p>
-            <h2 id="skills-title">25 savoir-faire <em>à emporter.</em></h2>
+            <p class="kicker" aria-hidden="true">[04] Les 26 skills et prompts</p>
+            <h2 id="skills-title">26 savoir-faire <em>à emporter.</em></h2>
           </div>
           <p>Ouvrez un skill, copiez son prompt ou basculez en mode navigateur si votre IA n'a pas l'installation locale.</p>
         </div>
@@ -874,12 +880,14 @@ Diagnostique son stade (idée, cadrage, développement, production ou reprise), 
           <li class="track-item"><details><summary><span class="t-name" translate="no">project-discovery-validation</span><span class="t-desc">Challenge l'idée et propose une roadmap MVP</span></summary><div class="t-more"><pre class="prompt-full" id="p-discovery">Utilise le skill project-discovery-validation.
 Mon idée : [décris ton projet]
 Challenge chaque fonctionnalité avec un contre-argument, une alternative plus simple et son niveau de preuve, puis propose une roadmap MVP.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-discovery" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/project-discovery-validation/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item"><details><summary><span class="t-name" translate="no">product-spec-docs</span><span class="t-desc">Règles métier numérotées, Gherkin, ADR et lots</span></summary><div class="t-more"><pre class="prompt-full" id="p-spec">Utilise le skill product-spec-docs.
+          <li class="track-item"><details><summary><span class="t-name" translate="no">product-spec-docs</span><span class="t-desc">Spécifications, aide métier et reprise sans IA</span></summary><div class="t-more"><pre class="prompt-full" id="p-spec">Utilise le skill product-spec-docs.
 Périmètre validé : [colle la roadmap]
 Rédige docs/spec/00-LIRE-EN-PREMIER.md, les règles métier numérotées, les scénarios Gherkin et le découpage en lots atomiques.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-spec" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/product-spec-docs/SKILL.md">Lire SKILL.md</a></div></div></details></li>
           <li class="track-item"><details><summary><span class="t-name" translate="no">api-data-architecture</span><span class="t-desc">Schéma de données, migrations, API RFC 9457, RGPD</span></summary><div class="t-more"><pre class="prompt-full" id="p-data">Utilise le skill api-data-architecture.
 Besoin : [ex. factures, API]
 Propose le schéma exact, une migration réversible sans perte et les contrats d'API avec erreurs RFC 9457 et durée de conservation RGPD.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-data" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/api-data-architecture/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">seo-geo</span><span class="t-desc">Visibilité du site et accès des robots</span></summary><div class="t-more"><pre class="prompt-full" id="p-seo">Utilise le skill seo-geo.
+Vérifie quelles pages sont publiques, indexables et fidèles à leur description. Distingue recherche, entraînement et accès aux documents privés. Signale les vérifications encore nécessaires.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-seo" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/seo-geo/SKILL.md">Lire SKILL.md</a></div></div></details></li>
           <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">legal-compliance</span><span class="t-desc">Mentions légales, RGPD, cookies, CGU/CGV</span></summary><div class="t-more"><pre class="prompt-full" id="p-legal">Utilise le skill legal-compliance.
 Mon projet : [type et éditeur]
 Liste les obligations applicables avec sources et rédige les projets de mentions légales et politique de confidentialité en laissant [À COMPLÉTER] ce qui manque.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-legal" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/legal-compliance/SKILL.md">Lire SKILL.md</a></div></div></details></li>
@@ -945,8 +953,8 @@ Construis la matrice consignes/grille, cite uniquement des sources vérifiées e
         </div>
         <div class="faq-list">
           <details><summary>Est-ce gratuit et utilisable sur un projet existant ?</summary><p>Oui gratuitement pour tout usage non commercial (CC BY-NC-SA 4.0 ; code et composants sous MIT). Sur un dépôt déjà commencé, <code>start-here</code> + <code>full-project-audit</code> inspectent en lecture seule avant de proposer un plan.</p></details>
-          <details><summary>Faut-il installer les 25 skills d'un coup ?</summary><p>Vous pouvez choisir un seul skill ou un ensemble. Chaque skill indique quelles fiches consulter selon la tâche. La quantité de texte réellement lue dépend de votre assistant et du projet.</p></details>
-          <details><summary>Quelle différence entre installation CLI et navigateur (ChatGPT / Gemini) ?</summary><p>En CLI (Claude Code, Cursor, Codex, Gemini CLI), les scripts locaux tournent sur votre machine. Dans le navigateur, passez le sélecteur des 25 skills sur « ChatGPT / Gemini » pour pointer directement vers les fiches GitHub.</p></details>
+          <details><summary>Faut-il installer les 26 skills d'un coup ?</summary><p>Vous pouvez choisir un seul skill ou un ensemble. Chaque skill indique quelles fiches consulter selon la tâche. La quantité de texte réellement lue dépend de votre assistant et du projet.</p></details>
+          <details><summary>Quelle différence entre installation CLI et navigateur (ChatGPT / Gemini) ?</summary><p>En CLI (Claude Code, Cursor, Codex, Gemini CLI), les scripts locaux tournent sur votre machine. Dans le navigateur, passez le sélecteur des 26 skills sur « ChatGPT / Gemini » pour pointer directement vers les fiches GitHub.</p></details>
           <details>
             <summary>Lire la consigne d’installation complète</summary>
             <p>Le bouton « Copier les instructions pour mon IA » reprend cette consigne.</p>
@@ -989,37 +997,6 @@ Ne modifie aucun autre fichier du projet sans me demander.</pre>
       </nav>
     </div>
   </footer>
-
-  <!-- Dock architectural en encoche soudée au bord bas + bulle satellite Thème -->
-  <nav class="site-dock island-nav" data-site-dock aria-label="Navigation du site">
-    <div class="dock-notch">
-      <svg class="dock-goo-defs" width="0" height="0" aria-hidden="true"><defs><filter id="site-dock-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" result="goo"/></filter></defs></svg>
-      <svg class="dock-notch-bg" aria-hidden="true"><path class="dock-notch-path" d=""/></svg>
-      <span class="dock-liquid" aria-hidden="true"><span class="dock-blob-home"></span><span class="dock-blob"></span></span>
-      <a class="dock-item" href="#haut" aria-current="page">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
-        </span>
-        <span class="dock-lbl">Accueil</span>
-      </a>
-      <a class="dock-item" href="composants/">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        </span>
-        <span class="dock-lbl">Composants</span>
-      </a>
-      <a class="dock-item" href="connaissances/">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        </span>
-        <span class="dock-lbl">Connaissances</span>
-      </a>
-    </div>
-    <button type="button" class="dock-satellite theme-dock" id="theme-toggle" role="switch" aria-checked="true" aria-label="Passer en thème clair" hidden>
-      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg>
-    </button>
-  </nav>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
   <script src="./styles-da.js"></script>

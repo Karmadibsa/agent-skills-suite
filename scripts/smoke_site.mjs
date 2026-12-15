@@ -97,11 +97,11 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
           infinite: document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations === Infinity).length,
           hiddenReveal: [...document.querySelectorAll('[data-reveal]')].filter((e) => getComputedStyle(e).opacity !== '1').length,
         }));
-        // Navigation flottante Dynamic Island présente et visible sur les pages du site
+        // Chaque destination reste visible et accessible sur les pages du site
         if (!path.includes('/demo.html')) {
-          const island = page.locator('.island-nav');
-          if (!(await island.count()) || !(await island.first().isVisible())) {
-            failures.push(`${label} : navigation .island-nav absente ou invisible`);
+          const links = await page.locator('.edition-nav a[href]').all();
+          if (links.length !== 3 || !(await Promise.all(links.map(link => link.isVisible()))).every(Boolean)) {
+            failures.push(`${label} : liens de navigation absents ou invisibles`);
           }
         }
         if (errors.length) failures.push(`${label} : ${errors.join(' | ')}`);

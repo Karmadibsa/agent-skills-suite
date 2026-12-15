@@ -1,6 +1,10 @@
 # Passation — Agent Skills Suite
 
-Mise à jour du 14 décembre 2026. À lire en premier par toute nouvelle session qui reprend le projet.
+Mise à jour du 15 décembre 2026. À lire en premier par toute nouvelle session qui reprend le projet.
+
+## Priorités du 15 décembre 2026
+
+Le travail sur les skills prime. La direction graphique de la vitrine n’est pas validée. Les expériences et la navigation restent des essais sur dev. La [revue de seo-geo](audit/2026-12-15-revue-seo-geo.md) explique le choix du 26e skill. Le [pilote de reprise](../skills/product-spec-docs/assets/reprise/README.md) distingue aide par rôle, contrat et test humain en attente. Lancer `python scripts/check_skills.py --strict` pour les liens locaux, `node scripts/test_exemples.mjs` pour les trois exemples de #231 et `node scripts/test_reprise.mjs` pour les guides autonomes. Les chiffres ci-dessous décrivent leurs versions respectives.
 
 ## Mouvement et vitrine du 14 décembre 2026
 
@@ -22,16 +26,16 @@ Après modification de `website/composants/catalog.js`, lancer `python scripts/i
 
 La version de travail contient 25 skills, 115 fiches de référence distinctes et 80 démos. Les issues GitHub #190 à #219 suivent les constats et les validations restantes. Le [rapport d’audit](audit/2026-12-12-fondamentaux-interfaces.md) décrit le routage, les 29 signaux de mouvement, la recette du catalogue et les limites des vérifications. `ux-fundamentals-audit` 1.1.0 couvre les passages entre écrans et complète `full-project-audit`. L’inventaire séparé et le mode strict laissent 12 contrôles ouverts sur 32 applicables pour la fiche Plan de salle. Tests ciblés avec `node scripts/smoke_site.mjs --flows --journey --charts` et `node --test scripts/test_motion_times.mjs`. Les notes du 10 décembre ci-dessous décrivent l’état antérieur, notamment pour l’installation locale et la publication.
 
-## 1. Où on en est
+## 1. Repères historiques et règles de publication
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite.
 - **Branches** : `dev` avance depuis `2b2a9d4` (travailler sur `dev`, ne fusionner ni pousser sur `main` qu'avec accord explicite du propriétaire).
 - **24 skills**, **111 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **180 925 mots** (bloc commun compté une fois).
 - **Piliers maîtres symétriques** : `ux-ui-design` (`3.11.0`, interface & anti-slop, signatures `S31` Interface Potemkine, `S32` Rayons non concentriques, `S33` Identités clichés IA, boucle browser QA en 5 passes, anti-flicker `150–300 ms`) et `clean-code-security` (`2.3.0`, code, sécurité & ingénierie) disposent chacun d'une table de routage vers leurs spécialistes.
 - **Installation locale** : déjà resynchronisée dans `~/.claude/skills/` depuis `skills/`.
-- **Site** : `website/` (statique), direction artistique **Galerie Startup** sombre par défaut + bascule clair/sombre par **Révélation circulaire ancrée au geste** et **transitions fluides entre écrans** (`@view-transition`), **dock en encoche strictement centré en bas** à contraste inversé avec **pastilles liquides gooey** (étirement de surface au glissement) et libellés agrandis au survol + **bulle satellite Thème tout en bas à droite**, domaine `agent-skills-suite.am-creative.fr` sur Netlify (**auto-publication actuellement verrouillée `locked: true`** côté Netlify).
+- **Site** (`website/`). La direction visuelle du 14 décembre est expérimentale sur dev et reste à revoir. La navigation est dans l’en-tête. Le composant d’encoche reste disponible au catalogue. Dernier état connu de l’auto-publication Netlify, verrouillée.
   - **Accueil** : ouverture courte sans bouton passer, toile de fond vivante `<canvas id="hero-canvas">`, mot rotatif mesuré, section `[01]` Avant/Après avec **6 vraies captures 1440×900 WebP** + curseur rideau et visionneuse `<dialog>`, barre segmentée `175 000 mots`, échelle `N1 → N6` sur une ligne, accordéon des 24 skills et 2 packs CLI ciblés ; supporte `?da=<id>` (`da-themes.css`) pour restyler tout le site en direct dans chacune des 10 DA.
-  - **Bibliothèque de composants & Studio DA** (`website/composants/`) : **76 / 76 composants prêts** (ajouts `notch-dock` #74, `corner-cutout-card` #75 et `gooey-menu` #76 *Liquid Design / Metaballs*), **personnaliseur strictement contextuel**, ET onglet **« 10 Styles & DA (site live) »** (`#styles-da` / `#da-<id>`) qui affiche le vrai site vitrine dans chaque direction artistique avec l'analyse *Pourquoi ça fonctionne*, *Ce qui le rend spécial*, *Comment c'est construit*, *Limites* et brief IA prêt à copier.
+  - La collection comprend 80 composants et six directions artistiques à essayer.
   - **Connaissances** (`website/connaissances/`) : **11 Principes fondamentaux** (`01`–`11`, dont `06` *Révélation circulaire & Transitions fluides* et `11` *Interface Potemkine S31*) et **3 Conseils pratiques** (`C1`–`C3`), éditorial sans cartes avec champ de recherche bordé, modale `<dialog>` d'inspection des sources cliquables, bouton « Copier pour mon IA » et renvoi vers `/composants/#styles-da`.
   - **Module « Bug ou idée ? »** (`website/feedback/`) : actif en local ou avec `?retours=1`.
 - **GitHub Issues** : 177 issues classées le 7 déc. 2026 sous 4 jalons (`M1`..`M4`) et labels `P0-maintenant` / `P1-prochain` / `P2-backlog` + domaines ; `#3` fermée comme livrée.

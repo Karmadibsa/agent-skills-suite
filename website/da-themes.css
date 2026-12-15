@@ -34,10 +34,6 @@
   --shadow-cmd: inset 0 1px 1px rgba(255, 255, 255, 0.48), inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 22px 48px rgba(3, 10, 22, 0.50);
   --shadow-modal: inset 0 1px 1px rgba(255, 255, 255, 0.50), 0 28px 68px rgba(3, 10, 22, 0.68);
   --nav-glass: rgba(8, 21, 38, 0.58);
-  --dock-surface: rgba(255, 255, 255, 0.86);
-  --dock-fg: #081526;
-  --dock-fg-dim: #1E3A5F;
-  --dock-accent: #0284C7;
 }
 
 /* DA-02 · Liquid Design — Metaballs / Gooey (Dynamic Island / tension de surface) */
@@ -68,9 +64,6 @@
   --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(4, 7, 18, 0.48);
   --shadow-cmd: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(251, 113, 133, 0.28), 0 20px 44px rgba(4, 7, 18, 0.52);
   --nav-glass: rgba(10, 15, 31, 0.86);
-  --dock-surface: #F8FAFC;
-  --dock-fg: #0A0F1F;
-  --dock-accent: #F43F5E;
 }
 
 /* DA-03 · Néo-Brutalisme (réf. Gumroad / Figma Config / Poolsuite) */
@@ -102,10 +95,6 @@
   --shadow-cmd: inset 0 0 0 2px #111111, 5px 5px 0 0 #111111;
   --shadow-modal: inset 0 0 0 2px #111111, 8px 8px 0 0 #111111;
   --nav-glass: #FDE047;
-  --dock-surface: #111111;
-  --dock-fg: #FFFFFF;
-  --dock-fg-dim: #FEF08A;
-  --dock-accent: #FDE047;
 }
 
 /* DA-04 · Style Suisse & Aplats (réf. Josef Müller-Brockmann / SBB CFF FFS) */
@@ -137,10 +126,6 @@
   --shadow-cmd: inset 0 0 0 2px #11161A;
   --shadow-modal: inset 0 0 0 2px #11161A;
   --nav-glass: rgba(246, 245, 240, 0.96);
-  --dock-surface: #11161A;
-  --dock-fg: #F6F5F0;
-  --dock-fg-dim: #D4D1C7;
-  --dock-accent: #D92B2B;
 }
 
 /* DA-05 · Industriel / Instrument (réf. Dieter Rams Braun ET66 / Teenage Engineering) */
@@ -171,10 +156,6 @@
   --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.94), inset 0 -1px 0 rgba(24, 24, 27, 0.16), 0 4px 12px rgba(24, 24, 27, 0.10);
   --shadow-cmd: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(24, 24, 27, 0.22), 0 8px 20px rgba(24, 24, 27, 0.16);
   --nav-glass: rgba(227, 227, 221, 0.94);
-  --dock-surface: #18181B;
-  --dock-fg: #F4F4F0;
-  --dock-fg-dim: #D4D4CC;
-  --dock-accent: #EA580C;
 }
 
 /* DA-06 · Éditorial & Galerie (réf. Stripe Press / Monocle / catalogues MoMA) */
@@ -227,7 +208,7 @@
 :root[data-da-preview="liquid-glass"] .hero-prompt-btn,
 :root[data-da-preview="liquid-glass"] .seg,
 :root[data-da-preview="liquid-glass"] .tabs {
-  border-radius: var(--r-pill);
+  border-radius: var(--control, var(--r-sm));
 }
 
 /* Liquid Design : géométrie souple organique et tension au survol */
@@ -237,7 +218,7 @@
 :root[data-da-preview="liquid-design"] .shot-pill,
 :root[data-da-preview="liquid-design"] .seg,
 :root[data-da-preview="liquid-design"] .tabs {
-  border-radius: var(--r-pill);
+  border-radius: var(--control, var(--r-sm));
 }
 :root[data-da-preview="liquid-design"] .btn:hover { transform: scale(1.03); }
 :root[data-da-preview="liquid-design"] .btn:active { transform: scale(0.95); }
