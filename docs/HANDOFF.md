@@ -4,7 +4,7 @@ Mise à jour du 15 décembre 2026. À lire en premier par toute nouvelle session
 
 ## Priorités du 15 décembre 2026
 
-Le travail sur les skills prime. La direction graphique de la vitrine n’est pas validée. Les expériences et la navigation restent des essais sur dev. La [revue de seo-geo](audit/2026-12-15-revue-seo-geo.md) explique le choix du 26e skill. Le [pilote de reprise](../skills/product-spec-docs/assets/reprise/README.md) distingue aide par rôle, contrat et test humain en attente. Lancer `python scripts/check_skills.py --strict` pour les liens locaux, `node scripts/test_exemples.mjs` pour les trois exemples de #231 et `node scripts/test_reprise.mjs` pour les guides autonomes. Les chiffres ci-dessous décrivent leurs versions respectives.
+Le travail sur les skills prime. La suite compte désormais **26 skills** consolidés et vérifiés (plus les évolutions **`#240`** sécurité/minimisation, **`#239`** reprise/audit/refonte et le 4e exemple autonome `trace-waterfall.html` prêts sur la branche `feat/reprise-audit-refonte-239`, en attente de fusion dans `dev`/`main`). La direction graphique de la vitrine n’est pas validée et les essais visuels restent sur `dev`. La [revue de seo-geo](audit/2026-12-15-revue-seo-geo.md), le [triage sécurité Snyk](audit/2026-12-15-securite-skills-snyk.md) et l'[audit final de consolidation](audit/2026-12-15-audit-consolidation-26-skills.md) font foi. Lancer `python scripts/check_skills.py --strict` pour structure et liens locaux, `node --test scripts/test_feedback_security.mjs` pour `PRIV-FEEDBACK`, `node scripts/test_exemples.mjs` pour les quatre exemples autonomes et `node scripts/test_reprise.mjs` pour les guides autonomes. Les chiffres historiques des sections 1 et 2 ci-dessous ont été actualisés au format 26 skills.
 
 ## Mouvement et vitrine du 14 décembre 2026
 
@@ -29,8 +29,8 @@ La version de travail contient 25 skills, 115 fiches de référence distinctes e
 ## 1. Repères historiques et règles de publication
 
 - **Dépôt** : https://github.com/Karmadibsa/agent-skills-suite.
-- **Branches** : `dev` avance depuis `2b2a9d4` (travailler sur `dev`, ne fusionner ni pousser sur `main` qu'avec accord explicite du propriétaire).
-- **24 skills**, **111 fichiers de référence distincts** (hors 4 copies synchronisées du registre `00B` et index généré `index-fiches.md`), **180 925 mots** (bloc commun compté une fois).
+- **Branches** : `main` (`2eaf15c`) porte la livraison des 26 skills ; `dev` porte les essais expérimentaux de vitrine ; `feat/reprise-audit-refonte-239` regroupe `#240` (`SEC-AUDIT-REDACT`, `PRIV-FEEDBACK`, `TRUST-INPUT`), `#239` (reprise/audit/refonte) et l'audit de consolidation `#121` (ne fusionner ni pousser sur `main` qu'avec accord explicite du propriétaire).
+- **26 skills** au format `agentskills.io` + **6 cahiers RAG** (`docs/connaissances/01..06`, `#228`) + **94 cas d'évaluation YAML automatisés** (`evals/cases/*.yaml`) et **4 exemples autonomes testés au clavier** (`decision`, `brouillon`, `interruption`, `trace-waterfall`).
 - **Piliers maîtres symétriques** : `ux-ui-design` (`3.11.0`, interface & anti-slop, signatures `S31` Interface Potemkine, `S32` Rayons non concentriques, `S33` Identités clichés IA, boucle browser QA en 5 passes, anti-flicker `150–300 ms`) et `clean-code-security` (`2.3.0`, code, sécurité & ingénierie) disposent chacun d'une table de routage vers leurs spécialistes.
 - **Installation locale** : déjà resynchronisée dans `~/.claude/skills/` depuis `skills/`.
 - **Site** (`website/`). La direction visuelle du 14 décembre est expérimentale sur dev et reste à revoir. La navigation est dans l’en-tête. Le composant d’encoche reste disponible au catalogue. Dernier état connu de l’auto-publication Netlify, verrouillée.
@@ -41,30 +41,32 @@ La version de travail contient 25 skills, 115 fiches de référence distinctes e
 - **GitHub Issues** : 177 issues classées le 7 déc. 2026 sous 4 jalons (`M1`..`M4`) et labels `P0-maintenant` / `P1-prochain` / `P2-backlog` + domaines ; `#3` fermée comme livrée.
 - **Licence** : contenus en CC BY-NC-SA 4.0 (usage non commercial, licence commerciale sur demande par issue), scripts et code du site en MIT, nom et logo réservés.
 
-## 2. Les 24 skills
+## 2. Les 26 skills
 
 | Skill | Rôle |
 | --- | --- |
-| `start-here` | Point d'entrée : diagnostic, profil `.agents/profile.md` (rigueur, détail, domaines/supports), gouvernance des sources (`gouvernance-connaissances.md`), index `index-fiches.md` |
+| `start-here` | Point d'entrée (`1.9.0`) : diagnostic, profil `.agents/profile.md`, protocole de reprise/audit/refonte (`reprise-audit-refonte.md`), gouvernance des sources (`gouvernance-connaissances.md`), index `index-fiches.md` |
 | `project-discovery-validation` | Cadrage produit, anti-complaisance, roadmap, prototypes HTML |
 | `product-spec-docs` | Spécifications, règles métier, Gherkin, ADR, reprise à froid (`03`), lots |
 | `ux-ui-design` | Socle UX : registre 00B, modes de surface (`16`), socle positif (`18`), packs sectoriels (`19`), `slop_check.mjs` et `code_check.mjs` (`K1–K30`) |
 | `ux-forms-navigation` | Formulaires, navigation, listes, kanban, mobile/desktop |
 | `ux-dataviz-admin` | Graphiques, dashboards, back-office, échelles stats & contrats KPI (`11`) |
 | `ux-art-direction` | Identité visuelle, signature propre, monde visuel et planches `docs/da/planches.html` (`07`), `tirage_direction.mjs` |
-| `brand-ui-redesign` | Refonte globale de zéro en 6 portes : diagnostic, plateforme de marque, logo SVG, sémiotique, planches, design system, maquettes HTML et migration |
-| `design-excellence-review` | Revue positive indépendante en lecture seule : 8 principes maison (`DER-01..08`), originalité (`ORI-01`) et rendu réel |
-| `ux-feedback-module` | Module « Bug ou idée ? », mode recette par un testeur |
+| `brand-ui-redesign` | Refonte globale de zéro **marque + interface** (`1.4.0`) en 6 portes : conservation `REDESIGN-01`, plateforme de marque, logo SVG, sémiotique, planches, design system, maquettes HTML et migration `MIG-01` |
+| `ux-fundamentals-audit` | Audit indépendant des fondamentaux d'interface (`1.2.0`), transitions aller/retour orientées et baseline de caractérisation avant/après |
+| `design-excellence-review` | Revue positive indépendante en lecture seule (`1.3.0`) : 8 principes maison (`DER-01..08`), originalité (`ORI-01`), évaluation d'opportunité de refonte et rendu réel |
+| `ux-feedback-module` | Module « Bug ou idée ? » minimisé (`2.0.0`, `PRIV-FEEDBACK`), allowlist à la source, opt-in diagnostic borné, mode recette par un testeur |
 | `ux-motion-design` | Motion design : niveaux sobre / expressif / spectaculaire, recettes sans dépendance |
 | `ux-component-library` | Bibliothèque de composants (`website/composants/`) : `tokens.css`, format et recette (`02`), refonte/adaptation depuis un existant ou un autre skill (`04`, Mode D), `check_components.py` |
 | `api-data-architecture` | Schéma, migrations, API, RGPD, transactions ACID |
 | `clean-code-security` | KISS, SOLID mesuré, OWASP, agent IA en production (`05`), automates et précision numérique (`06`) |
 | `qa-perf-observability` | Tests, Core Web Vitals, observabilité, checklist avant lancement |
-| `full-project-audit` | Audit 360° (`ciblé` / `exploratoire` / `exhaustif`), inventaire reproductible et matrice unités × contrôles |
+| `full-project-audit` | Audit 360° (`2.7.0`, `ciblé` / `exploratoire` / `exhaustif`, Périmètre × Profondeur × Mandat), expurgation `SEC-AUDIT-REDACT`, audit orienté transformation `AUDIT-TRANSFO` et matrice unités × contrôles |
 | `release-deployment` | SemVer, CI, rollback, recette par testeur |
 | `maintenance-incident` | Incidents, sauvegarde manuelle |
 | `oss-governance` | Licences, dépendances, SECURITY.md |
-| `legal-compliance` | Mentions légales, RGPD, cookies, CGU, CGV, droit à l'image |
+| `legal-compliance` | Mentions légales, RGPD et cookies, CGU, CGV, droit à l'image |
+| `seo-geo` | SEO technique vérifiable (`1.0.1`) : HTML indexable, canoniques, `robots.txt` (recherche vs entraînement IA), `Schema.org` 1:1 et statut `[N6]` de `llms.txt` |
 | `presentation-html` | Pitchs et soutenances HTML, moteur `assets/starter.html` 1.3 et recette `assets/recette.mjs` |
 | `decision-reporting` | Documents pour décideur : Minto et SCQA, mémo de décision, gabarit A4 |
 | `academic-writing` | Écrits académiques : matrice des consignes, APA 7, gabarit Word, intégrité |
@@ -84,6 +86,10 @@ La version de travail contient 25 skills, 115 fiches de référence distinctes e
   python scripts/check_components.py
   python scripts/test_check_evals.py
   python scripts/check_evals.py --couverture
+  node --test scripts/test_feedback_security.mjs
+  node --test scripts/test_motion_times.mjs
+  node scripts/test_exemples.mjs
+  node scripts/test_reprise.mjs
   node skills/ux-ui-design/scripts/code_check.mjs website/composants website/connaissances
   ```
 - **Ne jamais pousser ni fusionner sur `main` sans accord explicite du propriétaire.**

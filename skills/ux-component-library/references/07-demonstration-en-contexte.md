@@ -1,6 +1,6 @@
 # Montrer le composant en contexte
 
-Pour une décision sur une proposition d’assistant, ouvrir [le reclassement de deux épreuves](../assets/exemples/decision.html). Lire la justification, refuser, rejouer puis appliquer. L’action modifie la liste locale uniquement après accord.
+Pour une décision sur une proposition d’assistant, ouvrir [le reclassement de deux épreuves](../assets/exemples/decision.html). Lire la justification, refuser, rejouer puis appliquer. L’action modifie la liste locale uniquement après accord. Pour inspecter une trace d'exécution multi-étapes en variante expressive ou sobre (`-clean`) sur axe temporel commun, ouvrir [la trace d'agent (`trace-waterfall`)](../assets/exemples/trace-waterfall.html).
 
 Ouvrir [l’atelier hors ligne](../assets/atelier.html) dans un navigateur. Les trois scènes des Éditions Traverse partagent un métier, des données fictives et une commande « Version sobre ». Chaque scène doit rester compréhensible isolément. Ne charger que le code de la scène retenue. Pour une sélection sans code, lire le tableau et donner la décision, le coût et le cas qui la ferait changer.
 
