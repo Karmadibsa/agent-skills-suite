@@ -6,9 +6,9 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 
 - Noyau Minimal (toujours actif) : CHK-GOV-01, CHK-GOV-03, CHK-SEC-01, CHK-SEC-02, CHK-ARC-01, CHK-ARC-02, CHK-QA-01.
 
-- Profil Web / SaaS : Noyau Minimal + contrôle d'accès/IDOR, CORS/CSRF, pagination/erreurs API, accessibilité (CHK-UX-03), performance (CHK-QA-02) et logs (CHK-QA-03).
+- Profil Web / SaaS : Noyau Minimal + contrôle d'accès/IDOR, CORS/CSRF, pagination/erreurs API, parcours d’interface (CHK-UX-01 à 08 si applicable), performance (CHK-QA-02) et logs (CHK-QA-03).
 
-- Profil Desktop / CLI Local-First : Noyau Minimal + intégrité/sauvegarde locale (CHK-DAT-01/02), ergonomie (CHK-UX-01/02/03) et logs sans données personnelles (CHK-QA-03).
+- Profil Desktop / CLI Local-First : Noyau Minimal + intégrité/sauvegarde locale (CHK-DAT-01/02), ergonomie (CHK-UX-01 à 08 pour une interface graphique) et logs sans données personnelles (CHK-QA-03).
 
 ## Bloc A — Gouvernance, Documentation & Hygiène Git
 
@@ -45,6 +45,13 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 | CHK-UX-02 | États d'interface complets | États vide (empty state), chargement, erreur claire (sans perte de saisie) | Écran blanc, liste vide sans action, formulaire vidé après erreur |
 | CHK-UX-03 | Accessibilité clavier & contrastes | Balises sémantiques, navigation Tab/Esc, focus visible, contrastes, statuts | Clic sur <div> non clavier, focus invisible, contraste faible |
 | CHK-UX-04 | Responsive & tactile | Affichage mobile/étroit sans défilement horizontal, cibles tactiles | Débordement horizontal ou boutons difficiles à toucher |
+| CHK-UX-05 | Sécurité de l’action | Rôle, périmètre visible, contrôle serveur documenté et testé si applicable, confidentialité, annulation et double envoi sur simulation locale | Confondre bouton caché et autorisation, promesse de restauration fictive |
+| CHK-UX-06 | Divulgation progressive | Identifier action principale et conséquences visibles, déplier les options rares au clavier, retrouver les erreurs et valeurs après repli | Erreur masquée ou information essentielle inaccessible avant décision |
+| CHK-UX-07 | Continuité | Observer déclencheur, déconstruction, repère stable, construction et retour. Vérifier la transition réelle, la sélection, la position, le focus et l’historique | Coupure injustifiée, perte du contexte ou retour à une autre ligne |
+| CHK-UX-08 | Interruption et mouvement réduit | Interrompre pendant le mouvement, rejouer sans mouvement, tester l’arrivée tardive d’un résultat et la dernière intention | Retour ignoré, destination fantôme, donnée obsolète, contenu invisible ou bloqué |
+
+Sur toute interface, croiser CHK-UX-01 à 08 avec les changements d’état inventoriés, y compris les panneaux sans URL. Conserver les lignes bloquées. Documenter les deux sens, le clavier et le petit écran. Distinguer résultat (satisfait, écart, inconnu, sans objet motivé) et preuve. Une observation manquante est inconnue. Une entrée CSS ne prouve ni le rendu, ni la sortie. Si le skill `ux-fundamentals-audit` est disponible, réutiliser sa matrice. Rattacher F01–02 à UX-05, F03–05 à UX-03/04, F06 à UX-01/06, F07 et F10 à UX-07, F08 à UX-08, F09 à UX-02.
+
 
 ## Bloc E — Tests, Performance & Observabilité
 
@@ -64,10 +71,10 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 
 À inspecter systématiquement dès qu'il y a une navigation (site public ou back-office).
 
-| Point de contrôle | Méthode | Critère |
-| --- | --- | --- |
-| Inventaire des entrées de navigation | Lister toutes les entrées de menus, barres et pieds de page | Liste complète dans le rapport |
-| Doublons et entrées orphelines | Comparer libellés et destinations | Aucun doublon, aucune page inaccessible depuis la navigation |
-| Coût des tâches fréquentes | Compter les touchers ou clics pour les 3 à 5 tâches les plus fréquentes | Chaque tâche fréquente en 3 actions au plus, ou écart justifié |
-| Regroupement | Vérifier que les entrées sont rangées par thèmes compris des utilisateurs | Au plus 5 à 7 groupes au premier niveau (heuristique [N3]) |
-| Proposition | Rédiger 2 options de rangement et une recommandation | Présentes dans le rapport, avec le nombre d'entrées avant et après |
+| ID | Point de contrôle | Méthode | Critère |
+| --- | --- | --- | --- |
+| CHK-NAV-01 | Inventaire des entrées de navigation | Lister toutes les entrées de menus, barres et pieds de page | Liste complète dans le rapport |
+| CHK-NAV-02 | Doublons et entrées orphelines | Comparer libellés et destinations | Aucun doublon, aucune page inaccessible depuis la navigation |
+| CHK-NAV-03 | Coût des tâches fréquentes | Compter les touchers ou clics pour les 3 à 5 tâches les plus fréquentes | Chaque tâche fréquente en 3 actions au plus, ou écart justifié |
+| CHK-NAV-04 | Regroupement | Vérifier que les entrées sont rangées par thèmes compris des utilisateurs | Au plus 5 à 7 groupes au premier niveau (heuristique [N3]) |
+| CHK-NAV-05 | Proposition | Rédiger 2 options de rangement et une recommandation | Présentes dans le rapport, avec le nombre d'entrées avant et après |

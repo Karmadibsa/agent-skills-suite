@@ -23,7 +23,11 @@ jobs:
         run: python -m pip install pyyaml==6.0.2
       - name: Tests du vérificateur
         run: python scripts/test_check_skills.py
-      - name: Frontmatter YAML, références, bloc commun, index et tableaux
+      - name: Pilote de reprise, contrats et diffusion par public
+        run: python scripts/test_check_reprise.py
+      - name: Couverture des parcours UI
+        run: python scripts/test_check_coverage.py
+      - name: Frontmatter YAML, références, bloc commun, index, tableaux et liens Markdown
         run: python scripts/check_skills.py --strict
       - name: Tests du format des cas d'évaluation
         run: python scripts/test_check_evals.py
@@ -31,6 +35,10 @@ jobs:
         run: python scripts/check_evals.py --couverture
       - name: Syntaxe JavaScript du site
         run: node --check website/app.js
+      - name: Détecteur de durées et de délais CSS
+        run: node --test scripts/test_motion_times.mjs
+      - name: Recherche par usage sans le site
+        run: python scripts/test_check_selection.py
       - name: Tests du vérificateur de la bibliothèque de composants
         run: python scripts/test_check_components.py
       - name: Bibliothèque de composants (catalogue, démos, ressources externes)
@@ -41,7 +49,10 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.65.2
           npx playwright install --with-deps chromium
+          node scripts/test_reprise.mjs
+          node scripts/test_exemples.mjs
           node scripts/smoke_site.mjs
+          node scripts/test_component_studio.mjs
       - name: Installation d'un skill seul (copie isolée)
         run: |
           tmp="$(mktemp -d)"

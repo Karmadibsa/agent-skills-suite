@@ -38,7 +38,11 @@ L'anti-slop bannit les effets gratuits (`S4` halos violets, `S6` verre flou part
 | **Lumière et élévation** | Ombre noire opaque étalée sur toutes les cartes (`0 10px 30px #0004`) | Élévation calibrée en **2 couches maximum** (contact sec `1–2 px` + diffusion douce très légère) réservée aux plans réellement surélevés, + arête lumineuse supérieure `inset 0 1px 0 rgba(255,255,255,0.75)` (clair) ou `0.08` (sombre) |
 | **Séparation et bordures** | Empilement `border: 1px` + grande ombre (`K3`) ou cartes dans des cartes (`S18`) | Tracer l'arête dans la variable `--shadow-*` via `inset 0 0 0 1px ...`, ou choisir franchement : filet `1 px` pour cloisonner, ombre calibrée pour faire flotter |
 
-> **Hygiène `code_check.mjs` [N4] :** déclarer toutes les couleurs, ombres et échelles dans des variables CSS (`:root` ou bloc thème de la planche) pour éviter `K1`/`K2`, maintenir `letter-spacing >= -0.03em` (`K13`), ne jamais placer de sur-titre juste avant `<h1>` (`K30`), et prévoir `@media (prefers-reduced-motion: reduce)` (`K9`).
+> **Hygiène `code_check.mjs` [N4] :** déclarer toutes les couleurs (translucides comprises), ombres et échelles dans des variables CSS (`:root` ou bloc thème de la planche) pour éviter `K1`/`K2`, maintenir `letter-spacing >= -0.03em` (`K13`), ne jamais placer de sur-titre juste avant `<h1>` (`K30`), et prévoir `@media (prefers-reduced-motion: reduce)` couvrant `*, *::before, *::after, ::backdrop` (`K9`).
+
+### Un seul plan porte le contenu (figure-fond) [N2]
+
+Dans une scène ou un écran animé, **un seul plan porte l'information**. Le décor arrière évoque le thème (repères de viseur, grille discrète, matière calme) mais ne rivalise pas avec un contenu manipulable : éviter de poser une photographie riche en plein écran directement derrière des objets interactifs ou autocollants, sauf si la zone qui les porte reste dégagée.
 
 ---
 
@@ -62,7 +66,14 @@ Avant de livrer ou soumettre une planche (`docs/da/planches.html`) ou une maquet
 2. **Test du vrai objet (matière vivante vs texte en boîte)** : au-dessus de la ligne de flottaison, le regard rencontre-t-il un objet tangible, interactif ou visuellement incarné — ou une simple boîte rectangulaire contenant 3 lignes de texte ? Si le premier écran ne montre que des phrases encadrées → **échec**.
 3. **Test de référence réelle (niveau studio)** : posée à côté des meilleures références actuelles du secteur (produits phares, studios d'édition ou sélections Mobbin analysées selon `[ORI-01]`), la maquette tient-elle la comparaison sur la typographie d'affichage, la matière, le contraste et le repli mobile `375 px` ? Si elle paraît générique, terne ou tassée → **échec, itérer sur captures avant de répondre à l'utilisateur**.
 
-## 5. Sources et crédits
+## 5. Processus créatif proportionné (`[PROC-01..02]`, `#75`)
+
+Inspiré du Double Diamond (Design Council) et d'ISO 9241-210:2019 (notices publiques `[N3]`), modulé strictement selon l'ampleur (0 cérémonie sur une retouche locale) :
+
+- **[PROC-01] Divergence puis convergence argumentée** [N3, N5] : sur création complète ou refonte, explorer **2–3 concepts réellement distincts** (grammaires différentes de la §1 + références analysées sans copie) puis arbitrer selon critères explicites (besoin, clarté, identité, accessibilité, coût/performance) avec le propriétaire avant l'implémentation de masse.
+- **[PROC-02] Prototype tôt → craft → preuve réelle** [N3] : maquetter le flux principal et ses états limites en HTML léger avec contenu crédible avant de figer le reste, puis exécuter la passe de finition visuelle (§4) et les retours terrain (`project-discovery-validation` `08`) plutôt qu'une longue suite de documents théoriques.
+
+## 6. Sources et crédits
 
 - Retour d'expérience interne de la suite sur `docs/da/planches.html` (décembre 2026) [N3]/[N5].
 - Cohérence des niveaux : accessibilité et contrastes `[ACC-01]`..`[ACC-06]` `[N1]` priment toujours sur tout choix de matière ou de composition `[N5]`.

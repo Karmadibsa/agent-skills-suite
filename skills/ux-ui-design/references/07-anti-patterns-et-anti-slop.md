@@ -206,3 +206,20 @@ Supprimer les cartes sans rien mettre à la place produit un écran plat où l'�
 - une barre latérale sur un fond qui lui est propre.
 
 Critère de recette : sur une capture réduite à 25 %, chaque zone de l'écran se repère d'un coup d'œil.
+
+## Répertoire des 22 anti-patterns UX (`#182`)
+
+Table d'arbitrage rapide (séparer faits mesurables des choix contextuels : ne pas appliquer mécaniquement hors contexte) :
+
+| Anti-pattern | Signal principal | Alternative saine | Exception légitime |
+|---|---|---|---|
+| **Card Soup / Nested Cards** | Cartes dans des cartes pour chaque item | Espaces, filets `1 px` et ≤ 2 niveaux de surface | Éléments hétérogènes autonomes (catalogue comparatif) |
+| **False Hierarchy / Over-decoration** | Tout brille ou ressort au même niveau | 1 action primaire nette, hiérarchie par taille/espacement | Affiches éditoriales assumées gardant un parcours clair |
+| **Modal Hell / Confirmation Fatigue** | Fenêtres imbriquées ou « Êtes-vous sûr ? » systématique | Édition en ligne, tiroir ou exécution + Toast *Annuler* | Suppression définitive ou acte financier/santé critique |
+| **Icon-only / Mystery Meat / Hover-only** | Icônes seules ambiguës ou actions cachées au survol | Libellés explicites, cibles accessibles au clavier/tactile | Conventions universelles documentées en table (`13`) |
+| **Scroll Hijacking / Animation Overload** | Défilement confisqué ou animations concurrentes | Défilement natif, 1 chorégraphie sobre, `reduced-motion` | Scène éditoriale scénarisée réversible sans blocage (`MOT-01`) |
+| **Excessive Whitespace / Premature Truncation** | Vide forçant le scroll ou titres coupés par `...` | Densité calibrée (`opérer` vs `lire`), retour à la ligne libre | Aperçu de table à colonne secondaire avec info complète au clic |
+| **Disabled Trap / False Feedback / Fake Affordance** | Bouton bloqué sans raison, faux succès ou faux lien | Raison visible près du bouton, retour réel, sémantique HTML exacte | Aucune (défaut d'accessibilité ou de confiance) |
+| **Layout Shift / Dead-end Empty State** | Saut au chargement ou « 0 résultat » sans issue | Dimensions réservées (`CLS <= 0.1`), prochaine action claire | Aucune |
+| **Dark Patterns / One-size-fits-all UI** | Urgence factice, refus caché ou même template partout | Choix symétrique, structure dictée par la tâche et la DA | Aucune |
+| **Decorative Badges / Fake Data Design** | Pastilles vides de sens ou libellés parfaits irréalistes | Statut utile triplement codé ; tests sur cas longs/vides (`S33`) | Aucune |

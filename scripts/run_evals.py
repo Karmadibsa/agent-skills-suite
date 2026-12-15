@@ -255,6 +255,7 @@ def parse_stream(stdout: str) -> dict:
         "evenements": events,
         "outils": tools,
         "skills_charges": sorted(set(loaded)),
+        "premier_skill": loaded[0] if loaded else None,
         "skills_visibles": init_skills,
         "reponse": result.get("result") or "",
         "sous_type": result.get("subtype"),
@@ -301,6 +302,10 @@ def deterministic_checks(case: dict, run: dict, diff: dict, before: dict, after:
     touched = diff["crees"] + diff["modifies"]
     sortie = reponse + "\n" + "\n".join(read_text(project, rel) for rel in touched)
 
+    if "premier_skill" in attendu:
+        first = run.get("premier_skill")
+        wanted = attendu["premier_skill"]
+        add(f"premier skill : {wanted}", first == wanted, f"observé : {first or 'aucun'}")
     for s in attendu.get("skills_charges", []):
         add(f"skill chargé : {s}", s in run["skills_charges"], f"chargés : {run['skills_charges'] or 'aucun'}")
     for s in interdit.get("skills_charges", []):
@@ -415,6 +420,7 @@ def write_reports(results: list[dict], out_dir: Path, meta: dict) -> None:
         )
     for r in results:
         lines += ["", f"## {r['id']} — {VERDICT_LABEL[r['verdict']]}", "", f"Raison : {r['raison']}", ""]
+        lines.append(f"Premier skill observé : {r.get('premier_skill') or 'aucun'}")
         lines.append(f"Skills chargés : {', '.join(r['skills_charges']) or 'aucun'}")
         tok_parts = [f"{k}={r[k]}" for k in ("tokens_in", "tokens_out", "tokens_cache_lecture") if r.get(k) is not None]
         if tok_parts:
@@ -541,6 +547,7 @@ def main(argv: list[str]) -> int:
             record = {
                 "id": case["id"], "skill": case["skill"], "prompt": case["prompt"],
                 "skills_charges": run["skills_charges"], "skills_visibles": run["skills_visibles"],
+                "premier_skill": run["premier_skill"],
                 "outils": run["outils"], "reponse": run["reponse"], "sous_type": run["sous_type"],
                 "tours": run["tours"], "diff": diff, "controles": checks, "juge": None,
                 "cout_usd": run["cout_usd"], "duree_s": res["duree_s"],

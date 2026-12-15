@@ -69,7 +69,7 @@ Exécution : un plan à la fois, sur une branche dédiée ou dans un arbre de tr
 | K2 | Ombre improvisée (hors variables) | à vérifier | Les élévations se multiplient sans échelle | Trois niveaux au plus : posé, flottant, au-dessus de tout |
 | K3 | Trait de 1 px et ombre floue de 16 px ou plus sur la même surface | à vérifier | Deux moyens pour une seule limite | Ombre pour un calque qui flotte, trait pour une limite ou un état |
 | K4 | `ease-in` | fort | Démarre lentement : l'interface paraît en retard sur le geste | `ease-out` ou une courbe de sortie (`cubic-bezier(0.22, 1, 0.36, 1)`) |
-| K5 | Durée au-delà de 300 ms | à vérifier | Une réponse d'interface plus longue se fait attendre | 120–250 ms pour l'interface ; plus long seulement pour une transition de page ou un récit, justifié |
+| K5 | Durée ou délai positif au-delà de 300 ms | à vérifier | Une donnée peut rester masquée avant le départ ou pendant le geste | Distinguer les deux temps. Mesurer aussi la dernière marque dans le navigateur, au premier affichage, au retour et en mouvement réduit. Le seuil est indicatif, les expressions calculées et les variables exigent une vérification du rendu. |
 | K6 | `transition: all` | fort | Anime des propriétés imprévues, coûte cher | Lister les propriétés (`opacity, transform`) |
 | K7 | Animation de `width`, `height`, `top`, `left`… | à vérifier | Recalcule la mise en page à chaque image, saccade | `transform` et `opacity` ; `grid-template-rows` pour un dépliage |
 | K8 | `scale(0)` | à vérifier | Rien dans le monde réel n'apparaît de nulle part | Partir de `scale(0.9)` à `0.97` avec un fondu |

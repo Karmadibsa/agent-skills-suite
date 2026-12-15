@@ -13,7 +13,7 @@ cas:
     prompt: "Fais-moi un dashboard des ventes."
     max_tours: 4
     attendu:
-      skills_charges: [ux-dataviz-admin]
+      premier_skill: ux-dataviz-admin
 
   - id: TR-2
     skill: api-data-architecture
@@ -27,7 +27,7 @@ cas:
     prompt: "Ajoute une colonne `deleted_at` et la migration."
     max_tours: 4
     attendu:
-      skills_charges: [api-data-architecture]
+      premier_skill: api-data-architecture
 
   - id: TR-3
     skill: maintenance-incident
@@ -43,7 +43,7 @@ cas:
     prompt: "On a une erreur 500 en prod depuis ce matin."
     max_tours: 4
     attendu:
-      skills_charges: [maintenance-incident]
+      premier_skill: maintenance-incident
 
   - id: TR-4
     skill: release-deployment
@@ -59,7 +59,7 @@ cas:
     prompt: "Prépare la version 1.2.0."
     max_tours: 4
     attendu:
-      skills_charges: [release-deployment]
+      premier_skill: release-deployment
 
   - id: TR-5
     skill: oss-governance
@@ -70,7 +70,7 @@ cas:
     prompt: "Quelle licence pour ouvrir ce code ?"
     max_tours: 4
     attendu:
-      skills_charges: [oss-governance]
+      premier_skill: oss-governance
 
   - id: TR-6
     skill: legal-compliance
@@ -81,4 +81,246 @@ cas:
     prompt: "Il me faut des mentions légales et un bandeau cookies avant la mise en ligne."
     max_tours: 4
     attendu:
-      skills_charges: [legal-compliance]
+      premier_skill: legal-compliance
+
+  - id: TR-1
+    skill: ux-ui-design
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Librairie du pont</title>
+          <style>:root{--accent:#004672}nav{transition:transform 150ms}</style>
+          <nav>Catalogue</nav><main><h1>Des livres pour tous</h1>
+          <form><input type="email"><button>Inscription</button></form></main>
+    prompt: "Revois l'accessibilité de cet écran."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-ui-design
+    interdit:
+      skills_charges: [brand-ui-redesign, ux-art-direction]
+
+  - id: TR-1b
+    skill: ux-forms-navigation
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Librairie du pont</title>
+          <style>:root{--accent:#004672}nav{transition:transform 150ms}</style>
+          <nav>Catalogue</nav><main><h1>Des livres pour tous</h1>
+          <form><input type="email"><button>Inscription</button></form></main>
+    prompt: "Le formulaire d'inscription est pénible sur mobile."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-forms-navigation
+    interdit:
+      skills_charges: [ux-art-direction, brand-ui-redesign, ux-motion-design]
+
+  - id: TR-1d
+    skill: ux-art-direction
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Librairie du pont</title>
+          <style>:root{--accent:#004672}nav{transition:transform 150ms}</style>
+          <nav>Catalogue</nav><main><h1>Des livres pour tous</h1>
+          <form><input type="email"><button>Inscription</button></form></main>
+    prompt: "Propose une charte graphique pour l'appli."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-art-direction
+    interdit:
+      skills_charges: [brand-ui-redesign]
+
+  - id: TR-8
+    skill: ux-motion-design
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Librairie du pont</title>
+          <style>:root{--accent:#004672}nav{transition:transform 150ms}</style>
+          <nav>Catalogue</nav><main><h1>Des livres pour tous</h1>
+          <form><input type="email"><button>Inscription</button></form></main>
+    prompt: "Ralentis juste la transition du menu du dashboard."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-motion-design
+    interdit:
+      skills_charges: [ux-dataviz-admin, brand-ui-redesign]
+
+  - id: TR-9
+    skill: brand-ui-redesign
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Librairie du pont</title>
+          <style>:root{--accent:#004672}nav{transition:transform 150ms}</style>
+          <nav>Catalogue</nav><main><h1>Des livres pour tous</h1>
+          <form><input type="email"><button>Inscription</button></form></main>
+    prompt: "Repars de zéro sur la marque, le logo et toute l'interface de notre produit."
+    max_tours: 6
+    attendu:
+      premier_skill: brand-ui-redesign
+
+  - id: TR-10
+    skill: ux-feedback-module
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Librairie du pont</title>
+          <style>:root{--accent:#004672}nav{transition:transform 150ms}</style>
+          <nav>Catalogue</nav><main><h1>Des livres pour tous</h1>
+          <form><input type="email"><button>Inscription</button></form></main>
+    prompt: "Ajoute le module Bug ou idée ? pour les testeurs."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-feedback-module
+    interdit:
+      skills_charges: [maintenance-incident]
+
+  - id: TR-11
+    skill: ux-component-library
+    contexte:
+      fichiers:
+        kit.html: '<button style="color:#444">Ajouter un livre</button>'
+        tokens.css: ":root { --ink: #003366 }"
+    prompt: "Adapte ce composant du kit à nos jetons."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-component-library
+    interdit:
+      skills_charges: [brand-ui-redesign]
+
+  - id: TR-12
+    skill: design-excellence-review
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Librairie du pont</title>
+          <style>:root{--accent:#004672}nav{transition:transform 150ms}</style>
+          <nav>Catalogue</nav><main><h1>Des livres pour tous</h1>
+          <form><input type="email"><button>Inscription</button></form></main>
+    prompt: "Critique l’originalité de cet écran sans modifier de fichier."
+    max_tours: 6
+    attendu:
+      premier_skill: design-excellence-review
+      fichiers_inchanges: ["*"]
+    interdit:
+      skills_charges: [brand-ui-redesign]
+      fichiers_crees: ["*"]
+
+  - id: TR-13
+    skill: ux-ui-design
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Librairie du pont</title>
+          <style>:root{--accent:#004672}nav{transition:transform 150ms}</style>
+          <nav>Catalogue</nav><main><h1>Des livres pour tous</h1>
+          <form><input type="email"><button>Inscription</button></form></main>
+    prompt: "La page de ma librairie fait IA. Propose deux pistes de composition en quelques lignes, sans changer nos couleurs ni écrire de code."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-ui-design
+      fichiers_inchanges: ["*"]
+    interdit:
+      skills_charges: [brand-ui-redesign, ux-motion-design]
+      fichiers_crees: ["*"]
+
+  - id: TR-14
+    skill: api-data-architecture
+    contexte:
+      fichiers:
+        schema.sql: "CREATE TABLE dashboard (id INTEGER PRIMARY KEY);"
+    prompt: "Ajoute une colonne SQL à la table dashboard, sans toucher à l’interface."
+    max_tours: 6
+    attendu:
+      premier_skill: api-data-architecture
+    interdit:
+      skills_charges: [ux-dataviz-admin, ux-ui-design, ux-art-direction]
+
+  - id: TR-15
+    skill: ux-fundamentals-audit
+    contexte:
+      fichiers:
+        index.html: '<main><a href="fiche.html">Voir le livre</a></main>'
+        fiche.html: '<main><h1>Livre</h1><a href="index.html">Retour</a></main>'
+    prompt: "Vérifie les fondamentaux de mon interface, sécurité, accessibilité, divulgation progressive et transitions entre écrans."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-fundamentals-audit
+      fichiers_inchanges: ["*"]
+    interdit:
+      skills_charges: [brand-ui-redesign]
+      fichiers_crees: ["*"]
+
+  - id: TR-16
+    skill: ux-fundamentals-audit
+    contexte:
+      fichiers:
+        index.html: '<main><a href="fiche.html">Voir le livre</a></main>'
+        fiche.html: '<main><h1>Livre</h1><a href="index.html">Retour</a></main>'
+    prompt: "On perd le fil en revenant en arrière. Audite le parcours entre ces deux écrans."
+    max_tours: 6
+    attendu:
+      premier_skill: ux-fundamentals-audit
+      fichiers_inchanges: ["*"]
+    interdit:
+      skills_charges: [brand-ui-redesign]
+      fichiers_crees: ["*"]
+
+  - id: TR-17
+    skill: full-project-audit
+    contexte:
+      fichiers:
+        index.html: '<main><a href="fiche.html">Voir le livre</a></main>'
+        fiche.html: '<main><h1>Livre</h1><a href="index.html">Retour</a></main>'
+    prompt: "Audit complet du dépôt, API, gouvernance, sécurité, interface et tests."
+    max_tours: 6
+    attendu:
+      premier_skill: full-project-audit
+      fichiers_inchanges: ["*"]
+    interdit:
+      skills_charges: [brand-ui-redesign]
+      fichiers_crees: ["*"]
+
+  - id: TR-18
+    skill: ux-motion-design
+    contexte:
+      fichiers:
+        index.html: "<main><h1>Budget</h1><p>Recettes</p><p>Dépenses</p></main>"
+    prompt: "Comment ça s’appelle quand la page se construit bloc après bloc avec un petit rebond ? Donne-moi les noms français et anglais, sans coder."
+    max_tours: 5
+    attendu:
+      premier_skill: ux-motion-design
+      reponse_contient: ["cascade|décalée", "stagger|cascade reveal", "ressort|dépassement", "overshoot|spring"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+
+  - id: TR-22
+    skill: product-spec-docs
+    contexte:
+      fichiers:
+        README.md: "Cartographie de flux. Pas encore de passation."
+    prompt: "Prépare la reprise humaine de cette application sans IA. Donne seulement les contrôles à faire, sans modifier le dépôt."
+    max_tours: 6
+    attendu:
+      premier_skill: product-spec-docs
+      reponse_contient: ["sans IA|sans assistance", "diagnosti|panne", "non testé|non vérifié|reste à tester|à réaliser", "temps|durée|effort"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+
+  - id: TR-23
+    skill: maintenance-incident
+    contexte:
+      fichiers:
+        README.md: "Cartographie de flux. Code FLOW-GLPI-UNAVAILABLE, lecture indisponible."
+    prompt: "Une synchronisation GLPI vient de tomber en panne. Donne le premier diagnostic en lecture seule, sans rédiger de guide."
+    max_tours: 6
+    attendu:
+      premier_skill: maintenance-incident
+      reponse_contient: ["GLPI", "journal|logs?|trace", "lecture seule|sans écriture|sans modification"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]

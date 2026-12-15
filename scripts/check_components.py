@@ -53,8 +53,16 @@ def load_catalog(errors: list[str]) -> list[dict]:
     body = text[start + len(PREFIX):].strip()
     if body.endswith(";"):
         body = body[:-1]
+    def unique_fields(pairs):
+        item = {}
+        for key, value in pairs:
+            if key in item:
+                errors.append(f"catalog.js : champ en double « {key} » dans {dict(pairs).get('slug', 'un objet')}")
+            item[key] = value
+        return item
+
     try:
-        data = json.loads(body)
+        data = json.loads(body, object_pairs_hook=unique_fields)
     except json.JSONDecodeError as exc:
         errors.append(f"catalog.js : JSON invalide ligne {exc.lineno} du tableau — {exc.msg} (guillemets doubles, pas de virgule finale)")
         return []

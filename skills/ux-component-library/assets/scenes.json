@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "verre-optique",
+    "family": "Matière",
+    "name": "Lentille de verre liquide",
+    "status": "atelier",
+    "demo": "assets/atelier.html#verre",
+    "terms": ["liquid glass", "réfraction", "dispersion chromatique", "lentille optique", "verre liquide"],
+    "use": "Examiner une matière sur une couverture en déplaçant un contour qui réfracte le motif.",
+    "avoid": "Texte courant, prix ou action à lire à travers la lentille.",
+    "phone": "Toucher la zone ou régler la position avec les curseurs. Conserver le défilement vertical.",
+    "keyboard": "Déplacer avec les quatre flèches ou utiliser les réglages natifs.",
+    "reduced": "Aucun mouvement autonome. Le mode sobre montre l’image seule."
+  },
+  {
+    "slug": "releve-factures",
+    "family": "Informer d'un état",
+    "name": "Relevé de factures à reflet commun",
+    "status": "atelier",
+    "demo": "assets/atelier.html#attente",
+    "terms": ["shared shimmer", "reflet synchronisé", "squelettes synchronisés", "chargement de factures"],
+    "use": "Changer de mois en pleine attente et reprendre après une erreur.",
+    "avoid": "Les résultats n’ont pas de forme prévisible.",
+    "phone": "Laisser les montants lisibles et garder le mois choisi.",
+    "keyboard": "Réessayer puis retrouver le bouton de chargement.",
+    "reduced": "Masque fixe, statut visible."
+  },
+  {
+    "slug": "ordre-du-pli",
+    "family": "Récit",
+    "name": "Défilement commenté d’un cahier",
+    "status": "atelier",
+    "demo": "assets/atelier.html#lecture",
+    "terms": ["scrollytelling", "section au défilement", "récit défilant", "schéma fixe", "pliage", "imposition"],
+    "use": "Relier une explication à la face d’une feuille et retrouver les pages à imprimer ensemble.",
+    "avoid": "La liste seule suffit pour une consigne courte.",
+    "phone": "Figure libre si le clavier ou la hauteur laisse peu de place.",
+    "keyboard": "Choisir la face suivante, la précédente ou atteindre directement une étape.",
+    "reduced": "Changer de face à la demande, sans suivi automatique."
+  }
+]

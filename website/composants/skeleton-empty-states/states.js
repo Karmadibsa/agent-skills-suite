@@ -18,11 +18,7 @@
 
     function renderLoading() {
       stage.setAttribute('aria-busy', 'true');
-      stage.innerHTML = `<ul class="st-skel" aria-label="Chargement en cours">
-        <li><span class="st-line st-w70"></span><span class="st-line st-w35"></span></li>
-        <li><span class="st-line st-w55"></span><span class="st-line st-w30"></span></li>
-        <li><span class="st-line st-w65"></span><span class="st-line st-w25"></span></li>
-      </ul>`;
+      stage.innerHTML = `<div class="st-skel" aria-hidden="true"></div>`;
       live.textContent = 'Chargement des factures en cours…';
     }
 
@@ -65,9 +61,13 @@
     buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.mode)));
     stage.addEventListener('click', (e) => {
       const act = e.target.closest('[data-action]')?.dataset.action;
-      if (act === 'seed') show('ready');
+      if (act === 'seed') {
+        show('ready');
+        root.querySelector('[data-mode="ready"]').focus();
+      }
       if (act === 'retry') {
         show('loading');
+        root.querySelector('[data-mode="loading"]').focus();
         timer = setTimeout(() => show('ready'), 450);
       }
     });

@@ -148,6 +148,17 @@ Une application web moderne doit continuer de fonctionner de manière dégradée
 
 - Mise en œuvre d'une règle claire de gestion des conflits (ex. Last-Write-Wins ou validation utilisateur ciblée).
 
+### 3.3 Profilage mémoire RAM & détection de fuites (`[MEM-01..02]`)
+
+- **[MEM-01] Protocole des 3 clichés mémoire (*3-snapshot heap diff*) [N4]** : sur une application longue session, SPA ou serveur Node, prendre (1) un cliché après stabilisation initiale, (2) répéter le parcours clé 5 à 10 fois (navigation, ouverture/fermeture modale, tri/filtre), forcer le ramasse-miettes (*GC*) et prendre un cliché (3) ; comparer les objets retenus qui croissent linéairement à chaque cycle (Chrome DevTools Memory, `node --heap-prof` ou `process.memoryUsage().rss`).
+- **[MEM-02] Sources fréquentes de fuites à contrôler [N4]** : nœuds DOM détachés encore référencés, écouteurs ou observateurs non démontés (`removeEventListener`, `ResizeObserver.disconnect()`, `IntersectionObserver.disconnect()`, `clearInterval`), caches en mémoire non bornés, et URL d'objet non libérées (`URL.revokeObjectURL`).
+
+### 3.4 Profilage système, budgets de ressources & FinOps (`#94`, `#133`, `#145`)
+
+- **[PSYS-01] Mesurer avant d'optimiser (`#133`) [N4]** : profiler CPU, latence E/S et requêtes réseau sur données réalistes (p95, jamais moyenne seule) avant toute réécriture ; rejeter toute optimisation prématurée sans mesure avant/après.
+- **[PSYS-02] Budgets mesurables de sobriété (`#94`) [N3]** : fixer un plafond explicite (poids total transfert initial, requêtes par écran, durée moyenne de traitement) dans le profil projet et vérifier l'impact à chaque lot.
+- **[FINO-01] Maîtrise des coûts cloud & API (`#145`) [N4]** : estimer le coût unitaire par opération (stockage, bande passante, appels LLM/API payantes), poser des quotas/plafonds en dur et des alertes avant mise en production pour éviter les factures surprises.
+
 ## 4. Grille de Validation QA Performance & Sobriété
 
 La grille ci-dessous constitue le protocole de recette technique à exécuter avant toute livraison en environnement de production.
@@ -161,6 +172,7 @@ La grille ci-dessous constitue le protocole de recette technique à exécuter av
 | 05 | Veille CPU & Mise en Pause | Sobriété (RGESN 2024) | Arrêt complet des animations JS, timers et requêtes de polling lorsque l'onglet est masqué (visibilityState === 'hidden'). | Chrome DevTools (Performance & Rendering Tab) |
 | 06 | Résilience Réseau & Timeout | Robustesse | Tous les appels fetch comportent un AbortController (timeout max 5s). Présence d'un bandeau discret non bloquant si perte de réseau. Simulation DevTools (« Offline » / « Slow 3G »). | Simulation "Offline" & "Slow 3G" dans DevTools |
 | 07 | Comportement Offline-First | Résilience | Consultation continue des données en cache local. File d'attente bornée des mutations, gestion du cycle de vie du SW/cache et vérification de la persistance via navigator.storage.persist(). | Test fonctionnel en mode Avion sur appareil cible |
+| 08 | Empreinte Mémoire & Fuites | Stabilité RAM | Aucune croissance continue des objets retenus après 5 à 10 cycles d'ouverture/navigation (`[MEM-01]`) ; observers, timers et `ObjectURL` libérés au démontage (`[MEM-02]`). | Protocole 3 clichés (DevTools Memory / `--heap-prof`) |
 
 ## Compléments : checklist « avant lancement » (Retour terrain LunAndRun, novembre 2026)
 

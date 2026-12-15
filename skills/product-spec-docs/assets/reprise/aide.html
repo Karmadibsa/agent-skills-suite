@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide des flux</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:54rem;margin:3rem auto;padding:0 5%;font:1.04rem/1.6 system-ui;color:#162521;background:#fcfbf7;overflow-wrap:anywhere}
+h1,h2{font-family:Georgia,serif;line-height:1.12}
+h1{font-size:clamp(2rem,7vw,4.4rem);font-weight:400;margin:.3em 0}
+a{color:#145143;text-underline-offset:.2em}
+nav,form,footer{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end}
+label{flex:1;min-width:min(100%,14rem)}
+input,select,button{display:block;width:100%;background:white;color:inherit;font:inherit;border:1px solid;padding:.55rem}
+button{width:auto;cursor:pointer;background:#154c40;color:white}
+:focus-visible{outline:3px solid #914200;outline-offset:3px}
+article{border-top:1px solid;padding:1.6rem 0;scroll-margin-top:1rem}
+article:target{border-top:4px solid #154c40}
+article h2{margin:.5rem 0}
+footer{padding-top:1rem;border-top:1px solid}
+@page{size:A4;margin:18mm}
+@media print{body{margin:0;padding:0;background:white}form,footer,[role=status]{display:none}article{break-inside:avoid}h2{break-after:avoid}}
+</style>
+<main>
+<header><small id="meta">{{meta}}</small><h1>Guide des flux</h1></header>
+<form role="search">
+<label>Rechercher dans l’aide<input type="search" id="q" placeholder="Tâche, commande ou code"></label>
+<label>Module<select id="module"><option value="">Tous</option></select></label>
+</form>
+<p role="status" id="count"></p>
+<nav aria-label="Sommaire"></nav>
+<p><label>Portée de l’export<select id="scope"><option value="">Tout le guide autorisé</option></select></label></p>
+<footer><button id="md">Exporter en Markdown</button><button id="pdf">Exporter en PDF</button><a download href="guides.zip">Archive complète</a></footer>
+<section aria-label="Articles">{{articles}}</section>
+</main>
+<script>
+const $ = selector => document.querySelector(selector);
+const pages = [...document.querySelectorAll('article')];
+const modules = [...new Set(pages.map(p => p.dataset.module))];
+for(const name of modules){
+  $('#module').add(new Option(name,name));
+  $('#scope').add(new Option('Chapitre · '+name,'module:'+name));
+}
+for(const p of pages) $('#scope').add(new Option(p.querySelector('h2').textContent,p.id));
+const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const words = s => normal(s).split(/[^a-z0-9]+/).map(w=>w.replace(/s$/,'')).filter(Boolean);
+function render(){
+  const q = normal($('#q').value);
+  const module = $('#module').value;
+  const exact = q.includes('/') || q.includes('-');
+  const results = [];
+  for(const p of pages){
+    const title = normal(p.querySelector('h2').textContent);
+    const source = normal(p.dataset.source);
+    const tokens = words(p.textContent+' '+p.dataset.alias);
+    const matches = !q || (exact ? source===q || title.includes(q) :
+      words(q).length>0 && words(q).every(w=>tokens.includes(w)));
+    p.hidden = !matches || (module && p.dataset.module!==module);
+    if(!p.hidden) results.push({p,title,rank:source===q?0:title.includes(q)?1:2});
+  }
+  $('nav').replaceChildren();
+  for(const {p} of results.sort((a,b)=>a.rank-b.rank)){
+    const a=document.createElement('a');
+    a.href='#'+p.id;
+    a.textContent=p.querySelector('h2').textContent;
+    $('nav').append(a);
+  }
+  $('#count').textContent=results.length ? results.length+' article(s)' : 'Aucun résultat. Essayez un autre terme ou retirez le filtre.';
+}
+function selected(){
+  const scope=$('#scope').value;
+  return pages.filter(p=>!scope || scope===p.id || scope==='module:'+p.dataset.module);
+}
+$('#md').onclick=()=>{
+  const text=selected().map(p=>['## '+p.querySelector('h2').textContent,p.querySelector('small').textContent,
+    p.querySelector('p').textContent,[...p.querySelectorAll('li')].map((li,i)=>(i+1)+'. '+li.textContent).join('\n')].join('\n\n')).join('\n\n');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob(['# '+$('#meta').textContent+'\n\n'+text+'\n'],{type:'text/markdown;charset=utf-8'}));
+  link.download='guide-flux.md';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+function preparePrint(){
+  const savedQuery = $('#q').value;
+  const savedModule = $('#module').value;
+  $('#q').value='';
+  $('#module').value='';
+  render();
+  $('#q').value=savedQuery;
+  $('#module').value=savedModule;
+  const scope=selected();
+  for(const p of pages) p.hidden=!scope.includes(p);
+  for(const a of document.querySelectorAll('nav a')) a.hidden=!scope.includes($(a.hash));
+  $('#scope').closest('p').hidden=true;
+}
+function restore(){
+  $('#scope').closest('p').hidden=false;
+  render();
+}
+$('#pdf').onclick=()=>window.print();
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',restore);
+$('form').onsubmit=e=>e.preventDefault();
+$('#q').oninput=render;
+$('#module').onchange=render;
+render();
+</script>
+</html>

@@ -8,6 +8,8 @@ Gratuit pour tout usage non commercial : contenus sous CC BY-NC-SA 4.0, scripts 
 
 ## Pourquoi
 
+Pour transmettre un projet sans dépendre de l’historique d’un assistant, essayer le [pilote de reprise humaine](skills/product-spec-docs/assets/reprise/README.md). Il contient un cas de panne reproductible, quatre guides hors ligne par public et un export en Markdown ou PDF.
+
 Sans cadre, un assistant IA a tendance à :
 
 - **valider toutes les idées** sans vérifier leur utilité ni leur coût ;
@@ -41,21 +43,24 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 24 skills
+## Les 26 skills
+
+Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une forme de contrôles. La collection permet de réunir des composants et les conseils choisis dans le manuel. Relisez la consigne compacte ou détaillée avant de la copier. Le compteur compare des caractères. Le nombre de tokens dépend du modèle.
 
 | Skill | À utiliser pour |
 | --- | --- |
 | [start-here](skills/start-here/SKILL.md) | Point d'entrée : diagnostic du projet, profil, choix du skill suivant |
 | [project-discovery-validation](skills/project-discovery-validation/SKILL.md) | Challenger une idée ou une fonctionnalité, analyser l'existant, construire la roadmap |
-| [product-spec-docs](skills/product-spec-docs/SKILL.md) | Cahier des charges exécutable : règles métier, user stories, Gherkin, ADR, lots |
+| [product-spec-docs](skills/product-spec-docs/SKILL.md) | Spécifications, guides métier, aide intégrée et passation sans IA |
 | [ux-ui-design](skills/ux-ui-design/SKILL.md) | Socle de toute interface : workflow, registre des règles, cognition, accessibilité WCAG 2.2, socle positif d'excellence, anti-slop vérifiable (`slop_check.mjs`, `code_check.mjs`), gabarits |
 | [ux-forms-navigation](skills/ux-forms-navigation/SKILL.md) | Formulaires, modales, navigation, listes, kanban, adaptation mobile et desktop |
 | [ux-dataviz-admin](skills/ux-dataviz-admin/SKILL.md) | Graphiques, dashboards, back-office, performance perçue |
 | [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, monde visuel et planches d'ambiance, charte, refonte esthétique, briefs visuels |
 | [brand-ui-redesign](skills/brand-ui-redesign/SKILL.md) | Refonte globale de zéro en 6 portes : diagnostic, plateforme de marque, logo SVG, sémiotique, planches, design system, maquettes HTML et migration |
+| [ux-fundamentals-audit](skills/ux-fundamentals-audit/SKILL.md) | Vérification de bout en bout des parcours, sécurité des actions, accessibilité, divulgation progressive, transitions et retour |
 | [design-excellence-review](skills/design-excellence-review/SKILL.md) | Revue indépendante en lecture seule de l'excellence en design (8 principes maison, originalité, rendu réel) |
 | [ux-feedback-module](skills/ux-feedback-module/SKILL.md) | Module de retours contextuels « Bug ou idée ? » |
-| [ux-component-library](skills/ux-component-library/SKILL.md) | Composants soignés : piocher dans la bibliothèque, reproduire un effet vu sur une capture, l'ajouter avec démo et prompt |
+| [ux-component-library](skills/ux-component-library/SKILL.md) | Choisir des composants par usage, comparer des variantes sobres et expressives, essayer les [trois scènes hors ligne](skills/ux-component-library/references/07-demonstration-en-contexte.md) ou adapter un composant |
 | [ux-motion-design](skills/ux-motion-design/SKILL.md) | Motion design : niveau d'intensité (sobre, expressif, spectaculaire), système de mouvement, effets « start-up » sans dépendance, accessibilité et fluidité |
 | [api-data-architecture](skills/api-data-architecture/SKILL.md) | Schéma de données, migrations, contrats d'API, RGPD |
 | [clean-code-security](skills/clean-code-security/SKILL.md) | Écrire et sécuriser le code : architecture simple, OWASP, secrets, hygiène Git |
@@ -68,6 +73,7 @@ Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard
 | [decision-reporting](skills/decision-reporting/SKILL.md) | Documents pour un décideur (COMEX, direction, client) : conclusion d'abord, mémo de décision, rapport d'avancement, version direction d'un audit, gabarit A4 imprimable |
 | [academic-writing](skills/academic-writing/SKILL.md) | Mémoires, rapports et livrables notés : consignes et grille, plan, sources vérifiées, APA 7, gabarit Word et vérification avant dépôt, intégrité |
 | [synthetic-data](skills/synthetic-data/SKILL.md) | Fausses données cohérentes et reproductibles pour démos, tests, captures et jeux d'évaluation, sans aucune vraie personne |
+| [seo-geo](skills/seo-geo/SKILL.md) | Vérifier les pages indexables, les données structurées et les préférences d’exploration des robots |
 | [legal-compliance](skills/legal-compliance/SKILL.md) | Mentions légales, RGPD et cookies, CGU, CGV : projets de documents sourcés et mise en place dans le site (ne remplace pas un avocat) |
 
 `start-here` s'appuie sur un index généré de toutes les fiches ([skills/start-here/references/index-fiches.md](skills/start-here/references/index-fiches.md)) pour désigner non seulement le skill, mais la fiche précise à charger. L'index cite aussi quelques skills externes facultatifs (animation, goût visuel), à installer seulement si besoin.
@@ -114,14 +120,14 @@ Chaque règle porte un niveau, pour ne pas présenter une préférence comme une
 ### Avec la CLI `skills`
 
 ```bash
-# Toute la suite (24 skills)
+# Toute la suite (26 skills)
 npx skills add Karmadibsa/agent-skills-suite
 
 # Pack Interface & Anti-slop
-npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library
+npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library --skill ux-fundamentals-audit
 
 # Pack Code, Qualité & Ingénierie
-npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit
+npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit --skill ux-fundamentals-audit
 
 # Un seul skill
 npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design
@@ -170,7 +176,11 @@ Chaque skill doit apparaître avec au moins une fiche. Pour un contrôle complet
 - « Utilise project-discovery-validation. Mon idée : [description]. Challenge mes fonctionnalités et propose une roadmap jusqu'au MVP. »
 - « Utilise product-spec-docs pour écrire les règles métier et les critères d'acceptation du MVP. »
 - « Utilise ux-ui-design pour concevoir l'écran principal, mobile à une main et desktop. »
+- « Audite les fondamentaux de chaque parcours, y compris le clavier, les transitions interrompues, le retour arrière et les erreurs masquées. »
+- « Utilise ux-fundamentals-audit en lecture seule. Liste d’abord les trajets attendus, puis vérifie la couverture en mode strict. Distingue les défauts reproduits des essais manquants. »
 - « Utilise full-project-audit sur ce dépôt et donne-moi les 5 corrections prioritaires. »
+
+Le [guide de vérification des parcours](skills/ux-fundamentals-audit/references/01-parcours-et-preuves.md) explique comment préparer une grille avec `--init`, la comparer à un inventaire indépendant et obtenir un bilan JSON. Le [rapport sur le catalogue](docs/audit/2026-12-12-fondamentaux-interfaces.md) montre un exemple de couverture partielle.
 
 ## Structure du dépôt
 

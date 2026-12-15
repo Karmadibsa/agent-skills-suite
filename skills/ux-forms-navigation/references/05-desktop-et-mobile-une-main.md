@@ -145,3 +145,7 @@ Quand l'administration est utilisée surtout au téléphone (bénévoles, équip
 - action principale en bas à droite.
 
 Critère : les tâches fréquentes se font d'une main, sans remonter en haut de l'écran.
+
+### Vues paginées et gestes mobiles en niveau expressif [N6]
+
+Sur mobile pour tout contenu découpé en périodes ou fiches (semaines, mois, étapes), proposer d'office un **glissement horizontal suivi du doigt** accompagné de boutons Précédent/Suivant visibles et focalisables, ainsi qu'une **entrée par étapes** mesurée (version immobile garantie sous `prefers-reduced-motion`).

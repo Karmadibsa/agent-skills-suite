@@ -92,6 +92,16 @@ Ce document normatif établit les exigences transversales relatives à l'accessi
 
 - DON'T : Interrompre le flux de travail principal par des pop-ups de notation intrusives post-génération.
 
+### 2.3 Patterns d'interfaces IA & copilotes (`[AIUI-01..04]`, `#65`, `#229`)
+
+- **[AIUI-01] Aperçu / diff avant application** [N3]/[N4] : lorsqu'un copilote propose d'éditer un document, une configuration ou un lot de données, montrer la comparaison avant/après et permettre l'acceptation sélective bloc par bloc.
+- **[AIUI-02] Contrôle du flux en direct** [N3] : fournir un bouton « Arrêter la génération » immédiatement focalisable au clavier pendant le streaming, plus un mécanisme « Annuler l'application » en un clic.
+- **[AIUI-03] Provenance cliquable sans théâtre artificiel** [N3] : lier toute affirmation factuelle à ses sources exactes et proscrire les faux messages d'étape inventés (« Analyse des neurones… ») qui masquent l'état réel de la file ou des outils.
+- **[AIUI-04] Observabilité structurée d'un agent multi-étapes (`#229`, inspiré d'`affectUI` MIT)** [N3]/[N4] : pour tout assistant qui enchaîne outils et sous-agents, exposer :
+  1. **Appels d'outils en 1 ligne dépliable** : nom d'outil, statut réel, durée mesurée et résumé ; ouverture clavier vers arguments, résultat copiable et bouton *Réessayer* en cas d'échec ;
+  2. **Arbre d'exécution et frise temps/coût** repliables sur les workflows complexes pour repérer où partent temps et budget ;
+  3. **Boîte d'approbations centralisée** (*human-in-the-loop*) regroupant demandes de permission, contexte minimal et choix explicite avant exécution irréversible.
+
 ## 3. Éthique du Design, Prévention des Dark Patterns & Privacy-by-Design
 
 ### 3.1 Cadre Légatif et Scientifique
@@ -128,52 +138,25 @@ Ce document normatif établit les exigences transversales relatives à l'accessi
 
 - DON'T : Masquer les paramètres de confidentialité derrière des sous-menus profonds ou des terminologies ambiguës.
 
-## 4. Internationalisation (i18n) & Résilience des Interfaces
+## 4. Internationalisation vérifiable (i18n / L10n, `#93`) & Résilience des Interfaces
 
-### 4.1 Cadre Technique et Normes
+### 4.1 Cadre Technique, Scientifique et Normes
 
-- W3C Internationalization (i18n) Best Practices [N3]
+- W3C Internationalization Quick Tips (langue, direction, Unicode, séparation contenu/style `[N3]`)
+- Unicode CLDR & `Intl` ECMAScript (`Intl.PluralRules`, `Intl.NumberFormat`, `Intl.DateTimeFormat`, `Intl.Collator` `[N4]`)
+- Revue systématique sur variations culturelles en UI/UX (`doi:10.1007/s10209-026-01365-0`, notice `[N2]`) : grande diversité intra-culturelle, éviter tout stéréotype rigide par drapeau ou nationalité.
+- W3C Web Application Architecture — Offline-First Patterns `[N4]`
 
-- W3C Web Application Architecture — Offline-First Patterns [N4]
+### 4.2 Règles Opérationnelles (`[I18N-01..04]`)
 
-### 4.2 Règles Opérationnelles [N3 / N4]
+- **[I18N-01] Architecture UTF-8, `lang`/`dir` & expansion +40 % (`#93`)** [N3, N4] : activer l'i18n uniquement pour les langues réellement ciblées (zéro traduction fictive), déclarer `<html lang="…" dir="ltr|rtl">`, dimensionner en largeur intrinsèque (`fit-content`, retour à la ligne libre) avec marge `+30–40 %` plutôt que `width: 120px` ou `text-overflow: ellipsis` sur commandes critiques.
+- **[I18N-02] Propriétés logiques CSS, texte bidirectionnel & icônes (`#93`)** [N3] : employer `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start` au lieu de `left`/`right` ; tester textes bidi mixtes (numéros, URLs, identifiants LTR insérés en flux RTL via `<bdi>`/`dir="auto"`). En RTL, inverser flèches de direction/navigation, **jamais** horloges, coches ni médias selon convention.
+- **[I18N-03] Pluriels CLDR & zéro concaténation (`#93`)** [N4] : proscrire `'Vous avez ' + n + ' message' + (n > 1 ? 's' : '')` ; passer par `new Intl.PluralRules(locale)` / messages complets (`zero`, `one`, `two`, `few`, `many`, `other`).
+- **[I18N-04] Locale d'affichage ≠ devise réelle & fuseaux (`#93`)** [N4] : formater nombres, monnaies, dates et tris via `Intl` en séparant **langue de l'interface** (`fr-FR`, `en-GB`) de la **devise facturée** (`EUR`, `USD`) et du **fuseau IANA** (DST et nombres négatifs vérifiés) :
 
-#### A. Expansion textuelle & Layouts flexibles [N3]
-
-- DO : Dimensionner les conteneurs (boutons, onglets, en-têtes) en prévoyant une tolérance de +30 % à +40 % d'expansion textuelle (ex. passage de l'anglais au français/allemand).
-
-- DO : Employer le retour à la ligne contrôlé et les propriétés CSS de dimensionnement intrinsèque (min-content, max-content, fit-content).
-
-- DON'T : Fixer des largeurs en pixels (width: 120px) ou couper des libellés avec text-overflow: ellipsis sur des éléments de commande critiques.
-
-#### B. Support bidirectionnel (LTR / RTL) [N3]
-
-- DO : Utiliser exclusivement les propriétés logiques CSS pour la mise en page (margin, padding, border, alignment).
-
-- DON'T : Employer les propriétés physiques directionnelles pour l'agencement structural.
-
-| Propriété Physique (À proscrire) | Propriété Logique CSS (Obligatoire) |
-| --- | --- |
-| margin-left / margin-right | margin-inline-start / margin-inline-end |
-| padding-left / padding-right | padding-inline-start / padding-inline-end |
-| left / right (Positionnement) | inset-inline-start / inset-inline-end |
-| text-align: left / right | text-align: start / end |
-
-#### C. Formatage localisé des données [N3]
-
-- DO : Dériver le formatage des dates, heures, nombres et devises de la locale utilisateur via l'API native Intl.
-
-```
-// Formatting standardisé obligatoire
-const amount = 1250.50;
-const formattedAmount = new Intl.NumberFormat(userLocale, { 
-  style: 'currency', 
-  currency: targetCurrency 
-}).format(amount);
-const date = new Date();
-const formattedDate = new Intl.DateTimeFormat(userLocale, { 
-  dateStyle: 'full' 
-}).format(date);
+```js
+const prix = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR' }).format(-1250.5);
+const heure = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Paris' }).format(new Date());
 ```
 
 #### D. Résilience réseau & Mode dégradé [N4]
@@ -188,17 +171,15 @@ const formattedDate = new Intl.DateTimeFormat(userLocale, {
 
 ## 5. Grille de Validation QA (10 Points de Contrôle)
 
-#
-
 | # | Domaine | Critère d'évaluation | Méthode de vérification | Statut |
 | --- | --- | --- | --- | --- |
-| 01 | COGA | Absence de contrainte temporelle ou présence d'un mécanisme de prolongation d'au moins 10x. | Test manuel de temporisation & inspection WCAG 2.2 (2.2.1) | Person |
-| 02 | COGA | Support complet de la saisie automatique et des gestionnaires de mots de passe sans blocage du coller. | Test de saisie automatique sur formulaire d'authentification (3.3.8) | Person |
-| 03 | Human-AI | Distinction visuelle claire entre les données système et les suggestions d'IA via un composant dédié. | Inspection visuelle et analyse du DOM (présence de tags sémantiques) | Person |
-| 04 | Human-AI | Présence d'une commande permettant de modifier, révoquer ou rejeter une action générée par l'IA. | Test d'usabilité sur le flux d'interaction IA | Person |
-| 05 | Éthique | Parité visuelle et fonctionnelle absolue entre l'option de refus et l'option d'acceptation (Consentement). | Audit UI (mesure des ratios de contraste, dimensions et clics requis) | Person |
-| 06 | Éthique | Absence totale de cases pré-cochées, de frais cachés et de décompte d'urgence artificiel. | Audit du parcours de conversion et d'achat | Person |
-| 07 | i18n | Tolérance des conteneurs UI à une expansion textuelle de +40 % sans chevauchement ni tronquage. | Test de surcharge linguistique (injection de chaînes longues en DE/FR) | Person |
-| 08 | i18n | Utilisation stricte des propriétés logiques CSS (inline/block) pour le support RTL. | Code review CSS / Inversion du paramètre dir="rtl" sur <html> | Person |
-| 09 | i18n | Emploi exclusif de l'API Intl pour les dates, nombres et monnaies selon la locale du navigateur. | Inspection du code source JavaScript / Tests unitaires i18n | Person |
-| 10 | Résilience | Preservation locale des données de saisie et affichage d'un statut clair lors d'une coupure réseau. | Simulation de coupure réseau (Chrome DevTools Offline Mode) | Person |
+| 01 | COGA | Absence de contrainte temporelle ou présence d'un mécanisme de prolongation d'au moins 10x. | Test manuel de temporisation & inspection WCAG 2.2 (2.2.1) | À vérifier |
+| 02 | COGA | Support complet de la saisie automatique et des gestionnaires de mots de passe sans blocage du coller. | Test de saisie automatique sur formulaire d'authentification (3.3.8) | À vérifier |
+| 03 | Human-AI | Distinction visuelle claire entre les données système et les suggestions d'IA via un composant dédié. | Inspection visuelle et analyse du DOM (présence de tags sémantiques) | À vérifier |
+| 04 | Human-AI | Présence d'une commande permettant de modifier, révoquer ou rejeter une action générée par l'IA. | Test d'usabilité sur le flux d'interaction IA | À vérifier |
+| 05 | Éthique | Parité visuelle et fonctionnelle absolue entre l'option de refus et l'option d'acceptation (Consentement). | Audit UI (mesure des ratios de contraste, dimensions et clics requis) | À vérifier |
+| 06 | Éthique | Absence totale de cases pré-cochées, de frais cachés et de décompte d'urgence artificiel. | Audit du parcours de conversion et d'achat | À vérifier |
+| 07 | i18n | Tolérance des conteneurs UI à une expansion textuelle de +40 % sans chevauchement ni tronquage. | Test de surcharge linguistique (injection de chaînes longues en DE/FR) | À vérifier |
+| 08 | i18n | Utilisation stricte des propriétés logiques CSS (inline/block) pour le support RTL. | Code review CSS / Inversion du paramètre dir="rtl" sur <html> | À vérifier |
+| 09 | i18n | Emploi exclusif de l'API Intl (et `Intl.PluralRules`) pour dates, nombres, pluriels et monnaies séparées de la locale. | Inspection du code source JavaScript / Tests unitaires i18n | À vérifier |
+| 10 | Résilience | Préservation locale des données de saisie et affichage d'un statut clair lors d'une coupure réseau. | Simulation de coupure réseau (Chrome DevTools Offline Mode) | À vérifier |

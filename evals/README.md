@@ -48,6 +48,7 @@ cas:
     outils: [Read, Glob, Grep, Skill, Bash]   # facultatif ; Bash seulement si le scénario en a besoin
     max_tours: 12
     attendu:
+      premier_skill: start-here                # premier appel Skill ou lecture SKILL.md, dans l’ordre du flux
       skills_charges: [start-here]
       fichiers_crees: [.agents/profile.md]      # motifs fnmatch ; « * » traverse les dossiers
       fichiers_inchanges: ["*"]                 # « * » = tous les fichiers préparés

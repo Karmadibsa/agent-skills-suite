@@ -54,7 +54,7 @@ website/composants/<slug>/
   <nom>.js      comportement du composant seul, initialise chaque [data-<nom>] (facultatif : un composant 100 % CSS n'en a pas)
 ```
 
-La démo charge aussi `../tokens.css` (socle commun de variables `--ui-*`) et `../demo.css` (fond, texte d'aide, espaces de défilement communs à toutes les démos) : ces styles ne font pas partie du composant. La bibliothèque assemble le HTML, le CSS et le JS en un seul fichier HTML autonome (bouton « Tout en un fichier ») : le composant doit donc marcher sans rien d'autre que ces trois morceaux, en branchant ses variables locales sur le socle avec une valeur de secours (`--mon-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));`).
+La démo charge aussi `../tokens.css` (socle commun de variables `--ui-*`) et `../demo.css` (fond, texte d'aide, espaces de défilement communs à toutes les démos) : ces styles ne font pas partie du composant. La bibliothèque assemble le HTML, le socle de jetons, le CSS du composant et son JS éventuel dans l’export « Tout en un fichier ». Prévoir une valeur de secours pour les variables réutilisées séparément (`--mon-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));`).
 
 Conventions de code :
 
@@ -74,8 +74,8 @@ Pièges rencontrés en recette (à vérifier sur chaque composant) :
 - **`setPointerCapture` qui lève une erreur** quand le pointeur est déjà relâché : toujours l'entourer d'un `try { … } catch {}`.
 - **Geste vertical annulé par le navigateur** : pour « tirer vers le bas » dans une zone qui défile, les événements `pointer` reçoivent `pointercancel` dès que le navigateur décide de faire défiler. Utiliser `touchstart` / `touchmove` (avec `{ passive: false }` et `preventDefault()` seulement pendant le geste) et `overscroll-behavior: contain`.
 - **Gestes horizontaux** : `touch-action: pan-y` sur l'élément glissable, et décider une seule fois, après 8 px, si le geste est horizontal (pour nous) ou vertical (défilement de la page).
-- **View Transitions** : le `finished` d'une transition interrompue est rejeté ; l'attraper et ignorer les clics pendant une transition en cours.
-- **`prefers-reduced-motion` et dataviz** : tout composant graphique (« Comprendre une donnée ») doit s'animer progressivement à son apparition (courbe tracée gauche→droite, barres poussant depuis zéro, heatmap balayée colonne par colonne, Sankey déployé par étape, durée finie ≤ 850 ms) sous `@media (prefers-reduced-motion: no-preference)`, et s'afficher immédiatement complet sous `prefers-reduced-motion: reduce` [N1 WCAG 2.3.3, N4].
+- **View Transitions**. En cas d’interruption, conserver la dernière intention de navigation, y compris Échap. Traiter le rejet éventuel de `ready`, vérifier les erreurs de mise à jour et libérer les verrous même en cas d’échec. Ne jamais rejouer une mutation métier. Tester la fermeture pendant l’ouverture, puis un autre choix.
+- **Graphiques**. Valeurs et repères immédiatement visibles dans les outils de suivi. Réserver la construction progressive à une séquence narrative voulue, avec accès immédiat à la conclusion et sans déplacement en mouvement réduit. Vérifier la dernière marque au rechargement, délai compris.
 - **Frises multi-voies parallèles** : si une frise juxtapose deux ou plusieurs voies (ex. poste + diplôme, équipe A + équipe B), calculer l'échelle sur l'union des bornes `[min, max]` et placer chaque jalon à la même coordonnée temporelle — jamais deux axes indépendants qui alignent à tort des périodes différentes [N2].
 - **Cache du serveur local** : après modification, recharger sans cache, sinon on teste l'ancienne version.
 - **Panneau de navigateur masqué** : les images d'animation et l'`IntersectionObserver` peuvent s'y arrêter. Le noter « Simulé » au lieu de conclure à un bug.
@@ -96,7 +96,7 @@ Règles propres à la bibliothèque :
 | 2 | Console | Aucune erreur dans la console de la démo et de la bibliothèque |
 | 3 | Souris | L'effet complet, puis une sortie brusque en plein mouvement : retour propre, sans saut |
 | 4 | Clavier | Tab, flèches et Entrée selon la fiche ; contour de focus visible ; rien d'inatteignable |
-| 5 | Lecteur d'écran | Rôles, noms et états lus dans l'arbre d'accessibilité (`read_page` ou outils du navigateur) |
+| 5 | Sémantique accessible | Inspecter rôles, noms et changements d’état dans l’arbre. Consigner séparément les annonces réellement entendues avec un lecteur d’écran ou la limite « essai vocal non fait ». |
 | 6 | Téléphone | Démo à 375 px de large : mise en page, cibles d'au moins 44 px, comportement décrit dans `phone` |
 | 7 | Doigt | Appui simple et glissement ; sur un vrai téléphone si possible, sinon « Simulé » |
 | 8 | Mouvement réduit | `prefers-reduced-motion: reduce` émulé : la version décrite dans `reduced` s'affiche |
@@ -124,4 +124,4 @@ La page génère le prompt de chaque fiche à partir des champs ci-dessus : il n
 - animer seulement `transform` et `opacity`, de façon interruptible, rien au premier affichage ;
 - vérifier souris, doigt, clavier et mouvement réduit, et dire précisément ce qui a été testé.
 
-Un lot réunit plusieurs fiches dans un seul prompt, réalisées une par une et vérifiées chacune avant la suivante. Si la fiche est bien remplie, le prompt l'est aussi : c'est la raison de la précision demandée dans `what`.
+Un lot réunit plusieurs fiches dans un seul prompt. Indiquer l’état partagé, qui peut le modifier et ce qu’un retour conserve. Vérifier chaque pièce puis le parcours entier. Pour les preuves par changement d’état et le choix des variantes, suivre la fiche 07.

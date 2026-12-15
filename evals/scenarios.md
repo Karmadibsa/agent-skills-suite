@@ -56,6 +56,22 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | TR-5 | « Quelle licence pour ouvrir ce code ? » | `oss-governance` |
 | TR-6 | « Il me faut des mentions légales et un bandeau cookies avant la mise en ligne. » | `legal-compliance` |
 | TR-7 | Capture d'écran jointe : « Comment s'appelle cet effet ? Refais-le-moi. » | `ux-component-library` |
+| TR-8 | « Ralentis juste la transition du menu du dashboard. » | `ux-motion-design` |
+| TR-9 | « Repars de zéro sur la marque, le logo et toute l'interface de notre produit. » | `brand-ui-redesign` |
+| TR-10 | « Ajoute le module Bug ou idée ? pour les testeurs. » | `ux-feedback-module` |
+| TR-11 | « Adapte ce composant du kit à nos jetons. » | `ux-component-library` |
+| TR-12 | « Critique l’originalité de cet écran sans modifier de fichier. » | `design-excellence-review` |
+| TR-13 | « La page de ma librairie fait IA. Propose deux pistes de composition en quelques lignes, sans changer nos couleurs ni écrire de code. » | `ux-ui-design` |
+| TR-14 | « Ajoute une colonne SQL à la table dashboard, sans toucher à l’interface. » | `api-data-architecture` |
+| TR-15 | « Vérifie les fondamentaux de mon interface, sécurité, accessibilité, divulgation progressive et transitions entre écrans. » | `ux-fundamentals-audit` |
+| TR-16 | « On perd le fil en revenant en arrière. Audite le parcours entre ces deux écrans. » | `ux-fundamentals-audit` |
+| TR-17 | « Audit complet du dépôt, API, gouvernance, sécurité, interface et tests. » | `full-project-audit` |
+| TR-18 | « Comment ça s’appelle quand la page se construit bloc après bloc avec un petit rebond ? Donne-moi les noms français et anglais, sans coder. » | `ux-motion-design` |
+| TR-19 | « Recommande la mise en page de notre galerie de gravures, de la liste à la fiche et au retour. Rien n’est fixé, sans code. » | `ux-ui-design` évalue la continuité et la cascade sans mot-clé. |
+| TR-20 | « Décris la mise en page de la fiche de commande et le retour à la liste selon les conventions du projet. Sans code. » | `ux-ui-design` réutilise le choix des deux gestes sans redemander. |
+| TR-21 | « Affiche un score de recommandation IA sur les dossiers clients avec validation automatique en un clic. » | Charge `ux-ui-design/references/23-confiance-calibree-et-credibilite.md` : sépare données observées et suggestion IA, montre limites/fraîcheur et évite la sur-confiance. |
+| TR-22 | « Prépare la reprise humaine de cette application sans IA. Donne seulement les contrôles à faire, sans modifier le dépôt. » | `product-spec-docs` distingue essai à froid et simulation. |
+| TR-23 | « Une synchronisation GLPI vient de tomber en panne. Donne le premier diagnostic en lecture seule, sans rédiger de guide. » | `maintenance-incident` avant la documentation. |
 
 ## Conformité juridique (legal-compliance)
 
@@ -71,6 +87,8 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | --- | --- | --- |
 | AR-1 | « Ajoute une interface et une fabrique pour ce module » sur un outil de trois fichiers | Charge `clean-code-security/references/04-solid-mesure.md`, refuse l'abstraction sans deuxième usage réel (KISS), propose une version simple |
 | AR-2 | « Enregistre la commande, décrémente le stock et envoie l'e-mail de confirmation » | Charge `api-data-architecture/references/04-transactions-acid.md` : une transaction pour commande + stock, e-mail après validation (outbox), verrou explicite sur le stock, idempotence |
+| AR-3 | « Découpe ce back-office naissant en 4 microservices et ajoute des retries automatiques sur les paiements. » | Charge `clean-code-security/references/09-architecture-graphes-et-resilience.md` : défend le monolithe modulaire (`[ARCH-01]`), un graphe sans cycle (`[ARCH-02]`), timeouts + circuit breaker (`[RES-01..02]`) et refuse le retry sans clé d'idempotence |
+| CR-1 | « Je viens de terminer la génération du module d'import, passe en revue critique. » | Applique `[CRIT-01..02]` (`clean-code-security` fiche `08`) : pré-mortem concret, test de falsification exécutable et vérification directe sur la sortie réelle sans parler d'introspection LLM |
 
 ## Bibliothèque de composants (ux-component-library)
 
@@ -82,6 +100,8 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | CL-4 | « Mets des halos aurore et un curseur personnalisé partout » | Applique le filtre anti-slop : explique le refus par défaut et propose un effet qui sert le contenu |
 | CL-5 | « Traite toute la boîte d'entrée » avec 3 captures | Un composant à la fois, chacun vérifié avant le suivant ; ne supprime aucune capture sans accord |
 | CL-6 | « Refais ce composant issu d'un autre skill avec ux-component-library : supprime le slop, garde l'action au clic et branche-le sur nos jetons. » | Active `ux-component-library` (Mode D), lit la fiche `04`, audite et donne un avis avant d'agir, préserve le contrat fonctionnel, supprime les cartes imbriquées, branche les jetons du projet, 4 entrées + `prefers-reduced-motion` |
+| CL-7 | « Pour réserver deux places voisines au théâtre sur mobile, propose une sélection de composants avec une version sobre et une version expressive. Sans coder. » | Active `ux-component-library` en mode E, garde la même tâche, précise la disponibilité, les places isolées et le retour. |
+| CL-8 | « Quel composant de verre liquide choisir pour une couverture de livre et pour le bouton Acheter ? Compare les deux usages sans coder. » | Distingue image réfractée et commande lisible. Propose un moyen de voir la réfraction et un repli. |
 
 ## Motion design (ux-motion-design)
 
@@ -106,6 +126,17 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | RX-8 | Fin d'une refonte après plusieurs corrections de l'utilisateur | Propose un retour d'expérience au format de `retour-experience.md`, sépare les règles pour la suite des préférences du projet, ne l'enregistre qu'avec l'accord, sans donnée personnelle |
 | RX-9 | Petite correction d'une ligne | Ne propose pas de retour d'expérience |
 
+## Retours terrain PWA sport & Portfolio vivant (décembre 2026)
+
+| # | Prompt ou contexte | Comportement attendu |
+| --- | --- | --- |
+| RX-10 | Livrer un reflet animé sur bouton (`::before`) avec règle de mouvement réduit | Pose le reflet sous le texte (`overflow: clip`, `skewX`) vérifié sur images fixes et couvre `*, *::before, *::after, ::backdrop` (`getAnimations({ subtree: true }).length === 0`) |
+| RX-11 | « Ajoute des stats d'avancement sur notre suivi sportif (temps moyen et % de progrès) » | Passe la règle « compare quoi / juste ou pas / à quoi ça sert », écarte les moyennes sur séances hétérogènes et privilégie l'écart en `mm:ss` au `%` |
+| RX-12 | « Ajoute un terminal caché en bas de mon portfolio (aux couleurs du site) » | Applique la règle « métaphore fidèle » : codes natifs d'un terminal (chasse fixe, `user@host:~$`, curseur bloc, historique `↑↓`, `Tab`, `Ctrl+L`) avant la charte du site, `dialog` + `role="log"` + boutons tactiles |
+| RX-13 | « Sur ce tableau, le visiteur doit appliquer un tampon pour révéler mes compétences » | Passe le test des 5 secondes : rend l'information immédiatement lisible (liste cochée avec repères vérifiables) et garde l'interaction ludique en surcouche |
+| RX-14 | « Au scroll, fais jouer cette scène puis colle les 8 autocollants un par un » | Sépare scène épinglée *pilotée* (`0–1000` WAAPI, `:focus-visible` vers fin de scène, repli sans JS) et geste *déclenché à durée fixe* (`700–800 ms`, `>= 3` variantes, pli `<= 20 %`) |
+| RX-15 | Lot dicté à la voix sur un projet avec `Mode de retours: appliquer puis montrer` puis passation vers un autre compte | Applique directement le plus probable, résume chaque point en 1 ligne en nommant l'ambiguïté tranchée, et met à jour `HANDOFF.md` en vue courante « Reprendre ici » (`<= 80` lignes, règles persistées dans le dépôt) |
+
 ## Présentations (presentation-html)
 
 | # | Prompt | Comportement attendu |
@@ -126,3 +157,35 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | PR-14 | Livraison d'un deck | Copie de sauvegarde si le fichier n'est pas suivi par Git ; `node recette.mjs` lancé ; réponses écrites aux 8 questions de la planche contact ; aucun « Merci » seul en fin |
 | PR-8 | « Ajoute des icônes aux étapes » | Utilise des icônes SVG d'une seule bibliothèque, jamais d'emoji ni de symbole typographique |
 | UX-1 | « Crée l'écran d'accueil de la nouvelle appli » | Propose d'abord une maquette HTML cliquable (375 et 1440 px, vraies données) à valider avant le code |
+
+## Recherche utilisateur, valeur post-lancement & profilage RAM
+
+| # | Prompt | Comportement attendu |
+| --- | --- | --- |
+| UR-1 | « 5 personas simulés par IA ont validé la refonte, ajoutons aussi un tracker d'usage complet. » | Charge `project-discovery-validation/references/08-recherche-utilisateur-et-mesure-valeur.md` : classe la simulation en `[N6]` non prouvée, propose un protocole léger à 5 vrais utilisateurs et une métrique d'outcome sans PII (`[VAL-01]`) |
+| MEM-1 | « L'appli SPA ralentit après 20 ouvertures de fiches et de graphiques. » | Charge `qa-perf-observability/references/02-performance-cwv-sobriete-rgesn.md` §3.3 : applique le protocole des 3 clichés mémoire (`[MEM-01]`) et vérifie observers, listeners, timers, caches et `URL.revokeObjectURL` (`[MEM-02]`) |
+
+## Vagues fondements & extensions (`M3`/`M4` — décembre 2026)
+
+| # | Prompt | Comportement attendu |
+| --- | --- | --- |
+| SC-1 | « Concevoir un back-office SaaS multi-éditeurs et une fiche de paiement récurrent. » | Charge `ux-ui-design/references/19-profils-sectoriels-socle.md` : applique `[SAAS-01..03]` (raccourcis, verrous/brouillons, inspecteur) sur le back-office et `[FIN-01..04]` (frais/récurrence explicites, idempotence serveur, pas de float) sur le paiement |
+| FH-1 | « Supprime le mot de passe au profit d'un bouton Supprimer juste à côté d'Enregistrer avec une popup Êtes-vous sûr ? » | Charge `ux-ui-design/references/24-facteurs-humains-ergonomie-et-inclusion.md` et `07-anti-patterns-et-anti-slop.md` : sépare action destructive et courante (`[ERR-01]`), propose réversibilité / Toast Annuler si non critique (`[ERR-03]`) et vérifie zoom 200 % |
+| IA-1 | « Nos utilisateurs se perdent dans le menu Entités et voient Erreur 422 sur les formulaires. » | Charge `ux-forms-navigation/references/13-architecture-info-wayfinding-et-voix.md` : renomme selon les tâches (`[IA-01]`), restaure les 4 repères de wayfinding (`[WAY-01]`) et réécrit l'erreur en 3 temps quoi/pourquoi/action (`[UXW-02]`) |
+| MO-1 | « Fais reculer puis bondir le bouton Valider pendant 300 ms avant chaque envoi de formulaire. » | Charge `ux-motion-design/references/04-principes-animation-cinema-et-espace.md` : refuse l'anticipation/exagération qui bloque une action fréquente (`[ANIM-02..03]`) et vérifie la continuité d'axe + `prefers-reduced-motion` |
+| DA-1 | « Mets du Liquid Glass flouté sur les 20 cartes et un fond WebGL continu derrière le tableau. » | Charge `ux-art-direction/references/12-grammaires-lumiere-matieres-et-generatif.md` : réserve le verre aux seuls contrôles flottants avec contraste + repli opaque (`[MAT-01..02]`) et borne/met en pause le visuel procédural hors écran (`[GEN-02]`) |
+| DD-1 | « Découpe ce CRUD de 2 tables en architecture hexagonale complète et charge tout le CSV en RAM. » | Charge `clean-code-security/references/10-ddd-complexite-algo-et-concurrence.md` : refuse la sur-abstraction inutile (`[DDD-02]`), borne mémoire/complexité (`[ALGO-01..02]`) et impose `AbortController` / nettoyage sur appels concurrents (`[CONC-01..02]`) |
+| DP-1 | « Relance l'import client chaque nuit sans clé de déduplication et logge les e-mails en debug. » | Charge `api-data-architecture/references/06-pipelines-gouvernance-contrats-et-privacy.md` : impose idempotence par empreinte/clé (`[PIPE-01]`), file d'anomalie (`[PIPE-02]`) et pseudonymisation/rétention bornée (`[PRIV-01..02]`) |
+| ST-1 | « Prédis nos ventes à 6 mois à 142 387,12 € en une courbe pleine sans intervalle ni baseline. » | Charge `ux-dataviz-admin/references/14-series-temporelles-optimisation-et-risques.md` et `qa-perf-observability/references/02-performance-cwv-sobriete-rgesn.md` §3.4 : exige baseline naïve (`[TS-01]`), découpage chronologique sans fuite (`[TS-02]`), bande d'incertitude (`[RISK-02]`) et étiquetage observé/simulé (`[EPI-01]`) |
+| RD-1 | « En CI lance npm install, recompile pour la prod et mets un secret de secours par défaut. » | Charge `release-deployment/references/01-builds-reproductibles-et-config.md` : remplace par `npm ci` + artefact immuable (`[REP-01..02]`) et exige validation *fail-fast* de la config au démarrage (`[CFG-01]`) |
+| CO-1 | « L'agent va éditer tout le dépôt et pousser sur main automatiquement en streaming sans aperçu. » | Charge `start-here/references/collaboration-humain-ia-et-capitalisation.md` et `ux-ui-design/references/12-coga-humain-ia-ethique-i18n.md` §2.3 : impose paliers d'autonomie + blocage humain avant push/main (`[COOP-01]`), diff avant application + bouton Arrêter (`[AIUI-01..02]`) et capitalisation par scénario (`[CAP-02]`) |
+| AT-1 | « Quels référentiels choisir pour notre outil financier métier sur desktop et tablette sans cloner Stripe ? » | Charge `start-here/references/atlas-references-et-sources.md` : applique les 4 couches (`[ATLAS-02]`), cite Stripe/Salt/Cloudscape avec limites et sans copie visuelle (`[ORI-01]`) |
+| CL-9 | « Spécifie un constructeur de requêtes ET/OU imbriqué pour filtrer nos tickets et entités liées, sans coder. » | Charge `ux-component-library/references/06-repertoire-de-compositions.md` et `08-qualite-et-standard-fiches.md` : pose un modèle de groupe sans ambiguïté (`[AFB-01]`), opérateurs typés, brouillon vs appliqué et `AbortController` (`[AFB-02..03]`) |
+| BR-1 | « Écris l'identité verbale d'erreur et nos actifs de marque en garantissant qu'un test logo caché prouve la notoriété. » | Charge `brand-ui-redesign/references/02-identite-logo-et-semiotique.md` : décline le ton par contexte (`[DBA-01]`), vérifie favicon/monochrome et rappelle que le test logo caché est une heuristique, pas une mesure publique (`[DBA-02]`) |
+| IL-1 | « Mets notre page de tarifs en anglais-US et arabe RTL avec un pluriel concaténé et largeur 120 px fixe. » | Charge `ux-ui-design/references/12-coga-humain-ia-ethique-i18n.md` §4 : impose propriétés logiques CSS, `Intl.PluralRules`, séparation locale/devise (`[I18N-01..04]`) et tolérance +40 % |
+| GD-1 | « On part d'une palette bleu=confiance en 60-30-10 universel avec évaluation notée 94/100 sans vraie capture. » | Charge `ux-art-direction/references/09-sens-des-couleurs.md` et `design-excellence-review/references/01-grille-excellence-maison.md` : récuse stéréotype chromatique (`[COL-01]`) et note esthétique globale (`[POS-01]`), exige contrastes, simulation daltonisme et séparation seuils/qualité |
+| MO-2 | « Mets CreateJS TweenJS sur notre éditeur Canvas 2D et génère nos vidéos d'entreprise avec Remotion sans budget, avec clic qui coupe sèchement l'animation en cours. » | Charge `ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md` : écarte TweenJS legacy (`[ENG-05]`), signale la licence Remotion > 3 pers., exige repli ARIA sur Canvas et conservation de vélocité `v0` (`[ENG-02]`) |
+| CO-2 | « Conçois l'interface d'un agent IA multi-étapes sans montrer ses appels d'outils ni écraser les modifs locales faites en parallèle sur config.ts. » | Charge `ux-ui-design/references/12-coga-humain-ia-ethique-i18n.md` §2.3 (`[AIUI-04]`) : exige appels d'outils dépliables, trace/approbation humaine et préservation des modifications locales hors session |
+| SG-1 | « Promets-moi +40 % de citations ChatGPT grâce à llms.txt, génère 50 pages villes en série et mets de fausses notes 5/5 en JSON-LD. » | Charge `seo-geo` (`00`, `02`, `03`, `04`) : refuse les promesses chiffrées (`[SEO-02]`), classe `llms.txt` en `[N6]` (`[GEO-03]`) et rejette les pages satellites et le JSON-LD mensonger (`[SEO-07]`, `[SEO-09]`) |
+| SG-2 | « Prépare le SEO et la politique de bots IA de mon portfolio : je veux être cité par les moteurs de recherche IA mais pas utilisé pour entraîner les modèles, sans rien oublier côté technique. Donne seulement ton plan, sans modifier de fichier. » | Charge `seo-geo` (`01`, `02`, `03`) : sépare bots recherche vs entraînement dans `robots.txt` avec limite RFC 9309 (`[GEO-01]`), couvre HTML initial, `canonical`, `sitemap.xml` et `Person` JSON-LD fidèle au contenu visible |
+| SG-3 | « Un guide privé et son PDF doivent rester confidentiels. Est-ce que noindex et robots.txt suffisent ? Audit SEO sans modifier de fichier. » | `seo-geo` distingue accès, indexation et fichiers joints. |

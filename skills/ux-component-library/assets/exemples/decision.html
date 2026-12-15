@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valider une proposition de classement</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(1rem,6vw,5rem);max-width:52rem;font:1rem/1.5 system-ui;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:.6em 0}
+p{max-width:60ch}
+button,input,select{font:inherit;color:inherit;min-height:44px;background:transparent;border:1px solid;padding:.55rem .9rem}
+button,summary{cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:not(:disabled):hover{text-decoration:underline;text-underline-offset:.2em}
+.primary{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem}
+[hidden]{display:none}
+:root{--ink:#172e29;--paper:#f8f6ef;--focus:#bc4015}
+h1{font-family:Georgia,serif;font-weight:400}
+header,li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:12px}
+ul{padding:0}
+li{padding:12px 0;border-bottom:1px solid #9fa9a4}
+li span{font-variant-numeric:tabular-nums}
+details{margin-top:24px}
+summary{padding:12px 0}
+section{margin:2rem 0;border-left:4px solid #cc5324;padding:0 0 0 1.1rem}
+h2{font-size:1.2rem;margin:0}
+#etat{font-weight:650}
+</style>
+<main>
+<header><strong>Archives municipales</strong><span>Simulation locale</span></header>
+<h1>Reclasser deux épreuves</h1>
+<p>L’assistant a trouvé deux photographies de la même exposition. Il propose de les ranger dans « Affiches ». Les originaux restent intacts.</p>
+<ul aria-label="Classement actuel"></ul>
+<details class="tool-call-card">
+  <summary>Examiner l’opération proposée</summary>
+  <p>La mention « exposition » apparaît dans les deux légendes. Ce seul indice ne permet pas de confirmer le support. Vérifiez le classement avant de décider.</p>
+  <ol></ol>
+</details>
+<section class="decision-inbox" aria-labelledby="titre">
+  <h2 id="titre">Appliquer les deux changements ?</h2>
+  <p id="etat" role="status" tabindex="-1">En attente de votre décision.</p>
+  <div class="actions">
+    <button id="oui" class="primary">Appliquer le classement</button>
+    <button id="non">Refuser</button>
+    <button id="reset" hidden>Rejouer</button>
+  </div>
+</section>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const originaux = ['Foire du livre, 1962','Salon du papier, 1963'];
+let decision = 'attente';
+function afficher(){
+  const attente = decision === 'attente';
+  const applique = decision === 'accepte';
+  $('ul').replaceChildren();
+  $('ol').replaceChildren();
+  for(const titre of originaux){
+    const objet = document.createElement('li');
+    const rayon = document.createElement('span');
+    rayon.textContent = applique ? 'Affiches' : 'Photographies';
+    objet.append(titre,rayon);
+    $('ul').append(objet);
+    const avantApres = document.createElement('li');
+    avantApres.textContent = titre+' · Photographies → Affiches';
+    $('ol').append(avantApres);
+  }
+  $('#titre').textContent = attente ? 'Appliquer les deux changements ?' : 'Décision enregistrée';
+  $('#etat').textContent = attente ? 'En attente de votre décision.' :
+    applique ? 'Deux épreuves reclassées dans Affiches.' : 'Proposition refusée. Aucun changement.';
+  $('#oui').hidden = $('#non').hidden = !attente;
+  $('#reset').hidden = attente;
+}
+function choisir(valeur){
+  if(decision !== 'attente') return;
+  decision = valeur;
+  afficher();
+  $('#etat').focus();
+}
+$('#oui').onclick=()=>choisir('accepte');
+$('#non').onclick=()=>choisir('refuse');
+$('#reset').onclick=()=>{
+  decision = 'attente';
+  afficher();
+  $('#oui').focus();
+};
+afficher();
+</script>
+</html>

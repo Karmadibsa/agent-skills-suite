@@ -287,33 +287,20 @@ Le tableau suivant regroupe l'ensemble des points de contrôle obligatoires à v
 | 09 | Performance | Largest Contentful Paint (LCP) | Chargement du composant visuel principal effectué en moins de 2,5 secondes. | Audit Google Lighthouse |
 | 10 | Performance | Interaction to Next Paint (INP) | Latence à l'interaction (clic, recherche, filtre) inférieure à 100 ms. | Chrome Performance Profiler |
 | 11 | Performance | Cumulative Layout Shift (CLS) | Score de saut d'interface égal à 0.0 lors du chargement ou du switch de filtres. | Audit Web Vitals |
-| 12 | Performance | Propriétés animées GPU uniquement | Transitions CSS exécutées exclusivement via transform et opacity (60 fps sans reflow). | Inspection règles CSS<br>3.4 Animation de Chargement « Effet Scan / Shimmer » & Transitions d'Apparition<br>Règle opérationnelle (DO)<br>Skeleton Screen avec animation Shimmer : Utiliser un balayage lumineux horizontal en dégradé CSS sur les squelettes de chargement, une technique validée par Luke Wroblewski et Google Material Design pour réduire la perception du temps d'attente et l'anxiété de l'utilisateur.<br>Implémenter le Shimmer via un dégradé linéaire (linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)) animé exclusivement via transform: translateX(-100%) à translateX(100%) sur 1.4s ease-in-out infinite (accélération GPU pure sans reflow/layout).<br>Transitions d'apparition échelonnées (Staggered Entrance) : Animer l'apparition du contenu après chargement avec une transition douce (opacity: 0 → 1 et translateY(6px → 0)) sur une durée de 180 à 220 ms en ease-out. Appliquer un décalage (stagger) de 25 à 40 ms entre les éléments d'une liste.<br>Interdit (DON'T)<br>Ne jamais faire dépasser la durée totale du stagger au-delà de 250 ms au total pour ne pas retarder l'accès aux données.<br>Ne jamais exécuter d'animations de transition ou de Shimmer lorsque la media query prefers-reduced-motion: reduce est activée par l'utilisateur.<br>Critères de Validation QA<br>L'animation Shimmer ne provoque aucun saut d'image (60 fps constants) et n'affecte pas les propriétés de layout/reflow.<br>En activant la réduction de mouvement dans le système d'exploitation, toutes les apparitions échelonnées et le Shimmer sont désactivés instantanément. |
+| 12 | Performance | Mesurer le rendu et les déplacements pendant l’attente | Une seule animation de balayage par groupe, sans décalage entre les lignes | Inspecter les animations actives et les variations de géométrie |
 
-### 3.4 Animation de Chargement « Effet Scan / Shimmer » & Transitions d'Apparition
+### 3.4 Chargement avec reflet commun (skeleton shimmer)
 
-#### Règle opérationnelle (DO)
+- Réserver la place des résultats. Utiliser un squelette si leur structure est connue. Garder les anciennes données lisibles lors d’un rafraîchissement si elles restent utiles, en indiquant l’actualisation.
+- Un seul reflet traverse toutes les formes d’un même bloc. Poser un masque sur le groupe et déplacer un unique pseudo-élément avec transform. Deux barres alignées doivent recevoir la lumière au même instant, quelle que soit leur longueur. Exemple local dans le dépôt, `website/composants/skeleton-empty-states/states.css`.
+- Une alternative pour des barres séparées utilise un repère de la largeur de la fenêtre et un fond fixe. Vérifier les conteneurs transformés et le défilement mobile. Le masque local facilite les aperçus embarqués.
+- Garder le texte d’état hors du masque, les formes décoratives masquées aux technologies d’assistance et la région occupée pendant la requête. À la fin, retirer le squelette même en cas d’erreur. Ne pas allonger l’attente pour terminer le reflet.
+- Désactiver le mouvement en mode réduit. Limiter les passages si l’attente se prolonge. Tester succès, absence de résultat, erreur, nouvelle tentative et réponse obsolète. Vérifier la stabilité du rendu sur l’appareil cible.
 
-- Skeleton Screen avec animation Shimmer : Utiliser un balayage lumineux horizontal en dégradé CSS sur les squelettes de chargement, une technique validée par Luke Wroblewski et Google Material Design pour réduire la perception du temps d'attente et l'anxiété de l'utilisateur.
 
-- Implémenter le Shimmer via un dégradé linéaire (linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)) animé exclusivement via transform: translateX(-100%) à translateX(100%) sur 1.4s ease-in-out infinite (accélération GPU pure sans reflow/layout).
+### 3.5 Animation d’entrée des graphiques narratifs
 
-- Transitions d'apparition échelonnées (Staggered Entrance) : Animer l'apparition du contenu après chargement avec une transition douce (opacity: 0 → 1 et translateY(6px → 0)) sur une durée de 180 à 220 ms en ease-out. Appliquer un décalage (stagger) de 25 à 40 ms entre les éléments d'une liste.
-
-#### Interdit (DON'T)
-
-- Ne jamais faire dépasser la durée totale du stagger au-delà de 250 ms au total pour ne pas retarder l'accès aux données.
-
-- Ne jamais exécuter d'animations de transition ou de Shimmer lorsque la media query prefers-reduced-motion: reduce est activée par l'utilisateur.
-
-#### Critères de Validation QA
-
-- L'animation Shimmer ne provoque aucun saut d'image (60 fps constants) et n'affecte pas les propriétés de layout/reflow.
-
-- En activant la réduction de mouvement dans le système d'exploitation, toutes les apparitions échelonnées et le Shimmer sont désactivés instantanément.
-
-### 3.5 Animation d'entrée progressive obligatoire des graphiques
-
-Chaque graphique doit se construire progressivement à son apparition (450–850 ms, `ease-out`, sans boucle) pour guider la lecture sans retarder les données :
+Pour illustrer une évolution, le graphique peut se construire une fois à son apparition (450–850 ms, `ease-out`, sans boucle) pour guider la lecture sans retarder les données :
 
 | Famille de graphique | Geste de construction | Technique recommandée (GPU / SVG) |
 | --- | --- | --- |

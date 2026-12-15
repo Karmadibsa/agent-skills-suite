@@ -59,17 +59,29 @@
 
     // Historique
     const isOpen = () => (MOBILE.matches ? chat.classList.contains('is-side-open') : !chat.classList.contains('is-side-hidden'));
-    const setSide = (open) => {
+    const side = chat.querySelector('.chat-side');
+    const main = chat.querySelector('.chat-main');
+    const opener = main.querySelector('[data-chat-toggle-side]');
+    const setSide = (open, moveFocus = true) => {
+      const hadFocus = side.contains(document.activeElement);
       if (MOBILE.matches) chat.classList.toggle('is-side-open', open);
       else chat.classList.toggle('is-side-hidden', !open);
+      side.inert = !open;
+      main.inert = MOBILE.matches && open;
       toggles.forEach((b) => b.setAttribute('aria-expanded', String(open)));
-      if (MOBILE.matches && open) chat.querySelector('.chat-history a[aria-current], .chat-new').focus();
+      opener.setAttribute('aria-label', open ? "Masquer l'historique" : "Afficher l'historique");
+      if (MOBILE.matches && open && moveFocus) side.querySelector('.chat-history a[aria-current]').focus();
+      if (!open && hadFocus) opener.focus({preventScroll:true});
     };
     toggles.forEach((b) => b.addEventListener('click', () => setSide(!isOpen())));
     chat.addEventListener('keydown', (e) => { if (e.key === 'Escape' && MOBILE.matches && isOpen()) { setSide(false); const t = chat.querySelector('.chat-top [data-chat-toggle-side]'); t && t.focus(); } });
     document.addEventListener('pointerdown', (e) => { if (MOBILE.matches && isOpen() && !chat.querySelector('.chat-side').contains(e.target) && !e.target.closest('[data-chat-toggle-side]')) setSide(false); });
     chat.querySelectorAll('.chat-history a').forEach((a) => a.addEventListener('click', () => { if (MOBILE.matches) setSide(false); }));
-    toggles.forEach((b) => b.setAttribute('aria-expanded', String(isOpen())));
+    MOBILE.addEventListener('change', () => {
+      chat.classList.remove('is-side-open');
+      setSide(isOpen(), false);
+    });
+    setSide(isOpen(), false);
 
     grow();
     toBottom();

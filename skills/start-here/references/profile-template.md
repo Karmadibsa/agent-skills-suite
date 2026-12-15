@@ -37,12 +37,16 @@ Règles :
 - Module « Bug ou idée ? » : prototypes | toujours | jamais
 - Cible d'affichage : mobile d'abord | desktop d'abord | les deux
 - Niveau d'accessibilité visé : WCAG 2.2 AA | AAA sur les parcours critiques | à confirmer
+- Mode de retours : avis d'abord | appliquer puis montrer
 
 ## Conventions d'interface (préférences du propriétaire, facultatif)
 - Actions en icône seule : convention de la suite | étendue à <liste>
 - Composants : natifs | maison aux couleurs de la marque
 - Accent réservé à : <ex. une seule action principale par écran>
-- Thème sombre : prévu après la refonte | non
+- Thème sombre : non | prévu dès le départ | prévu après la refonte
+- Transition de vue : automatique | à valider | immédiat
+- Entrée en cascade : automatique | à valider | immédiat
+- Portée validée : <vues concernées, repère à conserver, exceptions>
 
 ## Conventions du projet
 - Emplacements des livrables : défauts de la suite | <écarts éventuels>
@@ -92,3 +96,4 @@ Quand une valeur n'est pas connue et que l'utilisateur ne répond pas :
 | Données `santé` ou `finance` | Captures d'écran interdites dans le module de retours, chiffrement et journalisation renforcés |
 | Budget non contraint | Les skills peuvent proposer des services payants, en indiquant le coût |
 | Stade `reprise` | Les skills reconstituent les règles depuis le code au lieu d'exiger une spécification |
+| Mode de retours `appliquer puis montrer` | Sur lots dictés à la voix, appliquer directement, résumer chaque point en 1 ligne et nommer l'ambiguïté tranchée (ne bloquer que sur lectures opposées, identité, suppression ou données) |

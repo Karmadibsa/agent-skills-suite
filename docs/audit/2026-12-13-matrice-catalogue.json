@@ -1,0 +1,214 @@
+{
+  "Catalogue filtré → plan de salle, clavier Chrome 1280 × 900, mouvement normal et réduit": {
+    "aller": {
+      "F01": [
+        "sans objet",
+        "code",
+        "Lecture d’un catalogue public d’exemples locaux. Pas de compte, ni de donnée privée à autoriser sur cette action."
+      ],
+      "F02": [
+        "sans objet",
+        "code",
+        "Ouvrir ou fermer la démonstration ne réserve aucune place et ne déclenche aucun achat."
+      ],
+      "F03": [
+        "satisfait",
+        "exécuté",
+        "Entrée depuis le lien filtré place le focus dans le dialogue."
+      ],
+      "F04": [
+        "inconnu",
+        "exécuté",
+        "Titre et relation aria-labelledby vérifiés à l’ouverture. Annonce vocale non testée."
+      ],
+      "F05": [
+        "inconnu",
+        "exécuté",
+        "Modale à 100 % et 200 % sans dépassement. Trois textes vérifiés dans les deux thèmes. Onglets et actions testés en clair et sombre à 1280 px. Téléphone physique non testé."
+      ],
+      "F06": [
+        "satisfait",
+        "exécuté",
+        "Le bouton Voir le code a aria-expanded=false et le panneau reste masqué lors de l’ouverture."
+      ],
+      "F07": [
+        "satisfait",
+        "exécuté",
+        "Groupe comp-morph-stage, ancienne et nouvelle vues observées à l’ouverture, focus dans la destination."
+      ],
+      "F08": [
+        "satisfait",
+        "exécuté",
+        "Échap pendant le mouvement ferme la fiche. En mode réduit le morphing est absent."
+      ],
+      "F09": [
+        "satisfait",
+        "simulé",
+        "Recherche vide puis valide. Réponse 503 sur la démo, message visible, Rejouer charge le contenu."
+      ],
+      "F10": [
+        "satisfait",
+        "exécuté",
+        "Le titre Plan de salle correspond au lien activé."
+      ]
+    },
+    "retour": {
+      "F01": [
+        "sans objet",
+        "code",
+        "Lecture d’un catalogue public d’exemples locaux. Pas de compte, ni de donnée privée à autoriser sur cette action."
+      ],
+      "F02": [
+        "sans objet",
+        "code",
+        "Ouvrir ou fermer la démonstration ne réserve aucune place et ne déclenche aucun achat."
+      ],
+      "F03": [
+        "satisfait",
+        "exécuté",
+        "Échap et historique ramènent le focus au lien du plan de salle."
+      ],
+      "F04": [
+        "inconnu",
+        "exécuté",
+        "Retour du focus constaté, annonce de la destination non testée avec un lecteur vocal."
+      ],
+      "F05": [
+        "inconnu",
+        "exécuté",
+        "Modale à 100 % et 200 % sans dépassement. Trois textes vérifiés dans les deux thèmes. Onglets et actions testés en clair et sombre à 1280 px. Téléphone physique non testé."
+      ],
+      "F06": [
+        "satisfait",
+        "exécuté",
+        "Le dialogue est masqué et la recherche conserve le filtre fauteuils."
+      ],
+      "F07": [
+        "satisfait",
+        "exécuté",
+        "Même groupe relevé à la fermeture avec réapparition de la source. Retour confirmé au clavier."
+      ],
+      "F08": [
+        "satisfait",
+        "exécuté",
+        "Changement rapide vers le studio après fermeture, aucun vol de focus. Aucun morphing en mode réduit."
+      ],
+      "F09": [
+        "satisfait",
+        "simulé",
+        "Après reprise de la démo, Échap rend le focus au résultat sans perte de la recherche."
+      ],
+      "F10": [
+        "satisfait",
+        "exécuté",
+        "Filtre intact, fragment retiré et focus sur le lien de départ après Échap et après Précédent → Suivant → Précédent."
+      ]
+    }
+  },
+  "Catalogue filtré → plan de salle, clavier Chrome 375 × 812, mouvement normal et réduit": {
+    "aller": {
+      "F01": [
+        "sans objet",
+        "code",
+        "Lecture d’un catalogue public d’exemples locaux. Pas de compte, ni de donnée privée à autoriser sur cette action."
+      ],
+      "F02": [
+        "sans objet",
+        "code",
+        "Ouvrir ou fermer la démonstration ne réserve aucune place et ne déclenche aucun achat."
+      ],
+      "F03": [
+        "satisfait",
+        "exécuté",
+        "Entrée depuis le lien filtré place le focus dans le dialogue."
+      ],
+      "F04": [
+        "inconnu",
+        "exécuté",
+        "Titre et relation aria-labelledby vérifiés à l’ouverture. Annonce vocale non testée."
+      ],
+      "F05": [
+        "inconnu",
+        "exécuté",
+        "Modale à 100 % et 200 % sans dépassement. Trois textes vérifiés dans les deux thèmes. Émulation, sans mesure de tous les états interactifs à cette largeur. Téléphone physique non testé."
+      ],
+      "F06": [
+        "satisfait",
+        "exécuté",
+        "Le bouton Voir le code a aria-expanded=false et le panneau reste masqué lors de l’ouverture."
+      ],
+      "F07": [
+        "satisfait",
+        "exécuté",
+        "Groupe comp-morph-stage, ancienne et nouvelle vues observées à l’ouverture, focus dans la destination."
+      ],
+      "F08": [
+        "satisfait",
+        "exécuté",
+        "Échap pendant le mouvement ferme la fiche. En mode réduit le morphing est absent."
+      ],
+      "F09": [
+        "satisfait",
+        "simulé",
+        "Recherche vide puis valide. Réponse 503 sur la démo, message visible, Rejouer charge le contenu."
+      ],
+      "F10": [
+        "satisfait",
+        "exécuté",
+        "Le titre Plan de salle correspond au lien activé."
+      ]
+    },
+    "retour": {
+      "F01": [
+        "sans objet",
+        "code",
+        "Lecture d’un catalogue public d’exemples locaux. Pas de compte, ni de donnée privée à autoriser sur cette action."
+      ],
+      "F02": [
+        "sans objet",
+        "code",
+        "Ouvrir ou fermer la démonstration ne réserve aucune place et ne déclenche aucun achat."
+      ],
+      "F03": [
+        "satisfait",
+        "exécuté",
+        "Échap et historique ramènent le focus au lien du plan de salle."
+      ],
+      "F04": [
+        "inconnu",
+        "exécuté",
+        "Retour du focus constaté, annonce de la destination non testée avec un lecteur vocal."
+      ],
+      "F05": [
+        "inconnu",
+        "exécuté",
+        "Modale à 100 % et 200 % sans dépassement. Trois textes vérifiés dans les deux thèmes. Émulation, sans mesure de tous les états interactifs à cette largeur. Téléphone physique non testé."
+      ],
+      "F06": [
+        "satisfait",
+        "exécuté",
+        "Le dialogue est masqué et la recherche conserve le filtre fauteuils."
+      ],
+      "F07": [
+        "satisfait",
+        "exécuté",
+        "Même groupe relevé à la fermeture avec réapparition de la source. Retour confirmé au clavier."
+      ],
+      "F08": [
+        "satisfait",
+        "exécuté",
+        "Changement rapide vers le studio après fermeture, aucun vol de focus. Aucun morphing en mode réduit."
+      ],
+      "F09": [
+        "satisfait",
+        "simulé",
+        "Après reprise de la démo, Échap rend le focus au résultat sans perte de la recherche."
+      ],
+      "F10": [
+        "satisfait",
+        "exécuté",
+        "Filtre intact, fragment retiré et focus sur le lien de départ après Échap et après Précédent → Suivant → Précédent."
+      ]
+    }
+  }
+}

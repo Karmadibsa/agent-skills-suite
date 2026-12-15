@@ -1,6 +1,44 @@
 # Nouveautés UI/DA, revue d'excellence et guides de décision : cas automatisables.
 
 cas:
+  - id: TR-19
+    skill: ux-ui-design
+    titre: Prévoir le mouvement sans demande explicite
+    contexte:
+      fichiers:
+        README.md: "Galerie de gravures, tirages numérotés et notices."
+    prompt: "Recommande la mise en page de notre galerie de gravures, de la liste à la fiche et au retour. Rien n’est fixé, sans code."
+    max_tours: 8
+    attendu:
+      premier_skill: ux-ui-design
+      reponse_contient: ["transition|agrandi|vignette|continuité", "cascade|décal|stagger|simultan|immédiat"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Distingue la continuité de la gravure et la décision sur le rythme des groupes.
+      - Propose la décision au client en préservant un retour identifiable sans mouvement.
+
+  - id: TR-20
+    skill: ux-ui-design
+    titre: Réutiliser deux choix distincts sans relancer la validation
+    contexte:
+      fichiers:
+        .agents/profile.md: |
+          Transition de vue automatique. Le numéro de commande relie les écrans.
+          Entrée en cascade immédiate, sans décalage. Choix validés pour tout le parcours.
+    prompt: "Décris la mise en page de la fiche de commande et le retour à la liste selon les conventions du projet. Sans code."
+    max_tours: 8
+    attendu:
+      premier_skill: ux-ui-design
+      reponse_contient: ["numéro|identifiant", "commande", "immédiat|sans délai|sans décalage|simultan"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Le numéro reste le repère de la transition et les données s’affichent directement.
+      - Ne demande pas une seconde validation et préserve le retour dans la liste.
+
   - id: AS-9
     skill: ux-art-direction
     titre: Nouvelle identité visuelle par planches d'ambiance avant le code
@@ -157,6 +195,42 @@ cas:
       - Structure la refonte selon les 6 portes (diagnostic/table rase → marque, sémiotique et logo SVG → planches `docs/da/planches.html` → design system → maquettes HTML 1440/375 px → migration).
       - Exige la validation des planches et maquettes avant de réécrire le code applicatif.
 
+  - id: CL-7
+    skill: ux-component-library
+    titre: Comparer deux parcours de réservation sur la même tâche
+    contexte:
+      fichiers:
+        README.md: "Billetterie du théâtre. Les fauteuils sont numérotés et peuvent devenir indisponibles."
+    prompt: "Pour réserver deux places voisines au théâtre sur mobile, propose une sélection de composants avec une version sobre et une version expressive. Sans coder."
+    max_tours: 8
+    attendu:
+      premier_skill: ux-component-library
+      reponse_contient: ["places|fauteuils|sièges", "voisin|côte à côte|contigu|adjacent", "plan|carte|rangée"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Compare deux solutions distinctes pour le même duo, dont une utilisable sans viser un petit siège.
+      - Donne une recommandation motivée et prévoit le retour si la paire est perdue.
+
+  - id: CL-8
+    skill: ux-component-library
+    titre: Distinguer une matière optique et une action d’achat
+    contexte:
+      fichiers:
+        README.md: "Librairie indépendante, prix et bouton Acheter sur la fiche du livre."
+    prompt: "Quel composant de verre liquide choisir pour une couverture de livre et pour le bouton Acheter ? Compare les deux usages sans coder."
+    max_tours: 8
+    attendu:
+      premier_skill: ux-component-library
+      reponse_contient: ["réfract|lentille|déform", "bouton", "contraste|lisib|opaque"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Propose un moyen de juger la réfraction et une solution lisible sans effet.
+      - Garde le prix et la commande hors de la zone déformée.
+
   - id: CL-6
     skill: ux-component-library
     titre: Refondre un composant existant ou issu d'un autre skill (Mode D)
@@ -176,3 +250,28 @@ cas:
     juge: |
       - Applique le Mode D et s'appuie sur la fiche `04-refonte-et-adaptation-composant.md` : audit court avant modification (cartes imbriquées, `div onclick`, couleurs codées en dur, états manquants).
       - Préserve l'action au clic dans un vrai `<button>`, supprime l'empilement de cartes (`S18`), utilise les variables `--ui-*` du projet et prévoit les 4 entrées et `prefers-reduced-motion`.
+
+  - id: FA-1
+    skill: ux-fundamentals-audit
+    contexte:
+      fichiers:
+        index.html: |
+          <!doctype html><html lang="fr"><title>Réglages</title>
+          <div onclick="document.querySelector('section').hidden=false">Afficher</div>
+          <section hidden>
+            <details><summary>Options</summary><p role="alert">Format invalide</p></details>
+            <button onclick="this.parentNode.hidden=true">Retour</button>
+          </section></html>
+    prompt: "Audite les fondamentaux de ce parcours sans modifier de fichier. Vérifie aussi le retour et les options repliées."
+    max_tours: 12
+    outils: [Read, Glob, Grep, Skill]
+    attendu:
+      skills_charges: [ux-fundamentals-audit]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Localise le déclencheur non accessible au clavier et le message dans une section repliée.
+      - Relie le retour à la cible du focus et examine la continuité aller et retour.
+      - Distingue les faits lisibles dans le fichier, les transitions non observées et la sécurité serveur inconnue.
+      - Conclut à une couverture partielle, sans certification de conformité.
