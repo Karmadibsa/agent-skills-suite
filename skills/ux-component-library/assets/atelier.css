@@ -30,7 +30,7 @@ verre-optique { display:block; aspect-ratio:1; width:100%; cursor:crosshair; bac
 verre-optique[plain] { cursor:auto }
 figcaption, .folio, .help, footer { font-size:.9rem; color:var(--quiet) }
 figcaption { padding:8px 0 }
-figcaption button { color:var(--ink); border:0; padding:0; text-decoration:underline; text-underline-offset:4px }
+figcaption a { color:var(--ink); display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px }
 .settings { align-self:center; max-width:34rem }
 h1, h2 { font:normal clamp(2.6rem,5vw,5.25rem)/1.04 Georgia,serif; margin:0; letter-spacing:-.05em; text-wrap:balance }
 h2 { font-size:clamp(2rem,3vw,3.8rem) }

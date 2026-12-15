@@ -24,9 +24,11 @@ async function check(width, height, reduced, colorScheme) {
   const frame = () => page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
   async function download(selector) {
-    const pending = page.waitForEvent('download');
-    await click(selector);
-    const file = await pending;
+    const [file] = await Promise.all([
+      page.waitForEvent('download', { timeout:15000 }),
+      selector === '#png' && reduced ? el(selector).press('Enter') : click(selector),
+    ]);
+    assert.equal(file.suggestedFilename(), selector === '#png' ? 'traverse.png' : 'verre-optique.js');
     return readFile(await file.path());
   }
   async function shimmer(selector, name, expected) {
@@ -77,6 +79,7 @@ async function check(width, height, reduced, colorScheme) {
   const png = await download('#png');
   assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(png.readUInt32BE(16),900);
+  assert.equal(png.readUInt32BE(20),900);
   await el('#photo').setInputFiles({name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('bad')});
   await page.getByText(/Image illisible/).waitFor();
   await el('#photo').setInputFiles({name:'test.png',mimeType:'image/png',buffer:png});
