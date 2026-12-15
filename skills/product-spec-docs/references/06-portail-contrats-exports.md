@@ -1,5 +1,7 @@
 # Relier le produit à son aide
 
+Pour une démonstration autonome, suivre [la première lecture et le diagnostic du pilote](../assets/reprise/README.md).
+
 ## API et erreurs · DOC-API-01, ERR-H01
 
 Relever les interfaces déployées, y compris événements, commandes, webhooks et traitements planifiés. Choisir la référence maintenue par le projet. Pour HTTP documenter dans [OpenAPI](https://spec.openapis.org/oas/) méthode, chemin, version, finalité, droits, paramètres, corps, types, unités, valeurs absentes, pagination, tri, limites, concurrence, effets, répétition sûre, fin de support et exemples fictifs de succès et d’échec. Adapter au protocole pour GraphQL, gRPC ou événements. Tester le contrat par rapport aux routes et réponses réelles. Restreindre l’accès aux références internes et désactiver les opérations sensibles en console de documentation.

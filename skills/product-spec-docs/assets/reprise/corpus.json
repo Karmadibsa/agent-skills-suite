@@ -102,7 +102,8 @@
     "langue": "fr",
     "roles": [
       "support",
-      "admin"
+      "admin",
+      "integration"
     ],
     "alias": [
       "dépannage",

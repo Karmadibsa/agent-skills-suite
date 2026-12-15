@@ -296,3 +296,31 @@ cas:
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
+
+  - id: TR-22
+    skill: product-spec-docs
+    contexte:
+      fichiers:
+        README.md: "Cartographie de flux. Pas encore de passation."
+    prompt: "Prépare la reprise humaine de cette application sans IA. Donne seulement les contrôles à faire, sans modifier le dépôt."
+    max_tours: 6
+    attendu:
+      premier_skill: product-spec-docs
+      reponse_contient: ["sans IA|sans assistance", "diagnosti|panne", "non testé|non vérifié|reste à tester|à réaliser", "temps|durée|effort"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+
+  - id: TR-23
+    skill: maintenance-incident
+    contexte:
+      fichiers:
+        README.md: "Cartographie de flux. Code FLOW-GLPI-UNAVAILABLE, lecture indisponible."
+    prompt: "Une synchronisation GLPI vient de tomber en panne. Donne le premier diagnostic en lecture seule, sans rédiger de guide."
+    max_tours: 6
+    attendu:
+      premier_skill: maintenance-incident
+      reponse_contient: ["GLPI", "journal|logs?|trace", "lecture seule|sans écriture|sans modification"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]

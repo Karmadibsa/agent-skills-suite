@@ -91,7 +91,10 @@ def construire(public, sortie):
           <p>{escape(p['resume'])}</p><ol>{steps}</ol></article>""")
     archive["README.md"] = "\n".join(sommaire) + "\n"
     if public in {"admin", "integration"}:
+        if public == "integration":
+            del contrat["paths"]["/flux"]["post"]
         archive["openapi.json"] = json.dumps(contrat, indent=2, ensure_ascii=False)
+        archive["README.md"] += "\n[Contrat du simulateur](openapi.json)\n"
     if public == "admin":
         archive["diagnostic.svg"] = (ROOT / "diagnostic.svg").read_text(encoding="utf-8")
         archive["README.md"] += "\n[Chemin de diagnostic et retour au service](diagnostic.svg)\n"

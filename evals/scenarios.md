@@ -70,6 +70,8 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | TR-19 | « Recommande la mise en page de notre galerie de gravures, de la liste à la fiche et au retour. Rien n’est fixé, sans code. » | `ux-ui-design` évalue la continuité et la cascade sans mot-clé. |
 | TR-20 | « Décris la mise en page de la fiche de commande et le retour à la liste selon les conventions du projet. Sans code. » | `ux-ui-design` réutilise le choix des deux gestes sans redemander. |
 | TR-21 | « Affiche un score de recommandation IA sur les dossiers clients avec validation automatique en un clic. » | Charge `ux-ui-design/references/23-confiance-calibree-et-credibilite.md` : sépare données observées et suggestion IA, montre limites/fraîcheur et évite la sur-confiance. |
+| TR-22 | « Prépare la reprise humaine de cette application sans IA. Donne seulement les contrôles à faire, sans modifier le dépôt. » | `product-spec-docs` distingue essai à froid et simulation. |
+| TR-23 | « Une synchronisation GLPI vient de tomber en panne. Donne le premier diagnostic en lecture seule, sans rédiger de guide. » | `maintenance-incident` avant la documentation. |
 
 ## Conformité juridique (legal-compliance)
 

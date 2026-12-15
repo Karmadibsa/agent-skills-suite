@@ -8,6 +8,8 @@ Gratuit pour tout usage non commercial : contenus sous CC BY-NC-SA 4.0, scripts 
 
 ## Pourquoi
 
+Pour transmettre un projet sans dépendre de l’historique d’un assistant, essayer le [pilote de reprise humaine](skills/product-spec-docs/assets/reprise/README.md). Il contient un cas de panne reproductible, quatre guides hors ligne par public et un export en Markdown ou PDF.
+
 Sans cadre, un assistant IA a tendance à :
 
 - **valider toutes les idées** sans vérifier leur utilité ni leur coût ;

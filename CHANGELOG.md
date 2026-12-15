@@ -4,6 +4,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- Documentation vivante dans `product-spec-docs` avec pilote de reprise hors ligne, vérification des contrats et tests de diffusion par public (#225).
+- Contrôle strict des liens et ancres Markdown des skills, guides et scénarios (#230).
+- Revue de `seo-geo`, séparation entre visibilité et confidentialité, politique par éditeur et cas de recette sur les PDF privés (#233 à #236).
+
 ### Vitrine et contexte du 14 décembre 2026
 
 - Volume 3D manipulable, encres superposables et composition typographique réglable remplacent l’introduction chronométrée.

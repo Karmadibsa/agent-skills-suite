@@ -44,7 +44,6 @@ for(const name of modules){
 for(const p of pages) $('#scope').add(new Option(p.querySelector('h2').textContent,p.id));
 const normal = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 const words = s => normal(s).split(/[^a-z0-9]+/).map(w=>w.replace(/s$/,'')).filter(Boolean);
-const visible = () => pages.filter(p=>!p.hidden);
 function render(){
   const q = normal($('#q').value);
   const module = $('#module').value;
@@ -82,6 +81,13 @@ $('#md').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
 function preparePrint(){
+  const savedQuery = $('#q').value;
+  const savedModule = $('#module').value;
+  $('#q').value='';
+  $('#module').value='';
+  render();
+  $('#q').value=savedQuery;
+  $('#module').value=savedModule;
   const scope=selected();
   for(const p of pages) p.hidden=!scope.includes(p);
   for(const a of document.querySelectorAll('nav a')) a.hidden=!scope.includes($(a.hash));
@@ -91,12 +97,7 @@ function restore(){
   $('#scope').closest('p').hidden=false;
   render();
 }
-$('#pdf').onclick=()=>{
-  $('#q').value='';
-  $('#module').value='';
-  render();
-  window.print();
-};
+$('#pdf').onclick=()=>window.print();
 window.addEventListener('beforeprint',preparePrint);
 window.addEventListener('afterprint',restore);
 $('form').onsubmit=e=>e.preventDefault();

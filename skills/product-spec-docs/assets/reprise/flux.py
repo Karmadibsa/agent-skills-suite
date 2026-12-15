@@ -19,7 +19,7 @@ def erreur(code, operation):
                  composant="GLPI" if status == 503 else "flux", niveau="warning",
                  operation=operation, traceId=trace)
     print(json.dumps(event), file=sys.stderr)
-    return status, dict(type="about:blank", title=title, status=status,
+    return status, dict(type="urn:flux:" + code.lower(), title=title, status=status,
                         code=code, traceId=trace, aide="#" + aide)
 
 
