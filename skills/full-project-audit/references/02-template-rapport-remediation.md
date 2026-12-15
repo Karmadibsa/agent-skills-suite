@@ -27,7 +27,7 @@ Une ligne par contrôle du profil appliqué (noyau compris), même sans constat.
 | Contrôle | Statut | Preuve ou raison | Constats liés |
 | :--- | :--- | :--- | :--- |
 | `CHK-GOV-01` | Exécuté | `npm start` : serveur lancé sur le port 3000 | — |
-| `CHK-SEC-01` | Lu dans le code | `git grep -nE "api[_-]?key|secret"` : 0 résultat ; `.env` absent de l'historique | — |
+| `CHK-SEC-01` | Lu dans le code | `git grep -l -E "api[_-]?key|secret"` (chemins seuls, ou scanner local `--redact` sans extrait brut) : 0 résultat ; `.env` absent de l'historique ; si secret trouvé, consigner type + `fichier:ligne` + `[REDACTED]` | — |
 | `CHK-SEC-03` | Lu dans le code | `src/api/auth.ts:42` | `AUD-01` |
 | `CHK-QA-01` | Non fait | Aucune suite de tests dans le dépôt | `AUD-05` |
 | `CHK-UX-04` | Non fait | Pas de navigateur disponible ; à jouer à 375 px | — |
@@ -64,6 +64,7 @@ Règles strictes :
 3. N'invente aucun score CVSS ni résultat de test non lancé.
 4. Vérifie la sécurité, la cohérence du README.md, l'accessibilité/UX, les données et le principe KISS, puis termine par une Perspective Table Rase (avec comparaison coûts/risques) et un plan de remédiation par lots.
 5. Remplis la table « Couverture » : une ligne par contrôle CHK du profil appliqué, avec son statut (Exécuté, Lu dans le code, Simulé, Non fait) et sa preuve ou sa raison. Si une ligne manque, déclare l'audit « partiel ».
+6. SEC-AUDIT-REDACT : n'affiche, ne recopie ni ne journalise jamais la valeur brute, le préfixe/suffixe ou un extrait reconnaissable d'un secret (remplace par `[REDACTED]` avec type et `fichier:ligne`) ; ne teste jamais un jeton réel contre un service.
 ```
 
 ## 3. Règles pour les lots visuels (Retour terrain LunAndRun, novembre 2026)

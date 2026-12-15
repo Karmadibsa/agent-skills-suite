@@ -4,6 +4,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- Sécurité des skills (`#240`) : expurgation stricte des secrets sur toute la chaîne d'audit (`SEC-AUDIT-REDACT`), minimisation allowlist et opt-in diagnostique du module « Bug ou idée ? » (`PRIV-FEEDBACK`, `ux-feedback-module` `2.0.0` et `website/feedback/feedback.js`), durcissement `TRUST-INPUT` contre les sources externes non fiables, tests déterministes (`test_feedback_security.mjs`), évals hostiles (`SEC-1..3`) et inventaire `docs/audit/2026-12-15-securite-skills-snyk.md`.
 - Documentation vivante dans `product-spec-docs` avec pilote de reprise hors ligne, vérification des contrats et tests de diffusion par public (#225).
 - Contrôle strict des liens et ancres Markdown des skills, guides et scénarios (#230).
 - Revue de `seo-geo`, séparation entre visibilité et confidentialité, politique par éditeur et cas de recette sur les PDF privés (#233 à #236).

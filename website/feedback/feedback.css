@@ -59,6 +59,7 @@ html.fbk-selecting, html.fbk-selecting * { cursor: crosshair !important; }
 .fbk-btn:focus-visible, .fbk-x:focus-visible { outline: 2px solid var(--accent, #A8441A); outline-offset: 2px; }
 .fbk-pre { margin: 0; max-height: 260px; overflow: auto; padding: 12px; border-radius: 6px; background: var(--code-bg, #14171C); color: var(--code-text, #EDE9E1); font: 0.75rem/1.5 var(--mono, monospace); white-space: pre-wrap; overflow-wrap: anywhere; }
 .fbk-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fbk-shot-item { display: grid; gap: 6px; margin: 0; }
 .fbk-shots img { width: 100%; border: 1px solid var(--line, #D9D2C3); border-radius: 4px; }
 .fbk-paste { padding: 12px; border: 1px dashed var(--line-strong, #8E8778); border-radius: 6px; font-size: 0.8125rem; text-align: center; }
 .fbk-list { list-style: none; margin: 0; padding: 0; }

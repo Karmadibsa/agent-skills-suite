@@ -20,7 +20,7 @@ Toute opération corrective ou de maintenance comporte un risque d'altération i
 
 - Sauvegarde Préalable Systématique : Avant toute opération de réparation sur une base de données, un schéma, un script de migration ou des fichiers utilisateurs, sauvegarder d'abord une copie de secours isolée et vérifiée.
 
-- Principe du Zero PII dans les Logs : Vérifier scrupuleusement que les messages d'erreur, traces d'exécution (stacktraces) et journaux d'incident ne contiennent aucune donnée personnelle identifiable (PII - Personally Identifiable Information) ni aucun secret (clés d'API, jetons d'accès, mots de passe).
+- Principe du Zero PII et d'Expurgation (`SEC-AUDIT-REDACT`) : Vérifier scrupuleusement que les messages d'erreur, traces d'exécution (stacktraces), journaux d'incident, captures, issues, `HANDOFF.md` et extraits de diagnostic ne contiennent aucune donnée personnelle identifiable (PII) ni aucun secret en clair (clés d'API, jetons d'accès, mots de passe, cookies, URLs signées, chaînes de connexion). Toujours masquer avec `[REDACTED]` sans conserver ni préfixe, ni suffixe, ni extrait brut, et recommander révocation/rotation sans jamais tester un jeton réel.
 
 - Conformité RGPD Art. 32 : Garantir la confidentialité, l'intégrité et la disponibilité des systèmes de traitement en appliquant le chiffrement au repos des backups et la purge stricte des données de test.
 

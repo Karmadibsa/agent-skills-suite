@@ -23,7 +23,7 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 
 | ID | Contrôle | Ce qu'il faut inspecter | Alerte / Écart |
 | --- | --- | --- | --- |
-| CHK-SEC-01 | Zéro secret en dur | Code source, configurations, .env.example, historique Git | Clé API, mot de passe ou jeton en clair |
+| CHK-SEC-01 | Zéro secret en dur (`SEC-AUDIT-REDACT`) | Code source, configurations, `.env.example`, URLs signées, chaînes de connexion, clés privées, historique Git (mode `--redact` / chemins+lignes sans extrait brut) | Clé API, mot de passe, cookie ou jeton en clair ; restituer uniquement type, `fichier:ligne`, risque et `[REDACTED]` sans valeur ni préfixe/suffixe |
 | CHK-SEC-02 | Validation stricte aux frontières | Formulaires, API/IPC, imports de fichiers (CSV, JSON, OFX) | Données externes utilisées sans validation ni bornes |
 | CHK-SEC-03 | Injections, accès & dépendances | Requêtes SQL, rendu HTML (innerHTML/XSS), droits d'accès (IDOR), audit dépendances | Concaténation SQL, XSS, accès non vérifié, failles critiques |
 | CHK-ARC-01 | Découplage métier / UI | Séparation entre logique métier testable et composants d'affichage | Calculs ou règles métier mélangés dans la vue |

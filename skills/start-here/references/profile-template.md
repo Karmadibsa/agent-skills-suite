@@ -34,7 +34,7 @@ Règles :
 - Domaine(s) et support(s) : <ex. web, desktop, santé, finance, sport | généraliste>
 - Budget d'infrastructure : 0 €/mois | limité (<montant>) | non contraint
 - Données sensibles : aucune | personnelles | santé | finance | mineurs
-- Module « Bug ou idée ? » : prototypes | toujours | jamais
+- Module « Bug ou idée ? » : désactivé | prototypes | toujours | jamais
 - Cible d'affichage : mobile d'abord | desktop d'abord | les deux
 - Niveau d'accessibilité visé : WCAG 2.2 AA | AAA sur les parcours critiques | à confirmer
 - Mode de retours : avis d'abord | appliquer puis montrer
@@ -81,7 +81,7 @@ Quand une valeur n'est pas connue et que l'utilisateur ne répond pas :
 | Rigueur | proposée selon le tableau ci-dessus, `standard` si rien n'est connu | Équilibre entre vitesse et preuves |
 | Budget | `0 €/mois` | Défaut historique de la suite, modifiable |
 | Données sensibles | `à confirmer` | Ne jamais supposer qu'il n'y en a pas |
-| Module « Bug ou idée ? » | `prototypes` | Utile en phase de test, superflu en production si un autre canal existe |
+| Module « Bug ou idée ? » | `désactivé` si données sensibles ou `à confirmer` ; `prototypes` seulement sans données sensibles | `PRIV-FEEDBACK` : zéro télémétrie permanente ; mode minimal et opt-in seulement après revue |
 | Accessibilité | `WCAG 2.2 AA` | Niveau de référence légal le plus courant [N1] |
 | Langue | langue de l'utilisateur | |
 
@@ -93,7 +93,7 @@ Quand une valeur n'est pas connue et que l'utilisateur ne répond pas :
 | Rigueur `stricte` | Checklists complètes, preuves exigées, revue sécurité systématique |
 | Niveau de détail `très court` | Sortie condensée (résultat / preuve / blocage / prochaine action), sans jamais supprimer un fait critique ni un statut `Non fait` |
 | Domaine(s) et support(s) | Charge en plus les fiches sectorielles et ergonomiques applicables sans alourdir le reste |
-| Données `santé` ou `finance` | Captures d'écran interdites dans le module de retours, chiffrement et journalisation renforcés |
+| Données `santé`, `finance`, `mineurs` ou `à confirmer` | Module et captures/diagnostics étendus désactivés par défaut ; chiffrement et journalisation renforcés |
 | Budget non contraint | Les skills peuvent proposer des services payants, en indiquant le coût |
 | Stade `reprise` | Les skills reconstituent les règles depuis le code au lieu d'exiger une spécification |
 | Mode de retours `appliquer puis montrer` | Sur lots dictés à la voix, appliquer directement, résumer chaque point en 1 ligne et nommer l'ambiguïté tranchée (ne bloquer que sur lectures opposées, identité, suppression ou données) |
