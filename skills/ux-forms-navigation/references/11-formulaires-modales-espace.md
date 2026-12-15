@@ -1,5 +1,7 @@
 # Document 11 — Formulaires Intelligents, Modales Stables, Navigation Avancée & Optimisation d'Espace
 
+Pour adapter un formulaire avec annulation, ouvrir [la proposition de titre](../assets/exemples/brouillon.html). Tester saisie invalide, rechargement, envoi lent interrompu et reprise après erreur. La simulation garde uniquement un titre fictif dans l’onglet. Revoir la sensibilité des données et la politique de stockage avant toute réutilisation.
+
 Ce document établit les standards ergonomiques, cognitifs et techniques applicables à l'ingénierie des interfaces utilisateur complexes. L'objectif est d'éliminer les frictions de saisie, la cécité au changement et la surcharge visuelle par l'application rigoureuse des sciences de la cognition et du Web UX.
 
 ## 1. Modales Stables & Cohérence Dimensionnelle Multi-Étapes

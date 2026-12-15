@@ -5,6 +5,8 @@ issues: "#229"
 
 # 05 — Moteurs d'animation, interpolation et sélection d'outils
 
+Pour une interruption en cours de trajet, adapter [le chariot à trois destinations](../assets/exemples/interruption.html). Le nouveau segment reprend position et vitesse à l’instant du geste. Tester C puis B, démonter pendant le trajet et activer la réduction du mouvement.
+
 Complète `02` (recettes CSS/WAAPI sans dépendance) lorsque le projet hésite entre natif, moteur JS/React, Canvas 2D/3D ou vidéo programmatique, ou gère des interruptions rapides (`#229`, issu de l'audit source de 14 dépôts).
 
 ## 1. Architecture d'exécution & interruption fluide (`[ENG-01..04]`)

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmettre un titre de publication</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(1rem,6vw,5rem);max-width:52rem;font:1rem/1.5 system-ui;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:.6em 0}
+p{max-width:60ch}
+button,input,select{font:inherit;color:inherit;min-height:44px;background:transparent;border:1px solid;padding:.55rem .9rem}
+button,summary{cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:not(:disabled):hover{text-decoration:underline;text-underline-offset:.2em}
+.primary{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem}
+[hidden]{display:none}
+:root{--ink:#132553;--paper:#fff;--focus:#963c00}
+label{display:block;font-weight:650;margin-top:1.4rem}
+input,select{display:block;width:100%;margin:.5rem 0}
+#erreur{color:#9e2500;font-weight:600}
+[aria-invalid=true]{border:2px solid #9e2500}
+form{padding:1.2rem 0;border-top:4px solid}
+.actions{margin-top:1.4rem}
+small{display:block}
+</style>
+<main>
+<h1>Proposer un titre</h1>
+<p>Rédaction du journal local. Testez un envoi fictif et sa reprise. Utilisez un titre inventé, sans donnée privée.</p>
+<form novalidate>
+  <label for="titre">Titre de la prochaine édition</label>
+  <input id="titre" required maxlength="80" aria-describedby="aide erreur">
+  <small id="aide">De 3 à 80 caractères. Brouillon limité à cet onglet.</small>
+  <p id="erreur" role="alert"></p>
+  <label for="simulation">Réponse simulée</label>
+  <select id="simulation"><option value="ok">Envoi accepté</option><option value="panne">Service indisponible</option><option value="lent">Service lent</option></select>
+  <div class="actions">
+    <button type="submit" class="primary">Envoyer</button>
+    <button type="button" id="annuler" hidden>Annuler l’envoi</button>
+    <button type="button" id="effacer">Effacer le brouillon</button>
+  </div>
+</form>
+<p id="etat" role="status" tabindex="-1"></p>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const cle='exemple.titre.v1';
+const titre=$('#titre');
+let envoi=null;
+function sauvegarder(){
+  try{
+    if(titre.value) sessionStorage.setItem(cle,titre.value);
+    else sessionStorage.removeItem(cle);
+    return true;
+  }catch{ return false; }
+}
+try{ titre.value=sessionStorage.getItem(cle)||''; }catch{}
+if(titre.value) $('#etat').textContent='Brouillon retrouvé.';
+titre.oninput=()=>{
+  $('#erreur').textContent='';
+  titre.removeAttribute('aria-invalid');
+  const message=sauvegarder() ? 'Brouillon mis à jour.' : 'Stockage indisponible. Gardez cet onglet ouvert.';
+  if($('#etat').textContent!==message) $('#etat').textContent=message;
+};
+$('#effacer').onclick=()=>{
+  titre.value='';
+  titre.oninput();
+  titre.focus();
+};
+function attente(ms,signal){
+  return new Promise((resolve,reject)=>{
+    const timer=setTimeout(resolve,ms);
+    signal.addEventListener('abort',()=>{
+      clearTimeout(timer);
+      reject(signal.reason);
+    },{once:true});
+  });
+}
+function traitement(actif){
+  titre.readOnly=actif;
+  $('#simulation').disabled=$('#effacer').disabled=$('button[type=submit]').disabled=actif;
+  $('#annuler').hidden=!actif;
+  if(actif) $('#annuler').focus();
+}
+$('#annuler').onclick=()=>envoi?.abort();
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  if(envoi) return;
+  if(titre.value.trim().length<3){
+    $('#erreur').textContent='Titre trop court. Il faut au moins trois caractères. Complétez le titre puis renvoyez-le.';
+    titre.setAttribute('aria-invalid','true');
+    titre.focus();
+    return;
+  }
+  const reponse=$('#simulation').value;
+  $('#erreur').textContent='';
+  $('#etat').textContent='Envoi en cours…';
+  envoi=new AbortController();
+  traitement(true);
+  try{
+    await attente(reponse==='lent'?3200:450,envoi.signal);
+    if(reponse==='panne'){
+      $('#erreur').textContent='Envoi impossible. Le service simulé est indisponible. Choisissez « Envoi accepté » puis réessayez.';
+      $('#etat').textContent='Votre titre est conservé.';
+    }else{
+      $('#etat').textContent='Titre accepté dans la simulation. '+titre.value.trim();
+      titre.value='';
+      if(!sauvegarder()) $('#etat').textContent+=' Le brouillon stocké pourrait subsister.';
+    }
+  }catch(error){
+    if(!envoi.signal.aborted) throw error;
+    $('#etat').textContent='Envoi annulé. Votre titre est conservé.';
+  }finally{
+    envoi=null;
+    traitement(false);
+    $('#etat').focus();
+  }
+};
+</script>
+</html>

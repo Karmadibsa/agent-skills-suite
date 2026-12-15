@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changer de voie en mouvement</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(1rem,6vw,5rem);max-width:52rem;font:1rem/1.5 system-ui;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,6vw,3.8rem);letter-spacing:-.05em;line-height:1.04;margin:.6em 0}
+p{max-width:60ch}
+button,input,select{font:inherit;color:inherit;min-height:44px;background:transparent;border:1px solid;padding:.55rem .9rem}
+button,summary{cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+button:not(:disabled):hover{text-decoration:underline;text-underline-offset:.2em}
+.primary{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem}
+[hidden]{display:none}
+:root{--ink:#f3f2e8;--paper:#1c211d;--focus:#bcff78}
+.scene{display:grid;grid-template-columns:repeat(3,1fr);margin:2rem 0 1rem}
+.voie{min-height:8rem;border-left:1px solid #92968d;text-align:center;padding:.5rem}
+.voie:last-child{border-right:1px solid #92968d}
+#chariot{grid-row:1;grid-column:1;place-self:center stretch;height:48px;display:grid;place-items:center;pointer-events:none}
+#chariot::before{content:"";width:64%;height:100%;background:#bcff78;clip-path:polygon(0 0,85% 0,100% 50%,85% 100%,0 100%)}
+.voie{grid-row:1}
+.voie:nth-child(2){grid-column:1}
+.voie:nth-child(3){grid-column:2}
+.voie:nth-child(4){grid-column:3}
+.actions button{flex:1}
+[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#etat{font-variant-numeric:tabular-nums}
+</style>
+<main>
+<h1>Changer de voie</h1>
+<p>Choisissez C, puis B avant l’arrivée. Le chariot conserve sa vitesse au changement de destination. En mouvement réduit, il arrive directement.</p>
+<div class="scene" aria-hidden="true">
+  <div id="chariot"></div><div class="voie">A</div><div class="voie">B</div><div class="voie">C</div>
+</div>
+<div class="actions" role="group" aria-label="Destination">
+  <button aria-pressed="true">Voie A</button>
+  <button aria-pressed="false">Voie B</button>
+  <button aria-pressed="false">Voie C</button>
+</div>
+<p role="status" id="etat">Arrêt en A.</p>
+<button id="toggle">Démonter les commandes</button>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+// x est exprimé en largeurs de voie, v en largeurs par milliseconde.
+function position(segment,now){
+  const {x,v,end,start,duration}=segment;
+  const t=Math.max(0,Math.min(1,(now-start)/duration));
+  const d=end-x;
+  return {
+    x:x+d*t*t*(3-2*t)+v*duration*t*(1-t)*(1-t),
+    v:6*d*t*(1-t)/duration+v*(1-t)*(1-3*t),
+    done:t===1
+  };
+}
+const boutons=[...document.querySelectorAll('.actions button')];
+let cible=0;
+function monter(){
+  const scope=new AbortController();
+  const options={signal:scope.signal};
+  const reduit=matchMedia('(prefers-reduced-motion: reduce)');
+  let segment=null, frame=0;
+  function afficher(x){ $('#chariot').style.transform='translateX('+(x*100)+'%)'; }
+  function arreter(){
+    cancelAnimationFrame(frame);
+    segment=null;
+    afficher(cible);
+    $('#etat').textContent='Arrêt en '+'ABC'[cible]+'.';
+  }
+  function dessiner(now){
+    const p=position(segment,now);
+    if(p.done) return arreter();
+    afficher(p.x);
+    frame=requestAnimationFrame(dessiner);
+  }
+  function viser(i){
+    const now=performance.now();
+    const p=segment ? position(segment,now) : {x:cible,v:0};
+    cible=i;
+    boutons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    if(reduit.matches) return arreter();
+    cancelAnimationFrame(frame);
+    segment={x:p.x,v:p.v,end:i,start:now,duration:900};
+    $('#etat').textContent='En route vers '+'ABC'[i]+'.';
+    frame=requestAnimationFrame(dessiner);
+  }
+  boutons.forEach((b,i)=>{
+    b.disabled=false;
+    b.addEventListener('click',()=>viser(i),options);
+  });
+  reduit.addEventListener('change',arreter,options);
+  arreter();
+  return ()=>{
+    scope.abort();
+    arreter();
+    boutons.forEach(b=>b.disabled=true);
+  };
+}
+let demonter=monter();
+$('#toggle').onclick=()=>{
+  if(demonter){ demonter(); demonter=null; }
+  else demonter=monter();
+  $('#toggle').textContent=demonter?'Démonter les commandes':'Remonter les commandes';
+};
+window.addEventListener('pagehide',()=>demonter?.());
+window.addEventListener('pageshow',event=>{ if(event.persisted && demonter) demonter=monter(); });
+</script>
+</html>

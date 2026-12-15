@@ -52,6 +52,7 @@ jobs:
           npm install --no-save --no-package-lock playwright@1.65.2
           npx playwright install --with-deps chromium
           node scripts/test_reprise.mjs
+          node scripts/test_exemples.mjs
           node scripts/smoke_site.mjs
           node scripts/smoke_site.mjs --flows --journey --charts --knowledge
           node scripts/test_component_studio.mjs
