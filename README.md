@@ -43,7 +43,7 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 25 skills
+## Les 26 skills
 
 Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une forme de contrôles. La collection permet de réunir des composants et les conseils choisis dans le manuel. Relisez la consigne compacte ou détaillée avant de la copier. Le compteur compare des caractères. Le nombre de tokens dépend du modèle.
 
@@ -51,7 +51,7 @@ Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une 
 | --- | --- |
 | [start-here](skills/start-here/SKILL.md) | Point d'entrée : diagnostic du projet, profil, choix du skill suivant |
 | [project-discovery-validation](skills/project-discovery-validation/SKILL.md) | Challenger une idée ou une fonctionnalité, analyser l'existant, construire la roadmap |
-| [product-spec-docs](skills/product-spec-docs/SKILL.md) | Cahier des charges exécutable : règles métier, user stories, Gherkin, ADR, lots |
+| [product-spec-docs](skills/product-spec-docs/SKILL.md) | Spécifications, guides métier, aide intégrée et passation sans IA |
 | [ux-ui-design](skills/ux-ui-design/SKILL.md) | Socle de toute interface : workflow, registre des règles, cognition, accessibilité WCAG 2.2, socle positif d'excellence, anti-slop vérifiable (`slop_check.mjs`, `code_check.mjs`), gabarits |
 | [ux-forms-navigation](skills/ux-forms-navigation/SKILL.md) | Formulaires, modales, navigation, listes, kanban, adaptation mobile et desktop |
 | [ux-dataviz-admin](skills/ux-dataviz-admin/SKILL.md) | Graphiques, dashboards, back-office, performance perçue |
@@ -73,6 +73,7 @@ Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une 
 | [decision-reporting](skills/decision-reporting/SKILL.md) | Documents pour un décideur (COMEX, direction, client) : conclusion d'abord, mémo de décision, rapport d'avancement, version direction d'un audit, gabarit A4 imprimable |
 | [academic-writing](skills/academic-writing/SKILL.md) | Mémoires, rapports et livrables notés : consignes et grille, plan, sources vérifiées, APA 7, gabarit Word et vérification avant dépôt, intégrité |
 | [synthetic-data](skills/synthetic-data/SKILL.md) | Fausses données cohérentes et reproductibles pour démos, tests, captures et jeux d'évaluation, sans aucune vraie personne |
+| [seo-geo](skills/seo-geo/SKILL.md) | Vérifier les pages indexables, les données structurées et les préférences d’exploration des robots |
 | [legal-compliance](skills/legal-compliance/SKILL.md) | Mentions légales, RGPD et cookies, CGU, CGV : projets de documents sourcés et mise en place dans le site (ne remplace pas un avocat) |
 
 `start-here` s'appuie sur un index généré de toutes les fiches ([skills/start-here/references/index-fiches.md](skills/start-here/references/index-fiches.md)) pour désigner non seulement le skill, mais la fiche précise à charger. L'index cite aussi quelques skills externes facultatifs (animation, goût visuel), à installer seulement si besoin.
@@ -119,7 +120,7 @@ Chaque règle porte un niveau, pour ne pas présenter une préférence comme une
 ### Avec la CLI `skills`
 
 ```bash
-# Toute la suite (25 skills)
+# Toute la suite (26 skills)
 npx skills add Karmadibsa/agent-skills-suite
 
 # Pack Interface & Anti-slop
