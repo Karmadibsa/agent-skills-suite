@@ -3,7 +3,7 @@ name: start-here
 description: Orienter dans la suite Agent Skills, diagnostiquer un projet ou créer et mettre à jour .agents/profile.md. Pour « par où commencer ? », « quel skill choisir ? », « on reprend ce dépôt », « fais le point sur le projet ». Si le livrable est déjà précis, passer directement au skill du domaine. Use for project onboarding and skill selection.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
   standard: "agentskills.io"
   order: "entry-point"
 ---
@@ -117,14 +117,15 @@ Choisir selon le livrable demandé. La dernière colonne indique un complément 
 | Formulaire, navigation, liste, adaptation mobile ou desktop | `ux-forms-navigation` | `ux-ui-design` pour le socle |
 | Graphique, dashboard, back-office | `ux-dataviz-admin` | `qa-perf-observability` |
 | Identité visuelle, charte, refonte esthétique | `ux-art-direction` | `ux-ui-design` |
-| Refonte globale de zéro (image de marque, logo, moodboard, design system et maquettes) | `brand-ui-redesign` | `design-excellence-review` |
+| Refonte globale de zéro **marque + interface** *(expressément demandée)* | `brand-ui-redesign` | `design-excellence-review` |
+| Reprise d'un projet existant, audit orienté transformation ou refonte UX/UI à marque/fonctions conservées | `start-here` (`references/reprise-audit-refonte.md`) + `full-project-audit` | `ux-fundamentals-audit`, `design-excellence-review`, spécialistes UI/code |
 | Module de retours « Bug ou idée ? » | `ux-feedback-module` | `qa-perf-observability` |
 | Choix de composants pour un parcours, variantes sobres ou expressives d’un bloc, démo en contexte, adaptation de kit ou capture d’un composant | `ux-component-library` | `ux-ui-design` pour l’écran entier |
 | Animation, transition, rythme du défilement, chorégraphie de pitch | `ux-motion-design` | `ux-art-direction` |
 | Schéma de données, migration, API, RGPD | `api-data-architecture` | `clean-code-security` |
 | Écriture, refactorisation ou sécurisation de code | `clean-code-security` | `qa-perf-observability` |
 | Tests, performance, logs, recette | `qa-perf-observability` | `release-deployment` |
-| Reprise d'un dépôt existant ou état des lieux | `full-project-audit` | lots de remédiation par domaine |
+| État des lieux ou audit complet 360° (code, UX/UI, DA & orientation) | `full-project-audit` | `start-here` (`reprise-audit-refonte.md`), `design-excellence-review` |
 | Audit des fondamentaux d’une interface, continuité et retour entre écrans | `ux-fundamentals-audit` | `full-project-audit` si le dépôt entier est concerné |
 | Évaluer positivement l'excellence d'une interface (principes maison, rendu, utilité) | `design-excellence-review` | corrections ciblées dans `ux-ui-design` |
 | Préparer une version ou un déploiement | `release-deployment` | `maintenance-incident` |
@@ -178,3 +179,4 @@ Format de sortie, court :
 | references/gouvernance-connaissances.md | Traçabilité des sources, type d'accès, séparation preuve scientifique vs décision interne [N5], contrôle des IDs | Avant d'intégrer de nouvelles sources scientifiques ou règles à la suite |
 | references/collaboration-humain-ia-et-capitalisation.md | Paliers d'autonomie contrôlée (#146, #171), coordination multi-agents (#172), pédagogie & récupération ciblée (#169, #176) et capitalisation (#173) | Cadrage de workflows agents, collaboration humain-IA ou capitalisation post-chantier |
 | references/atlas-references-et-sources.md | Atlas des référentiels design GAFAM/spécialistes (#78, #79, #82) et sélection contextuelle 4 couches (#83) | Cadrage d'un projet neuf ou sectoriel, recherche de références vérifiées hors copie |
+| references/reprise-audit-refonte.md | Protocole de reprise autonome (`REPRISE-01`/`02`), audit orienté transformation (`AUDIT-TRANSFO`), matrice de conservation (`REDESIGN-01`) et migration sans régression (`MIG-01`) | Reprise d'un projet existant, audit complet/ambigu ou refonte UX/UI sans table rase aveugle |

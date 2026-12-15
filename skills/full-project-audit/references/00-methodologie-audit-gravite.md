@@ -118,6 +118,12 @@ Détecter un secret ne doit jamais provoquer sa fuite dans le contexte du modèl
 - **Remédiation en lecture seule** : recommander la révocation/rotation si une exposition est possible, le contrôle des copies/caches et le traitement de l'historique Git si le secret a été commité, en précisant l'impact opérationnel. **Interdiction** de tester un jeton réel contre un service, et aucune rotation ou réécriture d'historique sans mandat explicite.
 - **Références liées** : `clean-code-security/references/02-securite-applicative-owasp-secrets.md` (prévention applicative, `#135`), `api-data-architecture` (`#154`), reprise/audit (`#239`), triage sécurité (`#240`).
 
+### 3.5. Périmètre, Mandat & Audit orienté Transformation (`AUDIT-TRANSFO`, `#239`)
+
+- **Séparer Périmètre, Profondeur et Mandat** : `technique/code` (pas de refonte visuelle), `interface UX/UI`, ou `global 360°` ; profondeur `ciblé` / `exploratoire` / `exhaustif` ; mandat `lecture seule` / `audit + propositions de transformation` / `audit + exécution autorisée`.
+- **Distinguer cinq registres dans le rapport** : défaut prouvé (`P0–P3`), risque, préférence, hypothèse (`[N6]`) et **opportunité de transformation** (architecture de l'info, workflows, DA/composition, design system, motion, couplages code). Aucun score esthétique ni gain chiffré inventé.
+- **Évaluation d'opportunité de refonte (sur périmètre UI / global)** : comparer *statu quo*, *corrections ciblées*, *modernisation incrémentale* et *refonte majeure* ; si l'interface existante est déjà excellente, motiver explicitement sa conservation. Détails et matrice `REDESIGN-01`/`MIG-01` dans `start-here/references/reprise-audit-refonte.md`.
+
 ## 4. Articulation avec les Autres Skills de la Suite
 
 Le skill d'audit global full-project-audit agit comme un orchestre-inspecteur. Afin de maintenir une empreinte mémoire optimale et d'éviter le chargement inutile de contextes massifs, il n'englobe pas la totalité des règles détaillées dans un seul prompt.

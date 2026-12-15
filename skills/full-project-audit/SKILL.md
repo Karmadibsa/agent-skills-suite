@@ -3,7 +3,7 @@ name: full-project-audit
 description: Audit 360° d'un dépôt logiciel en lecture seule (gouvernance, sécurité, architecture KISS, données/API, UX/WCAG, tests/performance) avec gravité P0–P3, preuves vérifiées et plan de remédiation par lots.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "2.6.0"
+  version: "2.7.0"
   standard: "agentskills.io"
   order: "transverse-audit"
 ---
@@ -52,7 +52,10 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 
 # 3. Modes et Workflow en 6 Étapes
 
-**Modes d'audit (#81) :** `ciblé` (périmètre nommé), `exploratoire` (échantillonné explicitement) ou `exhaustif` (100 % des unités du périmètre). Une demande explicite « audit complet / à 100 % / exhaustif » prime sur le raccourci de rigueur du profil : interdiction de réduire ou d'échantillonner silencieusement le périmètre.
+**Modes d'audit (#81) & Périmètre / Mandat (`#239` `AUDIT-TRANSFO`) :**
+- **Périmètre** : `technique/code` (sans refonte visuelle), `interface UX/UI` (parcours, DA, composition, ergonomie) ou `global 360°` (code + UX/UI + DA + interactions).
+- **Profondeur** : `ciblé` (périmètre nommé), `exploratoire` (échantillonné explicitement) ou `exhaustif` (100 % des unités applicables). Une demande « audit complet / exhaustif » prime sur `rigueur: légère` et interdit tout échantillonnage caché ; ne jamais confondre *global* et *exhaustif*.
+- **Mandat** : `lecture seule` par défaut, `audit + propositions de transformation` (orientation statu quo / ciblé / modernisation / refonte majeure + forces à conserver + opportunités distinctes des bugs P0–P3), ou `audit + exécution autorisée` (lots atomiques + re-audit indépendant). Quand un audit global complet avec UI est demandé, démarrer sans questionnaire ; ne poser un choix bref en 3 options (*global avec refonte recommandée* / *technique seul* / *UX/UI seul*) que si l'intention reste réellement ambiguë. Pour `REPRISE-02`, matrice `REDESIGN-01` et `MIG-01`, consulter la fiche `reprise-audit-refonte` du skill `start-here`.
 
 - Contexte & dépôt : relever l'état Git (commit SHA, clean/dirty, environnement), fixer le mode et produire un **inventaire reproductible** des unités du périmètre (fichiers, modules, routes/API, schémas, tests, pages ; exclusions de `node_modules`/vendors/générés motivées).
 
@@ -60,7 +63,7 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 
 - Architecture, données & sécurité : vérifier le découplage métier/UI, le principe KISS, la validation des entrées, les failles d'accès/injections, le typage/migrations et la confidentialité.
 
-- Interfaces et parcours. Pour tout périmètre comprenant une interface, appliquer CHK-UX-01 à 08 et le bloc G si navigation. Charger `ux-fundamentals-audit` s’il est installé. Sinon suivre la fiche 01 ci-dessous. Recouper les preuves de sécurité déjà collectées avec les parcours concernés. Vérifier les changements d’écran dans les deux sens et les interruptions. Un inventaire de pages ou une feuille CSS ne prouvent pas le comportement de la navigation.
+- Interfaces et parcours. Pour tout périmètre comprenant une interface, appliquer CHK-UX-01 à 08 et le bloc G si navigation. Charger `ux-fundamentals-audit` s’il est installé et `design-excellence-review` en volet positif/DA (utilité, identité, hiérarchie, composition, typographie, motion) si audit global/interface. Sinon suivre la fiche 01 ci-dessous. Recouper les preuves de sécurité déjà collectées avec les parcours concernés. Vérifier les changements d’écran dans les deux sens et les interruptions. Un inventaire de pages ou une feuille CSS ne prouvent pas le comportement de la navigation.
 
 - Vérifications réelles sûres : lancer les commandes locales sûres que le dépôt documente (tests, linter, build, démarrage local) et noter leur résultat exact. Une commande non lancée (risquée, réseau, outil absent) devient une ligne « Non fait » avec la raison, jamais un silence.
 

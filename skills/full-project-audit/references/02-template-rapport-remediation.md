@@ -9,11 +9,12 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 - **Date :** AAAA-MM-JJ
 - **Commit SHA / État Git :** [SHA ou non-git · clean / dirty]
 - **Environnement :** [OS · versions outils]
+- **Périmètre / Profondeur / Mandat :** [technique | UX/UI | global 360°] · [ciblé | exploratoire | exhaustif] · [lecture seule | propositions | exécution]
 - **Profil appliqué :** [Noyau minimal / Web-SaaS / Desktop-CLI Local-First]
 - **Vérifications réellement exécutées :** [commandes lancées et résultat exact, ou "Aucune commande exécutée"]
 - **Limites de l'audit (Non vérifié) :** [ce qui n'a pas été testé ou exécuté]
 ## 1. Synthèse
-- **Points forts :** [2 à 3 constats factuels]
+- **Points forts à préserver :** [2 à 3 forces techniques, UX ou DA vérifiées]
 - **Priorités (`P0` / `P1`) :** [résumé court des blocages majeurs]
 - **Comptage :** `P0 : X` · `P1 : Y` · `P2 : Z` · `P3 : W`
 - **Fiches lues :** [references/00-…, references/01-…]
@@ -44,9 +45,11 @@ Statuts : Exécuté (sortie de commande, valeur mesurée), Lu dans le code (`fic
 - **Avant / Après :**
   - Avant : [extrait court]
   - Après : [extrait corrigé]
-## 4. Perspective « Table Rase » (`KISS`)
+## 4. Opportunités de Transformation, Refonte & « Table Rase » (`AUDIT-TRANSFO` / `KISS`)
+- **Opportunités structurelles (distinctes des bugs P0–P3) :** [architecture de l'info, workflows, DA/composition, design system, couplages code]
+- **Arbitrage d'évolution :** [statu quo vs corrections ciblées vs modernisation incrémentale vs refonte majeure — motiver la conservation si UI déjà solide ; aucun gain chiffré inventé]
 - **Complexités évitables :** [ce qui alourdit inutilement]
-- **Conception simplifiée (feuille blanche) :** [version plus directe]
+- **Cible & invariants à préserver :** [propositions ou maquettes avant/après si UI ; règles/contrats/données protégés]
 - **Coûts & risques (incrémental vs réécriture) :** [arbitrage honnête]
 ## 5. Plan de Remédiation par Lots Atomiques
 - **Lot 1 (`P0`) :** [fichiers, correctif, test de validation, procédure de retour arrière]

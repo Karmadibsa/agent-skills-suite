@@ -59,4 +59,6 @@ Présenter d’abord les risques qui empêchent la livraison. Pour chaque anomal
 
 Séparer **couverture** (complète ou partielle) et **résultat** (bloquant, à corriger, aucun écart observé dans le périmètre vérifié). Un parcours critique non testé exclut une validation globale. Une belle transition ne compense jamais un défaut de sécurité, un piège clavier ou une perte de saisie. Ne pas attribuer une note moyenne.
 
+Sur un projet existant ou avant refonte (`AUDIT-REPRISE` / `MIG-01`), la matrice des parcours et états sert de **baseline de caractérisation avant/après** (retours, focus, erreurs, filtres, permissions) à rejouer intégralement après migration pour prouver la non-régression sans modifier les attentes à la baisse.
+
 Pour un audit de tout le dépôt, rattacher cette matrice à `full-project-audit` s’il est disponible. La critique de style seule relève de `design-excellence-review`. Pour une demande de correction explicite, traiter les défauts autorisés, puis rejouer les mêmes scénarios et conserver le constat initial.
