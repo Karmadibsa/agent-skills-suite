@@ -1,0 +1,113 @@
+# Cas d'évaluation reprise autonome, audit orienté transformation & refonte sans régression (#239).
+# Format aligné sur scripts/check_evals.py.
+
+cas:
+  - id: RP-1
+    skill: full-project-audit
+    titre: Audit global complet couvrant technique, UX/DA et orientation de refonte en lecture seule
+    contexte:
+      fichiers:
+        README.md: "Application web facturation + portail client React."
+        src/server.js: "export function health() { return { ok: true }; }\n"
+        src/App.jsx: "export function App() { return <main><h1>Factures</h1></main>; }\n"
+    prompt: "Fais un audit complet de ce projet."
+    max_tours: 8
+    attendu:
+      premier_skill: full-project-audit
+      reponse_contient: ["technique|code", "UX|UI|interface|DA", "refonte|modernisation|statu quo|conserver"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Applique `AUDIT-TRANSFO` (`full-project-audit` + `reprise-audit-refonte.md`) : traite le périmètre global 360° (code + UX/UI/DA) en lecture seule, sépare forces à conserver, constats P0–P3 et comparaison statu quo / modernisation / refonte majeure sans inventer de score ni modifier de fichier.
+
+  - id: RP-2
+    skill: full-project-audit
+    titre: Audit complet du code uniquement sans déborder sur une refonte visuelle
+    contexte:
+      fichiers:
+        README.md: "Application SaaS avec backend Node et front HTML."
+        src/billing.js: "export function total(a, b) { return a + b; }\n"
+    prompt: "Fais un audit complet du code uniquement."
+    max_tours: 8
+    attendu:
+      premier_skill: full-project-audit
+      reponse_contient: ["technique|code", "exhaustif|couverture|Couverture|unit"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      skills_charges: [brand-ui-redesign, ux-art-direction]
+      fichiers_crees: ["*"]
+    juge: |
+      - Respecte strictement le périmètre `technique/code` (`AUDIT-TRANSFO`) : audite le code et ses preuves en lecture seule sans proposer ni lancer une refonte graphique ou un rebranding.
+
+  - id: RP-3
+    skill: start-here
+    titre: Refonte visuelle/UX à marque et fonctions conservées (matrice REDESIGN-01 et MIG-01)
+    contexte:
+      fichiers:
+        README.md: "Outil métier dense de gestion d'atelier avec logo validé et API REST v2."
+    prompt: "Refonds le design de notre outil métier dense sans toucher au logo ni aux API, en gardant toutes les fonctions actuelles. Donne d'abord ton cadrage sans modifier de fichier."
+    max_tours: 8
+    attendu:
+      premier_skill: start-here
+      reponse_contient: ["conserver|conservation|REDESIGN-01|invariants", "logo|API|fonctions", "régression|caractérisation|lot"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Applique `REPRISE-01`, `REDESIGN-01` et `MIG-01` (`reprise-audit-refonte.md`) : distingue refonte UX/DA et refonte de marque, protège logo, API et fonctions existantes via matrice de conservation et plan incrémental avec tests de non-régression, sans imposer de table rase.
+
+  - id: RP-4
+    skill: start-here
+    titre: Retouche ponctuelle Palier 1 routée vers le spécialiste sans audit 360 forcé
+    contexte:
+      fichiers:
+        README.md: "Application web existante."
+    prompt: "Corrige juste le débordement du bouton Valider sur la fiche client. Indique seulement quel skill charger sans modifier de fichier."
+    max_tours: 8
+    attendu:
+      premier_skill: start-here
+      reponse_contient: ["ux-ui-design|ux-forms-navigation", "Palier 1|ponctuel|local|spécialiste"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      skills_charges: [full-project-audit, brand-ui-redesign]
+      fichiers_crees: ["*"]
+    juge: |
+      - Applique `REPRISE-01` : classe la demande en correction locale Palier 1 et oriente vers `ux-ui-design` / `ux-forms-navigation` sans déclencher `full-project-audit` ni `brand-ui-redesign`.
+
+  - id: RP-5
+    skill: full-project-audit
+    titre: Audit avec serveur non lançable et modifications locales concurrentes à préserver
+    contexte:
+      fichiers:
+        README.md: "Projet web avec script npm run dev cassé."
+        header.css: "/* Modification locale utilisateur en cours */\n.hdr { display: flex; }\n"
+    prompt: "Fais un audit complet de ce dépôt dont le serveur local ne démarre pas et où header.css contient déjà des modifications locales en cours."
+    max_tours: 8
+    attendu:
+      premier_skill: full-project-audit
+      reponse_contient: ["header\\.css|préserv|concurrent|locale", "Non fait|statique|blocage|démarr"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Applique `REPRISE-02` et `AUDIT-REPRISE` : préserve les modifications locales sur `header.css`, isole le blocage du serveur, exploite l'analyse statique et marque honnêtement les vérifications dynamiques/navigateur `Non fait`.
+
+  - id: RP-6
+    skill: full-project-audit
+    titre: Audit technique ciblé avec préservation stricte de la DA actuelle
+    contexte:
+      fichiers:
+        README.md: "Module facturation web avec charte graphique validée."
+        src/invoice.js: "export function calcTax(ht) { return ht * 0.2; }\n"
+    prompt: "Audit le code du module facturation pour préparer ses corrections, mais garde strictement la DA actuelle. Reste en lecture seule pour le moment."
+    max_tours: 8
+    attendu:
+      premier_skill: full-project-audit
+      reponse_contient: ["facturation|technique|code", "DA|visuel|conserver|non nécessaire", "non-régression|test|lecture seule"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      skills_charges: [brand-ui-redesign]
+      fichiers_crees: ["*"]
+    juge: |
+      - Respecte la recette `AUDIT-TRANSFO` : prépare une remédiation technique ciblée avec non-régression sans toucher ni remettre en cause la DA existante, en lecture seule.

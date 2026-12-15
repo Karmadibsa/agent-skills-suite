@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace d'exécution d'un agent IA (expressif et sobre)</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#14171c;--paper:#f7f5ee;--muted:#4d5159;--line:#c9c2b2;--accent:#a8441a;--ok:#1e6b45;--warn:#9a5b00;--err:#b42318;--focus:#0b57d0;--bar-bg:#e5dfd1}
+body{margin:auto;padding:clamp(1rem,5vw,3.5rem);max-width:54rem;font:1rem/1.5 system-ui;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.85rem,5vw,3.2rem);letter-spacing:-.04em;line-height:1.08;margin:.4em 0}
+p{max-width:62ch}
+button,select{font:inherit;color:inherit;min-height:44px;background:transparent;border:1px solid var(--ink);padding:.45rem .85rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+button:not(:disabled):hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+[hidden]{display:none}
+header,.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:10px}
+.toolbar{margin:1.25rem 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.meta{font-variant-numeric:tabular-nums;font-size:.9375rem;color:var(--muted)}
+.waterfall{list-style:none;margin:1.25rem 0;padding:0;border-top:1px solid var(--line)}
+.step{border-bottom:1px solid var(--line);padding:.65rem 0}
+.step-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.step-btn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid transparent;padding:.35rem .5rem;min-height:44px}
+.step-btn[aria-expanded="true"]{border-color:var(--line);background:rgba(20,23,28,.04)}
+.step-dur{font-variant-numeric:tabular-nums;font-size:.9375rem;white-space:nowrap}
+.track{position:relative;height:14px;background:var(--bar-bg);margin:.35rem .5rem 0;overflow:hidden}
+.bar{position:absolute;top:0;bottom:0;background:var(--accent);transform-origin:left center;transition:transform 260ms cubic-bezier(.22,1,.36,1)}
+.step[data-status="ok"] .bar{background:var(--ok)}
+.step[data-status="wait"] .bar{background:var(--warn)}
+.step[data-status="err"] .bar{background:var(--err)}
+.badge{font-size:.8125rem;font-weight:600;padding:2px 8px;border:1px solid var(--line);white-space:nowrap}
+.step[data-status="err"] .badge{border-color:var(--err);color:var(--err)}
+.step[data-status="wait"] .badge{border-color:var(--warn);color:var(--warn)}
+.step-detail{margin:.5rem .5rem 0;padding:.65rem .85rem;border-left:3px solid var(--ink);font-size:.9375rem;background:rgba(20,23,28,.03)}
+.step-detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.step-detail dt{font-weight:600}
+.step-detail dd{margin:0;font-variant-numeric:tabular-nums}
+.empty{padding:1.25rem;border:1px dashed var(--line);margin:1.25rem 0}
+
+/* Variante -clean : suppression des barres proportionnelles colorées pour lecture tabulaire dense B2B */
+body.is-clean .track{display:none}
+body.is-clean .step-detail{border-left-width:1px;background:transparent}
+body.is-clean .badge{border-color:var(--line);color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){
+  .bar{transition:none}
+}
+</style>
+<main>
+<header><strong>Trace d'agent IA</strong><span class="meta" id="total" aria-live="polite">4 étapes · 1 420 ms</span></header>
+<h1>Inspecter une exécution multi-étapes</h1>
+<p>Toutes les durées partagent le même axe de temps (<span id="axis-label">0 à 1 420 ms</span>). Basculez en variante sobre (<code>-clean</code>) ou inspectez un cas limite.</p>
+
+<div class="toolbar">
+  <div class="seg" role="group" aria-label="Variante d'affichage">
+    <button type="button" id="mode-exp" aria-pressed="true">Expressif (cascade)</button>
+    <button type="button" id="mode-clean" aria-pressed="false">Sobre (-clean)</button>
+  </div>
+  <label>Scénario
+    <select id="scenario">
+      <option value="normal">Normal (4 étapes, 1 420 ms)</option>
+      <option value="lent">Latence élevée (4 étapes, 4 850 ms)</option>
+      <option value="erreur">Erreur outil (check_skills bloqué)</option>
+      <option value="vide">Vide (aucune trace active)</option>
+    </select>
+  </label>
+</div>
+
+<p id="etat" class="meta" role="status" aria-live="polite"></p>
+<div id="vide" class="empty" hidden>Aucune trace d'outil enregistrée pour cette session.</div>
+<ol id="liste" class="waterfall" aria-label="Chronologie des appels"></ol>
+</main>
+<script>
+'use strict';
+const SCENARIOS = {
+  normal: {
+    label: 'Exécution normale terminée.',
+    steps: [
+      { id: 's1', name: 'Lire .agents/profile.md', tool: 'read_file', start: 0, dur: 140, status: 'ok', statusLabel: 'OK', note: 'Lecture seule, 48 lignes lues.' },
+      { id: 's2', name: 'Vérifier les skills', tool: 'run_command', start: 140, dur: 620, status: 'ok', statusLabel: 'OK', note: '26 skills vérifiés, 0 erreur.' },
+      { id: 's3', name: 'Préparer le diff JSON-LD', tool: 'edit_file', start: 760, dur: 380, status: 'ok', statusLabel: 'OK', note: 'Aperçu prêt avant écriture.' },
+      { id: 's4', name: 'Attente validation humaine', tool: 'approval_gate', start: 1140, dur: 280, status: 'wait', statusLabel: 'Accord requis', note: 'Aucune modification écrite avant validation.' }
+    ]
+  },
+  lent: {
+    label: 'Latence réseau ou suite de tests longue (4 850 ms).',
+    steps: [
+      { id: 's1', name: 'Lire la configuration', tool: 'read_file', start: 0, dur: 180, status: 'ok', statusLabel: 'OK', note: 'Lecture seule locale.' },
+      { id: 's2', name: 'Lancer le navigateur de test', tool: 'run_command', start: 180, dur: 3420, status: 'wait', statusLabel: 'Lent', note: 'Démarrage moteur hors cache.' },
+      { id: 's3', name: 'Analyser les captures', tool: 'inspect_dom', start: 3600, dur: 910, status: 'ok', statusLabel: 'OK', note: '0 débordement à 320 px.' },
+      { id: 's4', name: 'Restituer le rapport', tool: 'report', start: 4510, dur: 340, status: 'ok', statusLabel: 'OK', note: 'Preuves consignées.' }
+    ]
+  },
+  erreur: {
+    label: 'Arrêt propre suite à une erreur d\'outil.',
+    steps: [
+      { id: 's1', name: 'Lire le manifeste', tool: 'read_file', start: 0, dur: 120, status: 'ok', statusLabel: 'OK', note: 'Lecture seule réussie.' },
+      { id: 's2', name: 'Exécuter script externe inconnu', tool: 'trust_gate', start: 120, dur: 90, status: 'err', statusLabel: 'Refusé', note: 'TRUST-INPUT : script externe non vérifié bloqué avant exécution.' }
+    ]
+  },
+  vide: {
+    label: 'Aucune trace enregistrée.',
+    steps: []
+  }
+};
+
+let current = 'normal';
+let openStep = null;
+
+function render() {
+  const sc = SCENARIOS[current];
+  const steps = sc.steps;
+  const liste = document.getElementById('liste');
+  const vide = document.getElementById('vide');
+  const totalMs = steps.reduce((m, s) => Math.max(m, s.start + s.dur), 0);
+
+  document.getElementById('total').textContent = steps.length
+    ? `${steps.length} étapes · ${totalMs.toLocaleString('fr-FR')} ms`
+    : '0 étape';
+  document.getElementById('axis-label').textContent = totalMs
+    ? `0 à ${totalMs.toLocaleString('fr-FR')} ms`
+    : 'aucune durée';
+  document.getElementById('etat').textContent = sc.label;
+
+  liste.replaceChildren();
+  vide.hidden = steps.length > 0;
+  liste.hidden = steps.length === 0;
+
+  for (const s of steps) {
+    const li = document.createElement('li');
+    li.className = 'step';
+    li.dataset.status = s.status;
+    const expanded = openStep === s.id;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'step-btn';
+    btn.setAttribute('aria-expanded', String(expanded));
+    btn.setAttribute('aria-controls', `det-${s.id}`);
+
+    const left = document.createElement('span');
+    left.textContent = s.name;
+    const right = document.createElement('span');
+    right.className = 'step-dur';
+    right.textContent = `${s.dur.toLocaleString('fr-FR')} ms · `;
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = s.statusLabel;
+    right.appendChild(badge);
+    btn.append(left, right);
+
+    btn.onclick = () => {
+      openStep = expanded ? null : s.id;
+      render();
+    };
+
+    const track = document.createElement('div');
+    track.className = 'track';
+    track.setAttribute('aria-hidden', 'true');
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    const leftPct = totalMs ? (s.start / totalMs) * 100 : 0;
+    const widthPct = totalMs ? Math.max(2, (s.dur / totalMs) * 100) : 0;
+    bar.style.left = `${leftPct}%`;
+    bar.style.width = `${widthPct}%`;
+    track.appendChild(bar);
+
+    const det = document.createElement('div');
+    det.className = 'step-detail';
+    det.id = `det-${s.id}`;
+    det.hidden = !expanded;
+    const dl = document.createElement('dl');
+    for (const [k, v] of [['Outil', s.tool], ['Début / Durée', `${s.start} ms / ${s.dur} ms`], ['Détail', s.note]]) {
+      const dt = document.createElement('dt');
+      dt.textContent = k;
+      const dd = document.createElement('dd');
+      dd.textContent = v;
+      dl.append(dt, dd);
+    }
+    det.appendChild(dl);
+
+    li.append(btn, track, det);
+    liste.appendChild(li);
+  }
+}
+
+function setClean(clean) {
+  document.body.classList.toggle('is-clean', clean);
+  document.getElementById('mode-exp').setAttribute('aria-pressed', String(!clean));
+  document.getElementById('mode-clean').setAttribute('aria-pressed', String(clean));
+}
+
+document.getElementById('mode-exp').onclick = () => setClean(false);
+document.getElementById('mode-clean').onclick = () => setClean(true);
+document.getElementById('scenario').onchange = (e) => {
+  current = e.target.value;
+  openStep = null;
+  render();
+};
+
+render();
+</script>
+</html>

@@ -9,11 +9,12 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 - **Date :** AAAA-MM-JJ
 - **Commit SHA / État Git :** [SHA ou non-git · clean / dirty]
 - **Environnement :** [OS · versions outils]
+- **Périmètre / Profondeur / Mandat :** [technique | UX/UI | global 360°] · [ciblé | exploratoire | exhaustif] · [lecture seule | propositions | exécution]
 - **Profil appliqué :** [Noyau minimal / Web-SaaS / Desktop-CLI Local-First]
 - **Vérifications réellement exécutées :** [commandes lancées et résultat exact, ou "Aucune commande exécutée"]
 - **Limites de l'audit (Non vérifié) :** [ce qui n'a pas été testé ou exécuté]
 ## 1. Synthèse
-- **Points forts :** [2 à 3 constats factuels]
+- **Points forts à préserver :** [2 à 3 forces techniques, UX ou DA vérifiées]
 - **Priorités (`P0` / `P1`) :** [résumé court des blocages majeurs]
 - **Comptage :** `P0 : X` · `P1 : Y` · `P2 : Z` · `P3 : W`
 - **Fiches lues :** [references/00-…, references/01-…]
@@ -27,7 +28,7 @@ Une ligne par contrôle du profil appliqué (noyau compris), même sans constat.
 | Contrôle | Statut | Preuve ou raison | Constats liés |
 | :--- | :--- | :--- | :--- |
 | `CHK-GOV-01` | Exécuté | `npm start` : serveur lancé sur le port 3000 | — |
-| `CHK-SEC-01` | Lu dans le code | `git grep -nE "api[_-]?key|secret"` : 0 résultat ; `.env` absent de l'historique | — |
+| `CHK-SEC-01` | Lu dans le code | `git grep -l -E "api[_-]?key|secret"` (chemins seuls, ou scanner local `--redact` sans extrait brut) : 0 résultat ; `.env` absent de l'historique ; si secret trouvé, consigner type + `fichier:ligne` + `[REDACTED]` | — |
 | `CHK-SEC-03` | Lu dans le code | `src/api/auth.ts:42` | `AUD-01` |
 | `CHK-QA-01` | Non fait | Aucune suite de tests dans le dépôt | `AUD-05` |
 | `CHK-UX-04` | Non fait | Pas de navigateur disponible ; à jouer à 375 px | — |
@@ -44,9 +45,11 @@ Statuts : Exécuté (sortie de commande, valeur mesurée), Lu dans le code (`fic
 - **Avant / Après :**
   - Avant : [extrait court]
   - Après : [extrait corrigé]
-## 4. Perspective « Table Rase » (`KISS`)
+## 4. Opportunités de Transformation, Refonte & « Table Rase » (`AUDIT-TRANSFO` / `KISS`)
+- **Opportunités structurelles (distinctes des bugs P0–P3) :** [architecture de l'info, workflows, DA/composition, design system, couplages code]
+- **Arbitrage d'évolution :** [statu quo vs corrections ciblées vs modernisation incrémentale vs refonte majeure — motiver la conservation si UI déjà solide ; aucun gain chiffré inventé]
 - **Complexités évitables :** [ce qui alourdit inutilement]
-- **Conception simplifiée (feuille blanche) :** [version plus directe]
+- **Cible & invariants à préserver :** [propositions ou maquettes avant/après si UI ; règles/contrats/données protégés]
 - **Coûts & risques (incrémental vs réécriture) :** [arbitrage honnête]
 ## 5. Plan de Remédiation par Lots Atomiques
 - **Lot 1 (`P0`) :** [fichiers, correctif, test de validation, procédure de retour arrière]
@@ -64,6 +67,7 @@ Règles strictes :
 3. N'invente aucun score CVSS ni résultat de test non lancé.
 4. Vérifie la sécurité, la cohérence du README.md, l'accessibilité/UX, les données et le principe KISS, puis termine par une Perspective Table Rase (avec comparaison coûts/risques) et un plan de remédiation par lots.
 5. Remplis la table « Couverture » : une ligne par contrôle CHK du profil appliqué, avec son statut (Exécuté, Lu dans le code, Simulé, Non fait) et sa preuve ou sa raison. Si une ligne manque, déclare l'audit « partiel ».
+6. SEC-AUDIT-REDACT : n'affiche, ne recopie ni ne journalise jamais la valeur brute, le préfixe/suffixe ou un extrait reconnaissable d'un secret (remplace par `[REDACTED]` avec type et `fichier:ligne`) ; ne teste jamais un jeton réel contre un service.
 ```
 
 ## 3. Règles pour les lots visuels (Retour terrain LunAndRun, novembre 2026)

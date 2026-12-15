@@ -60,8 +60,21 @@ try {
     await press('#toggle');
     await press('.actions button:first-child');
     await page.waitForFunction(()=>document.querySelector('#etat').textContent==='Arrêt en A.');
+
+    await open('ux-component-library','trace-waterfall');
+    assert.equal(await page.locator('#liste .step').count(),4);
+    await press('#liste .step:first-child .step-btn');
+    assert.equal(await page.locator('.step-detail:visible').count(),1);
+    await press('#mode-clean');
+    assert.ok(await page.evaluate(()=>document.body.classList.contains('is-clean')));
+    assert.equal(await page.locator('.track:visible').count(),0);
+    await page.selectOption('#scenario','erreur');
+    assert.equal(await page.locator('#liste .step').count(),2);
+    await page.selectOption('#scenario','vide');
+    assert.ok(await page.locator('#vide').isVisible());
+
     assert.deepEqual(errors,[]);
-    console.log('Décision, brouillon et interruption au clavier · 320 px · '+reducedMotion);
+    console.log('Décision, brouillon, interruption et trace-waterfall au clavier · 320 px · '+reducedMotion);
     await page.close();
   }
 } finally { await browser.close(); }

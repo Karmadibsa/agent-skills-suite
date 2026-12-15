@@ -37,6 +37,8 @@ jobs:
         run: node --check website/app.js
       - name: Détecteur de durées et de délais CSS
         run: node --test scripts/test_motion_times.mjs
+      - name: Sécurité et minimisation du module de retours (#240)
+        run: node --test scripts/test_feedback_security.mjs
       - name: Tests du vérificateur de la bibliothèque de composants
         run: python scripts/test_check_components.py
       - name: Bibliothèque de composants (catalogue, démos, ressources externes)

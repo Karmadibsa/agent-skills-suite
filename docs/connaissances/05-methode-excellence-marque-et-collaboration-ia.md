@@ -35,3 +35,12 @@ Comment passer de « zéro bug visible » à un produit singulier, mesurable ave
 - **3 paliers d'autonomie (`[COOP-01]`)** : (1) lecture/diagnostic libres, (2) édition locale réversible sur branche dédiée en préservant toute modification hors session (`remotion-dev/skills`), (3) **blocage humain obligatoire** avant tout `push`, fusion `main`/`dev`, suppression ou dépense.
 - **Autocontrôle sans théâtre (`[CRIT-01..02]`)** : un agent relit sa sortie avec au moins 1 scénario d'échec concret (pré-mortem) et 1 test exécutable, sans jamais simuler une « note de confiance 97 % ».
 - **Capitalisation fermée (`[CAP-02]`)** : un retour terrain n'est bouclé que lorsqu'il produit (1) règle datée avec contre-exemple dans `references/` ou `.agents/profile.md` et (2) contrôle automatisé (`scripts/`) ou scénario (`evals/`).
+
+---
+
+## 6. Reprise d'existant, audit orienté transformation & refonte sans régression (`#239`)
+
+- **Routage par intention (`[REPRISE-01]`)** : le mot « refonte » n'implique ni table rase technique ni rebranding automatique. Distinguer retouche locale (Palier 1), reprise simple, audit technique pur, audit UX/UI, audit global 360°, refonte visuelle/UX à marque conservée et refonte globale marque+UI (`brand-ui-redesign`).
+- **Archéologie avant conception (`[REPRISE-02]`)** : recouper documentation, historique Git, routeur, API, tests et CSS en lecture seule initiale en préservant le travail concurrent ; si le serveur ne démarre pas, noter les essais dynamiques `Non fait`.
+- **Périmètre × Profondeur × Mandat (`[AUDIT-TRANSFO]`)** : séparer *global 360°* et *exhaustif*, analyser aussi qualité positive et DA sur les interfaces, et arbitrer honnêtement entre statu quo, corrections ciblées, modernisation et refonte majeure.
+- **Matrice de conservation & migration (`[REDESIGN-01]`, `[MIG-01]`)** : fixer avant maquette ce qui reste immuable (contrats, droits, données, marque), caractériser l'existant par tests avant modification, livrer par lots réversibles (`tokens → nav → composants → écrans`) et rejouer les mêmes scénarios avant/après.

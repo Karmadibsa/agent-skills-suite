@@ -243,7 +243,7 @@ Ajouter, corriger ou auditer le module de signalement contextuel « Bug ou idée
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `ux-feedback-module/references/08-bug-ou-idee-feedback-contextuel.md` | Fondements, spécification technique et fonctionnelle, matrice de 15 tests QA, prompt d'implémentation | À chaque ajout, modification ou audit du module |
+| `ux-feedback-module/references/08-bug-ou-idee-feedback-contextuel.md` | Fondements, spécification minimisée (`PRIV-FEEDBACK`), filtrage allowlist, opt-in diagnostics, matrice QA (18 tests) et prompt | À chaque ajout, modification ou audit du module |
 
 ## ux-forms-navigation
 

@@ -12,6 +12,9 @@ Principe retenu : **un skill = une mission autonome distincte** avec déclencheu
 | `ux-research-validation` (#77/#111) | **Enrichir existant d'abord** | Couvrir protocole utilisateur / tests dans `project-discovery-validation` ; scinder plus tard seulement si besoin autonome prouvé |
 | `project-memory-context` (#53/#54) | **Intégré dans l'existant** | Porté par `product-spec-docs` (fiche `03`) + `start-here` (`sessions-en-parallele.md`) + `check_skills.py --budget` |
 | `brand-identity-design` / `brand-ui-redesign` (#72/#112) | **Créé (24e skill `brand-ui-redesign`)** | Mission autonome bout-en-bout demandée : refonte globale de zéro (image de marque, sémiotique, logo SVG, planches, design system, maquettes et migration par lots), en lien avec `ux-art-direction` et `ux-ui-design` |
+| `ux-fundamentals-audit` | **Créé (25e skill)** | Audit dédié des fondamentaux d'interface et transitions aller/retour orientées avec preuves navigateur |
+| `seo-geo` (#233–#236) | **Créé (26e skill — GO validé)** | Mission autonome vérifiable (HTML indexable, canoniques, `robots.txt` recherche vs entraînement IA, `Schema.org` 1:1, `llms.txt` en `[N6]`) distincte de la QA et du déploiement |
+| Reprise d'existant & Sécurité skills (#239, #240) | **Enrichi l'existant (0 nouveau skill)** | Intégrés dans `start-here`, `full-project-audit`, `ux-fundamentals-audit`, `ux-feedback-module`, `brand-ui-redesign`, `design-excellence-review`, `ux-art-direction`, `ux-component-library` et `shared/skill-preamble.md` |
 | `knowledge-research-validation` (#97) | **Intégré en fiche transverse** | Porté par `start-here/references/gouvernance-connaissances.md` + contrôle IDs dans `check_skills.py` |
 | `creative-production` (#55/#73) | **Différé (enrichir existant)** | `ux-art-direction`, `ux-motion-design` et `presentation-html` couvrent le besoin actuel |
 | `product-analytics` (#122) | **Différé** | Relier à `ux-dataviz-admin` (fiche `11`) et `project-discovery-validation` tant qu'aucun workflow autonome n'est requis |
@@ -53,4 +56,19 @@ Plusieurs fiches ou fonctionnalités existent déjà dans le dépôt mais leurs 
 | **G8. Évaluation IA, apprentissage & coordination** | `#146`, `#169`, `#170`, `#171`, `#172`, `#173` | `start-here`, `evals/`, `clean-code-security` (`05`) | Mesurer par `run_evals.py` et `compare_skills.py` plutôt que d'ajouter des fiches théoriques |
 
 **Consigne stricte de gestion GitHub** : aucune de ces issues n'est fermée automatiquement sur simple papier ; chaque grappe ou issue se ferme uniquement après intégration vérifiée **ou** accord explicite de fusion en doublon.
+
+---
+
+## 4. État consolidé au 15 décembre 2026 (`#121`)
+
+- **Corpus publié sur `origin/main` (`11707a6` / `2eaf15c`)** : **26 skills** conformes `agentskills.io`, **0 erreur / 0 avertissement** (`check_skills.py --strict`), contrôle automatique des liens Markdown internes (`#230`), 3 exemples autonomes testés au clavier (`#231`), pilote de reprise humaine (`#225`), audit des 14 dépôts (`#229`), `seo-geo` corrigé (`#233`–`#236`), 6 cahiers RAG (`docs/connaissances/01..06`) et les **8 grappes `G1–G8`** (`89` issues `M3`/`M4` exclusivement côté skills) intégrées et sourcées `[N1]`–`[N6]`.
+- **Compléments prêts sur `feat/reprise-audit-refonte-239`** (en attente de fusion dans `dev`/`main`) :
+  - **`#240`** : `SEC-AUDIT-REDACT`, `PRIV-FEEDBACK` (`ux-feedback-module` `2.0.0` + `website/feedback/feedback.js` allowlist & opt-in 60 s purgé + `test_feedback_security.mjs` branché en CI), `TRUST-INPUT` et 3 évals hostiles `SEC-1..3` ;
+  - **`#239`** : fiche `reprise-audit-refonte.md`, harmonisation des 5 skills d'audit/refonte et 6 évals `RP-1..6` ;
+  - **`#232` (volet skills)** : 4e exemple autonome `trace-waterfall.html` (expressif & `-clean`, testé au clavier à 320 px).
+- **Reste réel au backlog** :
+  - Évals réelles Claude Code payantes (`#8`, `#32`, `#53`, `#54`) + recontrôle externe `skills.sh`/Snyk après publication ;
+  - Recette humaine physique & lecteur d'écran (`#211`) ;
+  - Vitrine, catalogue `website/composants/` & NotebookLM (`#6`, `#7`, `#67`, `#123`–`#127`, `#188`, `#227`, `#228`, `#232`, `#237` sur `dev`) ;
+  - Benchmarks externes & extensions catalogue `M4` (`#33`–`#36`, `#60`–`#64`, `#68`–`#69`, `#178`–`#180`, `#183`–`#184`).
 

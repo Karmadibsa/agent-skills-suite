@@ -24,6 +24,7 @@ Ne jamais charger toutes les fiches : repérer 2 à 5 signaux ci-dessous et lire
 | Graphiques, indicateurs, graphes de flux, séries | Choix de représentation, qualité des données, séries/incertitude | `ux-dataviz-admin` (`11`, `12`, `13`) |
 | Flux techniques, pannes, droits, données critiques | Automates d'états, fiabilité, tolérance aux pannes, RGPD/sécurité | `clean-code-security` (`06`, `07`, `08`), `api-data-architecture` (`04`, `05`) |
 | Perf, latence, observabilité, revue finale | Core Web Vitals, seuils Nielsen, revue d'excellence | `qa-perf-observability` (`04`), `design-excellence-review` (`01`) |
+| Reprise d'existant, audit orienté transformation ou refonte sans régression | Archéologie logicielle, périmètre/mandat, conservation, non-régression | `start-here` (`reprise-audit-refonte`), `full-project-audit`, `ux-fundamentals-audit`, `design-excellence-review` |
 | Produit flou, arbitrage MVP, risques | JTBD, contre-argument, invalidation, TCO | `project-discovery-validation` (`00`, `02`) |
 
 ## 3. Protocole d'approfondissement autonome (en 4 temps)
