@@ -1,9 +1,46 @@
 """Tests de régression du vérificateur. Usage : python scripts/test_check_skills.py"""
 import sys
+import tempfile
+import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import check_skills as c  # noqa: E402
+from check_links import check_links
+
+
+class MarkdownLinks(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.source = self.root / "docs" / "guide.md"
+        self.source.parent.mkdir()
+        (self.root / "mon guide.md").write_text("# Étape 1\n## Suite\n## Suite", encoding="utf-8")
+
+    def errors(self, body):
+        self.source.write_text(body, encoding="utf-8")
+        return list(check_links(self.root, [self.source]))
+
+    def test_valid(self):
+        self.assertEqual(self.errors('# Page\n[lien](#page) [a](../mon%20guide.md#%C3%A9tape-1) '
+                                     '[b](<../mon guide.md#suite-1> "Titre")'), [])
+
+    def test_missing(self):
+        errors = self.errors("Exemple\n[ici](absent.md) ![image](image.svg)\n[ref]: autre.md")
+        self.assertEqual(len(errors), 3)
+        self.assertIn("docs/guide.md:2:", errors[0])
+
+    def test_dead_fragment(self):
+        self.assertIn("ancre introuvable", self.errors("[ici](../mon%20guide.md#perdu)")[0])
+
+    def test_fences_and_external(self):
+        self.assertEqual(self.errors("~~~~md\n[x](absent)\n~~~\n[x](absent)\n~~~~\n"
+                                     "```\n[x](absent)\n```\n`[x](absent)` "
+                                     "[a](https://exemple.fr) [b](mailto:test@example.org)"), [])
+
+    def test_reject_outside_root(self):
+        self.assertEqual(len(self.errors("[x](../../)")), 1)
 
 
 def test_yaml_invalide_detecte() -> None:
@@ -39,3 +76,4 @@ if __name__ == "__main__":
     for t in tests:
         t()
     print(f"{len(tests)} tests réussis.")
+    unittest.main()

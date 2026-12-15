@@ -16,6 +16,7 @@ Contrôles :
 - les fiches partagées (registre 00B) sont des copies identiques de leur source ;
 - aucun ID de règle en double dans le registre 00B ;
 - l'index global skills/start-here/references/index-fiches.md est à jour ;
+- en mode strict, les liens locaux et les ancres Markdown de skills, docs et evals existent ;
 - aucun tableau aplati par un export Google Docs (suite de lignes courtes isolées).
 """
 from __future__ import annotations
@@ -287,6 +288,11 @@ def main() -> int:
     for f in md_files:
         for line in flattened_runs(read(f)):
             errors.append(f"{f.relative_to(ROOT).as_posix()}:{line}: tableau probablement aplati (lignes courtes isolées)")
+    if "--strict" in sys.argv:
+        from check_links import check_links
+        sources = (f for folder in ("skills", "docs", "evals")
+                   for f in sorted((ROOT / folder).rglob("*.md")))
+        errors.extend(check_links(ROOT, sources))
     for w in warnings:
         print(f"avertissement : {w}")
     for e in errors:

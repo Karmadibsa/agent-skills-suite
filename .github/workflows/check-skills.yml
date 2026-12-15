@@ -25,7 +25,7 @@ jobs:
         run: python scripts/test_check_skills.py
       - name: Couverture des parcours UI
         run: python scripts/test_check_coverage.py
-      - name: Frontmatter YAML, références, bloc commun, index et tableaux
+      - name: Frontmatter YAML, références, bloc commun, index, tableaux et liens Markdown
         run: python scripts/check_skills.py --strict
       - name: Tests du format des cas d'évaluation
         run: python scripts/test_check_evals.py
