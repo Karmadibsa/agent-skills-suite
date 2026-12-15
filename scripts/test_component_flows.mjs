@@ -46,22 +46,28 @@ async function expectStatus(page, text) {
 export async function testComponentFlows(browser, base) {
   const context = await browser.newContext({ hasTouch: true });
   const errors = [];
-  const page = await context.newPage();
-  page.setDefaultTimeout(5000);
-  page.on('pageerror', (err) => errors.push(err.message));
+  context.setDefaultTimeout(5000);
+  context.on('weberror', err => errors.push(err.error().message));
   // Capture isolée, ne jamais modifier le presse-papiers de la machine.
-  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
+  await context.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {
     value: { writeText: async (s) => { window.copied = s; } },
   }));
   try {
     for (const [slug, flow] of Object.entries(flows)) {
       for (const [mode, width, theme] of [['click', 1440, 'light'], ['tap', 375, 'dark'], ['press', 320, 'light']]) {
+        // Mesurer le premier rendu sans hériter de la navigation du catalogue.
+        const page = await context.newPage();
         await page.setViewportSize({ width, height: 812 });
         await page.emulateMedia({ reducedMotion: mode === 'click' ? 'no-preference' : 'reduce' });
         await page.goto(base + '/composants/' + slug + '/demo.html?theme=' + theme);
         await page.evaluate(() => document.fonts.ready);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, slug);
-        assert.equal(await page.evaluate(() => document.getAnimations().length), 0);
+        const animations = await page.evaluate(() => document.getAnimations().map(a => ({
+          type: a.constructor.name, nom: a.animationName || a.transitionProperty,
+          cible: a.effect?.target?.tagName, pseudo: a.effect?.pseudoElement,
+          etat: a.playState, duree: a.effect?.getTiming().duration,
+        })));
+        assert.deepEqual(animations, [], slug+' '+mode+' '+JSON.stringify(animations));
         const snapshot = await page.locator('main').ariaSnapshot();
         assert.match(snapshot, /button|slider/);
         assert.match(snapshot, /status/);
@@ -81,7 +87,9 @@ export async function testComponentFlows(browser, base) {
           } else await control[mode]();
         };
         await flow(page, act);
+        await page.close();
       }
+      const page = await context.newPage();
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(base + '/composants/?retours=0#' + slug);
       const dialog = page.locator('#comp-dialog');
@@ -111,13 +119,13 @@ export async function testComponentFlows(browser, base) {
       const standalone = await page.evaluate(() => window.copied);
       assert.match(standalone, /--ui-text:/);
       const isolated = await context.newPage();
-      isolated.on('pageerror', (err) => errors.push(err.message));
       await isolated.setContent(standalone);
       await flow(isolated, async (selector) => {
         const control = isolated.locator(selector);
         if (await control.getAttribute('aria-disabled') !== 'true') await control.click();
       });
       await isolated.close();
+      await page.close();
       console.log('Parcours vérifié : ' + slug);
     }
     assert.deepEqual(errors, []);
