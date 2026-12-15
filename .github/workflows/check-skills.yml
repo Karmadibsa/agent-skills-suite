@@ -53,9 +53,9 @@ jobs:
           npx playwright install --with-deps chromium
           node scripts/test_reprise.mjs
           node scripts/test_exemples.mjs
+          node scripts/test_component_studio.mjs
           node scripts/smoke_site.mjs
           node scripts/smoke_site.mjs --flows --journey --charts --knowledge
-          node scripts/test_component_studio.mjs
       - name: Installation d'un skill seul (copie isolée)
         run: |
           tmp="$(mktemp -d)"

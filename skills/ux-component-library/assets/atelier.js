@@ -78,16 +78,20 @@
       if (revision === fileRevision) $('file-status').textContent = 'Image illisible. Essayez un JPEG ou PNG de moins de 12 Mo.';
     }
   };
-  $('png').onclick = () => {
-    lens.draw();
-    lens.canvas.toBlob(blob => {
-      if (!blob) { $('file-status').textContent = 'Export impossible.'; return; }
-      const link = document.createElement('a');
-      link.download = 'traverse.png';
-      link.href = URL.createObjectURL(blob);
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-    });
+  $('png').onclick = event => {
+    // Surface bornée à 900 × 900. Le lien garde le geste réel, même après
+    // un autre téléchargement. Aucun clic synthétique différé par toBlob.
+    const link = event.currentTarget;
+    try {
+      lens.draw();
+      const png = lens.canvas.toDataURL('image/png');
+      if (!png.startsWith('data:image/png;base64,')) throw Error();
+      link.href = png;
+      setTimeout(() => { link.href = '#verre'; }, 0);
+    } catch {
+      event.preventDefault();
+      $('file-status').textContent = 'Export impossible. Revenez au tissu puis réessayez.';
+    }
   };
 
   // Le mois et la dernière intention déterminent ensemble le résultat.
