@@ -171,6 +171,18 @@ Référentiel de mise en version (SemVer 2.0.0), de builds reproductibles, de pu
 
 Pas de fiche listée dans la table de routage : lire le SKILL.md.
 
+## seo-geo
+
+Audit et mise en œuvre du SEO technique (HTML sémantique, indexation, canonical, hreflang, sitemap.xml, robots.txt, Schema.org JSON-LD, Open Graph) et du GEO honnête (gouvernance des crawlers IA, contenu structuré citable, statut [N6] de llms.txt), sans bulls…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `seo-geo/references/00-cadre-et-limites-preuves.md` | Qualification du site, paliers d'intervention, séparation `[N3]`/`[N4]` vs `[N6]` et interdiction des promesses SEO/GEO | Toujours, avant un audit ou une conception complète |
+| `seo-geo/references/01-socle-technique-indexation.md` | Rendu HTML/SSR indexable, hiérarchie Hn, `<title>`, meta, Open Graph, `canonical`, `hreflang`, statuts HTTP, `robots.txt`, `sitemap.xml` | Création ou audit des pages publiques et de l'indexation |
+| `seo-geo/references/02-donnees-structurees-schema.md` | Balisage `Schema.org` en JSON-LD (`Person`, `WebSite`, `SoftwareApplication`, `Article`, `BreadcrumbList`) et règle de véracité 1:1 | Dès qu'on veut décrire explicitement les entités d'une page |
+| `seo-geo/references/03-geo-citabilite-et-crawlers-ia.md` | Politique bots IA (recherche vs entraînement) dans `robots.txt`, structure citable, entités `sameAs`, statut `[N6]` de `llms.txt` | Quand l'utilisateur demande visibilité IA / GEO / ChatGPT / Perplexity / Claude |
+| `seo-geo/references/04-audit-recette-et-anti-slop.md` | Liste noire anti-slop SEO (pages satellites, stuffing, cloaking, faux avis) et protocole de recette exécutable avec preuves | En fin de chantier ou lors d'un audit d'un site existant |
+
 ## synthetic-data
 
 Règles et recettes pour créer des fausses données cohérentes, sans aucune vraie personne — démos, captures d'écran, tests, formation, présentations et jeux d'évaluation d'une IA. Distributions plausibles (montants log-normaux, saisonnalité, calendrier françai…

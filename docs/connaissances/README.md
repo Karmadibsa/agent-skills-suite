@@ -2,11 +2,11 @@
 
 Version du 14 décembre 2026 · Issues liées : [#123](https://github.com/Karmadibsa/agent-skills-suite/issues/123) (vulgarisation) et [#228](https://github.com/Karmadibsa/agent-skills-suite/issues/228) (export RAG & NotebookLM).
 
-Ce dossier rassemble en **5 cahiers autonomes, vulgarisés et sourcés** l'ensemble des principes, arbitrages techniques, sciences de l'interface et mécanismes tirés de notre veille (y compris l'audit code source des 14 dépôts `#229`). Chaque cahier rappelle les **identifiants exacts de règles** (`[ACC-01]`, `[ENG-02]`, `[ARCH-01]`…) et les **niveaux de preuve** `[N1]`–`[N6]`, sans mélanger norme légale, science publiée et préférence éditoriale.
+Ce dossier rassemble en **6 cahiers autonomes, vulgarisés et sourcés** l'ensemble des principes, arbitrages techniques, sciences de l'interface et mécanismes tirés de notre veille (y compris l'audit code source des 14 dépôts `#229` et le skill candidat `seo-geo` `#233`). Chaque cahier rappelle les **identifiants exacts de règles** (`[ACC-01]`, `[ENG-02]`, `[ARCH-01]`…) et les **niveaux de preuve** `[N1]`–`[N6]`, sans mélanger norme légale, science publiée et préférence éditoriale.
 
 ---
 
-## 1. Sommaire des 5 cahiers
+## 1. Sommaire des 6 cahiers
 
 | Cahier | Thèmes couverts | Skills sources |
 |---|---|---|
@@ -15,6 +15,7 @@ Ce dossier rassemble en **5 cahiers autonomes, vulgarisés et sourcés** l'ensem
 | [03 — Motion, moteurs d'animation, matières optiques & 14 dépôts](03-motion-moteurs-matieres-et-14-repos.md) | 12 principes d'animation transposés, raccords cinéma, matières optiques (`Liquid Glass`, `Acrylic`, `Mica`), design génératif borné, et **mécanique interne des 14 dépôts** (`Motion`, `Anime.js`, `Ola`, `Konva`, `Motion Canvas`, `affectUI`, etc.) | `ux-motion-design` (`04`, `05`), `ux-art-direction` (`12`), audit `#229` |
 | [04 — Ingénierie, architecture, données, temps réel & résilience](04-ingenierie-architecture-donnees-et-resilience.md) | Monolithe modulaire, graphes DAG, dette/DevEx, systèmes distribués, loi de Little/files d'attente, DDD pragmatique, algorithmique & concurrence (`AbortController`, `409`), pipelines idempotents, contrats API & RGPD, séries temporelles/incertitude, FinOps, RAM 3 clichés, builds reproductibles & config *fail-fast* | `clean-code-security` (`09`, `10`), `api-data-architecture` (`06`), `ux-dataviz-admin` (`14`), `qa-perf-observability` (`02`), `release-deployment` (`01`) |
 | [05 — Méthode, excellence, marque, atlas & collaboration IA](05-methode-excellence-marque-et-collaboration-ia.md) | 8 principes maison (`EXC-01`), évaluation positive & `HEART`, processus créatif Double Diamond, co-conception réelle vs personas simulés, *Distinctive Brand Assets*, atlas des référentiels 4 couches, gouvernance scientifique `[KNOW-01..05]`, qualité composants (`CQF`/`CDS`), `AdvancedFilterBuilder`, paliers d'autonomie IA & capitalisation | `design-excellence-review`, `project-discovery-validation`, `brand-ui-redesign`, `ux-component-library`, `start-here` |
+| [06 — SEO technique vérifiable & GEO honnête *(candidat #233)*](06-seo-technique-et-geo-honnete.md) | HTML initial indexable, métadonnées, `canonical`/`hreflang`, `robots.txt` (recherche vs entraînement IA) & `sitemap.xml`, `Schema.org` JSON-LD 1:1, citabilité éditoriale, statut `[N6]` de `llms.txt` et liste noire anti-slop SEO | `seo-geo` (`00`–`04`) *(candidat soumis à audit)* |
 
 ---
 
@@ -31,8 +32,8 @@ Ce dossier rassemble en **5 cahiers autonomes, vulgarisés et sourcés** l'ensem
 
 ## 3. Utilisation directe avec NotebookLM / RAG (`#228`)
 
-Les 5 cahiers `01`–`05` + [l'audit des 14 dépôts](../audit/2026-12-14-audit-14-repos-motion-ui.md) + [le registre central 00B](../../skills/ux-ui-design/references/00B-registre-central-regles.md) forment **7 sources propres, dédupliquées et prêtes à importer** dans NotebookLM (sans importer les 4 copies synchronisées de `00B` ni les 25 préambules répétés) :
+Les 6 cahiers `01`–`06` + [l'audit des 14 dépôts](../audit/2026-12-14-audit-14-repos-motion-ui.md) + [le registre central 00B](../../skills/ux-ui-design/references/00B-registre-central-regles.md) forment **8 sources propres, dédupliquées et prêtes à importer** dans NotebookLM (sans importer les 4 copies synchronisées de `00B` ni les préambules répétés) :
 
-1. **Importer ces 7 fichiers Markdown** dans un carnet NotebookLM dédié.
+1. **Importer ces 8 fichiers Markdown** dans un carnet NotebookLM dédié.
 2. **Poser comme consigne système du carnet** : *« Cite toujours l'identifiant exact de règle (`[ACC-04]`, `[ENG-02]`…) et son niveau `[N1]`–`[N6]` ; distingue obligation légale, étude scientifique limitée et décision interne ; réponds "non couvert dans les sources" hors périmètre. »*
 3. **Recette** : tester 5 requêtes réelles (ex. *« WCAG 1.4.12 oblige-t-il `line-height: 1.5` par défaut ? »* → doit répondre **Non**, elle vérifie que l'interface résiste quand l'utilisateur l'impose `[ACC-04][N1]`).
