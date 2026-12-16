@@ -2,13 +2,38 @@
 
 Statut : référentiel Motion design · Skill : ux-motion-design. Sources au §8.
 
-## 1. Trois niveaux d'intensité
+> **Philosophie directrice** : une interface doit sembler **vivante, continue et réactive, sans que ses animations deviennent un obstacle à son utilisation**. Les préférences d'accessibilité (`prefers-reduced-motion`, WCAG 2.3.3, 2.2.2, 2.3.1 [N1]) priment toujours sur le profil choisi.
 
-| Niveau | Ce que fait le mouvement | Exemples d'usage | Ce qu'on s'autorise |
+## 1. Trois profils d'intensité (à adapter à la direction artistique)
+
+| Profil | Contexte type | Ce que fait le mouvement | Ce qu'on s'autorise |
 | --- | --- | --- | --- |
-| **Sobre** | Explique un changement, puis s'efface | Outil métier, back-office, soutenance académique | Fondus et glissements courts (150–300 ms), morphing d'objets, barres qui poussent |
-| **Expressif** (en présentation : « éditorial motion ») | Porte la marque et rythme la lecture | Site vitrine, pitch, lancement, page produit | En plus : titres animés mot à mot, révélations par masque, tracés SVG, transitions de chapitre en balayage, profondeur à l'entrée, compteurs |
-| **Spectaculaire** | Est le message lui-même | Keynote produit, page d'événement, portfolio, ouverture de film | En plus : séquences longues pilotées par le défilement, scènes en couches, typographie plein écran, mouvement d'ambiance sur les écrans de respiration |
+| **Sobre — Utilitaire** | ERP, administration, applications professionnelles, outils métier | Explique un changement d'état, puis s'efface | Fondus et glissements courts (120–240 ms), transitions d'état nettes, zéro décalage bloquant sur saisie ou alerte |
+| **Équilibré — Standard** | SaaS, applications mobiles, plateformes interactives | Assure la continuité entre vues et révèle sans ralentir | Transitions de vue, FLIP sur tris/filtres, micro-interactions tactiles, cascades courtes (`<= 340 ms`), ressorts retenus |
+| **Expressif — Immersif** | Portfolio, sites créatifs, storytelling, expériences de marque | Porte la direction artistique et orchestre la découverte | Typographie cinétique, masques, tracés SVG, scènes pilotées par le scroll, parallaxe légère (toujours coupée en mouvement réduit) |
+
+> **Important** : un profil **Sobre** n'est pas synonyme de `prefers-reduced-motion` (il garde les repères utiles), et un profil **Expressif** ne justifie jamais une animation bloquante, du scroll hijacking ou une atteinte WCAG `[N1]`.
+
+### Les 16 notions techniques du Motion Design System
+
+| Catégorie | Notion technique | Fonction |
+| --- | --- | --- |
+| Scroll | **Scroll Reveal** | Apparition progressive d'un élément lors de l'entrée dans le champ |
+| Scroll | **Scroll-triggered Animation** | Déclenchement à durée fixe au passage d'un seuil de défilement |
+| Scroll | **Scroll-driven Animation** | Progression continue et réversible liée directement à la position de scroll |
+| Scroll | **Parallax Scrolling** | Décalage de plans à vitesses distinctes pour un effet de profondeur modéré |
+| Scroll | **Scrollytelling** | Narration synchronisée avec le défilement |
+| Layout | **Layout Animations** | Réorganisation fluide d'une grille, liste ou panneau sans saut sec |
+| Layout | **Shared Element Transitions** | Continuité visuelle d'un objet partagé entre deux vues |
+| Interaction | **State Transitions** | Changements d'état animés (onglet, filtre, validation, thème) |
+| Interaction | **Micro-interactions** | Retour visuel immédiat aux actions de l'utilisateur |
+| Physique | **Spring Animations** | Mouvements naturels régis par rigidité (`Stiffness`) et amortissement (`Damping`) |
+| Technique | **FLIP Animation** | Calcul *First–Last–Invert–Play* performant sur `transform` pour animer une disposition |
+| Chorégraphie | **Staggered Animation** | Apparition successive et hiérarchisée de plusieurs éléments (`<= 6–8`) |
+| Chorégraphie | **Assembly Animation** | Construction progressive d'un composant (contours, repères, données) |
+| Chorégraphie | **Enter/Exit Animations** | Apparition et disparition distinctes (`sortie ≈ 60 %` de l'entrée) |
+| Continuité | **Interruptible Motion** | Animation immédiatement interrompue ou redirigée si l'utilisateur agit |
+| Continuité | **Reversible Motion** | Animation symétrique et propre au retour comme en sens inverse |
 
 Choisir le niveau selon le public et la préférence déjà exprimée. Pour une exploration demandée, comparer les trois intensités sur le même contenu. Pour une réalisation courante, proposer le geste utile et son alternative immobile si la décision est ouverte. Une même vitrine peut réserver une entrée expressive à l’affiche et garder le formulaire immédiat. [N5]
 
@@ -28,9 +53,37 @@ Les principes de l'animation traditionnelle [Thomas & Johnston 1981], repris pou
 
 Une animation aide quand elle montre un changement que le public doit comprendre et qu'elle reste assez simple pour être suivie ; sinon, une image fixe fait aussi bien [Tversky 2002, N2].
 
-## 3. Le système de mouvement (à écrire en variables)
+## 3. Les 10 paramètres du Motion Design System & technologies
 
-### Courbes
+Standardiser ces 10 paramètres à l'échelle de l'application garantit une signature cohérente :
+
+| Paramètre | Fonction | Sobre (Utilitaire) | Équilibré (Standard) | Expressif (Immersif) |
+| --- | --- | --- | --- | --- |
+| **Duration** | Durée d'exécution | `120–220 ms` | `200–420 ms` | `320–900 ms` |
+| **Easing** | Accélération et décélération | `--ease-out` serré | `--ease-out` / `--ease-in-out` | Courbes asymétriques expressives |
+| **Delay** | Délai de déclenchement | `0 ms` (réponse directe) | `0–60 ms` ciblé | `0–180 ms` scénarisé |
+| **Stagger** | Décalage entre éléments | `0 ms` ou `20 ms` (max 3) | `35–55 ms` (max 6) | `50–80 ms` (plafonné sous 600 ms) |
+| **Amplitude** | Intensité du déplacement/échelle | `4–8 px` / fondu | `10–18 px` / zoom subtil | `20–40 px` / masques amples |
+| **Direction** | Sens dominant du déplacement | Sur place ou `4–6 px` vertical | Cohérent avec l'ordre de lecture | Spatialisé (avant/retour orienté) |
+| **Stiffness** | Rigidité du ressort | Très élevée / sans rebond | Moyenne à ferme (dépassement <= 3 %) | Souple et vivante (dépassement <= 6 %) |
+| **Damping** | Amortissement de l'oscillation | Critique (0 rebond) | Équilibré (1 micro-pose) | Amorti sans oscillation infinie |
+| **Interruptibility** | Interruption si action utilisateur | Toujours immédiate (`100 %`) | Toujours interruptible (`skipTransition` / WAAPI) | Toujours interruptible |
+| **Reversibility** | Inversion propre au retour | Symétrique rapide | FLIP ou View Transition aller/retour | Séquence réversible au scroll ou retour |
+
+### Technologies à évaluer (aucune bibliothèque imposée)
+
+Le choix dépend du besoin réel, de la compatibilité cible et des performances (voir la matrice détaillée en fiche `05`) :
+
+| Technologie | Utilisation principale | Référence |
+| --- | --- | --- |
+| **CSS Animations** | Animations natives GPU, transitions d'état et `Scroll-driven Animations` | [MDN Scroll-driven Animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations) |
+| **Intersection Observer** | Déclenchement précis à l'apparition (`Scroll Reveal` / `Scroll-triggered`) | API DOM native sans dépendance |
+| **View Transition API** | `Shared Element Transitions` et continuité fluide entre vues/routes | [MDN View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) |
+| **Web Animations API (WAAPI)** | Pilotage JS natif interruptible et technique FLIP | API navigateur native (`Element.animate()`) |
+| **Motion** | Orchestration layout, ressorts et transitions en écosystème React/JS | [motion.dev · Layout Animations](https://motion.dev/docs/react-layout-animations) |
+| **GSAP** | Chorégraphies longues et timelines complexes multi-cibles | [gsap.com](https://gsap.com/) |
+
+### Courbes CSS de base
 
 ```css
 :root {
@@ -145,6 +198,8 @@ Sur une application mobile au niveau `expressif`, la partition propose d'office 
 
 ## 8. Sources
 
+- W3C WCAG 2.2 — Critères 2.3.3 (*Animation from Interactions*), 2.2.2 (*Pause, Stop, Hide*) et 2.3.1 (*Three Flashes*).
+- MDN Web Docs — [CSS Scroll-driven Animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations), [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API), Web Animations API & Intersection Observer.
 - Chang, B.-W. & Ungar, D. (1993). Animation: From cartoons to the user interface. *Proc. UIST '93*, 45–55.
 - Chevalier, F., Dragicevic, P. & Franconeri, S. (2014). The not-so-staggering effect of staggered animated transitions on visual tracking. *IEEE TVCG*, 20(12), 2241–2250.
 - Heer, J. & Robertson, G. (2007). Animated transitions in statistical data graphics. *IEEE TVCG*, 13(6), 1240–1247.

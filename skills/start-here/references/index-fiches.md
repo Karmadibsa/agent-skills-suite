@@ -271,7 +271,7 @@ Nommer, concevoir, régler ou auditer les animations d’interface et de présen
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `ux-motion-design/references/01-principes-systeme-choregraphie.md` | Les trois niveaux d'intensité, mode piloté vs déclenché à durée fixe, anti-répétition, gestes appli mobile, courbes et durées, chorégraphie, clichés à éviter | Toujours, avant le premier effet : choisir le niveau et poser le système |
+| `ux-motion-design/references/01-principes-systeme-choregraphie.md` | Les 3 profils (Sobre / Équilibré / Expressif), 16 notions techniques, 10 paramètres du Motion Design System, 6 technologies comparées, courbes et chorégraphie | Toujours, avant le premier effet : choisir le profil et poser les 10 paramètres |
 | `ux-motion-design/references/02-techniques-recettes.md` | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (`view-transition-name` transitoire), FLIP, scènes épinglées, reflet sur bouton, autocollant décoll… | Au moment de réaliser un effet |
 | `ux-motion-design/references/03-accessibilite-performance-recette.md` | Mouvement réduit (`*, *::before, *::after, ::backdrop`), troubles vestibulaires, WCAG 2.2/2.3, 3D vs 2D, recette scènes/tactile (`scripts/verif/`) | Avant de livrer, et pour auditer des animations existantes |
 | `ux-motion-design/references/04-principes-animation-cinema-et-espace.md` | Transposition des 12 principes d'animation (#115), raccords cinématographiques (#114), profondeur et confort spatial (#107) et séquences motion (#55) | Chorégraphie expressive, transition spatiale entre vues ou présentation animée |
