@@ -97,36 +97,34 @@
   --ui-da-well-bg: rgba(8, 21, 38, 0.62);
 }
 
-/* DA-02 · Liquid Design (Metaballs / Gooey · Tension de surface) */
+/* DA-02 · Organique & Gooey (Metaballs · Matière noire mate opaque + corail vif, zéro verre) */
 :root[data-da="liquid-design"] {
   color-scheme: dark;
   --ui-font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --ui-font-display: 'Fraunces', Georgia, serif;
-  --ui-bg: #0A0F1F;
-  --ui-surface: #151E3B;
-  --ui-text: #F8FAFC;
-  --ui-muted: #CBD5E1;
-  --ui-line: rgba(251, 113, 133, 0.26);
-  --ui-accent: #F43F5E;
+  --ui-bg: #070709;
+  --ui-surface: #15151B;
+  --ui-text: #FAFAFC;
+  --ui-muted: #D4D4DC;
+  --ui-line: rgba(255, 59, 92, 0.30);
+  --ui-accent: #FF3B5C;
   --ui-accent-text: #FFFFFF;
   --ui-danger: #FB7185;
   --ui-success: #34D399;
-  --ui-radius-s: 16px;
-  --ui-radius-m: 24px;
-  --ui-radius-l: 32px;
-  --ui-chart-1: #F43F5E;
-  --ui-chart-2: #38BDF8;
+  --ui-radius-s: 20px;
+  --ui-radius-m: 28px;
+  --ui-radius-l: 36px;
+  --ui-chart-1: #FF3B5C;
+  --ui-chart-2: #FF8FA3;
   --ui-chart-3: #34D399;
   --ui-chart-4: #FBBF24;
   --ui-chart-5: #A78BFA;
-  --ui-chart-neutral: #2B3968;
-  --ui-da-bg-image:
-    radial-gradient(ellipse 75% 58% at 22% 10%, rgba(244, 63, 94, 0.24), transparent 56%),
-    radial-gradient(ellipse 65% 50% at 84% 84%, rgba(56, 189, 248, 0.18), transparent 58%);
-  --ui-da-surface-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(251, 113, 133, 0.24), 0 18px 42px rgba(4, 7, 18, 0.52);
-  --ui-da-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(4, 7, 18, 0.44);
-  --ui-da-ctrl-bg: #1D284D;
-  --ui-da-well-bg: #0C1327;
+  --ui-chart-neutral: #2B2B38;
+  --ui-da-bg-image: radial-gradient(ellipse 68% 48% at 80% 10%, rgba(255, 59, 92, 0.16), transparent 64%);
+  --ui-da-surface-shadow: inset 0 0 0 1px rgba(255, 59, 92, 0.28), 0 18px 42px rgba(0, 0, 0, 0.62);
+  --ui-da-btn-shadow: inset 0 0 0 1px rgba(255, 59, 92, 0.42), 0 10px 24px rgba(0, 0, 0, 0.56);
+  --ui-da-ctrl-bg: #1F1F28;
+  --ui-da-well-bg: #0E0E13;
 }
 
 /* DA-03 · Néo-Brutalisme (réf. Gumroad / Figma Config / Poolsuite) */

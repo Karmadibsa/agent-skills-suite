@@ -18,14 +18,26 @@ export async function testKnowledge(browser, base) {
       }
     });
     try {
+      await page.goto(base+'/connaissances/?retours=0');
+      assert.equal(await find('.know-chapter[open]').count(),0);
+      await find('#motion-design-system').waitFor({state:'attached'});
+      await find('#interfaces-agents-ia-observabilite').waitFor({state:'attached'});
+      await find('details.know-chapter:has(#motion-design-system) > summary').click();
+      await find('#motion-design-system .know-table').waitFor({state:'visible'});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+      await find('#know-toggle-all').click();
+      assert.equal(await find('.know-chapter:not([open])').count(),0);
+      await find('#know-toggle-all').click();
+      assert.equal(await find('.know-chapter[open]').count(),0);
       await page.goto(base+'/connaissances/?retours=0#transition-de-vue');
-      await find('#know-q').fill('stagger');
+      await view.locator('.know-lot-btn').waitFor();
+      await find('#know-q').fill('invitation');
       assert.equal(await find('.know-entry:visible').count(),1);
       assert.equal(await find('.toc-link:not([hidden])').count(),1);
       await find('#know-q').fill('aucune-correspondance-xyz');
       await find('#know-reset').click();
       await page.getByRole('button',{name:'Mouvement',exact:true}).click();
-      assert.equal(await find('.know-entry:visible').count(),2);
+      assert.equal(await find('.know-entry:visible').count(),10);
       if (!reduced) await view.locator('select').selectOption('4');
       await button.press('Enter');
       await view.locator('.is-detail').waitFor();
@@ -65,6 +77,7 @@ export async function testKnowledge(browser, base) {
       assert.ok(await view.locator('.is-detail').isVisible());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
       await view.locator('.know-lot-btn').click();
+      await find('.know-chapter > summary').first().click();
       await find('.know-entry .know-lot-btn').first().click();
       await page.evaluate(() => localStorage.setItem('ass-component-lot',JSON.stringify(['seat-map','seat-map','invalid','ink-proof'])));
       await page.goto(base+'/composants/?retours=0');
@@ -96,12 +109,12 @@ export async function testKnowledge(browser, base) {
       await page.keyboard.press('Escape');
       await find('#lot-clear').click();
       assert.ok(await find('#lot-bar').isHidden());
-      await find('.specimen[data-slug="seat-map"]').press('Enter');
-      await find('#comp-dialog .btn-lot').click();
-      await find('#comp-dialog').getByRole('button',{name:/Copier le prompt/}).click();
+      await find('#q').fill('Plan de salle');
+      await find('.wb-item[data-slug="seat-map"]').click();
+      await find('#comp-workbench .btn-lot').click();
+      await find('#comp-workbench').getByRole('button',{name:/Copier le prompt/}).click();
       assert.ok(await find('#manual-content').evaluate(n => n.selectionEnd === n.value.length && n.value.includes('seat-map')));
       await page.keyboard.press('Escape');
-      await find('#comp-dialog .dialog-close').click();
       await find('#lot-review').click();
       assert.equal(await find('#lot-items li').count(),1);
       assert.equal(await find('#lot-options input:checked').count(),0);

@@ -21,7 +21,7 @@ window.selectionConnaissances = (() => {
     const c = items.filter((f) => f.nature === 'conseil');
     return [
       'Vérifie ces connaissances sur l’interface en cours. Explique ce que tu as changé, testé ou laissé de côté.',
-      ...(items.some(f => f.composant.motion) ? ['Pour chaque mouvement choisi, applique la convention du projet. Si rien n’est décidé, propose une fois le geste et une alternative immédiate pour validation. Préserve le focus et respecte la réduction de mouvement.'] : []),
+      ...(items.some(f => f.composant?.motion) ? ['Pour chaque mouvement choisi, applique la convention du projet. Si rien n’est décidé, propose une fois le geste et une alternative immédiate pour validation. Préserve le focus et respecte la réduction de mouvement.'] : []),
       ...(p.length ? ['', `Principes fondamentaux à respecter partout (${p.length}) :`, ...p.map((f) => ficheBlock(f, '  '))] : []),
       ...(c.length ? ['', `Conseils pratiques à appliquer si le contexte s'y prête (${c.length}) :`, ...c.map((f) => ficheBlock(f, '  '))] : []),
       '',

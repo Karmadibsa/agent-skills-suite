@@ -15,16 +15,21 @@
 /* Barre de recherche à filet bas & onglets typographiques (zéro boîte, zéro pilule) */
 .know-tools {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin: var(--s5) 0 var(--s3);
   padding: 0 0 14px;
   border-bottom: 1px solid var(--line);
+  min-width: 0;
+  max-width: 100%;
 }
 .know-search {
   display: flex;
   align-items: center;
   gap: 10px;
   min-height: 46px;
+  min-width: 0;
+  max-width: 100%;
   padding: 0 14px;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
@@ -133,17 +138,108 @@
 .toc-link:hover { color: var(--text); background: var(--surface); }
 .toc-num { font-family: var(--mono); font-size: 0.875rem; font-weight: 700; color: var(--brass); flex-shrink: 0; }
 
-/* Flux continu éditorial (zéro carte) */
-.know-stream { display: grid; gap: 0; min-width: 0; }
-.know-chapter-banner {
-  margin: 28px 0 0;
-  padding: 0 0 10px;
-  border-bottom: 2px solid var(--brass);
-  font: 600 1.45rem/1.15 var(--serif);
-  color: var(--text);
+/* Flux continu éditorial par chapitres <details> repliés par défaut */
+.know-stream-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
 }
-.know-chapter-banner:first-child { margin-top: 0; }
-.know-chapter-banner[hidden] { display: none; }
+.know-stream-hint { margin: 0; color: var(--text-2); font-size: 0.9375rem; }
+.know-stream { display: grid; gap: 14px; min-width: 0; }
+.know-chapter {
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 4px;
+}
+.know-chapter[hidden] { display: none; }
+.know-chapter-summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px 14px;
+  padding: 16px 4px;
+  cursor: pointer;
+}
+.know-chapter-summary::-webkit-details-marker { display: none; }
+.know-chapter-summary::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-top: 8px;
+  flex-shrink: 0;
+  border-right: 2px solid var(--brass);
+  border-bottom: 2px solid var(--brass);
+  transform: rotate(-45deg);
+}
+.know-chapter[open] > .know-chapter-summary::before { transform: rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .know-chapter-summary::before { transition: transform 200ms var(--ease); }
+  .know-chapter::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size 280ms var(--ease), content-visibility 280ms var(--ease);
+    transition-behavior: allow-discrete;
+  }
+}
+.know-chapter:not([open])::details-content { block-size: 0; }
+.know-chapter-main { flex: 1 1 200px; min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.know-chapter-title { font: 600 clamp(1.2rem, 2vw, 1.55rem)/1.2 var(--serif); color: var(--text); }
+.know-chapter-hook { font-size: 0.9375rem; color: var(--text-2); line-height: 1.45; }
+.know-chapter-count { font-family: var(--mono); font-size: 0.875rem; font-weight: 700; color: var(--brass); }
+.know-chapter-body { padding-top: 4px; }
+.know-check-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.know-check-list { margin: 0; padding: 14px; display: grid; gap: 12px; }
+.know-check-list dt { font-family: var(--mono); font-size: 0.875rem; font-weight: 700; color: var(--brass); margin-bottom: 3px; }
+.know-check-list dd { margin: 0; color: var(--text-2); font-size: 0.9375rem; line-height: 1.5; }
+.know-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.know-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: left;
+}
+.know-table caption {
+  padding: 10px 12px;
+  text-align: left;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--brass);
+  border-bottom: 1px solid var(--line);
+}
+:root[data-theme="light"] .know-table caption { color: var(--accent); }
+.know-table th, .know-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.know-table thead th {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--bg-2);
+}
+.know-table tbody th { font-weight: 700; color: var(--text); }
+.know-table tbody td { color: var(--text-2); }
+.know-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
 
 .know-entry {
   padding: 34px 0;

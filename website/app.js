@@ -1,9 +1,8 @@
-/* Comparateur, installation et lecture progressive. Le volume est isolé dans sculpture.js. */
+/* Comparateur Avant / Après, copie CLI/prompts, filtre des 26 skills et barre de progression. */
 (() => {
   'use strict';
 
   const root = document.documentElement;
-
   const reducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- Toast ---------- */
@@ -17,7 +16,7 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2100);
   }
 
-  /* ---------- 5. Comparateur vrai Avant / Après (onglets + rideau + lightbox) ---------- */
+  /* ---------- Comparateur Avant / Après (onglets + rideau + côte à côte + lightbox) ---------- */
   function setupTabs(list) {
     const tabs = [...list.querySelectorAll('[role="tab"]')];
     const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
@@ -29,7 +28,6 @@
         if (panels[k]) panels[k].hidden = !on;
       });
       if (focus) tabs[i].focus();
-      if (panels[i]) triggerFlagsIn(panels[i]);
     }
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(i, false));
@@ -42,7 +40,6 @@
         if (next !== null) { e.preventDefault(); select(next, true); }
       });
     });
-    list.hidden = false;
     select(0, false);
   }
   document.querySelectorAll('[role="tablist"]').forEach(setupTabs);
@@ -77,37 +74,7 @@
   });
   if (lbClose && lightbox) lbClose.addEventListener('click', () => lightbox.close());
 
-  /* ---------- 6. Constats au scroll ---------- */
-  function triggerFlagsIn(scope) {
-    const items = [...scope.querySelectorAll('[data-scroll-flags] li')];
-    items.forEach((li, idx) => {
-      if (reducedMotion()) {
-        li.classList.add('is-flagged');
-        return;
-      }
-      setTimeout(() => li.classList.add('is-flagged'), idx * 110);
-    });
-  }
-
-  const demoSec = document.getElementById('demo');
-  if (demoSec) {
-    if (reducedMotion()) {
-      triggerFlagsIn(demoSec);
-    } else {
-      const demoIO = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const visiblePanel = demoSec.querySelector('[role="tabpanel"]:not([hidden])');
-            if (visiblePanel) triggerFlagsIn(visiblePanel);
-            demoIO.disconnect();
-          }
-        });
-      }, { threshold: 0.18 });
-      demoIO.observe(demoSec);
-    }
-  }
-
-  /* ---------- 7. Copie presse-papiers ---------- */
+  /* ---------- Copie presse-papiers ---------- */
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     return new Promise((resolve, reject) => {
@@ -137,7 +104,7 @@
     });
   });
 
-  /* ---------- 8. Mode prompts 26 skills (Installé vs ChatGPT / Gemini web) ---------- */
+  /* ---------- Mode prompts 26 skills (Installé vs ChatGPT / Gemini web) ---------- */
   const modeWrap = document.querySelector('.prompt-mode');
   if (modeWrap) {
     const modeRadios = [...modeWrap.querySelectorAll('[role="radio"]')];
@@ -168,68 +135,31 @@
     modeWrap.hidden = false;
   }
 
-  /* ---------- 9. Révélations GPU douces et échelonnées sur toute la page + barre de lecture ---------- */
-  const revealEls = [...document.querySelectorAll('[data-reveal]')];
-  const staggerTargets = [...document.querySelectorAll('.layers li, .scale li, .pack-card, .track-item, .faq-list details')];
-
-  function sweepVisibleOnScroll() {
-    if (reducedMotion()) return;
-    const limit = window.innerHeight * 0.98;
-    revealEls.forEach((el) => {
-      if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top <= limit) {
-        el.classList.add('is-visible');
-      }
+  /* ---------- Filtrage des 26 skills (.track) ---------- */
+  const skillFilterBtns = [...document.querySelectorAll('[data-skill-filter]')];
+  const skillItems = [...document.querySelectorAll('#skills .track-item')];
+  const skillFilterStatus = document.getElementById('skills-filter-status');
+  function applySkillFilter(group) {
+    let visible = 0;
+    skillItems.forEach((li) => {
+      const show = group === 'all'
+        || (group === 'core' ? li.dataset.core === '1' : li.dataset.group === group);
+      li.hidden = !show;
+      if (show) visible++;
     });
-    let burst = 0;
-    staggerTargets.forEach((el) => {
-      if (el.getAttribute('data-stagger') === 'wait' && el.getBoundingClientRect().top <= limit) {
-        el.style.setProperty('--stagger-delay', `${Math.min(180, burst * 36)}ms`);
-        burst++;
-        el.setAttribute('data-stagger', 'in');
-      }
-    });
+    skillFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.skillFilter === group)));
+    if (skillFilterStatus) {
+      skillFilterStatus.textContent = group === 'all'
+        ? `Les ${skillItems.length} skills affichés.`
+        : `${visible} skill${visible > 1 ? 's' : ''} affiché${visible > 1 ? 's' : ''} sur ${skillItems.length}.`;
+    }
+  }
+  if (skillFilterBtns.length && skillItems.length) {
+    skillFilterBtns.forEach((btn) => btn.addEventListener('click', () => applySkillFilter(btn.dataset.skillFilter)));
+    applySkillFilter('core');
   }
 
-  if (reducedMotion()) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-    staggerTargets.forEach((el) => el.setAttribute('data-stagger', 'in'));
-  } else {
-    const revIO = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-          entry.target.classList.add('is-visible');
-          revIO.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.04, rootMargin: '0px 0px -3% 0px' });
-    revealEls.forEach((el) => {
-      if (el.getBoundingClientRect().top <= window.innerHeight * 0.96) el.classList.add('is-visible');
-      else revIO.observe(el);
-    });
-
-    const foldY = window.innerHeight * 0.96;
-    const stagIO = new IntersectionObserver((entries) => {
-      let burst = 0;
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting && entry.boundingClientRect.top >= window.innerHeight) return;
-        const delay = Math.min(180, burst * 36);
-        burst++;
-        entry.target.style.setProperty('--stagger-delay', `${delay}ms`);
-        entry.target.setAttribute('data-stagger', 'in');
-        stagIO.unobserve(entry.target);
-      });
-    }, { threshold: 0.04, rootMargin: '0px 0px -3% 0px' });
-
-    staggerTargets.forEach((el) => {
-      if (el.getBoundingClientRect().top > foldY) {
-        el.setAttribute('data-stagger', 'wait');
-        stagIO.observe(el);
-      } else {
-        el.setAttribute('data-stagger', 'in');
-      }
-    });
-  }
-
+  /* ---------- Barre de progression ---------- */
   function updateReadingBar() {
     if (reducedMotion()) return;
     const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -243,13 +173,9 @@
       requestAnimationFrame(() => {
         ticking = false;
         updateReadingBar();
-        sweepVisibleOnScroll();
       });
     }
   }, { passive: true });
-  window.addEventListener('resize', () => {
-    updateReadingBar();
-    sweepVisibleOnScroll();
-  });
+  window.addEventListener('resize', updateReadingBar);
   updateReadingBar();
 })();

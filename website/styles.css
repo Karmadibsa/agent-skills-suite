@@ -220,8 +220,17 @@ button, input, select { font-family: inherit; }
 .btn:active { transform: scale(0.98); }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
 .btn-primary:hover { background: var(--accent-hover); color: var(--accent-ink); }
-.btn-ghost { background: var(--surface); color: var(--text); box-shadow: var(--shadow-card); }
-.btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+.btn-ghost:hover {
+  background: var(--bg-2);
+  border-color: var(--text);
+  color: var(--text);
+}
 
 /* ---------- Transition fluide clair <-> sombre (View Transition circulaire + repli fondu) ---------- */
 :root[data-theme-anim="1"]::view-transition-old(root),
@@ -269,9 +278,14 @@ button, input, select { font-family: inherit; }
 }
 .cmd + .cmd { margin-top: var(--s2); }
 .cmd-prompt { color: var(--brass); font-family: var(--mono); font-weight: 700; user-select: none; flex-shrink: 0; }
-.cmd-text {
+.cmd code,
+.cmd .cmd-text {
   flex: 1;
   min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   font-family: var(--mono);
   font-size: 0.875rem;
   color: var(--code-text);
@@ -351,16 +365,15 @@ button, input, select { font-family: inherit; }
   align-items: center;
   gap: 7px;
   padding: 6px 12px;
+  border: 1px solid var(--line-strong);
   border-radius: var(--control, var(--r-sm));
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  background: transparent;
   color: var(--text);
   text-decoration: none !important;
   font-size: 0.875rem;
   font-weight: 700;
 }
-.footer-gh:hover { background: var(--surface-2); color: var(--brass); }
-:root[data-theme="light"] .footer-gh:hover { color: var(--accent); }
+.footer-gh:hover { background: var(--bg-2); border-color: var(--text); color: var(--text); }
 .footer-replay {
   border: 0;
   border-radius: var(--control, var(--r-sm));

@@ -47,15 +47,11 @@
         </svg>
         <span>Agent Skills</span>
       </a>
-      <nav class="edition-nav" aria-label="Explorer">
-        <a href="../composants/">Collection</a>
-        <a href="../connaissances/">Connaissances</a>
-        <a href="../#skills">Les skills</a>
+      <nav class="edition-nav" aria-label="Navigation principale">
+        <a href="../composants/">Composants</a>
+        <a href="../connaissances/" aria-current="page">Connaissances</a>
+        <a href="../#skills">Skills</a>
       </nav>
-      <button class="mix-open" type="button" popovertarget="mix" aria-label="Studio de styles">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h7m5 0h6M1 14h3m5 0h10"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="6.5" cy="14" r="2.5"/></svg>
-        Studio
-      </button>
       <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Thème sombre" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
       </button>
@@ -67,8 +63,9 @@
   <main id="contenu" class="shell know">
     <header class="know-head">
       <h1>Les <em>savoir-faire.</em></h1>
-      <p class="know-lead">Essayez les interactions, vérifiez leurs sources et composez une consigne pour votre projet. Les principes s’appliquent partout. Les conseils dépendent de votre usage.</p>
+      <p class="know-lead">48 fiches classées en huit chapitres repliés par défaut : ergonomie, typographie, i18n, Motion Design System, matières optiques, sécurité, pipelines, SEO/GEO et interfaces IA.</p>
       <nav class="know-shortcuts" aria-label="Accès rapides">
+        <a class="know-da-jump" href="#motion-design-system">Motion Design System</a>
         <a class="know-da-jump" href="#transition-de-vue">Tester une transition de vue</a>
         <a class="know-da-jump" href="#entree-en-cascade">Rejouer une cascade</a>
         <a class="know-da-jump" href="../composants/#styles-da">Comparer les styles</a>
@@ -78,7 +75,7 @@
         <label class="know-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="visually-hidden">Filtrer les principes et sources</span>
-          <input type="search" id="know-q" placeholder="Rechercher : Hick, Fitts, latence, cascade, WCAG…" autocomplete="off">
+          <input type="search" id="know-q" placeholder="Rechercher : Hick, INP, i18n, Liquid Glass, WCAG, FinOps…" autocomplete="off">
         </label>
         <div class="know-filter-bar">
           <div class="know-filters" role="group" aria-label="Filtrer par type" id="know-natures"></div>
@@ -116,6 +113,10 @@
         <div id="know-empty" hidden>
           <p>Aucune fiche ne correspond à ces critères.</p>
           <button type="button" class="know-copy-ia" id="know-reset">Effacer les filtres</button>
+        </div>
+        <div class="know-stream-bar">
+          <p class="know-stream-hint">Chapitres repliés pour lire à votre rythme — ouvrez ceux qui vous servent.</p>
+          <button type="button" class="know-copy-ia" id="know-toggle-all" aria-expanded="false">Tout déplier</button>
         </div>
         <div class="know-stream" id="know-list"></div>
       </div>
@@ -170,8 +171,6 @@
     </div>
   </dialog>
 
-  <script src="../styles-da.js"></script>
-  <script src="../studio.js"></script>
   <script src="../site-shell.js"></script>
   <script src="fiches.js"></script>
   <script src="selection.js"></script>

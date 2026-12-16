@@ -92,30 +92,30 @@ export async function testComponentFlows(browser, base) {
       const page = await context.newPage();
       await page.setViewportSize({ width: 1280, height: 900 });
       await page.goto(base + '/composants/?retours=0#' + slug);
-      const dialog = page.locator('#comp-dialog');
-      await dialog.locator('.stage iframe').contentFrame().locator('[data-snippet]').waitFor();
-      await dialog.getByText('Copier le prompt', { exact: true }).click();
+      const wb = page.locator('#comp-workbench');
+      await wb.locator('.stage iframe').contentFrame().locator('[data-snippet]').waitFor();
+      await wb.getByText('Copier le prompt', { exact: true }).click();
       assert.ok((await page.evaluate(() => window.copied)).includes(slug + '/demo.html'));
-      const toggle = dialog.getByText('Voir le code', { exact: true });
+      const toggle = wb.getByText('Voir le code', { exact: true });
       if (slug === 'seat-map') {
         // La première lecture du CSS échoue, l’export ne doit pas être partiel.
         await page.route('**/seat-map/seat-map.css', (r) => r.fulfill({ status: 503 }), { times: 1 });
         await toggle.click();
-        await dialog.getByRole('alert').waitFor();
-        assert.equal(await dialog.locator('.code-actions').count(), 0);
-        await dialog.getByRole('button', { name: 'Réessayer' }).click();
+        await wb.getByRole('alert').waitFor();
+        assert.equal(await wb.locator('.code-actions').count(), 0);
+        await wb.getByRole('button', { name: 'Réessayer' }).click();
       } else {
         await toggle.click();
       }
-      const tabs = dialog.locator('.code-tabs button');
+      const tabs = wb.locator('.code-tabs button');
       await tabs.first().focus();
       for (const label of ['HTML', 'CSS', 'JS']) {
-        assert.equal(await dialog.locator('.code-tabs [aria-selected=true]').textContent(), label);
-        await dialog.locator('.code-actions button').last().click();
-        assert.equal(await page.evaluate(() => window.copied), await dialog.locator('.code pre code').textContent());
-        await dialog.locator('.code-tabs [aria-selected=true]').press('ArrowRight');
+        assert.equal(await wb.locator('.code-tabs [aria-selected=true]').textContent(), label);
+        await wb.locator('.code-actions button').last().click();
+        assert.equal(await page.evaluate(() => window.copied), await wb.locator('.code pre code').textContent());
+        await wb.locator('.code-tabs [aria-selected=true]').press('ArrowRight');
       }
-      await dialog.getByText('Tout en un fichier', { exact: true }).click();
+      await wb.getByText('Tout en un fichier', { exact: true }).click();
       const standalone = await page.evaluate(() => window.copied);
       assert.match(standalone, /--ui-text:/);
       const isolated = await context.newPage();

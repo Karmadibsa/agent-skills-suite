@@ -5,52 +5,52 @@ window.DESIGN_STYLES = [
   {
     id: 'liquid-glass',
     num: 'DA-01',
-    nom: 'Liquid Glass',
+    nom: 'Liquid Glass (Verre optique)',
     refShort: 'Apple iOS 26 / macOS Tahoe',
-    termes: 'Apple Liquid Glass · Specular Refraction · Layered Floating Chrome',
+    termes: 'Apple Liquid Glass · Verre translucide · Reflets spéculaires · Calque flottant',
     mode: 'dark',
-    swatches: ['#0B1B2E', '#38BDF8'],
+    swatches: ['#092544', '#38BDF8'],
     references: [
       'Apple iOS 26 & macOS Tahoe (.glassEffect)',
       'visionOS — Dynamic Material & arêtes spéculaires',
       'Barres de navigation & Control Center iOS 26'
     ],
-    anatomie: "Séparation stricte des couches : le verre n'habille QUE les commandes flottantes (barres, onglets, boutons, docks), jamais de grands murs de texte. L'optique combine 3 passes : flou saturé (blur(20px) saturate(1.8)) qui laisse réfracter un fond chromatique riche dessous, liseré spéculaire supérieur net (inset 0 1px 1px) qui accroche la lumière, et rayons strictement concentriques (R_ext = R_int + padding).",
-    pourquoi: "La hiérarchie se lit par profondeur optique plutôt que par une bordure opaque : l'œil sépare en un instant le calque d'action (flottant devant) du contenu (qui glisse dessous), tout en conservant le contexte coloré de la scène.",
+    anatomie: "À ne pas confondre avec Organique & Gooey : ici tout repose sur la transparence optique. Le verre n'habille QUE les commandes flottantes (barres, onglets, boutons, docks), jamais de grands murs de texte. L'optique combine 3 passes : flou saturé (blur(22px) saturate(1.9)) qui laisse réfracter un fond aurore lumineux dessous, liseré spéculaire supérieur net (inset 0 1px 1px) qui accroche la lumière, et rayons strictement concentriques (R_ext = R_int + padding).",
+    pourquoi: "La hiérarchie se lit par profondeur optique plutôt que par une bordure opaque : l'œil sépare en un instant le calque d'action (verre translucide flottant devant) du contenu (qui glisse dessous), tout en conservant l'éclat coloré de la scène.",
     ouUtiliser: "Lecteurs média, barres d'outils flottantes, docks, contrôles HUD posés au-dessus d'une photo, d'une carte géographique ou d'une ambiance lumineuse riche.",
-    piegeCss: "Mettre backdrop-filter: blur(8px) sur des cartes blanches au-dessus d'un fond gris plat ne fait PAS du Liquid Glass : s'il n'y a ni contraste chromatique dessous, ni liseré spéculaire haut, ni géométrie concentrique, ni tri fonctionnel des couches, on obtient juste un voile boueux illisible (slop S6).",
-    technique: "Fond maillé chromatique en dessous, surface translucide graduée + backdrop-filter: blur(20px) saturate(1.8), arête spéculaire top 1px inset blanche, capsules concentriques 999px sur les contrôles, texte >= 4,5:1 garanti.",
+    piegeCss: "Mettre backdrop-filter: blur(8px) sur des cartes blanches au-dessus d'un fond gris plat ne fait PAS du Liquid Glass : s'il n'y a ni fond lumineux coloré dessous, ni liseré spéculaire haut, ni géométrie concentrique, ni tri fonctionnel des couches, on obtient juste un voile boueux illisible (slop S6).",
+    technique: "Fond maillé lumineux bleu/émeraude/ambre en dessous, verre givré translucide + backdrop-filter: blur(22px) saturate(1.9), arête spéculaire top 1px inset blanche, capsules concentriques 999px sur les contrôles, contraste texte >= 4,5:1 garanti.",
     composants: [
       { slug: 'dock-magnification', nom: 'Dock avec magnification' },
       { slug: 'live-activity-pill', nom: "Pastille d'activité en cours" },
       { slug: 'command-palette', nom: 'Palette de commandes' }
     ],
-    prompt: "Applique la direction Liquid Glass (réf. Apple iOS 26 / macOS Tahoe / visionOS) : sépare strictement la couche de contenu (nette et contrastée) des commandes flottantes en verre. Sur ces contrôles uniquement, combine fond chromatique riche dessous + backdrop-filter: blur(20px) saturate(1.8) + liseré spéculaire supérieur net (inset 0 1px 1px) + ombre profonde douce + rayons strictement concentriques (capsules 999 px sur les boutons). N'empile jamais deux couches de verre l'une sur l'autre et vérifie un contraste texte >= 4,5:1."
+    prompt: "Applique la direction Liquid Glass (réf. Apple iOS 26 / macOS Tahoe / visionOS) : sépare strictement la couche de contenu (nette et contrastée) des commandes flottantes en verre translucide. Sur ces contrôles uniquement, combine fond chromatique lumineux dessous + backdrop-filter: blur(22px) saturate(1.9) + liseré spéculaire supérieur net (inset 0 1px 1px) + ombre profonde douce + rayons strictement concentriques (capsules 999 px sur les boutons). N'empile jamais deux couches de verre l'une sur l'autre et vérifie un contraste texte >= 4,5:1."
   },
   {
     id: 'liquid-design',
     num: 'DA-02',
-    nom: 'Liquid Design (Metaballs / Gooey)',
+    nom: 'Organique & Gooey (Metaballs)',
     refShort: 'Dynamic Island / Tension de surface',
-    termes: 'Liquid Design · Metaballs UI · SVG Gooey Effect · Surface-Tension Morph',
+    termes: 'Organique & Gooey · Metaballs UI · Zéro flou de verre · Fusion liquide opaque',
     mode: 'dark',
-    swatches: ['#0B1020', '#F43F5E'],
+    swatches: ['#070709', '#FF3B5C'],
     references: [
-      'Apple Dynamic Island (morphing fluide)',
+      'Apple Dynamic Island (morphing noir opaque sur écran)',
       'Active Theory / Lusion (studios interactifs)',
       'Interfaces organiques à tension de surface'
     ],
-    anatomie: "Un modèle physique de tension de surface : deux formes proches s'attirent, tendent un pont liquide visqueux puis fusionnent ou se détachent net. Techniquement, un calque de silhouettes est flouté puis recoupé au seuil alpha par un filtre SVG (<feGaussianBlur> + <feColorMatrix>), pendant que les icônes et libellés restent parfaitement nets sur une couche séparée.",
+    anatomie: "À l'opposé du Liquid Glass : aucune transparence ni flou vitré. Tout repose sur une matière noire mate opaque (#070709 / #141418) et des formes pleines à tension de surface : deux gouttes proches s'attirent, tendent un pont liquide visqueux puis fusionnent ou se détachent net via un filtre SVG (<feGaussianBlur> + <feColorMatrix>), pendant que les icônes et libellés restent nets sur une couche séparée avec un rebond élastique au clic.",
     pourquoi: "Le pont liquide matérialise la continuité d'état entre le déclencheur et sa cible : l'utilisateur voit d'où vient un menu ou une pilule active sans avoir besoin de flèche ni de bulle explicative.",
-    ouUtiliser: "Exclusivement sur 1 ou 2 moments focaux d'une interface : menu flottant d'actions, dock actif ou mot-clé héroïque d'une marque créative ou produit dynamique.",
-    piegeCss: "Arrondir tous les boutons en 999px ou poser des taches floues décoratives statiques en fond n'a rien de Liquid Design. De même, appliquer le filtre SVG sur le texte le rend immédiatement illisible : seul le calque géométrique sous-jacent fusionne, avec arrêt complet en prefers-reduced-motion.",
-    technique: "Calque séparé sous filter: url(#goo) (feGaussianBlur 5.5 + feColorMatrix alpha 19 -8), étirement directionnel léger lié à la vélocité, capsules organiques 999px et courbes d'aisance exponentielles.",
+    ouUtiliser: "Exclusivement sur 1 ou 2 moments focaux d'une interface sombre à fort caractère : menu flottant d'actions, dock actif ou mot-clé héroïque d'une marque créative ou produit dynamique.",
+    piegeCss: "Ajouter du backdrop-filter ou du verre bleuté détruit le principe : l'Organique & Gooey doit rester net, opaque et sculptural. Appliquer le filtre SVG sur le texte le rend immédiatement illisible : seul le calque géométrique sous-jacent fusionne, avec arrêt complet en prefers-reduced-motion.",
+    technique: "Noir mat profond opaque + accent corail vif (#FF3B5C), calque séparé sous filter: url(#goo) (feGaussianBlur 5.5 + feColorMatrix alpha 19 -8), rebond élastique au clic, capsules 999px et zéro flou de verre.",
     composants: [
       { slug: 'gooey-menu', nom: 'Menu goutte (Metaballs)' },
       { slug: 'notch-dock', nom: 'Dock latéral en encoche' },
       { slug: 'magnetic-button', nom: 'Bouton magnétique' }
     ],
-    prompt: "Adopte une direction Liquid Design (Metaballs / Gooey Effect) réservée avec parcimonie à 1–2 éléments clés (menu d'actions ou mot-titre) : calque de formes sous filtre SVG (<feGaussianBlur> + <feColorMatrix> alpha serré) qui tendent un pont par tension de surface, icônes et textes 100 % nets au-dessus, grandes capsules 999 px et repli immobile sous prefers-reduced-motion."
+    prompt: "Adopte une direction Organique & Gooey (Metaballs / Dynamic Island) sans aucun flou vitré : matière noire mate opaque (#070709), accent corail vif (#FF3B5C), capsules 999 px et tension de surface réservée à 1–2 éléments clés (calque de formes sous filtre SVG <feGaussianBlur> + <feColorMatrix>, icônes et textes 100 % nets au-dessus, repli immobile sous prefers-reduced-motion)."
   },
   {
     id: 'neo-brutalism',

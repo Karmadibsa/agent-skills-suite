@@ -4,26 +4,17 @@
   <meta charset="UTF-8">
   <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Skills Suite</title>
-  <meta name="description" content="Vingt-cinq skills sourcés (usage non commercial) pour que votre assistant IA conçoive des écrans accessibles, vérifie son code et prouve ce qu'il avance.">
+  <title>Agent Skills Suite — 26 skills d'ingénierie, design et sécurité pour votre IA</title>
+  <meta name="description" content="Vingt-six skills sourcés (usage non commercial) pour cadrer votre assistant IA : interfaces sans slop, mouvement, architecture propre, sécurité, tests et SEO vérifiable.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agent-skills-suite.am-creative.fr/">
   <meta property="og:title" content="Agent Skills Suite">
-  <meta property="og:description" content="Explorez 80 composants et composez une direction artistique pour votre interface.">
+  <meta property="og:description" content="26 skills gratuits pour cadrer votre assistant sur l’interface, le mouvement, la sécurité et la qualité du code.">
   <link rel="canonical" href="https://agent-skills-suite.am-creative.fr/">
   <meta name="color-scheme" content="dark light">
   <script>
     (function () {
       var d = document.documentElement, t = null;
-      var q = new URLSearchParams(location.search);
-      var da = q.get('da');
-      var LIGHT_DAS = { 'swiss-flat': 1, 'neo-brutalism': 1, 'editorial-galerie': 1, 'industrial': 1 };
-      var DARK_DAS = { 'liquid-glass': 1, 'liquid-design': 1 };
-      if (da && (LIGHT_DAS[da] || DARK_DAS[da])) {
-        d.setAttribute('data-da-preview', da);
-        d.setAttribute('data-theme', LIGHT_DAS[da] ? 'light' : 'dark');
-        return;
-      }
       try { t = localStorage.getItem('ass-theme'); } catch (e) {}
       d.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'light');
     })();
@@ -33,21 +24,13 @@
   <link rel="preload" href="assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="da-themes.css">
   <link rel="stylesheet" href="feedback/feedback.css">
   <style>
-    /* ====== [01] MÊME PROMPT, VRAIES CAPTURES AVANT / APRÈS (ZÉRO POTEMKINE) ====== */
-    .demo-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      margin-bottom: 18px;
-    }
-    .tabs {
+    /* Comparateur Avant / Après : rideau pleine largeur par défaut + option côte à côte */
+    .tabs,
+    .view-switch {
       display: inline-flex;
-      gap: 20px;
+      gap: 18px;
       border-bottom: 1px solid var(--line);
       flex-wrap: wrap;
     }
@@ -59,6 +42,7 @@
       background: transparent;
       color: var(--text-3);
       padding: 10px 2px;
+      min-height: 44px;
       font-size: 0.9375rem;
       font-weight: 700;
       cursor: pointer;
@@ -69,105 +53,14 @@
     .tabs [role="tab"][aria-selected="true"],
     .view-switch button[aria-pressed="true"] {
       color: var(--text);
-      border-bottom-color: var(--accent);
-    }
-    :root[data-theme="dark"] .tabs [role="tab"][aria-selected="true"],
-    :root[data-theme="dark"] .view-switch button[aria-pressed="true"] { border-bottom-color: var(--brass); }
-    .view-switch {
-      display: inline-flex;
-      gap: 16px;
-      border-bottom: 1px solid var(--line);
+      border-bottom-color: var(--brass);
     }
 
-    .scenario { display: grid; gap: 22px; }
-    .prompt-bar {
-      display: flex;
-      align-items: baseline;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-    .prompt-label {
-      font-family: var(--mono);
-      font-size: 12px; /* slop-ok: étiquette compacte prompt */
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--brass);
-    }
-
-    .compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-    .pane {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
-    }
-    .pane-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .pane-tag {
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      font-weight: 700;
-    }
-    .pane-before .pane-tag { color: var(--bad); }
-    .pane-after .pane-tag { color: var(--good); }
-    .pane-sub { font-size: 0.875rem; color: var(--text-3); }
-
-    .shot-btn {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: var(--r-sm);
-      background: var(--bg);
-      overflow: hidden;
-      cursor: zoom-in;
-      transition: border-color var(--fast) var(--ease), transform 320ms var(--ease); /* slop-ok: léger soulèvement au survol */
-    }
-    .shot-btn:hover { border-color: var(--brass); transform: translateY(-2px); }
-    .shot-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      object-position: top center;
-    }
-    .shot-zoom-hint {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      padding: 4px 10px;
-      border-radius: 4px;
-      background: var(--nav-glass);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 12px; /* slop-ok: repère agrandir capture */
-      font-weight: 700;
-      opacity: 0.92;
-    }
-
-    /* Mode comparateur rideau glissant */
+    .scenario { display: grid; gap: 0; }
     .curtain-stage {
       position: relative;
-      border: 1px solid var(--line);
-      border-radius: var(--r-sm);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--edge, 14px);
       background: var(--bg);
       overflow: hidden;
       --split: 52%;
@@ -191,7 +84,7 @@
     .curtain-line {
       position: absolute;
       top: 0;
-      bottom: 0;
+      bottom: 42px;
       left: var(--split);
       width: 2px;
       background: var(--brass);
@@ -202,20 +95,21 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      padding: 4px 9px;
-      border-radius: 4px;
+      padding: 6px 12px;
+      border-radius: var(--control, 8px);
       background: var(--brass);
       color: var(--brass-ink);
       font-family: var(--mono);
-      font-size: 12px; /* slop-ok: poignée rideau avant après */
+      font-size: 12px; /* slop-ok: poignée tactile rideau */
       font-weight: 700;
       white-space: nowrap;
+      box-shadow: var(--shadow-card);
     }
     .curtain-range {
       position: absolute;
-      inset: 0;
+      inset: 0 0 42px 0;
       width: 100%;
-      height: 100%;
+      height: calc(100% - 42px);
       margin: 0;
       opacity: 0;
       cursor: ew-resize;
@@ -225,61 +119,63 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 10px 14px;
+      padding: 10px 16px;
       background: var(--surface);
       border-top: 1px solid var(--line);
-      font-family: var(--mono);
       font-size: 0.875rem;
       font-weight: 700;
+      color: var(--text-2);
     }
 
-    .mock-chart-path {
-      fill: none;
-      stroke: var(--brass);
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 1;
-      animation: hero-line-draw 820ms var(--ease) backwards; /* slop-ok: animation d'entrée progressive de graphique */
-    }
-    @keyframes hero-line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-
-    .flags {
-      list-style: none;
-      margin: 4px 0 0;
-      padding: 0;
-      border-top: 1px solid var(--line);
+    .compare {
       display: grid;
-      gap: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
     }
-    .flags li {
+    .pane {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+    .pane-head {
       display: flex;
+      justify-content: space-between;
       align-items: baseline;
       gap: 10px;
-      padding: 9px 2px;
-      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
       font-size: 0.875rem;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 420ms var(--ease-drama), transform 420ms var(--ease-drama); /* slop-ok: révélation d'erreur au défilement */
     }
-    .flags li.is-flagged { opacity: 1; transform: translateY(0); }
-    .flags-bad li { color: var(--bad); }
-    .flags-good li { color: var(--good); }
-    .flag-code {
-      font-family: var(--mono);
-      font-size: 12px; /* slop-ok: code constat compact */
-      font-weight: 700;
-      flex-shrink: 0;
+    .pane-tag { font-weight: 700; color: var(--text); }
+    .pane-before .pane-tag { color: var(--text-3); }
+    .pane-sub { color: var(--text-3); }
+    .shot-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--edge, 14px);
+      background: var(--bg);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color var(--fast) var(--ease);
+    }
+    .shot-btn:hover { border-color: var(--brass); }
+    .shot-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
     }
 
-    /* Lightbox native de capture réelle */
     dialog.shot-lightbox {
       width: min(1240px, calc(100vw - 24px));
       max-height: calc(100dvh - 24px);
-      border: 0;
-      border-radius: var(--r-md);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--edge, 14px);
       padding: 0;
       background: var(--surface);
       color: var(--text);
@@ -295,126 +191,51 @@
       padding: 12px 18px;
       background: var(--bg-2);
       border-bottom: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
       font-weight: 700;
     }
     .shot-lb-img { display: block; width: 100%; height: auto; }
 
-    /* ====== [03] ÉCHELLE DE PREUVE N1 → N6 SUR UNE SEULE LIGNE ====== */
-    .scale {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      border-radius: var(--r-lg);
-      overflow: hidden;
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
-    }
-    .scale li {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 18px 14px;
-      border-left: 1px solid var(--line);
-    }
-    .scale li:first-child { border-left: 0; }
-    .scale strong { font-size: 0.9375rem; line-height: 1.3; }
-    .scale .src { color: var(--text-2); font-size: 0.875rem; }
-    .ev-lg {
-      align-self: flex-start;
-      padding: 3px 9px;
-      border-radius: var(--r-sm);
-      font-family: var(--mono);
-      font-size: 0.875rem;
-      font-weight: 700;
-    }
-    .scale li:nth-child(1) .ev-lg { background: var(--accent); color: var(--accent-ink); }
-    .scale li:nth-child(2) .ev-lg { background: color-mix(in srgb, var(--accent) 55%, var(--surface)); color: var(--text); }
-    .scale li:nth-child(3) .ev-lg { background: color-mix(in srgb, var(--brass) 34%, var(--surface)); color: var(--text); }
-    .scale li:nth-child(4) .ev-lg { background: color-mix(in srgb, var(--brass) 18%, var(--surface)); color: var(--brass); }
-    .scale li:nth-child(5) .ev-lg { background: var(--surface-2); color: var(--text-2); }
-    .scale li:nth-child(6) .ev-lg { background: transparent; border: 1px dashed var(--line-strong); color: var(--text-3); }
-    .scale-more { margin: 16px 0 0; color: var(--text-2); font-size: 0.9375rem; }
-
-    /* ====== [05] LISTE STRUCTURÉE DES 26 SKILLS (.track RESTAURÉE) ====== */
-    .packs-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    .packs-grid > * { min-width: 0; }
-    .pack-card {
-      display: grid;
-      gap: 10px;
-      padding: 20px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
-      min-width: 0;
-    }
-    .pack-tag { font-family: var(--mono); font-size: 0.875rem; font-weight: 700; color: var(--brass); }
-    .pack-card h3 { margin: 0; font-family: var(--serif); font-size: 1.25rem; }
-    .pack-card p { margin: 0; color: var(--text-2); font-size: 0.9375rem; }
-    .pack-card .cmd { min-height: 48px; max-width: 100%; }
-
+    /* Liste épurée des 26 skills (.track) */
     .prompt-mode {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px 16px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
-    .prompt-mode > p { margin: 0; color: var(--text-2); }
-    .prompt-mode .seg { margin: 0; }
+    .prompt-mode > p { margin: 0; color: var(--text-2); font-size: 0.9375rem; }
+    .seg {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--control, 8px);
+      background: var(--surface);
+    }
+    .seg button {
+      border: 0;
+      border-radius: calc(var(--control, 8px) - 2px);
+      background: transparent;
+      color: var(--text-2);
+      padding: 7px 14px;
+      min-height: 38px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg button[aria-checked="true"] { background: var(--text); color: var(--bg); }
 
     .track {
-      position: relative;
       margin: 0;
       padding: 0;
       list-style: none;
+      border-top: 1px solid var(--line);
     }
-    .track::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 26px;
-      bottom: 26px;
-      width: 2px;
-      background: var(--line-strong);
-    }
-    .track-item { position: relative; padding-left: 28px; }
-    .track-item::before {
-      content: "";
-      position: absolute;
-      left: 2px;
-      top: 23px;
-      z-index: 1;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--bg-2);
-      border: 2px solid var(--line-strong);
-    }
-    .track-entry::before { background: var(--accent); border-color: var(--accent); }
-    .track-branch { padding-left: 52px; }
-    .track-branch::after {
-      content: "";
-      position: absolute;
-      left: 14px;
-      top: 28px;
-      width: 24px;
-      height: 2px;
-      background: var(--line);
-    }
-    .track-branch::before { left: 38px; }
     .track details { border-bottom: 1px solid var(--line); }
     .track summary {
       display: grid;
-      grid-template-columns: minmax(0, 19rem) minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) auto;
       gap: 14px;
       align-items: center;
       min-height: 56px;
@@ -425,11 +246,11 @@
     .track summary::-webkit-details-marker { display: none; }
     .track summary::after {
       content: "Voir le prompt";
-      padding: 4px 12px;
+      padding: 5px 12px;
       border: 1px solid var(--line-strong);
-      border-radius: var(--control);
+      border-radius: var(--control, 8px);
       color: var(--text-2);
-      font: 700 0.75rem/1.4 var(--font);
+      font: 700 0.8125rem/1.3 var(--font);
       white-space: nowrap;
       transition: background-color var(--fast), color var(--fast), border-color var(--fast);
     }
@@ -440,13 +261,12 @@
       color: var(--bg);
     }
     @media (hover: hover) and (pointer: fine) {
-      .track summary:hover::after { border-color: var(--brass); }
+      .track summary:hover::after { border-color: var(--brass); color: var(--text); }
       .track summary:hover .t-name { color: var(--brass); }
     }
     .t-name { font: 700 0.9375rem/1.3 var(--mono); color: var(--text); overflow-wrap: anywhere; transition: color var(--fast); }
     .t-desc { color: var(--text-2); font-size: 0.9375rem; }
-    .t-more { padding: 0 0 22px; max-width: 780px; display: grid; gap: 10px; }
-    .t-more > p { margin: 0; color: var(--text-2); }
+    .t-more { padding: 0 0 20px; max-width: 780px; display: grid; gap: 10px; }
     .prompt-full {
       margin: 0;
       padding: 16px;
@@ -454,95 +274,29 @@
       overflow-wrap: anywhere;
       background: var(--code-bg);
       color: var(--code-text);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--r-md);
+      border-left: 3px solid var(--brass);
+      border-radius: var(--control, 8px);
       font-size: 0.875rem;
-      line-height: 1.65;
+      line-height: 1.6;
     }
     .t-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .t-actions a { font-weight: 700; font-size: 0.9375rem; }
+    .t-actions .btn-primary { background: var(--text); color: var(--bg); }
+    .t-actions .btn-primary:hover { background: var(--accent-hover); color: var(--bg); }
 
-    /* ====== [06] FAQ CONDENSÉE + INSTALL ALTERNATIVE ====== */
-    .faq-list { display: grid; gap: 10px; max-width: 72ch; }
-    .faq-list details {
-      padding: 16px 20px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow-card);
-    }
-    .faq-list summary { cursor: pointer; font-weight: 700; font-size: 1.0625rem; }
-    .faq-list p { margin: 12px 0 0; color: var(--text-2); }
-
-    /* Révélation fluide et échelonnée sur toute la page (même signature ease-out que la bascule de thème) */
-    [data-reveal] {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 620ms var(--ease-drama), transform 620ms var(--ease-drama); /* slop-ok: apparition douce au défilement */
-    }
-    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
-
-    [data-stagger="wait"] {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 560ms var(--ease-drama), transform 560ms var(--ease-drama); /* slop-ok: entrée progressive échelonnée au scroll */
-      transition-delay: var(--stagger-delay, 0ms);
-    }
-    [data-stagger="in"] {
-      opacity: 1;
-      transform: translateY(0);
-      transition: opacity 560ms var(--ease-drama), transform 560ms var(--ease-drama); /* slop-ok: entrée progressive échelonnée au scroll */
-      transition-delay: var(--stagger-delay, 0ms);
-    }
-    details[open] > .t-more,
-    details[open] > p {
-      animation: details-open 280ms var(--ease);
-    }
-    @keyframes details-open {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 1024px) {
-      .scale { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .scale li { border-bottom: 1px solid var(--line); }
-    }
     @media (max-width: 900px) {
-      .hero-startup { min-height: auto; padding: 28px 0 40px; }
-      .hero-frame { padding: 24px 12px; }
-      .hero-steps, .compare, .comp-teaser, .layers, .packs-grid { grid-template-columns: 1fr; }
-      .hero-steps li { border-left: 0; border-top: 1px solid var(--line); padding: 14px 0; }
-      .hero-steps li:first-child { border-top: 0; }
-      .comp-teaser > *, .compare > *, .layers > *, .packs-grid > * { min-width: 0; }
+      .compare { grid-template-columns: 1fr; }
       .track summary { grid-template-columns: 1fr auto; gap: 6px 12px; }
       .track .t-desc { grid-column: 1 / -1; }
     }
-    @media (max-width: 600px) {
-      .hero-prompt-btn { width: 100%; }
-      .comp-teaser { padding: 18px; }
-      .comp-teaser .btn { white-space: normal; text-align: center; line-height: 1.25; padding: 10px 14px; max-width: 100%; }
-      .comp-mini-pair, .scale { grid-template-columns: 1fr; }
-      .scale li { border-left: 0; }
-      .track::before { display: none; }
-      .track-item, .track-branch { padding-left: 0; }
-      .track-item::before, .track-branch::after { display: none; }
-    }
     @media (prefers-reduced-motion: reduce) {
-      .intro-curtain, .progress { display: none !important; }
-      .rot-slot, .rot-word, .mini-bar-fill, .mock-chart-path, .seg-fill { transition: none !important; animation: none !important; }
-      .flags li, [data-reveal], [data-stagger] { opacity: 1 !important; transform: none !important; transition: none !important; }
-      details[open] > .t-more, details[open] > p { animation: none !important; }
+      .progress { display: none !important; }
     }
   </style>
   <link rel="stylesheet" href="./edition.css">
 </head>
 <body>
   <a href="#contenu" class="skip-link">Aller au contenu</a>
-
-  <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
-    <filter id="gal-noise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
-    </filter>
-    <rect width="100%" height="100%" filter="url(#gal-noise)"/>
-  </svg>
 
   <header class="topbar">
     <div class="shell topbar-inner">
@@ -552,15 +306,11 @@
         </svg>
         <span>Agent Skills</span>
       </a>
-      <nav class="edition-nav" aria-label="Explorer">
-        <a href="./composants/">Collection</a>
+      <nav class="edition-nav" aria-label="Navigation principale">
+        <a href="./composants/">Composants</a>
         <a href="./connaissances/">Connaissances</a>
-        <a href="./#skills">Les skills</a>
+        <a href="#skills">Skills</a>
       </nav>
-      <button class="mix-open" type="button" popovertarget="mix" aria-label="Studio de styles">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h7m5 0h6M1 14h3m5 0h10"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="6.5" cy="14" r="2.5"/></svg>
-        Studio
-      </button>
       <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Thème sombre" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
       </button>
@@ -570,212 +320,134 @@
   </header>
 
   <main id="contenu">
-    <!-- Trois expériences au choix. Le volume est facultatif sur les appareils sans WebGL. -->
-    <section id="haut" class="cover" aria-labelledby="hero-title">
-      <div class="cover-copy">
-        <h1 id="hero-title">Du relief <br>pour vos<br><em>interfaces.</em></h1>
-        <p>Essayez 80 composants, mélangez les styles et donnez à votre IA une direction précise.</p>
-        <div class="cover-actions">
-          <a class="explore" href="composants/">Explorer la collection<span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></a>
-          <a href="#skills">Installer les skills</a>
+    <!-- ACTE 1 : OUVERTURE SOBRE -->
+    <section id="haut" class="home-hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">Votre IA code vite.<br>Donnez-lui du métier.</h1>
+      <p class="home-lead">26 skills gratuits pour cadrer votre assistant sur l’interface, le mouvement, la sécurité et la qualité du code.</p>
+
+      <div class="home-install">
+        <div class="cmd">
+          <span class="cmd-prompt" aria-hidden="true">$</span>
+          <code class="cmd-text">npx skills add Karmadibsa/agent-skills-suite</code>
+          <button type="button" class="btn btn-primary copy-btn" data-copy="npx skills add Karmadibsa/agent-skills-suite">Copier</button>
         </div>
+        <button type="button" class="home-prompt-link copy-btn" data-copy-target="p-oneshot" hidden>Sans terminal ? Copier le prompt de démarrage</button>
       </div>
-      <figure class="cover-visual" aria-label="Expériences de design">
-        <div class="exhibit" id="volume">
-          <canvas id="sculpture" tabindex="0" role="group" aria-label="Ruban noué en trois dimensions. Faites glisser ou utilisez les flèches pour le tourner. Accueil pour recentrer."></canvas>
-          <button type="button" class="turn" aria-label="Faire pivoter la sculpture">
-            <svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 16C7 16 2 14 2 11S7 6 14 6s12 2 12 5c0 2-3 4-7 4.5M10 12l4 4-4 4M14 1v10"/></svg>
-          </button>
-        </div>
-        <div class="exhibit" id="encres" hidden>
-          <section class="proof" data-proof aria-label="Épreuve de sérigraphie">
-            <svg class="proof-print" viewBox="0 0 310 380" role="img" aria-label="Superposition de deux plaques circulaires">
-              <g fill="currentColor" data-pass="blue"><circle cx="128" cy="121" r="105"/><path d="M23 122h62v240H23zm88 0h18v240h-18zm43 0h5v240h-5z"/></g>
-              <g fill="currentColor" data-pass="red"><circle cx="180" cy="256" r="105"/><path d="M255 18h30v238h-30zm-48 0h18v238h-18zm-31 0h6v238h-6z"/></g>
-            </svg>
-            <div class="inks"><button type="button" aria-pressed="true" data-ink="blue">Bleu</button><button type="button" aria-pressed="true" data-ink="red">Rouge</button></div>
-            <p class="visually-hidden" role="status">Deux encres superposées.</p>
-          </section>
-        </div>
-        <div class="exhibit" id="lettres" hidden>
-          <p aria-label="Matière, forme, rythme"><span>Matière</span><span>Forme</span><span>Rythme</span></p>
-          <label>Graisse <input type="range" min="100" max="900" step="50" value="500" aria-label="Graisse du caractère"></label>
-        </div>
-        <figcaption class="exhibit-switch" role="group" aria-label="Choisir une expérience">
-          <button type="button" aria-controls="volume" aria-pressed="true"><span aria-hidden="true">01</span>Volume</button>
-          <button type="button" aria-controls="encres" aria-pressed="false"><span aria-hidden="true">02</span>Encres</button>
-          <button type="button" aria-controls="lettres" aria-pressed="false"><span aria-hidden="true">03</span>Lettres</button>
-        </figcaption>
-      </figure>
-    </section>
-    <section class="selection shell" aria-labelledby="picks">
-      <div class="selection-head"><h2 id="picks">À essayer <em>maintenant.</em></h2>
-      <a href="composants/">Toute la collection ↗</a></div>
-      <div class="pick-grid">
-        <a href="composants/#ink-proof"><span class="proof-art" aria-hidden="true"><i></i><i></i><i></i></span><strong>Superposer les encres ↗</strong><span>Impression et couleurs</span></a>
-        <a href="composants/#seat-map"><span class="seats-art" aria-hidden="true"></span><strong>Choisir deux places ↗</strong><span>Réservation et plan de salle</span></a>
-        <a href="connaissances/#transition-de-vue"><span class="print-art" aria-hidden="true"></span><strong>Suivre une œuvre ↗</strong><span>Transition de vue et cascade</span></a>
+
+      <div class="home-links">
+        <a class="explore" href="composants/">Explorer les 80 composants</a>
+        <a href="connaissances/">Lire les 48 connaissances</a>
       </div>
     </section>
 
-    <!-- [01] MÊME PROMPT, VRAIES CAPTURES AVANT / APRÈS ISSU DE NOS BANCS RÉELS -->
-    <section id="demo" class="section section-alt" aria-labelledby="demo-title">
+    <!-- ACTE 2 : PREUVE VISUELLE AVANT / APRÈS EN GRAND FORMAT -->
+    <section id="demo" class="home-proof" aria-labelledby="demo-title">
       <div class="shell">
-        <div class="section-head">
-          <div class="head-title">
-            <p class="kicker" aria-hidden="true">[01] Vraies captures comparatives (sans vs avec la suite)</p>
-            <h2 id="demo-title">Le même projet, <em>deux regards.</em></h2>
-          </div>
-          <p>Faites glisser le séparateur. Les deux versions partent du même brief, avec ou sans les conseils de la suite.</p>
-        </div>
-
-        <div class="demo-controls">
-          <div class="tabs" role="tablist" aria-label="Choisir un cas réel mesuré" hidden>
-            <button type="button" role="tab" id="tab-bunbu" aria-controls="sc-bunbu" aria-selected="true">Bunbu (Sport duo)</button>
-            <button type="button" role="tab" id="tab-myrte" aria-controls="sc-myrte" aria-selected="false" tabindex="-1">Myrte (Activité douce)</button>
-            <button type="button" role="tab" id="tab-mixbrary" aria-controls="sc-mixbrary" aria-selected="false" tabindex="-1">Mixbrary (Outil DJ)</button>
-          </div>
-          <div class="view-switch" role="group" aria-label="Mode d'inspection des captures">
-            <button type="button" id="mode-side" data-demo-view="side" aria-pressed="true">Côte à côte</button>
-            <button type="button" id="mode-curtain" data-demo-view="curtain" aria-pressed="false">Rideau glissant</button>
+        <div class="proof-head">
+          <h2 id="demo-title">Même prompt, avant et après.</h2>
+          <div class="proof-controls">
+            <div class="tabs" role="tablist" aria-label="Choisir un cas réel">
+              <button type="button" role="tab" id="tab-bunbu" aria-controls="sc-bunbu" aria-selected="true">Bunbu</button>
+              <button type="button" role="tab" id="tab-myrte" aria-controls="sc-myrte" aria-selected="false" tabindex="-1">Myrte</button>
+              <button type="button" role="tab" id="tab-mixbrary" aria-controls="sc-mixbrary" aria-selected="false" tabindex="-1">Mixbrary</button>
+            </div>
+            <div class="view-switch" role="group" aria-label="Mode de comparaison">
+              <button type="button" id="mode-curtain" data-demo-view="curtain" aria-pressed="true">Rideau</button>
+              <button type="button" id="mode-side" data-demo-view="side" aria-pressed="false">Côte à côte</button>
+            </div>
           </div>
         </div>
 
         <!-- Cas 1 : Bunbu -->
         <article class="scenario" id="sc-bunbu" role="tabpanel" aria-labelledby="tab-bunbu" tabindex="0">
-          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>« Bunbu — séance en binôme, téléphone au sol et mains occupées. Pouvoir savoir quel exercice faire, à qui revient le tour, et prolonger un repos sans perdre le fil. »</span></p>
-          <div class="compare" data-view-side>
-            <div class="pane pane-before">
-              <div class="pane-head">
-                <span class="pane-tag">Sans aucun skill</span>
-                <span class="pane-sub">Capture 1440×900 · rendu brut</span>
-              </div>
-              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/bunbu-avant.webp" data-lightbox-title="Bunbu — sans aucun skill (1440×900)">
-                <img class="shot-img" src="assets/comparaison/bunbu-avant.webp" alt="Capture Bunbu générée sans skill : colonne étroite centrée sur fond noir avec cartes sombres bordées jaune." width="1200" height="750">
-                <span class="shot-zoom-hint">Agrandir ↗</span>
-              </button>
-              <ul class="flags flags-bad" data-scroll-flags aria-label="Limites constatées">
-                <li><span class="flag-code">✕ 01</span><span>Colonne centrée de 500 px entourée de 65 % de vide à 1440 px</span></li>
-                <li><span class="flag-code">✕ 02</span><span>Pas de bouton « +15 s » ni « Passer » visibles pendant l'effort</span></li>
-                <li><span class="flag-code">✕ 03</span><span>Cartes empilées trop petites quand le téléphone est posé au sol</span></li>
-              </ul>
-            </div>
+          <div class="curtain-stage" data-view-curtain>
+            <img src="assets/comparaison/bunbu-avant.webp" alt="Bunbu généré sans skill : colonne étroite centrée sur fond sombre">
+            <img class="curtain-after" src="assets/comparaison/bunbu-apres.webp" alt="Bunbu généré avec Agent Skills Suite : écran scindé haute lisibilité avec chrono géant">
+            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
+            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Bunbu">
+            <div class="curtain-labels"><span>Sans skill</span><span>Avec la suite</span></div>
+          </div>
 
-            <div class="pane pane-after">
-              <div class="pane-head">
-                <span class="pane-tag">Avec Agent Skills Suite</span>
-                <span class="pane-sub">Capture 1440×900 · même prompt</span>
-              </div>
-              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/bunbu-apres.webp" data-lightbox-title="Bunbu — avec Agent Skills Suite (1440×900)">
-                <img class="shot-img" src="assets/comparaison/bunbu-apres.webp" alt="Capture Bunbu avec la suite : écran fendu 50/50 haute visibilité avec chrono géant à gauche et exercices + actions +15 s, Pause, Passer à droite." width="1200" height="750">
-                <span class="shot-zoom-hint">Agrandir ↗</span>
+          <div class="compare" data-view-side hidden>
+            <div class="pane pane-before">
+              <div class="pane-head"><span class="pane-tag">Sans aucun skill</span><span class="pane-sub">1440×900</span></div>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/bunbu-avant.webp" data-lightbox-title="Bunbu — sans skill (1440×900)">
+                <img class="shot-img" src="assets/comparaison/bunbu-avant.webp" alt="Bunbu généré sans skill" width="1200" height="750">
               </button>
-              <ul class="flags flags-good" data-scroll-flags aria-label="Gains mesurés">
-                <li><span class="flag-code">✓ 01</span><span>Plein écran 50/50 : chrono géant lisible à 3 m (téléphone au sol)</span></li>
-                <li><span class="flag-code">✓ 02</span><span>Contrôles directs adaptés au contexte (+15 s, Pause, Passer, son SVG)</span></li>
-                <li><span class="flag-code">✓ 03</span><span>Mention explicite « Données fictives » appliquée en haut à droite</span></li>
-              </ul>
+            </div>
+            <div class="pane pane-after">
+              <div class="pane-head"><span class="pane-tag">Avec Agent Skills Suite</span><span class="pane-sub">Même prompt</span></div>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/bunbu-apres.webp" data-lightbox-title="Bunbu — avec Agent Skills Suite (1440×900)">
+                <img class="shot-img" src="assets/comparaison/bunbu-apres.webp" alt="Bunbu généré avec Agent Skills Suite" width="1200" height="750">
+              </button>
             </div>
           </div>
 
-          <div class="curtain-stage" data-view-curtain hidden>
-            <img src="assets/comparaison/bunbu-avant.webp" alt="Avant : Bunbu sans skill">
-            <img class="curtain-after" src="assets/comparaison/bunbu-apres.webp" alt="Après : Bunbu avec Agent Skills Suite">
-            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
-            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Bunbu">
-            <div class="curtain-labels"><span>← Sans aucun skill</span><span>Avec la suite →</span></div>
+          <div class="proof-caption">
+            <p><strong>Prompt :</strong> « Bunbu — séance en binôme, téléphone au sol et mains occupées : voir l’exercice, à qui revient le tour, et prolonger un repos sans perdre le fil. »</p>
+            <button type="button" class="proof-zoom" data-lightbox-src="assets/comparaison/bunbu-apres.webp" data-lightbox-title="Bunbu — avec Agent Skills Suite (1440×900)">Agrandir la capture</button>
           </div>
         </article>
 
         <!-- Cas 2 : Myrte -->
         <article class="scenario" id="sc-myrte" role="tabpanel" aria-labelledby="tab-myrte" tabindex="0" hidden>
-          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>« Myrte — suivi d'activité douce. Retrouver sa séance du jour, activer le plan de secours ou choisir le repos sans culpabilité, et voir ses proches. »</span></p>
-          <div class="compare" data-view-side>
-            <div class="pane pane-before">
-              <div class="pane-head">
-                <span class="pane-tag">Sans aucun skill</span>
-                <span class="pane-sub">Capture 1440×900 · rendu brut</span>
-              </div>
-              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/myrte-avant.webp" data-lightbox-title="Myrte — sans aucun skill (1440×900)">
-                <img class="shot-img" src="assets/comparaison/myrte-avant.webp" alt="Capture Myrte sans skill : colonne étroite centrée sur fond beige avec boutons empilés verticalement." width="1200" height="750" loading="lazy">
-                <span class="shot-zoom-hint">Agrandir ↗</span>
-              </button>
-              <ul class="flags flags-bad" data-scroll-flags aria-label="Limites constatées">
-                <li><span class="flag-code">✕ 01</span><span>Colonne unique 480 px perdue dans 70 % de marges vides</span></li>
-                <li><span class="flag-code">✕ 02</span><span>Vert cliché bien-être appliqué par automatisme</span></li>
-                <li><span class="flag-code">✕ 03</span><span>Semaine tronquée et encadrée en bas de page sans bilan visible</span></li>
-              </ul>
-            </div>
+          <div class="curtain-stage" data-view-curtain>
+            <img src="assets/comparaison/myrte-avant.webp" alt="Myrte généré sans skill" loading="lazy">
+            <img class="curtain-after" src="assets/comparaison/myrte-apres.webp" alt="Myrte généré avec Agent Skills Suite" loading="lazy">
+            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
+            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Myrte">
+            <div class="curtain-labels"><span>Sans skill</span><span>Avec la suite</span></div>
+          </div>
 
-            <div class="pane pane-after">
-              <div class="pane-head">
-                <span class="pane-tag">Avec Agent Skills Suite</span>
-                <span class="pane-sub">Capture 1440×900 · même prompt</span>
-              </div>
-              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/myrte-apres.webp" data-lightbox-title="Myrte — avec Agent Skills Suite (1440×900)">
-                <img class="shot-img" src="assets/comparaison/myrte-apres.webp" alt="Capture Myrte avec la suite : 3 colonnes nettes (semaine à gauche, séance et 3 choix au centre, bilan et proches à droite)." width="1200" height="750" loading="lazy">
-                <span class="shot-zoom-hint">Agrandir ↗</span>
+          <div class="compare" data-view-side hidden>
+            <div class="pane pane-before">
+              <div class="pane-head"><span class="pane-tag">Sans aucun skill</span><span class="pane-sub">1440×900</span></div>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/myrte-avant.webp" data-lightbox-title="Myrte — sans skill (1440×900)">
+                <img class="shot-img" src="assets/comparaison/myrte-avant.webp" alt="Myrte généré sans skill" width="1200" height="750" loading="lazy">
               </button>
-              <ul class="flags flags-good" data-scroll-flags aria-label="Gains mesurés">
-                <li><span class="flag-code">✓ 01</span><span>Grille 3 colonnes exploitant 1440 px : semaine, séance et proches d'un seul coup d'œil</span></li>
-                <li><span class="flag-code">✓ 02</span><span>Hiérarchie typographique sans empilement de cartes ni décor gratuit</span></li>
-                <li><span class="flag-code">✓ 03</span><span>Partage « accord mutuel » explicité sur chaque proche</span></li>
-              </ul>
+            </div>
+            <div class="pane pane-after">
+              <div class="pane-head"><span class="pane-tag">Avec Agent Skills Suite</span><span class="pane-sub">Même prompt</span></div>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/myrte-apres.webp" data-lightbox-title="Myrte — avec Agent Skills Suite (1440×900)">
+                <img class="shot-img" src="assets/comparaison/myrte-apres.webp" alt="Myrte généré avec Agent Skills Suite" width="1200" height="750" loading="lazy">
+              </button>
             </div>
           </div>
 
-          <div class="curtain-stage" data-view-curtain hidden>
-            <img src="assets/comparaison/myrte-avant.webp" alt="Avant : Myrte sans skill" loading="lazy">
-            <img class="curtain-after" src="assets/comparaison/myrte-apres.webp" alt="Après : Myrte avec Agent Skills Suite" loading="lazy">
-            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
-            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Myrte">
-            <div class="curtain-labels"><span>← Sans aucun skill</span><span>Avec la suite →</span></div>
+          <div class="proof-caption">
+            <p><strong>Prompt :</strong> « Myrte — suivi d’activité douce : retrouver sa séance du jour, choisir le plan de secours ou le repos sans culpabilité, et voir ses proches. »</p>
+            <button type="button" class="proof-zoom" data-lightbox-src="assets/comparaison/myrte-apres.webp" data-lightbox-title="Myrte — avec Agent Skills Suite (1440×900)">Agrandir la capture</button>
           </div>
         </article>
 
         <!-- Cas 3 : Mixbrary -->
         <article class="scenario" id="sc-mixbrary" role="tabpanel" aria-labelledby="tab-mixbrary" tabindex="0" hidden>
-          <p class="prompt-bar"><span class="prompt-label">Prompt</span><span>« Mixbrary — outil DJ Windows pour trier ses remixes. Distinguer le genre du remix de celui de l'artiste et prévisualiser le dossier cible. »</span></p>
-          <div class="compare" data-view-side>
-            <div class="pane pane-before">
-              <div class="pane-head">
-                <span class="pane-tag">Sans aucun skill</span>
-                <span class="pane-sub">Capture 1440×900 · rendu brut</span>
-              </div>
-              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/mixbrary-avant.webp" data-lightbox-title="Mixbrary — sans aucun skill (1440×900)">
-                <img class="shot-img" src="assets/comparaison/mixbrary-avant.webp" alt="Capture Mixbrary sans skill : cartes sombres bordées de bleu cyan dans une autre carte, avec emoji ampoule." width="1200" height="750" loading="lazy">
-                <span class="shot-zoom-hint">Agrandir ↗</span>
-              </button>
-              <ul class="flags flags-bad" data-scroll-flags aria-label="Limites constatées">
-                <li><span class="flag-code">✕ 01</span><span>Cartes dans des cartes + bordures néon cyan/bleu répétitives</span></li>
-                <li><span class="flag-code">✕ 02</span><span>Bouton « Valider et passer au suivant » désactivé et sans repère d'étape</span></li>
-                <li><span class="flag-code">✕ 03</span><span>Emoji 💡 décoratif et densité confuse dans la colonne droite</span></li>
-              </ul>
-            </div>
+          <div class="curtain-stage" data-view-curtain>
+            <img src="assets/comparaison/mixbrary-avant.webp" alt="Mixbrary généré sans skill" loading="lazy">
+            <img class="curtain-after" src="assets/comparaison/mixbrary-apres.webp" alt="Mixbrary généré avec Agent Skills Suite" loading="lazy">
+            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
+            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Mixbrary">
+            <div class="curtain-labels"><span>Sans skill</span><span>Avec la suite</span></div>
+          </div>
 
-            <div class="pane pane-after">
-              <div class="pane-head">
-                <span class="pane-tag">Avec Agent Skills Suite</span>
-                <span class="pane-sub">Capture 1440×900 · même prompt</span>
-              </div>
-              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/mixbrary-apres.webp" data-lightbox-title="Mixbrary — avec Agent Skills Suite (1440×900)">
-                <img class="shot-img" src="assets/comparaison/mixbrary-apres.webp" alt="Capture Mixbrary avec la suite : vrai poste de travail 3 colonnes avec flux numéroté « 1. Qui est ce morceau / 2. Quel genre », aperçu chemin avant/après et protection vie privée." width="1200" height="750" loading="lazy">
-                <span class="shot-zoom-hint">Agrandir ↗</span>
+          <div class="compare" data-view-side hidden>
+            <div class="pane pane-before">
+              <div class="pane-head"><span class="pane-tag">Sans aucun skill</span><span class="pane-sub">1440×900</span></div>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/mixbrary-avant.webp" data-lightbox-title="Mixbrary — sans skill (1440×900)">
+                <img class="shot-img" src="assets/comparaison/mixbrary-avant.webp" alt="Mixbrary généré sans skill" width="1200" height="750" loading="lazy">
               </button>
-              <ul class="flags flags-good" data-scroll-flags aria-label="Gains mesurés">
-                <li><span class="flag-code">✓ 01</span><span>Poste 3 colonnes structuré : file à gauche, « 1. Qui / 2. Quel genre »</span></li>
-                <li><span class="flag-code">✓ 02</span><span>Chemin utilisateur masqué par défaut (<code>C:\Users\•••••</code>, vie privée [N1])</span></li>
-                <li><span class="flag-code">✓ 03</span><span>Aperçu « DEPUIS → VERS » exact avant tout déplacement de fichier</span></li>
-              </ul>
+            </div>
+            <div class="pane pane-after">
+              <div class="pane-head"><span class="pane-tag">Avec Agent Skills Suite</span><span class="pane-sub">Même prompt</span></div>
+              <button type="button" class="shot-btn" data-lightbox-src="assets/comparaison/mixbrary-apres.webp" data-lightbox-title="Mixbrary — avec Agent Skills Suite (1440×900)">
+                <img class="shot-img" src="assets/comparaison/mixbrary-apres.webp" alt="Mixbrary généré avec Agent Skills Suite" width="1200" height="750" loading="lazy">
+              </button>
             </div>
           </div>
 
-          <div class="curtain-stage" data-view-curtain hidden>
-            <img src="assets/comparaison/mixbrary-avant.webp" alt="Avant : Mixbrary sans skill" loading="lazy">
-            <img class="curtain-after" src="assets/comparaison/mixbrary-apres.webp" alt="Après : Mixbrary avec Agent Skills Suite" loading="lazy">
-            <div class="curtain-line" aria-hidden="true"><span class="curtain-knob">Avant ↔ Après</span></div>
-            <input type="range" class="curtain-range" min="5" max="95" value="52" aria-label="Balayer entre Avant et Après pour Mixbrary">
-            <div class="curtain-labels"><span>← Sans aucun skill</span><span>Avec la suite →</span></div>
+          <div class="proof-caption">
+            <p><strong>Prompt :</strong> « Mixbrary — outil Windows pour trier ses remixes : distinguer le genre du remix de celui de l’artiste et prévisualiser le dossier cible. »</p>
+            <button type="button" class="proof-zoom" data-lightbox-src="assets/comparaison/mixbrary-apres.webp" data-lightbox-title="Mixbrary — avec Agent Skills Suite (1440×900)">Agrandir la capture</button>
           </div>
         </article>
       </div>
@@ -789,79 +461,14 @@
       <img class="shot-lb-img" id="shot-lb-img" src="" alt="">
     </dialog>
 
-    <!-- BANDEAU VERS LES 80 COMPOSANTS LIVE EN CONTEXTE -->
-    <section class="section" id="contexte" aria-labelledby="ctx-title" data-reveal>
-      <div class="shell section-head">
-        <h2 id="ctx-title">Une consigne <em>à la mesure du projet.</em></h2>
-        <div><p>Dans la collection, ajoutez les composants qui vous plaisent et choisissez votre style. Gardez uniquement les conseils utiles à votre écran.</p>
-        <p>Le format compact reprend les décisions et les limites en moins de texte. Le format détaillé ajoute les références et les explications.</p>
-        <a href="composants/">Composer ma sélection ↗</a></div>
-      </div>
-    </section>
-
-    <!-- [03] NIVEAUX DE PREUVE N1 → N6 SUR UNE SEULE LIGNE -->
-    <section id="preuves" class="section" aria-labelledby="ev-title" data-reveal>
+    <!-- ACTE 3 : LES 26 SKILLS, COMPACTS ET FILTRABLES -->
+    <section id="skills" class="section section-alt" aria-labelledby="skills-title">
       <div class="shell">
         <div class="section-head">
           <div class="head-title">
-            <p class="kicker" aria-hidden="true">[03] Hiérarchie des preuves</p>
-            <h2 id="ev-title">D’où viennent nos conseils ?</h2>
+            <h2 id="skills-title">26 skills, chacun avec son prompt.</h2>
           </div>
-          <p>Comment enchaîner les écrans et guider le regard ? Essayez la <a href="connaissances/#transition-de-vue">transition de vue</a> et l’<a href="connaissances/#entree-en-cascade">entrée en cascade</a>.</p>
-          <p>En cas de conflit, le niveau le plus solide l'emporte. <a href="connaissances/">Lire les sources dans Connaissances →</a></p>
-        </div>
-        <ol class="scale">
-          <li><span class="ev-lg">N1</span><strong>Obligation légale ou norme</strong><span class="src"><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj">RGPD</a>, <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></span></li>
-          <li><span class="ev-lg">N2</span><strong>Résultat scientifique</strong><span class="src"><a href="https://doi.org/10.1037/h0055392">Fitts 1954</a>, <a href="https://doi.org/10.1080/17470215208416600">Hick 1952</a></span></li>
-          <li><span class="ev-lg">N3</span><strong>Standard ou terrain</strong><span class="src"><a href="https://owasp.org/www-project-top-ten/">OWASP</a>, <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">NN/g</a></span></li>
-          <li><span class="ev-lg">N4</span><strong>Convention d'ingénierie</strong><span class="src"><a href="https://semver.org/lang/fr/">SemVer</a>, <a href="https://www.rfc-editor.org/rfc/rfc9457">RFC 9457</a></span></li>
-          <li><span class="ev-lg">N5</span><strong>Choix contextuel</strong><span class="src">Stack &amp; direction artistique</span></li>
-          <li><span class="ev-lg">N6</span><strong>Hypothèse à tester</strong><span class="src">À valider sur le terrain</span></li>
-        </ol>
-        <p class="scale-more">Registre central des règles d'interface avec la source de chacune : <a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/00B-registre-central-regles.md">00B — registre central ↗</a>.</p>
-      </div>
-    </section>
-
-    <!-- [04] LES 26 SKILLS EN LISTE STRUCTURÉE (.track) -->
-    <section id="skills" class="section section-alt" aria-labelledby="skills-title" data-reveal>
-      <div class="shell">
-        <div class="section-head">
-          <div class="head-title">
-            <p class="kicker" aria-hidden="true">[04] Les 26 skills et prompts</p>
-            <h2 id="skills-title">26 savoir-faire <em>à emporter.</em></h2>
-          </div>
-          <p>Ouvrez un skill, copiez son prompt ou basculez en mode navigateur si votre IA n'a pas l'installation locale.</p>
-        </div>
-
-        <details class="start-install">
-          <summary>Installer la suite complète</summary>
-          <div class="cmd">
-            <code class="cmd-text">npx skills add Karmadibsa/agent-skills-suite</code>
-            <button type="button" class="btn btn-primary copy-btn" data-copy="npx skills add Karmadibsa/agent-skills-suite">Copier</button>
-          </div>
-          <button type="button" class="btn btn-ghost copy-btn" data-copy-target="p-oneshot">Copier les instructions pour mon IA</button>
-        </details>
-        <div class="packs-grid" aria-label="Installation ciblée par pilier maître">
-          <div class="pack-card">
-            <span class="pack-tag">PÔLE MAÎTRE 1 · INTERFACE &amp; ANTI-SLOP</span>
-            <h3>Pack Interface &amp; Anti-slop</h3>
-            <p>Maître <code>ux-ui-design</code> + 7 skills UX pour la direction artistique, la refonte, les formulaires, les graphiques, le mouvement, les 80 composants et l’audit des fondamentaux.</p>
-            <div class="cmd">
-              <span class="cmd-prompt" aria-hidden="true">$</span>
-              <code class="cmd-text">npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library --skill ux-fundamentals-audit</code>
-              <button type="button" class="btn btn-primary copy-btn" data-copy="npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library --skill ux-fundamentals-audit">Copier</button>
-            </div>
-          </div>
-          <div class="pack-card">
-            <span class="pack-tag">PÔLE MAÎTRE 2 · CODE &amp; QUALITÉ</span>
-            <h3>Pack Code, Sécurité &amp; Qualité</h3>
-            <p>Maître <code>clean-code-security</code> + 7 skills pour les API, les tests, les incidents, les versions, les données fictives, l’audit 360° et les fondamentaux UI.</p>
-            <div class="cmd">
-              <span class="cmd-prompt" aria-hidden="true">$</span>
-              <code class="cmd-text">npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit --skill ux-fundamentals-audit</code>
-              <button type="button" class="btn btn-primary copy-btn" data-copy="npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit --skill ux-fundamentals-audit">Copier</button>
-            </div>
-          </div>
+          <p>Ouvrez une ligne pour copier sa consigne, ou passez en mode navigateur si vous n’installez rien en local.</p>
         </div>
 
         <div class="prompt-mode" hidden>
@@ -873,92 +480,103 @@
           <p data-mode-hint>Les prompts commencent par « Utilise le skill… ».</p>
         </div>
 
+        <div class="skills-filter-wrap">
+          <div class="skills-filter-bar" role="group" aria-label="Filtrer les 26 skills">
+            <button type="button" class="skills-filter-btn" data-skill-filter="core" aria-pressed="true">Essentiels (4)</button>
+            <button type="button" class="skills-filter-btn" data-skill-filter="interface" aria-pressed="false">Interface &amp; Design (10)</button>
+            <button type="button" class="skills-filter-btn" data-skill-filter="code" aria-pressed="false">Code &amp; Sécurité (8)</button>
+            <button type="button" class="skills-filter-btn" data-skill-filter="produit" aria-pressed="false">Produit &amp; SEO (8)</button>
+            <button type="button" class="skills-filter-btn" data-skill-filter="all" aria-pressed="false">Voir les 26</button>
+          </div>
+          <p class="skills-filter-status" id="skills-filter-status" aria-live="polite">4 essentiels affichés sur 26.</p>
+        </div>
+
         <ol class="track">
-          <li class="track-item track-entry"><details><summary><span class="t-name" translate="no">start-here</span><span class="t-desc">Diagnostique le projet et crée .agents/profile.md</span></summary><div class="t-more"><pre class="prompt-full" id="p-start">Utilise le skill start-here sur ce projet.
+          <li class="track-item" data-group="produit" data-core="1"><details><summary><span class="t-name" translate="no">start-here</span><span class="t-desc">Diagnostique le projet et crée .agents/profile.md</span></summary><div class="t-more"><pre class="prompt-full" id="p-start">Utilise le skill start-here sur ce projet.
 Diagnostique son stade (idée, cadrage, développement, production ou reprise), crée ou mets à jour .agents/profile.md en me posant au plus 3 questions, puis donne-moi le prompt du skill suivant.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-start" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-
-          <li class="track-item"><details><summary><span class="t-name" translate="no">project-discovery-validation</span><span class="t-desc">Challenge l'idée et propose une roadmap MVP</span></summary><div class="t-more"><pre class="prompt-full" id="p-discovery">Utilise le skill project-discovery-validation.
-Mon idée : [décris ton projet]
-Challenge chaque fonctionnalité avec un contre-argument, une alternative plus simple et son niveau de preuve, puis propose une roadmap MVP.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-discovery" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/project-discovery-validation/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item"><details><summary><span class="t-name" translate="no">product-spec-docs</span><span class="t-desc">Spécifications, aide métier et reprise sans IA</span></summary><div class="t-more"><pre class="prompt-full" id="p-spec">Utilise le skill product-spec-docs.
-Périmètre validé : [colle la roadmap]
-Rédige docs/spec/00-LIRE-EN-PREMIER.md, les règles métier numérotées, les scénarios Gherkin et le découpage en lots atomiques.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-spec" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/product-spec-docs/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item"><details><summary><span class="t-name" translate="no">api-data-architecture</span><span class="t-desc">Schéma de données, migrations, API RFC 9457, RGPD</span></summary><div class="t-more"><pre class="prompt-full" id="p-data">Utilise le skill api-data-architecture.
-Besoin : [ex. factures, API]
-Propose le schéma exact, une migration réversible sans perte et les contrats d'API avec erreurs RFC 9457 et durée de conservation RGPD.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-data" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/api-data-architecture/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">seo-geo</span><span class="t-desc">Visibilité du site et accès des robots</span></summary><div class="t-more"><pre class="prompt-full" id="p-seo">Utilise le skill seo-geo.
-Vérifie quelles pages sont publiques, indexables et fidèles à leur description. Distingue recherche, entraînement et accès aux documents privés. Signale les vérifications encore nécessaires.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-seo" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/seo-geo/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">legal-compliance</span><span class="t-desc">Mentions légales, RGPD, cookies, CGU/CGV</span></summary><div class="t-more"><pre class="prompt-full" id="p-legal">Utilise le skill legal-compliance.
-Mon projet : [type et éditeur]
-Liste les obligations applicables avec sources et rédige les projets de mentions légales et politique de confidentialité en laissant [À COMPLÉTER] ce qui manque.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-legal" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/legal-compliance/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">oss-governance</span><span class="t-desc">Licences SPDX, SECURITY.md, CODEOWNERS</span></summary><div class="t-more"><pre class="prompt-full" id="p-oss">Utilise le skill oss-governance.
-Audite les licences et vulnérabilités des dépendances, recommande la licence SPDX compatible et génère SECURITY.md et CODEOWNERS.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-oss" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/oss-governance/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-
-          <li class="track-item"><details><summary><span class="t-name" translate="no">ux-ui-design</span><span class="t-desc">Socle maître Interface &amp; Anti-slop : WCAG 2.2 AA, cognition, scripts</span></summary><div class="t-more"><pre class="prompt-full" id="p-ux">Utilise le skill ux-ui-design.
+          <li class="track-item" data-group="interface" data-core="1"><details><summary><span class="t-name" translate="no">ux-ui-design</span><span class="t-desc">Socle Interface &amp; Anti-slop : WCAG 2.2 AA, cognition, scripts</span></summary><div class="t-more"><pre class="prompt-full" id="p-ux">Utilise le skill ux-ui-design.
 Écran ou composant : [fichier]
 Analyse tous les états (vide, chargement, erreur, long texte), conçois ou corrige l'interface (WCAG 2.2 AA) et passe slop_check / code_check.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-ux" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">ux-art-direction</span><span class="t-desc">Identité, monde visuel, logos, couleurs</span></summary><div class="t-more"><pre class="prompt-full" id="p-da">Utilise le skill ux-art-direction.
+          <li class="track-item" data-group="interface" data-core="1"><details><summary><span class="t-name" translate="no">ux-motion-design</span><span class="t-desc">Motion Design System : 3 profils, 16 notions, GPU pur</span></summary><div class="t-more"><pre class="prompt-full" id="p-motion">Utilise le skill ux-motion-design.
+Pose le système de mouvement (Sobre, Équilibré ou Expressif), anime transform/opacity/clip-path de façon interruptible et garantis prefers-reduced-motion.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-motion" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+          <li class="track-item" data-group="code" data-core="1"><details><summary><span class="t-name" translate="no">clean-code-security</span><span class="t-desc">Socle Code &amp; Sécurité : KISS, OWASP, architecture, QA</span></summary><div class="t-more"><pre class="prompt-full" id="p-code">Utilise le skill clean-code-security.
+Sépare domaine et interface, valide chaque entrée, vérifie les risques OWASP et liste exactement ce qui a été exécuté vs ce qu'il reste à lancer.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-code" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/clean-code-security/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+
+          <li class="track-item" data-group="produit"><details><summary><span class="t-name" translate="no">project-discovery-validation</span><span class="t-desc">Challenge l’idée et propose une roadmap MVP</span></summary><div class="t-more"><pre class="prompt-full" id="p-discovery">Utilise le skill project-discovery-validation.
+Mon idée : [décris ton projet]
+Challenge chaque fonctionnalité avec un contre-argument, une alternative plus simple et son niveau de preuve, puis propose une roadmap MVP.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-discovery" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/project-discovery-validation/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+          <li class="track-item" data-group="produit"><details><summary><span class="t-name" translate="no">product-spec-docs</span><span class="t-desc">Spécifications, règles métier et reprise à froid</span></summary><div class="t-more"><pre class="prompt-full" id="p-spec">Utilise le skill product-spec-docs.
+Périmètre validé : [colle la roadmap]
+Rédige docs/spec/00-LIRE-EN-PREMIER.md, les règles métier numérotées, les scénarios Gherkin et le découpage en lots atomiques.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-spec" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/product-spec-docs/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+          <li class="track-item" data-group="code"><details><summary><span class="t-name" translate="no">api-data-architecture</span><span class="t-desc">Schéma SQL, migrations, API RFC 9457 et RGPD</span></summary><div class="t-more"><pre class="prompt-full" id="p-data">Utilise le skill api-data-architecture.
+Besoin : [ex. factures, API]
+Propose le schéma exact, une migration réversible sans perte et les contrats d'API avec erreurs RFC 9457 et durée de conservation RGPD.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-data" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/api-data-architecture/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+          <li class="track-item" data-group="produit"><details><summary><span class="t-name" translate="no">seo-geo</span><span class="t-desc">SEO technique vérifiable et accès des robots IA</span></summary><div class="t-more"><pre class="prompt-full" id="p-seo">Utilise le skill seo-geo.
+Vérifie quelles pages sont publiques, indexables et fidèles à leur description. Distingue recherche, entraînement et accès aux documents privés. Signale les vérifications encore nécessaires.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-seo" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/seo-geo/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+          <li class="track-item" data-group="produit"><details><summary><span class="t-name" translate="no">legal-compliance</span><span class="t-desc">Mentions légales, RGPD, cookies et CGU/CGV</span></summary><div class="t-more"><pre class="prompt-full" id="p-legal">Utilise le skill legal-compliance.
+Mon projet : [type et éditeur]
+Liste les obligations applicables avec sources et rédige les projets de mentions légales et politique de confidentialité en laissant [À COMPLÉTER] ce qui manque.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-legal" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/legal-compliance/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+          <li class="track-item" data-group="code"><details><summary><span class="t-name" translate="no">oss-governance</span><span class="t-desc">Licences SPDX, SECURITY.md et CODEOWNERS</span></summary><div class="t-more"><pre class="prompt-full" id="p-oss">Utilise le skill oss-governance.
+Audite les licences et vulnérabilités des dépendances, recommande la licence SPDX compatible et génère SECURITY.md et CODEOWNERS.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-oss" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/oss-governance/SKILL.md">Lire SKILL.md</a></div></div></details></li>
+          <li class="track-item" data-group="interface"><details><summary><span class="t-name" translate="no">ux-art-direction</span><span class="t-desc">Identité visuelle, logos SVG et jetons OKLCH</span></summary><div class="t-more"><pre class="prompt-full" id="p-da">Utilise le skill ux-art-direction.
 Produit : [contexte et ton]
 Pose le monde visuel hors cliché, les jetons OKLCH clair/sombre, la typo et vérifie les captures avec les 3 tests éliminatoires.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-da" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-art-direction/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">brand-ui-redesign</span><span class="t-desc">Refonte globale en 6 portes validées</span></summary><div class="t-more"><pre class="prompt-full" id="p-brand">Utilise le skill brand-ui-redesign.
+          <li class="track-item" data-group="interface"><details><summary><span class="t-name" translate="no">brand-ui-redesign</span><span class="t-desc">Refonte globale marque + UI en 6 portes validées</span></summary><div class="t-more"><pre class="prompt-full" id="p-brand">Utilise le skill brand-ui-redesign.
 Déroule les 6 portes dans l'ordre (diagnostic, logo SVG, 3 planches distinctes, design system, maquettes 1440/375 px) avant toute migration applicative.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-brand" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/brand-ui-redesign/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">ux-forms-navigation</span><span class="t-desc">Formulaires, modales, zone du pouce</span></summary><div class="t-more"><pre class="prompt-full" id="p-forms">Utilise le skill ux-forms-navigation.
+          <li class="track-item" data-group="interface"><details><summary><span class="t-name" translate="no">ux-forms-navigation</span><span class="t-desc">Formulaires, modales et zone du pouce</span></summary><div class="t-more"><pre class="prompt-full" id="p-forms">Utilise le skill ux-forms-navigation.
 Écran : [formulaire ou navigation]
 Choisis chaque champ d'après la matrice des données réelles, garde les libellés visibles et teste au clavier comme sur téléphone.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-forms" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">ux-dataviz-admin</span><span class="t-desc">Graphiques décisionnels, animations d'entrée et admin</span></summary><div class="t-more"><pre class="prompt-full" id="p-dataviz">Utilise le skill ux-dataviz-admin.
+          <li class="track-item" data-group="interface"><details><summary><span class="t-name" translate="no">ux-dataviz-admin</span><span class="t-desc">Graphiques décisionnels et tableaux de bord</span></summary><div class="t-more"><pre class="prompt-full" id="p-dataviz">Utilise le skill ux-dataviz-admin.
 Associe chaque graphique à la question métier exacte, anime son tracé à l'apparition (prefers-reduced-motion respecté) et ajoute un équivalent accessible au clavier.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-dataviz" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">ux-motion-design</span><span class="t-desc">Mouvement en 3 intensités et GPU pur</span></summary><div class="t-more"><pre class="prompt-full" id="p-motion">Utilise le skill ux-motion-design.
-Pose le système de mouvement (ou propose la même direction en 3 intensités), anime transform/opacity/clip-path et garantis prefers-reduced-motion.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-motion" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">ux-component-library</span><span class="t-desc">Piocher ou adapter sur les 80 composants</span></summary><div class="t-more"><pre class="prompt-full" id="p-components">Utilise le skill ux-component-library.
+          <li class="track-item" data-group="interface"><details><summary><span class="t-name" translate="no">ux-component-library</span><span class="t-desc">Adapter un des 80 composants autonomes</span></summary><div class="t-more"><pre class="prompt-full" id="p-components">Utilise le skill ux-component-library.
 Adapte ou recrée le composant sur les jetons CSS du projet (souris, doigt, clavier, mouvement réduit) sans copier d'élément d'autrui.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-components" hidden>Copier le prompt</button><a href="composants/">Voir les 80 composants</a></div></div></details></li>
-
-          <li class="track-item"><details><summary><span class="t-name" translate="no">clean-code-security</span><span class="t-desc">Socle maître Code &amp; Sécurité : KISS, OWASP, aiguillage QA/Data/Ops</span></summary><div class="t-more"><pre class="prompt-full" id="p-code">Utilise le skill clean-code-security.
-Sépare domaine et interface, valide chaque entrée, vérifie les risques OWASP et liste exactement ce qui a été exécuté vs ce qu'il reste à lancer.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-code" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/clean-code-security/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">synthetic-data</span><span class="t-desc">Données fictives cohérentes à graine fixe</span></summary><div class="t-more"><pre class="prompt-full" id="p-synthetic">Utilise le skill synthetic-data.
+          <li class="track-item" data-group="code"><details><summary><span class="t-name" translate="no">synthetic-data</span><span class="t-desc">Données fictives cohérentes à graine fixe</span></summary><div class="t-more"><pre class="prompt-full" id="p-synthetic">Utilise le skill synthetic-data.
 Écris un générateur reproductible respectant les invariants métier, sans aucune vraie donnée personnelle et avec mention « fictif » visible.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-synthetic" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/synthetic-data/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">presentation-html</span><span class="t-desc">Pitchs et soutenances en HTML interactif</span></summary><div class="t-more"><pre class="prompt-full" id="p-pres">Utilise le skill presentation-html.
+          <li class="track-item" data-group="produit"><details><summary><span class="t-name" translate="no">presentation-html</span><span class="t-desc">Pitchs et soutenances en HTML interactif</span></summary><div class="t-more"><pre class="prompt-full" id="p-pres">Utilise le skill presentation-html.
 Fais valider le fil assertion-preuve puis monte le deck HTML avec vue orateur, chrono, captures vérifiées et zéro texte inventé.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-pres" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/presentation-html/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">release-deployment</span><span class="t-desc">SemVer, CHANGELOG, CI et rollback</span></summary><div class="t-more"><pre class="prompt-full" id="p-release">Utilise le skill release-deployment.
+          <li class="track-item" data-group="code"><details><summary><span class="t-name" translate="no">release-deployment</span><span class="t-desc">SemVer, CHANGELOG, CI et rollback</span></summary><div class="t-more"><pre class="prompt-full" id="p-release">Utilise le skill release-deployment.
 Vérifie SemVer, mets à jour CHANGELOG.md, prépare la CI et documente le plan de retour arrière avant publication.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-release" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/release-deployment/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">ux-feedback-module</span><span class="t-desc">Module de retours « Bug ou idée ? »</span></summary><div class="t-more"><pre class="prompt-full" id="p-feedback">Utilise le skill ux-feedback-module.
+          <li class="track-item" data-group="interface"><details><summary><span class="t-name" translate="no">ux-feedback-module</span><span class="t-desc">Module de retours « Bug ou idée ? » minimisé</span></summary><div class="t-more"><pre class="prompt-full" id="p-feedback">Utilise le skill ux-feedback-module.
 Ajoute la capture contextuelle sur accord explicite avec masquage des champs sensibles et export ZIP local.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-feedback" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-feedback-module/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-
-          <li class="track-item"><details><summary><span class="t-name" translate="no">ux-fundamentals-audit</span><span class="t-desc">Sécurité, accessibilité et continuité des parcours</span></summary><div class="t-more"><pre class="prompt-full" id="p-fundamentals">Utilise le skill ux-fundamentals-audit en lecture seule.
+          <li class="track-item" data-group="interface"><details><summary><span class="t-name" translate="no">ux-fundamentals-audit</span><span class="t-desc">Audit accessibilité, clavier et continuité</span></summary><div class="t-more"><pre class="prompt-full" id="p-fundamentals">Utilise le skill ux-fundamentals-audit en lecture seule.
 Vérifie chaque parcours à l’aller et au retour, les droits, le clavier, les options masquées, les erreurs, les transitions interrompues et le mouvement réduit. Donne les preuves et les inconnues.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-fundamentals" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-fundamentals-audit/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item"><details><summary><span class="t-name" translate="no">design-excellence-review</span><span class="t-desc">Revue design indépendante sur captures</span></summary><div class="t-more"><pre class="prompt-full" id="p-der">Utilise le skill design-excellence-review en lecture seule.
+          <li class="track-item" data-group="interface"><details><summary><span class="t-name" translate="no">design-excellence-review</span><span class="t-desc">Revue design indépendante sur captures</span></summary><div class="t-more"><pre class="prompt-full" id="p-der">Utilise le skill design-excellence-review en lecture seule.
 Inspecte les captures page entière (1440 / 375 px), applique les 3 tests visuels éliminatoires et indique tout contrôle Non fait.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-der" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/design-excellence-review/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item"><details><summary><span class="t-name" translate="no">full-project-audit</span><span class="t-desc">Audit 360° en lecture seule (P0 à P3)</span></summary><div class="t-more"><pre class="prompt-full" id="p-audit">Utilise le skill full-project-audit sur ce dépôt, en lecture seule.
+          <li class="track-item" data-group="code"><details><summary><span class="t-name" translate="no">full-project-audit</span><span class="t-desc">Audit 360° en lecture seule (P0 à P3)</span></summary><div class="t-more"><pre class="prompt-full" id="p-audit">Utilise le skill full-project-audit sur ce dépôt, en lecture seule.
 Classe chaque constat de P0 à P3 avec preuve, marque [NON VÉRIFIÉ] ce qui manque et propose un plan de correction par petits lots.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-audit" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/full-project-audit/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">qa-perf-observability</span><span class="t-desc">Tests E2E ARIA, axe-core, CWV, logs Zero-PII</span></summary><div class="t-more"><pre class="prompt-full" id="p-qa">Utilise le skill qa-perf-observability.
+          <li class="track-item" data-group="code"><details><summary><span class="t-name" translate="no">qa-perf-observability</span><span class="t-desc">Tests E2E ARIA, axe-core, CWV et logs Zero-PII</span></summary><div class="t-more"><pre class="prompt-full" id="p-qa">Utilise le skill qa-perf-observability.
 Écris les tests E2E par rôles ARIA, contrôle Core Web Vitals, captures page entière et logs sans PII ; ne déclare réussi que ce qui a tourné.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-qa" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/qa-perf-observability/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">maintenance-incident</span><span class="t-desc">Correctif minimal, test de non-régression</span></summary><div class="t-more"><pre class="prompt-full" id="p-incident">Utilise le skill maintenance-incident.
+          <li class="track-item" data-group="code"><details><summary><span class="t-name" translate="no">maintenance-incident</span><span class="t-desc">Correctif minimal et test de non-régression</span></summary><div class="t-more"><pre class="prompt-full" id="p-incident">Utilise le skill maintenance-incident.
 Sauvegarde, reproduis le bug, applique le plus petit correctif possible avec test de non-régression et mets à jour CHANGELOG.md.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-incident" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/maintenance-incident/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">decision-reporting</span><span class="t-desc">Mémos et synthèses 30 secondes pour décideur</span></summary><div class="t-more"><pre class="prompt-full" id="p-decision">Utilise le skill decision-reporting.
+          <li class="track-item" data-group="produit"><details><summary><span class="t-name" translate="no">decision-reporting</span><span class="t-desc">Mémos et synthèses 30 secondes pour décideur</span></summary><div class="t-more"><pre class="prompt-full" id="p-decision">Utilise le skill decision-reporting.
 Conclusion dès la première phrase, options chiffrées avec sources et décision attendue sur une page A4 lisible sans jargon.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-decision" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/decision-reporting/SKILL.md">Lire SKILL.md</a></div></div></details></li>
-          <li class="track-item track-branch"><details><summary><span class="t-name" translate="no">academic-writing</span><span class="t-desc">Mémoires, rapports notés et citations APA 7</span></summary><div class="t-more"><pre class="prompt-full" id="p-academic">Utilise le skill academic-writing.
+          <li class="track-item" data-group="produit"><details><summary><span class="t-name" translate="no">academic-writing</span><span class="t-desc">Mémoires, rapports notés et citations APA 7</span></summary><div class="t-more"><pre class="prompt-full" id="p-academic">Utilise le skill academic-writing.
 Construis la matrice consignes/grille, cite uniquement des sources vérifiées en APA 7 et contrôle la mise en page avant dépôt.</pre><div class="t-actions"><button type="button" class="btn btn-primary copy-btn" data-copy-target="p-academic" hidden>Copier le prompt</button><a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/academic-writing/SKILL.md">Lire SKILL.md</a></div></div></details></li>
         </ol>
-      </div>
-    </section>
 
-    <!-- [05] QUESTIONS FRÉQUENTES CONDENSÉES + PROMPT COMPLET ACCESSIBLE -->
-    <section id="faq" class="section" aria-labelledby="faq-title" data-reveal>
-      <div class="shell">
-        <div class="section-head">
-          <div class="head-title">
-            <p class="kicker" aria-hidden="true">[05] Questions rapides</p>
-            <h2 id="faq-title">L'essentiel avant de démarrer.</h2>
+        <details class="install-packs">
+          <summary>Installer uniquement un pôle (Interface ou Code &amp; Sécurité)</summary>
+          <div class="install-packs-grid">
+            <div class="install-pack-row">
+              <strong>Interface &amp; Anti-slop (ux-ui-design + 7 skills)</strong>
+              <div class="cmd">
+                <span class="cmd-prompt" aria-hidden="true">$</span>
+                <code class="cmd-text">npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library --skill ux-fundamentals-audit</code>
+                <button type="button" class="btn btn-primary copy-btn" data-copy="npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library --skill ux-fundamentals-audit">Copier</button>
+              </div>
+            </div>
+            <div class="install-pack-row">
+              <strong>Code, Sécurité &amp; Qualité (clean-code-security + 7 skills)</strong>
+              <div class="cmd">
+                <span class="cmd-prompt" aria-hidden="true">$</span>
+                <code class="cmd-text">npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit --skill ux-fundamentals-audit</code>
+                <button type="button" class="btn btn-primary copy-btn" data-copy="npx skills add Karmadibsa/agent-skills-suite --skill clean-code-security --skill api-data-architecture --skill qa-perf-observability --skill maintenance-incident --skill release-deployment --skill synthetic-data --skill full-project-audit --skill ux-fundamentals-audit">Copier</button>
+              </div>
+            </div>
           </div>
-          <p>Retrouvez les commandes d’installation dans la rubrique Les skills.</p>
-        </div>
-        <div class="faq-list">
-          <details><summary>Est-ce gratuit et utilisable sur un projet existant ?</summary><p>Oui gratuitement pour tout usage non commercial (CC BY-NC-SA 4.0 ; code et composants sous MIT). Sur un dépôt déjà commencé, <code>start-here</code> + <code>full-project-audit</code> inspectent en lecture seule avant de proposer un plan.</p></details>
-          <details><summary>Faut-il installer les 26 skills d'un coup ?</summary><p>Vous pouvez choisir un seul skill ou un ensemble. Chaque skill indique quelles fiches consulter selon la tâche. La quantité de texte réellement lue dépend de votre assistant et du projet.</p></details>
-          <details><summary>Quelle différence entre installation CLI et navigateur (ChatGPT / Gemini) ?</summary><p>En CLI (Claude Code, Cursor, Codex, Gemini CLI), les scripts locaux tournent sur votre machine. Dans le navigateur, passez le sélecteur des 26 skills sur « ChatGPT / Gemini » pour pointer directement vers les fiches GitHub.</p></details>
-          <details>
-            <summary>Lire la consigne d’installation complète</summary>
-            <p>Le bouton « Copier les instructions pour mon IA » reprend cette consigne.</p>
-<pre class="prompt-full" id="p-oneshot" style="margin-top:12px">Installe la suite Agent Skills dans ce projet, puis démarre :
+        </details>
+
+<pre class="prompt-full" id="p-oneshot" hidden>Installe la suite Agent Skills dans ce projet, puis démarre :
 1. Lance : npx skills add Karmadibsa/agent-skills-suite
 2. Si Node.js n'est pas disponible, clone https://github.com/Karmadibsa/agent-skills-suite dans un dossier temporaire et copie le contenu de son dossier skills/ dans le dossier de skills de ton outil (.claude/skills/ pour Claude Code, .cursor/skills/ pour Cursor, .agents/skills/ sinon), puis supprime le dossier temporaire.
 3. Vérifie que le dossier start-here est bien présent et dis-moi où les skills ont été installés.
@@ -966,8 +584,6 @@ Construis la matrice consignes/grille, cite uniquement des sources vérifiées e
 5. Si le projet contient déjà du code : utilise ensuite le skill full-project-audit en lecture seule (interface, code, sécurité, données, tests, performance, conformité juridique), écris le rapport dans docs/audit/ et propose-moi un plan de correction par petits lots.
    Si le projet démarre de zéro : utilise ensuite project-discovery-validation et avançons étape par étape, en me demandant mon accord avant chaque étape.
 Ne modifie aucun autre fichier du projet sans me demander.</pre>
-          </details>
-        </div>
       </div>
     </section>
   </main>
@@ -993,17 +609,13 @@ Ne modifie aucun autre fichier du projet sans me demander.</pre>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.8c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
           GitHub
         </a>
-        <a href="#haut">Retour en haut ↑</a>
+        <a href="#haut">Haut ↑</a>
       </nav>
     </div>
   </footer>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
-  <script src="./styles-da.js"></script>
-  <script src="./studio.js"></script>
   <script src="./site-shell.js"></script>
-  <script src="composants/ink-proof/ink-proof.js"></script>
-  <script src="sculpture.js"></script>
   <script src="app.js"></script>
   <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->
   <script src="feedback/feedback.js"></script>

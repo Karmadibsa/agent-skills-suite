@@ -1,6 +1,6 @@
-/* Bibliothèque de composants : spécimens directs sans cartes cadrés à 100 %,
-   personnalisation en direct avec injection dans le prompt IA,
-   transition d'élément partagé vers la modale et lot. */
+/* Bibliothèque de composants : Atelier Plein Cadre à 100 % de taille réelle,
+   bouton « Rejouer l'apparition », personnalisation en direct avec injection IA,
+   transition fluide entre fiches et lot de composants. */
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
   const STYLES = window.DESIGN_STYLES || [];
@@ -16,7 +16,7 @@
   let activeCatalogDa = 'default';
   const getCatalogDa = () => (activeCatalogDa !== 'default' ? STYLES.find((s) => s.id === activeCatalogDa) || null : null);
 
-  function applyDaToFrame(frame, stageEl = null) {
+  function applyDaToFrame(frame) {
     if (!frame) return;
     try {
       const doc = frame.contentDocument;
@@ -35,15 +35,10 @@
       }
       window.studio.customizeFrame(frame);
     } catch (_) {}
-    if (stageEl) {
-      delete frame.dataset.cw;
-      delete frame.dataset.ch;
-      fitSpecimenFrame(stageEl, frame);
-    }
   }
 
   function syncIframeTheme(frame, replay = false) {
-    const slug = frame.dataset.slug;
+    const slug = frame?.dataset?.slug;
     if (!slug) return;
     const da = getCatalogDa();
     const theme = da ? da.mode : currentTheme();
@@ -230,26 +225,26 @@
       '',
       details(c),
       ...(da ? ['', `Direction artistique choisie : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
-      ...(window.studio.brief() ? ['Priorité aux choix du Studio · '+window.studio.brief()] : []),
+      ...(window.studio.brief() ? ['Priorité aux choix du Studio · ' + window.studio.brief()] : []),
       ...(custom.length ? ['', "Personnalisation choisie (à appliquer dès l'intégration) :", ...custom] : []),
       '',
       'Contraintes :',
       ...RULES.map((r) => `- ${r}`),
     ].join('\n');
   };
-  function compactBrief(items,extra) {
+  function compactBrief(items, extra) {
     const da = getCatalogDa();
     return [
       'Adapte à la pile et aux jetons du projet. Vérifie chaque composant avant de passer au suivant.',
-      da && 'Direction artistique commune · '+da.nom+' — '+da.anatomie,
-      window.studio.brief() && 'Priorité Studio · '+window.studio.brief(),
-      ...items.map(c => [
-        c.name+' — '+c.what, 'Éviter · '+c.avoid,
-        'Mobile · '+c.phone, 'Clavier · '+c.keyboard, 'Mouvement réduit · '+c.reduced,
+      da && 'Direction artistique commune · ' + da.nom + ' — ' + da.anatomie,
+      window.studio.brief() && 'Priorité Studio · ' + window.studio.brief(),
+      ...items.map((c) => [
+        c.name + ' — ' + c.what, 'Éviter · ' + c.avoid,
+        'Mobile · ' + c.phone, 'Clavier · ' + c.keyboard, 'Mouvement réduit · ' + c.reduced,
         ...customPromptLines(c), c.status === 'ready' && demoUrl(c)
       ].filter(Boolean).join('\n')),
-      ...extra.map(f => f.titre+' — '+f.article.map(a=>a.p).join(' ')),
-      extra.some(f=>f.composant.motion) && 'Conserver les choix validés. Sinon proposer le geste et une alternative immobile. Préserver le focus.',
+      ...extra.map((f) => f.titre + ' — ' + f.article.map((a) => a.p).join(' ')),
+      extra.some((f) => f.composant?.motion) && 'Conserver les choix validés. Sinon proposer le geste et une alternative immobile. Préserver le focus.',
       'Respecte le mouvement réduit. Vérifie clavier, souris et tactile. Signale les contrôles non réalisés.'
     ].filter(Boolean).join('\n');
   }
@@ -259,7 +254,7 @@
       items.length === 1 ? 'Intègre et vérifie le composant suivant dans ce projet.' :
         `Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`,
       ...(da ? ['', `Direction artistique commune : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
-      ...(window.studio.brief() ? ['Priorité aux choix du Studio · '+window.studio.brief()] : []),
+      ...(window.studio.brief() ? ['Priorité aux choix du Studio · ' + window.studio.brief()] : []),
       '',
       ...items.map((c, i) => {
         const custom = customPromptLines(c);
@@ -290,7 +285,7 @@
   /* ---------- Lot ---------- */
   let lot = [];
   try { lot = JSON.parse(localStorage.getItem(LOT_KEY)) || []; } catch { lot = []; }
-  lot = [...new Set(Array.isArray(lot) ? lot : [])].filter(slug => CATALOG.some(c => c.slug === slug));
+  lot = [...new Set(Array.isArray(lot) ? lot : [])].filter((slug) => CATALOG.some((c) => c.slug === slug));
 
   function saveLot() {
     try { localStorage.setItem(LOT_KEY, JSON.stringify(lot)); } catch {}
@@ -306,7 +301,7 @@
     });
   }
   function toggleLot(slug) {
-    lot = lot.includes(slug) ? lot.filter(s => s !== slug) : [...lot, slug];
+    lot = lot.includes(slug) ? lot.filter((s) => s !== slug) : [...lot, slug];
     if (!lot.length) { chosen.clear(); options = []; }
     saveLot();
     announce.textContent = $('lot-count').textContent;
@@ -316,38 +311,39 @@
   const guidance = window.selectionConnaissances;
   let options = [];
   function updatePrompt() {
-    const items = lot.map(slug => CATALOG.find(c => c.slug === slug));
-    const extra = options.filter(f => chosen.has(f.id));
+    const items = lot.map((slug) => CATALOG.find((c) => c.slug === slug));
+    const extra = options.filter((f) => chosen.has(f.id));
     const long = promptForLot(items) + (extra.length ? '\n\n' + guidance.consigne(extra) : '');
-    const prompt = $('lot-format').value === 'compact' ? compactBrief(items,extra) : long;
+    const prompt = $('lot-format').value === 'compact' ? compactBrief(items, extra) : long;
     $('lot-preview').value = prompt;
-    const gain = Math.round(100*(1-prompt.length/long.length));
-    $('lot-length').textContent = prompt.length.toLocaleString('fr-FR')+' caractères'+(gain > 0 ? ' · '+gain+' % de texte en moins' : '');
+    const gain = Math.round(100 * (1 - prompt.length / long.length));
+    $('lot-length').textContent = prompt.length.toLocaleString('fr-FR') + ' caractères' + (gain > 0 ? ' · ' + gain + ' % de texte en moins' : '');
     $('lot-status').textContent = '';
   }
   $('lot-format').onchange = updatePrompt;
   function showOptions() {
     const saved = guidance.lire();
-    const available = window.CONNAISSANCES_FICHES.filter(f => f.composant.motion || saved.includes(f));
+    const available = window.CONNAISSANCES_FICHES.filter((f) => f.composant?.motion || saved.includes(f));
     if (available.length === options.length && available.every((f, i) => f === options[i])) return;
     options = available;
-    $('lot-options').replaceChildren(...options.map(f => {
-      const input = el('input',{type:'checkbox', value:f.id});
+    $('lot-options').replaceChildren(...options.map((f) => {
+      const input = el('input', { type: 'checkbox', value: f.id });
       input.checked = chosen.has(f.id);
       input.onchange = () => {
         if (input.checked) chosen.add(f.id);
         else chosen.delete(f.id);
         updatePrompt();
       };
-      return el('label',{},input,el('span',{text:f.titre}));
+      return el('label', {}, input, el('span', { text: f.titre }));
     }));
     updatePrompt();
   }
   function renderItems() {
     $('lot-items').replaceChildren(...lot.map((slug, index) => {
-      const item = CATALOG.find(c => c.slug === slug);
-      const remove = el('button',{type:'button',class:'btn btn-ghost', text:'Retirer',
-        'aria-label':'Retirer '+item.name, onclick:() => {
+      const item = CATALOG.find((c) => c.slug === slug);
+      const remove = el('button', {
+        type: 'button', class: 'btn btn-ghost', text: 'Retirer',
+        'aria-label': 'Retirer ' + item.name, onclick: () => {
           toggleLot(slug);
           if (!lot.length) {
             editor.close();
@@ -355,9 +351,10 @@
             return;
           }
           renderItems();
-          $('lot-items').children[Math.min(index,lot.length-1)].querySelector('button').focus();
-        }});
-      return el('li',{},el('span',{text:item.name}),remove);
+          $('lot-items').children[Math.min(index, lot.length - 1)].querySelector('button').focus();
+        }
+      });
+      return el('li', {}, el('span', { text: item.name }), remove);
     }));
     updatePrompt();
   }
@@ -374,12 +371,12 @@
     returnToCatalog();
   };
   $('lot-review').onclick = () => {
-    $('lot-style').textContent = ['Style', getCatalogDa()?.nom || 'Thème du projet',window.studio.brief()].filter(Boolean).join(' · ');
+    $('lot-style').textContent = ['Style', getCatalogDa()?.nom || 'Thème du projet', window.studio.brief()].filter(Boolean).join(' · ');
     showOptions();
     renderItems();
     editor.showModal();
   };
-  window.addEventListener('storage', e => {
+  window.addEventListener('storage', (e) => {
     if (editor.open && e.key === guidance.key) showOptions();
   });
   $('lot-copy').onclick = async () => {
@@ -477,15 +474,15 @@
     return panel;
   }
 
+  /* ---------- Scène 100 % taille réelle + bouton « Rejouer l'apparition » ---------- */
   function stage(c) {
     const da = getCatalogDa();
     const theme = da ? da.mode : currentTheme();
     const s = el('div', { class: 'stage', 'data-device': 'desktop' });
-    const frame = el('iframe', { title: `Démo : ${c.name}`, 'data-slug': c.slug, src: `${c.slug}/demo.html?theme=${theme}` });
+    const frame = el('iframe', { title: `Démo : ${c.name}`, 'data-slug': c.slug, 'data-loaded-theme': theme, src: `${c.slug}/demo.html?theme=${theme}` });
     const notice = el('p', { class: 'stage-notice', role: 'status', text: 'Chargement de la démo…' });
     frame.addEventListener('load', () => {
       const loaded = frame.contentDocument?.querySelector('[data-snippet]');
-      // Sur file://, le navigateur peut interdire la lecture du document enfant.
       const failed = !loaded && location.protocol !== 'file:';
       frame.hidden = failed;
       notice.hidden = !failed;
@@ -504,7 +501,10 @@
     }
 
     const replayBtn = el('button', {
-      type: 'button', class: 'btn btn-ghost', text: '↻ Rejouer',
+      type: 'button',
+      id: 'wb-replay',
+      class: 'btn btn-ghost wb-replay-btn',
+      text: "↻ Rejouer l’apparition",
       onclick: () => {
         notice.hidden = false;
         notice.textContent = 'Chargement de la démo…';
@@ -676,7 +676,7 @@
     return wrap;
   }
 
-  /* ---------- Familles & Spécimens directs (100 % du composant visible dans son cadre) ---------- */
+  /* ---------- Index latéral + Atelier plein cadre ---------- */
   const INTENTS = [
     ['Comprendre une donnée', 'Comparer des valeurs, situer une cible et explorer le détail d’un écart.'],
     ['Se repérer et naviguer', 'Savoir où l’on est, naviguer au clavier, retrouver une action sans surcharge.'],
@@ -691,133 +691,53 @@
   const byIntent = INTENTS.map(([n]) => CATALOG.filter((c) => c.family === n)
     .sort((a, b) => (a.status === 'ready' ? 0 : 1) - (b.status === 'ready' ? 0 : 1)));
 
-  const MAX_MOUNTED = 14;
-  const mountedStages = [];
+  const DEFAULT_COMPONENT = CATALOG[0];
 
-  function fitSpecimenFrame(stageEl, frame) {
-    const sw = stageEl.clientWidth || 320;
-    const sh = stageEl.clientHeight || Math.round(sw * 10 / 16);
-    let cw = Number(frame.dataset.cw) || 640;
-    let ch = Number(frame.dataset.ch) || 400;
+  const q = el('input', { type: 'search', id: 'q', placeholder: 'Rechercher parmi 80 composants…', autocomplete: 'off' });
+  const famSel = el('select', { id: 'wb-family', class: 'lib-sort', 'aria-label': 'Filtrer par famille' },
+    el('option', { value: 'all', text: `Toutes les familles (${TOTAL})` }),
+    ...INTENTS.map(([n], i) => el('option', { value: n, text: `${n} (${byIntent[i].length})` })));
+  const countEl = el('p', { class: 'lib-count', id: 'wb-count', 'aria-live': 'polite' });
 
-    try {
-      const doc = frame.contentDocument;
-      if (doc && doc.body) {
-        doc.body.classList.add('is-preview');
-        doc.documentElement.style.overflow = 'hidden';
-        const center = doc.querySelector('.demo-center');
-        if (center) center.style.minHeight = '0';
-        frame.style.width = '680px';
-        frame.style.height = '420px';
-        cw = Math.max(680, doc.documentElement.scrollWidth, doc.body.scrollWidth);
-        ch = Math.max(420, doc.documentElement.scrollHeight, doc.body.scrollHeight);
-        if (center) center.style.minHeight = `${ch}px`;
-        frame.dataset.cw = String(cw);
-        frame.dataset.ch = String(ch);
-      }
-    } catch (_) {}
-
-    frame.style.width = `${cw}px`;
-    frame.style.height = `${ch}px`;
-    const scale = Math.min((sw - 6) / cw, (sh - 6) / ch);
-    const tx = Math.max(0, Math.round((sw - cw * scale) / 2));
-    const ty = Math.max(0, Math.round((sh - ch * scale) / 2));
-    frame.style.transform = `translate(${tx}px, ${ty}px) scale(${scale.toFixed(4)})`;
-  }
-
-  function unmountStage(stageEl) {
-    const f = stageEl.querySelector('.specimen-frame');
-    if (f) f.remove();
-    const idx = mountedStages.indexOf(stageEl);
-    if (idx !== -1) mountedStages.splice(idx, 1);
-  }
-
-  function mountStage(stageEl) {
-    const slug = stageEl.dataset.slug;
-    const da = getCatalogDa();
-    const theme = da ? da.mode : currentTheme();
-    let f = stageEl.querySelector('.specimen-frame');
-    if (f) {
-      applyDaToFrame(f, stageEl);
-      return;
-    }
-    while (mountedStages.length >= MAX_MOUNTED) {
-      const oldest = mountedStages.find((st) => st.dataset.visible !== '1') || mountedStages[0];
-      if (!oldest) break;
-      unmountStage(oldest);
-    }
-    f = el('iframe', {
-      class: 'specimen-frame',
-      tabindex: '-1',
-      'aria-hidden': 'true',
-      'data-slug': slug,
-      'data-loaded-theme': theme,
-      title: `Aperçu visuel ${slug}`,
-      src: `${slug}/demo.html?theme=${theme}`
+  const itemLinks = new Map();
+  const groupNodes = INTENTS.map(([name], i) => {
+    const itemsBox = el('div', { class: 'wb-group-items' });
+    const links = byIntent[i].map((c) => {
+      const num = String(indexMap.get(c.slug) || 0).padStart(2, '0');
+      const link = el('a', {
+        class: 'wb-item',
+        href: `#${c.slug}`,
+        'data-slug': c.slug,
+      },
+        el('span', { class: 'wb-item-num', text: num }),
+        el('span', { class: 'wb-item-name', text: c.name }));
+      itemLinks.set(c.slug, link);
+      itemsBox.append(link);
+      return { c, link };
     });
-    f.addEventListener('load', () => {
-      applyDaToFrame(f, stageEl);
-      f.classList.add('is-loaded');
-    });
-    stageEl.append(f);
-    mountedStages.push(stageEl);
-  }
-
-  const stageIO = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      const stageEl = entry.target;
-      stageEl.dataset.visible = entry.isIntersecting ? '1' : '0';
-      if (entry.isIntersecting) mountStage(stageEl);
-    });
-  }, { rootMargin: '180px 0px', threshold: 0.02 });
-
-  function specimen(c) {
-    const ready = c.status === 'ready';
-    const num = String(indexMap.get(c.slug) || 0).padStart(2, '0');
-
-    const preview = el('div', { class: 'specimen-stage', 'data-slug': c.slug },
-      el('div', { class: 'specimen-ph', text: `N° ${num} · ${c.terms[0]}` }));
-    if (ready) stageIO.observe(preview);
-
-    const a = el('a', { class: 'specimen', href: `#${c.slug}`, 'data-slug': c.slug });
-    a.append(
-      preview,
-      el('div', { class: 'specimen-meta' },
-        el('div', { class: 'specimen-top' },
-          el('span', { class: 'specimen-num', text: `N° ${num}` }),
-          el('span', { text: c.terms[0] })),
-        el('h3', { class: 'specimen-title', text: c.name }),
-        el('p', { class: 'specimen-q', text: c.question ? `« ${c.question} »` : c.what }),
-        el('span', { class: 'specimen-cue', text: ready ? 'Inspecter & code →' : 'Fiche →' })),
-    );
-    return a;
-  }
-
-  const indexView = el('div', { class: 'lib-index', id: 'panel-components', role: 'tabpanel', 'aria-labelledby': 'tab-components' });
-  const sections = INTENTS.map(([name, desc], i) => {
-    const grid = el('div', { class: 'specimen-grid' });
-    const cards = byIntent[i].map((c) => { const k = specimen(c); grid.append(k); return k; });
-    const count = el('span', { class: 'sec-count' });
-    const sec = el('section', { class: 'lib-sec', id: `famille-${slugOf(name)}`, 'aria-labelledby': `h-${slugOf(name)}` },
-      el('header', { class: 'sec-head' },
-        el('div', {}, el('h2', { id: `h-${slugOf(name)}` }, document.createTextNode(name + ' '), count)),
-        el('p', { text: desc })),
-      grid);
-    return { sec, grid, cards, count, i };
+    const group = el('section', { class: 'wb-group', id: `famille-${slugOf(name)}` },
+      el('h3', { class: 'wb-group-title', text: `${name} (${links.length})` }),
+      itemsBox);
+    return { name, group, links };
   });
-  const empty = el('p', { class: 'empty', hidden: '', text: 'Aucun composant ne correspond. Essayez le nom anglais, par exemple « waterfall » ou « kanban ».' });
 
-  const q = el('input', { type: 'search', id: 'q', placeholder: 'Rechercher par usage, par exemple choisir une place…', autocomplete: 'off' });
-  const sortSel = el('select', { id: 'lib-sort', class: 'lib-sort', 'aria-label': 'Trier les composants' },
-    el('option', { value: 'default', text: 'Tri : Familles' }),
-    el('option', { value: 'alpha', text: 'Nom (A → Z)' }),
-    el('option', { value: 'num', text: 'Catalogue (#)' }));
+  const empty = el('p', { class: 'empty', hidden: '', text: 'Aucun composant ne correspond. Essayez un mot anglais comme « waterfall » ou « kanban ».' });
+  const listContainer = el('div', { class: 'wb-list' }, ...groupNodes.map((g) => g.group), empty);
+  const drawerSummary = el('summary', { text: `Liste des ${TOTAL} composants` });
+  const drawer = el('details', { class: 'wb-drawer' }, drawerSummary, listContainer);
+  if (!window.matchMedia || window.matchMedia('(min-width: 981px)').matches) drawer.open = true;
 
-  const jump = el('nav', { class: 'lib-jump', 'aria-label': 'Familles' },
-    ...INTENTS.map(([n], i) => el('a', { href: `#famille-${slugOf(n)}` }, document.createTextNode(n + ' '), el('span', { text: String(byIntent[i].length) }))));
-  const countEl = el('p', { class: 'lib-count', 'aria-live': 'polite' });
+  const sidebar = el('aside', { class: 'wb-sidebar', 'aria-label': 'Navigation des composants' },
+    el('div', { class: 'wb-controls' },
+      el('label', { class: 'lib-search wb-search' }, makeSearchIcon(), el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
+      famSel,
+      countEl),
+    drawer);
 
-  /* ---------- Sélecteur DA global en tête de /composants/ + Dossier approfondi ---------- */
+  const workbench = el('section', { class: 'wb-main', id: 'comp-workbench', 'aria-labelledby': 'd-title' });
+  const indexView = el('div', { class: 'lib-index', id: 'panel-components', role: 'tabpanel', 'aria-labelledby': 'tab-components' });
+
+  /* ---------- Sélecteur DA global en tête + Dossier approfondi ---------- */
   const daGlobalRow = el('div', { class: 'da-global-row', role: 'group', 'aria-label': `Appliquer une direction artistique aux ${TOTAL} composants` });
   const daActiveHint = el('span', { class: 'da-active-hint', text: 'Thème du site' });
   const daDossier = el('details', { class: 'da-dossier', hidden: '' });
@@ -855,11 +775,18 @@
       daGlobalButtons.set(st.id, b);
       daGlobalRow.append(b);
     });
+    daGlobalRow.append(el('button', {
+      type: 'button',
+      class: 'da-chip mix-open wb-style-mix',
+      popovertarget: 'mix',
+      'aria-label': 'Personnaliser typographie et formes',
+      text: 'Typo & formes'
+    }));
   }
 
   const daGlobalBar = el('section', { class: 'da-global-bar', 'aria-label': 'Directions artistiques applicables en direct' },
     el('div', { class: 'da-global-head' },
-      el('p', { class: 'da-global-kicker', text: 'Essayer un style' }),
+      el('p', { class: 'da-global-kicker', text: 'Essayer un style sur l’atelier' }),
       daActiveHint),
     daGlobalRow,
     daDossier,
@@ -867,84 +794,54 @@
 
   indexView.append(
     STYLES.length ? daGlobalBar : null,
-    el('div', { class: 'lib-tools' },
-      el('label', { class: 'lib-search' }, makeSearchIcon(), el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
-      sortSel),
-    jump, countEl, ...sections.map((s) => s.sec), empty);
+    el('div', { class: 'wb-layout' }, sidebar, workbench));
 
   window.addEventListener('ass:theme-change', () => {
-    mountedStages.forEach((stageEl) => {
-      const f = stageEl.querySelector('.specimen-frame');
-      if (f) syncIframeTheme(f, false);
-    });
-    const modalFrame = $('comp-dialog')?.querySelector('.stage iframe');
-    if (modalFrame) syncIframeTheme(modalFrame, false);
+    const wbFrame = workbench.querySelector('.stage iframe');
+    if (wbFrame) syncIframeTheme(wbFrame, false);
   });
 
-  window.addEventListener('resize', () => {
-    mountedStages.forEach((stageEl) => {
-      const f = stageEl.querySelector('.specimen-frame');
-      if (f) fitSpecimenFrame(stageEl, f);
-    });
-  });
-
-  function filterAndSort() {
+  function filterCatalog() {
     const words = norm(q.value).split(/\s+/).filter(Boolean);
-    const sortBy = sortSel.value;
+    const fam = famSel.value;
     let shown = 0;
-    for (const s of sections) {
-      const sorted = [...s.cards].sort((ka, kb) => {
-        const ca = CATALOG.find((x) => x.slug === ka.dataset.slug);
-        const cb = CATALOG.find((x) => x.slug === kb.dataset.slug);
-        if (sortBy === 'alpha') return ca.name.localeCompare(cb.name, 'fr');
-        if (sortBy === 'num') return indexMap.get(ca.slug) - indexMap.get(cb.slug);
-        return byIntent[s.i].indexOf(ca) - byIntent[s.i].indexOf(cb);
-      });
-      sorted.forEach((k) => s.grid.append(k));
-
+    for (const g of groupNodes) {
+      const famOk = fam === 'all' || g.name === fam;
       let n = 0;
-      sorted.forEach((k) => {
-        const c = CATALOG.find((x) => x.slug === k.dataset.slug);
+      for (const { c, link } of g.links) {
         const hay = norm([c.name, c.family, c.what, c.use, c.twist, c.question || '', c.slug, ...c.terms].join(' '));
-        const ok = words.every((w) => hay.includes(w));
-        k.hidden = !ok; if (ok) n++;
-      });
-      s.sec.hidden = n === 0;
-      s.count.textContent = String(n);
+        const ok = famOk && words.every((w) => hay.includes(w));
+        link.hidden = !ok;
+        if (ok) n++;
+      }
+      g.group.hidden = n === 0;
       shown += n;
     }
     empty.hidden = shown > 0;
+    if (words.length > 0 || fam !== 'all') drawer.open = true;
     const ready = CATALOG.filter((c) => c.status === 'ready').length;
     countEl.textContent = shown === CATALOG.length
       ? `${CATALOG.length} composants (${ready} démos live)`
-      : `${shown} sur ${CATALOG.length} composants affichés`;
+      : `${shown} sur ${CATALOG.length} affichés`;
   }
-  q.addEventListener('input', filterAndSort);
-  sortSel.addEventListener('change', filterAndSort);
+  q.addEventListener('input', filterCatalog);
+  famSel.addEventListener('change', filterCatalog);
 
-  /* ---------- Modale détail avec Transition d'élément partagé ---------- */
-  const dialog = $('comp-dialog');
-  let activeSlug = null;
-  let lastTriggerEl = null;
-  let lastTriggerStage = null;
-  let pendingTriggerStage = null;
+  /* ---------- Rendu plein cadre du composant sélectionné ---------- */
+  let activeSlug = DEFAULT_COMPONENT.slug;
   let busy = false;
   let activeTransition = null;
   let pendingAction = null;
 
-  // Finir la mise à jour du DOM avant de rejouer la dernière intention.
   function handleSkippedTransition(transition) {
-    // Une interruption avant la première image rejette ready, même si finished réussit.
     transition.ready.catch((error) => {
       if (error.name !== 'AbortError') console.error(error);
     });
   }
-
   function interruptWith(action) {
     pendingAction = action;
     activeTransition?.skipTransition();
   }
-
   function finishTransition() {
     activeTransition = null;
     busy = false;
@@ -953,28 +850,31 @@
     if (next) next();
   }
 
-  function renderDetailContent(c) {
+  function renderWorkbench(c) {
     const ready = c.status === 'ready';
+    const num = String(indexMap.get(c.slug) || 0).padStart(2, '0');
     const i = intentOf(c.family);
     const sib = byIntent[i];
     const k = sib.indexOf(c);
-    const prev = sib[k - 1], next = sib[k + 1];
+    const prev = sib[k - 1];
+    const next = sib[k + 1];
 
-    const closeBtn = el('button', { type: 'button', class: 'btn btn-ghost dialog-close', 'aria-label': 'Fermer le panneau', text: 'Fermer', onclick: () => closeDialog() });
-    const crumbs = el('nav', { class: 'crumbs', 'aria-label': "Fil d'Ariane" },
-      el('a', { href: '#', text: `${TOTAL} composants`, onclick: (e) => { e.preventDefault(); closeDialog(); } }),
-      el('span', { 'aria-hidden': 'true', text: ' / ' }),
-      el('a', { href: `#famille-${slugOf(c.family)}`, text: c.family, onclick: (e) => { e.preventDefault(); const fid = `famille-${slugOf(c.family)}`; closeDialog(() => document.getElementById(fid)?.scrollIntoView()); } }));
+    itemLinks.forEach((link, slug) => {
+      if (slug === c.slug) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    drawerSummary.textContent = `Composant actif : N° ${num} ${c.name} (${TOTAL} au total)`;
 
-    const body = el('div', { class: 'dialog-body' });
-    body.append(
+    const parts = [
       el('header', { class: 'detail-head' },
-        el('h1', { id: 'd-title', tabindex: '-1', text: c.name }),
-        el('p', { class: 'entry-terms' }, el('b', { text: c.terms[0] }), c.terms.length > 1 ? ` · ${c.terms.slice(1).join(' · ')}` : ''),
-        el('span', { class: 'ev', text: ready ? 'Démo live' : 'À venir : fiche et prompt prêts' })),
-    );
+        el('div', { class: 'wb-head-row', style: 'flex-basis:100%' },
+          el('p', { class: 'entry-terms' }, el('b', { text: `N° ${num} · ${c.family}` }), ` · ${c.terms[0]}${c.terms.length > 1 ? ` · ${c.terms.slice(1).join(' · ')}` : ''}`),
+          el('span', { class: 'ev', text: ready ? 'Démo live 100 %' : 'À venir : fiche et prompt prêts' })),
+        el('h2', { id: 'd-title', tabindex: '-1', text: c.name })),
+    ];
+
     if (c.question || c.twist) {
-      body.append(el('div', { class: 'pitch' },
+      parts.push(el('div', { class: 'pitch' },
         c.question ? el('p', { class: 'pitch-q' }, el('span', { text: 'Répond à' }), el('strong', { text: `« ${c.question} »` })) : null,
         c.twist ? el('p', { class: 'pitch-t' }, el('span', { text: 'Pas de côté' }), document.createTextNode(c.twist)) : null));
     }
@@ -998,15 +898,35 @@
       else promptBtn.textContent = 'Copier le prompt';
     };
 
+    let custBlock = null;
     if (ready) {
       const { stageEl, frame } = stage(c);
-      body.append(stageEl);
+      parts.push(stageEl);
       if (Array.isArray(c.controls) && c.controls.length > 0) {
-        body.append(customizerPanel(c, frame, updatePromptLabel));
+        custBlock = customizerPanel(c, frame, updatePromptLabel);
       }
     }
 
-    body.append(el('div', { class: 'devices' },
+    const actions = el('div', { class: 'entry-actions' },
+      promptBtn,
+      el('button', { type: 'button', class: 'btn btn-ghost btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', text: 'Ajouter à la sélection', onclick: () => toggleLot(c.slug) }));
+    if (!ready && c.issue) actions.append(el('a', { class: 'btn btn-ghost', href: `https://github.com/Karmadibsa/agent-skills-suite/issues/${c.issue}`, text: `Suivi : issue #${c.issue}` }));
+
+    let codeBlock = null;
+    if (ready && c.code) {
+      codeBlock = codePanel(c, `${c.slug}-code`);
+      const toggle = el('button', {
+        type: 'button', class: 'btn btn-ghost', 'aria-expanded': 'false', 'aria-controls': `${c.slug}-code`, text: 'Voir le code',
+        onclick: () => { const open = codeBlock.hidden; codeBlock.hidden = !open; toggle.setAttribute('aria-expanded', open); toggle.textContent = open ? 'Masquer le code' : 'Voir le code'; if (open) codeBlock.load(); },
+      });
+      actions.insertBefore(toggle, actions.children[1]);
+    }
+
+    parts.push(actions);
+    if (codeBlock) parts.push(codeBlock);
+    if (custBlock) parts.push(custBlock);
+
+    parts.push(el('div', { class: 'devices' },
       el('section', {}, el('h2', { text: 'Sur ordinateur' }), el('p', { text: c.what })),
       el('section', {}, el('h2', { text: 'Sur téléphone' }), el('p', { text: c.phone }))));
 
@@ -1014,177 +934,62 @@
     for (const [t, v] of [['À utiliser pour', c.use], ['À éviter', c.avoid], ['Clavier & lecteur d’écran', c.keyboard], ['Mouvement réduit', c.reduced]]) {
       facts.append(el('div', {}, el('dt', { text: t }), el('dd', { text: v })));
     }
-    body.append(facts);
-    if (!ready && c.note) body.append(el('p', { class: 'idea-note', text: c.note }));
+    parts.push(facts);
+    if (!ready && c.note) parts.push(el('p', { class: 'idea-note', text: c.note }));
 
-    const actions = el('div', { class: 'entry-actions' },
-      promptBtn,
-      el('button', { type: 'button', class: 'btn btn-ghost btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', text: 'Ajouter à la sélection', onclick: () => toggleLot(c.slug) }));
-    if (!ready && c.issue) actions.append(el('a', { class: 'btn btn-ghost', href: `https://github.com/Karmadibsa/agent-skills-suite/issues/${c.issue}`, text: `Suivi : issue #${c.issue}` }));
-    body.append(actions);
+    parts.push(el('nav', { class: 'pager', 'aria-label': `Autres composants : ${c.family}` },
+      prev ? el('a', { href: `#${prev.slug}`, class: 'pager-prev' }, el('span', { text: '← Précédent' }), el('strong', { text: prev.name })) : el('span'),
+      next ? el('a', { href: `#${next.slug}`, class: 'pager-next' }, el('span', { text: 'Suivant →' }), el('strong', { text: next.name })) : el('span')));
 
-    if (ready && c.code) {
-      const panel = codePanel(c, `${c.slug}-code`);
-      const toggle = el('button', {
-        type: 'button', class: 'btn btn-ghost', 'aria-expanded': 'false', 'aria-controls': `${c.slug}-code`, text: 'Voir le code',
-        onclick: () => { const open = panel.hidden; panel.hidden = !open; toggle.setAttribute('aria-expanded', open); toggle.textContent = open ? 'Masquer le code' : 'Voir le code'; if (open) panel.load(); },
-      });
-      actions.insertBefore(toggle, actions.children[1]);
-      body.append(panel);
-    }
-
-    body.append(el('nav', { class: 'pager', 'aria-label': `Autres composants : ${c.family}` },
-      prev ? el('a', { href: `#${prev.slug}`, class: 'pager-prev' }, el('span', { text: 'Précédent' }), el('strong', { text: prev.name })) : el('span'),
-      next ? el('a', { href: `#${next.slug}`, class: 'pager-next' }, el('span', { text: 'Suivant' }), el('strong', { text: next.name })) : el('span')));
-
-    dialog.replaceChildren(el('div', { class: 'dialog-top' }, crumbs, closeBtn), body);
+    workbench.replaceChildren(...parts.filter(Boolean));
     saveLot();
   }
 
-  function findSpecimenStage(slug) {
-    return document.querySelector(`.specimen[data-slug="${slug}"] .specimen-stage`);
-  }
-
-  function flipAnimateDialog(fromRect, opening) {
-    if (!fromRect || typeof dialog.animate !== 'function') return;
-    const toRect = dialog.getBoundingClientRect();
-    if (!toRect.width || !toRect.height) return;
-    const dx = (fromRect.left + fromRect.width / 2) - (toRect.left + toRect.width / 2);
-    const dy = (fromRect.top + fromRect.height / 2) - (toRect.top + toRect.height / 2);
-    const sx = Math.max(0.25, Math.min(1, fromRect.width / toRect.width));
-    const sy = Math.max(0.2, Math.min(1, fromRect.height / toRect.height));
-    const fromTf = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
-    const toTf = 'translate(0, 0) scale(1, 1)';
-    dialog.animate(
-      opening
-        ? [{ transform: fromTf, opacity: 0.4 }, { transform: toTf, opacity: 1 }]
-        : [{ transform: toTf, opacity: 1 }, { transform: fromTf, opacity: 0.4 }],
-      { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-    );
-  }
-
-  async function openDialog(c) {
-    if (busy) return;
-    busy = true;
-    try {
-      activeSlug = c.slug;
-      document.title = `${c.name} — Agent Skills Suite`;
-
-      const sourceStage = (pendingTriggerStage && pendingTriggerStage.isConnected)
-        ? pendingTriggerStage
-        : findSpecimenStage(c.slug);
-      pendingTriggerStage = null;
-      if (!dialog.open) {
-        lastTriggerEl = document.activeElement === document.body ? $('q') : document.activeElement;
-        lastTriggerStage = sourceStage;
-      }
-
-      const canVT = Boolean(document.startViewTransition) && !reducedMotion() && document.visibilityState === 'visible' && sourceStage && !dialog.open;
-      if (canVT) {
-        let modalTarget = null;
-        sourceStage.style.viewTransitionName = 'comp-morph-stage';
-        try {
-          const vt = document.startViewTransition(() => {
-            sourceStage.style.viewTransitionName = '';
-            renderDetailContent(c);
-            if (!dialog.open) dialog.showModal();
-            $('d-title')?.focus({ preventScroll: true });
-            modalTarget = dialog.querySelector('.stage') || dialog.querySelector('.dialog-body');
-            if (modalTarget) modalTarget.style.viewTransitionName = 'comp-morph-stage';
-          });
-          handleSkippedTransition(vt);
-          activeTransition = vt;
-          await vt.finished.catch(() => {});
-        } finally {
-          sourceStage.style.viewTransitionName = '';
-          if (modalTarget) modalTarget.style.viewTransitionName = '';
-        }
-      } else {
-        const fromRect = !reducedMotion() && sourceStage && !dialog.open ? sourceStage.getBoundingClientRect() : null;
-        renderDetailContent(c);
-        if (!dialog.open) dialog.showModal();
-        $('d-title')?.focus({ preventScroll: true });
-        if (fromRect) flipAnimateDialog(fromRect, true);
-      }
-
-      dialog.scrollTop = 0;
-    } finally {
-      finishTransition();
-    }
-  }
-
-  function clearHashIfComponent() {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (CATALOG.some((x) => x.slug === id)) history.replaceState(null, '', location.pathname + location.search);
-  }
-
-  async function closeDialog(after) {
+  async function selectComponent(c, { fromHash = false, focusTitle = false } = {}) {
+    if (!c) return;
     if (busy) {
-      if (activeSlug) interruptWith(() => closeDialog(after));
+      interruptWith(() => selectComponent(c, { fromHash, focusTitle }));
       return;
     }
-    if (!dialog.open) { if (after) after(); return; }
+    const alreadyRendered = workbench.children.length > 0 && activeSlug === c.slug;
+    if (alreadyRendered) {
+      if (focusTitle) $('d-title')?.focus({ preventScroll: true });
+      return;
+    }
     busy = true;
-    const slug = activeSlug;
-    activeSlug = null;
-    document.title = DEFAULT_TITLE;
-    clearHashIfComponent();
+    activeSlug = c.slug;
+    if (fromHash) document.title = `${c.name} — Agent Skills Suite`;
+    else document.title = DEFAULT_TITLE;
 
-    const returnStage = (lastTriggerStage && lastTriggerStage.isConnected) ? lastTriggerStage : (slug ? findSpecimenStage(slug) : null);
-    const modalTarget = dialog.querySelector('.stage') || dialog.querySelector('.dialog-body');
-    const canVT = Boolean(document.startViewTransition) && !reducedMotion() && document.visibilityState === 'visible' && !after && returnStage && modalTarget;
-
+    const oldStage = workbench.querySelector('.stage');
+    const canVT = Boolean(document.startViewTransition) && !reducedMotion() && document.visibilityState === 'visible' && Boolean(oldStage);
     try {
       if (canVT) {
-        modalTarget.style.viewTransitionName = 'comp-morph-stage';
+        oldStage.style.viewTransitionName = 'comp-morph-stage';
+        let newStage = null;
         try {
           const vt = document.startViewTransition(() => {
-            modalTarget.style.viewTransitionName = '';
-            dialog.close();
-            returnStage.style.viewTransitionName = 'comp-morph-stage';
+            oldStage.style.viewTransitionName = '';
+            renderWorkbench(c);
+            newStage = workbench.querySelector('.stage');
+            if (newStage) newStage.style.viewTransitionName = 'comp-morph-stage';
+            if (focusTitle) $('d-title')?.focus({ preventScroll: true });
           });
           handleSkippedTransition(vt);
           activeTransition = vt;
           await vt.finished.catch(() => {});
         } finally {
-          modalTarget.style.viewTransitionName = '';
-          returnStage.style.viewTransitionName = '';
+          oldStage.style.viewTransitionName = '';
+          if (newStage) newStage.style.viewTransitionName = '';
         }
       } else {
-        dialog.close();
-      }
-      if (after) after();
-      // Ne pas reprendre le focus si une autre action a déjà suivi la fermeture native.
-      else if (document.activeElement === document.body && lastTriggerEl?.isConnected) {
-        lastTriggerEl.focus({ preventScroll: true });
+        renderWorkbench(c);
+        if (focusTitle) $('d-title')?.focus({ preventScroll: true });
       }
     } finally {
-      lastTriggerEl = null;
-      lastTriggerStage = null;
       finishTransition();
     }
   }
-
-  dialog.addEventListener('cancel', (e) => {
-    e.preventDefault();
-    closeDialog();
-  });
-
-  dialog.addEventListener('close', () => {
-    // Un événement close différé peut appartenir à la vue précédente.
-    if (!dialog.open && !busy && activeSlug) {
-      activeSlug = null;
-      document.title = DEFAULT_TITLE;
-      clearHashIfComponent();
-    }
-  });
-
-  document.addEventListener('click', (e) => {
-    const spec = e.target.closest('.specimen');
-    if (spec) {
-      pendingTriggerStage = spec.querySelector('.specimen-stage');
-    }
-  }, true);
 
   /* ---------- Studio des 6 Styles & Directions Artistiques (vrai site live) ---------- */
   let activeDaId = STYLES[0]?.id || 'liquid-glass';
@@ -1208,7 +1013,7 @@
             ? el('button', {
                 type: 'button',
                 class: 'btn btn-primary',
-                text: `Appliquer aux ${TOTAL} composants →`,
+                text: "Appliquer à l’atelier →",
                 onclick: () => {
                   setCatalogDa(st.id);
                   changePanel(tabComp);
@@ -1241,7 +1046,7 @@
     ].filter(Boolean);
   }
 
-  setCatalogDa = (daId, fromStudio=false) => {
+  setCatalogDa = (daId, fromStudio = false) => {
     if (!fromStudio) return window.studio.choose(daId);
     const valid = daId !== 'default' && STYLES.some((s) => s.id === daId);
     activeCatalogDa = valid ? daId : 'default';
@@ -1250,23 +1055,14 @@
     const st = getCatalogDa();
     daActiveHint.textContent = st ? `${st.num} · ${st.nom} (${st.refShort})` : 'Thème du site';
 
-    document.querySelectorAll('.specimen-stage').forEach((stageEl) => {
-      if (st) stageEl.dataset.activeDa = st.id;
-      else delete stageEl.dataset.activeDa;
-    });
-
-    mountedStages.forEach((stageEl) => {
-      const f = stageEl.querySelector('.specimen-frame');
-      if (f) applyDaToFrame(f, stageEl);
-    });
-    const modalFrame = $('comp-dialog')?.querySelector('.stage iframe');
-    if (modalFrame) applyDaToFrame(modalFrame);
+    const wbFrame = workbench.querySelector('.stage iframe');
+    if (wbFrame) applyDaToFrame(wbFrame);
 
     if (st) {
       activeDaId = st.id;
       daDossier.hidden = false;
-      daDossier.replaceChildren(el('summary',{text:'Comprendre ce style'}), ...renderDaDossierContent(st, false));
-      announce.textContent = `Direction artistique ${st.nom} appliquée aux composants`;
+      daDossier.replaceChildren(el('summary', { text: 'Comprendre ce style' }), ...renderDaDossierContent(st, false));
+      announce.textContent = `Direction artistique ${st.nom} appliquée à l’atelier`;
     } else {
       daDossier.hidden = true;
       daDossier.replaceChildren();
@@ -1387,12 +1183,11 @@
     if (isStyles) {
       selectStyle(daId || activeDaId, !daLoaded || Boolean(daId));
       document.title = '6 Styles & Directions Artistiques — Agent Skills Suite';
-    } else if (!activeSlug) {
+    } else if (!location.hash) {
       document.title = DEFAULT_TITLE;
     }
   }
 
-  // L’en-tête et les onglets restent fixes pendant le changement de panneau.
   let panelTransition = null;
   let modeRevision = 0;
   function changePanel(tab, daId) {
@@ -1432,47 +1227,35 @@
   }
 
   view.replaceChildren(indexView, stylesView);
-  function route() {
+
+  function route(fromEvent = false) {
     modeRevision++;
     panelTransition?.skipTransition();
-    if (busy) {
-      interruptWith(route);
-      return;
-    }
     const id = decodeURIComponent(location.hash.slice(1));
     if (id === 'styles-da' || id === 'repertoire-da') {
-      if (dialog.open) dialog.close();
-      activeSlug = null;
       setMode('styles');
       saveLot();
       return;
     }
     if (id.startsWith('da-') && STYLES.some((s) => s.id === id.slice(3))) {
-      if (dialog.open) dialog.close();
-      activeSlug = null;
       setMode('styles', id.slice(3));
       saveLot();
       return;
     }
     const c = CATALOG.find((x) => x.slug === id);
-    if (!c && !id && dialog.open) {
-      closeDialog();
-      return;
-    }
+    setMode('components');
     if (c) {
-      setMode('components');
-      openDialog(c);
+      selectComponent(c, { fromHash: true, focusTitle: fromEvent });
     } else {
-      if (dialog.open) dialog.close();
-      activeSlug = null;
-      setMode('components');
+      selectComponent(DEFAULT_COMPONENT, { fromHash: false, focusTitle: false });
       if (id) document.getElementById(id)?.scrollIntoView();
     }
     saveLot();
   }
-  addEventListener('hashchange', route);
-  window.addEventListener('studio-change',e => setCatalogDa(e.detail.palette,true));
-  if (window.studio.palette() !== 'default') setCatalogDa(window.studio.palette(),true);
-  filterAndSort();
-  route();
+
+  addEventListener('hashchange', () => route(true));
+  window.addEventListener('studio-change', (e) => setCatalogDa(e.detail.palette, true));
+  if (window.studio.palette() !== 'default') setCatalogDa(window.studio.palette(), true);
+  filterCatalog();
+  route(false);
 })();

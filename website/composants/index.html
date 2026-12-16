@@ -48,15 +48,11 @@
         </svg>
         <span>Agent Skills</span>
       </a>
-      <nav class="edition-nav" aria-label="Explorer">
-        <a href="../composants/">Collection</a>
+      <nav class="edition-nav" aria-label="Navigation principale">
+        <a href="../composants/" aria-current="page">Composants</a>
         <a href="../connaissances/">Connaissances</a>
-        <a href="../#skills">Les skills</a>
+        <a href="../#skills">Skills</a>
       </nav>
-      <button class="mix-open" type="button" popovertarget="mix" aria-label="Studio de styles">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 6h7m5 0h6M1 14h3m5 0h10"/><circle cx="10.5" cy="6" r="2.5"/><circle cx="6.5" cy="14" r="2.5"/></svg>
-        Studio
-      </button>
       <button type="button" class="theme-switch" id="theme-toggle" role="switch" aria-checked="false" aria-label="Thème sombre" hidden>
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg>
       </button>
@@ -67,8 +63,8 @@
   <main id="contenu" class="shell lib">
     <header class="lib-head">
       <div class="lib-hero-frame">
-        <h1>La <em>collection.</em></h1>
-        <p class="lib-lead">Essayez un composant, réglez ses détails et ajoutez-le à votre sélection. Le Studio permet de mélanger styles, courbes et typographies.</p>
+        <h1>Atelier des 80 composants.</h1>
+        <p class="lib-lead">Inspectez chaque composant à 100 % de sa taille réelle, rejouez son apparition, personnalisez ses réglages en direct et copiez son code autonome ou sa consigne.</p>
       </div>
       <div class="lib-view-tabs" role="tablist" aria-label="Mode d'exploration">
         <button type="button" role="tab" class="lib-tab" id="tab-components" aria-controls="panel-components" aria-selected="true">80 composants</button>
@@ -139,7 +135,6 @@
     <button type="button" class="btn btn-primary" id="lot-copy">Copier la consigne</button>
     <span role="status" id="lot-status"></span>
   </dialog>
-  <dialog id="comp-dialog" class="comp-dialog" closedby="any" aria-labelledby="d-title"></dialog>
   <p class="visually-hidden" id="announce" aria-live="polite"></p>
 
   <script src="../styles-da.js"></script>
