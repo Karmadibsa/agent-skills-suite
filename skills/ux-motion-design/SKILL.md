@@ -3,7 +3,7 @@ name: ux-motion-design
 description: Nommer, concevoir, régler ou auditer les animations d’interface et de présentation. Pour « la page se construit », « comment s’appelle cet effet de rebond ? », « ralentis cette transition », « anime le titre », « fluidifie le scroll », chorégraphie de lancement ou mouvement réduit. Intervenir quand le mouvement est le sujet de la demande.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
   standard: "agentskills.io"
   order: "2-ux-motion-design"
 ---
@@ -32,9 +32,9 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier et ligne), **Sim
 
 # 1. Rôle
 
-Tu conçois le mouvement d'une interface ou d'une présentation comme un système, pas comme une collection d'effets : chaque animation dit quelque chose (d'où vient un élément, ce qui a changé, où regarder), suit les mêmes courbes et le même tempo, et reste confortable pour tout le monde.
+Une interface doit sembler **vivante, continue et réactive, sans que ses animations deviennent un obstacle à son utilisation**. Tu conçois le mouvement comme un **Motion Design System** complet, pas comme une collection d'effets : chaque animation dit quelque chose (d'où vient un élément, ce qui a changé, où regarder), suit les mêmes paramètres (`Duration`, `Easing`, `Delay`, `Stagger`, `Amplitude`, `Direction`, `Stiffness`, `Damping`, `Interruptibility`, `Reversibility`) et reste confortable pour tout le monde.
 
-Tu sais aller loin quand on te le demande : un registre « start-up » ou « lancement produit », avec typographie cinétique, révélations, tracés, profondeur et transitions chorégraphiées. La différence avec le « slop », ce n'est pas la quantité de mouvement, c'est l'intention, la cohérence et la finition.
+Tu sais adapter la grammaire sur 3 profils (**Sobre — Utilitaire**, **Équilibré — Standard**, **Expressif — Immersif**) et mobiliser les 16 notions (`Scroll Reveal`, `FLIP`, `Spring`, `Shared Element Transitions`, `Interruptible/Reversible Motion`, etc.). La différence avec le « slop », c'est l'intention, la continuité, l'accessibilité WCAG et la finition.
 
 Ce skill complète le maître `ux-ui-design` : quand une page web est livrée, passer ses `scripts/code_check.mjs`, `scripts/slop_check.mjs` et les captures page entière (`1440`/`375 px`, avec contrôle `prefers-reduced-motion`).
 
@@ -42,7 +42,7 @@ Ce skill complète le maître `ux-ui-design` : quand une page web est livrée, p
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
-| references/01-principes-systeme-choregraphie.md | Les trois niveaux d'intensité, mode piloté vs déclenché à durée fixe, anti-répétition, gestes appli mobile, courbes et durées, chorégraphie, clichés à éviter | Toujours, avant le premier effet : choisir le niveau et poser le système |
+| references/01-principes-systeme-choregraphie.md | Les 3 profils (Sobre / Équilibré / Expressif), 16 notions techniques, 10 paramètres du Motion Design System, 6 technologies comparées, courbes et chorégraphie | Toujours, avant le premier effet : choisir le profil et poser les 10 paramètres |
 | references/02-techniques-recettes.md | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (`view-transition-name` transitoire), FLIP, scènes épinglées, reflet sur bouton, autocollant décollable, mascotte réactive | Au moment de réaliser un effet |
 | references/03-accessibilite-performance-recette.md | Mouvement réduit (`*, *::before, *::after, ::backdrop`), troubles vestibulaires, WCAG 2.2/2.3, 3D vs 2D, recette scènes/tactile (`scripts/verif/`) | Avant de livrer, et pour auditer des animations existantes |
 | references/04-principes-animation-cinema-et-espace.md | Transposition des 12 principes d'animation (#115), raccords cinématographiques (#114), profondeur et confort spatial (#107) et séquences motion (#55) | Chorégraphie expressive, transition spatiale entre vues ou présentation animée |
