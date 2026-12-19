@@ -31,6 +31,9 @@ Ordre de décision, du plus sûr au moins sûr.
 | Présentation ou soutenance | `presentation-html` |
 | Données fictives pour démo ou test | `synthetic-data` |
 | Rapport ou mémo pour décideur | `decision-reporting` |
+| Refonte globale marque + interface, de zéro | `brand-ui-redesign` |
+| Module de signalement « Bug ou idée ? » | `ux-feedback-module` |
+| Mémoire, rapport de recherche, livrable académique noté | `academic-writing` |
 | Doute général, reprise d'un dépôt | `start-here` |
 
 La table reprend les descriptions des skills ; en cas de divergence, la description du skill fait foi. `check_lots.py` refuse un `skill` qui n'existe pas dans `skills/`.
