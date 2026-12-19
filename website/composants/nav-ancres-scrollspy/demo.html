@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation par ancres avec suivi de section</title>
+<style>
+:root{color-scheme:light dark;--ui-bg:light-dark(#fbfaf6,#15171a);--ui-fg:light-dark(#1d2024,#ece9e3);--ui-muted:light-dark(#555b63,#a9aeb5);--ui-line:light-dark(#cfc9bd,#383c41);--ui-accent:light-dark(#8a3a00,#f0b070)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:1rem/1.6 system-ui,sans-serif;background:var(--ui-bg);color:var(--ui-fg)}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;z-index:60}
+.skip:focus{top:.5rem}
+.intro{max-width:46rem;margin:0 auto;padding:2rem 1rem 1rem}
+.spy{position:sticky;top:0;z-index:40;background:var(--ui-bg);border-top:1px solid var(--ui-fg);border-bottom:1px solid var(--ui-fg)}
+.spy-in{max-width:46rem;margin:0 auto;padding:0 1rem}
+.cur{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;background:none;border:0;color:var(--ui-fg);font:inherit;cursor:pointer;text-align:left;padding:0}
+.cur small{color:var(--ui-muted);margin-right:.5rem}
+.spy ol{list-style:none;margin:0;padding:0 0 .5rem;counter-reset:s}
+.spy ol[hidden]{display:none}
+.spy a{display:flex;align-items:center;min-height:44px;color:var(--ui-fg);text-decoration:none;gap:.75rem}
+.spy a::before{counter-increment:s;content:counter(s,decimal-leading-zero);font:.8rem ui-monospace,monospace;color:var(--ui-muted)}
+.spy a[aria-current="true"]{font-weight:700;color:var(--ui-accent)}
+@media (min-width:720px){
+.cur{display:none}
+.spy ol,.spy ol[hidden]{display:flex;gap:1.25rem;padding:0}
+.spy a{position:relative;padding:0 .1rem}
+.spy a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ui-accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease-out}
+.spy a[aria-current="true"]::after{transform:scaleX(1)}
+}
+article{max-width:46rem;margin:0 auto;padding:0 1rem}
+section{min-height:70vh;padding:2rem 0;scroll-margin-top:60px;border-bottom:1px solid var(--ui-line)}
+h1,h2{font-family:Georgia,serif}
+p{color:var(--ui-muted)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spy a::after{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lecture">Aller au contenu</a>
+<div class="intro"><h1>Guide du jardin en pot</h1><p>Données fictives. Faites défiler : la section visible reçoit <code>aria-current="true"</code> dans le sommaire. Sous 720 px, le sommaire se replie derrière un bouton qui affiche la section en cours.</p></div>
+<div data-snippet>
+<nav class="spy" aria-label="Sur cette page">
+  <div class="spy-in">
+    <button class="cur" type="button" aria-expanded="false" aria-controls="liste-ancres"><span><small>Sur cette page</small><strong id="cur-nom">Choisir le pot</strong></span>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+    <ol id="liste-ancres">
+      <li><a href="#pot" aria-current="true">Choisir le pot</a></li>
+      <li><a href="#terre">La terre</a></li>
+      <li><a href="#eau">Arroser</a></li>
+      <li><a href="#lumiere">La lumière</a></li>
+      <li><a href="#hiver">Passer l’hiver</a></li>
+    </ol>
+  </div>
+</nav>
+</div>
+<article id="lecture" tabindex="-1">
+  <section id="pot"><h2>Choisir le pot</h2><p>Texte d’exemple fictif sur le volume, le drainage et la matière des contenants.</p></section>
+  <section id="terre"><h2>La terre</h2><p>Texte d’exemple fictif sur les mélanges, le terreau et le paillage.</p></section>
+  <section id="eau"><h2>Arroser</h2><p>Texte d’exemple fictif sur la fréquence et le moment de la journée.</p></section>
+  <section id="lumiere"><h2>La lumière</h2><p>Texte d’exemple fictif sur l’exposition et la rotation des pots.</p></section>
+  <section id="hiver"><h2>Passer l’hiver</h2><p>Texte d’exemple fictif sur la protection contre le gel.</p></section>
+</article>
+<script>
+(function(){
+  var nav=document.querySelector('.spy'),btn=nav.querySelector('.cur'),list=document.getElementById('liste-ancres'),nom=document.getElementById('cur-nom');
+  var links=[].slice.call(list.querySelectorAll('a'));
+  var mq=window.matchMedia('(min-width:720px)');
+  function sync(){list.hidden=!mq.matches&&btn.getAttribute('aria-expanded')!=='true'}
+  function setOpen(o){btn.setAttribute('aria-expanded',String(o));sync()}
+  function mark(id){
+    links.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+id;
+      if(on){a.setAttribute('aria-current','true');nom.textContent=a.textContent}else a.removeAttribute('aria-current');
+    });
+  }
+  btn.addEventListener('click',function(){setOpen(btn.getAttribute('aria-expanded')!=='true')});
+  mq.addEventListener('change',sync);sync();
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){setOpen(false);btn.focus()}
+  });
+  list.addEventListener('click',function(){setOpen(false)});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting)mark(en.target.id)});
+    },{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('article section').forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero texte typographique</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;
+--ui-bg:light-dark(#f5f2ec,#151719);--ui-surface:light-dark(#ffffff,#202326);--ui-fg:light-dark(#1a1a1a,#efeae0);
+--ui-muted:light-dark(#4b463f,#bdb7ab);--ui-accent:light-dark(#8a2d12,#f2a883);--ui-on-accent:light-dark(#ffffff,#1c0f08);
+--ui-line:light-dark(#8d867a,#6f6a62);--ui-error:light-dark(#a3170f,#ff9d92);--ui-space:clamp(1rem,4vw,2.5rem);--ui-font:Georgia,'Times New Roman',serif;--ui-sans:system-ui,sans-serif}
+body{margin:0;background:var(--ui-bg);color:var(--ui-fg);font:1rem/1.55 var(--ui-sans)}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;min-height:44px;z-index:9}
+.skip:focus{top:.5rem}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:3px}
+a,button{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.5rem 1.25rem;min-width:44px;border:2px solid var(--ui-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.alt{background:transparent;color:var(--ui-fg);border-color:var(--ui-fg)}
+h1,h2{font-family:var(--ui-font);line-height:1.05;overflow-wrap:anywhere}
+p{max-width:60ch}
+.note{padding:var(--ui-space);color:var(--ui-muted);font-size:.9rem;border-top:1px solid var(--ui-line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#hero{padding:clamp(2rem,8vw,6rem) var(--ui-space);max-width:80rem;margin:auto}
+.kicker{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ui-muted);margin:0 0 1.5rem;border-top:3px solid var(--ui-fg);padding-top:.75rem;max-width:none}
+#hero h1{font-size:clamp(2.2rem,9vw,7.5rem);letter-spacing:-.03em;margin:0 0 1.5rem}
+#hero h1 em{font-style:normal;color:var(--ui-accent)}
+.lede{font-size:clamp(1.1rem,2vw,1.4rem);color:var(--ui-muted)}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;margin:2rem 0}
+.marks{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.5rem;border-top:1px solid var(--ui-line)}
+.marks li{padding-top:1rem;color:var(--ui-muted)}.marks b{display:block;font:700 1.6rem var(--ui-font);color:var(--ui-fg)}
+@media (max-width:30rem){.actions .btn{width:100%}}
+</style></head><body>
+<a class="skip" href="#hero">Aller au hero</a>
+<main id="main">
+<section id="hero" data-snippet aria-labelledby="t">
+<p class="kicker">Atelier Lenoir · Typographie appliquée</p>
+<h1 id="t">Les mots portent <em>le projet</em>, le reste suit.</h1>
+<p class="lede">Nous composons des identités écrites : un ton, une grille, des caractères choisis pour durer.</p>
+<div class="actions"><a class="btn" href="#projets">Voir les projets</a><a class="btn alt" href="#contact">Écrire à l'atelier</a></div>
+<ol class="marks"><li><b>01</b>Diagnostic de voix</li><li><b>02</b>Système typographique</li><li><b>03</b>Livraison et formation</li></ol>
+</section>
+</main>
+<p class="note">Démo fictive du catalogue « Sites web » — données d'exemple, statut prototype.</p>
+
+</body></html>

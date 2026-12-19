@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barre d’onglets en bas (mobile)</title>
+<style>
+:root{color-scheme:light dark;--ui-bg:light-dark(#f9f8f4,#15171a);--ui-fg:light-dark(#1d2024,#ece9e3);--ui-muted:light-dark(#555b63,#a9aeb5);--ui-line:light-dark(#cfc9bd,#383c41);--ui-accent:light-dark(#0b5a5a,#7fd6d6);--ui-bar:light-dark(#efece4,#1d2023)}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.55 system-ui,sans-serif;background:var(--ui-bg);color:var(--ui-fg);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:-3px}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;z-index:80}
+.skip:focus{top:.5rem}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ui-bar);border-top:2px solid var(--ui-fg);padding-bottom:env(safe-area-inset-bottom)}
+.tabs>ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:64px;padding:.25rem;background:none;border:0;border-top:4px solid transparent;margin-top:-2px;color:var(--ui-muted);text-decoration:none;font:600 .75rem/1.2 system-ui;cursor:pointer}
+.tab[aria-current="page"]{color:var(--ui-accent);border-top-color:var(--ui-accent)}
+.tab span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet{position:absolute;right:.5rem;bottom:100%;margin-bottom:.5rem;min-width:14rem;background:var(--ui-bg);border:2px solid var(--ui-fg)}
+.sheet[hidden]{display:none}
+.sheet.show{animation:up .2s ease-out}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet a{display:flex;align-items:center;min-height:48px;padding:0 1rem;color:var(--ui-fg);text-decoration:none}
+.sheet li+li{border-top:1px solid var(--ui-line)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem}
+.view[hidden]{display:none}
+h1{font-family:Georgia,serif}
+p{color:var(--ui-muted)}
+@media (min-width:720px){
+body{padding-bottom:0;display:flex;flex-direction:column}
+.tabs{position:sticky;top:0;order:-1;border-top:0;border-bottom:2px solid var(--ui-fg);padding:0}
+.tabs>ul{display:flex;max-width:46rem;margin:0 auto;padding:0 1rem}
+.tab{flex-direction:row;gap:.5rem;width:auto;min-height:56px;padding:0 1rem;border-top:0;border-bottom:4px solid transparent;margin:0 0 -2px;font-size:.95rem}
+.tab[aria-current="page"]{border-bottom-color:var(--ui-accent)}
+.more{margin-left:auto}
+.sheet{bottom:auto;top:100%;margin:.25rem 1rem 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div data-snippet>
+<nav class="tabs" aria-label="Principale">
+  <ul>
+    <li><a class="tab" href="#v-accueil" data-view="accueil" aria-current="page">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Accueil</span></a></li>
+    <li><a class="tab" href="#v-trajets" data-view="trajets">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 15.5V9a3 3 0 013-3h6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Trajets</span></a></li>
+    <li><a class="tab" href="#v-billets" data-view="billets">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Billets</span></a></li>
+    <li><a class="tab" href="#v-alertes" data-view="alertes">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Alertes</span></a></li>
+    <li class="more" style="position:relative">
+      <button class="tab" id="plus" type="button" aria-expanded="false" aria-controls="feuille">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>Plus</span></button>
+      <div class="sheet" id="feuille" hidden>
+        <ul>
+          <li><a href="#profil">Mon profil</a></li>
+          <li><a href="#aide">Aide et contact</a></li>
+          <li><a href="#mentions">Mentions légales</a></li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</nav>
+</div>
+<main id="contenu" tabindex="-1">
+  <section class="view" id="v-accueil"><h1>Accueil</h1><p>Données fictives (réseau de bus Val-Lise). Sur mobile, la barre est fixée en bas, à portée du pouce, avec cinq destinations au plus. Au-dessus de 720 px, elle passe en haut sous forme de liste horizontale.</p></section>
+  <section class="view" id="v-trajets" hidden><h1>Trajets</h1><p>Recherche d’itinéraire, lignes favorites.</p></section>
+  <section class="view" id="v-billets" hidden><h1>Billets</h1><p>Titres de transport achetés, historique.</p></section>
+  <section class="view" id="v-alertes" hidden><h1>Alertes</h1><p>Perturbations sur vos lignes.</p></section>
+</main>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab[data-view]')),views=[].slice.call(document.querySelectorAll('.view'));
+  var plus=document.getElementById('plus'),sheet=document.getElementById('feuille');
+  function show(name){
+    views.forEach(function(v){v.hidden=v.id!=='v-'+name});
+    tabs.forEach(function(t){
+      if(t.dataset.view===name)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
+    });
+  }
+  function setSheet(o){
+    plus.setAttribute('aria-expanded',String(o));
+    sheet.hidden=!o;sheet.classList.toggle('show',o);
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();setSheet(false);show(t.dataset.view)})});
+  plus.addEventListener('click',function(){setSheet(plus.getAttribute('aria-expanded')!=='true')});
+  sheet.addEventListener('click',function(e){if(e.target.closest('a')){e.preventDefault();setSheet(false);plus.focus()}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&plus.getAttribute('aria-expanded')==='true'){setSheet(false);plus.focus()}
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.more')&&plus.getAttribute('aria-expanded')==='true')setSheet(false);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* Socle — réglages communs propres au socle.
+   S'ajoute à tokens.css de la suite (variables --ui-*) : chaque direction artistique (data-da)
+   redéfinit les couleurs, polices, rayons et ombres ; le socle suit automatiquement.
+   Ici : seulement ce qui manquait (espacements, tailles, focus, bordure des champs). */
+
+:root {
+  /* Espacements (multiples de 4 px) */
+  --ui-space-1: 0.25rem;
+  --ui-space-2: 0.5rem;
+  --ui-space-3: 0.75rem;
+  --ui-space-4: 1rem;
+  --ui-space-5: 1.5rem;
+  --ui-space-6: 2rem;
+
+  /* Texte */
+  --ui-text-s: 0.875rem;
+  --ui-text-m: 1rem;
+  --ui-text-l: 1.125rem;
+  --ui-leading: 1.55;
+  --ui-h1: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --ui-h2: clamp(1.6rem, 1.25rem + 1.6vw, 2.3rem);
+  --ui-h3: clamp(1.3rem, 1.15rem + 0.7vw, 1.6rem);
+  --ui-h4: 1.15rem;
+
+  /* Contrôles : 44 px de haut minimum pour le doigt (WCAG 2.5.8 demande 24 px, on vise confortable) */
+  --ui-control-h: 2.75rem;
+  --ui-control-h-s: 2.25rem;
+  --ui-control-pad-x: 1rem;
+  --ui-border-w: 1px;
+  /* Bordure des champs : contraste 3:1 minimum avec la surface (WCAG 1.4.11). --ui-line est trop pâle pour ça. */
+  --ui-control-line: color-mix(in srgb, var(--ui-text) 58%, var(--ui-surface));
+
+  /* Focus clavier : toujours visible, jamais retiré */
+  --ui-focus-color: var(--ui-accent);
+  --ui-focus-width: 3px;
+  --ui-focus-offset: 2px;
+
+  /* Couleur des liens et texte sur bouton danger : séparés de --ui-accent pour pouvoir assombrir
+     le texte sans changer la couleur de marque. */
+  --ui-link: var(--ui-accent);
+  --ui-danger-text: var(--ui-accent-text);
+}
+
+/* Correctifs de contraste des directions existantes (vérifiés le 2026-12-18 par la page du socle).
+   À reporter dans tokens.css de la suite lors de l'intégration. */
+:root[data-da="industrial"] {
+  --ui-link: #9A3412;          /* lien orange sur surface : 3,17 → 6,51 */
+  --ui-focus-color: #9A3412;   /* anneau de focus sur le fond : 2,76 → 5,67 */
+  --ui-accent-text: #18181B;   /* texte du bouton principal orange : 3,56 → 4,98 */
+  --ui-danger: #B91C1C;        /* message d'erreur : 4,30 → 5,76 */
+  --ui-danger-text: #FFFFFF;   /* texte blanc sur le rouge assombri */
+}
+:root[data-da="liquid-design"] {
+  --ui-accent-text: #1A0A0E;   /* texte sur corail : 3,48 → 5,52 */
+  --ui-danger-text: #1A0A0E;   /* texte sur rose danger : 2,69 → 7,13 */
+}
+
+/* Proposition de 7e direction : Artisanal & Rustique (bois, papier, terre cuite ; zéro verre, zéro néon).
+   Pour les sites traditionnels : restaurant, ferme, atelier, gîte, boutique de terroir. */
+:root[data-da="artisanal"] {
+  color-scheme: light;
+  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --ui-font-display: 'Fraunces', Georgia, serif;
+  --ui-bg: #F3ECDF;
+  --ui-surface: #FBF7EF;
+  --ui-text: #2A2017;
+  --ui-muted: #5A4837;
+  --ui-line: rgba(42, 32, 23, 0.20);
+  --ui-accent: #8A3B12;
+  --ui-accent-text: #FFFFFF;
+  --ui-danger: #9B1C1C;
+  --ui-success: #2F6A2F;
+  --ui-radius-s: 3px;
+  --ui-radius-m: 6px;
+  --ui-radius-l: 10px;
+  --ui-shadow-1: 0 1px 0 rgba(42, 32, 23, 0.10), 0 3px 10px rgba(42, 32, 23, 0.08);
+  --ui-shadow-2: 0 2px 0 rgba(42, 32, 23, 0.10), 0 12px 28px rgba(42, 32, 23, 0.14);
+  --ui-shadow-3: 0 24px 56px rgba(42, 32, 23, 0.22);
+  --ui-da-surface-shadow: inset 0 0 0 1px rgba(42, 32, 23, 0.14);
+  --ui-da-btn-shadow: inset 0 -2px 0 rgba(42, 32, 23, 0.18);
+  --ui-da-ctrl-bg: #FFFDF8;
+  --ui-da-well-bg: #EDE3D2;
+}

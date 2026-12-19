@@ -1,0 +1,31 @@
+{
+  "_aide": "Paramètres PUBLICS du site, issus du cahier des charges. Aucun secret ici (clés, mots de passe, tokens : variables d'environnement, voir socle/.env.example).",
+  "date_maj": "2026-12-19",
+  "site": { "nom": "Atelier Fictif", "url": "https://atelier-fictif.test", "langue": "fr" },
+  "editeur": {
+    "type": "societe",
+    "nom": "Atelier Fictif SAS",
+    "forme_juridique": "SAS",
+    "capital": "1 000 €",
+    "siret": "123 456 789 00010",
+    "adresse": "1 rue de l'Exemple, 75000 Paris",
+    "email": "contact@atelier-fictif.test",
+    "telephone": "",
+    "directeur_publication": "Camille Dupont"
+  },
+  "hebergeur": { "nom": "Netlify, Inc.", "adresse": "512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis", "url": "https://www.netlify.com" },
+  "contact_rgpd": "contact@atelier-fictif.test",
+  "cookies": { "mesure_audience": false, "outil": "" },
+  "traitements": [
+    {
+      "id": "contact",
+      "finalite": "Répondre aux messages envoyés via le formulaire de contact",
+      "base_legale": "interet_legitime",
+      "donnees": ["nom", "adresse e-mail", "contenu du message"],
+      "duree_conservation": "12 mois après le dernier échange",
+      "destinataires": ["Atelier Fictif SAS"],
+      "transfert_hors_ue": false,
+      "garanties_transfert": ""
+    }
+  ]
+}

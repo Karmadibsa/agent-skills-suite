@@ -1,0 +1,16 @@
+# PROPOSITION, à fusionner dans netlify.toml après validation. Ne remplace rien d'existant.
+# Les en-têtes de sécurité actuels restent tels quels. Ajouts :
+
+[build]
+  publish = "website"
+  # Pas de commande de build : site statique. Pour un site avec build : command = "npm run build"
+
+# Les aperçus (deploy previews) ne sont pas indexés.
+[context.deploy-preview]
+  [[context.deploy-preview.headers]]
+    for = "/*"
+    [context.deploy-preview.headers.values]
+      X-Robots-Tag = "noindex"
+
+# Réglage hors fichier (interface Netlify) : Site configuration > Build & deploy > Continuous deployment >
+# Build settings > « Stop builds » / Deploy contexts = « Production branch auto-publishing OFF » (publication manuelle).

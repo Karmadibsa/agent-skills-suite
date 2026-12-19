@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero preuve d'abord</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;
+--ui-bg:light-dark(#f5f2ec,#151719);--ui-surface:light-dark(#ffffff,#202326);--ui-fg:light-dark(#1a1a1a,#efeae0);
+--ui-muted:light-dark(#4b463f,#bdb7ab);--ui-accent:light-dark(#8a2d12,#f2a883);--ui-on-accent:light-dark(#ffffff,#1c0f08);
+--ui-line:light-dark(#8d867a,#6f6a62);--ui-error:light-dark(#a3170f,#ff9d92);--ui-space:clamp(1rem,4vw,2.5rem);--ui-font:Georgia,'Times New Roman',serif;--ui-sans:system-ui,sans-serif}
+body{margin:0;background:var(--ui-bg);color:var(--ui-fg);font:1rem/1.55 var(--ui-sans)}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;min-height:44px;z-index:9}
+.skip:focus{top:.5rem}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:3px}
+a,button{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.5rem 1.25rem;min-width:44px;border:2px solid var(--ui-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.alt{background:transparent;color:var(--ui-fg);border-color:var(--ui-fg)}
+h1,h2{font-family:var(--ui-font);line-height:1.05;overflow-wrap:anywhere}
+p{max-width:60ch}
+.note{padding:var(--ui-space);color:var(--ui-muted);font-size:.9rem;border-top:1px solid var(--ui-line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#hero{max-width:72rem;margin:auto;padding:clamp(2rem,6vw,4.5rem) var(--ui-space);display:grid;gap:2rem}
+#hero h1{font-size:clamp(2rem,5vw,3.6rem);margin:0;max-width:20ch}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.5rem;margin:0;border-top:3px solid var(--ui-fg);padding-top:1rem}
+.kpi div{border:0}.kpi dt{font:700 clamp(2rem,5vw,3.2rem) var(--ui-font);color:var(--ui-accent);order:1}.kpi dd{margin:0;color:var(--ui-muted)}
+.kpi div{display:flex;flex-direction:column}.kpi small{color:var(--ui-muted)}
+figure{margin:0;padding:1rem 1.5rem;border-left:4px solid var(--ui-accent);max-width:46rem}
+blockquote{margin:0;font:1.3rem/1.4 var(--ui-font)}figcaption{margin-top:.75rem;color:var(--ui-muted)}
+.refs{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;color:var(--ui-muted)}
+</style></head><body>
+<a class="skip" href="#hero">Aller au hero</a>
+<main id="main">
+<section id="hero" data-snippet aria-labelledby="t">
+<h1 id="t">Votre comptabilité, tenue par des experts que vos pairs recommandent</h1>
+<dl class="kpi">
+<div><dt>1 200</dt><dd>cabinets accompagnés<br><small>Source : registre interne, 2025</small></dd></div>
+<div><dt>98 %</dt><dd>de clients qui renouvellent<br><small>Source : enquête 2025, 640 réponses</small></dd></div>
+<div><dt>12 ans</dt><dd>d'expérience moyenne<br><small>Source : équipe, données internes</small></dd></div></dl>
+<figure><blockquote><p>Nous avons clos nos comptes en cinq jours au lieu de vingt.</p></blockquote><figcaption>Camille Roux, directrice financière, Groupe Fictif Alpha</figcaption></figure>
+<ul class="refs" aria-label="Références"><li>Groupe Fictif Alpha</li><li>Maison Beta</li><li>Coopérative Gamma</li><li>Studio Delta</li></ul>
+<div><a class="btn" href="#rdv">Prendre rendez-vous</a></div>
+</section>
+</main>
+<p class="note">Démo fictive du catalogue « Sites web » — données d'exemple, statut prototype.</p>
+
+</body></html>

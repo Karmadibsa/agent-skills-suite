@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero éditorial asymétrique</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;
+--ui-bg:light-dark(#f5f2ec,#151719);--ui-surface:light-dark(#ffffff,#202326);--ui-fg:light-dark(#1a1a1a,#efeae0);
+--ui-muted:light-dark(#4b463f,#bdb7ab);--ui-accent:light-dark(#8a2d12,#f2a883);--ui-on-accent:light-dark(#ffffff,#1c0f08);
+--ui-line:light-dark(#8d867a,#6f6a62);--ui-error:light-dark(#a3170f,#ff9d92);--ui-space:clamp(1rem,4vw,2.5rem);--ui-font:Georgia,'Times New Roman',serif;--ui-sans:system-ui,sans-serif}
+body{margin:0;background:var(--ui-bg);color:var(--ui-fg);font:1rem/1.55 var(--ui-sans)}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;min-height:44px;z-index:9}
+.skip:focus{top:.5rem}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:3px}
+a,button{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.5rem 1.25rem;min-width:44px;border:2px solid var(--ui-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.alt{background:transparent;color:var(--ui-fg);border-color:var(--ui-fg)}
+h1,h2{font-family:var(--ui-font);line-height:1.05;overflow-wrap:anywhere}
+p{max-width:60ch}
+.note{padding:var(--ui-space);color:var(--ui-muted);font-size:.9rem;border-top:1px solid var(--ui-line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#hero{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem;max-width:80rem;margin:auto;padding:clamp(2rem,6vw,5rem) var(--ui-space)}
+.rub{grid-column:1;grid-row:1/4;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;color:var(--ui-muted);margin:0}
+#hero h1{grid-column:2/10;grid-row:1;font-size:clamp(2.2rem,6vw,5rem);margin:0}
+.chapo{grid-column:7/13;grid-row:2;font-size:1.15rem;margin:1rem 0 0}
+.pave{grid-column:2/6;grid-row:2/4;min-height:9rem;background:var(--ui-accent);clip-path:polygon(0 0,100% 12%,88% 100%,6% 88%)}
+.notes{grid-column:7/13;grid-row:3;list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.5rem;counter-reset:n}
+.notes li{counter-increment:n;border-top:1px solid var(--ui-line);padding-top:.5rem;color:var(--ui-muted)}
+.notes li::before{content:counter(n,decimal-leading-zero) " ";font-weight:700;color:var(--ui-fg)}
+.notes a{color:var(--ui-fg);display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:48rem){#hero{display:block}.rub{writing-mode:horizontal-tb;transform:none}.pave{display:none}.chapo{margin-top:1rem}}
+</style></head><body>
+<a class="skip" href="#hero">Aller au hero</a>
+<main id="main">
+<section id="hero" data-snippet aria-labelledby="t">
+<p class="rub">Revue Sillage · numéro 12</p>
+<h1 id="t">Ce que la côte garde de nos silences</h1>
+<p class="chapo">Six récits, trois photographes et une carte à déplier : le numéro d'hiver explore les lieux où l'on se tait.</p>
+<div class="pave" aria-hidden="true"></div>
+<ol class="notes"><li><a href="#s1">Le phare de Gatteville</a></li><li><a href="#s2">Carnet de sel</a></li><li><a href="#s3">Entretien avec une pilote</a></li></ol>
+</section>
+</main>
+<p class="note">Démo fictive du catalogue « Sites web » — données d'exemple, statut prototype.</p>
+
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero à défilement narratif</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;
+--ui-bg:light-dark(#f5f2ec,#151719);--ui-surface:light-dark(#ffffff,#202326);--ui-fg:light-dark(#1a1a1a,#efeae0);
+--ui-muted:light-dark(#4b463f,#bdb7ab);--ui-accent:light-dark(#8a2d12,#f2a883);--ui-on-accent:light-dark(#ffffff,#1c0f08);
+--ui-line:light-dark(#8d867a,#6f6a62);--ui-error:light-dark(#a3170f,#ff9d92);--ui-space:clamp(1rem,4vw,2.5rem);--ui-font:Georgia,'Times New Roman',serif;--ui-sans:system-ui,sans-serif}
+body{margin:0;background:var(--ui-bg);color:var(--ui-fg);font:1rem/1.55 var(--ui-sans)}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;min-height:44px;z-index:9}
+.skip:focus{top:.5rem}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:3px}
+a,button{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.5rem 1.25rem;min-width:44px;border:2px solid var(--ui-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.alt{background:transparent;color:var(--ui-fg);border-color:var(--ui-fg)}
+h1,h2{font-family:var(--ui-font);line-height:1.05;overflow-wrap:anywhere}
+p{max-width:60ch}
+.note{padding:var(--ui-space);color:var(--ui-muted);font-size:.9rem;border-top:1px solid var(--ui-line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#hero{max-width:72rem;margin:auto;padding:0 var(--ui-space)}
+.intro{padding:clamp(2rem,6vw,4rem) 0}.intro h1{font-size:clamp(2rem,5vw,3.8rem);margin:0 0 1rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+.stage{position:sticky;top:1rem;height:min(70vh,26rem);background:var(--ui-surface);border:1px solid var(--ui-line)}
+.stage svg{width:100%;height:100%;display:block}
+.stage .f{transition:transform .6s ease,opacity .6s ease;transform-box:fill-box;transform-origin:center}
+.stage .a{fill:#8a2d12}.stage .b{fill:#4f6b5c}.stage .c{fill:#2f3e52}
+.steps article{min-height:80vh;padding:1rem 0;display:flex;flex-direction:column;justify-content:center}
+.steps h2{font-size:1.8rem;margin:0 0 .5rem}.steps p{margin:0;color:var(--ui-muted)}
+#hero[data-step="1"] .a{opacity:1;transform:scale(1)}#hero[data-step="1"] .b{opacity:.15;transform:translateX(40px)}#hero[data-step="1"] .c{opacity:.15;transform:translateY(40px)}
+#hero[data-step="2"] .a{opacity:.4;transform:scale(.7)}#hero[data-step="2"] .b{opacity:1;transform:translateX(0)}#hero[data-step="2"] .c{opacity:.15;transform:translateY(40px)}
+#hero[data-step="3"] .a{opacity:.4;transform:scale(.7)}#hero[data-step="3"] .b{opacity:.7;transform:translateX(0)}#hero[data-step="3"] .c{opacity:1;transform:translateY(0)}
+@media (max-width:48rem){.cols{grid-template-columns:1fr}.stage{top:0;height:35vh;z-index:1}.steps article{min-height:60vh}}
+@media (prefers-reduced-motion:reduce){.stage{position:static}.steps article{min-height:0}.stage .f{opacity:1!important;transform:none!important}}
+</style></head><body>
+<a class="skip" href="#hero">Aller au hero</a>
+<main id="main">
+<section id="hero" data-snippet data-step="1" aria-labelledby="t">
+<div class="intro"><h1 id="t">Du grain au café, en trois gestes</h1><p>Faites défiler : chaque étape change la forme à gauche. Tout le sens est dans le texte.</p></div>
+<div class="cols">
+<div class="stage" aria-hidden="true"><svg viewBox="0 0 300 240"><circle class="f a" cx="110" cy="100" r="60"/><rect class="f b" x="140" y="90" width="110" height="80" rx="6"/><path class="f c" d="M70 190h160l-20 35H90z"/></svg></div>
+<div class="steps">
+<article data-n="1"><h2>1. Récolte</h2><p>Cerises cueillies à la main, triées le jour même sur la parcelle.</p></article>
+<article data-n="2"><h2>2. Séchage</h2><p>Dix-huit jours sur lits surélevés, retournés toutes les heures.</p></article>
+<article data-n="3"><h2>3. Torréfaction</h2><p>Petits lots de 12 kg, profil adapté à chaque origine.</p></article></div></div>
+</section>
+</main>
+<p class="note">Démo fictive du catalogue « Sites web » — données d'exemple, statut prototype.</p>
+<script>(function(){var h=document.getElementById('hero');
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)h.setAttribute('data-step',e.target.getAttribute('data-n'));});},{rootMargin:'-45% 0px -45% 0px'});
+h.querySelectorAll('article').forEach(function(a){io.observe(a);});})();</script>
+</body></html>

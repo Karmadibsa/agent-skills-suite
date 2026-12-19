@@ -1,0 +1,7 @@
+# Conventions du catalogue "Sites web" (v0)
+Chaque brique = dossier `<famille>/<slug>/` avec :
+- `fiche.md` : front matter (name FR/EN, family, status: prototype, question résolue), puis sections : Construction (anatomie), Fonctionnement, Quand la choisir / l'éviter / alternatives, Rendu mobile (320 px, comportement pensé), Clavier et lecteur d'écran (rôles ARIA, ordre de tab, Échap, focus), Mouvement réduit, Données extrêmes (libellé 3x long, vide), Jetons utilisés, Limites. Français, style sobre.
+- `demo.html` : autonome, UN fichier, HTML/CSS/JS natifs, zéro dépendance, zéro ressource externe. Élément `[data-snippet]` entourant le code à copier. Couleurs en variables CSS (`--ui-*`), `color-scheme: light dark` + `light-dark()`. Données d'exemple fictives.
+- `catalogue.jsonl` (une ligne JSON) : slug, name, terms, family, status:"prototype", what, use, avoid, phone, keyboard, reduced.
+Règles dures : transform/opacity seulement pour animer, `prefers-reduced-motion` respecté, cibles tactiles >= 44 px, contraste >= 4,5:1, focus visible, skip-link si pertinent, pas de glassmorphism/dégradé violet/cartes imbriquées/emoji en guise d'icônes (icônes SVG dessinées), aucune reprise de code d'autrui. Statut jamais "ready" : la recette (navigateur, 320/1440 px, clavier) n'est pas exécutée ; l'écrire dans la fiche section "Recette à exécuter" avec cases non cochées.
+Distinction visuelle : chaque variante doit différer par structure et comportement, pas par la couleur. Rendu volontairement sobre, avec un caractère propre (pas de site générique).
