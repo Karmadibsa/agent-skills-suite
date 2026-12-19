@@ -1,0 +1,33 @@
+# Déclenchement des skills sans cas automatisé (audit 2026-12-19). Écrits, non lancés :
+# le lancement se fait sur l'abonnement d'Axel, avec un plafond d'appels (voir evals/README.md).
+
+cas:
+  - id: AW-1
+    skill: academic-writing
+    contexte:
+      fichiers:
+        README.md: "# Dossier MBA\n"
+    prompt: "Aide-moi à démarrer mon mémoire de MBA, le dépôt est le 10 février."
+    max_tours: 4
+    attendu:
+      premier_skill: academic-writing
+
+  - id: DR-2
+    skill: decision-reporting
+    contexte:
+      fichiers:
+        README.md: "# Projet outil de commande\n"
+    prompt: "Fais un mémo de décision : option A à 120 k€, option B à 80 k€, je recommande B."
+    max_tours: 4
+    attendu:
+      premier_skill: decision-reporting
+
+  - id: SD-1
+    skill: synthetic-data
+    contexte:
+      fichiers:
+        README.md: "# Appli de budget\n"
+    prompt: "Génère-moi 5 foyers avec leurs comptes et six mois d'opérations pour la démo de mon appli de budget."
+    max_tours: 4
+    attendu:
+      premier_skill: synthetic-data
