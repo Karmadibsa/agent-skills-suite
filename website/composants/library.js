@@ -4,7 +4,7 @@
 (() => {
   const CATALOG = window.COMPONENT_CATALOG || [];
   const STYLES = window.DESIGN_STYLES || [];
-  const TOTAL = CATALOG.length || 76;
+  const TOTAL = CATALOG.length || 85;
   const DEFAULT_TITLE = `${TOTAL} composants vivants — Agent Skills Suite`;
   const LOT_KEY = 'ass-component-lot';
 
@@ -690,7 +690,7 @@
   const countEl = el('p', { class: 'lib-count', 'aria-live': 'polite' });
 
   /* ---------- Sélecteur DA global en tête de /composants/ + Dossier approfondi ---------- */
-  const daGlobalRow = el('div', { class: 'da-global-row', role: 'group', 'aria-label': 'Appliquer une direction artistique aux 76 composants' });
+  const daGlobalRow = el('div', { class: 'da-global-row', role: 'group', 'aria-label': 'Appliquer une direction artistique aux 85 composants' });
   const daActiveHint = el('span', { class: 'da-active-hint', text: 'Thème du site' });
   const daDossier = el('article', { class: 'da-dossier', hidden: '' });
   const daGlobalButtons = new Map();
@@ -731,7 +731,7 @@
 
   const daGlobalBar = el('section', { class: 'da-global-bar', 'aria-label': 'Directions artistiques applicables en direct' },
     el('div', { class: 'da-global-head' },
-      el('p', { class: 'da-global-kicker', text: 'Direction artistique des 76 composants' }),
+      el('p', { class: 'da-global-kicker', text: 'Direction artistique des 85 composants' }),
       daActiveHint),
     daGlobalRow,
     daDossier,
