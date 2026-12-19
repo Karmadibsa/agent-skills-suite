@@ -31,6 +31,15 @@ Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQ
 | `api-data-architecture/references/05-local-first-et-plans-bdd.md` | Plans d'exécution EXPLAIN, index composites ordonnés, zéro N+1 (#138), stockage Local-First durable, file hors ligne idempotente et résolution de conflits (#140) | Requête SQL critique, optimisation d'index, application hors ligne ou Local-First |
 | `api-data-architecture/references/06-pipelines-gouvernance-contrats-et-privacy.md` | Pipelines idempotents et lignage (#159), gouvernance & contrats de données/API (#141, #161), Privacy by Design et rétention (#154) | Import/ETL, API versionnée, dictionnaire de données ou cycle de vie RGPD |
 
+## blind-journey-audit
+
+Faire auditer une application par une IA qui n'y a pas accès, à partir d'une description textuelle complète du parcours utilisateur (écrans, clics, états), pour obtenir un regard extérieur sur l'UX, l'accessibilité et l'éthique. Pour « fais auditer l'app à l'…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `blind-journey-audit/references/01-gabarit-prompt.md` | Gabarit de prompt prêt à remplir, avec rôle, contexte, parcours, format de réponse | Toujours, pour rédiger |
+| `blind-journey-audit/references/02-exploiter-les-retours.md` | Tri des remarques, plan de corrections, validation protocole, limites | Quand les retours des IA sont reçus |
+
 ## brand-ui-redesign
 
 Repartir de zéro sur la marque ET l’interface d’un produit existant. Refonte globale associant positionnement, logo, charte, design system, maquettes et migration. Pour une page seule, conserver le périmètre de la page.

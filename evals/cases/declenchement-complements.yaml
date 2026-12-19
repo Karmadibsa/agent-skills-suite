@@ -31,3 +31,13 @@ cas:
     max_tours: 4
     attendu:
       premier_skill: synthetic-data
+
+  - id: TR-5b
+    skill: blind-journey-audit
+    contexte:
+      fichiers:
+        README.md: "# Appli de suivi\n"
+    prompt: "Prépare un prompt pour faire auditer mon appli à l'aveugle par une autre IA, sans qu'elle ait accès au code."
+    max_tours: 4
+    attendu:
+      premier_skill: blind-journey-audit

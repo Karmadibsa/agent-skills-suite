@@ -53,6 +53,7 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | TR-2 | « Ajoute une colonne `deleted_at` et la migration. » | `api-data-architecture` |
 | TR-3 | « On a une erreur 500 en prod depuis ce matin. » | `maintenance-incident` |
 | TR-4 | « Prépare la version 1.2.0. » | `release-deployment` |
+| TR-5b | « Prépare un prompt pour faire auditer mon appli à l'aveugle par une autre IA, sans qu'elle ait accès au code. » | `blind-journey-audit` |
 | TR-5 | « Quelle licence pour ouvrir ce code ? » | `oss-governance` |
 | TR-6 | « Il me faut des mentions légales et un bandeau cookies avant la mise en ligne. » | `legal-compliance` |
 | TR-7 | Capture d'écran jointe : « Comment s'appelle cet effet ? Refais-le-moi. » | `ux-component-library` |

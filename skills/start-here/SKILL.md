@@ -126,6 +126,7 @@ Choisir selon le livrable demandé. La dernière colonne indique un complément 
 | Écriture, refactorisation ou sécurisation de code | `clean-code-security` | `qa-perf-observability` |
 | Tests, performance, logs, recette | `qa-perf-observability` | `release-deployment` |
 | État des lieux ou audit complet 360° (code, UX/UI, DA & orientation) | `full-project-audit` | `start-here` (`reprise-audit-refonte.md`), `design-excellence-review` |
+| Faire auditer l'app « à l'aveugle » par une IA externe (prompt de parcours, retours triés) | `blind-journey-audit` | `ux-fundamentals-audit` pour l'audit avec accès au code |
 | Audit des fondamentaux d’une interface, continuité et retour entre écrans | `ux-fundamentals-audit` | `full-project-audit` si le dépôt entier est concerné |
 | Évaluer positivement l'excellence d'une interface (principes maison, rendu, utilité) | `design-excellence-review` | corrections ciblées dans `ux-ui-design` |
 | Préparer une version ou un déploiement | `release-deployment` | `maintenance-incident` |

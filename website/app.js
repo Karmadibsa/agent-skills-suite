@@ -388,7 +388,7 @@
     });
   });
 
-  /* ---------- 8. Mode prompts 27 skills (Installé vs ChatGPT / Gemini web) ---------- */
+  /* ---------- 8. Mode prompts 28 skills (Installé vs ChatGPT / Gemini web) ---------- */
   const modeWrap = document.querySelector('.prompt-mode');
   if (modeWrap) {
     const modeRadios = [...modeWrap.querySelectorAll('[role="radio"]')];
