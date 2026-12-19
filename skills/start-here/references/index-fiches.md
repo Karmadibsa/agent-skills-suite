@@ -104,6 +104,18 @@ Référentiel de support post-déploiement, de triage structuré des incidents e
 
 Pas de fiche listée dans la table de routage : lire le SKILL.md.
 
+## orchestrateur
+
+Chef de chantier d'un projet multi-tâches. Transforme un brief en cahier des charges court (spec.md), en plan, puis en lots de travail, chacun lié à UN skill de la suite, à un contexte minimal copié et à des critères de réussite vérifiables, avec dépendances…
+
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| `orchestrateur/references/format-spec.md` | Gabarit de `spec.md`, limite de 3 questions, champs « À FOURNIR », exemple | Étape 1, dès qu'il faut écrire ou relire un cahier des charges |
+| `orchestrateur/references/format-lot.md` | Gabarit d'un lot, règles de découpage, parallélisme `[P]`, contexte copié, modèle petit ou fort | Étape 3, à chaque création de lot |
+| `orchestrateur/references/choix-du-skill.md` | Table de routage livrable vers skill, ordre de décision, cas de conflit ou d'absence | Étape 3, pour remplir le champ `skill` |
+| `orchestrateur/references/relais.md` | `BLOQUE.md`, `DEBLOCAGE.md`, compte rendu de lot télégraphique, fiche de décision pour Axel | Étapes 5 à 7, dès qu'un lot bloque ou se termine |
+| `orchestrateur/references/compat-opencode.md` | Utilisation avec OpenCode, Claude Code, Spec Kit ; ce qui reste à vérifier au pilote | Quand on lance les lots avec un outil précis |
+
 ## oss-governance
 
 Référentiel de gouvernance open source (licences SPDX, compatibilité des dépendances, audit SCA, SECURITY.md et CODEOWNERS) pour maintenir un dépôt sain à 0 €/mois. À activer lors de la création d'un dépôt open source, de l'ajout de dépendances tierces ou d'u…

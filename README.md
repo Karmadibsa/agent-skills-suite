@@ -43,13 +43,14 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 26 skills
+## Les 27 skills
 
 Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une forme de contrôles. La collection permet de réunir des composants et les conseils choisis dans le manuel. Relisez la consigne compacte ou détaillée avant de la copier. Le compteur compare des caractères. Le nombre de tokens dépend du modèle.
 
 | Skill | À utiliser pour |
 | --- | --- |
 | [start-here](skills/start-here/SKILL.md) | Point d'entrée : diagnostic du projet, profil, choix du skill suivant |
+| [orchestrateur](skills/orchestrateur/SKILL.md) | Brief vers cahier des charges, puis lots liés chacun à un skill, pour de petits modèles ; relais vers un modèle fort |
 | [project-discovery-validation](skills/project-discovery-validation/SKILL.md) | Challenger une idée ou une fonctionnalité, analyser l'existant, construire la roadmap |
 | [product-spec-docs](skills/product-spec-docs/SKILL.md) | Spécifications, guides métier, aide intégrée et passation sans IA |
 | [ux-ui-design](skills/ux-ui-design/SKILL.md) | Socle de toute interface : workflow, registre des règles, cognition, accessibilité WCAG 2.2, socle positif d'excellence, anti-slop vérifiable (`slop_check.mjs`, `code_check.mjs`), gabarits |
@@ -120,7 +121,7 @@ Chaque règle porte un niveau, pour ne pas présenter une préférence comme une
 ### Avec la CLI `skills`
 
 ```bash
-# Toute la suite (26 skills)
+# Toute la suite (27 skills)
 npx skills add Karmadibsa/agent-skills-suite
 
 # Pack Interface & Anti-slop
