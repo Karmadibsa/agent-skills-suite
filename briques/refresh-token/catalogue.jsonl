@@ -1,0 +1,1 @@
+{"slug": "refresh-token", "name": "Jeton d'accès court et rafraîchissement", "terms": ["refresh token rotation", "reuse detection"], "family": "Briques de code", "status": "prototype", "what": "Accès 15 min, rafraîchissement haché à rotation et révocation de famille.", "use": "Sessions avec comptes."}
