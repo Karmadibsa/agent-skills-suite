@@ -11,9 +11,9 @@ import json
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-SUITE = ICI.parent.parent / "Agent Skills Suite" / "repo"
+SUITE = ICI.parent.parent.parent  # racine du dépôt
 CATALOGUE = SUITE / "skills" / "ux-component-library" / "assets" / "catalogue.jsonl"
-DEMOS = "../../Agent Skills Suite/repo/website/composants"
+DEMOS = "../../../website/composants"
 
 
 def suite():
@@ -45,8 +45,12 @@ def shadcn():
     # Liste des composants qui ont une page de démo seule (vérifiée le 2026-12-18) ;
     # les autres s'affichent avec leur page de documentation.
     avec_demo = set(json.loads((ICI / "sources" / "shadcn-demos.json").read_text(encoding="utf-8")))
+    src = ICI / "sources" / "shadcn-index.json"
+    if not src.exists():
+        print("Ignoré (source absente, voir sources/LISEZ-MOI.md) :", src.name)
+        return []
     items = []
-    for c in json.loads((ICI / "sources" / "shadcn-index.json").read_text(encoding="utf-8")):
+    for c in json.loads(src.read_text(encoding="utf-8")):
         if c.get("type") != "registry:ui":
             continue
         liens = (c.get("meta") or {}).get("links") or {}
@@ -89,8 +93,12 @@ def registres():
 
 def references(composants_suite):
     """Les 60 types de composants de component.gallery, avec ce que la suite a déjà."""
+    src = ICI / "sources" / "component-gallery.json"
+    if not src.exists():
+        print("Ignoré (source absente, lancer sources/recuperer_component_gallery.py) :", src.name)
+        return []
     items = []
-    for t in json.loads((ICI / "sources" / "component-gallery.json").read_text(encoding="utf-8")):
+    for t in json.loads(src.read_text(encoding="utf-8")):
         noms = {t["nom"].lower(), t["slug"].replace("-", " ")} | {a.lower() for a in t["alias"]}
         deja = [c["name"] for c in composants_suite
                 if any(n in " ".join([c["slug"].replace("-", " ")] + [x.lower() for x in c["terms"]]) for n in noms if len(n) > 3)]

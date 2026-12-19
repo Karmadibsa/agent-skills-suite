@@ -15,7 +15,7 @@ Le socle donne la **structure et l'accessibilité** : un bouton atteignable au c
 
 ## Voir la démo
 
-Lancer `../tri/lancer.bat` (même serveur local), puis ouvrir `http://127.0.0.1:8095/Open%20Claude/socle/index.html`. Le menu en haut change la direction artistique : le code ne change pas.
+Lancer `../tri/lancer.bat` (même serveur local), puis ouvrir `http://127.0.0.1:8095/docs/atelier-open-claude/socle/index.html`. Le menu en haut change la direction artistique : le code ne change pas.
 
 ## Utiliser dans un projet
 

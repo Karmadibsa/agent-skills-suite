@@ -1,6 +1,6 @@
 """Serveur local de la page de tri (visible seulement depuis ce PC).
 
-Sert le dossier Outils (pour les démos de la suite de skills) et enregistre
+Sert la racine du dépôt (pour les démos de la suite de skills) et enregistre
 les décisions dans tri/decisions.json à chaque changement.
 Lancement : python serveur.py  (ou double-clic sur lancer.bat)
 """
@@ -10,7 +10,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-RACINE = ICI.parent.parent  # dossier Outils
+RACINE = ICI.parent.parent.parent  # racine du dépôt
 FICHIER = ICI / "decisions.json"
 PORT = 8095
 
@@ -51,5 +51,5 @@ class Gestionnaire(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     serveur = ThreadingHTTPServer(("127.0.0.1", PORT), partial(Gestionnaire, directory=str(RACINE)))
-    print(f"Page de tri : http://127.0.0.1:{PORT}/Open%20Claude/tri/index.html")
+    print(f"Page de tri : http://127.0.0.1:{PORT}/docs/atelier-open-claude/tri/index.html")
     serveur.serve_forever()
