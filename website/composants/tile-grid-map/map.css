@@ -1,0 +1,26 @@
+/* map : graphique en SVG statique, sans JS. Résumé en texte, tableau de données, aucune information portée par la seule couleur. */
+:root {
+  --map-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --map-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --map-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
+  --map-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
+  --map-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --map-c1: light-dark(#2f6fde,#6d9cf0); --map-c2: light-dark(#1e824c,#6ee7b7); --map-c3: light-dark(#b45309,#fbbf24); --map-c4: light-dark(#7c3aed,#c4b5fd);
+}
+.map { margin: 0; color: var(--map-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.map-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.map-sub { margin: 0 0 12px; color: var(--map-muted); font-size: 0.875rem; }
+.map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.map svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.map .t-muted { fill: var(--map-muted); }
+.map .t-strong { font-weight: 650; }
+.map .axis { stroke: var(--map-line); stroke-width: 1; }
+.map-data { margin-top: 12px; }
+.map-data summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--map-focus); font-weight: 600; }
+.map-data summary:focus-visible { outline: 2px solid var(--map-focus); outline-offset: 2px; }
+.map-data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.map-data th, .map-data td { padding: 6px 10px; border-bottom: 1px solid var(--map-line); text-align: left; }
+.map-note { margin: 12px 0 0; color: var(--map-muted); font-size: 0.8125rem; }
+@media (max-width: 480px) { .map svg text { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .map * { animation: none !important; transition: none !important; } }
+.map .tile rect { stroke: var(--map-line); } .map .k1 rect { fill: light-dark(#e3ecfb,#1e2a40); } .map .k2 rect { fill: light-dark(#b9cff5,#2d4673); } .map .k3 rect { fill: light-dark(#6d9cf0,#4a76c4); } .map .k4 rect { fill: light-dark(#2f6fde,#8fb3f5); } .map .k1 text, .map .k2 text { fill: light-dark(#1c1b19,#ecebe7); } .map .k3 text, .map .k4 text { fill: light-dark(#fff,#0b1220); }

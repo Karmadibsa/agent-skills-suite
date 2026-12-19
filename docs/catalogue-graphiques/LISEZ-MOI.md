@@ -1,6 +1,6 @@
 # Catalogue des graphiques
 
-Index « quelle question pose-t-on ? → quel graphique ? ». Source machine : `graphiques.jsonl` (une ligne par besoin). 20 besoins sont déjà couverts par des composants de `website/composants/` (famille « Comprendre une donnée »), 9 restent à créer. Liste extensible : ajouter une ligne, puis lancer `python scripts/check_graphiques.py`.
+Index « quelle question pose-t-on ? → quel graphique ? ». Source machine : `graphiques.jsonl` (une ligne par besoin). Les 29 besoins sont couverts par des composants de `website/composants/` (famille « Comprendre une donnée »). Carte : version « en tuiles » (schématique), pas de frontières réelles. Liste extensible : ajouter une ligne, puis lancer `python scripts/check_graphiques.py`.
 
 ## Règles d'accessibilité communes (à exiger de chaque graphique)
 1. **Alternative textuelle** : un résumé d'une phrase (`aria-label` ou légende) donnant le message, pas seulement le type.
@@ -11,5 +11,5 @@ Index « quelle question pose-t-on ? → quel graphique ? ». Source machine : `
 6. **Téléphone** : lisible à 360 px, cibles tactiles ≥ 44 px, sinon bascule vers le tableau.
 7. **Axe de départ honnête** : barres à zéro, échelles annoncées, source et date visibles.
 
-## À créer (priorité suggérée)
-Histogramme et nuage de points d'abord (les plus demandés dans les rapports), puis anneau, aire, jauge ; carte, Gantt et réseau en dernier (coût élevé). Chaque nouveau graphique suit le format de fiche de `website/composants/` et respecte les 7 règles ci-dessus.
+## Pour étoffer
+Ajouter une ligne dans `graphiques.jsonl` (statut `a-creer` tant que le composant n'existe pas), puis créer le composant dans `website/composants/` selon le format du catalogue et les 7 règles ci-dessus. Pistes restantes : carte aux frontières réelles, diagramme radar, graphique en bulles, cartes de chaleur croisées.

@@ -1,0 +1,26 @@
+/* net : graphique en SVG statique, sans JS. Résumé en texte, tableau de données, aucune information portée par la seule couleur. */
+:root {
+  --net-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --net-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --net-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
+  --net-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
+  --net-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --net-c1: light-dark(#2f6fde,#6d9cf0); --net-c2: light-dark(#1e824c,#6ee7b7); --net-c3: light-dark(#b45309,#fbbf24); --net-c4: light-dark(#7c3aed,#c4b5fd);
+}
+.net { margin: 0; color: var(--net-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.net-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.net-sub { margin: 0 0 12px; color: var(--net-muted); font-size: 0.875rem; }
+.net svg { display: block; width: 100%; height: auto; overflow: visible; }
+.net svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.net .t-muted { fill: var(--net-muted); }
+.net .t-strong { font-weight: 650; }
+.net .axis { stroke: var(--net-line); stroke-width: 1; }
+.net-data { margin-top: 12px; }
+.net-data summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--net-focus); font-weight: 600; }
+.net-data summary:focus-visible { outline: 2px solid var(--net-focus); outline-offset: 2px; }
+.net-data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.net-data th, .net-data td { padding: 6px 10px; border-bottom: 1px solid var(--net-line); text-align: left; }
+.net-note { margin: 12px 0 0; color: var(--net-muted); font-size: 0.8125rem; }
+@media (max-width: 480px) { .net svg text { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .net * { animation: none !important; transition: none !important; } }
+.net .ed { stroke: var(--net-line); stroke-width: 2; } .net .nd { fill: var(--net-mark); stroke: var(--ui-surface, light-dark(#fff,#111)); stroke-width: 2; } .net .nd.is-focus { fill: var(--net-focus); }

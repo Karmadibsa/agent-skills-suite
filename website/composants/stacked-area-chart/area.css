@@ -1,0 +1,26 @@
+/* area : graphique en SVG statique, sans JS. Résumé en texte, tableau de données, aucune information portée par la seule couleur. */
+:root {
+  --area-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --area-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --area-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
+  --area-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
+  --area-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --area-c1: light-dark(#2f6fde,#6d9cf0); --area-c2: light-dark(#1e824c,#6ee7b7); --area-c3: light-dark(#b45309,#fbbf24); --area-c4: light-dark(#7c3aed,#c4b5fd);
+}
+.area { margin: 0; color: var(--area-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.area-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.area-sub { margin: 0 0 12px; color: var(--area-muted); font-size: 0.875rem; }
+.area svg { display: block; width: 100%; height: auto; overflow: visible; }
+.area svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.area .t-muted { fill: var(--area-muted); }
+.area .t-strong { font-weight: 650; }
+.area .axis { stroke: var(--area-line); stroke-width: 1; }
+.area-data { margin-top: 12px; }
+.area-data summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--area-focus); font-weight: 600; }
+.area-data summary:focus-visible { outline: 2px solid var(--area-focus); outline-offset: 2px; }
+.area-data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.area-data th, .area-data td { padding: 6px 10px; border-bottom: 1px solid var(--area-line); text-align: left; }
+.area-note { margin: 12px 0 0; color: var(--area-muted); font-size: 0.8125rem; }
+@media (max-width: 480px) { .area svg text { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .area * { animation: none !important; transition: none !important; } }
+.area polygon.a1 { fill: var(--area-c1); fill-opacity: .85; } .area polygon.a2 { fill: var(--area-c2); fill-opacity: .85; } .area polygon.a3 { fill: var(--area-c3); fill-opacity: .85; } .area polygon { stroke: var(--ui-surface, light-dark(#fff,#111)); stroke-width: 1.5; } .area .grid { stroke-dasharray: 2 4; }

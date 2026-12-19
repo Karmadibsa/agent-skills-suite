@@ -2222,5 +2222,194 @@ window.COMPONENT_CATALOG = [
         "default": "default"
       }
     ]
+  },
+  {
+    "slug": "histogram",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Histogramme",
+    "terms": [
+      "histogram",
+      "distribution chart",
+      "frequency chart"
+    ],
+    "what": "Une mesure découpée en tranches égales : la hauteur de chaque barre dit combien de cas tombent dans la tranche. Le nombre est écrit au-dessus de chaque barre et la médiane est tracée.",
+    "use": "Voir la forme d'une distribution : délais, notes, montants, durées, âges.",
+    "avoid": "Comparer des catégories (préférez les barres), moins de 30 valeurs, tranches inégales.",
+    "phone": "Les dix tranches restent visibles ; l'étiquette de l'axe passe sous le graphique et le tableau de données prend le relais.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Le graphique est une image décrite (role=img) ; le tableau de données se déplie au clavier (Entrée ou Espace) et donne toutes les tranches.",
+    "code": {
+      "css": "hist.css",
+      "note": "Sans JS : une <rect> par tranche (hauteur proportionnelle au nombre), la classe is-focus sur la tranche mise en avant, la médiane en <line class=\"median\">. Gardez la base à zéro et des tranches de même largeur. Remplissez le tableau avec les mêmes valeurs."
+    }
+  },
+  {
+    "slug": "scatter-plot",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Nuage de points",
+    "terms": [
+      "scatter plot",
+      "scatterplot",
+      "XY plot"
+    ],
+    "what": "Chaque cas est un point placé selon deux mesures. La droite de tendance résume la relation et un point mis en avant porte son étiquette.",
+    "use": "Voir si deux mesures évoluent ensemble : prix et surface, temps et coût, effort et résultat.",
+    "avoid": "Moins de 8 points (écrivez-les), mesures non numériques, plusieurs centaines de points sans transparence.",
+    "phone": "Les points passent à 6 px de rayon et seuls les axes et le point clé gardent leurs étiquettes ; le tableau donne le reste.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Image décrite (role=img) avec la corrélation dans le résumé ; tous les points sont dans le tableau de données, déplié au clavier.",
+    "code": {
+      "css": "scat.css",
+      "note": "Sans JS : un <circle> par point (cx, cy calculés sur l'échelle), la droite en <line class=\"trend\">, is-focus sur le point à nommer. Écrivez la corrélation dans le résumé : « le loyer croît d'environ 8 € par m² ». Corrélation n'est pas causalité."
+    }
+  },
+  {
+    "slug": "donut-chart",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Anneau de répartition",
+    "terms": [
+      "donut chart",
+      "ring chart",
+      "part-to-whole chart"
+    ],
+    "what": "Un anneau divisé en 2 à 5 parts, avec le total au centre et chaque part nommée avec son pourcentage et son montant à côté.",
+    "use": "Montrer la part de chaque poste dans un tout : budget, temps, ventes par canal.",
+    "avoid": "Plus de 5 parts, parts très proches à comparer (préférez les barres), évolution dans le temps.",
+    "phone": "La légende passe sous l'anneau, une part par ligne, avec son nom, son pourcentage et son montant.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Image décrite (role=img) : les parts sont lues dans le résumé et dans la légende écrite, jamais par la seule couleur ; tableau de données dépliable au clavier.",
+    "code": {
+      "css": "ring.css",
+      "note": "Sans JS : un <circle> par part avec stroke-dasharray = part × circonférence, décalé de la somme des parts précédentes. Triez de la plus grande à la plus petite, totalisez 100 %. Chaque part a son nom et sa valeur en texte."
+    }
+  },
+  {
+    "slug": "stacked-area-chart",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Aire empilée",
+    "terms": [
+      "stacked area chart",
+      "area chart",
+      "cumulative area"
+    ],
+    "what": "Plusieurs séries empilées dans le temps : la hauteur totale dit le volume global, l'épaisseur de chaque bande dit sa part. Chaque bande est nommée à sa droite avec sa dernière valeur.",
+    "use": "Voir à la fois le total et la composition dans le temps : ventes par canal, trafic par source.",
+    "avoid": "Plus de 4 séries, séries à comparer finement entre elles (préférez les petits multiples), valeurs négatives.",
+    "phone": "Le graphique garde sa largeur, les noms de séries se placent sous l'axe et le tableau donne toutes les valeurs.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Image décrite (role=img) avec le total et la tendance dans le résumé ; tableau de données dépliable au clavier.",
+    "code": {
+      "css": "area.css",
+      "note": "Sans JS : un <polygon> par série (bord haut puis bord bas inversé), base à zéro, séries triées de la plus stable (en bas) à la plus variable. Nommez chaque bande directement, sans légende séparée."
+    }
+  },
+  {
+    "slug": "gauge",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Jauge",
+    "terms": [
+      "gauge chart",
+      "radial gauge",
+      "speedometer"
+    ],
+    "what": "Un demi-cercle qui se remplit jusqu'à la valeur, avec la valeur écrite au centre et un repère pour la cible.",
+    "use": "Une seule valeur face à une cible : avancement d'un objectif, taux de remplissage, niveau de batterie.",
+    "avoid": "Plusieurs valeurs à comparer (barres ou barre-objectif), évolution dans le temps.",
+    "phone": "La jauge occupe la largeur ; la valeur et la cible restent écrites, en gros caractères.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Image décrite (role=img) : valeur, cible et écart sont dans le résumé et dans le tableau dépliable au clavier.",
+    "code": {
+      "css": "gauge.css",
+      "note": "Sans JS : deux arcs avec pathLength=\"100\", le trait plein a stroke-dasharray=\"<valeur> 100\". La cible est un trait au même angle. Écrivez toujours la valeur au centre et la cible en texte."
+    }
+  },
+  {
+    "slug": "box-plot",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Boîte à moustaches",
+    "terms": [
+      "box plot",
+      "box-and-whisker plot",
+      "distribution comparison"
+    ],
+    "what": "Pour chaque groupe, une boîte (du premier au troisième quartile), un trait pour la médiane et des moustaches jusqu'aux extrêmes. La médiane est écrite à droite.",
+    "use": "Comparer la dispersion de plusieurs groupes : durées, prix, notes par ville ou par équipe.",
+    "avoid": "Public non initié sans explication, moins de 20 valeurs par groupe (montrez les points), un seul groupe (préférez l'histogramme).",
+    "phone": "Les groupes restent en lignes ; les étiquettes de médiane passent sous la boîte et le tableau donne les cinq valeurs.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Image décrite (role=img) ; le tableau donne min, quartiles, médiane et max de chaque groupe, déplié au clavier.",
+    "code": {
+      "css": "box.css",
+      "note": "Sans JS : une <rect class=\"bx\"> du Q1 au Q3, un trait de médiane, des moustaches min–max. Expliquez la lecture une fois (« la boîte contient la moitié des trajets ») et écrivez les médianes."
+    }
+  },
+  {
+    "slug": "tile-grid-map",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Carte en tuiles par région",
+    "terms": [
+      "tile grid map",
+      "choropleth",
+      "cartogram"
+    ],
+    "what": "Chaque région est une tuile de même taille placée comme sur la carte. La teinte dit la classe, le taux est écrit dans la tuile : aucune région n'est écrasée par sa surface.",
+    "use": "Comparer une valeur entre régions ou départements : taux, scores, délais, sans que l'Île-de-France disparaisse.",
+    "avoid": "Besoin de la géographie exacte (frontières, distances), plus de 40 zones, données sans découpage administratif.",
+    "phone": "Les tuiles gardent leur taille ; la légende des classes passe sous la carte et le tableau liste toutes les régions.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Image décrite (role=img) : valeurs écrites dans chaque tuile, classes décrites dans la légende en texte, tableau dépliable au clavier.",
+    "code": {
+      "css": "map.css",
+      "note": "Sans JS : une <g class=\"tile k1..k4\"> par région (positions en grille), 4 classes au plus, valeur écrite. Ce n'est pas une carte aux frontières réelles : dites-le dans la note."
+    }
+  },
+  {
+    "slug": "gantt-chart",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Diagramme de Gantt",
+    "terms": [
+      "gantt chart",
+      "project schedule",
+      "task dependencies"
+    ],
+    "what": "Une ligne par tâche, une barre par durée sur l'échelle des semaines, des flèches pour les dépendances et un repère « aujourd'hui ». Le nom et la durée sont écrits.",
+    "use": "Planifier un projet de 4 à 15 tâches avec des dépendances : lancement, chantier, refonte de site.",
+    "avoid": "Plus de 20 tâches (découpez par lot), jalons seuls (préférez la frise de projet), plannings sans dépendances.",
+    "phone": "Le diagramme défile horizontalement dans son cadre ; le tableau des tâches, début, durée et dépendance prend le relais.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Image décrite (role=img) ; le tableau liste chaque tâche avec son début, sa durée et son prédécesseur, dépliable au clavier.",
+    "code": {
+      "css": "gantt.css",
+      "note": "Sans JS : une <rect class=\"tk\"> par tâche (x = début × largeur de semaine, largeur = durée), un <path class=\"dep\"> par dépendance, une ligne « aujourd'hui ». Écrivez les dépendances aussi dans le tableau."
+    }
+  },
+  {
+    "slug": "network-graph",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Graphe de relations",
+    "terms": [
+      "network graph",
+      "node-link diagram",
+      "relationship map"
+    ],
+    "what": "Des nœuds nommés reliés par des liens : la taille du nœud dit son importance, la position centrale dit le pivot. Chaque lien est aussi listé dans un tableau.",
+    "use": "Montrer qui est relié à qui : écosystème de partenaires, dépendances entre services, organisation.",
+    "avoid": "Plus de 25 nœuds (illisible), relations hiérarchiques simples (préférez un arbre), données sans liens.",
+    "phone": "Le graphe se réduit proportionnellement ; les noms restent à côté des nœuds et le tableau des relations donne chaque lien.",
+    "reduced": "Aucune animation.",
+    "keyboard": "Image décrite (role=img) ; la liste des relations (de, vers, nature) est dans le tableau dépliable au clavier.",
+    "code": {
+      "css": "net.css",
+      "note": "Sans JS : un <circle> par nœud (position fixée à la main ou par un calcul hors ligne), une <line> par lien. Placez les nœuds pour limiter les croisements, écrivez chaque nom et listez tous les liens dans le tableau."
+    }
   }
 ];

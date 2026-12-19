@@ -18,12 +18,12 @@
 {"id": "tendance-inline", "question": "Glisser une tendance dans une phrase", "composant": "inline-sparkline", "statut": "existant"}
 {"id": "calendrier-projet", "question": "Montrer un planning", "composant": "project-timeline", "statut": "existant"}
 {"id": "raconter", "question": "Raconter un graphique pas à pas", "composant": "annotated-story", "statut": "existant"}
-{"id": "anneau-donut", "question": "Part d'un tout (anneau, 2 à 5 parts)", "composant": null, "statut": "a-creer"}
-{"id": "aire-empilee", "question": "Aire empilée / aire simple", "composant": null, "statut": "a-creer"}
-{"id": "nuage-points", "question": "Relation entre deux mesures (nuage de points)", "composant": null, "statut": "a-creer"}
-{"id": "histogramme", "question": "Distribution d'une mesure (histogramme)", "composant": null, "statut": "a-creer"}
-{"id": "boite-moustaches", "question": "Comparer des distributions (boîte à moustaches)", "composant": null, "statut": "a-creer"}
-{"id": "jauge", "question": "Jauge simple à une valeur", "composant": null, "statut": "a-creer"}
-{"id": "carte-geo", "question": "Carte par zones (choroplèthe)", "composant": null, "statut": "a-creer"}
-{"id": "gantt", "question": "Diagramme de Gantt avec dépendances", "composant": null, "statut": "a-creer"}
-{"id": "graphe-reseau", "question": "Réseau de relations", "composant": null, "statut": "a-creer"}
+{"id": "anneau-donut", "question": "Part d'un tout (anneau, 2 à 5 parts)", "composant": "donut-chart", "statut": "existant"}
+{"id": "aire-empilee", "question": "Aire empilée / aire simple", "composant": "stacked-area-chart", "statut": "existant"}
+{"id": "nuage-points", "question": "Relation entre deux mesures (nuage de points)", "composant": "scatter-plot", "statut": "existant"}
+{"id": "histogramme", "question": "Distribution d'une mesure (histogramme)", "composant": "histogram", "statut": "existant"}
+{"id": "boite-moustaches", "question": "Comparer des distributions (boîte à moustaches)", "composant": "box-plot", "statut": "existant"}
+{"id": "jauge", "question": "Jauge simple à une valeur", "composant": "gauge", "statut": "existant"}
+{"id": "carte-geo", "question": "Carte par zones (choroplèthe)", "composant": "tile-grid-map", "statut": "existant"}
+{"id": "gantt", "question": "Diagramme de Gantt avec dépendances", "composant": "gantt-chart", "statut": "existant"}
+{"id": "graphe-reseau", "question": "Réseau de relations", "composant": "network-graph", "statut": "existant"}

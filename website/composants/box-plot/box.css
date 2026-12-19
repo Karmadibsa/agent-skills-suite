@@ -1,0 +1,26 @@
+/* box : graphique en SVG statique, sans JS. Résumé en texte, tableau de données, aucune information portée par la seule couleur. */
+:root {
+  --box-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --box-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --box-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
+  --box-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
+  --box-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --box-c1: light-dark(#2f6fde,#6d9cf0); --box-c2: light-dark(#1e824c,#6ee7b7); --box-c3: light-dark(#b45309,#fbbf24); --box-c4: light-dark(#7c3aed,#c4b5fd);
+}
+.box { margin: 0; color: var(--box-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.box-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.box-sub { margin: 0 0 12px; color: var(--box-muted); font-size: 0.875rem; }
+.box svg { display: block; width: 100%; height: auto; overflow: visible; }
+.box svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.box .t-muted { fill: var(--box-muted); }
+.box .t-strong { font-weight: 650; }
+.box .axis { stroke: var(--box-line); stroke-width: 1; }
+.box-data { margin-top: 12px; }
+.box-data summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--box-focus); font-weight: 600; }
+.box-data summary:focus-visible { outline: 2px solid var(--box-focus); outline-offset: 2px; }
+.box-data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.box-data th, .box-data td { padding: 6px 10px; border-bottom: 1px solid var(--box-line); text-align: left; }
+.box-note { margin: 12px 0 0; color: var(--box-muted); font-size: 0.8125rem; }
+@media (max-width: 480px) { .box svg text { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .box * { animation: none !important; transition: none !important; } }
+.box .bx { fill: var(--box-mark); fill-opacity: .55; stroke: var(--box-text); stroke-width: 1.2; } .box .bx.is-focus { fill: var(--box-focus); fill-opacity: .6; } .box .md { stroke: var(--box-text); stroke-width: 3; } .box .wh { stroke: var(--box-text); stroke-width: 1.2; } .box .grid { stroke-dasharray: 2 4; }

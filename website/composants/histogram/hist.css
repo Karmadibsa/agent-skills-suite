@@ -1,0 +1,26 @@
+/* hist : graphique en SVG statique, sans JS. Résumé en texte, tableau de données, aucune information portée par la seule couleur. */
+:root {
+  --hist-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --hist-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --hist-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
+  --hist-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
+  --hist-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --hist-c1: light-dark(#2f6fde,#6d9cf0); --hist-c2: light-dark(#1e824c,#6ee7b7); --hist-c3: light-dark(#b45309,#fbbf24); --hist-c4: light-dark(#7c3aed,#c4b5fd);
+}
+.hist { margin: 0; color: var(--hist-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.hist-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.hist-sub { margin: 0 0 12px; color: var(--hist-muted); font-size: 0.875rem; }
+.hist svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hist svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.hist .t-muted { fill: var(--hist-muted); }
+.hist .t-strong { font-weight: 650; }
+.hist .axis { stroke: var(--hist-line); stroke-width: 1; }
+.hist-data { margin-top: 12px; }
+.hist-data summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--hist-focus); font-weight: 600; }
+.hist-data summary:focus-visible { outline: 2px solid var(--hist-focus); outline-offset: 2px; }
+.hist-data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.hist-data th, .hist-data td { padding: 6px 10px; border-bottom: 1px solid var(--hist-line); text-align: left; }
+.hist-note { margin: 12px 0 0; color: var(--hist-muted); font-size: 0.8125rem; }
+@media (max-width: 480px) { .hist svg text { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .hist * { animation: none !important; transition: none !important; } }
+.hist rect { fill: var(--hist-mark); } .hist rect.is-focus { fill: var(--hist-focus); } .hist .median { stroke: var(--hist-text); stroke-width: 1.5; stroke-dasharray: 5 4; }

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Graphe de relations</title>
+<script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="net.css">
+</head>
+<body>
+  <main class="demo-center">
+    <div style="width:min(760px,100%)">
+      <figure class="net" data-snippet>
+        <figcaption><p class="net-title">L'agence est le pivot de six relations</p><p class="net-sub">Écosystème d'un projet de site, 7 acteurs et 8 relations (données d'exemple)</p></figcaption>
+        <svg role="img" aria-label="Graphe de 7 acteurs et 8 relations : l'agence est au centre, reliée à deux clients, au développement, au design, à l'hébergeur et au prestataire SEO." viewBox="0 0 660 260"><line class="ed" x1="330" y1="120" x2="150" y2="50"/><line class="ed" x1="330" y1="120" x2="150" y2="190"/><line class="ed" x1="330" y1="120" x2="510" y2="50"/><line class="ed" x1="330" y1="120" x2="510" y2="190"/><line class="ed" x1="330" y1="120" x2="330" y2="230"/><line class="ed" x1="330" y1="120" x2="330" y2="28"/><line class="ed" x1="510" y1="50" x2="510" y2="190"/><line class="ed" x1="150" y1="50" x2="330" y2="28"/><circle class="nd is-focus" cx="330" cy="120" r="22"/><text class="t-strong" x="330" y="90" text-anchor="middle">Agence</text><circle class="nd" cx="150" cy="50" r="14"/><text class="t-strong" x="128" y="54" text-anchor="end">Client A</text><circle class="nd" cx="150" cy="190" r="14"/><text class="t-strong" x="128" y="194" text-anchor="end">Client B</text><circle class="nd" cx="510" cy="50" r="14"/><text class="t-strong" x="532" y="54" text-anchor="start">Dev</text><circle class="nd" cx="510" cy="190" r="14"/><text class="t-strong" x="532" y="194" text-anchor="start">Design</text><circle class="nd" cx="330" cy="230" r="12"/><text class="t-strong" x="330" y="258" text-anchor="middle">Hébergeur</text><circle class="nd" cx="330" cy="28" r="12"/><text class="t-strong" x="330" y="8" text-anchor="middle">Prestataire SEO</text></svg>
+        <details class="net-data"><summary>Voir les données en tableau</summary><table><thead><tr><th scope="col">De</th><th scope="col">Vers</th><th scope="col">Relation</th></tr></thead><tbody><tr><td>Agence</td><td>Client A</td><td>Contrat</td></tr><tr><td>Agence</td><td>Client B</td><td>Contrat</td></tr><tr><td>Agence</td><td>Dev</td><td>Équipe</td></tr><tr><td>Agence</td><td>Design</td><td>Équipe</td></tr><tr><td>Agence</td><td>Hébergeur</td><td>Hébergement</td></tr><tr><td>Agence</td><td>Prestataire SEO</td><td>Sous-traitance</td></tr><tr><td>Dev</td><td>Design</td><td>Collaboration</td></tr><tr><td>Client A</td><td>Prestataire SEO</td><td>Recommande</td></tr></tbody></table></details>
+        <p class="net-note">Source : écosystème fictif. Positions fixées à la main.</p>
+      </figure>
+    </div>
+  </main>
+</body>
+</html>

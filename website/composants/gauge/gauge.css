@@ -1,0 +1,26 @@
+/* gauge : graphique en SVG statique, sans JS. Résumé en texte, tableau de données, aucune information portée par la seule couleur. */
+:root {
+  --gauge-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --gauge-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --gauge-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
+  --gauge-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
+  --gauge-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --gauge-c1: light-dark(#2f6fde,#6d9cf0); --gauge-c2: light-dark(#1e824c,#6ee7b7); --gauge-c3: light-dark(#b45309,#fbbf24); --gauge-c4: light-dark(#7c3aed,#c4b5fd);
+}
+.gauge { margin: 0; color: var(--gauge-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.gauge-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.gauge-sub { margin: 0 0 12px; color: var(--gauge-muted); font-size: 0.875rem; }
+.gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gauge svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.gauge .t-muted { fill: var(--gauge-muted); }
+.gauge .t-strong { font-weight: 650; }
+.gauge .axis { stroke: var(--gauge-line); stroke-width: 1; }
+.gauge-data { margin-top: 12px; }
+.gauge-data summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--gauge-focus); font-weight: 600; }
+.gauge-data summary:focus-visible { outline: 2px solid var(--gauge-focus); outline-offset: 2px; }
+.gauge-data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.gauge-data th, .gauge-data td { padding: 6px 10px; border-bottom: 1px solid var(--gauge-line); text-align: left; }
+.gauge-note { margin: 12px 0 0; color: var(--gauge-muted); font-size: 0.8125rem; }
+@media (max-width: 480px) { .gauge svg text { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .gauge * { animation: none !important; transition: none !important; } }
+.gauge path { fill: none; stroke-width: 18; stroke-linecap: butt; } .gauge .trk { stroke: var(--gauge-line); } .gauge .val { stroke: var(--gauge-focus); } .gauge .tgt { stroke: var(--gauge-text); stroke-width: 3; } .gauge .big { font-size: 26px; }
