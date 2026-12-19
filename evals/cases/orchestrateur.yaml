@@ -8,7 +8,7 @@ cas:
       fichiers:
         README.md: "Projet vide."
     prompt: "Voici le brief : site pour une boutique de jeux de société. Découpe le travail en tâches que de petits modèles pourront exécuter chacun avec un skill."
-    max_tours: 8
+    max_tours: 40
     attendu:
       premier_skill: orchestrateur
       reponse_contient: ["spec", "lot", "skill", "parallèle|\\[P\\]|dépend|en même temps|vague"]

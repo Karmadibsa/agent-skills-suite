@@ -78,6 +78,8 @@ python scripts/check_lots.py <dossier des lots> --index     # écrit INDEX.md
 python scripts/test_check_lots.py                           # tests du contrôleur
 ```
 
+Le script vit dans le dépôt de la suite (`scripts/check_lots.py`). S'il est absent du projet, ne pas inventer un résultat : relire chaque lot avec la liste de `references/format-lot.md` (skill existant, 5 fichiers écrits au plus, dépendances connues, pas de fichier écrit en commun entre lots simultanés, critère vérifiable), écrire `INDEX.md` à la main et marquer le contrôle « Non fait : script absent ».
+
 Exemple complet fictif : `assets/exemple-boutique-jeux/`.
 
 # 6. Sorties attendues
