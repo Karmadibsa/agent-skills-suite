@@ -4,6 +4,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- `scripts/porte.py` : suivi des portes (checklist par étape) : `init` extrait les points d'une checklist, `check` refuse un vert sans preuve, un point [Axel] sans validation d'Axel, une dérogation incomplète, et liste ce qui bloque encore. Tests : `scripts/test_porte.py`.
 - Skill `blind-journey-audit` 1.0.0 : prompt d'audit UX à l'aveugle d'un parcours, gabarit prêt à remplir, exploitation des retours ; entrée dans l'orchestrateur et `start-here`, cas de déclenchement AB-1. Contrôle automatique du nombre de skills et de la table de l'orchestrateur.
 - Skill `orchestrateur` 0.1.0 : brief vers `spec.md`, `plan.md` et lots (un skill, un contexte copié, critères vérifiables, dépendances et `[P]`), relais `BLOQUE.md` / `DEBLOCAGE.md`, compatibilité Spec Kit et OpenCode sans dépendance. Contrôleur local `scripts/check_lots.py` (+ tests, branché dans `run_local_checks.py`), exemple fictif `assets/exemple-boutique-jeux/`, cas d'évaluation `ORC-1/2`.
 - Consolidation & audit final 26 skills (`#121`, `#232`) : ajout du 4e exemple autonome exécutable (`skills/ux-component-library/assets/exemples/trace-waterfall.html` en variante expressive et `-clean`, testé au clavier à 320 px dans `test_exemples.mjs`), branchement CI de `test_feedback_security.mjs`, mise à jour `docs/roadmap-consolidation.md` & `docs/HANDOFF.md`, et rapport critique `docs/audit/2026-12-15-audit-consolidation-26-skills.md`.

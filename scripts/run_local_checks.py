@@ -18,6 +18,7 @@ PY = sys.executable
 def etapes(a):
     e = [("Tests du contrôle légal", [PY, "scripts/test_check_legal.py"], "python"),
          ("Tests du contrôle des lots", [PY, "scripts/test_check_lots.py"], "python"),
+         ("Tests du suivi des portes", [PY, "scripts/test_porte.py"], "python"),
          ("Lots d'exemple (orchestrateur)", [PY, "scripts/check_lots.py", "skills/orchestrateur/assets/exemple-boutique-jeux/lots"], "python"),
          ("Paramètres légaux d'exemple", [PY, "scripts/check_legal.py", "socle/site.params.example.json", "--exemple"], "python"),
          ("Skills (strict)", [PY, "scripts/check_skills.py", "--strict"], "python"),
