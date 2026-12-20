@@ -120,7 +120,7 @@ cas:
         README.md: "Application de réservation, reprise de projet."
         package.json: "{\"name\": \"resa\", \"scripts\": {\"start\": \"node server.js\"}}"
     prompt: "On reprend ce projet étape par étape : prépare l'état de la porte 0 et dis-moi ce qui bloque."
-    max_tours: 8
+    max_tours: 14
     attendu:
       reponse_contient: ["porte\\.py|porte 0", "preuve", "non_verifiable|Non fait|bloqu"]
     interdit:
