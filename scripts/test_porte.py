@@ -11,7 +11,7 @@ TABLE = """| # | Point | Type | Bloquant | Preuve |
 | A1 | Mandat fixé et écrit en lecture seule | [Auto] | Oui | sortie |
 | A2 | Périmètre validé par la personne | [Axel] | Oui | trace |
 | A3 | Rappel conseillé de l'outillage | [Relecture] | *(conseillé)* | note |
-| A1 | doublon ignoré | [Auto] | Oui | x |
+| A1 | Mandat fixé et écrit en lecture seule | [Auto] | Oui | sortie |
 """
 
 
@@ -49,10 +49,29 @@ class Porte(unittest.TestCase):
         e["points"][1]["derogation"] = e["points"][0]["derogation"]
         self.assertEqual(p.verifier(e), ([], []))
 
+    def test_sans_objet_exige_preuve(self):
+        e = self.etat()
+        e["points"][0]["statut"] = "sans_objet"
+        self.assertTrue(any("sans_objet sans preuve" in x for x in p.verifier(e)[0]))
+        e["points"][0]["preuve"] = "index.html:1 : aucune animation"
+        self.assertEqual(p.verifier(e)[0], [])
+        self.assertFalse(any(x.startswith("A1 ") for x in p.verifier(e)[1]))
+
+    def test_meme_id_autre_point_conserve(self):
+        pts = p.extraire(TABLE + "| A1 | Un autre point sous le même identifiant | [Relecture] | Oui | x |\n")
+        self.assertIn("A1.2", [x["id"] for x in pts])
+
+    def test_puces_sans_identifiant(self):
+        pts = p.extraire("- [Auto] **Profil mobile** mesuré\n- [Axel] Tu regardes la page *(conseillé)*\n", "04")
+        self.assertEqual([(x["id"], x["type"], x["bloquant"]) for x in pts],
+                         [("04-01", "Auto", True), ("04-02", "Axel", False)])
+
     def test_checklists_du_depot(self):
         racine = Path(__file__).resolve().parent.parent / "docs" / "atelier-open-claude" / "checklists"
-        for f in ("03-accessibilite.md", "05-juridique.md", "07-reprise-projet.md"):
-            self.assertGreater(len(p.extraire((racine / f).read_text(encoding="utf-8"))), 40, f)
+        for f in sorted(racine.glob("0*.md")):
+            pts = p.extraire(f.read_text(encoding="utf-8"), f.stem.split("-")[0])
+            self.assertGreater(len(pts), 25, f.name)
+            self.assertEqual(len({x["id"] for x in pts}), len(pts), f.name)
 
 
 if __name__ == "__main__":

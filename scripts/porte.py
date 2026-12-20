@@ -7,7 +7,9 @@ Usage :
     python scripts/porte.py resume <etat.json>                              # compte par type et statut
 
 Règles (docs/atelier-open-claude/05-portes-et-checklists.md) :
-- statuts : vert, rouge, non_verifiable ; non_verifiable compte comme rouge ;
+- statuts : vert, rouge, non_verifiable, sans_objet ; non_verifiable compte comme rouge ;
+- sans_objet : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence ;
+  si elle existe ou si son absence n'est pas établie, le point n'est pas sans_objet ;
 - aucun vert sans preuve ; un point [Axel] vert doit porter « par »: « Axel » ;
 - un point bloquant non vert n'est levé que par une dérogation {raison, date, par: Axel}.
 """
@@ -18,28 +20,46 @@ import re
 import sys
 from pathlib import Path
 
-ROW = re.compile(r"^\|\s*([A-Z]{1,3}\d+[a-z]?)\s*\|(.*)\|\s*$")
+ROW = re.compile(r"^\|\s*([A-Za-z]{0,3}\d+(?:\.[A-Za-z0-9]+)*[a-z]?)\s*\|(.*)\|\s*$")
+BULLET = re.compile(r"^\s*[-*]\s+\*{0,2}\[(Auto|Relecture|Axel)\]")
 TYPE = re.compile(r"\[(Auto|Relecture|Axel)\]")
-STATUTS = {"vert", "rouge", "non_verifiable"}
+STATUTS = {"vert", "rouge", "non_verifiable", "sans_objet"}
 
 
-def extraire(texte: str) -> list[dict]:
-    """Lit les lignes de tableau « | ID | ... » d'une checklist ; tolère les colonnes dans n'importe quel ordre."""
-    points, vus = [], set()
+def _bloquant(ligne: str) -> bool:
+    return "(conseillé)" not in ligne
+
+
+def extraire(texte: str, prefixe: str = "") -> list[dict]:
+    """Lit une checklist : lignes de tableau « | ID | ... » ou puces « - [Auto] ... ».
+
+    Les colonnes peuvent être dans n'importe quel ordre. Une puce sans identifiant reçoit
+    `<prefixe>-NN` (numéro d'ordre). Un identifiant déjà vu est ignoré.
+    """
+    points, vus, n_puce = [], set(), 0
     for ligne in texte.replace("\r\n", "\n").split("\n"):
         m = ROW.match(ligne)
-        if not m or m.group(1) in vus:
+        if m and TYPE.search(ligne):
+            pid, cellules = m.group(1), [c.strip() for c in m.group(2).split("|")]
+            titre = next((c for c in cellules if len(c) > 12 and not TYPE.fullmatch(c)), cellules[0])
+        elif BULLET.match(ligne):
+            n_puce += 1
+            pid = f"{prefixe or 'P'}-{n_puce:02d}"
+            titre = TYPE.sub("", ligne, count=1).strip(" -*")
+        else:
             continue
-        t = TYPE.search(ligne)
-        if not t:
-            continue
-        vus.add(m.group(1))
-        cellules = [c.strip() for c in m.group(2).split("|")]
-        titre = next((c for c in cellules if len(c) > 12 and not TYPE.fullmatch(c)), cellules[0])
+        if pid in vus:
+            if any(q["id"] == pid and q["point"] == titre[:160] for q in points):
+                continue  # ligne répétée à l'identique
+            k = 2
+            while f"{pid}.{k}" in vus:
+                k += 1
+            pid = f"{pid}.{k}"  # même identifiant, autre point : on le garde
+        vus.add(pid)
         points.append({
-            "id": m.group(1),
-            "type": t.group(1),
-            "bloquant": "(conseillé)" not in ligne and "*(conseillé)*" not in ligne,
+            "id": pid,
+            "type": TYPE.search(ligne).group(1),
+            "bloquant": _bloquant(ligne),
             "point": titre[:160],
             "statut": "non_verifiable",
             "preuve": "",
@@ -55,6 +75,11 @@ def verifier(etat: dict) -> tuple[list[str], list[str]]:
         if st not in STATUTS:
             erreurs.append(f"{pid}: statut invalide « {st} »")
             continue
+        if st == "sans_objet":
+            if not str(p.get("preuve", "")).strip():
+                erreurs.append(f"{pid}: sans_objet sans preuve (citer le fichier qui montre l'absence de la fonctionnalité)")
+            if p.get("type") == "Axel" and p.get("par") != "Axel":
+                erreurs.append(f"{pid}: point [Axel] sans_objet sans « par »: « Axel »")
         if st == "vert":
             if not str(p.get("preuve", "")).strip():
                 erreurs.append(f"{pid}: vert sans preuve")
@@ -64,7 +89,7 @@ def verifier(etat: dict) -> tuple[list[str], list[str]]:
         if d is not None and not (d.get("raison") and d.get("date") and d.get("par") == "Axel"):
             erreurs.append(f"{pid}: dérogation incomplète (raison, date, par: Axel)")
             d = None
-        if p.get("bloquant", True) and st != "vert" and not d:
+        if p.get("bloquant", True) and st not in ("vert", "sans_objet") and not d:
             bloquants.append(f"{pid} [{p.get('type')}] {st} : {p.get('point', '')}")
     return erreurs, bloquants
 
@@ -84,7 +109,7 @@ def main(argv: list[str]) -> int:
     cmd, src = argv[1], Path(argv[2])
     if cmd == "init":
         dest = Path(argv[argv.index("--etat") + 1]) if "--etat" in argv else Path(".portes") / (src.stem + ".json")
-        points = extraire(src.read_text(encoding="utf-8"))
+        points = extraire(src.read_text(encoding="utf-8"), src.stem.split("-")[0])
         if not points:
             print("aucun point trouvé dans", src)
             return 1

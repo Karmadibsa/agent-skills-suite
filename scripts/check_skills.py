@@ -48,6 +48,15 @@ SHARED_COPIES = {
     ],
 }
 
+# Fichiers copiés tels quels dans start-here (installés avec le skill) : source -> cible.
+PORTES_SRC = "docs/atelier-open-claude/checklists"
+SYNC_FILES = {
+    **{f"{PORTES_SRC}/{n}.md": f"skills/start-here/assets/portes/{n}.md" for n in (
+        "01-cadrage-cahier-des-charges", "02-direction-artistique-landing", "03-accessibilite",
+        "04-performance-eco-conception", "05-juridique", "06-qualite-mise-en-ligne", "07-reprise-projet")},
+    "scripts/porte.py": "skills/start-here/assets/portes/porte.py",
+}
+
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8").replace("\r\n", "\n")
@@ -278,6 +287,14 @@ def main() -> int:
                 print(f"copie mise à jour : {target}")
             if not path.exists() or read(path) != src_text:
                 errors.append(f"{target}: copie absente ou différente de {src} (lancer --fix)")
+    for src, target in SYNC_FILES.items():
+        path, src_text = ROOT / target, read(ROOT / src)
+        if fix and (not path.exists() or read(path) != src_text):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(src_text, encoding="utf-8")
+            print(f"copie mise à jour : {target}")
+        if not path.exists() or read(path) != src_text:
+            errors.append(f"{target}: copie absente ou différente de {src} (lancer --fix)")
     choix = ROOT / "skills" / "orchestrateur" / "references" / "choix-du-skill.md"
     if choix.exists():
         choix_text = read(choix)

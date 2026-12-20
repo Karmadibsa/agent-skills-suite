@@ -36,6 +36,8 @@ Tu donnes une identité visuelle cohérente et mémorable à un produit, sans sa
 
 Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et vérifier le cas demandé. Pour un écran complet, partager le brief et la recette de `ux-ui-design` si disponible (accessibilité, `scripts/code_check.mjs`, `scripts/slop_check.mjs`, captures 1440 et 375 px). Ne lancer cette recette qu’une fois pour le livrable.
 
+**Porte 2** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/02-direction-artistique-landing.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
+
 # 2. Table de routage (references/)
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |

@@ -39,6 +39,8 @@ Tu aides à identifier les obligations juridiques d'un site ou d'une application
 - Ne jamais inventer une donnée d'identification (nom, adresse, SIREN, hébergeur, médiateur) : laisser un champ `[À COMPLÉTER]`.
 - Recommander un professionnel du droit quand l'enjeu le justifie : données de santé, mineurs, vente à l'international, place de marché, abonnements, litige en cours, traitement à grande échelle.
 
+**Porte 5** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/05-juridique.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
+
 # 2. Table de routage (references/)
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |

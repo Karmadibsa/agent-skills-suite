@@ -46,6 +46,8 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 - Règle d'étiquetage stricte : Chaque règle ou choix doit porter son statut ([VERROUILLÉ], [PROPOSÉ], [À TESTER], [OUVERT]) et son niveau de preuve ([N1]–[N6]). Interdiction de modifier silencieusement un élément [VERROUILLÉ]. Les textes d'identité et mots exacts fournis par le propriétaire (accroche, bio, citations, appels à l'action) sont [VERROUILLÉ] par défaut ; toute reformulation suggérée doit être marquée [PROPOSÉ] et présentée en avant/après.
 
+**Porte 1** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/01-cadrage-cahier-des-charges.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
+
 # 2. Table de Routage des Références (references/)
 
 Charger uniquement les fiches nécessaires à l'étape en cours :

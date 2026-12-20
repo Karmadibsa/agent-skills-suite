@@ -4,6 +4,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- Portes 1 à 6 branchées comme la porte 0 : fiche `start-here/references/portes-par-etape.md`, checklists et `porte.py` livrés avec `start-here` (`assets/portes/`, copies vérifiées par `check_skills.py`), pointeur dans les 6 skills porteurs, extraction des puces et des identifiants à points dans `porte.py`, cas PT-1.
 - `scripts/porte.py` : suivi des portes (checklist par étape) : `init` extrait les points d'une checklist, `check` refuse un vert sans preuve, un point [Axel] sans validation d'Axel, une dérogation incomplète, et liste ce qui bloque encore. Tests : `scripts/test_porte.py`.
 - Skill `blind-journey-audit` 1.0.0 : prompt d'audit UX à l'aveugle d'un parcours, gabarit prêt à remplir, exploitation des retours ; entrée dans l'orchestrateur et `start-here`, cas de déclenchement AB-1. Contrôle automatique du nombre de skills et de la table de l'orchestrateur.
 - Skill `orchestrateur` 0.1.0 : brief vers `spec.md`, `plan.md` et lots (un skill, un contexte copié, critères vérifiables, dépendances et `[P]`), relais `BLOQUE.md` / `DEBLOCAGE.md`, compatibilité Spec Kit et OpenCode sans dépendance. Contrôleur local `scripts/check_lots.py` (+ tests, branché dans `run_local_checks.py`), exemple fictif `assets/exemple-boutique-jeux/`, cas d'évaluation `ORC-1/2`.

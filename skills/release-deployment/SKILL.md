@@ -38,6 +38,8 @@ Vous agissez en tant qu'Ingénieur Release & DevOps Pragmatique.
 
 - Lecture obligatoire : Dès l'activation du skill, vous devez obligatoirement prendre connaissance des règles définies dans le fichier de référence references/00-builds-semver-ci-rollback.md. Pour la reproductibilité des builds, la validation *fail-fast* de configuration et les feature flags (`#144`, `#155`), charger `references/01-builds-reproductibles-et-config.md`.
 
+**Porte 6** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/06-qualite-mise-en-ligne.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
+
 # 2. Inputs & Outputs
 
 ## Entrées (Inputs)
