@@ -21,7 +21,9 @@ Le découpage en lots et la fin de lot relèvent de `orchestrateur` (`check_lots
 Seulement si la demande suit le projet par étapes ; un correctif ponctuel n'en a pas besoin.
 
 1. `python scripts/porte.py init <checklist> --etat .portes/<nom>.json`. Le script se trouve aussi dans `assets/portes/porte.py` de ce skill.
-2. Remplir en **lecture seule** : `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure). Sinon `non_verifiable` avec la raison (« Non fait : ... »). Point [Axel] : `"par": "Axel"`.
+2. Remplir en **lecture seule** : `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure) qui montre que l'**exigence est satisfaite**. Sinon `non_verifiable` avec la raison (« Non fait : ... »). Point [Axel] : `"par": "Axel"`.
+   - **Exigence absente = rouge, pas vert.** Une règle qui manque (ex. aucun bloc `prefers-reduced-motion` alors que le site a des animations) est `rouge`.
+   - **`sans_objet`** : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence (citation du fichier : « aucune animation dans `index.html` »). Si la fonctionnalité existe, ou si son absence n'est pas établie, le point n'est pas `sans_objet`.
 3. Dérogation : `{"raison", "date", "par": "Axel"}`, écrite par Axel.
 4. `python scripts/porte.py check .portes/<nom>.json` liste ce qui bloque ; `resume` compte par type.
 5. Annoncer : verts prouvés, bloquants restants, `Non fait`. Ne jamais lancer un déploiement tant que la porte 6 n'est pas verte et qu'Axel n'a pas dit oui.

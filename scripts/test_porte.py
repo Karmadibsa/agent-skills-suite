@@ -49,6 +49,14 @@ class Porte(unittest.TestCase):
         e["points"][1]["derogation"] = e["points"][0]["derogation"]
         self.assertEqual(p.verifier(e), ([], []))
 
+    def test_sans_objet_exige_preuve(self):
+        e = self.etat()
+        e["points"][0]["statut"] = "sans_objet"
+        self.assertTrue(any("sans_objet sans preuve" in x for x in p.verifier(e)[0]))
+        e["points"][0]["preuve"] = "index.html:1 : aucune animation"
+        self.assertEqual(p.verifier(e)[0], [])
+        self.assertFalse(any(x.startswith("A1 ") for x in p.verifier(e)[1]))
+
     def test_meme_id_autre_point_conserve(self):
         pts = p.extraire(TABLE + "| A1 | Un autre point sous le même identifiant | [Relecture] | Oui | x |\n")
         self.assertIn("A1.2", [x["id"] for x in pts])

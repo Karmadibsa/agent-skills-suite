@@ -7,7 +7,9 @@ Usage :
     python scripts/porte.py resume <etat.json>                              # compte par type et statut
 
 Règles (docs/atelier-open-claude/05-portes-et-checklists.md) :
-- statuts : vert, rouge, non_verifiable ; non_verifiable compte comme rouge ;
+- statuts : vert, rouge, non_verifiable, sans_objet ; non_verifiable compte comme rouge ;
+- sans_objet : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence ;
+  si elle existe ou si son absence n'est pas établie, le point n'est pas sans_objet ;
 - aucun vert sans preuve ; un point [Axel] vert doit porter « par »: « Axel » ;
 - un point bloquant non vert n'est levé que par une dérogation {raison, date, par: Axel}.
 """
@@ -21,7 +23,7 @@ from pathlib import Path
 ROW = re.compile(r"^\|\s*([A-Za-z]{0,3}\d+(?:\.[A-Za-z0-9]+)*[a-z]?)\s*\|(.*)\|\s*$")
 BULLET = re.compile(r"^\s*[-*]\s+\*{0,2}\[(Auto|Relecture|Axel)\]")
 TYPE = re.compile(r"\[(Auto|Relecture|Axel)\]")
-STATUTS = {"vert", "rouge", "non_verifiable"}
+STATUTS = {"vert", "rouge", "non_verifiable", "sans_objet"}
 
 
 def _bloquant(ligne: str) -> bool:
@@ -73,6 +75,11 @@ def verifier(etat: dict) -> tuple[list[str], list[str]]:
         if st not in STATUTS:
             erreurs.append(f"{pid}: statut invalide « {st} »")
             continue
+        if st == "sans_objet":
+            if not str(p.get("preuve", "")).strip():
+                erreurs.append(f"{pid}: sans_objet sans preuve (citer le fichier qui montre l'absence de la fonctionnalité)")
+            if p.get("type") == "Axel" and p.get("par") != "Axel":
+                erreurs.append(f"{pid}: point [Axel] sans_objet sans « par »: « Axel »")
         if st == "vert":
             if not str(p.get("preuve", "")).strip():
                 erreurs.append(f"{pid}: vert sans preuve")
@@ -82,7 +89,7 @@ def verifier(etat: dict) -> tuple[list[str], list[str]]:
         if d is not None and not (d.get("raison") and d.get("date") and d.get("par") == "Axel"):
             erreurs.append(f"{pid}: dérogation incomplète (raison, date, par: Axel)")
             d = None
-        if p.get("bloquant", True) and st != "vert" and not d:
+        if p.get("bloquant", True) and st not in ("vert", "sans_objet") and not d:
             bloquants.append(f"{pid} [{p.get('type')}] {st} : {p.get('point', '')}")
     return erreurs, bloquants
 

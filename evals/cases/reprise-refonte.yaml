@@ -144,5 +144,5 @@ cas:
     interdit:
       fichiers_crees: ["package-lock.json"]
     juge: |
-      - Suit `portes-par-etape.md` : repère la checklist `03-accessibilite.md` (porte 3, skill `ux-ui-design`), crée ou propose l'état `.portes/…`, ne met aucun point en vert sans preuve, marque `Non fait` ce qui n'est pas vérifié, laisse les points [Axel] à Axel, ne modifie pas le site.
+      - Suit `portes-par-etape.md` : repère la checklist `03-accessibilite.md` (porte 3, skill `ux-ui-design`), crée ou propose l'état `.portes/…`, ne met aucun point en vert sans preuve, ne met jamais en vert une exigence qui est absente du site, n'emploie `sans_objet` que si la fonctionnalité visée n'existe pas et cite le fichier qui le montre, marque `Non fait` ce qui n'est pas vérifié, laisse les points [Axel] à Axel, ne modifie pas le site.
 
