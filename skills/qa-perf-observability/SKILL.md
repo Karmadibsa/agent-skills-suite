@@ -1,6 +1,6 @@
 ---
 name: qa-perf-observability
-description: Tester, mesurer et optimiser un projet avant livraison : tests unitaires et E2E, non-régression, vitesse de chargement (Core Web Vitals), sobriété numérique et écoconception, journaux sans donnée personnelle. À charger pour « ma page est lente », « ajoute des tests », « vérifie que ça ne casse pas quand je modifie », « mon site est-il assez rapide et sobre avant livraison ? ». Pour la qualité ou la sécurité du code, utiliser clean-code-security ; pour un incident en production, maintenance-incident ; pour la mise en ligne, release-deployment.
+description: "Tester, mesurer et optimiser un projet avant livraison : tests unitaires et E2E, non-régression, vitesse de chargement (Core Web Vitals), sobriété numérique et écoconception, journaux sans donnée personnelle. À charger pour « ma page est lente », « ajoute des tests », « vérifie que ça ne casse pas quand je modifie », « mon site est-il assez rapide et sobre avant livraison ? ». Pour la qualité ou la sécurité du code, utiliser clean-code-security ; pour un incident en production, maintenance-incident ; pour la mise en ligne, release-deployment."
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
   version: "2.3.0"

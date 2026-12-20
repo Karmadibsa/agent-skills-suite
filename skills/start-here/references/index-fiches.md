@@ -48,7 +48,7 @@ Pas de fiche listée dans la table de routage : lire le SKILL.md.
 
 ## clean-code-security
 
-
+Écrire, nettoyer, refactoriser ou sécuriser du code source : lisibilité, architecture (KISS, SOLID), failles (OWASP, injection, mots de passe), secrets laissés dans le code, fichiers morts. À charger avant de toucher au code, même pour une demande courte : «…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ Référentiel scientifique et méthodologique de cadrage produit, d'analyse de l
 
 ## qa-perf-observability
 
-
+Tester, mesurer et optimiser un projet avant livraison : tests unitaires et E2E, non-régression, vitesse de chargement (Core Web Vitals), sobriété numérique et écoconception, journaux sans donnée personnelle. À charger pour « ma page est lente », « ajoute des…
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
