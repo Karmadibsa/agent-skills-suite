@@ -1,6 +1,6 @@
 ---
 name: qa-perf-observability
-description: Référentiel d'assurance qualité logicielle (Pyramide des tests, tests E2E Playwright accessibles par rôles ARIA, non-régression), d'optimisation des performances (Core Web Vitals p75), de sobriété numérique (RGESN) et d'observabilité sans PII. À activer pour valider, tester, optimiser ou superviser un projet avant livraison.
+description: Tester, mesurer et optimiser un projet avant livraison : tests unitaires et E2E, non-régression, vitesse de chargement (Core Web Vitals), sobriété numérique et écoconception, journaux sans donnée personnelle. À charger pour « ma page est lente », « ajoute des tests », « vérifie que ça ne casse pas quand je modifie », « mon site est-il assez rapide et sobre avant livraison ? ». Pour la qualité ou la sécurité du code, utiliser clean-code-security ; pour un incident en production, maintenance-incident ; pour la mise en ligne, release-deployment.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
   version: "2.3.0"

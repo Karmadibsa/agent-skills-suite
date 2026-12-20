@@ -1,6 +1,6 @@
 ---
 name: clean-code-security
-description: Socle maître de qualité logicielle, d'architecture propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racine). À activer dès qu'on écrit, refactorise, audite ou sécurise du code source, y compris sur une demande courte (« vérifie la qualité du code », « refactorise ce module », « ajoute cette fonctionnalité proprement »). Oriente vers api-data-architecture, qa-perf-observability, maintenance-incident, release-deployment, synthetic-data ou oss-governance pour les sujets spécialisés.
+description: Écrire, nettoyer, refactoriser ou sécuriser du code source : lisibilité, architecture (KISS, SOLID), failles (OWASP, injection, mots de passe), secrets laissés dans le code, fichiers morts. À charger avant de toucher au code, même pour une demande courte : « ce fichier est illisible », « vérifie qu'il n'y a pas de faille », « j'ai peur d'avoir laissé une clé », « refactorise ce module », « ajoute cette fonctionnalité proprement ». Pour le schéma de données ou l'API, utiliser api-data-architecture ; pour les tests et la performance, qa-perf-observability ; pour un incident en production, maintenance-incident.
 license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
 metadata:
   version: "2.5.0"

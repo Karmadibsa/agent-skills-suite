@@ -48,7 +48,7 @@ Pas de fiche listée dans la table de routage : lire le SKILL.md.
 
 ## clean-code-security
 
-Socle maître de qualité logicielle, d'architecture propre (KISS, SOLID mesuré, séparation domaine/UI), de sécurité applicative (OWASP Top 10 / ASVS, gestion des secrets), d'hygiène Git (zéro fichier mort) et d'automatisation locale (scripts de lancement racin…
+
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ Référentiel scientifique et méthodologique de cadrage produit, d'analyse de l
 
 ## qa-perf-observability
 
-Référentiel d'assurance qualité logicielle (Pyramide des tests, tests E2E Playwright accessibles par rôles ARIA, non-régression), d'optimisation des performances (Core Web Vitals p75), de sobriété numérique (RGESN) et d'observabilité sans PII. À activer pour…
+
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
