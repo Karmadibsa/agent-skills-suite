@@ -278,6 +278,20 @@ def main() -> int:
                 print(f"copie mise à jour : {target}")
             if not path.exists() or read(path) != src_text:
                 errors.append(f"{target}: copie absente ou différente de {src} (lancer --fix)")
+    choix = ROOT / "skills" / "orchestrateur" / "references" / "choix-du-skill.md"
+    if choix.exists():
+        choix_text = read(choix)
+        for d in skill_dirs:
+            if d.name != "orchestrateur" and f"`{d.name}`" not in choix_text:
+                errors.append(f"orchestrateur/references/choix-du-skill.md: skill « {d.name} » absent de la table")
+    count_re = re.compile(r"\b(\d{2}) skills\b")
+    for rel_doc in ("README.md", "website/index.html", "website/app.js"):
+        doc = ROOT / rel_doc
+        if not doc.exists():
+            continue
+        for m in count_re.finditer(read(doc)):
+            if int(m.group(1)) != len(skill_dirs):
+                errors.append(f"{rel_doc}: « {m.group(0)} » alors que la suite compte {len(skill_dirs)} skills")
     index = build_index(skill_dirs)
     if fix and (not INDEX_PATH.exists() or read(INDEX_PATH) != index):
         INDEX_PATH.write_text(index, encoding="utf-8")

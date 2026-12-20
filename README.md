@@ -43,7 +43,7 @@ Le site propose un prompt prêt à copier pour chaque skill, dans les deux versi
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
-## Les 27 skills
+## Les 28 skills
 
 Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une forme de contrôles. La collection permet de réunir des composants et les conseils choisis dans le manuel. Relisez la consigne compacte ou détaillée avant de la copier. Le compteur compare des caractères. Le nombre de tokens dépend du modèle.
 
@@ -59,6 +59,7 @@ Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une 
 | [ux-art-direction](skills/ux-art-direction/SKILL.md) | Identité visuelle, monde visuel et planches d'ambiance, charte, refonte esthétique, briefs visuels |
 | [brand-ui-redesign](skills/brand-ui-redesign/SKILL.md) | Refonte globale de zéro en 6 portes : diagnostic, plateforme de marque, logo SVG, sémiotique, planches, design system, maquettes HTML et migration |
 | [ux-fundamentals-audit](skills/ux-fundamentals-audit/SKILL.md) | Vérification de bout en bout des parcours, sécurité des actions, accessibilité, divulgation progressive, transitions et retour |
+| [blind-journey-audit](skills/blind-journey-audit/SKILL.md) | Audit à l'aveugle : prompt autonome décrivant le parcours réel écran par écran, donné à une IA externe sans accès, puis tri des retours par gravité |
 | [design-excellence-review](skills/design-excellence-review/SKILL.md) | Revue indépendante en lecture seule de l'excellence en design (8 principes maison, originalité, rendu réel) |
 | [ux-feedback-module](skills/ux-feedback-module/SKILL.md) | Module de retours contextuels « Bug ou idée ? » |
 | [ux-component-library](skills/ux-component-library/SKILL.md) | Choisir des composants par usage, comparer des variantes sobres et expressives, essayer les [trois scènes hors ligne](skills/ux-component-library/references/07-demonstration-en-contexte.md) ou adapter un composant |
@@ -121,7 +122,7 @@ Chaque règle porte un niveau, pour ne pas présenter une préférence comme une
 ### Avec la CLI `skills`
 
 ```bash
-# Toute la suite (27 skills)
+# Toute la suite (28 skills)
 npx skills add Karmadibsa/agent-skills-suite
 
 # Pack Interface & Anti-slop
