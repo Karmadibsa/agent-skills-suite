@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero scindé texte / image</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;
+--ui-bg:light-dark(#f5f2ec,#151719);--ui-surface:light-dark(#ffffff,#202326);--ui-fg:light-dark(#1a1a1a,#efeae0);
+--ui-muted:light-dark(#4b463f,#bdb7ab);--ui-accent:light-dark(#8a2d12,#f2a883);--ui-on-accent:light-dark(#ffffff,#1c0f08);
+--ui-line:light-dark(#8d867a,#6f6a62);--ui-error:light-dark(#a3170f,#ff9d92);--ui-space:clamp(1rem,4vw,2.5rem);--ui-font:Georgia,'Times New Roman',serif;--ui-sans:system-ui,sans-serif}
+body{margin:0;background:var(--ui-bg);color:var(--ui-fg);font:1rem/1.55 var(--ui-sans)}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;min-height:44px;z-index:9}
+.skip:focus{top:.5rem}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:3px}
+a,button{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.5rem 1.25rem;min-width:44px;border:2px solid var(--ui-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.alt{background:transparent;color:var(--ui-fg);border-color:var(--ui-fg)}
+h1,h2{font-family:var(--ui-font);line-height:1.05;overflow-wrap:anywhere}
+p{max-width:60ch}
+.note{padding:var(--ui-space);color:var(--ui-muted);font-size:.9rem;border-top:1px solid var(--ui-line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#hero{display:grid;grid-template-columns:1fr 1fr;min-height:70vh;max-width:80rem;margin:auto;align-items:stretch}
+.txt{padding:clamp(2rem,6vw,5rem) var(--ui-space);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.25rem}
+#hero h1{font-size:clamp(2rem,4.5vw,3.6rem);margin:0}
+.txt p{margin:0;color:var(--ui-muted)}
+figure{margin:0;background:light-dark(#e3d9c8,#262a2d);min-height:18rem}
+figure svg{display:block;width:100%;height:100%}
+@media (max-width:48rem){#hero{grid-template-columns:1fr}figure{aspect-ratio:16/9;min-height:0}}
+</style></head><body>
+<a class="skip" href="#hero">Aller au hero</a>
+<main id="main">
+<section id="hero" data-snippet aria-labelledby="t">
+<div class="txt"><h1 id="t">Des cuisines pensées pour être habitées</h1>
+<p>Atelier Marée dessine des cuisines sur mesure en bois local, livrées et posées en six semaines.</p>
+<a class="btn" href="#devis">Demander un devis</a></div>
+<figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration : plan de travail, deux placards et une plante">
+<rect width="400" height="300" fill="#e3d9c8"/><rect y="210" width="400" height="90" fill="#b98c5a"/>
+<rect x="40" y="60" width="140" height="120" fill="#4f6b5c"/><rect x="190" y="60" width="140" height="120" fill="#3e5648"/>
+<circle cx="170" cy="120" r="7" fill="#f0e6d2"/><circle cx="200" cy="120" r="7" fill="#f0e6d2"/>
+<rect x="40" y="180" width="290" height="30" fill="#8a2d12"/>
+<path d="M350 210v-60M350 170c-25-10-30-35-30-45 25 5 35 25 30 45zm0 10c25-8 32-28 32-40-25 3-36 20-32 40z" fill="#355a3a" stroke="#355a3a" stroke-width="3"/></svg></figure>
+</section>
+</main>
+<p class="note">Démo fictive du catalogue « Sites web » — données d'exemple, statut prototype.</p>
+
+</body></html>

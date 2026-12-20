@@ -1,0 +1,39 @@
+/* Exemple de direction artistique PROPRE À UN SITE : « Le Dé Rouge », ludothèque-café fictive.
+   Ce fichier montre ce que chaque projet écrit pour lui-même, à partir de sa charte
+   (skill ux-art-direction). Il n'est pas dans une couche : il passe devant le socle.
+   1. Ses propres réglages (couleurs, polices, formes) ;
+   2. ses propres retouches de composants, quand la charte le demande. */
+
+:root[data-site="de-rouge"] {
+  color-scheme: light;
+  --ui-font-display: 'Fraunces', Georgia, serif;
+  --ui-bg: #FFF8EC;
+  --ui-surface: #FFFFFF;
+  --ui-text: #1F1B3A;
+  --ui-muted: #4A456B;
+  --ui-line: rgba(31, 27, 58, 0.16);
+  --ui-accent: #C2261D;
+  --ui-accent-text: #FFFFFF;
+  --ui-link: #A3201A;
+  --ui-danger: #A3201A;
+  --ui-success: #1F6B3A;
+  --ui-radius-s: 10px;
+  --ui-radius-m: 16px;
+  --ui-radius-l: 24px;
+  --ui-da-ctrl-bg: #FFFFFF;
+  --ui-da-bg-image: radial-gradient(rgba(31, 27, 58, 0.07) 1.5px, transparent 1.5px);
+  --ui-da-surface-shadow: 0 0 0 2px #1F1B3A, 6px 6px 0 0 #F2B33D;
+  background-size: 22px 22px;
+}
+
+/* Retouches propres au site : boutons en pastille avec ombre « jeton » jaune, titres en italique. */
+:root[data-site="de-rouge"] .ui-button {
+  border-radius: 999px;
+  border-width: 2px;
+  border-color: #1F1B3A;
+  box-shadow: 3px 3px 0 0 #F2B33D;
+}
+:root[data-site="de-rouge"] .ui-button:active { box-shadow: 1px 1px 0 0 #F2B33D; transform: translate(2px, 2px); }
+:root[data-site="de-rouge"] .ui-heading[data-level="1"],
+:root[data-site="de-rouge"] .ui-heading[data-level="2"] { font-style: italic; font-weight: 800; letter-spacing: -0.01em; }
+:root[data-site="de-rouge"] .ui-badge { border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.75rem; }

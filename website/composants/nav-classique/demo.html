@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation classique</title>
+<style>
+:root{color-scheme:light dark;--ui-bg:light-dark(#faf8f4,#16181a);--ui-fg:light-dark(#1d2024,#ece9e3);--ui-muted:light-dark(#555b63,#a9aeb5);--ui-line:light-dark(#cfc9bd,#383c41);--ui-accent:light-dark(#8a2f12,#f0a27d);--ui-surface:light-dark(#fff,#1f2225)}
+*{box-sizing:border-box}
+body{margin:0;font:1rem/1.55 system-ui,sans-serif;background:var(--ui-bg);color:var(--ui-fg)}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:2px}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;z-index:50}
+.skip:focus{top:.5rem}
+.site{border-bottom:2px solid var(--ui-fg);background:var(--ui-bg)}
+.bar{max-width:64rem;margin:0 auto;padding:0 1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:64px}
+.logo{font:700 1.25rem/1 Georgia,serif;text-decoration:none;color:var(--ui-fg);padding:.75rem 0;min-height:44px;display:inline-flex;align-items:center}
+.burger{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;min-width:44px;padding:0 .75rem;background:none;color:var(--ui-fg);border:1px solid var(--ui-fg);font:inherit;cursor:pointer}
+.burger .x{display:none}
+.burger[aria-expanded="true"] .x{display:inline}
+.burger[aria-expanded="true"] .b{display:none}
+.menu{display:none;flex-basis:100%;padding-bottom:.75rem}
+.menu.open{display:block;animation:in .2s ease-out}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 .25rem;color:var(--ui-fg);text-decoration:none;border-top:1px solid var(--ui-line)}
+.menu a:hover{color:var(--ui-accent)}
+.menu a[aria-current="page"]{font-weight:700;box-shadow:inset 4px 0 var(--ui-accent);padding-left:.75rem}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (min-width:720px){
+.burger{display:none}
+.menu{display:block;flex-basis:auto;padding:0}
+.menu ul{display:flex;gap:.25rem}
+.menu a{border:0;padding:0 .9rem;border-bottom:3px solid transparent}
+.menu a[aria-current="page"]{box-shadow:none;border-bottom-color:var(--ui-accent);padding-left:.9rem}
+}
+main{max-width:46rem;margin:0 auto;padding:2rem 1rem}
+h1{font:700 2rem/1.2 Georgia,serif}
+p{color:var(--ui-muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div data-snippet>
+<header class="site">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="bar">
+    <a class="logo" href="#">Atelier Morvan</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <svg class="b" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      <svg class="x" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="menu" id="menu-principal" aria-label="Principale">
+      <ul>
+        <li><a href="#accueil" aria-current="page">Accueil</a></li>
+        <li><a href="#atelier">L’atelier</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+</div>
+<main id="contenu" tabindex="-1">
+  <h1>Menuiserie d’art, Morvan</h1>
+  <p>Données fictives. Au-dessus de 720 px la liste est en ligne ; en dessous, le bouton Menu l’ouvre sous la barre. Échap la referme et rend le focus au bouton.</p>
+</main>
+<script>
+(function(){
+  var b=document.querySelector('.burger'),m=document.getElementById('menu-principal');
+  function set(o){b.setAttribute('aria-expanded',String(o));m.classList.toggle('open',o)}
+  b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){set(false);b.focus()}
+  });
+  m.addEventListener('click',function(e){
+    var a=e.target.closest('a');if(!a)return;e.preventDefault();
+    m.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current')});
+    a.setAttribute('aria-current','page');set(false);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tri des composants</title>
+<link rel="stylesheet" href="tri.css">
+</head>
+<body>
+<header class="barre">
+  <h1>Tri des composants</h1>
+  <nav class="paquets" aria-label="Sources">
+    <button type="button" data-deck="suite" aria-pressed="true">Suite de skills <span data-count="suite"></span></button>
+    <button type="button" data-deck="shadcn" aria-pressed="false">shadcn officiel <span data-count="shadcn"></span></button>
+    <button type="button" data-deck="references" aria-pressed="false">Références <span data-count="references"></span></button>
+  </nav>
+  <div class="outils">
+    <label class="filtre"><input type="checkbox" id="restants" checked> Seulement les non triés</label>
+    <label class="filtre">Famille <select id="famille"></select></label>
+    <span id="sauvegarde" class="sauvegarde" aria-live="polite"></span>
+    <button type="button" id="exporter">Exporter</button>
+    <label class="bouton-fichier">Importer<input type="file" id="importer" accept="application/json" hidden></label>
+  </div>
+</header>
+
+<main class="scene" id="scene">
+  <section class="apercu" aria-label="Aperçu">
+    <iframe id="demo" title="Démo du composant"></iframe>
+    <div id="sans-demo" class="sans-demo" hidden>
+      <p>Un registre regroupe de nombreux composants. Ouvre son site pour juger s'il vaut la peine d'être exploré.</p>
+      <a id="lien" target="_blank" rel="noopener noreferrer">Ouvrir le site dans un nouvel onglet</a>
+    </div>
+  </section>
+
+  <section class="fiche" aria-labelledby="nom">
+    <p class="position"><span id="position"></span> · <span id="famille-courante"></span></p>
+    <h2 id="nom"></h2>
+    <p id="quoi" class="quoi"></p>
+    <a id="lien-fiche" class="lien-fiche" target="_blank" rel="noopener noreferrer" hidden>Ouvrir dans un nouvel onglet</a>
+
+    <div class="decisions" role="group" aria-label="Décision">
+      <button type="button" data-decision="oui"><kbd>1</kbd> <span data-label="oui">Oui</span></button>
+      <button type="button" data-decision="mitige"><kbd>2</kbd> <span data-label="mitige">Mitigé, à adapter</span></button>
+      <button type="button" data-decision="non"><kbd>3</kbd> <span data-label="non">Non</span></button>
+    </div>
+
+    <label class="note">Note <span class="aide">(facultatif)</span>
+      <textarea id="note" rows="2" placeholder="Ce qu'il faudrait adapter, où l'utiliser…"></textarea>
+    </label>
+
+    <div class="navigation">
+      <button type="button" id="precedent">← Précédent</button>
+      <span id="progression" aria-live="polite"></span>
+      <button type="button" id="suivant">Suivant →</button>
+    </div>
+
+    <details class="plus">
+      <summary>Détails du composant</summary>
+      <dl id="details" class="details"></dl>
+    </details>
+  </section>
+</main>
+
+<section class="fin" id="fin" hidden>
+  <h2>Tout est trié dans ce paquet</h2>
+  <p id="bilan"></p>
+  <p>Décoche « Seulement les non triés » pour revoir tes choix.</p>
+</section>
+
+<script src="data.js"></script>
+<script src="tri.js"></script>
+</body>
+</html>

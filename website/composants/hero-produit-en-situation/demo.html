@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero produit en situation</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{color-scheme:light dark;
+--ui-bg:light-dark(#f5f2ec,#151719);--ui-surface:light-dark(#ffffff,#202326);--ui-fg:light-dark(#1a1a1a,#efeae0);
+--ui-muted:light-dark(#4b463f,#bdb7ab);--ui-accent:light-dark(#8a2d12,#f2a883);--ui-on-accent:light-dark(#ffffff,#1c0f08);
+--ui-line:light-dark(#8d867a,#6f6a62);--ui-error:light-dark(#a3170f,#ff9d92);--ui-space:clamp(1rem,4vw,2.5rem);--ui-font:Georgia,'Times New Roman',serif;--ui-sans:system-ui,sans-serif}
+body{margin:0;background:var(--ui-bg);color:var(--ui-fg);font:1rem/1.55 var(--ui-sans)}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--ui-fg);color:var(--ui-bg);padding:.75rem 1rem;min-height:44px;z-index:9}
+.skip:focus{top:.5rem}
+:focus-visible{outline:3px solid var(--ui-accent);outline-offset:3px}
+a,button{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:.5rem 1.25rem;min-width:44px;border:2px solid var(--ui-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn.alt{background:transparent;color:var(--ui-fg);border-color:var(--ui-fg)}
+h1,h2{font-family:var(--ui-font);line-height:1.05;overflow-wrap:anywhere}
+p{max-width:60ch}
+.note{padding:var(--ui-space);color:var(--ui-muted);font-size:.9rem;border-top:1px solid var(--ui-line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+#hero{max-width:72rem;margin:auto;padding:clamp(1.5rem,5vw,4rem) var(--ui-space);display:grid;gap:1.5rem}
+#hero h1{font-size:clamp(2rem,5vw,3.8rem);margin:0}.sub{color:var(--ui-muted);margin:0}
+.scene{position:relative;aspect-ratio:4/3;max-width:44rem;border:1px solid var(--ui-line)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.pt{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--ui-on-accent);background:var(--ui-accent);color:var(--ui-on-accent);font:700 1rem var(--ui-sans);cursor:pointer;padding:0}
+.pt[aria-expanded=true]{outline:3px solid var(--ui-fg);outline-offset:2px}
+.info{max-width:44rem;border-left:4px solid var(--ui-accent);padding:.5rem 1rem;background:var(--ui-surface)}
+.info h2{font-size:1.2rem;margin:0 0 .25rem}.info p{margin:0}
+</style></head><body>
+<a class="skip" href="#hero">Aller au hero</a>
+<main id="main">
+<section id="hero" data-snippet aria-labelledby="t">
+<div><h1 id="t">La lampe Veilleuse, là où la soirée commence</h1>
+<p class="sub">Posée sur un bureau, elle éclaire sans éblouir. Touchez un repère pour en savoir plus.</p></div>
+<div class="scene">
+<svg viewBox="0 0 400 300" role="img" aria-label="Illustration : une lampe à bras posée sur un bureau devant un mur clair"><rect width="400" height="300" fill="#d9cfbf"/><rect y="220" width="400" height="80" fill="#8c6a47"/>
+<rect x="60" y="205" width="90" height="15" fill="#2c2c2c"/><path d="M105 205L135 110L215 70" stroke="#2c2c2c" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M200 60l50 22-22 40z" fill="#8a2d12"/><path d="M230 120l60 100h-80z" fill="#f2d9a0" opacity=".7"/>
+<rect x="290" y="190" width="70" height="30" fill="#4f6b5c"/></svg>
+<button class="pt" style="left:26%;top:70%" aria-expanded="false" aria-controls="i1" aria-label="Socle lesté">1</button>
+<button class="pt" style="left:55%;top:25%" aria-expanded="false" aria-controls="i2" aria-label="Abat-jour orientable">2</button>
+<button class="pt" style="left:65%;top:55%" aria-expanded="false" aria-controls="i3" aria-label="Lumière chaude">3</button></div>
+<div class="info" id="i1" hidden><h2>Socle lesté</h2><p>Fonte de 900 g : la lampe ne bouge pas quand on déplace le bras.</p></div>
+<div class="info" id="i2" hidden><h2>Abat-jour orientable</h2><p>Rotation sur 300 degrés, bloquée par friction, sans vis à serrer.</p></div>
+<div class="info" id="i3" hidden><h2>Lumière chaude</h2><p>2 700 K, variation en continu, sans scintillement perceptible.</p></div>
+</section>
+</main>
+<p class="note">Démo fictive du catalogue « Sites web » — données d'exemple, statut prototype.</p>
+<script>(function(){var pts=[].slice.call(document.querySelectorAll('.pt'));
+function close(f){pts.forEach(function(b){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;});}
+pts.forEach(function(b){b.addEventListener('click',function(){var open=b.getAttribute('aria-expanded')==='true';close();if(!open){b.setAttribute('aria-expanded','true');document.getElementById(b.getAttribute('aria-controls')).hidden=false;}});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var o=pts.filter(function(b){return b.getAttribute('aria-expanded')==='true'})[0];if(o){close();o.focus();}}});})();</script>
+</body></html>

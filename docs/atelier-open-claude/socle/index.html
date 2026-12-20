@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socle — éléments de base</title>
+<link rel="stylesheet" href="../../Agent%20Skills%20Suite/repo/website/composants/tokens.css">
+<link rel="stylesheet" href="socle-tokens.css">
+<link rel="stylesheet" href="socle.css">
+<link rel="stylesheet" href="exemple-da-site.css">
+<style>
+  @font-face { font-family: 'Atkinson Hyperlegible'; src: url('../../Agent%20Skills%20Suite/repo/website/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Atkinson Hyperlegible'; src: url('../../Agent%20Skills%20Suite/repo/website/assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'Fraunces'; src: url('../../Agent%20Skills%20Suite/repo/website/assets/fonts/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+  /* Mise en page de la démo seulement (pas le socle) */
+  * { box-sizing: border-box; }
+  body { margin: 0; background-color: var(--ui-bg); background-image: var(--ui-da-bg-image); color: var(--ui-text); font-family: var(--ui-font-ui); line-height: var(--ui-leading); }
+  .demo-barre { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: var(--ui-space-3) var(--ui-space-5); align-items: end; padding: var(--ui-space-3) var(--ui-space-5); background: var(--ui-surface); border-block-end: var(--ui-border-w) solid var(--ui-line); }
+  .demo-barre .ui-field { margin: 0; min-width: 14rem; }
+  .demo-barre p { margin: 0 0 var(--ui-space-2); color: var(--ui-muted); font-size: var(--ui-text-s); max-width: 38rem; }
+  main { max-width: 68rem; margin: 0 auto; padding: var(--ui-space-6) var(--ui-space-5) 4rem; }
+  .demo-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--ui-space-5); }
+  .demo-bloc { padding: var(--ui-space-4) var(--ui-space-5) var(--ui-space-5); background: var(--ui-surface); border-radius: var(--ui-radius-l); box-shadow: var(--ui-da-surface-shadow); }
+  .demo-bloc > h2 { margin: 0; font-size: var(--ui-text-l); }
+  .demo-bloc > .demo-nom { margin: 0 0 var(--ui-space-4); color: var(--ui-muted); font-size: var(--ui-text-s); }
+  .demo-bloc > .demo-nom code { font-family: var(--ui-font-mono, ui-monospace, monospace); font-size: 0.85em; }
+  .demo-large { grid-column: 1 / -1; }
+  .demo-ligne { display: flex; flex-wrap: wrap; gap: var(--ui-space-2); align-items: center; }
+  .demo-pile > * + * { margin-block-start: var(--ui-space-3); }
+  @media (max-width: 40rem) { .demo-barre { position: static; } main { padding-inline: var(--ui-space-4); } }
+</style>
+</head>
+<body>
+<a class="ui-skip-link" href="#contenu">Aller au contenu</a>
+
+<header class="demo-barre">
+  <div>
+    <h1 class="ui-heading" data-level="4" style="margin:0">Socle — éléments de base</h1>
+    <p>Les mêmes éléments, le même code. Les directions de la suite ne sont que des points de départ : chaque site a la sienne, comme « Le Dé Rouge ».</p>
+  </div>
+  <div class="ui-field">
+    <label class="ui-label" for="da">Direction artistique</label>
+    <select class="ui-select" id="da">
+      <option value="site:de-rouge">Exemple de DA propre à un site : Le Dé Rouge</option>
+      <option value="">Par défaut (clair)</option>
+      <option value="dark">Par défaut (sombre)</option>
+      <option value="artisanal">Artisanal &amp; rustique (nouvelle)</option>
+      <option value="editorial-galerie">Éditorial &amp; galerie</option>
+      <option value="swiss-flat">Suisse &amp; aplats</option>
+      <option value="industrial">Industriel</option>
+      <option value="neo-brutalism">Néo-brutalisme</option>
+      <option value="liquid-design">Organique (sombre)</option>
+      <option value="liquid-glass">Liquid Glass (sombre)</option>
+    </select>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <div class="demo-grille">
+
+    <section class="demo-bloc demo-large" aria-labelledby="t-titres">
+      <h2 id="t-titres">Titres et texte</h2>
+      <p class="demo-nom"><code>.ui-heading[data-level]</code> · <code>.ui-link</code></p>
+      <h3 class="ui-heading" data-level="1">La boutique des jeux qui rassemblent</h3>
+      <h3 class="ui-heading" data-level="2">Nouveautés de la semaine</h3>
+      <h3 class="ui-heading" data-level="3">Jeux coopératifs</h3>
+      <h3 class="ui-heading" data-level="4">Pour 2 à 6 joueurs</h3>
+      <p>Un paragraphe courant avec un <a class="ui-link" href="#contenu">lien interne</a> et un <a class="ui-link" href="https://component.gallery" target="_blank" rel="noopener">lien externe</a>.</p>
+    </section>
+
+    <section class="demo-bloc" aria-labelledby="t-boutons">
+      <h2 id="t-boutons">Boutons</h2>
+      <p class="demo-nom"><code>.ui-button[data-variant]</code> · <code>.ui-button-group</code></p>
+      <div class="demo-pile">
+        <div class="demo-ligne">
+          <button class="ui-button" data-variant="primary" type="button">Réserver</button>
+          <button class="ui-button" type="button">Voir le menu</button>
+          <button class="ui-button" data-variant="ghost" type="button">Annuler</button>
+        </div>
+        <div class="demo-ligne">
+          <button class="ui-button" data-variant="danger" type="button">Supprimer</button>
+          <button class="ui-button" data-size="s" type="button">Petit</button>
+          <button class="ui-button" type="button" disabled>Indisponible</button>
+          <button class="ui-button" type="button" aria-busy="true"><span class="ui-spinner" aria-hidden="true"></span>Envoi…</button>
+        </div>
+        <div class="demo-ligne">
+          <button class="ui-button" data-icon-only type="button" aria-label="Rechercher">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          </button>
+          <div class="ui-button-group" data-attached role="group" aria-label="Affichage">
+            <button class="ui-button" type="button" aria-pressed="true">Grille</button>
+            <button class="ui-button" type="button" aria-pressed="false">Liste</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-bloc" aria-labelledby="t-alertes">
+      <h2 id="t-alertes">Alertes</h2>
+      <p class="demo-nom"><code>.ui-alert[data-tone]</code></p>
+      <div class="demo-pile">
+        <div class="ui-alert" role="status">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <p>La boutique ferme exceptionnellement à 17 h samedi.</p>
+        </div>
+        <div class="ui-alert" data-tone="success" role="status">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>
+          <p>Votre réservation est confirmée.</p>
+        </div>
+        <div class="ui-alert" data-tone="danger" role="alert">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+          <p>Le paiement n'a pas abouti. Aucun montant n'a été prélevé.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-bloc demo-large" aria-labelledby="t-form">
+      <h2 id="t-form">Formulaire</h2>
+      <p class="demo-nom"><code>.ui-field</code> · <code>.ui-label</code> · <code>.ui-input</code> · <code>.ui-textarea</code> · <code>.ui-select</code> · <code>.ui-hint</code> · <code>.ui-error</code> · <code>form[data-validate]</code> — envoie le formulaire vide pour voir les erreurs</p>
+      <form data-validate class="demo-grille" style="gap: 0 var(--ui-space-5)">
+        <div>
+          <div class="ui-field">
+            <label class="ui-label" for="f-nom">Nom <span data-required aria-hidden="true">*</span></label>
+            <input class="ui-input" id="f-nom" name="nom" autocomplete="name" required aria-describedby="f-nom-err" data-error="Indiquez votre nom.">
+            <p class="ui-error" id="f-nom-err"></p>
+          </div>
+          <div class="ui-field">
+            <label class="ui-label" for="f-mail">Adresse e-mail <span data-required aria-hidden="true">*</span></label>
+            <input class="ui-input" id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="f-mail-aide f-mail-err" data-error="Indiquez une adresse e-mail valide, par exemple nom@domaine.fr.">
+            <p class="ui-hint" id="f-mail-aide">Pour vous envoyer la confirmation, rien d'autre.</p>
+            <p class="ui-error" id="f-mail-err"></p>
+          </div>
+          <div class="ui-field">
+            <label class="ui-label" for="f-date">Date de visite</label>
+            <input class="ui-input" id="f-date" name="date" type="date">
+          </div>
+          <div class="ui-field">
+            <label class="ui-label" for="f-recherche">Rechercher un jeu</label>
+            <input class="ui-input" id="f-recherche" type="search" placeholder="Titre, auteur…">
+          </div>
+        </div>
+        <div>
+          <div class="ui-field">
+            <label class="ui-label" for="f-table">Table</label>
+            <select class="ui-select" id="f-table">
+              <option>Salle principale</option>
+              <option>Terrasse</option>
+              <option>Salon privé</option>
+            </select>
+          </div>
+          <div class="ui-field">
+            <label class="ui-label" for="f-msg">Message</label>
+            <textarea class="ui-textarea" id="f-msg" placeholder="Une précision pour l'équipe ?"></textarea>
+          </div>
+          <fieldset class="ui-fieldset">
+            <legend>Nombre de joueurs</legend>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="joueurs" checked> 2 à 4</label>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="joueurs"> 5 à 8</label>
+            <label class="ui-choice"><input class="ui-radio" type="radio" name="joueurs"> Plus de 8</label>
+          </fieldset>
+        </div>
+        <div>
+          <fieldset class="ui-fieldset">
+            <legend>Options</legend>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" checked> Animateur de partie</label>
+            <label class="ui-choice"><input class="ui-check" type="checkbox"> Boissons incluses</label>
+            <label class="ui-choice"><input class="ui-check" type="checkbox" disabled> Accès PMR (bientôt)</label>
+          </fieldset>
+          <label class="ui-choice"><input class="ui-switch" type="checkbox" role="switch" checked> Recevoir les nouveautés</label>
+          <div class="ui-field" style="margin-block-start: var(--ui-space-4)">
+            <label class="ui-label" for="f-fichier">Pièce jointe</label>
+            <input class="ui-file" id="f-fichier" type="file" accept=".pdf,.jpg,.png" aria-describedby="f-fichier-aide">
+            <p class="ui-hint" id="f-fichier-aide">PDF, JPG ou PNG, 5 Mo maximum.</p>
+          </div>
+          <button class="ui-button" data-variant="primary" type="submit">Envoyer la demande</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="demo-bloc" aria-labelledby="t-badges">
+      <h2 id="t-badges">Badges, avatars, séparateur</h2>
+      <p class="demo-nom"><code>.ui-badge[data-tone]</code> · <code>.ui-avatar</code> · <code>.ui-separator</code></p>
+      <div class="demo-ligne">
+        <span class="ui-badge">Neutre</span>
+        <span class="ui-badge" data-tone="accent">Nouveau</span>
+        <span class="ui-badge" data-tone="success">En stock</span>
+        <span class="ui-badge" data-tone="danger">Épuisé</span>
+      </div>
+      <hr class="ui-separator">
+      <div class="demo-ligne">
+        <span class="ui-avatar" role="img" aria-label="Camille Durand">CD</span>
+        <span class="ui-avatar" data-size="l" role="img" aria-label="Léo Martin">LM</span>
+      </div>
+    </section>
+
+    <section class="demo-bloc" aria-labelledby="t-chargement">
+      <h2 id="t-chargement">Chargement et progression</h2>
+      <p class="demo-nom"><code>.ui-spinner</code> · <code>.ui-progress</code></p>
+      <div class="demo-pile">
+        <p class="demo-ligne" role="status"><span class="ui-spinner" aria-hidden="true"></span> Chargement des disponibilités…</p>
+        <div>
+          <label class="ui-label" for="p-1">Inscription : étape 2 sur 3</label>
+          <progress class="ui-progress" id="p-1" max="3" value="2">2 sur 3</progress>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-bloc" aria-labelledby="t-flottants">
+      <h2 id="t-flottants">Infobulle, popover, menu, modale</h2>
+      <p class="demo-nom"><code>.ui-tooltip</code> · <code>.ui-popover</code> · <code>.ui-menu</code> · <code>.ui-modal</code></p>
+      <div class="demo-ligne">
+        <span class="ui-tooltip-wrap">
+          <button class="ui-button" data-icon-only type="button" aria-label="Aide" aria-describedby="tip-1">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg>
+          </button>
+          <span class="ui-tooltip" role="tooltip" id="tip-1">Les réservations ferment 2 h avant.</span>
+        </span>
+
+        <button class="ui-button" type="button" popovertarget="pop-1">Horaires</button>
+        <div class="ui-popover" popover id="pop-1">
+          <p style="margin:0"><strong>Mardi au samedi</strong><br>10 h – 19 h</p>
+        </div>
+
+        <button class="ui-button" type="button" popovertarget="menu-1" aria-haspopup="menu">Actions</button>
+        <div class="ui-menu" popover id="menu-1" role="menu" aria-label="Actions">
+          <button class="ui-menu-item" role="menuitem" type="button">Modifier</button>
+          <button class="ui-menu-item" role="menuitem" type="button">Dupliquer</button>
+          <hr>
+          <button class="ui-menu-item" role="menuitem" type="button" data-tone="danger">Supprimer</button>
+        </div>
+
+        <button class="ui-button" data-variant="primary" type="button" data-open-modal="modale-1">Ouvrir la modale</button>
+      </div>
+      <dialog class="ui-modal" id="modale-1" aria-labelledby="modale-1-titre" data-close-on-backdrop>
+        <div class="ui-modal-header">
+          <h2 id="modale-1-titre">Annuler la réservation ?</h2>
+          <button class="ui-button" data-variant="ghost" data-icon-only type="button" data-close-modal aria-label="Fermer">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="ui-modal-body"><p style="margin:0">La table du samedi 21 décembre à 15 h sera libérée.</p></div>
+        <div class="ui-modal-footer">
+          <button class="ui-button" type="button" data-close-modal>Garder</button>
+          <button class="ui-button" data-variant="danger" type="button" data-close-modal value="annuler">Annuler la réservation</button>
+        </div>
+      </dialog>
+    </section>
+
+    <section class="demo-bloc" aria-labelledby="t-a11y">
+      <h2 id="t-a11y">Accessibilité</h2>
+      <p class="demo-nom"><code>.ui-skip-link</code> · <code>.ui-visually-hidden</code></p>
+      <p style="margin:0">Appuie sur Tab en haut de page : le lien « Aller au contenu » apparaît. Le texte <span class="ui-visually-hidden">masqué visuellement</span> reste lu par les lecteurs d'écran.</p>
+    </section>
+
+  </div>
+</main>
+
+<script src="socle.js"></script>
+<script>
+  // Sélecteur de direction artistique de la démo (mémorisé)
+  const sel = document.getElementById("da");
+  const appliquer = (v) => {
+    const r = document.documentElement;
+    r.removeAttribute("data-da"); r.removeAttribute("data-theme"); r.removeAttribute("data-site");
+    if (v.startsWith("site:")) r.dataset.site = v.slice(5);
+    else if (v === "dark") r.dataset.theme = "dark";
+    else if (v) r.dataset.da = v;
+    else r.dataset.theme = "light";
+  };
+  sel.value = localStorage.getItem("socle-da") || "";
+  appliquer(sel.value);
+  sel.addEventListener("change", () => { localStorage.setItem("socle-da", sel.value); appliquer(sel.value); });
+</script>
+</body>
+</html>

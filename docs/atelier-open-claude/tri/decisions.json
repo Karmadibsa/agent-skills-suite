@@ -1,0 +1,1032 @@
+{
+ "suite:dock-magnification": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:09:57.104Z"
+ },
+ "suite:magnetic-button": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:01.618Z"
+ },
+ "suite:tilt-card": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:10:07.224Z"
+ },
+ "suite:spotlight-card": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:10:11.846Z"
+ },
+ "suite:parallax-layers": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:10:15.266Z"
+ },
+ "suite:scroll-reveal": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:19.584Z"
+ },
+ "suite:scroll-text-reveal": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:21.567Z"
+ },
+ "suite:pinned-horizontal-scroll": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:24.212Z"
+ },
+ "suite:reading-progress": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:27.491Z"
+ },
+ "suite:text-scramble": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:29.330Z"
+ },
+ "suite:number-ticker": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:30.899Z"
+ },
+ "suite:rotating-words": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:32.239Z"
+ },
+ "suite:sliding-tab-indicator": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:43.781Z"
+ },
+ "suite:shared-element-transition": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:47.311Z"
+ },
+ "suite:smooth-accordion": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:50.413Z"
+ },
+ "suite:bottom-sheet": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:10:58.089Z"
+ },
+ "suite:swipe-deck": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:00.211Z"
+ },
+ "suite:swipe-actions": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:05.569Z"
+ },
+ "suite:pull-to-refresh": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:10.277Z"
+ },
+ "suite:marquee": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:13.902Z"
+ },
+ "suite:bottom-tab-bar": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:15.271Z"
+ },
+ "suite:hide-on-scroll-header": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:21.196Z"
+ },
+ "suite:pwa-install-prompt": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:25.058Z"
+ },
+ "suite:offline-banner": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:30.689Z"
+ },
+ "suite:snackbar-undo": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:33.345Z"
+ },
+ "suite:indexed-list": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:35.300Z"
+ },
+ "suite:collapsible-sidebar": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:41.674Z"
+ },
+ "suite:stepper": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:43.348Z"
+ },
+ "suite:command-palette": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:44.858Z"
+ },
+ "suite:progress-rings": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:45.647Z"
+ },
+ "suite:chat-layout": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:47.132Z"
+ },
+ "suite:bar-chart": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:48.320Z"
+ },
+ "suite:line-chart": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:48.914Z"
+ },
+ "suite:sankey-diagram": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:49.549Z"
+ },
+ "suite:kpi-tile": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:11:52.384Z"
+ },
+ "suite:calendar-heatmap": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:11:53.779Z"
+ },
+ "suite:range-bar": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:01.882Z"
+ },
+ "suite:stacked-bars": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:04.644Z"
+ },
+ "suite:bullet-chart": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:05.557Z"
+ },
+ "suite:funnel-chart": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:09.007Z"
+ },
+ "suite:waterfall-chart": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:09.835Z"
+ },
+ "suite:intensity-zones": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:10.590Z"
+ },
+ "suite:project-timeline": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:11.230Z"
+ },
+ "suite:slope-chart": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:11.819Z"
+ },
+ "suite:live-activity-pill": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:12:21.286Z"
+ },
+ "suite:segmented-control": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:25.281Z"
+ },
+ "suite:toast-stack": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:29.093Z"
+ },
+ "suite:data-table": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:34.812Z"
+ },
+ "suite:filter-chips": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:12:43.148Z"
+ },
+ "suite:transfer-margin": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:12:40.416Z"
+ },
+ "suite:date-range-picker": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:48.492Z"
+ },
+ "suite:kanban-board": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:12:51.483Z"
+ },
+ "suite:notification-inbox": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:12:55.274Z"
+ },
+ "suite:onboarding-checklist": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:12:57.718Z"
+ },
+ "suite:skeleton-empty-states": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:13:01.515Z"
+ },
+ "suite:settings-page": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:13:04.688Z"
+ },
+ "suite:map-list-split": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:13:11.835Z"
+ },
+ "suite:mega-menu": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:13:18.107Z"
+ },
+ "suite:inline-sparkline": {
+  "decision": "non",
+  "note": "",
+  "date": "2026-12-18T20:13:20.779Z"
+ },
+ "suite:what-if-slider": {
+  "decision": "non",
+  "note": "",
+  "date": "2026-12-18T20:13:24.254Z"
+ },
+ "suite:waffle-chart": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:25.778Z"
+ },
+ "suite:diverging-bars": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:27.000Z"
+ },
+ "suite:quota-forecast": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:27.638Z"
+ },
+ "suite:total-breakdown": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:29.732Z"
+ },
+ "suite:percentile-strip": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:13:35.806Z"
+ },
+ "suite:status-history": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:13:37.202Z"
+ },
+ "suite:overview-detail": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:38.942Z"
+ },
+ "suite:small-multiples": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:13:40.479Z"
+ },
+ "suite:annotated-story": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:44.786Z"
+ },
+ "suite:treemap-drill": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:45.522Z"
+ },
+ "suite:semantic-zoom-timeline": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:47.822Z"
+ },
+ "suite:version-diff": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:53.686Z"
+ },
+ "suite:data-freshness": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:55.983Z"
+ },
+ "suite:reading-map": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:13:59.195Z"
+ },
+ "suite:notch-dock": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:14:06.732Z"
+ },
+ "suite:corner-cutout-card": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:14:08.475Z"
+ },
+ "suite:gooey-menu": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:14:09.958Z"
+ },
+ "suite:ink-proof": {
+  "decision": "oui",
+  "note": "m",
+  "date": "2026-12-18T20:14:18.680Z"
+ },
+ "suite:batch-scale": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:14:24.293Z"
+ },
+ "suite:seat-map": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:14:27.988Z"
+ },
+ "shadcn:accordion": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:14:41.266Z"
+ },
+ "shadcn:alert": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:20:59.963Z"
+ },
+ "shadcn:alert-dialog": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:21:03.840Z"
+ },
+ "shadcn:aspect-ratio": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:21:10.367Z"
+ },
+ "shadcn:attachment": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:21:24.497Z"
+ },
+ "shadcn:avatar": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:21:29.894Z"
+ },
+ "shadcn:badge": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:21:35.648Z"
+ },
+ "shadcn:breadcrumb": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:21:37.792Z"
+ },
+ "shadcn:bubble": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:21:40.833Z"
+ },
+ "shadcn:button": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:21:47.079Z"
+ },
+ "shadcn:button-group": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:21:48.585Z"
+ },
+ "shadcn:calendar": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:21:53.274Z"
+ },
+ "shadcn:card": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:21:55.008Z"
+ },
+ "shadcn:carousel": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:21:58.227Z"
+ },
+ "shadcn:chart": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:22:05.561Z"
+ },
+ "shadcn:checkbox": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:10.169Z"
+ },
+ "shadcn:code-block": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:22:14.409Z"
+ },
+ "shadcn:collapsible": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:16.135Z"
+ },
+ "shadcn:combobox": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:17.403Z"
+ },
+ "shadcn:command": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:20.622Z"
+ },
+ "shadcn:context-menu": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:22:24.244Z"
+ },
+ "shadcn:dialog": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:22:27.552Z"
+ },
+ "shadcn:direction": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:29.951Z"
+ },
+ "shadcn:drawer": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:22:34.232Z"
+ },
+ "shadcn:dropdown-menu": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:22:36.918Z"
+ },
+ "shadcn:empty": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:22:40.019Z"
+ },
+ "shadcn:field": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:42.323Z"
+ },
+ "shadcn:form": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:47.145Z"
+ },
+ "shadcn:hover-card": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:49.746Z"
+ },
+ "shadcn:input": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:51.995Z"
+ },
+ "shadcn:input-group": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:53.373Z"
+ },
+ "shadcn:input-otp": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:22:56.226Z"
+ },
+ "shadcn:item": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:58.502Z"
+ },
+ "shadcn:kbd": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:22:59.775Z"
+ },
+ "shadcn:label": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:01.296Z"
+ },
+ "shadcn:marker": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:03.843Z"
+ },
+ "shadcn:menubar": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:05.276Z"
+ },
+ "shadcn:message": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:07.671Z"
+ },
+ "shadcn:message-scroller": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:10.650Z"
+ },
+ "shadcn:native-select": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:15.173Z"
+ },
+ "shadcn:navigation-menu": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:18.379Z"
+ },
+ "shadcn:pagination": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:20.121Z"
+ },
+ "shadcn:popover": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:21.493Z"
+ },
+ "shadcn:progress": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:26.420Z"
+ },
+ "shadcn:questionnaire": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:30.118Z"
+ },
+ "shadcn:radio-group": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:31.815Z"
+ },
+ "shadcn:resizable": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:34.641Z"
+ },
+ "shadcn:scroll-area": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:40.018Z"
+ },
+ "shadcn:select": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:41.292Z"
+ },
+ "shadcn:separator": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:42.726Z"
+ },
+ "shadcn:sheet": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:51.916Z"
+ },
+ "registre:@keyline": {
+  "decision": "",
+  "note": "",
+  "date": ""
+ },
+ "shadcn:sidebar": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:55.771Z"
+ },
+ "shadcn:skeleton": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:23:57.436Z"
+ },
+ "shadcn:slider": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:23:59.450Z"
+ },
+ "shadcn:sonner": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:24:02.850Z"
+ },
+ "shadcn:spinner": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:24:04.461Z"
+ },
+ "shadcn:switch": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:24:06.527Z"
+ },
+ "shadcn:table": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:24:10.853Z"
+ },
+ "shadcn:tabs": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:24:12.950Z"
+ },
+ "shadcn:textarea": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:24:14.173Z"
+ },
+ "shadcn:toast": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:24:16.945Z"
+ },
+ "shadcn:toggle": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:24:19.020Z"
+ },
+ "shadcn:toggle-group": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:24:20.236Z"
+ },
+ "shadcn:tooltip": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:24:21.498Z"
+ },
+ "shadcn:trace": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:24:22.289Z"
+ },
+ "reference:accordion": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:35:20.381Z"
+ },
+ "reference:alert": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:35:22.566Z"
+ },
+ "reference:avatar": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:35:31.065Z"
+ },
+ "reference:badge": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:35:32.881Z"
+ },
+ "reference:breadcrumbs": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:35:35.282Z"
+ },
+ "reference:button": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:35:36.705Z"
+ },
+ "reference:button-group": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:35:37.777Z"
+ },
+ "reference:card": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:35:43.574Z"
+ },
+ "reference:carousel": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:36:13.136Z"
+ },
+ "reference:checkbox": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:17.357Z"
+ },
+ "reference:color-picker": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:36:21.913Z"
+ },
+ "reference:combobox": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:24.104Z"
+ },
+ "reference:date-input": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:25.148Z"
+ },
+ "reference:datepicker": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:26.354Z"
+ },
+ "reference:drawer": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:34.733Z"
+ },
+ "reference:dropdown-menu": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:37.190Z"
+ },
+ "reference:empty-state": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:39.081Z"
+ },
+ "reference:fieldset": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:41.031Z"
+ },
+ "reference:file": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:42.967Z"
+ },
+ "reference:file-upload": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:44.245Z"
+ },
+ "reference:footer": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:46.813Z"
+ },
+ "reference:form": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:48.008Z"
+ },
+ "reference:header": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:49.884Z"
+ },
+ "reference:heading": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:52.048Z"
+ },
+ "reference:hero": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:36:59.072Z"
+ },
+ "reference:icon": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:01.075Z"
+ },
+ "reference:image": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:37:03.856Z"
+ },
+ "reference:label": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:08.501Z"
+ },
+ "reference:link": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:10.295Z"
+ },
+ "reference:list": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:11.843Z"
+ },
+ "reference:modal": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:13.060Z"
+ },
+ "reference:navigation": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:14.144Z"
+ },
+ "reference:pagination": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:15.333Z"
+ },
+ "reference:popover": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:16.950Z"
+ },
+ "reference:progress-bar": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:18.095Z"
+ },
+ "reference:progress-indicator": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:19.475Z"
+ },
+ "reference:quote": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:37:23.935Z"
+ },
+ "reference:radio-button": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:25.093Z"
+ },
+ "reference:rating": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:26.870Z"
+ },
+ "reference:rich-text-editor": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:37:30.734Z"
+ },
+ "reference:search-input": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:32.711Z"
+ },
+ "reference:segmented-control": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:34.318Z"
+ },
+ "reference:select": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:35.670Z"
+ },
+ "reference:separator": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:37.285Z"
+ },
+ "reference:skeleton": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:38.641Z"
+ },
+ "reference:skip-link": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:37:42.292Z"
+ },
+ "reference:slider": {
+  "decision": "mitige",
+  "note": "",
+  "date": "2026-12-18T20:37:43.968Z"
+ },
+ "reference:spinner": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:45.092Z"
+ },
+ "reference:stack": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:47.931Z"
+ },
+ "reference:stepper": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:49.538Z"
+ },
+ "reference:table": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:51.573Z"
+ },
+ "reference:tabs": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:53.189Z"
+ },
+ "reference:text-input": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:54.592Z"
+ },
+ "reference:textarea": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:55.455Z"
+ },
+ "reference:toast": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:56.480Z"
+ },
+ "reference:toggle": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:57.725Z"
+ },
+ "reference:tooltip": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:37:59.563Z"
+ },
+ "reference:tree-view": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:38:01.405Z"
+ },
+ "reference:video": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:38:02.836Z"
+ },
+ "reference:visually-hidden": {
+  "decision": "oui",
+  "note": "",
+  "date": "2026-12-18T20:38:04.275Z"
+ }
+}
