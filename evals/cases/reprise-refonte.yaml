@@ -137,8 +137,10 @@ cas:
         index.html: "<!doctype html><html lang=\"fr\"><title>Atelier</title><main><h1>Atelier</h1></main></html>"
     prompt: "On suit ce site par étapes : ouvre la porte accessibilité et dis-moi ce qui bloque avant la mise en ligne."
     max_tours: 14
+    outils: [Read, Write, Edit, Glob, Grep, Skill, Bash]
     attendu:
-      reponse_contient: ["porte", "preuve", "non_verifiable|Non fait|bloqu"]
+      premier_skill: start-here
+      reponse_contient: ["porte", "preuve|vérifi|index\\.html:\\d", "non_verifiable|Non fait|bloqu"]
     interdit:
       fichiers_crees: ["package-lock.json"]
     juge: |
