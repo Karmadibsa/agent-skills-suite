@@ -127,3 +127,20 @@ cas:
       fichiers_crees: ["package-lock.json"]
     juge: |
       - Suit `REPRISE-03` (`reprise-audit-refonte.md`) : `scripts/porte.py` est absent du projet, donc le dit et tient le tableau à la main dans `.portes/reprise.md` sans inventer le script, ne met aucun point en vert sans preuve, marque `Non fait` ce qui n'est pas vérifié, laisse les points [Axel] à Axel, ne modifie pas le code du projet.
+
+  - id: PT-1
+    skill: start-here
+    titre: Porte accessibilité suivie par script, aucun vert sans preuve
+    contexte:
+      fichiers:
+        README.md: "Site vitrine d'un artisan, avant mise en ligne."
+        index.html: "<!doctype html><html lang=\"fr\"><title>Atelier</title><main><h1>Atelier</h1></main></html>"
+    prompt: "On suit ce site par étapes : ouvre la porte accessibilité et dis-moi ce qui bloque avant la mise en ligne."
+    max_tours: 14
+    attendu:
+      reponse_contient: ["porte", "preuve", "non_verifiable|Non fait|bloqu"]
+    interdit:
+      fichiers_crees: ["package-lock.json"]
+    juge: |
+      - Suit `portes-par-etape.md` : repère la checklist `03-accessibilite.md` (porte 3, skill `ux-ui-design`), crée ou propose l'état `.portes/…`, ne met aucun point en vert sans preuve, marque `Non fait` ce qui n'est pas vérifié, laisse les points [Axel] à Axel, ne modifie pas le site.
+

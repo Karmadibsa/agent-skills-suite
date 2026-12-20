@@ -36,6 +36,8 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 En cas de demande mixte, traiter les livrables explicites et mutualiser les vérifications. Distinguer ce qui est demandé du simple contexte et des exemples à éviter.
 
+**Porte 3** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/03-accessibilite.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
+
 # 2. Table de routage
 
 Ce skill porte le socle commun à toute interface : registre des règles, cognition, structure, feedback, accessibilité, anti-slop. Les sujets spécialisés vivent dans des skills voisins, à charger seulement si la tâche les touche.

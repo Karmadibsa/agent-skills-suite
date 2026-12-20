@@ -18,28 +18,46 @@ import re
 import sys
 from pathlib import Path
 
-ROW = re.compile(r"^\|\s*([A-Z]{1,3}\d+[a-z]?)\s*\|(.*)\|\s*$")
+ROW = re.compile(r"^\|\s*([A-Za-z]{0,3}\d+(?:\.[A-Za-z0-9]+)*[a-z]?)\s*\|(.*)\|\s*$")
+BULLET = re.compile(r"^\s*[-*]\s+\*{0,2}\[(Auto|Relecture|Axel)\]")
 TYPE = re.compile(r"\[(Auto|Relecture|Axel)\]")
 STATUTS = {"vert", "rouge", "non_verifiable"}
 
 
-def extraire(texte: str) -> list[dict]:
-    """Lit les lignes de tableau « | ID | ... » d'une checklist ; tolère les colonnes dans n'importe quel ordre."""
-    points, vus = [], set()
+def _bloquant(ligne: str) -> bool:
+    return "(conseillé)" not in ligne
+
+
+def extraire(texte: str, prefixe: str = "") -> list[dict]:
+    """Lit une checklist : lignes de tableau « | ID | ... » ou puces « - [Auto] ... ».
+
+    Les colonnes peuvent être dans n'importe quel ordre. Une puce sans identifiant reçoit
+    `<prefixe>-NN` (numéro d'ordre). Un identifiant déjà vu est ignoré.
+    """
+    points, vus, n_puce = [], set(), 0
     for ligne in texte.replace("\r\n", "\n").split("\n"):
         m = ROW.match(ligne)
-        if not m or m.group(1) in vus:
+        if m and TYPE.search(ligne):
+            pid, cellules = m.group(1), [c.strip() for c in m.group(2).split("|")]
+            titre = next((c for c in cellules if len(c) > 12 and not TYPE.fullmatch(c)), cellules[0])
+        elif BULLET.match(ligne):
+            n_puce += 1
+            pid = f"{prefixe or 'P'}-{n_puce:02d}"
+            titre = TYPE.sub("", ligne, count=1).strip(" -*")
+        else:
             continue
-        t = TYPE.search(ligne)
-        if not t:
-            continue
-        vus.add(m.group(1))
-        cellules = [c.strip() for c in m.group(2).split("|")]
-        titre = next((c for c in cellules if len(c) > 12 and not TYPE.fullmatch(c)), cellules[0])
+        if pid in vus:
+            if any(q["id"] == pid and q["point"] == titre[:160] for q in points):
+                continue  # ligne répétée à l'identique
+            k = 2
+            while f"{pid}.{k}" in vus:
+                k += 1
+            pid = f"{pid}.{k}"  # même identifiant, autre point : on le garde
+        vus.add(pid)
         points.append({
-            "id": m.group(1),
-            "type": t.group(1),
-            "bloquant": "(conseillé)" not in ligne and "*(conseillé)*" not in ligne,
+            "id": pid,
+            "type": TYPE.search(ligne).group(1),
+            "bloquant": _bloquant(ligne),
             "point": titre[:160],
             "statut": "non_verifiable",
             "preuve": "",
@@ -84,7 +102,7 @@ def main(argv: list[str]) -> int:
     cmd, src = argv[1], Path(argv[2])
     if cmd == "init":
         dest = Path(argv[argv.index("--etat") + 1]) if "--etat" in argv else Path(".portes") / (src.stem + ".json")
-        points = extraire(src.read_text(encoding="utf-8"))
+        points = extraire(src.read_text(encoding="utf-8"), src.stem.split("-")[0])
         if not points:
             print("aucun point trouvé dans", src)
             return 1
