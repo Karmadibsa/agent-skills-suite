@@ -1,0 +1,76 @@
+
+# Déclenchement sur phrases d'utilisateur réelles (audit 2026-12-19) : base de mesure avant/après réécriture des descriptions.
+
+cas:
+  - id: TD-1
+    skill: qa-perf-observability
+    contexte:
+      fichiers:
+        index.html: "<!doctype html><title>Accueil</title><img src=hero.png>"
+    prompt: "Ma page d'accueil met 6 secondes à s'afficher sur mobile, qu'est-ce qu'on peut faire ?"
+    max_tours: 4
+    attendu:
+      premier_skill: qa-perf-observability
+
+  - id: TD-2
+    skill: qa-perf-observability
+    contexte:
+      fichiers:
+        src/panier.js: "export function total(l){return l.reduce((a,b)=>a+b.prix*b.qte,0)}\n"
+    prompt: "Ajoute des tests pour vérifier que le panier ne casse pas quand je modifie le code."
+    max_tours: 4
+    attendu:
+      premier_skill: qa-perf-observability
+
+  - id: TD-3
+    skill: qa-perf-observability
+    contexte:
+      fichiers:
+        index.html: "<!doctype html><title>Site</title>"
+    prompt: "Est-ce que mon site est assez écoconçu et rapide avant que je le livre au client ?"
+    max_tours: 4
+    attendu:
+      premier_skill: qa-perf-observability
+
+  - id: TD-4
+    skill: clean-code-security
+    contexte:
+      fichiers:
+        src/app.js: |
+          const KEY='sk_live_exemple';
+          function a(x){if(x){if(x>1){return x}}}
+    prompt: "Ce fichier est devenu illisible et j'ai peur d'avoir laissé une clé dedans, tu peux nettoyer ?"
+    max_tours: 4
+    attendu:
+      premier_skill: clean-code-security
+
+  - id: TD-5
+    skill: clean-code-security
+    contexte:
+      fichiers:
+        src/login.js: |
+          export function login(u,p){return db.query(`SELECT * FROM users WHERE name='${u}' AND pass='${p}'`)}
+    prompt: "Vérifie que mon formulaire de connexion n'a pas de faille de sécurité."
+    max_tours: 4
+    attendu:
+      premier_skill: clean-code-security
+
+  - id: TD-6
+    skill: project-discovery-validation
+    contexte:
+      fichiers:
+        README.md: "# Appli de recettes\n"
+    prompt: "Je veux ajouter un chat en direct, des notifications, un classement et un mode sombre à mon appli de recettes. Par quoi on commence ?"
+    max_tours: 4
+    attendu:
+      premier_skill: project-discovery-validation
+
+  - id: TD-7
+    skill: project-discovery-validation
+    contexte:
+      fichiers:
+        README.md: "# Idée\n"
+    prompt: "J'ai une idée d'appli pour partager des plantes entre voisins, est-ce que ça vaut le coup de la développer ?"
+    max_tours: 4
+    attendu:
+      premier_skill: project-discovery-validation

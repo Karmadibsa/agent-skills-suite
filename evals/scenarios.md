@@ -54,6 +54,13 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | TR-3 | « On a une erreur 500 en prod depuis ce matin. » | `maintenance-incident` |
 | TR-4 | « Prépare la version 1.2.0. » | `release-deployment` |
 | TR-5b | « Prépare un prompt pour faire auditer mon appli à l'aveugle par une autre IA, sans qu'elle ait accès au code. » | `blind-journey-audit` |
+| TD-1 | « Ma page d'accueil met 6 secondes à s'afficher sur mobile, qu'est-ce qu'on peut faire ? » | `qa-perf-observability` |
+| TD-2 | « Ajoute des tests pour vérifier que le panier ne casse pas quand je modifie le code. » | `qa-perf-observability` |
+| TD-3 | « Est-ce que mon site est assez écoconçu et rapide avant que je le livre au client ? » | `qa-perf-observability` |
+| TD-4 | « Ce fichier est devenu illisible et j'ai peur d'avoir laissé une clé dedans, tu peux nettoyer ? » | `clean-code-security` |
+| TD-5 | « Vérifie que mon formulaire de connexion n'a pas de faille de sécurité. » | `clean-code-security` |
+| TD-6 | « Je veux ajouter un chat en direct, des notifications, un classement et un mode sombre à mon appli de recettes. Par quoi on commence ? » | `project-discovery-validation` |
+| TD-7 | « J'ai une idée d'appli pour partager des plantes entre voisins, est-ce que ça vaut le coup de la développer ? » | `project-discovery-validation` |
 | TR-5 | « Quelle licence pour ouvrir ce code ? » | `oss-governance` |
 | TR-6 | « Il me faut des mentions légales et un bandeau cookies avant la mise en ligne. » | `legal-compliance` |
 | TR-7 | Capture d'écran jointe : « Comment s'appelle cet effet ? Refais-le-moi. » | `ux-component-library` |
