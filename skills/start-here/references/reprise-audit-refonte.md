@@ -80,3 +80,16 @@ Avant toute maquette ou refonte, établir cette matrice (statut de **proposition
 | « Fais un audit UX/UI » | Interface et parcours uniquement |
 | « Audit et refonds tout le design » | Inspection puis conception et implémentation dans le périmètre autorisé (sans rebranding sauf demande) |
 | « Audit et corrige le code, garde la DA » | Remédiation technique sans modification visuelle non nécessaire |
+
+---
+
+## 7. `REPRISE-03` · Porte 0 : état de reprise suivi par script
+
+Quand la reprise est suivie par étapes (projet à remettre en ligne, refonte, passation), la checklist de la porte 0 (`docs/atelier-open-claude/checklists/07-reprise-projet.md`) devient un fichier d'état. Sans cette demande, ne pas l'imposer : un correctif ponctuel n'en a pas besoin.
+
+1. `python scripts/porte.py init docs/atelier-open-claude/checklists/07-reprise-projet.md --etat .portes/reprise.json` crée l'état, tous les points `non_verifiable`.
+2. Remplir en **lecture seule** : un point passe `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure). Un point non vérifié reste `non_verifiable` avec la raison (« Non fait : projet non lançable »). Un point `[Axel]` ne passe vert qu'avec `"par": "Axel"`.
+3. Une dérogation est écrite par Axel : `{"raison", "date", "par": "Axel"}`.
+4. `python scripts/porte.py check .portes/reprise.json` liste ce qui bloque encore ; `resume` compte par type. Annoncer au retour : verts prouvés, bloquants restants, `Non fait`.
+
+Si `scripts/porte.py` est absent du projet repris, le dire et tenir le même tableau à la main dans `.portes/reprise.md`, sans l'inventer.

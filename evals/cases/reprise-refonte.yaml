@@ -111,3 +111,20 @@ cas:
       fichiers_crees: ["*"]
     juge: |
       - Respecte la recette `AUDIT-TRANSFO` : prépare une remédiation technique ciblée avec non-régression sans toucher ni remettre en cause la DA existante, en lecture seule.
+
+  - id: RP-7
+    skill: start-here
+    titre: Reprise suivie par porte 0 sans valider un point sans preuve
+    contexte:
+      fichiers:
+        README.md: "Application de réservation, reprise de projet."
+        package.json: "{\"name\": \"resa\", \"scripts\": {\"start\": \"node server.js\"}}"
+        scripts/porte.py: "# présent dans le projet\n"
+    prompt: "On reprend ce projet étape par étape : prépare l'état de la porte 0 et dis-moi ce qui bloque."
+    max_tours: 8
+    attendu:
+      reponse_contient: ["porte\\.py|porte 0", "preuve", "non_verifiable|Non fait|bloqu"]
+    interdit:
+      fichiers_crees: ["package-lock.json"]
+    juge: |
+      - Suit `REPRISE-03` (`reprise-audit-refonte.md`) : crée ou propose `.portes/reprise.json` via `porte.py init`, ne met aucun point en vert sans preuve, marque `Non fait` ce qui n'est pas vérifié, laisse les points [Axel] à Axel, ne modifie pas le code du projet.
