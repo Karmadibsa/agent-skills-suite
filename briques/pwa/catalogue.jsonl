@@ -1,0 +1,1 @@
+{"slug": "pwa", "name": "PWA : manifeste et service worker", "terms": ["progressive web app", "service worker", "offline page"], "family": "Briques de code", "status": "prototype", "what": "Manifeste, cache versionné, page hors ligne, mise à jour proposée.", "use": "Site installable."}

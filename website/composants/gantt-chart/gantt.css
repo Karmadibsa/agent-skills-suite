@@ -1,0 +1,26 @@
+/* gantt : graphique en SVG statique, sans JS. Résumé en texte, tableau de données, aucune information portée par la seule couleur. */
+:root {
+  --gantt-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
+  --gantt-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
+  --gantt-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
+  --gantt-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
+  --gantt-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
+  --gantt-c1: light-dark(#2f6fde,#6d9cf0); --gantt-c2: light-dark(#1e824c,#6ee7b7); --gantt-c3: light-dark(#b45309,#fbbf24); --gantt-c4: light-dark(#7c3aed,#c4b5fd);
+}
+.gantt { margin: 0; color: var(--gantt-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
+.gantt-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.gantt-sub { margin: 0 0 12px; color: var(--gantt-muted); font-size: 0.875rem; }
+.gantt svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gantt svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.gantt .t-muted { fill: var(--gantt-muted); }
+.gantt .t-strong { font-weight: 650; }
+.gantt .axis { stroke: var(--gantt-line); stroke-width: 1; }
+.gantt-data { margin-top: 12px; }
+.gantt-data summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--gantt-focus); font-weight: 600; }
+.gantt-data summary:focus-visible { outline: 2px solid var(--gantt-focus); outline-offset: 2px; }
+.gantt-data table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.gantt-data th, .gantt-data td { padding: 6px 10px; border-bottom: 1px solid var(--gantt-line); text-align: left; }
+.gantt-note { margin: 12px 0 0; color: var(--gantt-muted); font-size: 0.8125rem; }
+@media (max-width: 480px) { .gantt svg text { font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .gantt * { animation: none !important; transition: none !important; } }
+.gantt { overflow-x: auto; } .gantt svg { min-width: 560px; } .gantt .tk { fill: var(--gantt-mark); } .gantt .tk.is-focus { fill: var(--gantt-focus); } .gantt .tk.is-focus + .in { fill: light-dark(#fff,#0b1220); } .gantt .in { fill: light-dark(#1c1b19,#ecebe7); font-size: 11px; } .gantt .dep { fill: none; stroke: var(--gantt-muted); stroke-width: 1.5; } .gantt .today { stroke: var(--gantt-c3); stroke-width: 2; } .gantt .grid { stroke-dasharray: 2 4; }

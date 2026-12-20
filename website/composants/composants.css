@@ -10,7 +10,7 @@
 }
 .lib-lead { max-width: 64ch; margin: var(--s3) 0 0; color: var(--text-2); font-size: 1.0625rem; }
 
-/* Onglets d'exploration : 76 composants vs Studio 10 Styles & DA */
+/* Onglets d'exploration : 85 composants vs Studio 10 Styles & DA */
 .lib-view-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -516,7 +516,7 @@
 .lot-actions { display: flex; gap: 8px; }
 .empty { padding: 32px 0; color: var(--text-2); border-top: 1px solid var(--line); }
 
-/* ---------- Sélecteur DA global en tête des 76 composants & Dossier approfondi ---------- */
+/* ---------- Sélecteur DA global en tête des 85 composants & Dossier approfondi ---------- */
 .da-global-bar {
   margin: var(--s3) 0 var(--s2);
   padding: 12px 0;

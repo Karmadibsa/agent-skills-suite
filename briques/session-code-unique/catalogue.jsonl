@@ -1,0 +1,1 @@
+{"slug": "session-code-unique", "name": "Accès par code unique et session glissante", "terms": ["shared access code", "signed cookie", "sliding session"], "family": "Briques de code", "status": "prototype", "what": "Code partagé, cookie signé HMAC, renouvellement, SESSION_EPOCH, limite d'essais.", "use": "Site privé pour 1 à quelques personnes."}

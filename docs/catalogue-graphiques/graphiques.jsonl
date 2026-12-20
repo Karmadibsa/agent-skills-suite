@@ -1,0 +1,29 @@
+{"id": "comparer-categories", "question": "Comparer des catégories", "composant": "bar-chart", "statut": "existant"}
+{"id": "tendance-temps", "question": "Suivre une évolution dans le temps", "composant": "line-chart", "statut": "existant"}
+{"id": "longue-serie", "question": "Explorer une longue série", "composant": "overview-detail", "statut": "existant"}
+{"id": "comparer-series", "question": "Comparer 4 à 12 séries", "composant": "small-multiples", "statut": "existant"}
+{"id": "avant-apres", "question": "Comparer deux moments", "composant": "slope-chart", "statut": "existant"}
+{"id": "ecart-reference", "question": "Voir un écart à une référence", "composant": "diverging-bars", "statut": "existant"}
+{"id": "objectif", "question": "Situer une valeur face à sa cible", "composant": "bullet-chart", "statut": "existant"}
+{"id": "fourchette", "question": "Montrer une fourchette min–max", "composant": "range-bar", "statut": "existant"}
+{"id": "proportion", "question": "Rendre une proportion tangible", "composant": "waffle-chart", "statut": "existant"}
+{"id": "composition-temps", "question": "Voir la composition dans le temps", "composant": "stacked-bars", "statut": "existant"}
+{"id": "decomposition", "question": "Décomposer un total", "composant": "waterfall-chart", "statut": "existant"}
+{"id": "hierarchie", "question": "Explorer une hiérarchie", "composant": "treemap-drill", "statut": "existant"}
+{"id": "flux", "question": "Suivre des flux", "composant": "sankey-diagram", "statut": "existant"}
+{"id": "conversion", "question": "Mesurer une conversion par étapes", "composant": "funnel-chart", "statut": "existant"}
+{"id": "regularite", "question": "Voir une régularité jour par jour", "composant": "calendar-heatmap", "statut": "existant"}
+{"id": "position-groupe", "question": "Se situer dans un groupe", "composant": "percentile-strip", "statut": "existant"}
+{"id": "kpi", "question": "Afficher un indicateur clé", "composant": "kpi-tile", "statut": "existant"}
+{"id": "tendance-inline", "question": "Glisser une tendance dans une phrase", "composant": "inline-sparkline", "statut": "existant"}
+{"id": "calendrier-projet", "question": "Montrer un planning", "composant": "project-timeline", "statut": "existant"}
+{"id": "raconter", "question": "Raconter un graphique pas à pas", "composant": "annotated-story", "statut": "existant"}
+{"id": "anneau-donut", "question": "Part d'un tout (anneau, 2 à 5 parts)", "composant": "donut-chart", "statut": "existant"}
+{"id": "aire-empilee", "question": "Aire empilée / aire simple", "composant": "stacked-area-chart", "statut": "existant"}
+{"id": "nuage-points", "question": "Relation entre deux mesures (nuage de points)", "composant": "scatter-plot", "statut": "existant"}
+{"id": "histogramme", "question": "Distribution d'une mesure (histogramme)", "composant": "histogram", "statut": "existant"}
+{"id": "boite-moustaches", "question": "Comparer des distributions (boîte à moustaches)", "composant": "box-plot", "statut": "existant"}
+{"id": "jauge", "question": "Jauge simple à une valeur", "composant": "gauge", "statut": "existant"}
+{"id": "carte-geo", "question": "Carte par zones (choroplèthe)", "composant": "tile-grid-map", "statut": "existant"}
+{"id": "gantt", "question": "Diagramme de Gantt avec dépendances", "composant": "gantt-chart", "statut": "existant"}
+{"id": "graphe-reseau", "question": "Réseau de relations", "composant": "network-graph", "statut": "existant"}
