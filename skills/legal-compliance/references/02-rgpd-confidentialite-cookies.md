@@ -61,7 +61,7 @@ Un fichier `docs/legal/registre-traitements.md` avec une ligne par traitement : 
 | Refuser doit être aussi simple qu'accepter (bouton « Tout refuser » au même niveau que « Tout accepter ») | Recommandation CNIL ; sanctions CNIL publiées | [N3] |
 | Information claire sur les finalités et la liste des responsables avant le choix | Lignes directrices CNIL | [N3] |
 | Conserver la preuve du consentement ; permettre de modifier son choix à tout moment (lien permanent) | RGPD article 7 ; recommandation CNIL | [N1] / [N3] |
-| Durée : la CNIL recommande de conserver le choix environ 6 mois et, pour la mesure d'audience exemptée, une durée de vie des traceurs limitée à 13 mois | Recommandation CNIL (à vérifier sur cnil.fr) | [N3] |
+| Durée : la CNIL recommande de conserver le choix environ 6 mois et, pour la mesure d'audience exemptée, une durée de vie des traceurs limitée à 13 mois | Recommandation CNIL (à vérifier sur cnil.fr) ; détail et pages lues en fiche `06`, §4 | [N3] |
 
 Choix technique recommandé : ne charger aucun script tiers soumis à consentement avant l'accord (pas seulement masquer le résultat). Préférer une mesure d'audience exemptée ou sans cookie quand c'est possible : aucun bandeau n'est alors nécessaire pour elle.
 

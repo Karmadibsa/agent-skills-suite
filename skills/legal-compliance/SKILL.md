@@ -3,7 +3,7 @@ name: legal-compliance
 description: "Conformité juridique France/UE : mentions légales (LCEN), politique de confidentialité/RGPD, bandeau cookies (CNIL), CGU/CGV B2C/B2B, rétractation, médiation, accessibilité. Activer avant mise en ligne, formulaire, mesure d'audience, paiement ou vente en ligne. Ne remplace pas un avocat."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   standard: "agentskills.io"
   order: "legal-compliance"
 ---
@@ -43,7 +43,7 @@ Tu aides à identifier les obligations juridiques d'un site ou d'une application
 
 # 2. Table de routage (references/)
 
-| Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
+| Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | references/00-cadre-qualification-sources.md | Qualification du projet (éditeur, public, données, vente), matrice des obligations, sources officielles, niveaux de preuve | Toujours, avant toute rédaction |
 | references/01-mentions-legales.md | Contenu obligatoire des mentions légales selon le type d'éditeur, hébergeur, cas du particulier, modèle | Tout site ou application publiée |
@@ -69,7 +69,7 @@ Tu aides à identifier les obligations juridiques d'un site ou d'une application
 - `docs/legal/registre-traitements.md` si des données personnelles sont traitées (modèle en fiche `02`).
 - Liste des tâches techniques et checklist QA remplie.
 
-# 5. Règles qui ne se négocient pas
+# 5. Règles de base
 
 - Aucun traceur soumis à consentement avant l'accord ; refuser doit être aussi simple qu'accepter.
 - Aucune case pré-cochée pour un consentement ou une option payante.
