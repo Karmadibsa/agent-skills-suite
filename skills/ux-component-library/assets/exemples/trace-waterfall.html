@@ -82,7 +82,7 @@ const SCENARIOS = {
     label: 'Exécution normale terminée.',
     steps: [
       { id: 's1', name: 'Lire .agents/profile.md', tool: 'read_file', start: 0, dur: 140, status: 'ok', statusLabel: 'OK', note: 'Lecture seule, 48 lignes lues.' },
-      { id: 's2', name: 'Vérifier les skills', tool: 'run_command', start: 140, dur: 620, status: 'ok', statusLabel: 'OK', note: '26 skills vérifiés, 0 erreur.' },
+      { id: 's2', name: 'Vérifier les skills', tool: 'run_command', start: 140, dur: 620, status: 'ok', statusLabel: 'OK', note: '28 skills vérifiés, 0 erreur.' },
       { id: 's3', name: 'Préparer le diff JSON-LD', tool: 'edit_file', start: 760, dur: 380, status: 'ok', statusLabel: 'OK', note: 'Aperçu prêt avant écriture.' },
       { id: 's4', name: 'Attente validation humaine', tool: 'approval_gate', start: 1140, dur: 280, status: 'wait', statusLabel: 'Accord requis', note: 'Aucune modification écrite avant validation.' }
     ]
