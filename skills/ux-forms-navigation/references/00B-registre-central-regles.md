@@ -63,9 +63,9 @@ L'IA doit justifier exclusivement les décisions structurantes. Sont considéré
 
 ### 3.2. Format des citations
 
-Chaque justification doit obligatoirement inclure l'identifiant exact de la règle ainsi que son niveau de preuve formel.
+Dans un audit ou un arbitrage, citer l'identifiant de la règle et son niveau de preuve. Pour une réponse courante, expliquer simplement la raison.
 
-- Exemple obligatoire : [ACC-01][N1], [COG-01][N2], [PERF-01][N4].
+- Exemple : [ACC-01][N1], [COG-01][N2], [PERF-01][N4].
 
 ### 3.3. Intégrité scientifique et traçabilité
 

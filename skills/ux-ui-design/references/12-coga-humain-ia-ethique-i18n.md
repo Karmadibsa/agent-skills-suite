@@ -1,185 +1,86 @@
-# Document 12 — Accessibilité Cognitive (W3C COGA), Interactions Humain-IA, Éthique & i18n
+# 12 — Compréhension, fonctions d'IA, choix loyaux et langues
 
-Ce document normatif établit les exigences transversales relatives à l'accessibilité cognitive, à l'ergonomie des systèmes à intelligence artificielle, à l'éthique de la conception (anti-dark patterns) et à la résilience des interfaces internationalisées.
+Ouvrir seulement la partie utile. Confiance et preuves : fiche 23. Inclusion et usage long : fiche 24.
 
-## 1. Accessibilité Cognitive & Diversité des Utilisateurs (W3C COGA & ISO 9241)
+## 1. Aider à comprendre et à se souvenir
 
-### 1.1 Cadre Scientifique et Niveaux de Preuve
+Appui : W3C, [Making Content Usable](https://www.w3.org/TR/coga-usable/), guide de conseils, **pas une norme** [N3]. Les critères WCAG cités sont [N1].
 
-- W3C COGA Task Force (2021) — Making Content Usable for People with Cognitive and Learning Disabilities [N1]
+- Navigation et aide au même endroit d'une page à l'autre (3.2.3, 3.2.6).
+- Rien ne change d'écran ou ne s'envoie par surprise, au simple focus ou à la saisie (3.2.1, 3.2.2).
+- Ne pas faire recopier une information déjà donnée (3.3.7).
+- Connexion sans épreuve de mémoire ni énigme obligatoire ; coller et gestionnaire de mots de passe acceptés (3.3.8).
+- Limite de temps : la supprimer, la régler ou la prolonger, sauf nécessité réelle (2.2.1).
+- Phrases courtes, un sujet à la fois, sigles expliqués, exemple concret.
+- Travail long : dire où l'on en est, enregistrer, reprendre. Brouillon local seulement si les données le permettent.
+- Une image ou un symbole complète un texte, il ne le remplace pas.
 
-- ISO 9241-210:2019 — Conception centrée sur l'opérateur humain pour les systèmes interactifs [N2]
+## 2. Fonctions d'IA
 
-- ISO 9241-11:2018 — Ergonomie de l'interaction homme-système — Utilisabilité : Efficacité, efficience, satisfaction [N2]
+Appui : Amershi et al., *Guidelines for Human-AI Interaction*, CHI 2019 [N2].
 
-- Évaluation Standardisée — System Usability Scale (SUS, Brooke, 1996) et UMUX-LITE (Finstad, 2010) [N3]
+| Moment | L'interface doit |
+| --- | --- |
+| Avant | Dire ce que la fonction sait faire, ses limites, et quelles données partent où |
+| Pendant | Montrer l'état réel, permettre d'arrêter |
+| Résultat | Distinguer ce qui est généré, montrer les sources, permettre de modifier |
+| Erreur | Rejeter ou revenir facilement, continuer sans IA |
+| Ensuite | Recueillir un avis sans interrompre |
 
-### 1.2 Règles Opérationnelles [N1 / N3]
+- Nommer la fonction par ce qu'elle fait : « Résumer l'échange ». Pas d'étincelles ni de violet pour signaler « l'IA ».
+- Un pourcentage de confiance donné par un modèle n'est pas une probabilité mesurée. Ne pas l'afficher sans validation.
+- Une explication générée n'est pas la preuve du calcul.
+- Une action irréversible, payante ou envoyée à quelqu'un demande une confirmation humaine.
 
-#### A. Clarté structurelle et prévisibilité [N3]
+**Règles pour les assistants**
 
-- DO : Maintenir une cohérence spatiale stricte pour les éléments de navigation, de recherche et d'actions principales à travers tout l'application.
+- **[AIUI-01] Aperçu avant d'appliquer** [N3] : montrer l'avant et l'après, accepter partie par partie.
+- **[AIUI-02] Arrêter et annuler** [N3] : bouton « Arrêter » accessible au clavier pendant la réponse, puis annulation de ce qui a été appliqué.
+- **[AIUI-03] Sources réelles** [N3] : chaque fait important mène à sa source. Aucun faux message d'étape.
+- **[AIUI-04] Suivre un agent** [N3] : une ligne par outil avec état et durée réels, détail à la demande, demandes d'accord réunies au même endroit avec leur contexte. Coût et arbre complet seulement si cela aide.
 
-- DO : Avertir l'utilisateur avant tout changement de contexte majeur (ouverture de fenêtre modale, redirection externe, rafraîchissement dynamique de section).
+## 3. Choix loyaux
 
-- DON'T : Modifier la disposition des menus principaux ou la sémantique des icônes en fonction des sections de l'application.
+Le droit exact dépend du service : `legal-compliance`. Repères : RGPD articles 5, 7 et 25 ; règlement européen sur les services numériques, article 25, pour les **plateformes en ligne** ; droit de la consommation [N1].
 
-#### B. Soutien à la mémoire et à l'attention [N3]
+- Refuser aussi facilement qu'accepter.
+- Rien de payant ou d'intrusif coché d'avance.
+- Prix complet avant l'engagement.
+- Partir aussi simplement qu'arriver.
+- Pas de rareté, d'urgence, d'avis ou de compteur inventés.
+- Pas de phrase qui fait honte à celui qui refuse.
+- Demander une donnée quand elle sert, et dire pourquoi.
+- Export et suppression trouvables. Dire le délai et ce qui doit être conservé.
 
-- DO : Mettre en œuvre la persistance automatique des données de formulaire (brouillon local) pour éviter toute perte en cas de fermeture accidentelle ou de saut d'écran.
+Question simple : si la personne comprenait tout, ferait-elle le même choix ?
 
-- DO : Fournir des indicateurs d'avancement explicites avec possibilité de sauvegarder et reprendre les parcours multi-étapes sans contrainte.
+## 4. Plusieurs langues
 
-- DON'T : Obcompiler la mémoire de travail de l'utilisateur en exigeant le transfert manuel de codes, d'identifiants ou d'informations d'un écran à un autre.
+Seulement pour les langues réellement prévues et relues.
 
-#### C. Délais ajustables & authentification accessible [N1] (WCAG 2.2 AA 2.2.1 & 3.3.8)
-
-- DO : Offrir une option systématique pour désactiver, ajuster ou prolonger d'au moins 10 fois toute limite temporelle (session, expiration de saisie).
-
-- DO : Permettre l'utilisation de gestionnaires de mots de passe, le coller automatique et la connexion biométrique ou par lien magique.
-
-- DON'T : Imposer des épreuves cognitives pour l'authentification (puzzles, calculs mentaux, recopie de caractères altérés/CAPTCHA visuel complexe).
-
-#### D. Langage clair et structuré [N3]
-
-- DO : Rédiger avec des phrases courtes (moins de 25 mots), à la voix active, en définissant la première occurrence de chaque sigle ou acronyme via l'élément <abbr>.
-
-- DO : Proposer une aide contextuelle accessible directement au point de saisie sans faire perdre le focus à l'utilisateur.
-
-- DON'T : Employer du jargon technique interne ou des structures de phrases négatives complexes dans les messages d'erreur ou d'instruction.
-
-## 2. Conception des Interactions Humain-IA (Human-AI Guidelines)
-
-### 2.1 Cadre Scientifique et Niveaux de Preuve
-
-- Amershi et al. (2019) — Guidelines for Human-AI Interaction, ACM CHI '19 (Microsoft Research) [N2]
-
-- Google PAIR — People + AI Guidebook [N3]
-
-### 2.2 Directives Inter-Phases [N2 / N3]
-
-```
-[ Phase 1: Avant ]    -->    [ Phase 2: Pendant ]    -->    [ Phase 3: Erreur ]    -->    [ Phase 4: Durée ]
-  Expliciter capacités         Distinguer IA / Données        Offrir contrôle humain        Collecter feedback
-  et limites du modèle         Afficher le niveau de confiance  Modifier / Annuler          Sans interrompre
-```
-
-#### Phase 1 — Avant l'interaction (Attentes)
-
-- DO : Présenter clairement le périmètre fonctionnel du système IA et ses limites de précision dès l'initialisation.
-
-- DON'T : Suggérer une omniscience ou une exactitude infaillible de l'agent conversationnel ou du moteur de recommandation.
-
-#### Phase 2 — Pendant l'interaction (Contexte & Incertitude)
-
-- DO : Marquer visuellement l'origine des contenus générés à l'aide d'un badge explicite (ex. Suggestion IA) pour les différencier des données système vérifiées.
-
-- DO : Exprimer visuellement l'incertitude du modèle (ex. score de confiance ou plage de probabilité) lorsque la réponse présente une ambiguïté.
-
-- DON'T : Insérer des suggestions générées automatiquement sans distinction typographique ou structurelle claire avec les données sources.
-
-#### Phase 3 — En cas d'erreur ou d'incertitude (Contrôle humain)
-
-- DO : Mettre à disposition un mécanisme immédiat de débrayage permettant d'annuler, d'éditer ou de rejeter toute proposition faite par l'IA.
-
-- DO : Fournir une explication synthétique sur les variables ayant produit une recommandation (explicabilité/XAI).
-
-- DON'T : Exécuter des actions destructrices ou irréversibles de manière autonome sans confirmation humaine explicite.
-
-#### Phase 4 — Dans la durée (Apprentissage & Feedback)
-
-- DO : Intégrer des commandes d'évaluation légères (ex. pouces haut/bas, signalement) à proximité immédiate des résultats produits.
-
-- DON'T : Interrompre le flux de travail principal par des pop-ups de notation intrusives post-génération.
-
-### 2.3 Patterns d'interfaces IA & copilotes (`[AIUI-01..04]`, `#65`, `#229`)
-
-- **[AIUI-01] Aperçu / diff avant application** [N3]/[N4] : lorsqu'un copilote propose d'éditer un document, une configuration ou un lot de données, montrer la comparaison avant/après et permettre l'acceptation sélective bloc par bloc.
-- **[AIUI-02] Contrôle du flux en direct** [N3] : fournir un bouton « Arrêter la génération » immédiatement focalisable au clavier pendant le streaming, plus un mécanisme « Annuler l'application » en un clic.
-- **[AIUI-03] Provenance cliquable sans théâtre artificiel** [N3] : lier toute affirmation factuelle à ses sources exactes et proscrire les faux messages d'étape inventés (« Analyse des neurones… ») qui masquent l'état réel de la file ou des outils.
-- **[AIUI-04] Observabilité structurée d'un agent multi-étapes (`#229`, inspiré d'`affectUI` MIT)** [N3]/[N4] : pour tout assistant qui enchaîne outils et sous-agents, exposer :
-  1. **Appels d'outils en 1 ligne dépliable** : nom d'outil, statut réel, durée mesurée et résumé ; ouverture clavier vers arguments, résultat copiable et bouton *Réessayer* en cas d'échec ;
-  2. **Arbre d'exécution et frise temps/coût** repliables sur les workflows complexes pour repérer où partent temps et budget ;
-  3. **Boîte d'approbations centralisée** (*human-in-the-loop*) regroupant demandes de permission, contexte minimal et choix explicite avant exécution irréversible.
-
-## 3. Éthique du Design, Prévention des Dark Patterns & Privacy-by-Design
-
-### 3.1 Cadre Légatif et Scientifique
-
-- Mathur et al. (2019) — Dark Patterns at Scale, ACM CSCW [N2]
-
-- Harry Brignull (2010) — Deceptive Design Taxonomy [N2]
-
-- RGPD (UE 2016/679) — Articles 5 (Principes) & 25 (Privacy by design/default) [N1]
-
-- Digital Services Act (DSA) — Article 25 (Interdiction des interfaces trompeuses) [N1]
-
-### 3.2 Règles Opérationnelles [N1 / N2]
-
-#### A. Symétrie des choix & Neutre cognitif [N1]
-
-- DO : Offrir une stricte équivalence visuelle et ergonomique entre l'acceptation et le refus d'une option (boutons de même taille, contraste et niveau d'effort requérant le même nombre de clics).
-
-- DON'T : Utiliser le Confirmshaming (formulation culpabilisante pour le refus) ou le Roach Motel (inscription aisée mais désabonnement complexe).
-
-#### B. Transparence des coûts et des actions [N1]
-
-- DO : Exiger une action affirmative (opt-in explicite) pour toute option payante, complémentaire ou d'abonnement.
-
-- DON'T : Pré-cocher des cases d'options payantes ou ajouter automatiquement des éléments au panier d'achat.
-
-- DON'T : Créer une fausse urgence (Urgency pattern) via des compteurs à rebours factices ou de faux indicateurs de rareté/stock.
-
-#### C. Minimisation et contrôle des données [N1]
-
-- DO : Restreindre les champs de collecte au strict périmètre nécessaire au traitement en cours.
-
-- DO : Proposer un tableau de bord permettant l'export au format standard (JSON/CSV) et la suppression complète des données personnelles en 1-clic.
-
-- DON'T : Masquer les paramètres de confidentialité derrière des sous-menus profonds ou des terminologies ambiguës.
-
-## 4. Internationalisation vérifiable (i18n / L10n, `#93`) & Résilience des Interfaces
-
-### 4.1 Cadre Technique, Scientifique et Normes
-
-- W3C Internationalization Quick Tips (langue, direction, Unicode, séparation contenu/style `[N3]`)
-- Unicode CLDR & `Intl` ECMAScript (`Intl.PluralRules`, `Intl.NumberFormat`, `Intl.DateTimeFormat`, `Intl.Collator` `[N4]`)
-- Revue systématique sur variations culturelles en UI/UX (`doi:10.1007/s10209-026-01365-0`, notice `[N2]`) : grande diversité intra-culturelle, éviter tout stéréotype rigide par drapeau ou nationalité.
-- W3C Web Application Architecture — Offline-First Patterns `[N4]`
-
-### 4.2 Règles Opérationnelles (`[I18N-01..04]`)
-
-- **[I18N-01] Architecture UTF-8, `lang`/`dir` & expansion +40 % (`#93`)** [N3, N4] : activer l'i18n uniquement pour les langues réellement ciblées (zéro traduction fictive), déclarer `<html lang="…" dir="ltr|rtl">`, dimensionner en largeur intrinsèque (`fit-content`, retour à la ligne libre) avec marge `+30–40 %` plutôt que `width: 120px` ou `text-overflow: ellipsis` sur commandes critiques.
-- **[I18N-02] Propriétés logiques CSS, texte bidirectionnel & icônes (`#93`)** [N3] : employer `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `text-align: start` au lieu de `left`/`right` ; tester textes bidi mixtes (numéros, URLs, identifiants LTR insérés en flux RTL via `<bdi>`/`dir="auto"`). En RTL, inverser flèches de direction/navigation, **jamais** horloges, coches ni médias selon convention.
-- **[I18N-03] Pluriels CLDR & zéro concaténation (`#93`)** [N4] : proscrire `'Vous avez ' + n + ' message' + (n > 1 ? 's' : '')` ; passer par `new Intl.PluralRules(locale)` / messages complets (`zero`, `one`, `two`, `few`, `many`, `other`).
-- **[I18N-04] Locale d'affichage ≠ devise réelle & fuseaux (`#93`)** [N4] : formater nombres, monnaies, dates et tris via `Intl` en séparant **langue de l'interface** (`fr-FR`, `en-GB`) de la **devise facturée** (`EUR`, `USD`) et du **fuseau IANA** (DST et nombres négatifs vérifiés) :
+- **[I18N-01] Place et langue** [N3] : `lang` et `dir` corrects, aucune largeur fixe sur un texte. Essayer un texte 40 % plus long et une langue sans espaces si elle est prévue.
+- **[I18N-02] Sens de lecture** [N3] : propriétés logiques (`margin-inline-start`, `text-align: start`). En écriture de droite à gauche, inverser les flèches de navigation, pas une horloge, une coche ni un bouton de lecture. Isoler les numéros et adresses avec `<bdi>`.
+- **[I18N-03] Phrases entières** [N4] : jamais de morceaux collés. Pluriels avec `Intl.PluralRules` ou des messages complets.
+- **[I18N-04] Langue, devise et fuseau séparés** [N4] : changer la langue ne change pas la monnaie facturée. Formater avec `Intl`, garder un fuseau nommé, vérifier le changement d'heure.
 
 ```js
-const prix = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR' }).format(-1250.5);
-const heure = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Paris' }).format(new Date());
+new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR' }).format(-1250.5);
+new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Paris' }).format(new Date());
 ```
 
-#### D. Résilience réseau & Mode dégradé [N4]
+Choix de langue visible, noms dans leur propre langue, pas de drapeau pour représenter une langue. Garder la page courante. Ne pas déduire des goûts d'une nationalité.
 
-- DO : Intercepter l'état de la connexion (navigator.onLine et échecs d'appels API) pour basculer l'interface en mode hors-ligne sans blocage.
+## 5. Réseau absent
 
-- DO : Sauvegarder les saisies utilisateur dans un stockage local persistant (IndexedDB / localStorage) avec synchronisation automatique dès le rétablissement du réseau.
+- `navigator.onLine` ne prouve pas que le service répond : se fier au résultat des appels.
+- Dire ce qui est lisible, de quand cela date et ce qui attend d'être envoyé.
+- Renvoi : un identifiant unique évite le doublon. Conflit : montrer les deux versions, ne pas écraser en silence.
+- Donnée sensible : ne pas la garder sur l'appareil sans raison et protection.
 
-- DO : Indiquer clairement par un composant d'état (ex. Bannière Données en cache) la fraîcheur des informations présentées.
+## 6. Contrôle
 
-- DON'T : Afficher une page d'erreur générique non récupérable ou vider les formulaires en cas de micro-coupure réseau.
-
-## 5. Grille de Validation QA (10 Points de Contrôle)
-
-| # | Domaine | Critère d'évaluation | Méthode de vérification | Statut |
-| --- | --- | --- | --- | --- |
-| 01 | COGA | Absence de contrainte temporelle ou présence d'un mécanisme de prolongation d'au moins 10x. | Test manuel de temporisation & inspection WCAG 2.2 (2.2.1) | À vérifier |
-| 02 | COGA | Support complet de la saisie automatique et des gestionnaires de mots de passe sans blocage du coller. | Test de saisie automatique sur formulaire d'authentification (3.3.8) | À vérifier |
-| 03 | Human-AI | Distinction visuelle claire entre les données système et les suggestions d'IA via un composant dédié. | Inspection visuelle et analyse du DOM (présence de tags sémantiques) | À vérifier |
-| 04 | Human-AI | Présence d'une commande permettant de modifier, révoquer ou rejeter une action générée par l'IA. | Test d'usabilité sur le flux d'interaction IA | À vérifier |
-| 05 | Éthique | Parité visuelle et fonctionnelle absolue entre l'option de refus et l'option d'acceptation (Consentement). | Audit UI (mesure des ratios de contraste, dimensions et clics requis) | À vérifier |
-| 06 | Éthique | Absence totale de cases pré-cochées, de frais cachés et de décompte d'urgence artificiel. | Audit du parcours de conversion et d'achat | À vérifier |
-| 07 | i18n | Tolérance des conteneurs UI à une expansion textuelle de +40 % sans chevauchement ni tronquage. | Test de surcharge linguistique (injection de chaînes longues en DE/FR) | À vérifier |
-| 08 | i18n | Utilisation stricte des propriétés logiques CSS (inline/block) pour le support RTL. | Code review CSS / Inversion du paramètre dir="rtl" sur <html> | À vérifier |
-| 09 | i18n | Emploi exclusif de l'API Intl (et `Intl.PluralRules`) pour dates, nombres, pluriels et monnaies séparées de la locale. | Inspection du code source JavaScript / Tests unitaires i18n | À vérifier |
-| 10 | Résilience | Préservation locale des données de saisie et affichage d'un statut clair lors d'une coupure réseau. | Simulation de coupure réseau (Chrome DevTools Offline Mode) | À vérifier |
+1. Une personne extérieure explique la page avec ses mots. Sinon « Non fait ».
+2. IA : arrêter, rejeter, annuler, puis finir la tâche sans elle.
+3. Refuser et se désinscrire : compter les étapes, comparer avec accepter et s'inscrire.
+4. Texte allongé, autre sens de lecture si prévu, 0, 1, 2 et 5 éléments, montant négatif.
+5. Couper puis rétablir le réseau : rien de perdu, rien en double.

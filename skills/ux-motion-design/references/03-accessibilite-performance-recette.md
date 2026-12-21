@@ -15,7 +15,7 @@ Certaines personnes ressentent des vertiges, des nausées ou des migraines face 
 | Ambiance en boucle | Arrêtée |
 | Tracé SVG | Tracé complet directement |
 
-Écrire la règle **globale** et locale au même endroit que l'effet, en incluant impérativement les pseudo-éléments (`*` seul ne coupe pas `::before` ni `::after`) [N3, WCAG 2.3.3] :
+Écrire la règle **globale** et locale au même endroit que l'effet, avec les pseudo-éléments (`*` seul ne coupe pas `::before` ni `::after`) [N3, WCAG 2.3.3] :
 
 ```css
 @media (prefers-reduced-motion: reduce) {

@@ -11,14 +11,14 @@ Une interface échoue rarement par manque de boutons, mais souvent par empilemen
 
 | Patron | Quand l'utiliser | Seuils & limites | Composant de référence |
 |---|---|---|---|
-| **Barre latérale fixe (`app-shell`)** | Application de travail desktop ou back-office avec 4 à 9 sections persistantes de même rang | Max 2 niveaux ; repliable sous 768 px ; éviter un second menu latéral interne | `website/composants/app-shell/` |
-| **Barre haute horizontale (topbar)** | Site éditorial, outil simple à 3–5 entrées ou compagnon d'une vue plein écran | 5 à 7 items max ; pas de libellés sur 2 lignes | `website/composants/app-shell/` |
-| **Barre basse mobile (`bottom-tab-bar`)** | Application mobile ou PWA à usage fréquent à une main | 3 à 5 destinations max ; icône + label lisible ; >= 44×44 px ; pas de menu hamburger pour les vues principales | `website/composants/bottom-tab-bar/` |
-| **Onglets (`tabs`)** | Sous-vues d'un même objet ou dossier, sans changement de contexte global | 2 à 5 onglets max ; 1 ligne ; conserver le titre parent visible | `website/composants/tabs/` |
-| **Contrôle segmenté (`segmented-control`)** | Bascule exclusive entre 2 à 4 modes d'affichage d'un même jeu de données (ex. Jour / Semaine / Mois, Liste / Grille) | 2 à 4 options courtes (1–2 mots) ; jamais pour naviguer vers une autre page | `website/composants/segmented-control/` |
-| **Fil d'Ariane (`breadcrumbs`)** | Arborescence profonde (>= 3 niveaux : catalogue, paramètres imbriqués, dossiers) | Toujours cliquable sauf le nœud courant ; complète la navigation, ne la remplace pas | `website/composants/breadcrumbs/` |
-| **Palette de commandes (`command-palette`)** | Outil expert ou dense avec > 15 actions/pages récurrentes au clavier (`Cmd/Ctrl+K`) | Accélérateur uniquement : toute action critique doit rester accessible à la souris/tactile | `website/composants/command-palette/` |
-| **Stepper (`stepper-progress`)** | Parcours linéaire ordonné (inscription, checkout, configuration en étapes dépendantes) | 3 à 6 étapes ; afficher étape courante et retour arrière sans perte de saisie | `website/composants/stepper-progress/` |
+| **Barre latérale fixe (`app-shell`)** | Application de travail desktop ou back-office avec 4 à 9 sections persistantes de même rang | Max 2 niveaux ; repliable sous 768 px ; éviter un second menu latéral interne | `collapsible-sidebar` |
+| **Barre haute horizontale (topbar)** | Site éditorial, outil simple à 3–5 entrées ou compagnon d'une vue plein écran | 5 à 7 items max ; pas de libellés sur 2 lignes | `mega-menu` si beaucoup de pages, sinon aucun |
+| **Barre basse mobile (`bottom-tab-bar`)** | Application mobile ou PWA à usage fréquent à une main | 3 à 5 destinations max ; icône + label lisible ; >= 44×44 px ; pas de menu hamburger pour les vues principales | `bottom-tab-bar` |
+| **Onglets (`tabs`)** | Sous-vues d'un même objet ou dossier, sans changement de contexte global | 2 à 5 onglets max ; 1 ligne ; conserver le titre parent visible | `sliding-tab-indicator` |
+| **Contrôle segmenté (`segmented-control`)** | Bascule exclusive entre 2 à 4 modes d'affichage d'un même jeu de données (ex. Jour / Semaine / Mois, Liste / Grille) | 2 à 4 options courtes (1–2 mots) ; jamais pour naviguer vers une autre page | `segmented-control` |
+| **Fil d'Ariane (`breadcrumbs`)** | Arborescence profonde (>= 3 niveaux : catalogue, paramètres imbriqués, dossiers) | Toujours cliquable sauf le nœud courant ; complète la navigation, ne la remplace pas | aucun, liens natifs dans une liste ordonnée |
+| **Palette de commandes (`command-palette`)** | Outil expert ou dense avec > 15 actions/pages récurrentes au clavier (`Cmd/Ctrl+K`) | Accélérateur uniquement : toute action critique doit rester accessible à la souris/tactile | `command-palette` |
+| **Stepper (`stepper-progress`)** | Parcours linéaire ordonné (inscription, checkout, configuration en étapes dépendantes) | 3 à 6 étapes ; afficher étape courante et retour arrière sans perte de saisie | `stepper` |
 
 ## Règles de tranche rapide
 

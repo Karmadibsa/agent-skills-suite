@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu. Pour un seul formulaire, graphique, composant réutilisable ou effet, privilégier le spécialiste concerné.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "3.17.0"
+  version: "3.18.0"
   standard: "agentskills.io"
 ---
 
@@ -47,12 +47,12 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
 | references/00B-registre-central-regles.md | Source unique de vérité, matrice des 6 niveaux de preuve ([N1] à [N6]), mécanismes d'arbitrage et résolution formelle des contradictions. | Conflit de règles, revue formelle ou niveau de preuve à justifier |
-| references/01-fondamentaux-cognitifs.md | Psychologie cognitive appliquée : Lois de Fitts, Hick-Hyman, Cowan (4±1), Jakob, Tesler, Gestalt, Effet Doherty. | Charge cognitive, choix ou cible difficile |
-| references/02-architecture-info-divulgation.md | Divulgation progressive (3 niveaux), patterns de balayage visuel (F, Z, Layer-cake), microcopy fonctionnelle, hiérarchie par le vide (Spacers 8pt). | Architecture ou hiérarchie à revoir |
-| references/03-onboarding-icones-feedback.md | Minimisation du Time-to-First-Value (TTFV), Empty States constructifs, grammaire d'icônes, pattern Toast avec Undo, états de chargement (Skeleton UI vs Spinners). | Dès qu'il y a un parcours utilisateur, des formulaires ou des actions CRUD |
-| references/04-accessibilite-typo-couleurs-motion.md | Conformité WCAG 2.2 (AA/AAA), échelles typographiques fluides, palettes perceptuelles OKLCH, animations à valeur informative & gestion de prefers-reduced-motion. | Dès qu'on définit ou audite le Design System, les variables CSS ou l'accessibilité |
-| references/07-anti-patterns-et-anti-slop.md | Liste noire des anti-patterns d'interfaces IA, règles strictes d'éradication du slop visuel/structurel/textuel/code, grille et prompt d'audit pré-livraison. | Diagnostic de motifs génériques ou de surcharge |
-| references/12-coga-humain-ia-ethique-i18n.md | Recommandations cognitives W3C COGA, guidage des interactions Humain-IA, prévention des Dark Patterns, internationalisation (LTR/RTL) & gestion de l'état déconnecté. | Interfaces intégrant de l'IA, applications internationales ou public spécifique |
+| references/01-fondamentaux-cognitifs.md | Huit repères de perception et de décision (Fitts, Hick, Cowan, Jakob, Tesler, Gestalt, Doherty, esthétique), ce qu'ils permettent et ce qu'ils ne prouvent pas ; tailles d'appui et attente | Charge cognitive, choix ou cible difficile |
+| references/02-architecture-info-divulgation.md | Quoi montrer tout de suite ou à la demande, ordre de lecture, hiérarchie sans décor, mots des boutons, erreurs et messages | Architecture ou hiérarchie à revoir |
+| references/03-onboarding-icones-feedback.md | Premier résultat utile, états vides, erreurs, confirmer ou annuler, messages de résultat, attente | Dès qu'il y a un parcours utilisateur, des formulaires ou des actions CRUD |
+| references/04-accessibilite-typo-couleurs-motion.md | Contrastes, focus, zoom et messages WCAG 2.2 AA ; typographie et couleurs choisies pour la voix du projet ; deux thèmes ; durées et courbes de départ | Dès qu'on définit ou audite le Design System, les variables CSS ou l'accessibilité |
+| references/07-anti-patterns-et-anti-slop.md | Motifs génériques de structure, d'action, d'apparence et de texte, avec exceptions ; retirer les cartes sans aplatir ; bloc court pour `AGENTS.md` ; audit sans note globale | Diagnostic de motifs génériques ou de surcharge |
+| references/12-coga-humain-ia-ethique-i18n.md | Compréhension et mémoire (W3C COGA), fonctions d'IA (`AIUI-01` à `04`), choix loyaux, langues (`I18N-01` à `04`), réseau absent | Interfaces intégrant de l'IA, applications internationales ou public spécifique |
 | references/13-conventions-icones-visionneuse.md | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de visionneuse photo accessible | Dès qu'un écran utilise des actions en icône ou affiche des photos en grand |
 | references/14-largeur-et-mise-en-page.md | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit est légitime, grilles asymétriques, fond perdu, images débordantes | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
 | references/15-signatures-slop-detectables.md | Catalogue S1–S35 des signatures d'interface générée par IA (dont squelette `S28`, platitude stérile `S29` et mot coupé en titre `S30`) : pourquoi ça se voit, quoi faire à la place, comment le détecter | Audit « ça fait IA » ou vérification d’un signal sur le rendu |

@@ -3,7 +3,7 @@ name: ux-forms-navigation
 description: Concevoir ou corriger un formulaire, une inscription, une modale, les erreurs de saisie, une liste, un kanban ou la navigation. Pour « pénible sur mobile », « le clavier masque le bouton », « on se perd dans les menus », « quelles pages prévoir ? », arborescence. Couvre le parcours et les interactions, y compris au clavier.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   standard: "agentskills.io"
   order: "2-ux-forms-navigation"
 ---
@@ -41,9 +41,9 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
 | references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Arbitrage entre règles, audit formel ou demande de preuve |
-| references/05-desktop-et-mobile-une-main.md | Zone du pouce, cibles tactiles, navigation basse sur mobile ; densité, raccourcis clavier et focus sur desktop | Dès que l'écran doit fonctionner sur mobile, desktop ou les deux |
-| references/10-navigation-listes-kanban-statuts.md | Sidebar ou topbar, éviter les écrans dans les écrans, listes et kanban accessibles, statuts triple-codés, interfaces pour non-informaticiens | Navigation d'application, vues de gestion, listes, tableaux, statuts |
-| references/11-formulaires-modales-espace.md | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigations hybrides, zone utile | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
+| references/05-desktop-et-mobile-une-main.md | Usage à une main, cibles, clavier, gestes, largeur et raccourcis sur ordinateur, passage de l'un à l'autre | Dès que l'écran doit fonctionner sur mobile, desktop ou les deux |
+| references/10-navigation-listes-kanban-statuts.md | Se repérer, choisir entre page, panneau et fenêtre, listes et filtres, tableau de tâches, états d'un objet, personnalisation | Navigation d'application, vues de gestion, listes, tableaux, statuts |
+| references/11-formulaires-modales-espace.md | Choix du champ, erreurs, étapes, fenêtre stable, densité, contrôle | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | references/12-guide-choix-navigation.md | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palette de commandes et stepper ; contre-exemples et composants | Choix d'architecture de navigation ou doute entre deux patrons de bascule/parcours |
 | references/13-architecture-info-wayfinding-et-voix.md | Architecture de l'information (#103, #106), wayfinding (#118), cohérence systémique & Dieter Rams (#104, #105) et UX Writing (#74, #108) | Menus profonds, recherche, repères de navigation multi-écrans ou rédaction des libellés/erreurs |
 | references/14-construire-et-tester-une-arborescence.md | Inventaire, besoins, noms, comparaison de structures, tri de cartes et test d'arborescence, pages orphelines, adresses, navigation par un agent IA ; gabarit `assets/gabarits/arborescence.md` | Organiser les pages d'un site, refaire un menu ou préparer une refonte |
@@ -57,7 +57,7 @@ Pour un changement d’étape ou une navigation créée, prévoir la transition 
 3. **Choisir les composants** avec la matrice de `11` (champs) ou de `10` (navigation, listes, statuts). Justifier chaque choix par l'ID de règle et son niveau de preuve.
 4. **Concevoir tous les états** : vide, chargement, erreur de saisie, erreur serveur, succès, données très longues, hors ligne.
 5. **Implémenter** en HTML sémantique : `<label>` visible et lié, `autocomplete`, `inputmode`, erreurs annoncées (`aria-describedby`, `role="alert"`), ordre de tabulation logique, cibles d'au moins 24 × 24 px (44 px recommandé au toucher).
-6. **Vérifier** avec les grilles QA des fiches `10` et `11` ; dire ce qui a été testé (clavier, lecteur d'écran, mobile réel) et ce qui ne l'a pas été.
+6. **Vérifier** avec le contrôle final des fiches `10` et `11` ; dire ce qui a été testé (clavier, lecteur d'écran, mobile réel) et ce qui ne l'a pas été.
 
 # 4. Règles qui ne se négocient pas
 
@@ -65,4 +65,4 @@ Pour un changement d’étape ou une navigation créée, prévoir la transition 
 - Jamais d'erreur affichée pendant la frappe d'un champ encore incomplet ; valider à la sortie du champ.
 - Une modale garde la même taille d'une étape à l'autre.
 - Une action destructive se confirme ou s'annule (toast avec annulation), selon sa réversibilité.
-- Un statut n'est jamais porté par la seule couleur : couleur + libellé + icône.
+- Un statut n'est jamais porté par la seule couleur : un mot, puis couleur et forme si elles aident.

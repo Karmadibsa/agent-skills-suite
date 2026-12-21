@@ -195,7 +195,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/06-direction-artistique-logos-refs.md` | Ce qui fait une DA premium, lumière et élévation, bordures, ombres, typographie, logos, archétypes produits e… | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
+| `references/06-direction-artistique-logos-refs.md` | Ce que la charte doit fixer, cohérence des formes et de la lumière, logo de l'idée à la livraison, références… | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
 | `references/07-monde-visuel-et-planches.md` | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copi… | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
 | `references/08-composition-matiere-et-critique-visuelle.md` | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai… | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur cap… |
 | `references/09-sens-des-couleurs.md` | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de pr… | Question sur le sens ou l'effet d'une couleur, choix de teinte identi… |
@@ -220,7 +220,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/09-admin-dataviz-performance-scroll.md` | Grammaire des graphiques (Cleveland & McGill), back-office et dashboards, limitation du scroll, Core Web Vita… | Graphique, dashboard, tableau de données, back-office, performance pe… |
+| `references/09-admin-dataviz-performance-scroll.md` | Décision derrière chaque bloc, choix du graphique, tableau de données, défilement, attente et animation, cont… | Graphique, dashboard, tableau de données, back-office, performance pe… |
 | `references/10-graphiques-decisionnels.md` | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de s… | Graphique qui aide à décider (coût, options, incertitude, seuil), dan… |
 | `references/11-mesures-kpi-et-qualite-donnees.md` | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..05], dictionna… | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qual… |
 | `references/12-guide-question-graphique.md` | Arbre question métier → graphique → composant (`kpi-tile`, `bullet-chart`, `bar-chart`, `line-chart`, `sankey… | Choix de visualisation pour un tableau de bord ou une donnée métier |
@@ -231,15 +231,15 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/08-bug-ou-idee-feedback-contextuel.md` | Fondements, spécification minimisée (`PRIV-FEEDBACK`), filtrage allowlist, opt-in diagnostics, matrice QA (18… | À chaque ajout, modification ou audit du module |
+| `references/08-bug-ou-idee-feedback-contextuel.md` | Quand activer, parcours, données autorisées (`PRIV-FEEDBACK`), options, points techniques, stockage, 19 essais | À chaque ajout, modification ou audit du module |
 
 ## ux-forms-navigation
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/05-desktop-et-mobile-une-main.md` | Zone du pouce, cibles tactiles, navigation basse sur mobile ; densité, raccourcis clavier et focus sur desktop | Dès que l'écran doit fonctionner sur mobile, desktop ou les deux |
-| `references/10-navigation-listes-kanban-statuts.md` | Sidebar ou topbar, éviter les écrans dans les écrans, listes et kanban accessibles, statuts triple-codés, int… | Navigation d'application, vues de gestion, listes, tableaux, statuts |
-| `references/11-formulaires-modales-espace.md` | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigatio… | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
+| `references/05-desktop-et-mobile-une-main.md` | Usage à une main, cibles, clavier, gestes, largeur et raccourcis sur ordinateur, passage de l'un à l'autre | Dès que l'écran doit fonctionner sur mobile, desktop ou les deux |
+| `references/10-navigation-listes-kanban-statuts.md` | Se repérer, choisir entre page, panneau et fenêtre, listes et filtres, tableau de tâches, états d'un objet, p… | Navigation d'application, vues de gestion, listes, tableaux, statuts |
+| `references/11-formulaires-modales-espace.md` | Choix du champ, erreurs, étapes, fenêtre stable, densité, contrôle | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | `references/12-guide-choix-navigation.md` | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palett… | Choix d'architecture de navigation ou doute entre deux patrons de bas… |
 | `references/13-architecture-info-wayfinding-et-voix.md` | Architecture de l'information (#103, #106), wayfinding (#118), cohérence systémique & Dieter Rams (#104, #105… | Menus profonds, recherche, repères de navigation multi-écrans ou réda… |
 | `references/14-construire-et-tester-une-arborescence.md` | Inventaire, besoins, noms, comparaison de structures, tri de cartes et test d'arborescence, pages orphelines,… | Organiser les pages d'un site, refaire un menu ou préparer une refonte |
@@ -265,12 +265,12 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | `references/00B-registre-central-regles.md` | Source unique de vérité, matrice des 6 niveaux de preuve ([N1] à [N6]), mécanismes d'arbitrage et résolution… | Conflit de règles, revue formelle ou niveau de preuve à justifier |
-| `references/01-fondamentaux-cognitifs.md` | Psychologie cognitive appliquée : Lois de Fitts, Hick-Hyman, Cowan (4±1), Jakob, Tesler, Gestalt, Effet Doher… | Charge cognitive, choix ou cible difficile |
-| `references/02-architecture-info-divulgation.md` | Divulgation progressive (3 niveaux), patterns de balayage visuel (F, Z, Layer-cake), microcopy fonctionnelle,… | Architecture ou hiérarchie à revoir |
-| `references/03-onboarding-icones-feedback.md` | Minimisation du Time-to-First-Value (TTFV), Empty States constructifs, grammaire d'icônes, pattern Toast avec… | Dès qu'il y a un parcours utilisateur, des formulaires ou des actions… |
-| `references/04-accessibilite-typo-couleurs-motion.md` | Conformité WCAG 2.2 (AA/AAA), échelles typographiques fluides, palettes perceptuelles OKLCH, animations à val… | Dès qu'on définit ou audite le Design System, les variables CSS ou l'… |
-| `references/07-anti-patterns-et-anti-slop.md` | Liste noire des anti-patterns d'interfaces IA, règles strictes d'éradication du slop visuel/structurel/textue… | Diagnostic de motifs génériques ou de surcharge |
-| `references/12-coga-humain-ia-ethique-i18n.md` | Recommandations cognitives W3C COGA, guidage des interactions Humain-IA, prévention des Dark Patterns, intern… | Interfaces intégrant de l'IA, applications internationales ou public… |
+| `references/01-fondamentaux-cognitifs.md` | Huit repères de perception et de décision (Fitts, Hick, Cowan, Jakob, Tesler, Gestalt, Doherty, esthétique),… | Charge cognitive, choix ou cible difficile |
+| `references/02-architecture-info-divulgation.md` | Quoi montrer tout de suite ou à la demande, ordre de lecture, hiérarchie sans décor, mots des boutons, erreur… | Architecture ou hiérarchie à revoir |
+| `references/03-onboarding-icones-feedback.md` | Premier résultat utile, états vides, erreurs, confirmer ou annuler, messages de résultat, attente | Dès qu'il y a un parcours utilisateur, des formulaires ou des actions… |
+| `references/04-accessibilite-typo-couleurs-motion.md` | Contrastes, focus, zoom et messages WCAG 2.2 AA ; typographie et couleurs choisies pour la voix du projet ; d… | Dès qu'on définit ou audite le Design System, les variables CSS ou l'… |
+| `references/07-anti-patterns-et-anti-slop.md` | Motifs génériques de structure, d'action, d'apparence et de texte, avec exceptions ; retirer les cartes sans… | Diagnostic de motifs génériques ou de surcharge |
+| `references/12-coga-humain-ia-ethique-i18n.md` | Compréhension et mémoire (W3C COGA), fonctions d'IA (`AIUI-01` à `04`), choix loyaux, langues (`I18N-01` à `0… | Interfaces intégrant de l'IA, applications internationales ou public… |
 | `references/13-conventions-icones-visionneuse.md` | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de vi… | Dès qu'un écran utilise des actions en icône ou affiche des photos en… |
 | `references/14-largeur-et-mise-en-page.md` | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de… | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un… |
 | `references/15-signatures-slop-detectables.md` | Catalogue S1–S35 des signatures d'interface générée par IA (dont squelette `S28`, platitude stérile `S29` et… | Audit « ça fait IA » ou vérification d’un signal sur le rendu |

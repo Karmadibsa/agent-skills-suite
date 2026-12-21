@@ -3,7 +3,7 @@ name: ux-feedback-module
 description: Ajouter, corriger ou auditer le module de signalement contextuel « Bug ou idée ? » pour testeurs avec sélection de zone, diagnostic, capture optionnelle et export. Les messages d’erreur d’un formulaire et les incidents de production suivent leurs propres parcours.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   standard: "agentskills.io"
   order: "2-ux-feedback-module"
 ---
@@ -41,8 +41,8 @@ Tu intègres un moyen simple pour les testeurs de signaler un bug ou une idée e
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
-| references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Toujours, avant toute décision |
-| references/08-bug-ou-idee-feedback-contextuel.md | Fondements, spécification minimisée (`PRIV-FEEDBACK`), filtrage allowlist, opt-in diagnostics, matrice QA (18 tests) et prompt | À chaque ajout, modification ou audit du module |
+| references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Règles en conflit ou niveau de preuve à justifier |
+| references/08-bug-ou-idee-feedback-contextuel.md | Quand activer, parcours, données autorisées (`PRIV-FEEDBACK`), options, points techniques, stockage, 19 essais | À chaque ajout, modification ou audit du module |
 
 # 3. Workflow
 
@@ -50,7 +50,7 @@ Tu intègres un moyen simple pour les testeurs de signaler un bug ou une idée e
 2. **Implémenter en mode minimal + opt-in** selon la fiche `08` : sélection ciblée (bloquant l'action métier), formulaire court, **aucune collecte silencieuse au chargement**, filtrage à la source par allowlist structurée avant buffer/stockage/export, diagnostics techniques uniquement sur opt-in explicite borné avec arrêt et purge immédiats.
 3. **Aperçu et contrôle avant enregistrement / copie / export** : montrer le contenu exact (Markdown, JSON, images), permettre le retrait individuel des diagnostics et de chaque capture, et signaler un motif sensible dans le récit utilisateur sans jamais le réécrire en silence.
 4. **Exporter** en ZIP local (`retours.md` lisible + `retours.json` minimisé) ou vers une API contrôlée (droits serveur, CORS/CSRF, validation, taille, rétention et isolation par utilisateur).
-5. **Tester** avec la matrice QA de la fiche `08` (dont fixtures à secrets factices) ; indiquer chaque test exécuté et ceux qui ne l'ont pas été.
+5. **Tester** avec la recette de la fiche `08` (dont fixtures à secrets factices) ; indiquer chaque test exécuté et ceux qui ne l'ont pas été.
 
 ## Mode « recette par un testeur » (option, Retour terrain LunAndRun, novembre 2026)
 

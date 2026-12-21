@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Définir une identité visuelle, une charte graphique, des pistes de design, une palette, la typographie ou des planches d’ambiance. Aider à donner du caractère à un site trop générique ou à créer une page sans charte avec ux-ui-design. Conserver la charte validée lors d’une retouche locale.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.14.1"
+  version: "1.15.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -43,7 +43,7 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
 | --- | --- | --- |
 | references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Arbitrage entre règles, audit formel ou demande de preuve |
-| references/06-direction-artistique-logos-refs.md | Ce qui fait une DA premium, lumière et élévation, bordures, ombres, typographie, logos, archétypes produits et matrice de brief | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
+| references/06-direction-artistique-logos-refs.md | Ce que la charte doit fixer, cohérence des formes et de la lumière, logo de l'idée à la livraison, références dont on reprend le principe, portfolio de candidat | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
 | references/07-monde-visuel-et-planches.md | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copie ([MB-01], [ORI-01]), outil `scripts/tirage_direction.mjs` | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
 | references/08-composition-matiere-et-critique-visuelle.md | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 4 tests visuels éliminatoires sur captures (dont *anti-variante cosmétique*) | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
 | references/09-sens-des-couleurs.md | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de preuve honnêtes et protocole de test en 4 étapes | Question sur le sens ou l'effet d'une couleur, choix de teinte identitaire ou hésitation sur une palette |

@@ -43,7 +43,7 @@ Les principes de l'animation traditionnelle [Thomas & Johnston 1981], repris pou
 
 | Principe | À l'écran | Erreur fréquente |
 | --- | --- | --- |
-| **Ralenti d'entrée et de sortie** | Un élément qui entre décélère (il « arrive ») ; un élément qui sort accélère (il « part ») | Une courbe linéaire ou `ease-in` sur une apparition : l'élément semble mou ou en retard |
+| **Ralenti d'entrée et de sortie** | Un élément qui entre décélère (il « arrive ») ; un élément qui sort part vite et dure moins longtemps que l'entrée | Une courbe linéaire ou `ease-in` sur une apparition : l'élément semble mou ou en retard |
 | **Anticipation** | Un léger recul ou une ombre avant un grand mouvement prépare l'œil | L'anticipation sur chaque bouton : tout paraît hésitant |
 | **Chevauchement** | Les parties d'un même objet n'arrivent pas au même instant (titre puis sous-titre, 60–120 ms d'écart) | Tout apparaît en bloc : effet « diapo PowerPoint » |
 | **Mise en scène** | Un seul centre d'intérêt bouge à la fois ; le reste attend ou s'atténue | Trois animations simultanées qui se disputent l'attention |
@@ -89,7 +89,6 @@ Le choix dépend du besoin réel, de la compatibilité cible et des performances
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* entrées : arrive vite, se pose longuement (expo) */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* déplacements d'un point à un autre, morphing */
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);       /* sorties uniquement */
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);    /* léger dépassement : petits éléments tactiles, jamais un bloc de texte */
 }
 ```
