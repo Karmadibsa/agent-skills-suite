@@ -513,7 +513,28 @@
 .lot-inner { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
 .lot-text { margin: 0; min-width: 0; flex: 1 1 240px; }
 .lot-names { color: var(--text-3); }
-.lot-actions { display: flex; gap: 8px; }
+.lot-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+#manual-copy, #lot-editor { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: var(--r-md); padding: clamp(16px, 4vw, 36px); width: min(660px, 94vw); max-height: 90dvh; overflow-y: auto; }
+#manual-copy::backdrop, #lot-editor::backdrop { background: var(--backdrop); }
+#manual-copy form, #lot-editor form { float: right; }
+#manual-copy h2, #lot-editor h2 { font: 600 1.8rem var(--serif); margin: 0; }
+#lot-style { color: var(--brass); margin: .5rem 0; }
+#lot-editor .btn { min-height: 44px; }
+#lot-items { padding: 0; margin: 12px 0; list-style-position: inside; }
+#lot-items li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+#lot-guidance { margin: 20px 0; border: 1px solid var(--line); padding: 12px; min-width: 0; }
+#lot-guidance p { margin: 0; color: var(--text-2); }
+#lot-options label { display: flex; align-items: center; min-height: 44px; gap: 10px; cursor: pointer; }
+#lot-options input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+#manual-content, #lot-preview { color: inherit; background: var(--surface); padding: 12px; width: 100%; display: block; font: inherit; margin: 8px 0 16px; border: 1px solid var(--line-strong); resize: vertical; }
+#lot-status { margin-left: .5rem; }
+@media (max-width: 560px) {
+  .lot-inner { gap: 6px; }
+  .lot-actions { flex: 1 1 100%; justify-content: space-between; }
+  .lot-actions .btn { padding: 0 10px; min-height: 44px; }
+  .lot-bar { padding: 8px 0; }
+  body:has(.lot-bar:not([hidden])) { padding-bottom: 180px; }
+}
 .empty { padding: 32px 0; color: var(--text-2); border-top: 1px solid var(--line); }
 
 /* ---------- Sélecteur DA global en tête des 85 composants & Dossier approfondi ---------- */

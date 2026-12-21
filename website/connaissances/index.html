@@ -2,13 +2,14 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <style>@view-transition { navigation: auto; }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Connaissances &amp; Sources — Agent Skills Suite</title>
-  <meta name="description" content="Onze principes fondamentaux et trois conseils pratiques vérifiés d'interface et de données, avec bouton Copier pour mon IA, sources cliquables et démos.">
+  <meta name="description" content="Essayez les transitions de vue et les entrées en cascade, consultez les sources et composez votre sélection de conseils d’interface.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://agent-skills-suite.am-creative.fr/connaissances/">
   <meta property="og:title" content="Connaissances &amp; Sources — Agent Skills Suite">
-  <meta property="og:description" content="Onze principes fondamentaux et trois conseils pratiques vérifiés d'interface et de données, avec bouton Copier pour mon IA, sources cliquables et démos.">
+  <meta property="og:description" content="Essayez les transitions de vue et les entrées en cascade, consultez les sources et composez votre sélection de conseils d’interface.">
   <link rel="canonical" href="https://agent-skills-suite.am-creative.fr/connaissances/">
   <meta name="color-scheme" content="dark light">
   <script>
@@ -53,14 +54,20 @@
 
   <main id="contenu" class="shell know">
     <header class="know-head">
-      <h1>Manuel vivant des connaissances.</h1>
-      <p class="know-lead">D'un côté, les <strong>principes fondamentaux</strong> à appliquer partout sans négociation ; de l'autre, les <strong>conseils pratiques</strong> selon le contexte. <a class="know-da-jump" href="../composants/#styles-da">Explorer les 6 Styles &amp; DA en direct dans Composants →</a></p>
+      <h1>Les <em>savoir-faire.</em></h1>
+      <p class="know-lead">48 fiches classées en huit chapitres repliés par défaut : ergonomie, typographie, i18n, Motion Design System, matières optiques, sécurité, pipelines, SEO/GEO et interfaces IA.</p>
+      <nav class="know-shortcuts" aria-label="Accès rapides">
+        <a class="know-da-jump" href="#motion-design-system">Motion Design System</a>
+        <a class="know-da-jump" href="#transition-de-vue">Tester une transition de vue</a>
+        <a class="know-da-jump" href="#entree-en-cascade">Rejouer une cascade</a>
+        <a class="know-da-jump" href="../composants/#styles-da">Comparer les styles</a>
+      </nav>
 
       <search class="know-tools">
         <label class="know-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="visually-hidden">Filtrer les principes et sources</span>
-          <input type="search" id="know-q" placeholder="Rechercher : Hick, Fitts, latence, cascade, WCAG…" autocomplete="off">
+          <input type="search" id="know-q" placeholder="Rechercher : Hick, INP, i18n, Liquid Glass, WCAG, FinOps…" autocomplete="off">
         </label>
         <div class="know-filter-bar">
           <div class="know-filters" role="group" aria-label="Filtrer par type" id="know-natures"></div>
@@ -70,13 +77,41 @@
       <p class="know-count" id="know-count" aria-live="polite"></p>
     </header>
 
+    <div id="know-lot-bar" hidden>
+      <strong id="know-lot-count"></strong>
+      <button id="know-lot-open" class="know-copy-ia" type="button" aria-haspopup="dialog">Voir ma sélection</button>
+    </div>
+    <p id="know-announce" role="status" class="visually-hidden"></p>
+    <dialog id="know-basket" aria-labelledby="basket-title">
+      <form method="dialog"><button class="know-copy-ia">Fermer</button></form>
+      <h2 id="basket-title">Ma sélection</h2>
+      <ul id="know-lot-names"></ul>
+      <label for="know-prompt">Consigne pour mon IA</label>
+      <textarea id="know-prompt" rows="8" readonly></textarea>
+      <div class="know-entry-actions">
+        <button class="know-copy-ia" id="know-lot-copy" type="button">Copier la consigne</button>
+        <button class="know-copy-ia" id="know-lot-clear" type="button">Vider la sélection</button>
+      </div>
+      <p role="status" id="know-copy-status"></p>
+      <a class="know-da-jump" href="../composants/">Associer des composants à ma sélection</a>
+    </dialog>
     <div class="know-layout">
       <aside class="know-toc" aria-label="Sommaire du manuel">
         <p class="toc-label">Principes &amp; Conseils</p>
         <nav id="know-toc-nav"></nav>
       </aside>
 
-      <div class="know-stream" id="know-list"></div>
+      <div>
+        <div id="know-empty" hidden>
+          <p>Aucune fiche ne correspond à ces critères.</p>
+          <button type="button" class="know-copy-ia" id="know-reset">Effacer les filtres</button>
+        </div>
+        <div class="know-stream-bar">
+          <p class="know-stream-hint">Chapitres repliés pour lire à votre rythme — ouvrez ceux qui vous servent.</p>
+          <button type="button" class="know-copy-ia" id="know-toggle-all" aria-expanded="false">Tout déplier</button>
+        </div>
+        <div class="know-stream" id="know-list"></div>
+      </div>
     </div>
   </main>
 
@@ -91,7 +126,7 @@
           </svg>
           <span>agent-skills<span class="wordmark-dim">/suite</span></span>
         </span>
-        <p>Contenus sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> · Sources vérifiées selon notre <a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/references/gouvernance-connaissances.md">charte des connaissances</a></p>
+        <p>Contenus sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · Sources vérifiées selon notre <a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/references/gouvernance-connaissances.md">charte des connaissances</a></p>
       </div>
       <nav class="footer-links" aria-label="Liens du pied de page">
         <a href="../">Accueil</a>
@@ -161,6 +196,8 @@
 
   <script src="../site-shell.js"></script>
   <script src="fiches.js"></script>
+  <script src="selection.js"></script>
+  <script src="mouvement.js"></script>
   <script src="connaissances.js"></script>
   <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->
   <script src="../feedback/feedback.js"></script>

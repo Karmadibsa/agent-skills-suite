@@ -5,6 +5,9 @@
      npm install --no-save --no-package-lock playwright@1.65.2
      npx playwright install chromium        # ou SMOKE_CHANNEL=chrome pour utiliser le Chrome installé
      node scripts/smoke_site.mjs
+     node scripts/smoke_site.mjs --flows     # parcours interactifs et export autonome seuls
+     node scripts/smoke_site.mjs --charts    # accès aux données et navigation entre niveaux
+     node scripts/smoke_site.mjs --knowledge # mouvements, recherche et sélection de connaissances
 
    Pour l'accueil, la bibliothèque et chaque démo du catalogue, à 1280 px et à 375 px,
    avec et sans « mouvement réduit » :
@@ -45,6 +48,26 @@ const demos = JSON.parse(json).filter((c) => c.status === 'ready').map((c) => `/
 const pages = ['/', '/?retours=0', '/connaissances/', '/connaissances/?retours=0', '/composants/', '/composants/?retours=0', '/mentions-legales.html', ...demos];
 
 const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
+if (['--flows', '--charts', '--knowledge'].some((arg) => process.argv.includes(arg))) {
+  try {
+    if (process.argv.includes('--knowledge')) {
+      const { testKnowledge } = await import('./test_knowledge.mjs');
+      await testKnowledge(browser, base);
+    }
+    if (process.argv.includes('--charts')) {
+      const { testCharts } = await import('./test_charts.mjs');
+      await testCharts(browser, base);
+    }
+    if (process.argv.includes('--flows')) {
+      const { testComponentFlows } = await import('./test_component_flows.mjs');
+      await testComponentFlows(browser, base);
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+  process.exit(0);
+}
 const failures = [];
 let runs = 0;
 

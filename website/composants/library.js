@@ -254,10 +254,26 @@
       ...RULES.map((r) => `- ${r}`),
     ].join('\n');
   };
+  function compactBrief(items, extra) {
+    const da = getCatalogDa();
+    return [
+      'Adapte à la pile et aux jetons du projet. Vérifie chaque composant avant de passer au suivant.',
+      da && 'Direction artistique commune · ' + da.nom + ' — ' + da.anatomie,
+      ...items.map((c) => [
+        c.name + ' — ' + c.what, 'Éviter · ' + c.avoid,
+        'Mobile · ' + c.phone, 'Clavier · ' + c.keyboard, 'Mouvement réduit · ' + c.reduced,
+        ...customPromptLines(c), c.status === 'ready' && demoUrl(c)
+      ].filter(Boolean).join('\n')),
+      ...extra.map((f) => f.titre + ' — ' + f.article.map((a) => a.p).join(' ')),
+      extra.some((f) => f.composant?.motion) && 'Conserver les choix validés. Sinon proposer le geste et une alternative immobile. Préserver le focus.',
+      'Respecte le mouvement réduit. Vérifie clavier, souris et tactile. Signale les contrôles non réalisés.'
+    ].filter(Boolean).join('\n');
+  }
   const promptForLot = (items) => {
     const da = getCatalogDa();
     return [
-      `Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`,
+      items.length === 1 ? 'Intègre et vérifie le composant suivant dans ce projet.' :
+        `Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`,
       ...(da ? ['', `Direction artistique commune : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
       '',
       ...items.map((c, i) => {
@@ -272,8 +288,13 @@
   async function copy(text, button, doneLabel = 'Copié ✓') {
     try { await navigator.clipboard.writeText(text); }
     catch {
-      const ta = el('textarea', { readonly: '', style: 'position:fixed;opacity:0' });
-      ta.value = text; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      const manual = $('manual-copy');
+      const field = $('manual-content');
+      field.value = text;
+      manual.showModal();
+      field.focus();
+      field.select();
+      return;
     }
     const orig = button.textContent;
     button.textContent = doneLabel;
@@ -284,7 +305,7 @@
   /* ---------- Lot ---------- */
   let lot = [];
   try { lot = JSON.parse(localStorage.getItem(LOT_KEY)) || []; } catch { lot = []; }
-  lot = lot.filter((slug) => CATALOG.some((c) => c.slug === slug));
+  lot = [...new Set(Array.isArray(lot) ? lot : [])].filter((slug) => CATALOG.some((c) => c.slug === slug));
 
   function saveLot() {
     try { localStorage.setItem(LOT_KEY, JSON.stringify(lot)); } catch {}
@@ -299,9 +320,96 @@
       b.textContent = inLot ? 'Dans le lot' : 'Ajouter au lot';
     });
   }
-  function toggleLot(slug) { lot = lot.includes(slug) ? lot.filter((s) => s !== slug) : [...lot, slug]; saveLot(); }
-  $('lot-clear').addEventListener('click', () => { lot = []; saveLot(); announce.textContent = 'Lot vidé'; });
-  $('lot-copy').addEventListener('click', (e) => copy(promptForLot(lot.map((s) => CATALOG.find((c) => c.slug === s))), e.currentTarget, 'Prompt du lot copié'));
+  function toggleLot(slug) {
+    lot = lot.includes(slug) ? lot.filter((s) => s !== slug) : [...lot, slug];
+    if (!lot.length) { chosen.clear(); options = []; }
+    saveLot();
+    announce.textContent = $('lot-count').textContent;
+  }
+  const editor = $('lot-editor');
+  const chosen = new Set();
+  const guidance = window.selectionConnaissances;
+  let options = [];
+  function updatePrompt() {
+    const items = lot.map((slug) => CATALOG.find((c) => c.slug === slug));
+    const extra = options.filter((f) => chosen.has(f.id));
+    const long = promptForLot(items) + (extra.length ? '\n\n' + guidance.consigne(extra) : '');
+    const prompt = $('lot-format').value === 'compact' ? compactBrief(items, extra) : long;
+    $('lot-preview').value = prompt;
+    const gain = Math.round(100 * (1 - prompt.length / long.length));
+    $('lot-length').textContent = prompt.length.toLocaleString('fr-FR') + ' caractères' + (gain > 0 ? ' · ' + gain + ' % de texte en moins' : '');
+    $('lot-status').textContent = '';
+  }
+  $('lot-format').onchange = updatePrompt;
+  function showOptions() {
+    const saved = guidance ? guidance.lire() : [];
+    const available = (window.CONNAISSANCES_FICHES || []).filter((f) => f.composant?.motion || saved.includes(f));
+    if (available.length === options.length && available.every((f, i) => f === options[i])) return;
+    options = available;
+    $('lot-options').replaceChildren(...options.map((f) => {
+      const input = el('input', { type: 'checkbox', value: f.id });
+      input.checked = chosen.has(f.id);
+      input.onchange = () => {
+        if (input.checked) chosen.add(f.id);
+        else chosen.delete(f.id);
+        updatePrompt();
+      };
+      return el('label', {}, input, el('span', { text: f.titre }));
+    }));
+    updatePrompt();
+  }
+  function renderItems() {
+    $('lot-items').replaceChildren(...lot.map((slug, index) => {
+      const item = CATALOG.find((c) => c.slug === slug);
+      const remove = el('button', {
+        type: 'button', class: 'btn btn-ghost', text: 'Retirer',
+        'aria-label': 'Retirer ' + item.name, onclick: () => {
+          toggleLot(slug);
+          if (!lot.length) {
+            editor.close();
+            returnToCatalog();
+            return;
+          }
+          renderItems();
+          $('lot-items').children[Math.min(index, lot.length - 1)].querySelector('button').focus();
+        }
+      });
+      return el('li', {}, el('span', { text: item.name }), remove);
+    }));
+    updatePrompt();
+  }
+  function returnToCatalog() {
+    const search = $('q');
+    (search && search.getClientRects().length ? search : $('tab-styles'))?.focus();
+  }
+  $('lot-clear').addEventListener('click', () => {
+    lot = [];
+    chosen.clear();
+    options = [];
+    saveLot();
+    announce.textContent = 'Lot vidé';
+    returnToCatalog();
+  });
+  $('lot-review').addEventListener('click', () => {
+    $('lot-style').textContent = ['Style', getCatalogDa()?.nom || 'Thème du projet'].filter(Boolean).join(' · ');
+    showOptions();
+    renderItems();
+    editor.showModal();
+  });
+  window.addEventListener('storage', (e) => {
+    if (editor.open && guidance && e.key === guidance.key) showOptions();
+  });
+  $('lot-copy').addEventListener('click', async () => {
+    const preview = $('lot-preview');
+    try {
+      await navigator.clipboard.writeText(preview.value);
+      $('lot-status').textContent = 'Consigne copiée';
+    } catch {
+      preview.focus();
+      preview.select();
+      $('lot-status').textContent = 'Copiez le texte sélectionné.';
+    }
+  });
 
   /* ---------- Code ---------- */
   async function loadCode(c) {
