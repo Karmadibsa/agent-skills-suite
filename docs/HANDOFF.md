@@ -11,10 +11,12 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 | `chore/lot2-skills-token-efficiency` | `ac32f62` | **Lot 2 fait** : contradictions trio `start-here` / `product-spec-docs` / `orchestrateur`, portes 0–6 et 4 audits résolues (`#260`) ; Tier 1 **~2 691 → ~1 784 tok (−33,7 %)** ; `index-fiches.md` **~8 416 → ~6 130 tok (−27,2 %)**, couverture **27/27 skills** (`#53`, `#54`). |
 | `chore/lot3-prototype-da-abc` | `51f236d` | Prototype DA isolé (`docs/da/prototype-lot3/`). **Rejeté / mis en pause par Axel** : ne pas intégrer dans `website/`. |
 | `chore/lot4-skills-docs-finish` | `a19defc` | Consolidation skills (`#259` KPI, 4ᵉ test anti-variante), évals déclenchement **11/11 triggers OK**, sync `~/.claude/skills/` **28/28**, passation (`AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `trace-waterfall.html`). |
-| `chore/lot5-skills-detecteur` | **courant** | Fiche `25` (16 familles de hero, `#241`), signatures `S34`/`S35`, cadrage aligné et portes sans prénom en dur (`#260`). |
+| `chore/lot5-skills-detecteur` | **courant** | Lots 5 à 8 : hero, cadrage, site complet, puis audit de fond (checklists, squelettes, fiches réécrites). Voir `CHANGELOG.md`. |
+| `nettoyage/skills-techniques`, `nettoyage/skills-redaction`, `nettoyage/relecture-essais`, `nettoyage/rangement-docs` | locales | Nettoyage fait en parallèle, relu, **pas encore fusionné** dans la branche courante. Dossiers `../wt-*`. Après fusion : `check_skills.py --fix`. |
 | `feat/vitrine-correction` | `f4d5ee4` | Essai d'accueil **en pause** : jugé trop chargé. Ne pas reprendre tel quel ; il liste toutefois les 28 skills (24 sur les autres branches). |
 
 ## 2. Vérifications exécutées & baseline tokens
+- **Exécuté** (Lot 8, 22 décembre) : `check_skills.py --strict --budget` 0 erreur, `test_porte.py`, `test_squelettes.py`, `check_evals.py` (126 cas) ; les mêmes sur une copie d'essai réunissant les quatre branches `nettoyage/*`, sans conflit. **Non fait** : tout essai avec modèle ; aucun gain n'est démontré.
 - **Exécuté** : `python scripts/run_local_checks.py` → **23/23 verts** (inclut `check_skills.py --strict`, `check_evals.py --couverture`, `check_counts.py`, `check_components.py`, `check_briques.py`, `check_graphiques.py`, `test_motion_times.mjs`, `test_feedback_security.mjs`, syntaxe JS).
 - **Exécuté** (Lot 7, #242 à #247, #249, #257, 21 décembre) : `run_local_checks.py --full` 33/33, navigateur compris (Chrome). `audit_url.py` essayé en ligne sur deux sites publics. **Non fait** : cas `WEB-1` à `WEB-6` avec un modèle ; recette des cookies sur un vrai site tiers.
 - **Exécuté** (Lot 6, #260, 21 décembre) : 23/23 contrôles rapides, `test_porte.py` 12/12. **Non fait** : cas `CDC-1` à `CDC-8` avec un modèle ; aucun gain de qualité ou de tokens n'est donc démontré.
@@ -35,7 +37,7 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - **Git & sécurité** : ne rien pousser ni merger sur `main`/`dev`, ne fermer aucune issue sans accord ; laisser `socle/ci-proposition/` intact et non suivi ; zéro secret brut (`[REDACTED]`).
 
 - **Hero** : garder « Votre IA code vite. Faites-la [vérifier] juste. » et son mot qui change (`#241`) ; ouverture légère, une idée, une preuve, une action.
-- **Issues** : `#258` pilote la suite, `#260` donne le modèle de cahier des charges, `#244` l'arborescence. Consolidation du cahier des charges validée et appliquée (lots 1 à 4) : [plan #260](plans/2026-12-cahier-des-charges-260.md). **Reste** : une seule campagne d'essais groupée, sur accord : `CDC-1` à `CDC-8` avant (`57bdf70`) et après, `WEB-1` à `WEB-6`, `HE-1`, `SG-3`, `PR-1`, `PR-9`, `ORC-1`. Ensuite, le site : son arborescence (`#244`) et son outil (`#256`, `#257`) restent à faire. Les lire avant de proposer un plan.
+- **Issues** : `#258` pilote la suite, `#260` donne le modèle de cahier des charges, `#244` l'arborescence. Consolidation du cahier des charges validée et appliquée (lots 1 à 4) : [plan #260](plans/2026-12-cahier-des-charges-260.md). **Reste** : une seule campagne d'essais groupée, sur accord : `CDC-1` à `CDC-8` avant (`57bdf70`) et après, `WEB-1` à `WEB-8`, `HE-1`, `SG-3`, `PR-1`, `PR-9`, `ORC-1`. Ensuite, le site : son arborescence (`#244`) et son outil (`#256`, `#257`) restent à faire. Les lire avant de proposer un plan.
 
 ## 4. Repères de la suite (28 skills, 85 composants, 48 fiches)
 - **Aiguillage & portes** : `start-here` (Porte 0, `portes-par-etape.md`, `porte.py`), `orchestrateur` (`check_lots.py`), `product-spec-docs` (specs 00–04, documentation vivante, reprise humaine).
@@ -49,6 +51,7 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - Auto-publication Netlify : dernier état connu `"locked": true` (à vérifier avant toute mise en ligne).
 
 ## 6. Décisions en attente (regroupées)
+0. Fusionner les quatre branches `nettoyage/*` dans la branche courante.
 1. Arbitrer l'écart **`catalogue.jsonl` (80) vs `catalog.js` (85)** (importer les 4 démos de `dev` → 89 composants, ou aligner sur 85).
 2. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, gabarits du cahier des charges `#260`, ou reprise humaine à froid `#225`).
 3. Après stabilisation des skills : reprendre **DA, logo, sitemap et vitrine `website/`** en appliquant intégralement les skills maison.

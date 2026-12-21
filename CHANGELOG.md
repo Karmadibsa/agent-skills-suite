@@ -4,6 +4,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Lot 8 : audit de fond des skills (`#257`, `#258`)** :
+  - les sept checklists d'étape réécrites, points lisibles par `porte.py`, qui signale désormais un point illisible ;
+  - catalogue de squelettes dans `ux-ui-design` : 24 types de sites et d'applications, 91 pages, parcours et états, avec l'outil `squelettes.py` (chercher, comparer, dessiner une maquette, assembler) et ses tests ; fiche `27` « du besoin aux pages » ;
+  - douze anciennes fiches d'interface et d'audit raccourcies : chiffres sans source, formules, hauteurs imposées et notes sur 100 retirés, redites remplacées par des renvois ;
+  - cas d'essai `WEB-7` et `WEB-8` écrits, non joués.
+
 - **Lot 7 : skills du site complet (`#242` à `#247`, `#249`, `#257`)** : arborescence construite et testée (`ux-forms-navigation` fiche 14 et gabarit) ; écrans et états à prévoir (`ux-ui-design` fiche 26) ; audit d'un site par son adresse avec relevé passif `audit_url.py` (`full-project-audit` fiche 03) ; choix et lecture des outils de mesure et d'écoconception (`qa-perf-observability` fiche 05) ; recette des cookies jouée dans un navigateur, `recette-cookies.mjs` (`legal-compliance` fiche 06) ; indexable et indexé distingués (`seo-geo`), HTTPS précisé (`clean-code-security`), inventaire des transitions (`ux-motion-design`). Cas `WEB-1` à `WEB-6` écrits, non joués.
 
 - **Lot 6 : consolidation du cahier des charges (`#260`)** : cinq gabarits d'une page dans `product-spec-docs/assets/gabarits/` (brief, exigence, story, page, changement) ; fiches 01, 02 et 04 allégées, exemples marqués « fictif », seuils d'entreprise remplacés par des exigences à choisir avec protocole ; corrections (FID remplacé par INP, Tokyo UTC+9, blocs mal fermés, code Google Docs). La porte 1 devient la seule liste de contrôle, avec trois niveaux, un prototype permis avant le vert et des cas couverts selon le risque au lieu de quotas. `porte.py` : statut `differe` et option `--niveau module`. Une story est la tranche complète, découpée en lots d'un seul skill. Priorité MoSCoW motivée ; RICE seulement avec des données réelles. Questions posées une par une avec recommandation (idée d'`interview-me`, Addy Osmani, licence MIT, reformulée). Anciens noms « Skill 0 » à « Skill 5 » remplacés par les vrais noms. Huit cas `CDC-1` à `CDC-8` écrits avant la modification.
