@@ -12,15 +12,33 @@ if not exist "%ROOT%\index.html" (
   exit /b 1
 )
 
+rem Verifier si le port est deja occupe par un autre service avant de lancer ou d'ouvrir le navigateur.
+powershell -NoProfile -Command "$c = New-Object System.Net.Sockets.TcpClient; try { $c.Connect('127.0.0.1', %PORT%); $c.Close(); exit 1 } catch { exit 0 }"
+if errorlevel 1 (
+  echo Le port %PORT% est deja utilise par un autre service sur 127.0.0.1.
+  echo Fermez ce service ou relancez avec un autre port, par exemple : start.bat 9000
+  pause
+  exit /b 1
+)
+
 where py >nul 2>nul && (set "SERVER=py -3 -m http.server %PORT% --bind 127.0.0.1 --directory "%ROOT%"" & goto run)
 where python >nul 2>nul && (set "SERVER=python -m http.server %PORT% --bind 127.0.0.1 --directory "%ROOT%"" & goto run)
 where npx >nul 2>nul && (
-  echo Python introuvable : repli sur npx serve, qui peut telecharger le paquet serve@14.2.4 au premier lancement.
-  set "SERVER=npx --yes serve@14.2.4 "%ROOT%" -l tcp://127.0.0.1:%PORT%"
-  goto run
+  npx --no-install serve --version >nul 2>nul
+  if not errorlevel 1 (
+    echo Python introuvable : repli hors-ligne sur le paquet local serve.
+    set "SERVER=npx --no-install serve "%ROOT%" -l tcp://127.0.0.1:%PORT%"
+    goto run
+  )
+  echo Python est introuvable et le paquet "serve" n'est pas present dans le cache local npx.
+  echo Aucun telechargement reseau automatique n'est lance.
+  echo Installez Python 3 ^(python.org^) ou lancez manuellement en ligne :
+  echo   npx --yes serve@14.2.4 "%ROOT%" -l tcp://127.0.0.1:%PORT%
+  pause
+  exit /b 1
 )
 
-echo Aucun serveur disponible : installez Python 3 (python.org) ou Node.js (nodejs.org).
+echo Aucun serveur disponible : installez Python 3 ^(python.org^) ou Node.js ^(nodejs.org^).
 pause
 exit /b 1
 

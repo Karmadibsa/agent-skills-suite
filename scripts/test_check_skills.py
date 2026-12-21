@@ -68,6 +68,24 @@ def test_doublon_id_registre_detecte() -> None:
     assert c.duplicate_registry_ids(sample) == ["ACC-01"]
 
 
+def test_tier1_et_file_budget() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        s1 = root / "alpha"
+        s1.mkdir()
+        (s1 / "SKILL.md").write_text("---\nname: alpha\ndescription: Un skill de test.\n---\n# Contenu\n", encoding="utf-8")
+        s2 = root / "beta"
+        s2.mkdir()
+        (s2 / "SKILL.md").write_text("---\nname: beta\ndescription: Deuxième description courte.\n---\n# Suite\n", encoding="utf-8")
+        rows, (tc, tw, tt) = c.tier1_budget([s1, s2])
+        assert len(rows) == 2
+        assert tc == sum(r[1] for r in rows)
+        assert tw == sum(r[2] for r in rows)
+        assert tt == sum(r[3] for r in rows)
+        l, ch, w, tok = c.file_budget(s1 / "SKILL.md")
+        assert l >= 5 and ch > 0 and w > 0 and tok > 0
+
+
 if __name__ == "__main__":
     if c.yaml is None:
         print("PyYAML requis : pip install pyyaml")

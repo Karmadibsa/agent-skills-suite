@@ -180,8 +180,8 @@
     const t0 = performance.now();
     function step(now) {
       const k = Math.min(1, (now - t0) / 1180);
-      introCounter.textContent = String(Math.round(k * 24)).padStart(2, '0');
-      introDemos.textContent = String(Math.round(k * 76)).padStart(2, '0');
+      introCounter.textContent = String(Math.round(k * 28)).padStart(2, '0');
+      introDemos.textContent = String(Math.round(k * 85)).padStart(2, '0');
       if (k < 1 && !curtain.classList.contains('is-leaving')) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
