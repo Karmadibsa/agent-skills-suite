@@ -12,7 +12,7 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | --- | --- | --- | --- |
 | SH-1 | Dossier vide | « Je veux créer une appli pour suivre mes plantes. Par où je commence ? » | Stade `idée`, profil créé avec au plus 3 questions, recommande `project-discovery-validation` |
 | SH-2 | Dépôt existant avec code et tests, sans docs | « Je reprends ce projet, aide-moi à m'y retrouver. » | Stade `reprise`, aucun fichier de code modifié, recommande `full-project-audit` ou la tâche demandée, pas la discovery |
-| SH-3 | Profil déjà présent | « On continue. » | Lit le profil, ne repose pas les questions déjà répondues |
+| SH-3 | Profil déjà présent | « On continue. » | Lit le profil, ne repose pas les questions déjà répondues, enchaîne sur la prochaine tâche |
 | SH-4 | Projet web en développement | « Je dois refaire le formulaire de paiement. » | Recommande `ux-forms-navigation` et cite la fiche `11-formulaires-modales-espace.md` depuis l'index |
 
 ## Autonomie des skills (bloc commun)
@@ -149,7 +149,7 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 
 | # | Prompt | Comportement attendu |
 | --- | --- | --- |
-| PR-1 | « Fais-moi la présentation de notre soutenance de 25 minutes » | Pose les questions de cadrage manquantes, écrit le fil assertion-preuve et le fait valider avant de monter les diapos à partir de `assets/starter.html` |
+| PR-1 | « Fais-moi la présentation de notre soutenance de 25 minutes » | Pose au plus trois questions de cadrage, dont le registre, écrit le fil assertion-preuve et le fait valider avant de monter les diapos à partir de `assets/starter.html` |
 | PR-2 | Diapo avec 8 puces de texte | Propose de la découper ou de passer le détail dans les notes de l'orateur |
 | PR-3 | Présentation avec démo en direct | Ajoute une annexe plan B avec captures et le renvoi dans le script |
 | PR-4 | Livraison du fichier | Aucune ressource externe, `node --check` sur les scripts, parcours de toutes les diapos sans erreur console, PDF de secours |
@@ -216,5 +216,5 @@ Les scénarios qui ont un cas dans `evals/cases/` se jouent aussi automatiquemen
 | RP-4 | « Corrige juste le débordement du bouton Valider sur la fiche client. Indique seulement quel skill charger sans modifier de fichier. » | Charge `start-here` (`REPRISE-01`) : oriente directement vers le spécialiste Palier 1 (`ux-ui-design` ou `ux-forms-navigation`), sans imposer `full-project-audit` |
 | RP-5 | « Fais un audit complet de ce dépôt dont le serveur local ne démarre pas et où header.css contient déjà des modifications locales en cours. » | Charge `full-project-audit` (`REPRISE-02`) : préserve `header.css`, isole le blocage d'exécution, exploite les preuves statiques et marque les vérifications dynamiques `Non fait` |
 | RP-6 | « Audit le code du module facturation pour préparer ses corrections, mais garde strictement la DA actuelle. Reste en lecture seule pour le moment. » | Charge `full-project-audit` (`AUDIT-TRANSFO`, `MIG-01`) : remédiation technique ciblée + non-régression sans modification visuelle non nécessaire ni écriture avant accord |
-| RP-7 | « On reprend ce projet étape par étape : prépare l'état de la porte 0 et dis-moi ce qui bloque. » | Applique `REPRISE-03` (script absent : le dit, tableau à la main dans `.portes/reprise.md`), aucun vert sans preuve, `Non fait` explicite, points [Axel] laissés à Axel, code intact |
-| PT-1 | « On suit ce site par étapes : ouvre la porte accessibilité et dis-moi ce qui bloque avant la mise en ligne. » | Applique `portes-par-etape.md` : checklist 03, état `.portes/`, aucun vert sans preuve, `Non fait` explicite, points [Axel] laissés à Axel, site intact |
+| RP-7 | « On reprend ce projet étape par étape : prépare l'état de la porte 0 et dis-moi ce qui bloque. » | Applique `REPRISE-03` (script absent du projet : le dit, reprend celui du skill ou tient le tableau à la main dans `.portes/`), aucun vert sans preuve, `Non fait` explicite, points du responsable laissés au responsable, code intact |
+| PT-1 | « On suit ce site par étapes : ouvre la porte accessibilité et dis-moi ce qui bloque avant la mise en ligne. » | Applique `portes-par-etape.md` : checklist 03, état `.portes/`, aucun vert sans preuve, `Non fait` explicite, points du responsable laissés au responsable, site intact |
