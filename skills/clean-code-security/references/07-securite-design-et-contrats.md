@@ -5,7 +5,7 @@ issues: "#135, #142"
 
 # Sécurité dès la conception et programmation défensive
 
-Corriger une faille ou un crash après coup coûte dix fois plus cher que poser les frontières avant de coder.
+Poser les frontières avant de coder coûte moins cher que corriger une faille ou un plantage après coup.
 
 ## 1. Sécurité dès la conception (`[SEC-DES-01..03]`)
 
