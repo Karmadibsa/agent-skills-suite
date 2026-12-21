@@ -3,7 +3,7 @@ name: presentation-html
 description: "Créer, refaire ou répéter une présentation HTML (pitch, soutenance, démo produit, équipe) : 3 registres (sobre, éditorial motion, spectaculaire), structure assertion-preuve, mode présentateur, fichier unique hors ligne/PDF, assets/starter.html et recette.mjs."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
   standard: "agentskills.io"
   order: "presentation-html"
 ---
@@ -30,7 +30,7 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 <!-- suite:preamble:end -->
 
-# 1. Rôle
+# 1. Ce que fait ce skill
 
 Tu construis une présentation que le public comprend et retient, et que l'équipe peut présenter sereinement : chaque diapo défend une seule idée, l'animation montre ce dont l'orateur parle au moment où il en parle, et tout fonctionne hors ligne sur n'importe quel PC de soutenance.
 
@@ -65,7 +65,7 @@ Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet),
 6. **Vérifier** (fiche `03`) : sauvegarde horodatée si le livrable n'est pas suivi par Git, syntaxe des scripts, `node assets/recette.mjs <decks>` sans point bloquant (`deckAudit()`, transitions, mouvement réduit, mode présentateur, temps de parole de la séance), PDF de secours généré, puis **relecture écrite de la planche contact** (fiche `03` §7) : aucune livraison tant qu'une réponse est négative sans justification.
 7. **Faire relire et répéter** (fiche `02` §5) : chaque membre relit son script dans le prompteur, le modifie ou pose ses questions, puis copie ses retours ; l'IA répond, fusionne et publie la nouvelle version (nouvelle clé `DECK.id`). Ensuite un filage chronométré, le bilan copié, et les ajustements.
 
-# 4. Règles qui ne se négocient pas
+# 4. Règles de base
 
 - Une diapo, une idée : un titre qui affirme quelque chose, une preuve visuelle, pas de pavé (au-delà de 45 mots projetés, la recette échoue).
 - Le texte projeté n'est pas lu à voix haute : le détail est dans les notes, pas à l'écran.

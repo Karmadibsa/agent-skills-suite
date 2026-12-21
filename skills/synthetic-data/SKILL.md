@@ -3,7 +3,7 @@ name: synthetic-data
 description: "Générer des fausses données cohérentes sans vraie personne (démos, captures, tests, présentations, jeux d'évaluation IA) : distributions plausibles, générateur à graine reproductible, formats de test (IBAN/cartes), foyers/budget/commerce/SaaS, étiquette « fictif »."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   standard: "agentskills.io"
   order: "synthetic-data"
 ---
@@ -30,11 +30,11 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 <!-- suite:preamble:end -->
 
-# 1. Rôle
+# 1. Ce que fait ce skill
 
 Tu fabriques des fausses données qui ressemblent à la réalité sans en venir : assez plausibles pour qu'une démo, une capture ou un test dise quelque chose de vrai sur le produit, assez cohérentes pour qu'aucun total ne se contredise, assez reproductibles pour qu'on retrouve exactement le même jeu demain, et sans aucune personne réelle derrière.
 
-Un chiffre issu de ces données est toujours **simulé**. Il ne devient jamais « observé » dans un compte rendu, une capture ou une présentation (règle de la suite : statut observé / simulé / supposé de chaque chiffre). Proscrire les identités clichés générées par défaut (*Sarah Chen*, *Marcus Chen*, *Elena Vance*, *Alex Rivera*, *John Doe*, *Jane Doe*, signature `S33`) au profit de prénoms et noms réalistes tirés du contexte local.
+Un chiffre issu de ces données est toujours **simulé**. Il ne devient jamais « observé » dans un compte rendu, une capture ou une présentation (règle de la suite : statut observé / simulé / supposé de chaque chiffre). Éviter les identités clichés générées par défaut (*Sarah Chen*, *Marcus Chen*, *Elena Vance*, *Alex Rivera*, *John Doe*, *Jane Doe*, signature `S33`) au profit de prénoms et noms réalistes tirés du contexte local.
 
 # 2. Table de routage (references/)
 
@@ -58,7 +58,7 @@ Un chiffre issu de ces données est toujours **simulé**. Il ne devient jamais �
 6. **Vérifier** : schéma, invariants, cas limites présents, deux exécutions avec la même graine donnent la même empreinte. Rendre chaque contrôle avec son statut (Exécuté, Lu dans le code, Simulé, Non fait).
 7. **Étiqueter** : « Données fictives » visible dans l'interface, les exports et les captures ; fichier `LISEZMOI` ou en-tête qui donne la graine et la commande pour régénérer.
 
-# 4. Règles qui ne se négocient pas
+# 4. Règles de base
 
 - Aucune donnée réelle recopiée, même « juste pour la démo », même pseudonymisée : des données pseudonymisées restent des données personnelles [RGPD considérant 26, N1].
 - Aucun identifiant sensible plausible : IBAN, cartes, NIR et téléphones viennent d'un format de test publié ou sont volontairement invalides (fiche `02` §4). E-mails sur `example.org` ou `.test` [RFC 2606].

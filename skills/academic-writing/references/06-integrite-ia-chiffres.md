@@ -15,7 +15,7 @@ Statut : référentiel Écrit académique · Skill : academic-writing. Sources a
 | Citation secondaire déguisée | Citer l'original sans l'avoir lu, en recopiant la référence d'un autre | Manquement à l'intégrité (fiche `03` §3) |
 | Auto-plagiat | Réutiliser son propre travail déjà rendu ou publié sans le signaler | Interdit sauf accord ; signaler explicitement (« Cette section reprend et met à jour le livrable 1, § 2 ») [Roig 2015, N3] |
 | Achat, rédaction par un tiers ou par une IA non déclarée | Rendre un texte qu'on n'a pas produit | Fraude |
-| Fabrication ou falsification | Inventer ou modifier des données, des entretiens, des références | Fraude, la faute la plus grave [Charte nationale de déontologie 2015, N1] |
+| Fabrication ou falsification | Inventer ou modifier des données, des entretiens, des références | Fraude, parmi les fautes les plus graves [Charte nationale de déontologie 2015, N1] |
 
 Le droit de **courte citation** (CPI art. L122-5, 3°, a) autorise à citer un extrait court, justifié par le caractère critique, pédagogique ou scientifique de l'œuvre qui l'incorpore, avec le nom de l'auteur et la source [N1]. Une figure reprise telle quelle relève du même régime : source sous la figure, et autorisation si la reprise dépasse la citation (figure entière d'un ouvrage commercial dans un document diffusé publiquement).
 

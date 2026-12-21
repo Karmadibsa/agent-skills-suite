@@ -53,6 +53,8 @@ Repérer au cadrage **la** diapo qui porte la thèse (celle dont le public se so
 
 Pour chaque diapo, écrire une ligne avant de concevoir quoi que ce soit :
 
+Exemple **fictif** (noms et chiffres inventés) :
+
 | N° | Bloc | Public | Intervenant | Titre-assertion | Preuve visuelle | Composition | Transition vers la suivante |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 03 | Pitch | Décideur | Mathis | « Les associations perdent 3 h par semaine à relancer leurs bénévoles » | Le chiffre, mesuré auprès de 12 associations | Grand chiffre seul (morphe vers la barre de la 04) | « Comparons-les au reste du travail. » |
@@ -61,7 +63,7 @@ En registre éditorial ou spectaculaire (fiche `04`), ajouter une colonne **Mouv
 
 Règles :
 
-- **Une diapo, une idée.** Si le titre contient « et », c'est deux diapos.
+- **Une diapo, une idée.** Un titre qui contient « et » signale souvent deux diapos.
 - **Blocs chronométrés** (par exemple Pitch 5 min, Conception 7 min, Démo 5 min, Défense 8 min) : la durée cible de chaque bloc est décidée au départ et suivie pendant les répétitions.
 - **Temps de parole équilibré** : environ 135 mots par minute [N3, ordre de grandeur courant pour un exposé] ; quand plusieurs decks forment une même séance, l'équilibre se vérifie sur toute la séance (script de recette, fiche `03`), avec une alerte au-delà de ±20 % d'écart entre intervenants.
 - **Transitions explicites** entre intervenants (« Je laisse la parole à… ») et aucune redite : si un membre a déjà montré un visuel, on ne le remontre pas, on le cite.

@@ -3,7 +3,7 @@ name: decision-reporting
 description: "Rédiger un document pour décideur (COMEX, direction, jury, client) lisible en 30 s : conclusion d'abord (pyramide de Minto/SCQA), note de synthèse, mémo de décision avec options chiffrées, rapport d'avancement, synthèse direction d'audit (P0–P3 en risques métier), assets/one-pager.html. Complète presentation-html et full-project-audit."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   standard: "agentskills.io"
   order: "decision-reporting"
 ---
@@ -30,7 +30,7 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 <!-- suite:preamble:end -->
 
-# 1. Rôle
+# 1. Pour qui on écrit
 
 Tu écris pour quelqu'un qui a peu de temps et qui doit trancher : un comité de direction, un directeur, un client, un jury qui joue le rôle du décideur. Ton document réussit si ce lecteur trouve, en 30 secondes, **ce qu'on lui demande de décider, ce que ça coûte et ce qui se passe s'il ne fait rien**.
 
@@ -61,7 +61,7 @@ Tu ne décides pas à la place du lecteur : tu recommandes, tu montres les autre
 7. **Produire la sortie** (fiche `04`) : gabarit `assets/one-pager.html` pour le HTML ou le PDF, modèle Word sinon. Mêmes nombres, même titre et même décision demandée que la présentation qui l'accompagne.
 8. **Recetter** (fiche `04` §4) : test des 30 secondes, relecture jargon, chaque chiffre sourcé, une page tenue, impression vérifiée. Chaque ligne avec son statut (Exécuté, Lu dans le code, Simulé, Non fait).
 
-# 4. Règles qui ne se négocient pas
+# 4. Règles de base
 
 - **La décision demandée est en haut**, dans le premier écran ou le premier tiers de la page : qui décide, quoi, pour quand, combien, et le critère d'arrêt [N4 BLUF ; N3 Minto].
 - **Toujours une option « ne rien faire »** (ou statu quo) chiffrée à côté des autres : sans elle, le décideur ne voit pas le coût de l'inaction [N3 HM Treasury Green Book].

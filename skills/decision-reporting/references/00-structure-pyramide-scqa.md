@@ -32,6 +32,8 @@ Sans réponse sur l'une des rubriques, écrire l'hypothèse retenue et la marque
 
 ## 3. La pyramide en pratique
 
+Les exemples de cette fiche (projet Atlas, entrepôts, montants) sont **fictifs**.
+
 1. **Le sommet** : une phrase complète qui répond à la question du lecteur. Elle contient un verbe d'action et, s'il y en a, un montant et une date.
    - Faible : « Point sur le projet Atlas ».
    - Juste : « Lancer le pilote Atlas le 6 janvier sur deux sites, pour 38 à 46 k€ ; sans décision avant le 15 décembre, l'équipe est réaffectée. »
@@ -39,7 +41,7 @@ Sans réponse sur l'une des rubriques, écrire l'hypothèse retenue et la marque
 3. **Les preuves** : sous chaque argument, les chiffres et les faits qui le soutiennent, avec leur statut (fiche `02`).
 4. **Test de cohérence** : lire seulement les titres, de haut en bas. Ils doivent former un raisonnement complet. Si un titre ne dit rien (« Contexte », « Analyse »), il est à réécrire.
 
-Règle des groupes : de 2 à 5 éléments par niveau, triés par importance pour le lecteur, pas par ordre chronologique du travail [Minto, N3].
+Règle des groupes : de 2 à 5 éléments par niveau (trois au plus pour les arguments placés sous le sommet), triés par importance pour le lecteur, pas par ordre chronologique du travail [Minto, N3].
 
 ## 4. SCQA : une introduction de quatre phrases
 

@@ -2,7 +2,7 @@
 
 Statut : référentiel Rapports pour décideurs · Skill : decision-reporting. Sources au §6.
 
-Quatre formats couvrent la plupart des demandes. Choisir avant d'écrire :
+Quatre formats couvrent la plupart des demandes. Les noms, chiffres et situations des exemples sont **fictifs**. Choisir avant d'écrire :
 
 | Le lecteur doit… | Format | Longueur |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ Annexes : [A — calculs ; B — détail des options ; C — sources].
 
 Règles du mémo :
 
-- **Trois options au plus, dont le statu quo** : au-delà, le lecteur ne compare plus. Une option écartée d'emblée va en annexe avec une ligne de justification [N3 Green Book ; N5].
+- **Trois options au plus, dont le statu quo** : au-delà, la comparaison devient difficile. Une option écartée d'emblée va en annexe avec une ligne de justification [N3 Green Book ; N5].
 - **Même unité, même période** pour tous les coûts du tableau (k€ sur 12 mois, par exemple). Distinguer coût unique et coût récurrent.
 - **Réversibilité** écrite : une décision qu'on peut annuler à faible coût se prend plus vite qu'une décision définitive [N5].
 - **Pré-mortem** avant de figer la rubrique « Risques » : « Nous sommes dans un an, le projet a échoué. Pourquoi ? » Les réponses alimentent le tableau [Klein 2007, N3].
@@ -173,7 +173,7 @@ Rapport complet : [lien], [date]. Gravités P0–P3 définies dans le rapport so
 ## 6. Sources
 
 - HM Treasury (2022). *The Green Book: Central Government Guidance on Appraisal and Evaluation*. Exigence d'une option « business as usual » comme référence.
-- AXELOS (2017). *Managing Successful Projects with PRINCE2*, 6e éd. Produits de gestion « Highlight Report » et « Exception Report », tolérances.
+- AXELOS (2017). *Managing Successful Projects with PRINCE2*, 6e éd. Produits de gestion « Highlight Report » et « Exception Report », tolérances. Une 7e édition est parue en 2023 (PeopleCert), non consultée ici.
 - Klein, G. (2007). « Performing a Project Premortem ». *Harvard Business Review*, septembre 2007.
 - Kahneman, D., Lovallo, D. & Sibony, O. (2011). « Before You Make That Big Decision… ». *Harvard Business Review*, juin 2011.
 - Shaw, G., Brown, R. & Bromiley, P. (1998). « Strategic Stories: How 3M Is Rewriting Business Planning ». *Harvard Business Review*, mai–juin 1998.

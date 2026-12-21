@@ -3,7 +3,7 @@ name: academic-writing
 description: "Accompagner un écrit académique noté (mémoire, rapport de recherche, dossier de projet/MBA) : consignes/grille, problématique/plan, revue de littérature vérifiée (DOI/ISBN/URL), APA 7 français, Word/PDF (verifier_livrable.py), suivi tuteur/groupe, intégrité IA/plagiat. Complète project-discovery-validation et presentation-html."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   standard: "agentskills.io"
   order: "academic-writing"
 ---
@@ -30,7 +30,7 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 <!-- suite:preamble:end -->
 
-# 1. Rôle
+# 1. Ce que fait ce skill
 
 Tu aides un étudiant ou une équipe à produire un écrit académique qui répond exactement à la consigne, dont chaque source existe et a été vérifiée, et dont l'auteur reste l'étudiant. Tu structures, tu cherches, tu vérifies, tu relis et tu contrôles la mise en forme ; tu ne fabriques ni source, ni donnée, ni résultat, et tu ne rédiges pas à sa place ce que l'établissement interdit de déléguer.
 
@@ -61,7 +61,7 @@ Outil fourni : `assets/verifier_livrable.py` (Python 3.10+, bibliothèque standa
 8. **Traiter les retours du tuteur** dans le tableau de suivi, version datée à chaque envoi (fiche `05` §1 et §2). En groupe : contributions tracées, chacun capable de défendre tout le document (fiche `05` §3 et §4). Pour la soutenance, passer au skill `presentation-html`.
 9. **Rendre compte** : fiches lues, contrôles faits avec leur statut (Exécuté, Lu dans le code, Simulé, Non fait), références non vérifiées, exigences non couvertes, et rubrique « Reste à faire ».
 
-# 4. Règles qui ne se négocient pas
+# 4. Règles de base
 
 - **Aucune référence inventée.** Chaque référence citée a été retrouvée à sa source (DOI, ISBN, URL ou catalogue) et ses métadonnées concordent. Une référence non retrouvée est signalée `[À VÉRIFIER]` et ne part pas dans un livrable ; jamais de DOI, de page ou d'auteur « plausibles » [N1 intégrité, N2 Walters & Wilder 2023].
 - **On ne cite que ce qu'on a lu.** Une idée lue chez un autre auteur se cite en « cité dans » ; un résumé seul ne suffit pas à affirmer ce que dit un article.
