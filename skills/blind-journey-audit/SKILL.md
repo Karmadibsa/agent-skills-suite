@@ -48,7 +48,7 @@ Objectifs : repérer les frictions avant les tests avec de vraies personnes ; cl
 
 # 3. Workflow
 
-1. **Cadrer** : but de l'app, public, valeurs (principes UX, ton, couleurs sémantiques, règles RGPD), parcours à couvrir. Demander au plus 3 questions, sinon déduire du dépôt.
+1. **Cadrer** : but de l'app, public, valeurs (principes UX, ton, couleurs sémantiques, règles RGPD), parcours à couvrir. Déduire du dépôt d'abord ; demander au plus 3 questions uniquement si un point critique manque.
 2. **Lire le code réel** : routes, écrans, libellés exacts, boutons, états (vide, erreur, chargement, hors ligne), effet de chaque clic. Écrire ce qui existe, pas ce qui est prévu. Noter `fichier:ligne` pour chaque écran dans une liste à part, hors prompt. Un écran non lu est écrit « non décrit », jamais deviné.
 3. **Rédiger** avec `references/01-gabarit-prompt.md`. Pièges volontaires : facultatifs, glissés sans les signaler, listés à part pour mesurer la fiabilité de l'IA.
 4. **Relire avant remise** : aucune URL, aucun identifiant, aucune donnée réelle ; les libellés collent au code ; le prompt est lisible seul. Indiquer en fin de réponse ce qui est Exécuté, Lu dans le code, Non fait.

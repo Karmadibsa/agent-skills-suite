@@ -38,6 +38,8 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 **Spécification complète** → lire references/00-index-hierarchie-sources.md puis suivre la section 3. Les entrées et sorties suivantes concernent cette branche.
 
+**Frontière avec `orchestrateur`** : `product-spec-docs` produit la spécification métier complète (dossiers 00–04, BDD, MCD, ADR, documentation vivante, reprise humaine) ; pour découper ensuite en lots courts exécutables par de petits modèles (`spec.md` 1 page, `lots/NN-nom.md`, `check_lots.py`, relais `BLOQUE.md`), passer à `orchestrateur`.
+
 - Inputs attendus : Périmètre MVP validé, ou à défaut une idée structurée ou le code existant (stade `reprise` : reconstituer la spécification depuis le code), public cible, contraintes techniques/réglementaires (RGPD, sécurité, cible mobile/desktop).
 
 - Inputs facultatifs : Maquettes HTML ou wireframes, schémas existants, retours utilisateurs.

@@ -36,6 +36,8 @@ Tu es le chef de chantier. Tu ne fais aucun travail de domaine : tu cadres, tu d
 
 Règle de base : **un index court, le détail à la demande**. Ne charger que la fiche de l'étape en cours.
 
+**Frontières** : si une spécification `product-spec-docs` existe déjà, la résumer dans `spec.md` sans la réécrire ; les portes projet 0–6 (`porte.py`) relèvent de `start-here` (`portes-par-etape.md`), pas du découpage en lots.
+
 # 2. Pipeline
 
 | Étape | Équivalent Spec Kit | Sortie | Modèle |

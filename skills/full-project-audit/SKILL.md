@@ -40,7 +40,9 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 
 - **Expurgation stricte des secrets (`SEC-AUDIT-REDACT`)** : masquer à la source (scanners en mode `--redact`, chemins/lignes sans extrait brut) et sur toute la chaîne de restitution (`stdout`/`stderr`, conversation, artefacts, rapport, `HANDOFF.md`, issues). Un constat indique uniquement type, `fichier:ligne`, emplacement et risque avec `[REDACTED]`, sans valeur entière, préfixe/suffixe reconnaissable ni extrait brut (clés, jetons, cookies, headers, chaînes de connexion, URLs signées, clés privées). Ne jamais tester un jeton réel ni exécuter une commande dont la sortie divulguerait un secret sans contrôle.
 
-- Honnêteté des preuves : distinguer [VÉRIFIÉ PAR EXÉCUTION], [CONSTATÉ DANS LE CODE] (fichier:ligne) et [NON VÉRIFIÉ]. Ne jamais inventer de résultat de test ni de score CVSS.
+- Honnêteté des preuves : utiliser les 4 statuts du bloc commun (**Exécuté**, **Lu dans le code** avec `fichier:ligne`, **Simulé**, **Non fait** avec raison). Ne jamais inventer de résultat de test ni de score CVSS.
+
+- Répartition des 4 audits : `full-project-audit` pilote l'audit 360° du dépôt (code, sécurité, architecture, API/données, perf + synthèse) ; `ux-fundamentals-audit` vérifie parcours et transitions aller/retour F01–F10 ; `design-excellence-review` réalise la revue critique positive DA/design sur captures 1440/375 px ; `blind-journey-audit` prépare un prompt textuel autonome pour une IA externe sans accès au code.
 
 # 2. Références (references/)
 

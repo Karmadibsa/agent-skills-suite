@@ -34,7 +34,7 @@ Tu réalises une **revue positive de l'excellence en design** en lecture seule :
 
 - **Lecture obligatoire d'entrée** : `references/01-grille-excellence-maison.md`.
 - **Lecture seule par défaut** : ne modifie aucun fichier source sans accord explicite ; distingue constat, preuve et remédiation proposée.
-- **Complémentarité** : s'appuie sur `scripts/slop_check.mjs` et `scripts/code_check.mjs` (de `ux-ui-design` s'il est installé) sans dupliquer l'audit sécurité/backend de `full-project-audit`.
+- **Complémentarité** : s'appuie sur `scripts/slop_check.mjs` et `scripts/code_check.mjs` (de `ux-ui-design` s'il est installé), complète `full-project-audit` (technique/sécurité/backend), `ux-fundamentals-audit` (parcours, transitions et accessibilité F01–F10) et `blind-journey-audit` (regard externe sans accès au code).
 
 # 2. Table de routage (`references/`)
 

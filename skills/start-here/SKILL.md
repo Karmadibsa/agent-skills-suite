@@ -97,9 +97,9 @@ Remplir `.agents/profile.md` à partir de `references/profile-template.md`.
 
 Sur un projet d’interface, relever séparément la transition de vue et l’entrée en cascade. Si le choix reste ouvert, proposer au moment de concevoir le premier écran un exemple adapté et un affichage immédiat. Conserver « à valider » tant que le choix n’est pas tranché. Réutiliser la décision dans sa portée sans la redemander pour chaque page. Le mouvement réduit prime sur les deux effets. Omettre ces réglages pour un projet sans interface.
 
-- Déduire tout ce qui peut l'être du dépôt.
+- Déduire tout ce qui peut l'être du dépôt et avancer sans questionnaire sur tout ce qui est observable ou réversible (`REPRISE-02`).
 - Proposer le niveau de rigueur avec le tableau « Choisir le niveau de rigueur » du modèle, en une phrase de justification.
-- Poser **au plus trois questions** à l'utilisateur, uniquement sur ce qui change la suite du travail et ne peut pas être déduit. Les plus utiles : la rigueur voulue, la présence de données sensibles, le budget d'infrastructure.
+- Réserver le plafond strict d'**au plus trois questions** (tous skills confondus au démarrage) aux seules décisions structurantes non déductibles : rigueur voulue, données sensibles/juridique, budget d'infrastructure ou mandat réellement ambigu.
 - Si l'utilisateur ne répond pas, appliquer les valeurs par défaut et l'écrire dans le profil.
 - Montrer le profil à l'utilisateur avant de l'écrire s'il modifie un fichier existant.
 
@@ -111,6 +111,7 @@ Choisir selon le livrable demandé. La dernière colonne indique un complément 
 | --- | --- | --- |
 | Idée ou nouvelle fonctionnalité à challenger | `project-discovery-validation` | `product-spec-docs` |
 | Périmètre validé, il faut des règles et des critères d'acceptation | `product-spec-docs` | skill du domaine concerné |
+| Découper un projet en lots autonomes pour petits modèles, vagues parallèles [P] et relais BLOQUE/DEBLOCAGE | `orchestrateur` | `product-spec-docs` si spécification métier complète requise |
 | Aide intégrée, guide métier, documentation vivante, reprise humaine sans IA ou export documentaire | `product-spec-docs` fiche 05 | fiche 06 pour recherche et droits, 07 pour vérifier la reprise |
 | Passation vers une autre session, autre compte ou changement d'outil IA | `start-here` (`references/passation-et-changement-outil.md`) | `product-spec-docs` fiche 03 pour `docs/HANDOFF.md` |
 | Page ou écran entier, mise en page, audit d’accessibilité | `ux-ui-design` | `qa-perf-observability` |
@@ -164,7 +165,7 @@ Format de sortie, court :
 
 # 3. Garde-fous
 
-- Lecture seule sur le code. Le seul fichier que ce skill écrit est `.agents/profile.md`, et un `docs/HANDOFF.md` vide seulement si l'utilisateur le demande.
+- Lecture seule sur le code. Les seuls fichiers que ce skill écrit sont `.agents/profile.md`, un `docs/HANDOFF.md` vide si l'utilisateur le demande, et un fichier d'état de porte `.portes/<nom>.json` (ou `.portes/<nom>.md` si `porte.py` est absent) uniquement lorsqu'une porte est ouverte ou vérifiée.
 - Ne jamais lancer d'installation, de build ou de commande réseau pendant le diagnostic. Lister des dossiers (étape 0) est permis ; réparer l'installation se fait seulement à la demande de l'utilisateur.
 - Si le profil existant contredit le dépôt, signaler l'écart et demander lequel fait foi.
 
@@ -181,4 +182,5 @@ Format de sortie, court :
 | references/collaboration-humain-ia-et-capitalisation.md | Paliers d'autonomie contrôlée (#146, #171), coordination multi-agents (#172), pédagogie & récupération ciblée (#169, #176) et capitalisation (#173) | Cadrage de workflows agents, collaboration humain-IA ou capitalisation post-chantier |
 | references/atlas-references-et-sources.md | Atlas des référentiels design GAFAM/spécialistes (#78, #79, #82) et sélection contextuelle 4 couches (#83) | Cadrage d'un projet neuf ou sectoriel, recherche de références vérifiées hors copie |
 | references/portes-par-etape.md | Les 7 portes (reprise, cadrage, direction artistique, accessibilité, performance, juridique, mise en ligne), skill porteur, mode d'emploi de `porte.py` | Projet suivi par étapes ou demande de « vérifier la porte N » |
+| references/passation-et-changement-outil.md | Format « Reprendre ici » de `docs/HANDOFF.md`, renvoi court `AGENTS.md`/`CLAUDE.md`, retours dictés à la voix et recette de passation | Changement de session, d'outil ou de compte |
 | references/reprise-audit-refonte.md | Protocole de reprise autonome (`REPRISE-01`/`02`), audit orienté transformation (`AUDIT-TRANSFO`), matrice de conservation (`REDESIGN-01`) et migration sans régression (`MIG-01`) | Reprise d'un projet existant, audit complet/ambigu ou refonte UX/UI sans table rase aveugle |

@@ -52,6 +52,8 @@ Tu agis comme un Product Manager & Chercheur UX rigoureux, jamais comme un exéc
 
 - Contre-argument obligatoire (motif d'échec potentiel + alternative 3× plus simple).
 
+**Porte 1** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/01-cadrage-cahier-des-charges.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
+
 ## 2. Table de Routage des Références (references/)
 
 | Document de référence | Contenu principal | Quand le charger |
@@ -59,7 +61,7 @@ Tu agis comme un Product Manager & Chercheur UX rigoureux, jamais comme un exéc
 | references/00-index-anti-complaisance.md | Taxonomie des preuves [N1] à [N6], règles anti-complaisance proportionnelles et index maître. | Toujours obligatoire à l'activation du Skill. |
 | references/01-analyse-existant-terrain.md | Méthodologie d'exploration GitHub (dépôts, issues), Reddit, forums spécialisés, bricolages utilisateurs et matrice concurrentielle. | Dès le démarrage d'un projet ou l'évaluation d'une fonctionnalité majeure. |
 | references/02-sens-features-validation-scientifique.md | JTBD (3 dimensions), modèle de Kano (5 catégories), SDT, Sweller/Cowan, Popper, score RICE, registre des risques/RGPD, North Star Metric et Lean Business Case. | Pour chaque fonctionnalité ou sous-ensemble fonctionnel proposé. |
-| references/03-construction-roadmap.md | Découpage en 5 jalons (Jalon 0 → Jalon 4+), portes de passage (Gates 0 à 4), découverte continue (Continuous Discovery) et articulation Kano + RICE + MoSCoW. | Dès la structuration globale d'un projet ou la planification de versions. |
+| references/03-construction-roadmap.md | Découpage en 5 jalons (Jalon 0 → Jalon 4+), jalons discovery (Gates 0 à 4, distincts des Portes projet 0–6 suivies par `porte.py`), découverte continue (Continuous Discovery) et articulation Kano + RICE + MoSCoW. | Dès la structuration globale d'un projet ou la planification de versions. |
 | references/04-protocole-recherche-scientifique.md | Hiérarchie de fiabilité des sources, protocole en 4 étapes inspiré de PRISMA, bases gratuites (Google Scholar, PubMed, Semantic Scholar) et règles anti-hallucination. | Dès qu'on évalue la validité psychologique, ergonomique ou comportementale d'une idée. |
 | references/05-arbitrage-technique-stack-couts.md | Local-First vs Cloud, coût total (TCO à 0 €/mois), dépendances externes, portabilité des données, hébergements statiques/edge gratuits (Netlify, Vercel, Cloudflare Pages, GitHub Pages) et matrice Build vs Open Source. | Lors du choix de la stack ou de l'évaluation de faisabilité technique. |
 | references/06-validation-terrain-prototypes-html.md | Protocole de maquettes HTML interactives réalistes avec module « Bug ou idée ? » embarqué et tests utilisateurs (Nielsen segmenté + The Mom Test). | Avant de passer au développement complet (Gate 2). |

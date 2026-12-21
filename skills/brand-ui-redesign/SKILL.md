@@ -45,7 +45,7 @@ S'appuie sur `ux-art-direction` (monde visuel, planches d'ambiance, fiche `08-co
 
 # 3. Workflow strict en 6 portes
 
-Chaque porte produit un livrable court et vérifiable. Sauf mode explicitement autonome, obtenir le choix ou la validation de l'utilisateur aux **portes 2, 3 et 5** avant d'engager la suite.
+Chaque porte produit un livrable court et vérifiable. Sauf mode explicitement autonome, obtenir le choix ou la validation de l'utilisateur aux **portes 2, 3 et 5** avant d'engager la suite. Ces 6 portes internes structurent uniquement la refonte marque+UI ; elles sont distinctes des Portes projet 0–6 suivies par `porte.py` (`start-here/references/portes-par-etape.md`).
 
 1. **Porte 1 — Diagnostic, conservation (`REDESIGN-01`) & table rase raisonnée** : établir la matrice Conserver / Améliorer / Remplacer / Retirer pour séparer ce qui doit survivre (logique métier, données, contraintes `[N1]`, URL, invariants) de ce qu'on refond (image, architecture d'écrans, hiérarchie). Nommer l'univers culturel, l'ornière attendue du secteur et son contraire prévisible ; sur un outil complexe (Palier 3), synthétiser d'abord un court Référentiel d'excellence contextualisé (fiche `contextualisation-autonome` de `start-here`).
 2. **Porte 2 — Image de marque, sémiotique & logo SVG** (`references/02-identite-logo-et-semiotique.md`) : positionnement en 3 phrases, ton de voix, mots bannis, grammaire sémiotique (icônes/indices/symboles/affordances) et **système de logo SVG** (symbole + mot-symbole + favicon, versions clair/sombre/monochrome ; aucun cliché `S15` ni `S24`).
