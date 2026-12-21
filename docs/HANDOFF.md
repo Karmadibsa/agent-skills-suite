@@ -10,16 +10,18 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 | `chore/reconcile-main-dev-lot1` | `e44e705` | **Lot 1 fait** : 48 fiches `website/connaissances/`, pont panier ↔ 85 composants, fix `#237`, fix mobile `.tm-mob-fill`, scripts `index_components.py` + `--knowledge`/`--flows`/`--charts`, `run_local_checks.py`, `check_counts.py`, `--budget` Tier 1, `start.bat` fiabilisé, licence **CC BY-SA 4.0** (`MIT` code). |
 | `chore/lot2-skills-token-efficiency` | `ac32f62` | **Lot 2 fait** : contradictions trio `start-here` / `product-spec-docs` / `orchestrateur`, portes 0–6 et 4 audits résolues (`#260`) ; Tier 1 **~2 691 → ~1 784 tok (−33,7 %)** ; `index-fiches.md` **~8 416 → ~6 130 tok (−27,2 %)**, couverture **27/27 skills** (`#53`, `#54`). |
 | `chore/lot3-prototype-da-abc` | `51f236d` | Prototype DA isolé (`docs/da/prototype-lot3/`). **Rejeté / mis en pause par Axel** : ne pas intégrer dans `website/`. |
-| `chore/lot4-skills-docs-finish` | courant | Finition documentaire des skills (`AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `trace-waterfall.html`). |
+| `chore/lot4-skills-docs-finish` | courant | Consolidation skills (`#259` KPI, 4ᵉ test anti-variante), évals déclenchement **11/11 triggers OK**, sync `~/.claude/skills/` **28/28**, passation (`AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `trace-waterfall.html`). |
 
 ## 2. Vérifications exécutées & baseline tokens
 - **Exécuté** : `python scripts/run_local_checks.py` → **23/23 verts** (inclut `check_skills.py --strict`, `check_evals.py --couverture`, `check_counts.py`, `check_components.py`, `check_briques.py`, `check_graphiques.py`, `test_motion_times.mjs`, `test_feedback_security.mjs`, syntaxe JS).
 - **Exécuté** (Lot 1, avec `SMOKE_CHANNEL=chrome`) : suite Playwright complète (`test_reprise.mjs`, `test_exemples.mjs`, `test_component_studio.mjs`, `smoke_site.mjs` sur les 85 démos, `--knowledge`, `--flows`, `--charts` 25/25).
+- **Exécuté** : `python scripts/run_evals.py --id AW-1,DR-2,SD-1,TD-1,TD-4,TD-6,TR-6,TR-9,TR-11,TR-17,SG-3 --sans-juge --budget-total 3.5 --budget-cas 0.50` (`evals/resultats/20261221-215633/rapport.md`, `2,53 USD`) → **11/11 `premier_skill` exacts (100 %)**, **10/11 cas verts** (`SG-3` : faux négatif lexical du regex `/authentification|contrôle d.accès|autorisation/` face à « connexion côté serveur / vérifier les droits / protection d'accès »).
+- **Exécuté** : resynchronisation locale de `C:\Users\mompe\.claude\skills\` depuis `repo/skills/` → **28/28 skills identiques (SHA-256), 0 manquant, 0 écart**.
 - **Baseline tokens** (`python scripts/check_skills.py --budget`) :
   - Tier 1 cumulé (28 skills) : `9 662` car. · `1 372` mots · **~`1 784` tok** (max : `492` car.).
-  - `skills/start-here/references/index-fiches.md` : `292` l. · `34 480` car. · `4 715` mots · **~`6 130` tok** (27/27 skills).
-  - Total `SKILL.md` (28) : `2 756` l. · `39 991` mots · **~`51 987` tok**.
-- **Non fait** : évals LLM payantes (`run_evals.py` — requiert accord quota) ; mise à jour du cache Playwright `chromium_headless_shell-1255` (`1243` présent, contourné via `SMOKE_CHANNEL=chrome`).
+  - `skills/start-here/references/index-fiches.md` : `292` l. · `34 480` car. · `4 714` mots · **~`6 128` tok** (27/27 skills).
+  - Total `SKILL.md` (28) : `2 757` l. · `40 059` mots · **~`52 075` tok**.
+- **Non fait** : évals LLM avec juge IA (`--sans-juge` utilisé pour ce lot de déclenchement) et 2 cas restants des 13 descriptions condensées (`PR-1`/`PR-9` `presentation-html`, `ORC-1` `orchestrateur`) ; mise à jour du cache Playwright `chromium_headless_shell-1255` (`1243` présent, contourné via `SMOKE_CHANNEL=chrome`).
 
 ## 3. Règles du propriétaire (Axel)
 - **Priorité** : terminer et éprouver d'abord les **skills**, avant de reprendre la DA, le logo et la vitrine (`website/`).
@@ -40,6 +42,6 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 
 ## 6. Décisions en attente (regroupées)
 1. Arbitrer l'écart **`catalogue.jsonl` (80) vs `catalog.js` (85)** (importer les 4 démos de `dev` → 89 composants, ou aligner sur 85).
-2. Choisir les prochains chantiers **skills** prioritaires (ex. évals LLM ciblées `#8`/`#32`/`#54` sur accord quota, reprise humaine à froid `#225`, ou consolidation d'un skill précis).
+2. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, assouplissement du regex lexical de `SG-3`, ou reprise humaine à froid `#225`).
 3. Après stabilisation des skills : reprendre **DA, logo, sitemap et vitrine `website/`** en appliquant intégralement les skills maison.
 4. Déverrouiller et fusionner sur `main` uniquement après validation explicite d'Axel.

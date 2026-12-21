@@ -1,6 +1,6 @@
 # 11 — Mesures justes, KPI orientés décision et qualité des données
 
-À charger pour choisir des indicateurs, concevoir un tableau de bord ou vérifier la fiabilité de données affichées (issues #147, #148, #160).
+À charger pour choisir des indicateurs, concevoir un tableau de bord ou vérifier la fiabilité de données affichées (issues #147, #148, #160, #259).
 
 ## 1. Types de données et agrégations valides (#147)
 
@@ -17,6 +17,14 @@
 | KPI-01 | [N4] | Tout indicateur affiché a une **décision associée** (« si ça passe sous X, on fait Y »), une définition exacte et un propriétaire | Tuile « Utilisateurs inscrits depuis toujours » sans aucune action possible | Chaque KPI du brief indique la décision qui en dépend |
 | KPI-02 | [N3] | Associer un **garde-fou** à tout indicateur cible pour prévenir les effets pervers (loi de Goodhart / effet proxy) | Optimiser la vitesse de réponse au détriment du taux d'erreur ou de résolution | Paire « indicateur visé + garde-fou qualité/risque » documentée |
 | KPI-03 | [N4] | Séparer vue opérationnelle (« agir maintenant ») et vue analytique (« comprendre une tendance ») et mentionner source et fraîcheur des données | Mélanger alertes temps réel et bilan trimestriel sans date de mise à jour | Horodatage de fraîcheur visible et type de vue annoncé |
+| KPI-04 | [N3] | Interdire tout score global composite masquant un défaut critique : exposer séparément les blocants P0 et non-conformités `[N1]`, et distinguer indicateurs avancés (*leading*) et retardés (*lagging*) | Afficher une note « 88/100 » qui moyenne un échec WCAG ou une panne P0 dans un score rassurant | Aucun blocant critique noyé dans une moyenne ; nature *avancé* / *retardé* indiquée |
+| KPI-05 | [N3] | Assurer une comparaison historique à périmètre constant (`référence → actuel → cible` sur même fenêtre/cohorte) et expliciter le statut de preuve (**Observé**, **Simulé** ou **Non mesuré**) | Comparer une estimation projetée à un mois réel antérieur ou changer le dénominateur sans le signaler | Périmètre/cohorte constant ; statut de preuve affiché pour chaque indicateur |
+
+### Dictionnaire KPI canonique (#259)
+
+| ID | Indicateur | Question métier | Formule (`numérateur / dénominateur`) | Grain | Source & SLA fraîcheur | Propriétaire | Seuil d'action (`si < X → Y`) | Garde-fou anti-Goodhart | Type (`avancé` / `retardé`) | Preuve (`Observé` / `Simulé` / `Non mesuré`) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `KPI-EX` | *Nom court* | *Décision éclairée* | *`a / b` (unité, filtre)* | *jour / équipe / canal* | *table / API, délai max* | *rôle* | *seuil + action concrète* | *risque qualité surveillé* | *avancé ou retardé* | *Observé / Simulé / Non mesuré* |
 
 ## 3. Six dimensions de qualité des données (#160)
 

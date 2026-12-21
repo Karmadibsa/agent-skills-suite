@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Définir une identité visuelle, une charte graphique, des pistes de design, une palette, la typographie ou des planches d’ambiance. Aider à donner du caractère à un site trop générique ou à créer une page sans charte avec ux-ui-design. Conserver la charte validée lors d’une retouche locale.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.13.0"
+  version: "1.14.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -45,7 +45,7 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 | references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Arbitrage entre règles, audit formel ou demande de preuve |
 | references/06-direction-artistique-logos-refs.md | Ce qui fait une DA premium, lumière et élévation, bordures, ombres, typographie, logos, archétypes produits et matrice de brief | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
 | references/07-monde-visuel-et-planches.md | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copie ([MB-01], [ORI-01]), outil `scripts/tirage_direction.mjs` | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
-| references/08-composition-matiere-et-critique-visuelle.md | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 3 tests visuels éliminatoires sur captures | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
+| references/08-composition-matiere-et-critique-visuelle.md | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 4 tests visuels éliminatoires sur captures (dont *anti-variante cosmétique*) | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
 | references/09-sens-des-couleurs.md | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de preuve honnêtes et protocole de test en 4 étapes | Question sur le sens ou l'effet d'une couleur, choix de teinte identitaire ou hésitation sur une palette |
 | references/10-repertoire-styles-et-da.md | Répertoire approfondi des 6 directions artistiques majeures (Liquid Glass Apple, Liquid Design / Metaballs, Néo-Brutalisme Gumroad, Style Suisse Müller-Brockmann, Industriel Dieter Rams / Braun, Éditorial Stripe Press) avec références réelles, anatomie optique/matérielle et pièges anti-slop | Nommer une DA précise dès le brief, comparer plusieurs esthétiques ou appliquer un style cohérent de bout en bout |
 | references/11-illustrations-objets-et-metaphores.md | Illustrations d'objets (silhouette 48 px, registre adulte vs enfantin, planche côte à côte) et règle « métaphore fidèle » (codes d'un terminal ou objet connu avant la charte du site) | Illustrations, autocollants, badges dessinés, terminal factice ou écran imitant un objet réel |
@@ -57,11 +57,11 @@ Pour une demande d’idées, proposer des pistes dans le format demandé, sans �
 
 1. **Partir du produit** : pour une nouvelle direction, lire `references/07-monde-visuel-et-planches.md` et `references/08-composition-matiere-et-critique-visuelle.md`, puis fixer public, usage, ton voulu et **préciser dans le brief le mode de surface retenu (`persuader`, `opérer`, `lire` ou `exposer`)**. Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
 1b. **Monde visuel et signature propre** avec la fiche `07` et la section 5 : mécanisme unique, ornière de la catégorie et son contraire prévisible, sept références du public, un procédé visuel qui en découle (au besoin, lancer `scripts/tirage_direction.mjs` pour casser les réflexes).
-1c. **Planches d'ambiance (`docs/da/planches.html`)** [MB-01] : pour toute nouvelle identité ou refonte graphique majeure, produire 3 planches **à architectures de composition distinctes** (fiche `08` §1, jamais 3 recolorisations du squelette IA `S28`) avec vraie typographie d'affichage, matière maîtrisée et vrai objet manipulable, puis faire choisir ou combiner par l'utilisateur (si le choix est délégué ou en mode non interactif, choisir et motiver). Dispenser sur un petit correctif ou une charte déjà validée.
+1c. **Planches d'ambiance (`docs/da/planches.html`)** [MB-01] : pour toute nouvelle identité ou refonte graphique majeure, produire 3 planches **à architectures de composition distinctes** (chaque planche déclare sa grammaire fiche `08` §1, jamais 3 recolorisations du squelette IA `S28`) avec vraie typographie d'affichage, matière maîtrisée et vrai objet manipulable, puis faire choisir ou combiner par l'utilisateur (si le choix est délégué ou en mode non interactif, choisir et motiver). Dispenser sur un petit correctif ou une charte déjà validée.
 2. **Fixer les tokens** avant les écrans : couleurs (OKLCH, neutres teintés, une couleur d'accent), échelle typographique, rayons concentriques, espacement 8 pt, élévation.
 3. **Définir un modèle de lumière unique** : une seule source, ombres calibrées à deux couches seulement pour les vrais calques, micro-grain ou arêtes lumineuses maîtrisés, bordures fines pour les séparations.
 4. **Choisir un ou deux moments forts** par page (objet interactif réel, composition asymétrique, frontispice marquant) et garder le reste calme.
-5. **Vérifier sur captures réelles (`1440×900` et `375×812`)** : passer la grille QA de la fiche `06`, les contrastes WCAG et **les 3 tests visuels éliminatoires de la fiche `08`** (*Test du flou*, *Test du vrai objet*, *Test de référence réelle*) — un linter à 0 erreur ne valide jamais un rendu plat (`S29`). Montrer le rendu clair et sombre si les deux existent.
+5. **Vérifier sur captures réelles (`1440×900` et `375×812`)** : passer la grille QA de la fiche `06`, les contrastes WCAG et **les 4 tests visuels éliminatoires de la fiche `08`** (*Test du flou*, *Test du vrai objet*, *Test de référence réelle*, *Test anti-variante cosmétique*) — un linter à 0 erreur ne valide jamais un rendu plat (`S29`). Montrer le rendu clair et sombre si les deux existent.
 
 # 5. Signature propre : ne pas avoir l'air généré par une IA
 

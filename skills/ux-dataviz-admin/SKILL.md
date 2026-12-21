@@ -3,7 +3,7 @@ name: ux-dataviz-admin
 description: Créer ou revoir un dashboard, graphique, tableau de données dense ou back-office. Pour « dashboard des ventes », « comment comparer ces séries ? », choix d’échelle, indicateurs, filtrage et performance perçue des vues de données. Le stockage de ces données relève de l’API.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   standard: "agentskills.io"
   order: "2-ux-dataviz-admin"
 ---
@@ -43,7 +43,7 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 | references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Arbitrage entre règles, audit formel ou demande de preuve |
 | references/09-admin-dataviz-performance-scroll.md | Grammaire des graphiques (Cleveland & McGill), back-office et dashboards, limitation du scroll, Core Web Vitals, chargement progressif | Graphique, dashboard, tableau de données, back-office, performance perçue |
 | references/10-graphiques-decisionnels.md | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de sensibilité avec point de bascule calculé, série datée avec rupture d'axe | Graphique qui aide à décider (coût, options, incertitude, seuil), dans un tableau de bord ou une présentation |
-| references/11-mesures-kpi-et-qualite-donnees.md | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..03]), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
+| references/11-mesures-kpi-et-qualite-donnees.md | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..05], dictionnaire KPI canonique, interdiction du score global masquant un blocant), six dimensions de qualité des données | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qualité avant affichage |
 | references/12-guide-question-graphique.md | Arbre question métier → graphique → composant (`kpi-tile`, `bullet-chart`, `bar-chart`, `line-chart`, `sankey-diagram`, `progress-rings`, `status-history`, `what-if-slider`, `data-freshness`), règles de lecture et pièges IA | Choix de visualisation pour un tableau de bord ou une donnée métier |
 | references/13-causalite-incertitude-et-bi.md | Couche sémantique unique, grain explicite (#158), causalité vs corrélation et biais de sélection (#164), communication de l'incertitude et effectif n (#168) | Définition de métriques BI, analyse comparative ou narration d'un tableau de bord décisionnel |
 | references/14-series-temporelles-optimisation-et-risques.md | Séries temporelles & prévisions (#162), optimisation sous contraintes (#163), risques sans fausse précision (#166) et assurance analytique (#165) | Prévisions, simulateur budgétaire/planning, analyse de risques ou comparatif de scénarios |
@@ -60,6 +60,7 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 # 4. Règles qui ne se négocient pas
 
 - Pas de carte KPI sans décision associée.
+- Pas de score global composite qui masque un défaut critique ou un blocant [N1] : exposer les blocants séparément et indiquer si un indicateur est observé, simulé ou non mesuré.
 - Pas de chiffre inventé dans une maquette présentée comme réelle.
 - Chaque graphique a un équivalent textuel ou tabulaire accessible.
 - Squelette de chargement aux dimensions finales pour éviter tout décalage de mise en page.
