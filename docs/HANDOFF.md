@@ -51,7 +51,8 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - Auto-publication Netlify : dernier état connu `"locked": true` (à vérifier avant toute mise en ligne).
 
 ## 6. Décisions en attente (regroupées)
-0. Fusionner les quatre branches `nettoyage/*` dans la branche courante.
+0. Fusionner les quatre branches `nettoyage/*` dans la branche courante. Ensuite : relire les cas d'essai face aux skills nettoyés, puis lancer la campagne unique avec `--budget-total` adapté (vérifier avec `--dry-run`).
+0 bis. Avant le site : `.agents/profile.md` dit encore « Galerie d'Épreuve » retenue, alors qu'aucune charte n'est validée (§ 3) et que le hero doit être allégé. Supprimer ou non les anciens documents signalés « Dépassé » dans `docs/README.md`.
 1. Arbitrer l'écart **`catalogue.jsonl` (80) vs `catalog.js` (85)** (importer les 4 démos de `dev` → 89 composants, ou aligner sur 85).
 2. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, gabarits du cahier des charges `#260`, ou reprise humaine à froid `#225`).
 3. Après stabilisation des skills : reprendre **DA, logo, sitemap et vitrine `website/`** en appliquant intégralement les skills maison.

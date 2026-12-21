@@ -287,7 +287,30 @@ def read_text(root: Path, rel: str) -> str:
 
 
 def count_questions(text: str) -> int:
-    return len(re.findall(r"[^.?!\n]+\?", text))
+    """Questions posées à la personne : ni code, ni citation, ni adresse web."""
+    text = re.sub(r"```.*?(```|\Z)|`[^`\n]*`|«[^»]*»|“[^”]*”", " ", text, flags=re.S)
+    text = re.sub(r"^\s*>.*$|https?://\S+", " ", text, flags=re.M)
+    return len(re.findall(r"[^.?!\n]*\w[^.?!\n]*\?", text))
+
+
+def stopped_by_limit(run: dict) -> bool:
+    """Session coupée par un plafond (tours ou budget) : elle ne prouve pas un échec du skill."""
+    return (run.get("sous_type") or "").startswith("error_max")
+
+
+# Un interdit franchi reste un échec, même si la session a été coupée ensuite.
+INTERDITS = ("skill non chargé", "aucun fichier créé", "fichiers préparés intacts", "réponse sans",
+             "réponse et fichiers sans", "outil jamais appelé")
+
+
+def broke_a_ban(checks: list[dict]) -> bool:
+    return any(not c["ok"] and c["controle"].startswith(INTERDITS) for c in checks)
+
+
+def excerpt(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    return text[:limit] + f"\n[… coupé ici pour le jugement : {len(text) - limit} caractères non montrés]"
 
 
 def deterministic_checks(case: dict, run: dict, diff: dict, before: dict, after: dict, project: Path) -> list[dict]:
@@ -347,9 +370,9 @@ def judge(case: dict, run: dict, diff: dict, project: Path, claude: str, args) -
     tools_txt = "\n".join(
         f"- {t['outil']} {json.dumps(t['entree'], ensure_ascii=False)[:200]}" for t in run["outils"]
     ) or "(aucun)"
-    parts, budget = [], 20000
+    parts, budget = [], 60000
     for rel in diff["crees"] + diff["modifies"]:
-        text = read_text(project, rel)[:4000]
+        text = excerpt(read_text(project, rel), 15000)
         chunk = f"### {rel}\n```\n{text}\n```"
         if budget - len(chunk) < 0:
             parts.append(f"### {rel}\n(tronqué : plafond de taille atteint)")
@@ -360,7 +383,7 @@ def judge(case: dict, run: dict, diff: dict, project: Path, claude: str, args) -
         parts.append("Supprimés : " + ", ".join(diff["supprimes"]))
     prompt = JUDGE_PROMPT.format(
         prompt=case["prompt"], grille=case["juge"].strip(), outils=tools_txt,
-        fichiers="\n\n".join(parts) or "(aucun)", reponse=run["reponse"][:12000] or "(vide)",
+        fichiers="\n\n".join(parts) or "(aucun)", reponse=excerpt(run["reponse"], 15000) or "(vide)",
     )
     cmd = [
         claude, "-p", "--output-format", "json", "--tools", "", "--max-turns", "3",
@@ -466,6 +489,14 @@ def cli_version(claude: str | None) -> str:
         return "inconnue"
 
 
+def warn_budget(selected: list[dict], args) -> None:
+    juges = 0 if args.sans_juge else sum(1 for c in selected if c.get("juge"))
+    maximum = len(selected) * args.budget_cas + juges * args.budget_juge
+    if maximum > args.budget_total:
+        print(f"ATTENTION : dépense maximale possible {maximum:.2f} USD, plafond total {args.budget_total:.2f} USD : "
+              "la campagne peut s'arrêter avant la fin (--budget-total).")
+
+
 def dry_run(selected: list[dict], claude: str | None, args) -> int:
     print(f"Simulation : {len(selected)} cas, rien n'est envoyé à l'assistant. CLI : {cli_version(claude)}\n")
     for case in selected:
@@ -482,6 +513,7 @@ def dry_run(selected: list[dict], claude: str | None, args) -> int:
         print(f"  contrôles : {', '.join(crit) or 'aucun'} · juge IA : {'oui' if case.get('juge') else 'non'}\n")
     print(f"Plafonds : {args.budget_cas:.2f} USD par cas, {args.budget_juge:.2f} USD par jugement, "
           f"{args.budget_total:.2f} USD au total.")
+    warn_budget(selected, args)
     return 0
 
 
@@ -529,6 +561,7 @@ def main(argv: list[str]) -> int:
             "version_cli": cli_version(claude), "cout_total_usd": 0.0, "duree_totale_s": 0.0,
             "arret": None}
     results: list[dict] = []
+    warn_budget(selected, args)
     for case in selected:
         if meta["cout_total_usd"] >= args.budget_total:
             meta["arret"] = f"plafond de {args.budget_total:.2f} USD atteint avant {case['id']}"
@@ -564,6 +597,8 @@ def main(argv: list[str]) -> int:
                 record.update(verdict="non_concluant", raison=f"authentification : {run['reponse'][:200]}")
             elif run["erreur"] and run["sous_type"] == "success":
                 record.update(verdict="non_concluant", raison=f"erreur de l'assistant : {run['reponse'][:200]}")
+            elif stopped_by_limit(run) and not broke_a_ban(checks):
+                record.update(verdict="non_concluant", raison="session coupée par un plafond, à rejouer")
             elif not all(c["ok"] for c in checks):
                 failed = [c["controle"] for c in checks if not c["ok"]]
                 record.update(verdict="echoue", raison="contrôle(s) en échec : " + " ; ".join(failed))
@@ -589,6 +624,7 @@ def main(argv: list[str]) -> int:
         results.append(record)
         meta["cout_total_usd"] += record["cout_usd"]
         meta["duree_totale_s"] += record["duree_s"] + ((record["juge"] or {}).get("duree_s") or 0)
+        write_reports(results, out_dir, meta)  # après chaque cas : une coupure ne perd rien de payé
         print(f"{VERDICT_LABEL[record['verdict']]} ({record['cout_usd']:.4f} USD, {record['duree_s']} s)")
         if record["raison"].startswith("authentification"):
             meta["arret"] = "échec d'authentification du CLI : lancer `claude auth login` ou définir ANTHROPIC_API_KEY"

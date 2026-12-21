@@ -104,7 +104,7 @@ Chaque lancement écrit dans `evals/resultats/<horodatage>/` (dossier ignoré pa
 - `rapport.json` : les mêmes données, plus la liste complète des outils appelés ;
 - `<id>/session.jsonl` : la session brute (flux `stream-json`), pour comprendre un échec ; `<id>/projet/` avec `--garder`.
 
-Un « échoué » se lit en partant du contrôle en échec, puis de la session brute. Avant de corriger le skill, vérifier que le cas n'est pas trop strict (regex trop étroite, plafond de tours trop bas : la raison indique alors `arrêt : error_max_turns`).
+Un « échoué » se lit en partant du contrôle en échec, puis de la session brute. Avant de corriger le skill, vérifier que le cas n'est pas trop strict (regex trop étroite, motif qui refuse une bonne formulation). Une session coupée par le plafond de tours ou de budget est notée « non concluant », sauf si elle a déjà franchi un interdit. Le rapport est réécrit après chaque cas : une coupure ne perd pas les résultats payés.
 
 ### Coût
 

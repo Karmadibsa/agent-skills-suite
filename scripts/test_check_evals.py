@@ -169,6 +169,23 @@ class Prepare(unittest.TestCase):
         finally:
             del os.environ["CLAUDECODE"], os.environ["ANTHROPIC_API_KEY_TEST_ONLY"]
 
+    def test_questions_posees_seulement(self):
+        texte = ("Remplacer « Êtes-vous sûr ? » par un nom.\n> Citation ?\n```\na ? b : c\n```\n"
+                 "Voir https://exemple.test/?q=1\nQuel est le public ? Et le délai ?")
+        self.assertEqual(re_.count_questions(texte), 2)
+
+    def test_session_coupee(self):
+        self.assertTrue(re_.stopped_by_limit({"sous_type": "error_max_turns"}))
+        self.assertTrue(re_.stopped_by_limit({"sous_type": "error_max_budget_usd"}))
+        self.assertFalse(re_.stopped_by_limit({"sous_type": "success"}))
+        self.assertFalse(re_.stopped_by_limit({"sous_type": None}))
+        self.assertTrue(re_.broke_a_ban([{"controle": "outil jamais appelé : Write", "ok": False}]))
+        self.assertFalse(re_.broke_a_ban([{"controle": "réponse contient /a/", "ok": False}]))
+
+    def test_extrait_annonce_la_coupe(self):
+        self.assertEqual(re_.excerpt("abc", 5), "abc")
+        self.assertIn("5 caractères non montrés", re_.excerpt("a" * 10, 5))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)
