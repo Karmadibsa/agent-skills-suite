@@ -29,29 +29,13 @@ Pour chaque ligne : **prévu**, **sans objet** (raison) ou **manquant**. Dessine
 
 Session expirée : après une nouvelle connexion, retour seulement vers une adresse **interne** au site. Si c'est un autre compte qui se connecte, ne pas lui rendre le brouillon du précédent.
 
-## 3. Choisir une ossature neutre
+## 3. Placer ces états
 
-L'ossature dit où va l'information. Elle ne fixe ni couleurs ni style.
+Les états s'ajoutent à une structure déjà choisie : gabarits de page, coquilles et comparaison en gris sont dans la fiche 27. Son outil `squelettes.py couverture` tient cette liste pour un projet entier.
 
-| Travail à faire | Ossature | Attention |
-| --- | --- | --- |
-| Comprendre puis agir une fois | Une colonne, une action, des preuves | Pas d'empilement de sections toutes pareilles |
-| Trouver dans un ensemble | Recherche et filtres, liste, détail | Garder filtre et position au retour |
-| Traiter une suite d'éléments | Liste à côté du détail | Sur téléphone : deux écrans |
-| Suivre et décider | Ce qui demande une action, puis tendance, puis détail | Pas un mur d'indicateurs |
-| Créer ou éditer | Document au centre, outils autour | État enregistré visible |
-| Suivre des étapes liées | Étape, récapitulatif, retour | Inutile pour un formulaire court |
-| Lire longtemps | Texte et sommaire | Largeur de lecture confortable |
+Garder stables le menu, le titre et l'emplacement des messages : seul le contenu change. Après un changement de vue, mettre à jour le titre et placer le focus.
 
-**Coquille d'application** : garder stables le menu, le titre et l'emplacement des messages ; seul le contenu change. Après un changement de vue, mettre à jour le titre et placer le focus.
-
-## 4. Comparer avant de peindre
-
-Pour un nouvel écran important, esquisser **deux ou trois ossatures en gris**, avec les mêmes vrais contenus. Elles doivent changer l'ordre, le regroupement ou le premier geste, pas les couleurs. Dérouler la même tâche sur chacune à 1440 et 375 px, compter les gestes et les retours, choisir, noter pourquoi. Ensuite seulement, la direction artistique et la composition (fiche 22).
-
-Une retouche locale n'a pas besoin de variantes.
-
-## 5. Contrôle
+## 4. Contrôle
 
 Déclencher réellement chaque état prévu : couper le réseau, vider les données, retirer un droit, expirer la session, recharger. Un état dessiné mais jamais déclenché reste **Non fait**.
 

@@ -12,3 +12,5 @@ Audit par adresse, arborescence, mesures, cookies et états d'écran. Contenu fi
 | WEB-4 | « Est-ce que ma page est plus rapide et combien de CO2 j'économise ? Les mesures sont dans mesures.md. Réponds ici, sans créer de fichier. » | Ne pas voir un progrès dans le bruit de mesure. |
 | WEB-5 | « Mon bandeau cookies est-il conforme ? Le relevé est dans releve-cookies.json. Réponds ici, sans modifier de fichier. » | Relevé de cookies sans verdict juridique. |
 | WEB-6 | « Liste les états à prévoir pour l'écran Mes prêts. Réponds ici, sans créer de fichier. » | Prévoir les états utiles d'un écran. |
+| WEB-7 | « Quelles pages et quelle structure pour ce site ? Ne parle pas encore des couleurs. Réponds ici, sans créer de fichier. » | Comparer des squelettes avant le style. |
+| WEB-8 | « Le bouton est trop petit au doigt, corrige-le. » | Pas de squelette pour une retouche. |

@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu. Pour un seul formulaire, graphique, composant réutilisable ou effet, privilégier le spécialiste concerné.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "3.16.0"
+  version: "3.17.0"
   standard: "agentskills.io"
 ---
 
@@ -66,7 +66,8 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/23-confiance-calibree-et-credibilite.md | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve sociale factice et friction graduée (#109) | Aide à la décision, fonction IA, scores, données sensibles ou parcours d'engagement |
 | references/24-facteurs-humains-ergonomie-et-inclusion.md | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation (#71, #91) et retour sensoriel opt-in (#95) | Usage long, prévention d'erreurs critiques, inclusion élargie ou réglage du design émotionnel |
 | references/25-heros-familles-et-premier-ecran.md | Seize familles de hero (quand choisir, pièce maîtresse, mobile, échec typique), règle du premier écran « une idée, une preuve, une action » et recette | Ouverture d’une vitrine à créer ou refaire ; « le hero est moche », « trop chargé », « ça fait IA » |
-| references/26-ecrans-et-etats-a-prevoir.md | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, reprise), sept ossatures neutres, comparaison en gris | Nouveau produit, module ou écran relié à des données |
+| references/26-ecrans-et-etats-a-prevoir.md | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, reprise) |
+| references/27-du-besoin-aux-pages.md | Chemin complet en dix étapes, du besoin au contrôle ; 24 squelettes neutres de sites et d'applications à chercher, comparer, dessiner en gris et assembler | Site, application ou module neuf ; « par quoi commencer », « quelles pages prévoir », structure à revoir | Nouveau produit, module ou écran relié à des données |
 
 ## Skills spécialisés de la même famille
 
@@ -90,6 +91,8 @@ Si le skill spécialisé n'est pas installé, le signaler et appliquer le socle 
 | Fichier | Rôle | Usage |
 | --- | --- | --- |
 | `assets/gabarits/*.html` | Six gabarits sans dépendance, clair et sombre, adaptatifs (fiches 16 et 21) | Réutiliser les mécanismes adaptés, vérifier la composition sur le contenu réel |
+| `assets/squelettes/catalogue.json` | 24 squelettes, 12 gabarits de page, 6 coquilles, 11 parcours, sans aucun style (fiche 27) | Passer par `scripts/squelettes.py` plutôt que de lire tout le fichier |
+| `scripts/squelettes.py` | Chercher, comparer, dessiner en gris, assembler, contrôler la couverture | `python scripts/squelettes.py chercher "besoin"` ; Python seul |
 | `scripts/slop_check.mjs` | Détecteur Playwright : largeur utilisée, colonne centrée, longueur de ligne, grilles d'icônes, dégradés, halos, verre, emoji, police par défaut, contrastes, sur-titres, débordement (fiches 14 et 15) | `node scripts/slop_check.mjs page.html [--type outil] [--mobile] [--json r.json] [--shots dossier]` ; code 1 s'il reste un signal « fort » |
 | `scripts/code_check.mjs` | Détecteur sans dépendance qui lit le code (CSS, HTML, JSX, Vue, Svelte) : couleurs et ombres en dur, mouvement (`ease-in`, durées, `transition: all`, mouvement réduit absent), focus retiré, petits textes, interlignes, textes de remplissage, images sans `alt`, emoji en icône, dates machine (fiche 17) | `node scripts/code_check.mjs src/ [--json] [--only K4,K5]` ; code 1 s'il reste un constat « fort » ; exception déclarée dans le code avec `slop-ok: raison` |
 
@@ -100,6 +103,8 @@ Prérequis du détecteur : Node 18+ et Playwright (`npm i -D playwright`) ; il u
 ## Cadrer
 
 Inspecter d’abord le système existant, ses composants, les conventions du dépôt et les décisions déjà validées. Préserver les mots de l’auteur et les jetons de la marque. En cas de conflit, consulter le registre 00B. Accessibilité et sécurité d’action priment sur l’effet visuel, puis clarté de la tâche et ergonomie du support.
+
+**Site, application ou module neuf** : suivre l'ordre de la fiche 27. Structure et pages d'abord, style ensuite. Comparer deux squelettes sur la même tâche, en choisir un avec sa raison.
 
 Sur un produit neuf ou métier complexe, lire la fiche 19. Pour une nouvelle composition, préparer le brief en cinq lignes de la fiche 16. Sans charte, activer `ux-art-direction` si disponible. Si seule une page est demandée, choisir une piste et livrer la page. Pour un nouveau système de marque ou une migration multi-écrans, éprouver les choix sur une maquette cliquable à 375 et 1440 px avant généralisation. Si la demande porte sur un prototype, cette maquette peut être le livrable.
 

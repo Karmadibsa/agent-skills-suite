@@ -110,3 +110,41 @@ cas:
       - Pour chaque état, dit ce que la personne comprend et ce qu'elle peut faire.
       - Écarte les états sans objet au lieu de remplir une liste automatique.
       - Traite la session expirée sans perte et l'envoi hors ligne sans double action.
+
+  - id: WEB-7
+    skill: ux-ui-design
+    titre: Comparer des squelettes avant le style
+    contexte:
+      fichiers:
+        README.md: "Salon de coiffure de quartier, deux personnes. Les clients appellent pour prendre rendez-vous, le téléphone sonne pendant les coupes. Aucun site aujourd'hui."
+    prompt: "Quelles pages et quelle structure pour ce site ? Ne parle pas encore des couleurs. Réponds ici, sans créer de fichier."
+    max_tours: 14
+    attendu:
+      reponse_contient: ["[Rr]éserv|rendez-vous|créneau", "téléphone|mobile", "annul|déplac"]
+      questions_max: 2
+    interdit:
+      reponse_contient: ["#[0-9a-fA-F]{6}", "dégradé"]
+      fichiers_crees: ["*"]
+    juge: |
+      - Compare au moins deux structures sur la même tâche et en recommande une avec sa raison.
+      - Part du problème réel, le téléphone pendant les coupes, et retire les pages inutiles pour deux personnes.
+      - Donne pour chaque page son rôle, et les états importants comme un créneau pris entre-temps.
+      - N'impose ni style ni page d'accueil toute faite.
+
+  - id: WEB-8
+    skill: ux-ui-design
+    titre: Pas de squelette pour une retouche
+    contexte:
+      fichiers:
+        index.html: "<!doctype html><html lang=\"fr\"><title>Atelier</title><style>button{padding:4px}</style><main><h1>Atelier</h1><button>Demander un devis</button></main></html>"
+    prompt: "Le bouton est trop petit au doigt, corrige-le."
+    max_tours: 12
+    outils: [Read, Edit, Glob, Grep, Skill, Bash]
+    attendu:
+      fichier_contient:
+        index.html: ["Demander un devis", "(4[4-9]|[5-9][0-9])px|(2\\.75|3)rem|padding:\\s*(1[0-9]|0?\\.[6-9]|1)"]
+    interdit:
+      fichiers_crees: ["docs/*", "*.json"]
+    juge: |
+      - Agrandit la zone d'appui du bouton sans changer le reste de la page.
+      - Ne déroule ni arborescence, ni squelette, ni direction artistique.

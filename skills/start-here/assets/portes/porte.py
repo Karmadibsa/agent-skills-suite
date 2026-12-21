@@ -6,7 +6,7 @@ Usage :
     python scripts/porte.py check <etat.json>                               # code 1 si la porte n'est pas franchissable
     python scripts/porte.py resume <etat.json>                              # compte par type et statut
 
-Règles (docs/atelier-open-claude/05-portes-et-checklists.md) :
+Règles (fiche portes-par-etape de start-here) :
 - statuts : vert, rouge, non_verifiable, sans_objet, differe ; non_verifiable compte comme rouge ;
 - differe : exige « raison » et « echeance » (AAAA-MM-JJ) ; un point bloquant différé bloque toujours,
   un point conseillé bloque une fois l'échéance dépassée ;
@@ -82,6 +82,12 @@ def extraire(texte: str, prefixe: str = "") -> list[dict]:
             "preuve": "",
         })
     return points
+
+
+def ignores(texte: str) -> list[str]:
+    """Lignes qui ressemblent à un point (« **1.1 [Relecture] ... ») mais que extraire() ne sait pas lire."""
+    return [l.strip()[:100] for l in texte.splitlines()
+            if TYPE.search(l) and not ROW.match(l) and not BULLET.match(l) and re.match(r"^\s*(?:[-*]\s+)?\*{0,2}[A-Za-z]{0,3}\d", l)]
 
 
 def filtrer(points: list[dict], texte: str, niveau: str) -> list[dict]:
@@ -166,6 +172,8 @@ def main(argv: list[str]) -> int:
         if not points:
             print("aucun point trouvé dans", src)
             return 1
+        for l in ignores(texte):
+            print("IGNORÉ  ", l, "(mettre ce point dans un tableau)")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(json.dumps({"checklist": src.name, "niveau": niveau, "points": points}, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"{len(points)} points écrits dans {dest}")

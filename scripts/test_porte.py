@@ -84,6 +84,9 @@ class Porte(unittest.TestCase):
         e["points"][2]["echeance"] = "bientôt"
         self.assertEqual(len(p.verifier(e)[0]), 1)
 
+    def test_point_illisible_signale(self):
+        self.assertEqual(len(p.ignores("**1.1 [Relecture] Fiche écrite.**\n- **4.1 [Auto]** Jetons\n| A1 | [Auto] | Point |\n- [Auto] Puce lisible\nTexte [Auto] courant")), 2)
+
     def test_niveaux(self):
         texte = TABLE + "\nNiveau module : A1, A3\n"
         pts = p.extraire(texte)
@@ -103,7 +106,12 @@ class Porte(unittest.TestCase):
         racine = Path(__file__).resolve().parent.parent / "docs" / "atelier-open-claude" / "checklists"
         for f in sorted(racine.glob("0*.md")):
             pts = p.extraire(f.read_text(encoding="utf-8"), f.stem.split("-")[0])
-            self.assertGreater(len(pts), 25, f.name)
+            texte = f.read_text(encoding="utf-8")
+            self.assertGreaterEqual(len(pts), 25, f.name)
+            self.assertEqual(p.ignores(texte), [], f.name)
+            self.assertLess(len(p.filtrer(pts, texte, "module")), len(pts), f.name)
+            for prive in ("Open Claude", "/mnt/", "je n'ai pas"):
+                self.assertNotIn(prive, texte, f.name)
             self.assertEqual(len({x["id"] for x in pts}), len(pts), f.name)
 
 
