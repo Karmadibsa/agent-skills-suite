@@ -1,6 +1,6 @@
 ---
 name: academic-writing
-description: Accompagnement d'un écrit académique (mémoire, rapport de recherche, dossier de projet, livrable noté d'école ou d'université) — matrice des consignes et de la grille d'évaluation, problématique et plan, revue de littérature avec références toutes vérifiées (DOI, ISBN, URL), citations et bibliographie APA 7 en français, gabarit Word (styles, sommaire automatique, légendes, annexes, PDF) et script de vérification du livrable, suivi des retours du tuteur, travail de groupe traçable, intégrité (plagiat, auto-plagiat, déclaration d'usage de l'IA) et statut de chaque chiffre. À activer pour cadrer, rédiger, relire ou contrôler avant dépôt un mémoire, un rapport ou un livrable académique. Complète project-discovery-validation (méthode de recherche) et presentation-html (soutenance).
+description: "Accompagner un écrit académique noté (mémoire, rapport de recherche, dossier de projet/MBA) : consignes/grille, problématique/plan, revue de littérature vérifiée (DOI/ISBN/URL), APA 7 français, Word/PDF (verifier_livrable.py), suivi tuteur/groupe, intégrité IA/plagiat. Complète project-discovery-validation et presentation-html."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.0.1"

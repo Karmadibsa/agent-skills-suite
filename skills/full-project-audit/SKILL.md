@@ -1,6 +1,6 @@
 ---
 name: full-project-audit
-description: Audit 360° d'un dépôt logiciel en lecture seule (gouvernance, sécurité, architecture KISS, données/API, UX/WCAG, tests/performance) avec gravité P0–P3, preuves vérifiées et plan de remédiation par lots.
+description: Audit 360° en lecture seule d'un dépôt (code, sécurité, architecture, API/données, UX/WCAG/DA, tests/perf, orientation statu quo/refonte), gravité P0–P3 et plan par lots. Complète ux-fundamentals-audit, design-excellence-review et blind-journey-audit.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "2.7.0"

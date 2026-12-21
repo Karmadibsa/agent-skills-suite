@@ -120,27 +120,26 @@ def build_index(skill_dirs: list[Path]) -> str:
         "",
         "<!-- Généré par scripts/check_skills.py --fix à partir des tables de routage des SKILL.md. Ne pas modifier à la main. -->",
         "",
-        "Utilisation : repérer la ligne qui correspond à la tâche, charger le SKILL.md du skill indiqué, puis seulement la fiche citée. "
-        "Les chemins sont relatifs au dossier où les skills sont installés. Si le skill n'est pas installé, le signaler à l'utilisateur.",
+        "Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.md` du skill indiqué, puis seulement la fiche citée. "
+        "Chemins relatifs au dossier du skill (`<skill>/references/...`). Si le skill n'est pas installé, le signaler à l'utilisateur.",
         "",
     ]
     for d in skill_dirs:
         if d.name == "start-here":
             continue
         text = read(d / "SKILL.md")
-        fm = frontmatter(text) or {}
         rows = []
         for line in text.split(chr(10)):
-            if not line.startswith("| references/"):
+            if not (line.startswith("| references/") or line.startswith("| `references/")):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
-            ref = cells[0]
+            ref = cells[0].strip("`")
             if ref.endswith("00B-registre-central-regles.md") and d.name in copies:
                 continue
             desc = cells[1] if len(cells) > 1 else ""
             when = cells[-1] if len(cells) > 2 else ""
-            rows.append(f"| `{d.name}/{ref}` | {short(desc)} | {short(when, 120)} |")
-        out += [f"## {d.name}", "", short(fm.get("description", ""), 260), ""]
+            rows.append(f"| `{ref}` | {short(desc, 110)} | {short(when, 70)} |")
+        out += [f"## {d.name}", ""]
         if rows:
             out += ["| Fiche | Contenu | Quand la charger |", "| --- | --- | --- |", *rows, ""]
         else:
@@ -282,6 +281,8 @@ def main() -> int:
                 errors.append(f"{rel}: description vide")
             elif len(desc) > 1024:
                 errors.append(f"{rel}: description de {len(desc)} caractères (> 1024)")
+            elif len(desc) > 600:
+                warnings.append(f"{rel}: description de {len(desc)} caractères (> 600), condenser pour le budget Tier 1")
         n_lines = text.count("\n") + 1
         n_words = len(text.split())
         est_tok = estimate_tokens(text)

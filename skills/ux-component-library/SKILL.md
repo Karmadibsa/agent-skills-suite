@@ -1,6 +1,6 @@
 ---
 name: ux-component-library
-description: Guider le choix de composants UI, comparer une version simple et une version expressive en situation, constituer une sélection cohérente ou intégrer un composant réutilisable. Pour « quels composants iraient sur mon site ? », « montre ce bloc en contexte », « trouve un footer original », « reproduis le composant de cette capture », « adapte le kit » ou « ajoute une démo ». Exemples interactifs de verre liquide (liquid glass), squelette à reflet commun (shimmer) et section au défilement. Pour un écran entier privilégier ux-ui-design, pour une animation seule ux-motion-design.
+description: "Guider le choix de composants UI, comparer simple/expressif en contexte, constituer une sélection cohérente ou adapter un kit/une capture/une démo (« quels composants », « footer original », « reproduis ce composant »). Exemples verre liquide (liquid glass), shimmer et défilement. Écran entier : ux-ui-design ; animation seule : ux-motion-design."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.5.0"

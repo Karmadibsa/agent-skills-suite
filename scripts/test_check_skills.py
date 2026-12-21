@@ -86,6 +86,25 @@ def test_tier1_et_file_budget() -> None:
         assert l >= 5 and ch > 0 and w > 0 and tok > 0
 
 
+def test_build_index_compact_et_backticks() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        s = root / "brand-demo"
+        s.mkdir()
+        desc = "DESCRIPTION_UNIQUE_TIER1_NE_PAS_RECOPIER"
+        (s / "SKILL.md").write_text(
+            f"---\nname: brand-demo\ndescription: {desc}\n---\n"
+            "| Fiche | Contenu | Quand |\n"
+            "| --- | --- | --- |\n"
+            "| `references/01-guide.md` | Guide compact | Toujours |\n",
+            encoding="utf-8",
+        )
+        idx = c.build_index([s])
+        assert "## brand-demo" in idx
+        assert "| `references/01-guide.md` |" in idx
+        assert desc not in idx
+
+
 if __name__ == "__main__":
     if c.yaml is None:
         print("PyYAML requis : pip install pyyaml")

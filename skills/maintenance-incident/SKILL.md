@@ -44,6 +44,10 @@ En tant qu'Ingénieur Maintenance & Support, votre mission est d'assurer la stab
 
 - Consultation documentaire obligatoire : Dès l'activation du skill, lire le fichier de référence references/00-triage-runbooks-sauvegardes.md pour charger la matrice de triage, les runbooks d'urgence et les procédures de restauration.
 
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
+| references/00-triage-runbooks-sauvegardes.md | Matrice de triage P0–P3, runbooks d'urgence, sauvegardes et restauration | Toujours dès l'activation |
+
 # 2. Inputs & Outputs
 
 | Flux | Type d'élément | Description & Composants |
