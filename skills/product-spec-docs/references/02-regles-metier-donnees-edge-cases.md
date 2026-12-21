@@ -41,11 +41,11 @@ Un bon score automatique ne prouve pas une conformité. Repère de vocabulaire :
 
 > Les entités Utilisateur, Commande et Produit ci-dessous sont un exemple fictif. À reprendre : la méthode (identifiant stable, contraintes, relations, effet d'une suppression, transitions permises et interdites).
 
-Le Modèle de Données Conceptuel définit la structure et le sens des entités métier indépendamment de l'implémentation physique en base de données. Chaque entité sépare strictement son identifiant technique immuable (id UUIDv4) de ses noms d'affichage modifiables (label, display_name).
+Le Modèle de Données Conceptuel définit la structure et le sens des entités métier indépendamment de l'implémentation physique en base de données. Séparer l'identifiant technique, qui ne change pas (`id`), des noms affichés, qui peuvent changer (`label`, `display_name`).
 
-Note de conformité : Tous les identifiants uniques de type UUID au sein du système respectent rigoureusement la norme RFC 4122 / RFC 9562 (UUIDv4 générés aléatoirement ou UUIDv7 chronologiques pour les indexations BDD performantes).
+Si le projet utilise des UUID, la référence est la RFC 9562, qui remplace la RFC 4122 : UUIDv4 aléatoire, ou UUIDv7 ordonné dans le temps, plus favorable aux index.
 
-```
+```mermaid
 erDiagram
     Utilisateur ||--o{ Commande : "passe" 
     Utilisateur ||--o{ Session : "ouvre"
@@ -81,7 +81,7 @@ Description : Représente un compte utilisateur inscrit au sein du système, qu'
 
 - SUSPENDED → ACTIVE (Résolution de l'incident)
 
-- ACTIVE / SUSPENDED → ARCHIVED (Demande de suppression / Droit à l'oubli GDPR)
+- ACTIVE / SUSPENDED → ARCHIVED (Demande de suppression ; l'archivage ne suffit pas au droit à l'effacement : effacer ou anonymiser ensuite, sous réserve des conservations légales, voir `legal-compliance`)
 
 - Transitions interdites : ARCHIVED → tout autre statut (état final irréversible).
 
@@ -104,7 +104,7 @@ Description : Représente une transaction d'achat initiée par un utilisateur.
 | reference_code | String | Oui | Auto-généré | Format CMD-YYYYMM-XXXXX, unique |
 | total_ht | Decimal(12,2) | Oui | 0.00 | >= 0.00 |
 | total_tva | Decimal(12,2) | Oui | 0.00 | >= 0.00 |
-| total_ttc | Decimal(12,2) | Oui | 0.00 | Strictly = total_ht + total_tva |
+| total_ttc | Decimal(12,2) | Oui | 0.00 | = total_ht + total_tva |
 | status | Enum | Oui | DRAFT | Valeurs : DRAFT, VALIDATED, PAID, SHIPPED, CANCELLED |
 | created_at | Timestamp | Oui | NOW() UTC | Immuable |
 
@@ -161,10 +161,10 @@ Parcourir les 8 catégories et traiter celles qui sont plausibles pour la foncti
 | 1. Zero Data | Chargement d'un tableau d'onglets ou de listes sans aucun enregistrement en base. | Ne jamais afficher de page blanche ou d'erreur technique 500 (API renvoie HTTP 200 OK avec tableau vide []). Afficher un composant visuel dédié (Empty State) incluant une illustration claire, un texte explicatif ("Aucune commande enregistrée pour le moment") et un bouton d'action primaire ("Créer une commande"). |
 | 2. Stress Data | A. Libellé de produit contenant 250 caractères sans espace.B. Panier comportant 10 000 lignes de commande.C. Saisie d'un montant égal à 0,00 € ou négatif. | A. Application de règles CSS strictes (text-overflow: ellipsis, overflow-hidden, break-words) empêchant le cassage du layout UI.B. Pagination obligatoire côté serveur (limit = 50 par appel API) et scroll virtuel (virtual scrolling) sur la vue UI.C. Validation DTO front/back (@Min(0.01)) et rejet immédiat via HTTP 422 Unprocessable Entity avec payload d'erreur détaillé. |
 | 3. Données Partielles / Corrompues | A. Import d'un CSV d'utilisateurs avec encodage ISO-8859-1 au lieu de UTF-8.B. Champ optionnel telephone rempli avec des espaces vides uniquement ("   "). | A. Auto-détection du jeu de caractères et conversion UTF-8 en pipeline de traitement, ou rejet propre avec le code HTTP 400 Bad Request ("Le fichier doit être encodé en UTF-8").B. Nettoyage systématique (Sanitize / Trim) au niveau des DTO en entrée d'API pour convertir les chaînes vides ou composées d'espaces en la valeur NULL avant écriture SQL. |
-| 4. Conflits & Doublons | A. Deux utilisateurs créent exactement au même instant un compte avec le même email.B. Double-clic frénétique de l'utilisateur sur le bouton "Valider le paiement". | A. Index d'unicité strict BDD (UNIQUE INDEX (email)). Le second appel est bloqué en BDD et renvoie une réponse HTTP 409 Conflict.B. Front-end : Désactivation immédiate du bouton (disabled) dès le 1er clic. Back-end : Header d'idempotence obligatoire (Idempotency-Key: <UUID>) avec verrou distribué Redis. |
-| 5. Suppression & Dépendances | Demande de suppression d'un utilisateur ayant 15 commandes associées dans l'historique comptable. | Interdiction de suppression physique SQL (rejet HTTP 400 Bad Request si tentative d'effacement direct). Exécution obligatoire du workflow de Soft-Delete & Anonymisation RGPD (deleted_at = NOW(), emails/noms obfusqués, conservation du user_id pour intégrité comptable). |
+| 4. Conflits & Doublons | A. Deux utilisateurs créent exactement au même instant un compte avec le même email.B. Double-clic frénétique de l'utilisateur sur le bouton "Valider le paiement". | A. Index d'unicité strict BDD (UNIQUE INDEX (email)). Le second appel est bloqué en BDD et renvoie une réponse HTTP 409 Conflict.B. Front-end : Désactivation immédiate du bouton (disabled) dès le 1er clic. Back-end : clé d'idempotence (en-tête `Idempotency-Key`) et contrainte d'unicité, pour qu'un second envoi ne crée rien. |
+| 5. Suppression & Dépendances | Demande de suppression d'un utilisateur ayant 15 commandes associées dans l'historique comptable. | Interdiction de suppression physique SQL (rejet HTTP 400 Bad Request si tentative d'effacement direct). Exécution obligatoire du workflow de Soft-Delete & Anonymisation RGPD (deleted_at = NOW(), emails et noms masqués, conservation du user_id). Les pièces que la loi impose de garder, comme les factures, ne sont pas anonymisées (`legal-compliance`). |
 | 6. Interruption & Reprise | Perte de connexion réseau (micro-coupure Wi-Fi) ou fermeture accidentelle du navigateur pendant la saisie d'un formulaire de 20 champs. | A. Mise en file d'attente locale (IndexedDB / localStorage) et sauvegarde automatique (Auto-save draft) toutes les 3 secondes.B. Mécanisme de reconnexion avec rejeu des requêtes en attente et bannière de restauration de brouillon UI. |
-| 7. Dates, Fuseaux & Arrondis | A. Validation d'une souscription le 29 février d'une année bissextile (ex. 2024) pour une durée de 1 an.B. Opération bancaire effectuée entre deux fuseaux horaires différents (Paris et Tokyo, UTC+9). | A. Normalisation des calculs d'échéance ramenée au dernier jour valide du mois cible (28/02/2025).B. Échanges API et stockage BDD obligatoirement normalisés en UTC ISO 8601 (YYYY-MM-DDTHH:mm:ss.sssZ). Arrondis monétaires exécutés via HALF_UP à 2 décimales (BigDecimal). |
+| 7. Dates, Fuseaux & Arrondis | A. Validation d'une souscription le 29 février d'une année bissextile (ex. 2024) pour une durée de 1 an.B. Opération bancaire effectuée entre deux fuseaux horaires différents (Paris et Tokyo, UTC+9). | A. Normalisation des calculs d'échéance ramenée au dernier jour valide du mois cible (28/02/2025).B. Instants passés échangés et stockés en UTC ISO 8601 ; un rendez-vous futur garde aussi son fuseau (YYYY-MM-DDTHH:mm:ss.sssZ). Arrondis monétaires exécutés via HALF_UP à 2 décimales (BigDecimal). |
 | 8. Permissions & Confidentialité | A. Un utilisateur modifie l'URL pour accéder à la commande d'un autre client (/orders/550e8400-e29b-41d4-a716-446655440000).B. Journalisation des logs système lors d'un échec d'authentification. | A. Contrôle d'accès basé sur la propriété de ressource (Resource-Based Authorization). Renvoi immédiat de HTTP 403 Forbidden (ou HTTP 404 Not Found pour éviter le balayage d'IDs).B. Obfuscation / PII Redaction dans les logs système (zéro mot de passe ou token en clair, renvoi de HTTP 401 Unauthorized). |
 
 ## 4. Contrôle

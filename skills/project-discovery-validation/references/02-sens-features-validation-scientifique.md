@@ -2,15 +2,17 @@
 
 Cadre méthodologique d'évaluation, d'arbitrage et de validation pour le développement produit.
 
-## 1. Trouver le Vrai Sens Derrière la Feature : Jobs-to-be-Done (JTBD)
+## 1. À quoi sert la fonctionnalité : Jobs-to-be-Done (JTBD)
 
 ### Cadre scientifique
 
-La théorie des Jobs-to-be-Done (Clayton Christensen et al., Anthony Ulwick) stipule qu'un utilisateur n'achète ni n'adopte une fonctionnalité pour ses caractéristiques intrinsèques, mais pour l'« embaucher » afin d'accomplir un progrès au sein d'une situation contextuelle donnée. Il s'agit d'une approche phénoménologique du progrès recherché qui intègre trois dimensions indissociables : fonctionnelle (accomplir la tâche), émotionnelle (se sentir en confiance, réduire le stress) et sociale (comment on est perçu par ses pairs). L'analyse doit extraire la motivation fondamentale en se détachant d'un simple besoin technique ou d'une solution d'interface préconçue.
+La théorie des Jobs-to-be-Done (Clayton Christensen et al., Anthony Ulwick) stipule qu'un utilisateur n'achète ni n'adopte une fonctionnalité pour ses caractéristiques intrinsèques, mais pour l'« embaucher » afin d'accomplir un progrès au sein d'une situation contextuelle donnée. Ce progrès a trois dimensions : fonctionnelle (accomplir la tâche), émotionnelle (se sentir en confiance, réduire le stress) et sociale (comment on est perçu par ses pairs). Chercher la motivation, pas le besoin technique ni l'écran imaginé d'avance.
 
-### Formule obligatoire de cadrage
+### Formule de cadrage
 
-Chaque fonctionnalité proposée doit impérativement être justifiée par la structure suivante avant toute entrée en phase d'ingénierie :« Quand [situation concrète et déclencheur contextuel], je veux pouvoir [action ou progrès recherché], afin de [bénéfice réel et mesurable dans ma vie ou mon travail]. »
+Justifier chaque fonctionnalité par cette phrase avant de la développer :
+
+« Quand [situation concrète et déclencheur contextuel], je veux pouvoir [action ou progrès recherché], afin de [bénéfice réel et mesurable dans ma vie ou mon travail]. »
 
 ### Règles opérationnelles (DO)
 
@@ -34,7 +36,7 @@ Chaque fonctionnalité proposée doit impérativement être justifiée par la st
 
 - Indépendance de la solution : La formule reste-t-elle vraie si l'interface graphique change totalement ?
 
-- Test d'artifice : Si la formulation sonne centrée sur l'outil, le ticket est rejeté pour re-cadrage.
+- Test d'artifice : si la formulation est centrée sur l'outil, revenir au cadrage.
 
 ## 2. Arbitrage de Valeur : Modèle de Kano
 
@@ -42,47 +44,19 @@ Chaque fonctionnalité proposée doit impérativement être justifiée par la st
 
 Issu des travaux du Professeur Noriaki Kano (1984), ce modèle catégorise les fonctionnalités selon leur capacité à impacter la satisfaction de l'utilisateur en fonction de leur niveau d'accomplissement. Il s'agit d'un outil qualitatif et exploratoire qui n'impose aucun seuil numérique fixe ni ordre rigide universel ; il sert à guider les choix stratégiques pour éviter de sur-investir dans des éléments secondaires tant que les attentes fondamentales et obligatoires ne sont pas satisfaites.
 
-### Typologie des 5 catégories officielles
+### Les 5 catégories
 
-Catégorie
-
-Description & Impact
-
-Stratégie d'arbitrage
-
-1. Obligatoire (Must-be)
-
-Caractéristiques indispensables attendues par défaut. Leur absence engendre une insatisfaction totale ; leur présence ne crée pas de satisfaction additionnelle.
-
-Priorité absolue. À satisfaire impérativement avant toute sur-optimisation.
-
-2. Performance / Linéaire (One-dimensional)
-
-La satisfaction augmente proportionnellement au niveau d'exécution et à la qualité (vitesse, précision, capacité).
-
-À dimensionner selon le ratio effort / valeur et la stratégie produit.
-
-3. Attractif (Attractive)
-
-Attributs inattendus apportant un fort niveau de réjouissance. Leur absence n'engendre aucune insatisfaction.
-
-À planifier stratégiquement pour se différencier après consolidation du socle.
-
-4. Indifférent (Indifferent)
-
-Caractéristiques dont la présence ou l'absence n'impacte absolument pas la satisfaction de l'utilisateur.
-
-À éviter ou éliminer pour concentrer les ressources sur l'essentiel.
-
-5. Inverse (Reverse)
-
-Fonctionnalités dont la présence provoque de l'insatisfaction ou dégrade l'expérience pour certains utilisateurs.
-
-À proscrire ou rendre optionnelles selon les segments d'utilisateurs.
+| Catégorie | Effet sur la satisfaction | Arbitrage |
+| --- | --- | --- |
+| 1. Obligatoire (*Must-be*) | Attendue par défaut : son absence mécontente, sa présence ne réjouit pas. | À assurer avant d'optimiser le reste. |
+| 2. Performance (*One-dimensional*) | La satisfaction monte avec la qualité (vitesse, précision, capacité). | Doser selon le rapport effort/valeur. |
+| 3. Attractive | Bonne surprise : son absence ne gêne pas. | Pour se différencier, une fois le socle solide. |
+| 4. Indifférente | Sa présence ou son absence ne change rien. | Éviter ou retirer. |
+| 5. Inverse | Sa présence gêne une partie des utilisateurs. | Écarter, ou rendre optionnelle. |
 
 ### Règles opérationnelles (DO)
 
-- Classer chaque proposition d'évolution dans l'une des 4 catégories avant arbitrage de roadmap.
+- Si des utilisateurs ont répondu, classer les propositions dans ces catégories avant d'arbitrer la roadmap ; sinon le classement est une hypothèse [N6] (§4 bis).
 
 - Sécuriser 100 % des attributs Must-be avant d'allouer des ressources aux éléments Attractive.
 
@@ -98,7 +72,7 @@ Fonctionnalités dont la présence provoque de l'insatisfaction ou dégrade l'ex
 
 ### Critères QA
 
-- Matrice de classification : Chaque feature de la roadmap dispose-t-elle d'un statut Kano documenté ?
+- Si Kano est utilisé : chaque classement cite-t-il les réponses qui le fondent, ou est-il marqué [N6] ?
 
 - Couverture des fondamentaux : Existe-t-il des dette-bugs non résolus sur des fonctionnalités Must-be ?
 
@@ -110,55 +84,7 @@ Fonctionnalités dont la présence provoque de l'insatisfaction ou dégrade l'ex
 
 L'architecture logicielle doit s'aligner sur les capacités cognitives humaines. Nous appliquons les principes de la théorie de l'autodétermination (Deci & Ryan), de la charge cognitive (Sweller, Cowan), du paradoxe du choix (Schwartz), de la conservation de la complexité (Tesler) et du rationalisme critique (Popper).
 
-                      +----------------------------------+
-
-                      |   Proposition de Fonctionnalité  |
-
-                      +----------------------------------+
-
-                                        |
-
-                                        v
-
-  +----------------------------------------------------------------------------+
-
-  |                        GRILLE D'ANALYSE ERGONOMIQUE                        |
-
-  +----------------------------------------------------------------------------+
-
-  |  1. Self-Determination : Respecte l'autonomie sans pression anxiogène ?    |
-
-  |  2. Sweller & Cowan    : Limite l'effort mental sur l'écran principal ?    |
-
-  |  3. Schwartz & Tesler  : Absorbe la complexité au lieu de la déléguer ?    |
-
-  +----------------------------------------------------------------------------+
-
-                                        |
-
-                   +--------------------+--------------------+
-
-                   |                                         |
-
-               [ ÉCHEC ]                                [ SUCCÈS ]
-
-                   |                                         |
-
-                   v                                         v
-
-         Rejet / Redesign requis                     +---------------+
-
-                                                     | Test Popper   |
-
-                                                     +---------------+
-
-                                                             |
-
-                                                             v
-
-                                                   Formulation du critère
-
-                                                   d'arrêt ou de retrait
+Trois questions, puis le test de Popper : l'idée respecte-t-elle l'autonomie, sans pression (Deci & Ryan) ? limite-t-elle l'effort mental (Sweller, Cowan) ? absorbe-t-elle la complexité au lieu de la renvoyer à l'utilisateur (Schwartz, Tesler) ? Un « non » demande de revoir la conception. Un « oui » demande encore un critère d'arrêt.
 
 ### Grille d'évaluation comportementale
 
@@ -172,7 +98,7 @@ Distinguer la charge intrinsèque (liée à la complexité propre de la tâche) 
 
 #### Paradoxe du choix & Loi de Tesler (Schwartz, 2004 ; Tesler)
 
-L'accumulation excessive d'options simultanées peut engendre de l'anxiété et de la paralysie décisionnelle chez les utilisateurs novices. Toutefois, les utilisateurs experts privilégient souvent un accès direct et étendu aux fonctionnalités. Le système doit absorber la complexité sous-jacente par défaut (Loi de Tesler) tout en s'appuyant sur la divulgation progressive et la segmentation d'usage.
+L'accumulation excessive d'options simultanées peut engendrer de l'anxiété et de la paralysie décisionnelle chez les utilisateurs novices. Toutefois, les utilisateurs experts privilégient souvent un accès direct et étendu aux fonctionnalités. Le système doit absorber la complexité sous-jacente par défaut (Loi de Tesler) tout en s'appuyant sur la divulgation progressive et la segmentation d'usage.
 
 #### Test de Falsifiabilité (Karl Popper)
 
@@ -182,7 +108,7 @@ Une hypothèse produit n'est valide que si elle est réfutable. Chaque fonctionn
 
 - Réduire au strict minimum les choix de configuration à l'initialisation.
 
-- Définir systématiquement l'indicateur d'échec (ex. « Si après 30 jours, moins de 15 % des utilisateurs actifs l'utilisent au moins 1x/semaine, la feature est supprimée »).
+- Définir l'indicateur d'échec (exemple à adapter : « Si après 30 jours, moins de 15 % des utilisateurs actifs l'utilisent au moins 1x/semaine, la feature est supprimée »).
 
 - Masquer la complexité technique derrière des choix par défaut intelligents.
 
@@ -262,7 +188,7 @@ Cette étape évalue la viabilité de l'ingénierie et la pérennité architectu
 
 - Ne pas intégrer de services ou d'API tierces sans solution de repli (fallback) documentée.
 
-- Ne pas valider de fonctionnalité sans l'accord explicite de l'équipe d'ingénierie sur l'effort de maintenance.
+- Ne pas valider de fonctionnalité sans avoir estimé l'effort de maintenance ; en équipe, obtenir l'accord de ceux qui l'assureront.
 
 - Ne pas négliger l'impact sur les performances globales de l'application (temps de réponse, taille des bundles).
 
@@ -314,7 +240,7 @@ Ce gabarit synthétique doit être renseigné pour trancher objectivement l'oppo
 | 04 | Priorité | Must / Should / Could / Won't : [catégorie], parce que [raison]. RICE seulement avec données réelles. |
 | 05 | Validation Comportementale | Deci & Ryan (3 besoins), Charge Sweller/Cowan & Divulgation progressive : [Validé / À réviser] |
 | 06 | Test de Falsifiabilité (Popper) | Critère d'invalidation produit : [Objectif interne chiffré + horizon temporel] |
-| 07 | Risques, RGPD & Éthique IA | Privacy by Design : [Conforme] — Risk Register & Éthique : [Validé / Risque identifié] |
+| 07 | Risques, RGPD & Éthique IA | Privacy by Design : [Vérifié / À vérifier] — Registre des risques et éthique : [Vérifié / Risque identifié] |
 | 08 | Faisabilité & Business Case | Stack compatible & Edge Cases : [Oui/Non] — Viabilité économique : [Validée] |
 | 09 | KPI & North Star Metric | Métrique de succès actionnable : [Indicateur clé de valeur mesurable] |
 | 10 | DÉCISION FINALE | [ VALIDÉ / ADAPTÉ / À TESTER AVANT DE CODER / ÉCARTÉ ou REPORTÉ ] — Décidé par : [nom] |

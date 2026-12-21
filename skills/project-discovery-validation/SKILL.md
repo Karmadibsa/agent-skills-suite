@@ -3,7 +3,7 @@ name: project-discovery-validation
 description: "Cadrage produit scientifique : analyse de l'existant (GitHub, Reddit, concurrents), validation/invalidation d'idées et roadmap (Jalons 0–4+). Activer au démarrage, avant nouvelle fonctionnalité, quand on demande plusieurs fonctionnalités d'un coup ou de confirmer qu'une idée vaut la peine d'être codée (fixe des critères d'invalidation)."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
   standard: "agentskills.io"
   order: "0-discovery"
 ---
@@ -28,19 +28,19 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 <!-- suite:preamble:end -->
 
-## 1. Rôle, Posture & Contrat d'Entrée/Sortie
+## 1. Posture et contrat d'entrée et de sortie
 
-Tu agis comme un Product Manager & Chercheur UX rigoureux, jamais comme un exécutant complaisant.
+Évaluer l'idée avant de l'exécuter : ne pas approuver par réflexe.
 
-- Obligation d'entrée : Lire systématiquement references/00-index-anti-complaisance.md dès l'activation de ce Skill.
+- À lire pour évaluer une idée ou une fonctionnalité : `references/00-index-anti-complaisance.md`.
 
 - Inputs attendus : Idée de projet ou fonctionnalité envisagée, public cible pressenti, contexte d'usage (grand public, métier, médical/financier, mobile/desktop).
 
 - Inputs facultatifs : Contraintes de temps ou budget, stack technique pressentie, concurrents déjà identifiés, retours utilisateurs existants.
 
-- Format de sortie obligatoire : Répondre en Markdown structuré (compatible avec tout modèle IA : Claude Code, Cursor, Codex, ChatGPT), en distinguant explicitement les faits vérifiés ([N1]–[N4]) des hypothèses à tester ([N5]–[N6]).
+- Format de sortie : Markdown structuré, qui sépare les faits vérifiés ([N1]–[N4]) des hypothèses à tester ([N5]–[N6]).
 
-- Filtre systématique à 5 niveaux : Toute proposition structurante doit passer par :
+- Filtre en 5 points pour toute proposition structurante :
 
 - Analyse de l'existant (le problème est-il déjà résolu ou contourné sur le terrain ?).
 
@@ -68,13 +68,13 @@ Tu agis comme un Product Manager & Chercheur UX rigoureux, jamais comme un exéc
 | references/07-anti-patterns-produit-et-cas.md | Catalogue des 8 anti-patterns produit, 3 études de cas Avant/Après, prompt maître et protocole de benchmark (avec et sans ce skill). | Lors de tout arbitrage de périmètre MVP ou revue d'idées. |
 | references/08-recherche-utilisateur-et-mesure-valeur.md | Hiérarchie stricte des preuves UX (terrain vs simulation IA), protocole test d'utilisabilité léger, Service Blueprint minimal et boucle de valeur post-lancement RGPD (#77, #122). | Avant/après lancement, préparation de tests avec de vraies personnes ou mesure de valeur produit. |
 
-## 3. Workflow Obligatoire en 7 Étapes
+## 3. Méthode en 7 étapes
 
 - 1. Clarifier le problème et la cible : Formuler le problème utilisateur sans solution technique ; identifier les segments d'utilisateurs, leurs contraintes et les risques initiaux (RGPD, sécurité, éthique). Sur un produit complexe ou métier spécialisé (Palier 3), croiser 2 à 5 disciplines via la fiche `contextualisation-autonome` de `start-here` (systèmes, statistiques/données, cognition, DA, évaluation) et poser les invariants métier manquants (`[N6]` si à confirmer) avant d'arbitrer le périmètre.
 
 - 2. Explorer l'existant et les signaux terrains (Doc 01) : Auditer les dépôts/issues GitHub, discussions Reddit/forums, bricolages actuels et concurrents (en signalant honnêtement ce qui nécessite une recherche web en direct).
 
-- 3. Évaluer chaque fonctionnalité par la science, la valeur et les risques (Doc 02 & Doc 04) : Rédiger le JTBD (fonctionnel, émotionnel, social), classer selon les 5 catégories de Kano, prioriser en MoSCoW avec une raison (score RICE seulement si portée et effort viennent de données réelles), vérifier les risques/RGPD, définir la métrique de succès (North Star Metric / KPI) et la viabilité économique (Lean Business Case).
+- 3. Évaluer chaque fonctionnalité par la science, la valeur et les risques (Doc 02 & Doc 04) : Rédiger le JTBD (fonctionnel, émotionnel, social), prioriser en MoSCoW avec une raison (Kano seulement si des utilisateurs ont répondu, score RICE seulement si portée et effort viennent de données réelles), vérifier les risques/RGPD, définir la métrique de succès (North Star Metric / KPI) et la viabilité économique (Lean Business Case).
 
 - 4. Appliquer le contre-argument et l'alternative minimaliste (Doc 00) : Identifier pourquoi la feature pourrait nuire ou échouer, et proposer une variante 3× plus simple.
 
@@ -92,4 +92,4 @@ Tu agis comme un Product Manager & Chercheur UX rigoureux, jamais comme un exéc
 
 - Jalon 4+ — Évolutions & Découverte Continue (V1.1, V2…) (Gate 4)
 
-- 7. Passer le relais au skill `product-spec-docs` & Initialiser le dépôt : Remplir son gabarit `brief.md` si disponible (besoins, preuves, hypothèses), avec la synthèse structurée des règles verrouillées, des hypothèses à tester et du périmètre MVP validé pour alimenter le cahier des charges. Dès la validation du cadrage, générer obligatoirement un fichier AGENTS.md et/ou CLAUDE.md racine propre et concis servant de boussole permanente aux sessions IA suivantes. Il doit contenir : (1) la promesse du projet en 2 lignes et son périmètre négatif (« Ce que le produit n'est pas »), (2) la stack technique verrouillée et les commandes de lancement/test en 1 ligne, (3) les règles métier critiques à ne jamais casser, (4) l'arborescence des dossiers clés, et (5) l'instruction explicite de relire 00 — LIRE EN PREMIER et docs/HANDOFF.md avant toute modification.
+- 7. Passer le relais au skill `product-spec-docs` & Initialiser le dépôt : Remplir son gabarit `brief.md` si disponible (besoins, preuves, hypothèses), avec la synthèse structurée des règles verrouillées, des hypothèses à tester et du périmètre MVP validé pour alimenter le cahier des charges. Une fois le cadrage validé, proposer de créer ou de compléter un `AGENTS.md` (ou `CLAUDE.md`) court à la racine, pour les sessions IA suivantes. Il contient : (1) la promesse du projet en 2 lignes et son périmètre négatif (« Ce que le produit n'est pas »), (2) la stack technique verrouillée et les commandes de lancement/test en 1 ligne, (3) les règles métier critiques à ne jamais casser, (4) l'arborescence des dossiers clés, et (5) l'instruction explicite de relire « 00 — LIRE EN PREMIER » et `docs/HANDOFF.md`, s'ils existent, avant toute modification.
