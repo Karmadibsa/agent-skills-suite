@@ -33,7 +33,7 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - **Git & sécurité** : ne rien pousser ni merger sur `main`/`dev`, ne fermer aucune issue sans accord ; laisser `socle/ci-proposition/` intact et non suivi ; zéro secret brut (`[REDACTED]`).
 
 - **Hero** : garder « Votre IA code vite. Faites-la [vérifier] juste. » et son mot qui change (`#241`) ; ouverture légère, une idée, une preuve, une action.
-- **Issues** : `#258` pilote la suite, `#260` donne le modèle de cahier des charges, `#244` l'arborescence. Les lire avant de proposer un plan.
+- **Issues** : `#258` pilote la suite, `#260` donne le modèle de cahier des charges, `#244` l'arborescence. Tableau de consolidation du cahier des charges prêt, **en attente de validation** : [plan #260](plans/2026-12-cahier-des-charges-260.md). Les lire avant de proposer un plan.
 
 ## 4. Repères de la suite (28 skills, 85 composants, 48 fiches)
 - **Aiguillage & portes** : `start-here` (Porte 0, `portes-par-etape.md`, `porte.py`), `orchestrateur` (`check_lots.py`), `product-spec-docs` (specs 00–04, documentation vivante, reprise humaine).
