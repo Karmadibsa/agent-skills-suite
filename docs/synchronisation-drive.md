@@ -1,3 +1,5 @@
+> 26 novembre 2026 · **Historique** : compte rendu d'import ; licences et nombre de skills ont changé. Voir le [README du dépôt](../README.md).
+
 # Synchronisation Drive → GitHub — 26 novembre 2026
 
 Les documents de la suite avaient déjà été importés dans le monorepo. Cette synchronisation met à jour le Skill full-project-audit en v2.2.0 (fichier maître, grille et template de rapport), ainsi que les trois sources de la vitrine modifiées dans le Drive après la précédente refonte. Les anciennes versions restent disponibles dans l'historique Git.

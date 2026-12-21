@@ -1,3 +1,5 @@
+> 29 novembre 2026 · **Dépassé** : corrige une veille déjà faite. Voir [l'index](../README.md).
+
 # Prompt de correction de la veille (à donner à ChatGPT après un premier rapport)
 
 ```text

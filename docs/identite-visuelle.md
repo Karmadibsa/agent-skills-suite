@@ -1,3 +1,5 @@
+> 26 novembre 2026 · **Dépassé** : identité d'une vitrine antérieure. Aucune charte n'est validée ([HANDOFF](HANDOFF.md) § 3).
+
 # Identité visuelle
 
 Construite avec le skill `ux-art-direction` (fiche 06). Planche de travail visible en local : `website/brand/index.html` (lancer `start.bat`, puis ouvrir http://localhost:8080/brand/).

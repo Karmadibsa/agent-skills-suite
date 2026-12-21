@@ -1,3 +1,5 @@
+> 26 novembre 2026 · **Dépassé** : ancienne variante. Voir la [fiche 11 de ux-forms-navigation](../../skills/ux-forms-navigation/references/11-formulaires-modales-espace.md).
+
 # Document 11 — Formulaires Intelligents, Modales Stables, Navigation Avancée & Optimisation d'Espace
 
 Guide des standards opérationnels pour le design d'interface moderne, l'ergonomie cognitive et l'ingénierie des composantes d'interaction complexes.

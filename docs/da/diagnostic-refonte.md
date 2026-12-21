@@ -1,3 +1,5 @@
+> 21 décembre 2026 · **Non validé** par le propriétaire : document de travail. Voir [HANDOFF](../HANDOFF.md) § 3.
+
 # Refonte globale — Portes 1 & 2 (`brand-ui-redesign`)
 
 Document préparatoire à valider **avant** toute modification de `website/`.

@@ -1,3 +1,5 @@
+> 15 décembre 2026 · **Historique** : arbitrages à 26 skills. Priorités actuelles : [HANDOFF](HANDOFF.md).
+
 # Consolidation de la suite et méthode d'intégration des fondements
 
 Document de décision lié aux issues `#121` (consolidation des skills) et `#97` (gouvernance des connaissances).
