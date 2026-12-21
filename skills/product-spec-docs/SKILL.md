@@ -3,7 +3,7 @@ name: product-spec-docs
 description: Rédiger ou auditer une documentation vivante, aide intégrée, guide métier, procédure de reprise humaine sans IA, dossier de maintenance, contrat documenté ou export hors ligne. Aussi pour spécifications, critères BDD, ADR, README et lots Git. Pour une panne en cours, une correction de code ou la conception d’une API, privilégier le spécialiste du livrable.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
   standard: "agentskills.io"
   order: "1-specifications"
 ---

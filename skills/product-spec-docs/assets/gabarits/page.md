@@ -14,7 +14,8 @@
 | Vide | | |
 | Chargement | | |
 | Erreur ou hors ligne | | |
-| Accès refusé | | |
+| Accès refusé ou session expirée | | |
+| Succès, et retour en arrière possible | | |
 
 - **Petit écran et clavier** : <ce qui change, ordre de lecture>
 - **Direction artistique** : à explorer, ou lien vers la charte validée

@@ -135,6 +135,16 @@ La configuration adéquate des en-têtes HTTP et de CORS restreint la capacité 
 
 - Configuration CORS restrictive : Utiliser des listes blanches d'origines explicites pour CORS ; l'usage de joker (*) combiné avec des requêtes authentifiées avec identifiants (credentials) est strictement proscrit.
 
+- **HTTPS partout** : redirection de HTTP vers HTTPS en un seul saut, certificat renouvelé automatiquement avec une alerte avant expiration.
+
+- **HSTS par étapes** : durée courte, puis plus longue une fois tous les sous-domaines vérifiés. Il n'agit que reçu en HTTPS. `preload` demande au moins un an et `includeSubDomains`, et se défait lentement : décision du propriétaire.
+
+- **Contenu mixte** : aucune ressource en `http://` sur une page HTTPS. Le navigateur bloque scripts et styles, et tente de passer images, sons et vidéos en HTTPS.
+
+- **Cookie de session** : préférer le préfixe `__Host-` (exige `Secure`, `Path=/` et aucun `Domain`) quand un seul domaine l'utilise.
+
+- **Note d'un service en ligne** (MDN HTTP Observatory) : un second avis sur les en-têtes, pas une preuve de sécurité. Il reçoit l'adresse : pas de préproduction sans accord. Sources : MDN, [HSTS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security), [contenu mixte](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Mixed_content), [cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie).
+
 ## 4. Sécurité de la Chaîne Logistique & Dépendances (OWASP A06 / NIST SSDF) [N3]
 
 La sécurité de la chaîne d'approvisionnement logicielle garantit que l'ensemble des composants logiciels tiers intégrés dans l'application ne contiennent pas de vulnérabilités connues ou de code malveillant.

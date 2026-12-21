@@ -80,6 +80,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/00-methodologie-audit-gravite.md` | Gravité P0–P3, règles d'honnêteté, lecture seule, KISS / Table Rase | Toujours (dès l'activation) |
 | `references/01-grille-inspection-multi-domaine.md` | Profils d'audit et contrôles Blocs A à G (dont CHK-UX-01 à 08 et Bloc G) | Toujours (lors de l'inspection) |
 | `references/02-template-rapport-remediation.md` | Format du rapport, correctifs P0/P1, Table Rase et lots de remédiation | Pour rédiger le rapport final |
+| `references/03-audit-a-partir-d-une-adresse.md` | Audit d'un site par son adresse, seule ou avec le dépôt : profondeur, limites, relevé passif `assets/audit_ur… | Dès que la demande donne une adresse de site |
 
 ## legal-compliance
 
@@ -91,6 +92,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/03-cgu-cgv.md` | CGU, CGV B2C (information précontractuelle, rétractation, garanties, médiation) et B2B (paiement, pénalités),… | Compte utilisateur, contenu publié par des utilisateurs, vente ou abo… |
 | `references/04-mise-en-oeuvre-verification.md` | Intégration dans le produit (pages, liens, bandeau cookies sans dark pattern, formulaires, tunnel de commande… | Au moment d'intégrer les documents et avant la mise en ligne |
 | `references/05-droit-a-l-image.md` | Droit à l'image : autorisation écrite ou modèle « faible friction » avec ses limites, règles pour les mineurs… | Dès que le site publie des photos de personnes reconnaissables |
+| `references/06-recette-cookies-et-traceurs.md` | Inventaire des traceurs, situations à jouer (avant, refus, accord, retrait), relevé `assets/recette-cookies.m… | Vérifier un bandeau ou un site existant |
 
 ## maintenance-incident
 
@@ -160,6 +162,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/02-performance-cwv-sobriete-rgesn.md` | Optimisation Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 au 75e percentile), budgets JS/CSS/images… | Dès qu'on optimise les temps de chargement, la consommation mémoire/r… |
 | `references/03-observabilite-logs-sans-pii.md` | Journalisation structurée JSON, niveaux de logs (INFO, WARN, ERROR), masquage strict des données personnelles… | Dès qu'on instrumente une application ou qu'on prépare la mise en pro… |
 | `references/04-tests-proprietes-et-contrats.md` | Tests par propriétés/invariants, mutation ciblée contre assertions factices (#134), quatre signaux utiles et… | Tests de calculs critiques/parseurs/automates, revue de qualité de te… |
+| `references/05-choisir-et-lire-les-outils-de-mesure.md` | Quel outil pour quelle question (Lighthouse, PageSpeed, CrUX, WebPageTest, axe, EcoIndex, Website Carbon, RGE… | Mesurer une page, comparer deux versions, choisir un outil |
 
 ## release-deployment
 
@@ -239,6 +242,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/11-formulaires-modales-espace.md` | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigatio… | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | `references/12-guide-choix-navigation.md` | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palett… | Choix d'architecture de navigation ou doute entre deux patrons de bas… |
 | `references/13-architecture-info-wayfinding-et-voix.md` | Architecture de l'information (#103, #106), wayfinding (#118), cohérence systémique & Dieter Rams (#104, #105… | Menus profonds, recherche, repères de navigation multi-écrans ou réda… |
+| `references/14-construire-et-tester-une-arborescence.md` | Inventaire, besoins, noms, comparaison de structures, tri de cartes et test d'arborescence, pages orphelines,… | Organiser les pages d'un site, refaire un menu ou préparer une refonte |
 
 ## ux-fundamentals-audit
 
@@ -280,6 +284,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/23-confiance-calibree-et-credibilite.md` | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve social… | Aide à la décision, fonction IA, scores, données sensibles ou parcour… |
 | `references/24-facteurs-humains-ergonomie-et-inclusion.md` | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation… | Usage long, prévention d'erreurs critiques, inclusion élargie ou régl… |
 | `references/25-heros-familles-et-premier-ecran.md` | Seize familles de hero (quand choisir, pièce maîtresse, mobile, échec typique), règle du premier écran « une… | Ouverture d’une vitrine à créer ou refaire ; « le hero est moche », «… |
+| `references/26-ecrans-et-etats-a-prevoir.md` | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, repri… | Nouveau produit, module ou écran relié à des données |
 
 ## Compléments externes (facultatifs)
 

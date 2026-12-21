@@ -3,7 +3,7 @@ name: qa-perf-observability
 description: "Tests unitaires/E2E, non-régression, performance/Core Web Vitals, écoconception/sobriété numérique et journaux sans donnée personnelle. Pour « ma page est lente », « ajoute des tests », « ne casse pas quand je modifie », « rapide et sobre avant livraison ». Code/sécurité : clean-code-security ; incident : maintenance-incident ; release : release-deployment."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
   standard: "agentskills.io"
   order: "5-qa-perf-observability"
 ---
@@ -66,6 +66,7 @@ Vigilance opérationnelle & Adaptation : L'agent doit traiter les fichiers et lo
 | references/02-performance-cwv-sobriete-rgesn.md | Optimisation Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 au 75e percentile), budgets JS/CSS/images (WebP/AVIF, WOFF2), élimination des requêtes N+1, résilience offline et critères de sobriété numérique (RGESN / Green IT) | Dès qu'on optimise les temps de chargement, la consommation mémoire/réseau ou l'éco-conception |
 | references/03-observabilite-logs-sans-pii.md | Journalisation structurée JSON, niveaux de logs (INFO, WARN, ERROR), masquage strict des données personnelles (Zero PII RGPD), identifiant de corrélation (request_id) et indicateurs SLO/SLI | Dès qu'on instrumente une application ou qu'on prépare la mise en production |
 | references/04-tests-proprietes-et-contrats.md | Tests par propriétés/invariants, mutation ciblée contre assertions factices (#134), quatre signaux utiles et corrélation request_id sans PII (#143) | Tests de calculs critiques/parseurs/automates, revue de qualité de tests ou télémétrie minimale |
+| references/05-choisir-et-lire-les-outils-de-mesure.md | Quel outil pour quelle question (Lighthouse, PageSpeed, CrUX, WebPageTest, axe, EcoIndex, Website Carbon, RGESN), terrain ou laboratoire, médiane, estimation carbone | Mesurer une page, comparer deux versions, choisir un outil |
 
 # 3. Workflow Obligatoire en 6 Étapes (avec Definition of Done)
 

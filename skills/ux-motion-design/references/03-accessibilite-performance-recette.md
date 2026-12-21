@@ -59,6 +59,20 @@ Critères WCAG 2.2 concernés :
 - **Lisible pendant** : un texte n'est jamais illisible plus de ~1 s à cause de son animation.
 - **Clavier** : un élément qui reçoit le focus est visible tout de suite, même s'il n'a pas encore été « révélé ».
 
+## 3 bis. Inventaire des transitions
+
+Pour un produit entier ou un audit du mouvement, lister **tous** les changements visibles avant d'en régler un seul. Sinon l'accueil est soigné et le reste saute.
+
+| Famille | À relever |
+| --- | --- |
+| Entre les vues | Aller, retour, lien direct, retour du navigateur, erreur 404 |
+| Dans la vue | Onglet, filtre, tri, ajout et retrait dans une liste, repli |
+| Au-dessus | Modale, tiroir, menu, message : ouverture **et** fermeture |
+| États | Chargement vers contenu, vide, erreur, session expirée, succès |
+| Geste | Appui, survol, focus, glisser, interruption |
+
+Par ligne : déclencheur, ce que le mouvement explique, mouvement ou coupe nette, jetons utilisés, version réduite, interruption, statut. **« Immédiat » est une bonne réponse** si elle est choisie. Compter les lignes relevées, traitées et non faites.
+
 ## 4. Grille de recette
 
 Chaque ligne avec son statut (Exécuté, Lu dans le code, Simulé, Non fait) et sa preuve.

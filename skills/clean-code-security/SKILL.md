@@ -3,7 +3,7 @@ name: clean-code-security
 description: "Écrire, nettoyer, refactoriser ou sécuriser du code (KISS, SOLID, OWASP, injections, secrets/clés laissées, fichiers morts). Pour « ce fichier est illisible », « vérifie qu'il n'y a pas de faille », « laissé une clé », « refactorise ce module ». Schéma/API : api-data-architecture ; tests/perf : qa-perf-observability ; incident : maintenance-incident."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.5.1"
+  version: "2.6.0"
   standard: "agentskills.io"
   order: "4-code-security"
 ---

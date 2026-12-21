@@ -1,9 +1,9 @@
 ---
 name: full-project-audit
-description: Audit 360° en lecture seule d'un dépôt (code, sécurité, architecture, API/données, UX/WCAG/DA, tests/perf, orientation statu quo/refonte), gravité P0–P3 et plan par lots. Complète ux-fundamentals-audit, design-excellence-review et blind-journey-audit.
+description: Audit 360° en lecture seule d'un dépôt ou d'un site par son adresse (code, sécurité, architecture, API/données, UX/WCAG/DA, tests/perf, orientation statu quo/refonte), gravité P0–P3 et plan par lots. Complète ux-fundamentals-audit, design-excellence-review et blind-journey-audit.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.7.1"
+  version: "2.8.0"
   standard: "agentskills.io"
   order: "transverse-audit"
 ---
@@ -51,6 +51,7 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 | references/00-methodologie-audit-gravite.md | Gravité P0–P3, règles d'honnêteté, lecture seule, KISS / Table Rase | Toujours (dès l'activation) |
 | references/01-grille-inspection-multi-domaine.md | Profils d'audit et contrôles Blocs A à G (dont CHK-UX-01 à 08 et Bloc G) | Toujours (lors de l'inspection) |
 | references/02-template-rapport-remediation.md | Format du rapport, correctifs P0/P1, Table Rase et lots de remédiation | Pour rédiger le rapport final |
+| references/03-audit-a-partir-d-une-adresse.md | Audit d'un site par son adresse, seule ou avec le dépôt : profondeur, limites, relevé passif `assets/audit_url.py`, comparaison avant et après, spécialistes à appeler | Dès que la demande donne une adresse de site |
 
 # 3. Modes et Workflow en 6 Étapes
 

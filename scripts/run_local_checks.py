@@ -19,6 +19,7 @@ def etapes(a):
     e = [
         ("Tests du contrôle légal", [PY, "scripts/test_check_legal.py"], "python"),
         ("Tests du contrôle des lots", [PY, "scripts/test_check_lots.py"], "python"),
+        ("Tests du relevé de site par adresse", [PY, "scripts/test_audit_url.py"], "python"),
         ("Tests du suivi des portes", [PY, "scripts/test_porte.py"], "python"),
         ("Lots d'exemple (orchestrateur)", [PY, "scripts/check_lots.py", "skills/orchestrateur/assets/exemple-boutique-jeux/lots"], "python"),
         ("Paramètres légaux d'exemple", [PY, "scripts/check_legal.py", "socle/site.params.example.json", "--exemple"], "python"),
@@ -39,13 +40,14 @@ def etapes(a):
         ("Cohérence compteurs (skills/composants/connaissances)", [PY, "scripts/check_counts.py"], "python"),
         ("Durées et délais CSS (motion)", ["node", "--test", "scripts/test_motion_times.mjs"], "node"),
         ("Sécurité module retours (#240)", ["node", "--test", "scripts/test_feedback_security.mjs"], "node"),
-        ("Syntaxe JS du site", [PY, "-c", "import subprocess,sys,pathlib;fs=[str(p) for p in pathlib.Path('website').rglob('*.js')];sys.exit(max([subprocess.call(['node','--check',f]) for f in fs]+[0]))"], "node"),
+        ("Syntaxe JS du site", [PY, "-c", "import subprocess,sys,pathlib;from concurrent.futures import ThreadPoolExecutor as T;fs=[str(p) for p in pathlib.Path('website').rglob('*.js')];sys.exit(max(list(T(4).map(lambda f:subprocess.call(['node','--check',f]),fs))+[0]))"], "node"),
     ]
     if a.params:
         e.append(("Contrôle légal du site", [PY, "scripts/check_legal.py", a.params, "--site-dir", "website"], "python"))
     if a.full:
         e += [
             ("Détecteur visuel (navigateur)", ["node", "--test", "scripts/test_slop_check.mjs"], "node"),
+            ("Recette des cookies (navigateur)", ["node", "--test", "scripts/test_recette_cookies.mjs"], "node"),
             ("Pilote de reprise (navigateur)", ["node", "scripts/test_reprise.mjs"], "node"),
             ("Exemples locaux (navigateur)", ["node", "scripts/test_exemples.mjs"], "node"),
             ("Studio composants (navigateur)", ["node", "scripts/test_component_studio.mjs"], "node"),

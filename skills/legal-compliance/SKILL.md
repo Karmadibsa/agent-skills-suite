@@ -3,7 +3,7 @@ name: legal-compliance
 description: "Conformité juridique France/UE : mentions légales (LCEN), politique de confidentialité/RGPD, bandeau cookies (CNIL), CGU/CGV B2C/B2B, rétractation, médiation, accessibilité. Activer avant mise en ligne, formulaire, mesure d'audience, paiement ou vente en ligne. Ne remplace pas un avocat."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "legal-compliance"
 ---
@@ -51,6 +51,7 @@ Tu aides à identifier les obligations juridiques d'un site ou d'une application
 | references/03-cgu-cgv.md | CGU, CGV B2C (information précontractuelle, rétractation, garanties, médiation) et B2B (paiement, pénalités), modèles de plan | Compte utilisateur, contenu publié par des utilisateurs, vente ou abonnement |
 | references/04-mise-en-oeuvre-verification.md | Intégration dans le produit (pages, liens, bandeau cookies sans dark pattern, formulaires, tunnel de commande), checklist QA, accessibilité | Au moment d'intégrer les documents et avant la mise en ligne |
 | references/05-droit-a-l-image.md | Droit à l'image : autorisation écrite ou modèle « faible friction » avec ses limites, règles pour les mineurs, retrait | Dès que le site publie des photos de personnes reconnaissables |
+| references/06-recette-cookies-et-traceurs.md | Inventaire des traceurs, situations à jouer (avant, refus, accord, retrait), relevé `assets/recette-cookies.mjs`, mesure d'audience exemptée sous conditions | Vérifier un bandeau ou un site existant |
 
 # 3. Workflow
 

@@ -38,7 +38,7 @@ Si le service entre dans le champ de l'acte européen sur l'accessibilité ou de
 | --- | --- | --- |
 | 1 | Mentions légales complètes, aucun `[À COMPLÉTER]` restant | Recherche du texte dans le build |
 | 2 | Lien vers chaque page juridique présent sur toutes les pages | Parcours des gabarits ou test E2E |
-| 3 | Aucun cookie non exempté avant consentement | Navigation privée, outils de développement, onglet Application et Réseau |
+| 3 | Aucun cookie non exempté avant consentement | Fiche 06 : navigateur neuf par situation, `recette-cookies.mjs` ou onglets Application et Réseau |
 | 4 | « Tout refuser » aussi accessible que « Tout accepter » | Inspection visuelle et clavier |
 | 5 | Choix modifiable à tout moment | Lien « Gérer les cookies » testé |
 | 6 | Politique de confidentialité cohérente avec l'inventaire technique | Comparaison inventaire / document |

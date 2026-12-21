@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu. Pour un seul formulaire, graphique, composant réutilisable ou effet, privilégier le spécialiste concerné.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "3.15.0"
+  version: "3.16.0"
   standard: "agentskills.io"
 ---
 
@@ -66,6 +66,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/23-confiance-calibree-et-credibilite.md | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve sociale factice et friction graduée (#109) | Aide à la décision, fonction IA, scores, données sensibles ou parcours d'engagement |
 | references/24-facteurs-humains-ergonomie-et-inclusion.md | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation (#71, #91) et retour sensoriel opt-in (#95) | Usage long, prévention d'erreurs critiques, inclusion élargie ou réglage du design émotionnel |
 | references/25-heros-familles-et-premier-ecran.md | Seize familles de hero (quand choisir, pièce maîtresse, mobile, échec typique), règle du premier écran « une idée, une preuve, une action » et recette | Ouverture d’une vitrine à créer ou refaire ; « le hero est moche », « trop chargé », « ça fait IA » |
+| references/26-ecrans-et-etats-a-prevoir.md | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, reprise), sept ossatures neutres, comparaison en gris | Nouveau produit, module ou écran relié à des données |
 
 ## Skills spécialisés de la même famille
 

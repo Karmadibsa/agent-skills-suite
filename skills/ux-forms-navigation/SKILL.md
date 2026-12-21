@@ -1,9 +1,9 @@
 ---
 name: ux-forms-navigation
-description: Concevoir ou corriger un formulaire, une inscription, une modale, les erreurs de saisie, une liste, un kanban ou la navigation. Pour « pénible sur mobile », « le clavier masque le bouton », « on se perd dans les menus ». Couvre le parcours et les interactions, y compris au clavier.
+description: Concevoir ou corriger un formulaire, une inscription, une modale, les erreurs de saisie, une liste, un kanban ou la navigation. Pour « pénible sur mobile », « le clavier masque le bouton », « on se perd dans les menus », « quelles pages prévoir ? », arborescence. Couvre le parcours et les interactions, y compris au clavier.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   standard: "agentskills.io"
   order: "2-ux-forms-navigation"
 ---
@@ -46,6 +46,7 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 | references/11-formulaires-modales-espace.md | Modales stables, matrice de choix des champs, validation « tôt pour récompenser, tard pour punir », navigations hybrides, zone utile | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | references/12-guide-choix-navigation.md | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palette de commandes et stepper ; contre-exemples et composants | Choix d'architecture de navigation ou doute entre deux patrons de bascule/parcours |
 | references/13-architecture-info-wayfinding-et-voix.md | Architecture de l'information (#103, #106), wayfinding (#118), cohérence systémique & Dieter Rams (#104, #105) et UX Writing (#74, #108) | Menus profonds, recherche, repères de navigation multi-écrans ou rédaction des libellés/erreurs |
+| references/14-construire-et-tester-une-arborescence.md | Inventaire, besoins, noms, comparaison de structures, tri de cartes et test d'arborescence, pages orphelines, adresses, navigation par un agent IA ; gabarit `assets/gabarits/arborescence.md` | Organiser les pages d'un site, refaire un menu ou préparer une refonte |
 
 # 3. Workflow
 

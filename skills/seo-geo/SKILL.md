@@ -3,7 +3,7 @@ name: seo-geo
 description: "SEO technique (HTML sémantique, indexation, canonical, hreflang, sitemap, robots.txt, Schema.org JSON-LD, Open Graph) et GEO honnête (crawlers IA, citabilité, statut [N6] de llms.txt), sans spam. Légal : legal-compliance ; Core Web Vitals : qa-perf-observability."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "seo-geo"
 ---
