@@ -128,11 +128,11 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/00-index-hierarchie-sources.md` | Règle du 00 — LIRE EN PREMIER, périmètre négatif, hiérarchie des 6 sources de vérité, statuts de décision et… | Spécification complète. |
-| `references/01-personas-user-stories-bdd.md` | Personas ancrés sur des faits terrain (Cooper / NN/g), User Stories (INVEST), parcours utilisateurs et critèr… | Lors de la définition des besoins et scénarios utilisateurs. |
-| `references/02-regles-metier-donnees-edge-cases.md` | Règles métier déterministes (RM-XX avec exemple chiffré + contre-exemple), exigences non fonctionnelles (NFR)… | Lors du verrouillage de la logique métier, des données et des cas lim… |
+| `references/00-index-hierarchie-sources.md` | Point d'entrée 00, hiérarchie des 6 sources, statuts, identifiants (EX, RM, US, AC, CH) et traçabilité. | Spécification complète. |
+| `references/01-personas-user-stories-bdd.md` | Utilisateurs et preuves, stories, critères selon le risque, parcours et pages. | Lors de la définition des besoins et scénarios utilisateurs. |
+| `references/02-regles-metier-donnees-edge-cases.md` | Règles métier déterministes (RM-XX avec exemple chiffré + contre-exemple), exigences de qualité avec protocol… | Lors du verrouillage de la logique métier, des données et des cas lim… |
 | `references/03-adr-changelog-memoire-projet.md` | Carnet de décisions (ADR immuables), Glossaire Métier Unique (Ubiquitous Language), gestion des baselines doc… | Pour la gouvernance long terme et la continuité inter-sessions IA. |
-| `references/04-lots-atomiques-git-readme.md` | Découpage en Lots Atomiques (1 lot = 1 micro-session IA), Definition of Ready / Done, matrice de traçabilité… | Lors de la préparation du dépôt Git et du plan d'exécution développeu… |
+| `references/04-lots-atomiques-git-readme.md` | De la story aux lots, Definition of Ready / Done, matrice de traçabilité (US ↔ RM ↔ BDD ↔ LOT ↔ Test), README… | Lors de la préparation du dépôt Git et du plan d'exécution développeu… |
 | `references/05-documentation-vivante.md` | Profils, manifeste, modèles par public, preuve de couverture et audit. | Documentation humaine ou aide intégrée. |
 | `references/06-portail-contrats-exports.md` | Recherche française, API, droits, erreur, exports et pilote hors ligne. | Centre d’aide, référence API, catalogue d’erreurs ou portabilité. |
 | `references/07-reprise-humaine.md` | Vues d’architecture, maintenance, recette sans assistance et mesures. | Passation, diagnostic, diagrammes ou première modification. |
@@ -143,7 +143,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | --- | --- | --- |
 | `references/00-index-anti-complaisance.md` | Taxonomie des preuves [N1] à [N6], règles anti-complaisance proportionnelles et index maître. | Toujours obligatoire à l'activation du Skill. |
 | `references/01-analyse-existant-terrain.md` | Méthodologie d'exploration GitHub (dépôts, issues), Reddit, forums spécialisés, bricolages utilisateurs et ma… | Dès le démarrage d'un projet ou l'évaluation d'une fonctionnalité maj… |
-| `references/02-sens-features-validation-scientifique.md` | JTBD (3 dimensions), modèle de Kano (5 catégories), SDT, Sweller/Cowan, Popper, score RICE, registre des risq… | Pour chaque fonctionnalité ou sous-ensemble fonctionnel proposé. |
+| `references/02-sens-features-validation-scientifique.md` | JTBD (3 dimensions), modèle de Kano (5 catégories), SDT, Sweller/Cowan, Popper, priorisation (MoSCoW, RICE si… | Pour chaque fonctionnalité ou sous-ensemble fonctionnel proposé. |
 | `references/03-construction-roadmap.md` | Découpage en 5 jalons (Jalon 0 → Jalon 4+), jalons discovery (Gates 0 à 4, distincts des Portes projet 0–6 su… | Dès la structuration globale d'un projet ou la planification de versi… |
 | `references/04-protocole-recherche-scientifique.md` | Hiérarchie de fiabilité des sources, protocole en 4 étapes inspiré de PRISMA, bases gratuites (Google Scholar… | Dès qu'on évalue la validité psychologique, ergonomique ou comporteme… |
 | `references/05-arbitrage-technique-stack-couts.md` | Local-First vs Cloud, coût total (TCO à 0 €/mois), dépendances externes, portabilité des données, hébergement… | Lors du choix de la stack ou de l'évaluation de faisabilité technique. |

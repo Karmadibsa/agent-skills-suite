@@ -1,8 +1,8 @@
-# 00 — Index, Pyramide des Tests & Niveaux de Preuve (Skill 5 : qa-perf-observability)
+# 00 — Index, Pyramide des Tests & Niveaux de Preuve (`qa-perf-observability`)
 
 Statut : Référentiel QA, Performance & Sobriété V2.0 · Standards : ISTQB, WCAG 2.2 / axe-core, Core Web Vitals, RGESN
 
-## 1. Mission du Skill 5
+## 1. Mission du skill `qa-perf-observability`
 
 Un code propre et sécurisé n'est fiable que s'il est prouvé par des tests reproductibles, rapide sur des terminaux réels, sobre en ressources et capable d'expliquer ses erreurs sans exposer de données personnelles.
 

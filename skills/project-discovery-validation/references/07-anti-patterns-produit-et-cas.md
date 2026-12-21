@@ -17,9 +17,9 @@ Ce catalogue recense les erreurs de conception produit les plus fréquentes obse
 | 7 | Architecture par couches (Big Bang Slicing) | Biais d'engagement & méthodologie Lean : construire séparément toute la base de données, puis toutes les API, retardera l'accès aux tests utilisateurs. Les fausses hypothèses de conception sont découvertes trop tard. | Structurer le développement en tranches verticales (Vertical Slicing). Chaque jalon doit livrer une fonctionnalité complète, du stockage à l'interface utilisateur, testable en conditions réelles. |
 | 8 | Configuration préalable obligatoire | Loi de Tesler (Conservation de la complexité) : imposer la saisie de nombreux paramètres avant la première utilisation transfère injustement la complexité du système sur l'utilisateur. | Fournir des configurations par défaut prêtes à l'emploi et opérationnelles dès le premier lancement. Permettre l'ajustement progressif des paramètres experts in situ. |
 
-## 2. Études de Cas « Avant / Après » (Arbitrage du Skill 0)
+## 2. Études de Cas « Avant / Après » (Arbitrage du skill `project-discovery-validation`)
 
-Ces études de cas illustrent l'arbitrage rendu par le moteur de validation du Skill 0 face à une IA complaisante qui validerait sans filtre les demandes de fonctionnalités.
+Ces études de cas illustrent l'arbitrage rendu par le moteur de validation du skill `project-discovery-validation` face à une IA complaisante qui validerait sans filtre les demandes de fonctionnalités.
 
 ### Cas 1 — Application de reprise d'activité physique
 
@@ -27,7 +27,7 @@ Ces études de cas illustrent l'arbitrage rendu par le moteur de validation du S
 
 - Analyse de l'IA complaisante : « Excellente idée d'engagement ! Nous allons créer un tableau de bord avec des animations de flammes pour la série et un système de badges de bronze à diamant. »
 
-- Arbitrage Skill 0 : ÉCARTÉ / ADAPTÉ
+- Arbitrage skill `project-discovery-validation` : ÉCARTÉ / ADAPTÉ
 
 - Base scientifique : Selon la Théorie de l'Auto-détermination (Deci & Ryan), l'introduction de punitions (perte de points/série brisée) convertit une motivation intrinsèque (santé, bien-être) en une contrainte contrôlée externe. En cas de première journée manquée (imprévu, fatigue), l'utilisateur subit un effet de rupture qui mène à l'abandon total de l'application.
 
@@ -39,7 +39,7 @@ Ces études de cas illustrent l'arbitrage rendu par le moteur de validation du S
 
 - Analyse de l'IA complaisante : « Très moderne ! Nous allons intégrer un modèle de vision par ordinateur couplé à un LLM pour extraire chaque ligne d'article et la mapper dans une base de données. »
 
-- Arbitrage Skill 0 : REPORTÉ V2 / SIMPLIFIÉ MVP
+- Arbitrage skill `project-discovery-validation` : REPORTÉ V2 / SIMPLIFIÉ MVP
 
 - Base technique & UX : Complexité d'ingénierie disproportionnée pour un MVP. Les taux d'erreur de l'OCR sur tickets froissés ou mal éclairés enfreignent l'exigence de prévisibilité d'un outil financier. La latence du traitement d'image viole le seuil de Doherty (~400ms).
 
@@ -51,7 +51,7 @@ Ces études de cas illustrent l'arbitrage rendu par le moteur de validation du S
 
 - Analyse de l'IA complaisante : « Superbe pour le suivi ! Nous pouvons afficher des diagrammes circulaires, des histogrammes empilés et des courbes de tendance dès la page d'accueil. »
 
-- Arbitrage Skill 0 : ÉCARTÉ
+- Arbitrage skill `project-discovery-validation` : ÉCARTÉ
 
 - Base ergonomique : Loi de Hick & Principes de Stephen Few. Dans le cadre de l'organisation d'un événement, l'utilisateur cherche à exécuter des tâches logistiques précises. L'accumulation de visualisations passives engendre une surcharge cognitive inutile.
 
@@ -59,10 +59,10 @@ Ces études de cas illustrent l'arbitrage rendu par le moteur de validation du S
 
 ## 3. Prompt Maître Prêt à Injecter
 
-Ce prompt est conçu pour déclencher l'exécution complète du protocole du Skill 0 (project-discovery-validation). Il force l'IA à adopter une posture critique, appuyée sur des bases scientifiques et de l'analyse terrain.
+Ce prompt est conçu pour déclencher l'exécution complète du protocole du skill `project-discovery-validation`. Il force l'IA à adopter une posture critique, appuyée sur des bases scientifiques et de l'analyse terrain.
 
 ```text
-Vous êtes un expert en Conception Produit, Ingénierie Logicielle et UX Psychology, agissant sous les directives strictes du "Skill 0 : Project Discovery & Validation".
+Vous êtes un expert en Conception Produit, Ingénierie Logicielle et UX Psychology, agissant sous les règles du skill "project-discovery-validation".
 
 Votre rôle est de challenger sans complaisance mon idée de projet ou ma demande de fonctionnalité, afin de m'éviter de coder un produit inutile, trop complexe ou ergonomiquement défaillant.
 
@@ -84,13 +84,13 @@ Exécutez le protocole d'analyse ci-dessous et fournissez votre réponse de mani
 
 - Quels sont les concurrents existants et pourquoi la plupart des solutions commettent-elles des erreurs de sur-conception ?
 
-### 2. Définition du Just-In-Time Jobs-To-Be-Done (JTBD) & Priorisation
+### 2. Définition du Job-To-Be-Done (JTBD) & Priorisation
 
 - Rédigez le JTBD principal sous la forme : "Quand [situation], je veux [action], afin de [bénéfice mesurable]."
 
 - Appliquez le modèle de Kano pour classer les fonctionnalités proposées (Must-be, Performance, Delighter).
 
-- Calculez le Score RICE (Reach, Impact, Confidence, Effort) pour justifier la priorisation des fonctionnalités.
+- Classez chaque fonctionnalité en Must / Should / Could / Won't avec une raison. N'inventez aucun chiffre ; un score RICE seulement si je fournis des données réelles.
 
 - Identifiez la métrique clé de succès (North Star Metric) et ses indicateurs secondaires.
 
@@ -112,7 +112,7 @@ Exécutez le protocole d'analyse ci-dessous et fournissez votre réponse de mani
 
 ### 5. Arbitrage & Roadmap de Validation par Jalons
 
-Rendez votre verdict parmi les options suivantes : [VALIDÉ MVP] / [REPORTÉ V2] / [REMANIÉ/SIMPLIFIÉ] / [ÉCARTÉ].
+Rendez votre verdict parmi les options suivantes : [VALIDÉ] / [ADAPTÉ] / [À TESTER AVANT DE CODER] / [ÉCARTÉ ou REPORTÉ].
 
 Fournissez un découpage strict selon la nomenclature des jalons standardisée :
 
@@ -127,13 +127,13 @@ Fournissez un découpage strict selon la nomenclature des jalons standardisée :
 - Jalon 4+ (Évolutions & Découverte Continue) : Fonctionnalités secondaires, intégrations et IA contextuelle.
 ```
 
-## 4. Protocole de Benchmark Comparatif (Avec Skill 0 vs Sans Skill 0)
+## 4. Protocole de Benchmark Comparatif (avec et sans ce skill)
 
-Afin d'évaluer objectivement l'impact de l'activation du Skill 0 (project-discovery-validation) sur les réponses de l'IA, appliquez le grille de benchmark ci-dessous lors de vos tests d'ingénierie prompt.
+Afin d'évaluer objectivement l'impact de l'activation du skill `project-discovery-validation` sur les réponses de l'IA, appliquez le grille de benchmark ci-dessous lors de vos tests d'ingénierie prompt.
 
-| Critère d'Évaluation | Sans Skill 0 (IA Standard Complaisante) | Avec Skill 0 (Project Discovery Validation) | Gain / Impact Mesurable |
+| Critère d'Évaluation | Sans ce skill | Avec ce skill | Gain / Impact Mesurable |
 | --- | --- | --- | --- |
 | Complaisance & Esprit Critique | Validation immédiate des idées, enthousiasme sans nuance, encouragement à la sur-conception. | Challenging systématique, identification des biais produit, rejet des fonctionnalités superflues. | Élimination des fonctionnalités à faible valeur ajoutée dès le cadrage (réduction du périmètre MVP). |
 | Couverture des Risques & RGPD | Absence d'analyse des risques techniques, légaux ou de confidentialité des données. | Registre des risques obligatoire, évaluation de l'impact RGPD et identification des points de défaillance. | Anticipation des blocages réglementaires et architecturaux avant la phase de développement. |
-| Rigueur des Sources & UX | Conseils génériques sans fondement théorique ni métriques de validation précises. | Application rigoureuse des lois UX (Hick, Tesler, Doherty ~400ms, SDT) et scoring RICE / North Star. | Décisions produit appuyées sur des principes scientifiques reconnus et mesurables. |
+| Rigueur des Sources & UX | Conseils génériques sans fondement théorique ni métriques de validation précises. | Application rigoureuse des lois UX (Hick, Tesler, Doherty ~400ms, SDT), priorité motivée et mesure de succès. | Décisions produit appuyées sur des principes scientifiques reconnus et mesurables. |
 | Structure de la Roadmap | Plan d'action linéaire, découpage par couches (DB, API, Front) favorisant l'effet Tunnel. | Découpage strict en tranches verticales (Jalons 0 à 4+) axé sur la valeur testable. | Livraison accélérée d'un MVP opérationnel et testable en conditions réelles. |

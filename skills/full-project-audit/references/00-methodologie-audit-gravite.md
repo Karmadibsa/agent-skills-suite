@@ -128,21 +128,21 @@ Détecter un secret ne doit jamais provoquer sa fuite dans le contexte du modèl
 
 Le skill d'audit global full-project-audit agit comme un orchestre-inspecteur. Afin de maintenir une empreinte mémoire optimale et d'éviter le chargement inutile de contextes massifs, il n'englobe pas la totalité des règles détaillées dans un seul prompt.
 
-Il exploite une architecture modulable en appelant en lecture ciblée les référentiels spécialisés de la agent-skills-suite (du Skill 0 au Skill 5) uniquement lorsque le domaine d'analyse concerné décèle une anomalie :
+Il exploite une architecture modulable en appelant en lecture ciblée les référentiels spécialisés de la agent-skills-suite (du skill `project-discovery-validation` au skill `qa-perf-observability`) uniquement lorsque le domaine d'analyse concerné décèle une anomalie :
 
 - Invocations ciblées selon le domaine :
 
-- Si l'analyse identifie un besoin de cadrage produit, de validation scientifique ou de clarification du sens des features/roadmap $\rightarrow$ Consultation de Skill 0 (project-discovery-validation).
+- Si l'analyse identifie un besoin de cadrage produit, de validation scientifique ou de clarification du sens des features/roadmap $\rightarrow$ Consultation de skill `project-discovery-validation`.
 
-- Si l'analyse porte sur le cahier des charges, les règles métier verrouillées, BDD/Gherkin, les ADR ou le Changelog $\rightarrow$ Consultation de Skill 1 (product-spec-docs).
+- Si l'analyse porte sur le cahier des charges, les règles métier verrouillées, BDD/Gherkin, les ADR ou le Changelog $\rightarrow$ Consultation de skill `product-spec-docs`.
 
-- Si l'analyse détecte un problème d'ergonomie cognitive, d'accessibilité (WCAG 2.2 AA), d'Anti-Slop IA ou du module « Bug ou idée ? » $\rightarrow$ Consultation de Skill 2 (ux-ui-design).
+- Si l'analyse détecte un problème d'ergonomie cognitive, d'accessibilité (WCAG 2.2 AA), d'Anti-Slop IA ou du module « Bug ou idée ? » $\rightarrow$ Consultation de skill `ux-ui-design`.
 
-- Si l'analyse isole un défaut de modélisation des données, de migrations sûres, des contrats API (RFC 9457) ou du RGPD $\rightarrow$ Consultation de Skill 3 (api-data-architecture).
+- Si l'analyse isole un défaut de modélisation des données, de migrations sûres, des contrats API (RFC 9457) ou du RGPD $\rightarrow$ Consultation de skill `api-data-architecture`.
 
-- Si l'analyse révèle un défaut d'architecture propre, non-respect du principe KISS, vulnérabilités OWASP Top 10 ou désordre Git/scripts $\rightarrow$ Consultation de Skill 4 (clean-code-security).
+- Si l'analyse révèle un défaut d'architecture propre, non-respect du principe KISS, vulnérabilités OWASP Top 10 ou désordre Git/scripts $\rightarrow$ Consultation de skill `clean-code-security`.
 
-- Si l'analyse pointe un manque de tests E2E accessibles, des problèmes de Core Web Vitals ou de sobriété numérique $\rightarrow$ Consultation de Skill 5 (qa-perf-observability).
+- Si l'analyse pointe un manque de tests E2E accessibles, des problèmes de Core Web Vitals ou de sobriété numérique $\rightarrow$ Consultation de skill `qa-perf-observability`.
 
 Grâce à cette délégation dynamique, full-project-audit garantit une évaluation exhaustive à 360° sans saturation de mémoire, tout en appliquant les règles d'honnêteté et la rigueur de preuve les plus strictes.
 

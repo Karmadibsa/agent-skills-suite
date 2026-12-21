@@ -1,14 +1,25 @@
 # Checklist — Portes 1 et 2 : cahier des charges et découpage en lots
 
 Statut : proposition, version enrichie de la porte 1 et de la porte 2 de `05-portes-et-checklists.md`.
-Portée : projet de site web, neuf ou repris. Aucune ligne de code tant que les portes 1 et 2 ne sont pas vertes.
+Portée : site, application, dashboard ou module, neuf ou repris. **Seule liste de contrôle du cahier des charges** : les fiches de `product-spec-docs` expliquent, elles ne recontrôlent pas.
+Avant le vert : prototype jetable, essai technique et maquette sont permis, avec des données fictives, sans mise en production ni reprise du code telle quelle. Le code destiné à être livré attend les portes 1 et 2.
+
+## Niveaux
+
+- **Correction ciblée** : aucune porte. Écrire le comportement attendu, un critère et le risque de régression.
+- **Module** (écran, dashboard, flux dans un produit connu) : seulement les points de la ligne « Niveau module ».
+- **Produit ou refonte** : tous les points.
+
+Niveau module : 1.A5, 1.A6, 1.A8, 1.A9, 1.B1, 1.B2, 1.B4, 1.C2, 1.C3, 1.C4, 1.C5, 1.C6, 1.C7, 1.D4, 1.E1, 1.E2, 1.G1, 1.H2, 1.H5, 1.H7, 1.I1, 1.I2, 1.I3, 1.I5, 2.J1, 2.J2, 2.J3, 2.K1, 2.K2, 2.K3, 2.K4, 2.K5, 2.K6, 2.K7, 2.L1, 2.M2, 2.M3
+
+Points propres au web public, `sans_objet` avec preuve ailleurs : 1.A1, 1.C1 (pages légales et 404), 1.D1 (Lighthouse, EcoIndex), 2.M4, 2.M5. Monter d'un niveau si la demande touche argent, santé, droits d'accès ou données sensibles.
 
 ## 0. Mode d'emploi
 
 ### Légende des points
 - **[Auto]** : vérifié par un script. **[Relecture]** : vérifié par le vérificateur (Claude), qui cite la preuve. **[Responsable]** : ton œil ou ta décision. (S05, règles communes)
 - **Bloquant** par défaut. **(conseillé)** = non bloquant. (S05)
-- Statut d'un point : vert, rouge ou non vérifiable. « Non vérifiable » compte comme rouge. (S07V règle 3)
+- Statut d'un point : vert, rouge, non vérifiable, sans objet (avec preuve) ou différé (raison et échéance). « Non vérifiable » compte comme rouge. (S07V règle 3) Un point bloquant différé bloque toujours ; seule une dérogation le lève.
 - Dérogation : seulement par le responsable, écrite dans `PORTES.md` avec raison et date. (S05)
 
 ### Sources citées (toutes lues pendant la rédaction)
@@ -21,6 +32,8 @@ Portée : projet de site web, neuf ou repris. Aucune ligne de code tant que les 
 | PSD-00 / 01 / 02 / 04 / 07 | `…/product-spec-docs/references/00-index-hierarchie-sources.md`, `01-personas-user-stories-bdd.md`, `02-regles-metier-donnees-edge-cases.md`, `04-lots-atomiques-git-readme.md`, `07-reprise-humaine.md` |
 | PDV | `…/project-discovery-validation/SKILL.md` |
 | PDV-00 / 01 / 07 | `…/project-discovery-validation/references/00-index-anti-complaisance.md`, `01-analyse-existant-terrain.md`, `07-anti-patterns-produit-et-cas.md` |
+
+Les grilles de contrôle de PSD-00 à PSD-04 ont été réunies ici en décembre 2026 (#260) : une source « PSD-00 §6 » désigne l'ancienne grille.
 
 Les niveaux de preuve [N1]–[N6] viennent du préambule des skills et de PDV-00 §3. Les normes (ISO/IEC/IEEE 29148, WCAG, RGAA, RGPD) ne sont citées que **telles que les skills les citent** : je ne les ai pas consultées à la source (voir section « Non vérifiable »).
 
@@ -41,9 +54,9 @@ Rapport en style télégraphique (S08 §1). Toute question au responsable = fich
 | --- | --- | --- | --- | --- | --- |
 | 1.A1 | [Auto] | Oui | `site.config.json` existe et contient nom, URL, éditeur, hébergeur, contact, données collectées. 0 champ vide. 0 occurrence de « Lorem », « XXX », « à définir », « TODO », « TBD » (recherche insensible à la casse). | Sortie du script (liste vide), chemin du fichier | S05 P1 |
 | 1.A2 | [Auto] | Oui | Un point d'entrée « 00 — LIRE EN PREMIER » existe à la racine de la doc de spec. | Chemin du fichier | PSD-00 §2, §6 |
-| 1.A3 | [Relecture] | Oui | Le 00 contient : vision en 3 phrases maximum, périmètre négatif, ordre de lecture, hiérarchie des sources, jalon actif. 5 éléments sur 5. | Citation des sections (fichier:ligne) | PSD-00 §2 |
+| 1.A3 | [Relecture] | Oui | Le 00 contient : brief d'une page, périmètre négatif, ordre de lecture, hiérarchie des sources, jalon actif. 5 éléments sur 5. | Citation des sections (fichier:ligne) | PSD-00 §2 |
 | 1.A4 | [Relecture] | Oui | Règle d'arbitrage entre documents déclarée (cahier des charges et règles métier > ADR > modèle de données/API > critères d'acceptation et sécurité/RGPD > UX/UI > synthèses/brouillons). | Citation de la section | PSD-00 §3 |
-| 1.A5 | [Auto]+[Relecture] | Oui | 100 % des règles, choix et sections stratégiques portent un statut `[VERROUILLÉ]`, `[PROPOSÉ]`, `[À TESTER]` ou `[OUVERT]`. Script : recherche des sections sans tag ; relecture : tag cohérent avec la réalité. | Liste des éléments sans tag (attendue : vide) | PSD-00 §4, §6 |
+| 1.A5 | [Auto]+[Relecture] | Oui | Chaque décision, règle métier et exigence porte un statut `[VERROUILLÉ]`, `[PROPOSÉ]`, `[À TESTER]` ou `[OUVERT]`, cohérent avec la réalité. Les explications n'en ont pas besoin. | Liste des éléments sans statut (attendue : vide) | PSD-00 §4 |
 | 1.A6 | [Auto]+[Relecture] | Oui | **0** élément `[OUVERT]` **bloquant** dans le périmètre du jalon actif (bloquant : la réponse change le périmètre, les données, les droits, une obligation légale ou le coût). Les autres sont différés avec une échéance. | Résultat de la recherche, liste des `[OUVERT]` restants avec leur périmètre | PSD-00 §6 ; S05 P1, précisé par #260 |
 | 1.A7 | [Relecture] | Oui | Chaque `[À TESTER]` a un critère de décision mesurable **et** une date de fin d'évaluation. | Citation de chaque `[À TESTER]` | PSD-00 §4 |
 | 1.A8 | [Relecture] | Oui | Aucun élément `[VERROUILLÉ]` modifié sans alerte formelle écrite ; textes d'identité fournis par le responsable (accroche, bio, citations, appels à l'action) marqués `[VERROUILLÉ]`, toute reformulation marquée `[PROPOSÉ]` avec avant/après. | Diff du dossier de spec, citation des alertes | PSD §1 (règle d'étiquetage), PSD-00 §4 |
@@ -56,7 +69,7 @@ Rapport en style télégraphique (S08 §1). Toute question au responsable = fich
 | 1.B1 | [Relecture] | Oui | Objectif du site en **une phrase** (une seule), sans solution technique, avec un résultat observable. | Citation | S05 P1 ; PDV §3 étape 1 |
 | 1.B2 | [Relecture] | Oui | Public visé : au moins 1 segment nommé avec contexte d'usage (appareil, fréquence, contrainte). 1 à 3 personas (1 principal), un de plus seulement si ses besoins changent une décision ; chaque persona indique sa provenance (entretien, observation, donnée client) — sinon marqué `[N6]` et non présenté comme un fait. | Fiche persona, champ « provenance » rempli | S05 P1 ; PSD-00/01 §1 (3 personas max, provenance terrain) |
 | 1.B3 | [Relecture] | Oui | Tâche principale du visiteur formulée en « quand [situation], je veux [action], afin de [bénéfice mesurable] » sans mention d'interface. | Citation | PDV prompt maître (PDV-07 §3) |
-| 1.B4 | [Relecture] | Oui | **Périmètre négatif** : au moins **3** éléments que le site ne fera pas dans la version visée. | Liste datée dans le 00 | PSD-00 §6 ; S05 P1 (« hors périmètre ») |
+| 1.B4 | [Relecture] | Oui | **Périmètre négatif** : au moins une limite utile, qui écarte une demande plausible. Davantage si le risque de débordement le demande ; ne pas en inventer pour faire nombre. | Liste datée dans le brief | S05 P1, précisé par #260 |
 | 1.B5 | [Relecture] | Oui | Chaque fonctionnalité demandée est classée VALIDÉ, ADAPTÉ, À TESTER AVANT DE CODER ou ÉCARTÉ/REPORTÉ, avec niveau de preuve. | Tableau fonctionnalité → verdict → preuve | PDV-00 §4 règle 5 |
 | 1.B6 | [Relecture] | Oui | Toute fonctionnalité dont la preuve est seulement [N5]/[N6] est « À TESTER » ou « ÉCARTÉ », jamais « Cœur MVP ». | Tableau 1.B5 | PDV-00 §4 règle 5 |
 
@@ -66,7 +79,7 @@ Rapport en style télégraphique (S08 §1). Toute question au responsable = fich
 | --- | --- | --- | --- | --- | --- |
 | 1.C1 | [Relecture] | Oui | Liste exhaustive des pages (URL cible incluant 404, mentions légales, confidentialité, cookies si besoin). Pour chaque page : ce que le visiteur doit pouvoir y faire, en ≥ 1 phrase d'action. | Tableau page → actions | S05 P1 |
 | 1.C2 | [Relecture] | Oui | Chaque fonctionnalité a au moins 1 user story (en tant que / je veux / afin de) satisfaisant INVEST (indépendante, négociable, valorisable, estimable, petite, testable). | Table des stories avec case INVEST | PSD-00/01 §2 |
-| 1.C3 | [Relecture] | Oui | Chaque story du périmètre a ≥ **3** scénarios Gherkin : nominal, alternatif, erreur. 100 % des stories couvertes. | Compte scénarios par story | PSD §3 étape 3 ; PSD-01 §3 |
+| 1.C3 | [Relecture] | Oui | Chaque story du périmètre a son cas nominal et les échecs ou variantes **plausibles** : règle violée, droit refusé, réseau coupé, double envoi, donnée absente. Pas de nombre imposé ; une story d'argent ou de données sensibles couvre chaque échec identifié. | Tableau story → risques → critères `US-NN.ACn` | PSD-01 §3, #260 |
 | 1.C4 | [Relecture] | Oui | Chaque critère d'acceptation est **vérifiable par oui/non** avec un seuil chiffré ou un résultat observable (« réserver en moins de 3 étapes », pas « réservation simple »). Test : tout critère contenant « simple », « rapide », « intuitif », « moderne », « fluide » sans chiffre = rouge. | Liste des critères, repérage des adjectifs non mesurables | S05 P1 ; PSD-00 §6 |
 | 1.C5 | [Relecture] | Oui | Chaque formulaire/interaction a ses états spécifiés : vide, chargement, erreur, succès, hors ligne ou panne tierce. | Tableau écran/état | PSD-02 §3 (catégories 1 et 6) |
 | 1.C6 | [Relecture] | Oui | Matrice des 8 catégories de cas limites remplie **ou** déclarée sans objet avec justification, pour chaque fonctionnalité : données vides, données extrêmes (ex. libellé de 250 caractères), données partielles/corrompues, conflits/doublons (double envoi), suppression/dépendances, interruption/reprise, dates/fuseaux/arrondis, permissions/confidentialité. | Matrice 8 × fonctionnalités | PSD §3 étape 4 ; PSD-02 §3 |
@@ -78,9 +91,9 @@ Rapport en style télégraphique (S08 §1). Toute question au responsable = fich
 | ID | Type | Bloc. | Critère mesurable | Preuve attendue | Source |
 | --- | --- | --- | --- | --- | --- |
 | 1.D1 | [Relecture] | Oui | Les seuils de qualité **choisis pour ce projet** sont écrits dans le cahier des charges avec leur protocole. À défaut de choix, reprendre ceux de la porte 5 : Lighthouse Performance ≥ 95, Accessibilité = 100, Bonnes pratiques = 100, SEO = 100, EcoIndex A (> 80), mobile, médiane de 3 passages. Un autre seuil se justifie en une ligne (usage, contenu, appareil). Un score ne vaut jamais conformité : les contrôles manuels restent dus. | Section NFR du cahier des charges | S05 P5 |
-| 1.D2 | [Relecture] | Oui | Navigateurs/appareils cibles listés (ex. 2 dernières versions majeures) et largeur minimale (320 px). | Section « compatibilité » | S05 P5 (320 px) ; PSD-02 §1.3 |
+| 1.D2 | [Relecture] | Oui | Navigateurs/appareils cibles listés (ex. 2 dernières versions majeures) et largeur minimale (320 px). | Section « compatibilité » | S05 P5 (320 px) ; PSD-02 §1.2 |
 | 1.D3 | [Relecture] | Oui | Niveau d'accessibilité visé écrit (WCAG 2.2 AA et RGAA, tels que visés par la porte 5) et déclaration d'accessibilité : obligatoire ou non, **décision et raison écrites**. | Citation | S07V (spécialiste accessibilité) ; S05 P5 |
-| 1.D4 | [Relecture] | Oui | Chaque NFR a une méthode de vérification nommée (outil ou test) et une métrique chiffrée. | Tableau NFR → seuil → méthode | PSD-02 §1.3 |
+| 1.D4 | [Relecture] | Oui | Chaque NFR a une méthode de vérification nommée (outil ou test) et une métrique chiffrée. | Tableau NFR → seuil → méthode | PSD-02 §1.2 |
 
 ### E. Données personnelles, tiers, juridique
 
@@ -139,7 +152,7 @@ Rapport en style télégraphique (S08 §1). Toute question au responsable = fich
 
 ## PORTE 2 — Découpage en lots prêt
 
-Principe : un lot = une tranche verticale testable, faisable en une micro-session, **1 à 5 fichiers écrits**, limite contrôlée par `check_lots.py`. (PSD-04 §1)
+Principe : la **story** est la tranche complète et testable. Elle se découpe en lots d'**un seul skill**, faisables en une session courte, **1 à 5 fichiers écrits**, limite contrôlée par `check_lots.py`. Le dernier lot d'une story la vérifie de bout en bout. (PSD-04 §1, #260)
 
 ### J. Génération et structure
 
@@ -148,14 +161,14 @@ Principe : un lot = une tranche verticale testable, faisable en une micro-sessio
 | 2.J1 | [Auto] | Oui | Liste des lots unique et à jour : `lots/INDEX.md` de l'`orchestrateur`, ou `tasks.md` si le projet utilise déjà Spec Kit (facultatif). Si le suivi se fait par issues : une issue par lot, 0 lot sans issue. | Comptage script | S05 P2 |
 | 2.J2 | [Auto] | Oui | Chaque lot a un ID unique (LOT-NN) et un titre. 0 doublon. | Script | PSD-04 §1 |
 | 2.J3 | [Auto]+[Relecture] | Oui | Pas de cycle dans les dépendances ; chaque dépendance cite un lot existant ; l'ordre d'exécution est calculable. | Graphe de dépendances / tri topologique | PSD-04 §1 (fiche d'un lot) |
-| 2.J4 | [Relecture] | Oui | Le premier lot livre une valeur visible et testable (tranche verticale), pas une couche technique isolée (« toute la base », « toutes les API »). | Description du lot 1 | PDV-07 §1 (anti-pattern 7) |
+| 2.J4 | [Relecture] | Oui | Les premiers lots aboutissent à une **story complète**, visible et testable, pas à une couche technique isolée (« toute la base », « toutes les API »). Le dernier lot de chaque story vérifie tous ses critères. | Lots de la première story | PDV-07 §1 (anti-pattern 7) |
 
 ### K. Contenu de chaque lot (fiche)
 
 | ID | Type | Bloc. | Critère mesurable | Preuve attendue | Source |
 | --- | --- | --- | --- | --- | --- |
 | 2.K1 | [Relecture] | Oui | Chaque lot a un **objectif** en une phrase. | Fiche | S05 P2 |
-| 2.K2 | [Relecture] | Oui | Chaque lot liste les **fichiers à créer/modifier** (chemins précis). Nombre ≤ 4 ; au-delà, le lot est recoupé ou justifié. | Liste de chemins | S05 P2 ; PSD-04 §1 |
+| 2.K2 | [Relecture] | Oui | Chaque lot liste les **fichiers à créer/modifier** (chemins précis). Nombre ≤ 5 ; au-delà, le lot est recoupé ou justifié. | Liste de chemins | S05 P2 ; PSD-04 §1 |
 | 2.K3 | [Relecture] | Oui | Chaque lot liste son **hors périmètre** (≥ 1 élément), ce qui évite l'extension silencieuse. | Fiche | PSD-04 §1 |
 | 2.K4 | [Relecture] | Oui | Chaque lot a ses **critères de réussite** : ≥ 1 scénario Gherkin ou critère chiffré, vérifiable par oui/non. | Fiche | S05 P2 ; PSD-04 §1 |
 | 2.K5 | [Relecture] | Oui | Chaque lot nomme ses **dépendances** (lots, décisions, contenus, accès). « Aucune » est écrit s'il n'y en a pas. | Fiche | S05 P2 |

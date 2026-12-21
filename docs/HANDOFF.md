@@ -16,6 +16,7 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 
 ## 2. Vérifications exécutées & baseline tokens
 - **Exécuté** : `python scripts/run_local_checks.py` → **23/23 verts** (inclut `check_skills.py --strict`, `check_evals.py --couverture`, `check_counts.py`, `check_components.py`, `check_briques.py`, `check_graphiques.py`, `test_motion_times.mjs`, `test_feedback_security.mjs`, syntaxe JS).
+- **Exécuté** (Lot 6, #260, 21 décembre) : 23/23 contrôles rapides, `test_porte.py` 12/12. **Non fait** : cas `CDC-1` à `CDC-8` avec un modèle ; aucun gain de qualité ou de tokens n'est donc démontré.
 - **Exécuté** (Lot 5, 21 décembre) : 23/23 contrôles rapides, `test_slop_check.mjs` 4/4, 7 parcours navigateur dont 410 chargements sans échec. **Non fait** : évaluations avec modèle (`HE-1`, `SG-3`, `PR-1`, `PR-9`, `ORC-1`, quota) ; resynchronisation de `~/.claude/skills/` après le lot 5.
 - **Exécuté** (Lot 1, avec `SMOKE_CHANNEL=chrome`) : suite Playwright complète (`test_reprise.mjs`, `test_exemples.mjs`, `test_component_studio.mjs`, `smoke_site.mjs` sur les 85 démos, `--knowledge`, `--flows`, `--charts` 25/25).
 - **Exécuté** : `python scripts/run_evals.py --id AW-1,DR-2,SD-1,TD-1,TD-4,TD-6,TR-6,TR-9,TR-11,TR-17,SG-3 --sans-juge --budget-total 3.5 --budget-cas 0.50` (`evals/resultats/20261221-215633/rapport.md`, `2,53 USD`) → **11/11 `premier_skill` exacts (100 %)**, **10/11 cas verts** (`SG-3` : faux négatif lexical du regex `/authentification|contrôle d.accès|autorisation/` face à « connexion côté serveur / vérifier les droits / protection d'accès »).
@@ -33,7 +34,7 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - **Git & sécurité** : ne rien pousser ni merger sur `main`/`dev`, ne fermer aucune issue sans accord ; laisser `socle/ci-proposition/` intact et non suivi ; zéro secret brut (`[REDACTED]`).
 
 - **Hero** : garder « Votre IA code vite. Faites-la [vérifier] juste. » et son mot qui change (`#241`) ; ouverture légère, une idée, une preuve, une action.
-- **Issues** : `#258` pilote la suite, `#260` donne le modèle de cahier des charges, `#244` l'arborescence. Tableau de consolidation du cahier des charges prêt, **en attente de validation** : [plan #260](plans/2026-12-cahier-des-charges-260.md). Les lire avant de proposer un plan.
+- **Issues** : `#258` pilote la suite, `#260` donne le modèle de cahier des charges, `#244` l'arborescence. Consolidation du cahier des charges validée et appliquée (lots 1 à 4) : [plan #260](plans/2026-12-cahier-des-charges-260.md). **Reste** : jouer `CDC-1` à `CDC-8` avant (`57bdf70`) et après, quota à accorder. Les lire avant de proposer un plan.
 
 ## 4. Repères de la suite (28 skills, 85 composants, 48 fiches)
 - **Aiguillage & portes** : `start-here` (Porte 0, `portes-par-etape.md`, `porte.py`), `orchestrateur` (`check_lots.py`), `product-spec-docs` (specs 00–04, documentation vivante, reprise humaine).

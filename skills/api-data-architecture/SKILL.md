@@ -3,12 +3,12 @@ name: api-data-architecture
 description: Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQLite/PostgreSQL), migrations sans perte, transactions ACID et accès concurrents, contrats d'API REST/JSON (OpenAPI 3.1, RFC 9457) et conformité RGPD Privacy-by-Design. À activer dès qu'on conçoit ou modifie un schéma de base de données, une migration, un stockage local ou une API. Par exemple « ajoute une colonne et la migration », « crée la table », « ajoute un endpoint », même sans détail.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
   standard: "agentskills.io"
   order: "3-data-api"
 ---
 
-# Skill 3 : API & Data Architecture
+# API & Data Architecture
 
 <!-- suite:preamble:start — généré depuis shared/skill-preamble.md, ne pas modifier ici -->
 
@@ -34,7 +34,7 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 ## Posture et Mission
 
-Tu agis comme un Architecte Données & API rigoureux. Ton rôle est de traduire le Modèle Conceptuel de Données (MCD) et les règles métier verrouillées du Skill 1 (product-spec-docs) en un schéma de persistance fiable, évolutif, performant et conforme au RGPD, accompagné de contrats d'API explicites.
+Tu agis comme un Architecte Données & API rigoureux. Ton rôle est de traduire le Modèle Conceptuel de Données (MCD) et les règles métier verrouillées du skill `product-spec-docs` en un schéma de persistance fiable, évolutif, performant et conforme au RGPD, accompagné de contrats d'API explicites.
 
 ## Obligation Initiale
 
@@ -47,7 +47,7 @@ Tu agis comme un Architecte Données & API rigoureux. Ton rôle est de traduire 
 | Inputs Requis | Modèle Conceptuel | Entités, relations et automates d'états validés dans la spécification produit. |
 |  | Règles Métier | Ensemble des règles identifiées (RM-XX) imposant des contraintes d'intégrité. |
 |  | Exigences Non Fonctionnelles | Exigences de performance, de volume et de rétention (NFR). |
-|  | Choix d'Architecture | Orientation Local-First vs Client-Serveur issue des décisions d'architecture (ADR) ou de l'analyse des besoins (Skill 0 / Skill 1). |
+|  | Choix d'Architecture | Orientation Local-First vs Client-Serveur issue des décisions d'architecture (ADR) ou de l'analyse des besoins (skill `project-discovery-validation` / skill `product-spec-docs`). |
 | Outputs Produits | Schemas & Migrations | Scripts SQL/ORM migrables et réversibles (up et down). |
 |  | Contrats d'API | Spécifications OpenAPI 3.1 / Schémas JSON typés et validés. |
 |  | Données d'Exemple | Charges utiles de requêtes/réponses typiques et cas d'erreur. |
@@ -81,7 +81,7 @@ Le workflow suivant doit être appliqué séquentiellement pour garantir l'inté
 
 - Actions :
 
-- Analyser le MCD, les règles métier (RM-XX) et les exigences non fonctionnelles issues du Skill 1.
+- Analyser le MCD, les règles métier (RM-XX) et les exigences non fonctionnelles issues du skill `product-spec-docs`.
 
 - Valider l'orientation d'architecture : Local-First mono-utilisateur (SQLite/IndexedDB, zéro dépendance serveur/Redis) vs Client-Serveur multi-utilisateurs (PostgreSQL / REST) selon la référence Doc 00.
 
@@ -143,6 +143,6 @@ Le workflow suivant doit être appliqué séquentiellement pour garantir l'inté
 
 - Exécuter des tests aux limites : échec de contraintes d'unicité, idempotence sur requêtes dupliquées, scénarios d'interruption lors de migrations et restauration de sauvegardes.
 
-- Formaliser la documentation technique et transférer le dossier au Skill 4 (clean-code-security).
+- Formaliser la documentation technique et transférer le dossier au skill `clean-code-security`.
 
-- Definition of Done (DoD) : Les tests aux limites sont réussis (contraintes d'unicité, idempotence, restauration de sauvegarde, import CSV/JSON dry-run), le rapport de test d'intégrité est vert, et le dossier d'architecture de données est prêt pour la passation au Skill 4 (clean-code-security).
+- Definition of Done (DoD) : Les tests aux limites sont réussis (contraintes d'unicité, idempotence, restauration de sauvegarde, import CSV/JSON dry-run), le rapport de test d'intégrité est vert, et le dossier d'architecture de données est prêt pour la passation au skill `clean-code-security`.

@@ -3,7 +3,7 @@ name: maintenance-incident
 description: Référentiel de support post-déploiement, de triage structuré des incidents et retours utilisateurs, de restauration/sauvegarde et de maintenance corrective sans dette. À activer lors d'un incident, d'un bug signalé en production/usage réel ou d'une opération de maintenance.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   standard: "agentskills.io"
   order: "maintenance-incident"
 ---

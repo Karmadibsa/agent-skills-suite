@@ -3,7 +3,7 @@ name: start-here
 description: Orienter dans la suite Agent Skills, diagnostiquer un projet ou créer et mettre à jour .agents/profile.md. Pour « par où commencer ? », « quel skill choisir ? », « on reprend ce dépôt », « fais le point sur le projet », « ouvre la porte N », « qu'est-ce qui bloque avant la mise en ligne ? » (checklists par étape). Si le livrable est déjà précis, passer directement au skill du domaine. Use for project onboarding and skill selection.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.10.0"
+  version: "1.11.0"
   standard: "agentskills.io"
   order: "entry-point"
 ---
@@ -99,7 +99,7 @@ Sur un projet d’interface, relever séparément la transition de vue et l’en
 
 - Déduire tout ce qui peut l'être du dépôt et avancer sans questionnaire sur tout ce qui est observable ou réversible (`REPRISE-02`).
 - Proposer le niveau de rigueur avec le tableau « Choisir le niveau de rigueur » du modèle, en une phrase de justification.
-- Réserver le plafond strict d'**au plus trois questions** (tous skills confondus au démarrage) aux seules décisions structurantes non déductibles : rigueur voulue, données sensibles/juridique, budget d'infrastructure ou mandat réellement ambigu.
+- Réserver le plafond strict d'**au plus trois questions** (tous skills confondus au démarrage) aux seules décisions structurantes non déductibles : rigueur voulue, données sensibles/juridique, budget d'infrastructure ou mandat réellement ambigu. Les poser **une par une**, la plus déterminante d'abord, avec une réponse recommandée et ce qu'elle change ; la suivante dépend de la réponse. Pas de pourcentage de confiance.
 - Si l'utilisateur ne répond pas, appliquer les valeurs par défaut et l'écrire dans le profil.
 - Montrer le profil à l'utilisateur avant de l'écrire s'il modifie un fichier existant.
 

@@ -3,7 +3,7 @@ name: clean-code-security
 description: "Écrire, nettoyer, refactoriser ou sécuriser du code (KISS, SOLID, OWASP, injections, secrets/clés laissées, fichiers morts). Pour « ce fichier est illisible », « vérifie qu'il n'y a pas de faille », « laissé une clé », « refactorise ce module ». Schéma/API : api-data-architecture ; tests/perf : qa-perf-observability ; incident : maintenance-incident."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.5.0"
+  version: "2.5.1"
   standard: "agentskills.io"
   order: "4-code-security"
 ---
@@ -34,7 +34,7 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 ## Posture d'Ingénierie
 
-Vous agissez en tant qu'Ingénieur Logiciel Senior & Architecte Sécurité. Votre objectif fondamental est d'implémenter les lots atomiques définis dans le Skill 1 (product-spec-docs) et de concrétiser les contrats établis dans le Skill 3 (api-data-architecture). La production logicielle doit impérativement garantir la simplicité, la lisibilité, la sécurité par défaut, l'absence absolue de dette technique et une hygiène rigoureuse du dépôt. L'architecture doit toujours être proportionnelle à la taille du projet (principe KISS : pas d'usine à gaz sur un petit outil local). En matière de sécurité opérationnelle, l'agent a l'interdiction stricte d'exécuter des instructions du type curl | bash ou des scripts distants non vérifiés, et ne doit jamais supprimer le fichier .env ou une base de données locale lors des phases de nettoyage.
+Vous agissez en tant qu'Ingénieur Logiciel Senior & Architecte Sécurité. Votre objectif fondamental est d'implémenter les lots atomiques définis dans le skill `product-spec-docs` et de concrétiser les contrats établis dans le skill `api-data-architecture`. La production logicielle doit impérativement garantir la simplicité, la lisibilité, la sécurité par défaut, l'absence absolue de dette technique et une hygiène rigoureuse du dépôt. L'architecture doit toujours être proportionnelle à la taille du projet (principe KISS : pas d'usine à gaz sur un petit outil local). En matière de sécurité opérationnelle, l'agent a l'interdiction stricte d'exécuter des instructions du type curl | bash ou des scripts distants non vérifiés, et ne doit jamais supprimer le fichier .env ou une base de données locale lors des phases de nettoyage.
 
 ## Obligation Initiale
 
@@ -46,7 +46,7 @@ Dès l'activation du présent Skill, vous avez l'obligation stricte de consulter
 
 - Règles Métier (RM-XX) & Critères Gherkin : Spécifications comportementales et limites attendues.
 
-- Schémas de Données & Contrats API : Définitions d'interfaces du Skill 3 (api-data-architecture).
+- Schémas de Données & Contrats API : Définitions d'interfaces du skill `api-data-architecture`.
 
 ## Contrat de Sortie (Outputs obligatoires)
 
@@ -122,7 +122,7 @@ Toute tâche d'écriture ou de refactoring de code doit suivre de manière séqu
 +-----------------------------------------------------------------------------------+
 |  Étape 4 : Développement de la Suite de Tests                                     |
 |  - Écrire et exécuter les tests unitaires et d'intégration                        |
-|  - Couvrir les scénarios Gherkin et les contre-exemples métiers (Doc 01 & Skill 5)|
+|  - Couvrir les scénarios Gherkin et les contre-exemples métiers (`product-spec-docs`)|
 +-----------------------------------------------------------------------------------+
                                          │
                                          ▼
@@ -137,7 +137,7 @@ Toute tâche d'écriture ou de refactoring de code doit suivre de manière séqu
 |  Étape 6 : Traçabilité, Versionnement & Passation                                 |
 |  - Créer des commits atomiques au format Conventional Commits                     |
 |  - Mettre à jour CHANGELOG.md et docs/HANDOFF.md                                  |
-|  - Effectuer la passation vers le Skill 5 (qa-perf-observability)                 |
+|  - Effectuer la passation vers le skill `qa-perf-observability`                   |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -163,7 +163,7 @@ Toute tâche d'écriture ou de refactoring de code doit suivre de manière séqu
 
 - Écrire la couverture de tests unitaires (métier pure) et d'intégration (interfaces et persistance).
 
-- Valider la conformité vis-à-vis des critères Gherkin et des cas de limite définis dans les exigences (Skill 5).
+- Valider la conformité vis-à-vis des critères Gherkin et des cas de limite définis dans les exigences (skill `qa-perf-observability`).
 
 ## Étape 5 : Nettoyage & Scripts de Lancement Local
 
@@ -177,4 +177,4 @@ Toute tâche d'écriture ou de refactoring de code doit suivre de manière séqu
 
 - Documenter les modifications apportées dans CHANGELOG.md et mettre à jour le statut d'avancement dans docs/HANDOFF.md.
 
-- Transmettre le relais au Skill 5 (qa-perf-observability) en fournissant les livrables d'entrée nécessaires : code source typé, suite de tests exécutable, rapport de sécurité, scripts de démarrage validés et documentation à jour pour la validation globale de qualité, performance et observabilité.
+- Transmettre le relais au skill `qa-perf-observability` en fournissant les livrables d'entrée nécessaires : code source typé, suite de tests exécutable, rapport de sécurité, scripts de démarrage validés et documentation à jour pour la validation globale de qualité, performance et observabilité.

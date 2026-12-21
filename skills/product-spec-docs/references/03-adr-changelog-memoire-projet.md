@@ -126,7 +126,7 @@ Afin de maintenir une parfaite synchronisation entre la documentation fonctionne
 
 - Alignement des Baselines avec SemVer : À chaque publication d'une version officielle du système (ex. version 1.0.0), un tag de version documentaire correspondant (ex. spec-v1.0.0) doit être apposé dans le dépôt de sources afin d'immortaliser l'état exact du cahier des charges et des spécifications associées.
 
-- Gouvernance des Règles Verrouillées : Il est strictement interdit de modifier silencieusement ou unilatéralement une règle de gestion ou une contrainte estampillée [VERROUILLÉ]. Toute évolution d'une telle exigence nécessite impérativement l'ouverture d'une demande de changement (issue/ticket) et l'approbation préalable d'un ADR formalisant la révision architecturale ou fonctionnelle.
+- Gouvernance des Règles Verrouillées : Il est strictement interdit de modifier silencieusement ou unilatéralement une règle de gestion ou une contrainte estampillée [VERROUILLÉ]. Toute évolution d'une telle exigence nécessite impérativement l'ouverture d'une demande de changement (issue/ticket) et l'approbation préalable d'un ADR formalisant la révision architecturale ou fonctionnelle. Le changement se décrit avec `assets/gabarits/changement.md` : seulement les différences, puis les stories, lots et tests touchés.
 
 ## 5. Protocole de Passation Entre Sessions IA (docs/HANDOFF.md)
 
@@ -163,7 +163,7 @@ Voir aussi `skills/start-here/references/passation-et-changement-outil.md`.
 - **Décisions en attente :** <lien vers le ticket unique>
 ```
 
-## 6. Grille de Validation QA (6 Points de Contrôle)
+## 6. Contrôle de la mémoire du projet
 
 Chaque revue documentaire ou fin de phase de développement doit valider l'exactitude du système de mémoire long terme au travers de la grille de contrôle suivante :
 

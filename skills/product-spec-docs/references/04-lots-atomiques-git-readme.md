@@ -8,41 +8,14 @@ Statut : Référentiel Cahier des Charges & Documentation Dev V1.0 · Skill : pr
 
 Ne jamais demander à une IA de développer l'intégralité d'un cahier des charges en une seule instruction. L'accumulation de contexte entraîne une saturation cognitive de l'agent, le phénomène de Lost in the Middle (oubli des contraintes intermédiaires) et l'apparition de régressions silencieuses sur la base de code existante.
 
-### Règle de découpage d'un Lot Atomique (LOT-01, LOT-02…)
+### De la story au lot
 
-Chaque lot correspond strictement à 1 tranche verticale complète et testable (UI, logique d'application, persistance et tests) exécutable au cours d'une seule micro-session IA (1 à 5 fichiers écrits, même limite que l'`orchestrateur`).
+- La **story** est la tranche complète : écran, logique, données et tests. Elle livre un résultat visible.
+- Elle se découpe en **lots d'un seul skill**, de 1 à 5 fichiers écrits, exécutables en une session courte.
+- Le **dernier lot vérifie la story entière**, de bout en bout, sur ses critères `US-NN.ACn`. Tant qu'il n'est pas vert, la story n'est pas terminée, même si chaque lot l'est.
+- Une petite story tient en un lot. Ne pas couper pour couper.
 
-#### Fiche Standard d'un Lot Atomique
-
-Chaque lot doit impérativement respecter la structure suivante :
-
-- ID & Titre : Ex. LOT-03 — Import CSV bancaire et détection des doublons
-
-- Dépendances : Ex. Requiert LOT-01 (Schéma DB transactions) et LOT-02 (Service de parsing)
-
-- Périmètre exact :
-
-- Fichiers à créer/modifier : src/services/csv_importer.py, src/models/transaction.py, tests/test_csv_importer.py.
-
-- Hors périmètre : Rapprochement bancaire automatique, catégorisation par IA, interface graphique de revue.
-
-- Critères d'acceptation BDD (Gherkin) :
-
-```
-Scénario: Import réussi d'un fichier CSV valide avec détection de doublon
-  Étant donné un compte bancaire existant avec l'ID "ACC-123"
-  Et une transaction existante enregistrée le "2023-10-01" d'un montant de 45.00 EUR
-  Lorsqu'un utilisateur téléverse un fichier CSV contenant une ligne identique
-  Alors le système doit importer les nouvelles transactions
-  Et marquer la ligne en doublon avec le statut "DUPLICATE_SKIPPED"
-  Et générer un rapport d'exécution indiquant "1 importée, 1 ignorée"
-```
-
-- Tests obligatoires à exécuter avant clôture du lot :
-
-- pytest tests/test_csv_importer.py::test_parse_valid_csv
-
-- pytest tests/test_csv_importer.py::test_duplicate_detection_logic
+Format d'un lot, dépendances, parallélisme et contrôle par script : `orchestrateur` (`references/format-lot.md`, `check_lots.py`). S'il n'est pas installé, écrire pour chaque lot : objectif, skill, dépendances, fichiers écrits, contexte utile, critères, commande de test, hors périmètre.
 
 ### 1.2 Definition of Ready (DoR), Definition of Done (DoD) & Matrice de Traçabilité [P1]
 
@@ -50,13 +23,13 @@ Scénario: Import réussi d'un fichier CSV valide avec détection de doublon
 
 Un lot ou un ticket ne peut être pris en charge par l'IA ou un développeur que si l'ensemble des conditions suivantes est rempli :
 
-- User Story validée : L'exigence métier est formalisée selon le modèle JTBD (En tant que... Je souhaite... Afin de...).
+- User Story validée : ses critères se tranchent par oui ou non (`assets/gabarits/story.md`).
 
-- Règles métier spéciﬁées [VERROUILLÉ] : Les règles d'entreprise associées sont explicites et validées par le Product Owner.
+- Règles métier spécifiées [VERROUILLÉ] : Les règles d'entreprise associées sont explicites et validées par le Product Owner.
 
-- Cas limites identiﬁés : Les scénarios d'erreur, limites de charge et comportements aux bornes sont spécifiés.
+- Cas limites identifiés : Les scénarios d'erreur, limites de charge et comportements aux bornes sont spécifiés.
 
-- Absence de points bloquants [OUVERT] : Aucune dépendance technique ou décision produit non tranchée ne fait obstacle.
+- Aucune question bloquante : une incertitude réversible est notée [N6] et n'arrête pas le lot.
 
 #### Definition of Done (DoD)
 
@@ -76,7 +49,7 @@ Le tableau ci-dessous assure la couverture de bout en bout entre l'exigence mét
 
 | Exigence / User Story | Règle Métier | Scénario BDD (Gherkin) | Lot Atomique | Fichier de Test |
 | --- | --- | --- | --- | --- |
-| US-01 — Import CSV | RM-03 (Détection Doublons) | Import réussi avec détection de doublon | LOT-03 | tests/test_csv_importer.py |
+| US-01 Emprunter un outil (exemple fictif) | RM-01, 2 outils au plus | US-01.AC2 limite atteinte | LOT-01, LOT-03 | tests/pret.test.js |
 
 ## 2. Standard d'un README.md Projet Propre et Pérenne
 
@@ -136,98 +109,6 @@ Séparation obligatoire en deux niveaux lisibles :
 |  | needs-repro | #E99695 | Manque d'éléments pour reproduire l'anomalie. |
 |  | wontfix | #FFFFFF | Ticket classé sans suite après arbitrage produit. |
 
-#A2EEEF
-
-Nouvelle fonctionnalité applicative ou technique.
-
-bug
-
-#D73A4A
-
-Dysfonctionnement avéré ou comportement non conforme.
-
-ux
-
-#7057FF
-
-Amélioration ergonomique, visuelle ou d'accessibilité.
-
-security
-
-#B60205
-
-Correction de vulnérabilité ou renforcement sécuritaire.
-
-perf
-
-#D4C5F9
-
-Optimisation des temps de réponse ou de la mémoire.
-
-tech-debt
-
-#008672
-
-Refactoring, nettoyage de code ou mise à jour de dépendances.
-
-docs
-
-#0075CA
-
-Modification ou ajout de documentation explicite.
-
-Priorité
-
-prio:critique
-
-#B60205
-
-Bloquant total en production ou sur le flux principal.
-
-prio:haute
-
-#D93F0B
-
-Requis pour le MVP ou jalon imminent.
-
-prio:normale
-
-#FBCA04
-
-Traitement standard dans le backlog opérationnel.
-
-prio:basse
-
-#0E8A16
-
-Amélioration secondaire à traiter à opportunité.
-
-Statut
-
-mvp
-
-#0052CC
-
-Inclus dans le périmètre du Produit Minimum Viable.
-
-v1
-
-#1D76DB
-
-Programmé pour la version 1.0 post-MVP.
-
-needs-repro
-
-#E99695
-
-Manque d'éléments pour reproduire l'anomalie.
-
-wontfix
-
-#FFFFFF
-
-Ticket classé sans suite après arbitrage produit.
-
 Note : La taxonomie des labels GitHub ci-dessus peut être automatiquement provisionnée et synchronisée sur le dépôt à l'aide du fichier de configuration .github/labels.yml.
 
 ### B. Templates d'Issues GitHub (.github/ISSUE_TEMPLATE/)
@@ -279,7 +160,7 @@ title: 'feat: [Nom explicite de la fonctionnalité]'
 labels: 'feat, prio:normale'
 assignees: ''
 ---
-## Problème utilisateur (Job-To-Be-Done)
+## Besoin (story)
 En tant que **[type d'utilisateur]**,
 Je souhaite **[action / objectif à accomplir]**,
 Afin de **[bénéfice métier ou gain de temps]**.
@@ -319,19 +200,9 @@ Scénario: [Titre du scénario principal]
 - [ ] Documentation (`README.md`, `CHANGELOG.md`, `HANDOFF.md`) à jour
 ```
 
-## 4. Grille de Validation QA (8 points de contrôle)
+## 4. Contrôle
 
-| N° | Point de contrôle | Critère d'évaluation |
-| --- | --- | --- |
-| 1 | Granularité des Lots | Chaque lot décrit une tranche verticale exécutable en 1 micro-session (1 à 5 fichiers écrits). |
-| 2 | Format BDD / Gherkin | Les lots et feature requests incluent des critères d'acceptation formalisés en Gherkin. |
-| 3 | Compréhension README | Le README.md contient les 7 blocs obligatoires et permet un démarrage rapide en 1 commande. |
-| 4 | Sécurité & Variables | Absence totale de clés d'API ou secrets en dur ; présence d'un template .env.example. |
-| 5 | Taxonomie des Labels | Le jeu de labels GitHub (Types, Priorités, Statuts) est documenté avec des couleurs sémantiques. |
-| 6 | Qualité Bug Report | Le modèle d'issue Bug Report force la saisie des étapes de reproduction et des logs. |
-| 7 | Cadrage Feature Request | Le modèle Feature Request inclut le rôle utilisateur (JTBD) et les alternatives analysées. |
-| 8 | Rigueur des Fusion PR | La checklist de PR impose la validation des tests, la propreté du code et l'actualisation de la doc. |
-| 9 | Architecture Documentaire Duale | Le README.md reste accessible à un utilisateur non-technicien tandis que les détails techniques d'exécution IA sont isolés dans AGENTS.md/CLAUDE.md et docs/. |
+Découpage : porte 2 de `01-cadrage-cahier-des-charges.md` (`start-here`) et `check_lots.py`. Dépôt : README lançable en une commande, aucun secret, `.env.example` présent, documentation utilisateur séparée de la documentation technique.
 
 ## Compléments (Retour terrain LunAndRun, novembre 2026)
 

@@ -1,10 +1,10 @@
-# 00 — Index, Principes KISS/Clean Code & Niveaux de Preuve — V2.0 (Skill 4 : clean-code-security)
+# 00 — Index, Principes KISS/Clean Code & Niveaux de Preuve — V2.0 (`clean-code-security`)
 
 Statut : Référentiel Code Propre, Sécurité & Git V2.0 · Standards : ISO/IEC 25010:2023 (modèle de qualité logicielle — maintenabilité, fiabilité, sécurité ; caractéristiques qualitatives et non seuils chiffrés de lignes), OWASP Top 10 (2021) / OWASP API Security Top 10 (2023) / OWASP ASVS (v4.0.3 / v5.0) (distinguant risques Top 10 [A01 Contrôle d'accès/BOLA, A03 Injections, A07 Authentification/Sessions, A10 SSRF] et faiblesses CWE [CWE-798, CWE-89, CWE-79, CWE-22]), NIST SSDF SP 800-218 v1.1 & OpenSSF Scorecard (sécurité de la chaîne logistique logicielle).
 
-## 1. Mission du Skill 4
+## 1. Mission du skill `clean-code-security`
 
-Une application bien pensée (Skill 0), bien spécifiée (Skill 1), ergonomique (Skill 2) et bien modélisée (Skill 3) peut tout de même échouer si son code devient un plat de spaghettis impossible à maintenir, s'il expose une faille de sécurité ou si personne n'arrive à le lancer en local.
+Une application bien pensée (skill `project-discovery-validation`), bien spécifiée (skill `product-spec-docs`), ergonomique (skill `ux-ui-design`) et bien modélisée (skill `api-data-architecture`) peut tout de même échouer si son code devient un plat de spaghettis impossible à maintenir, s'il expose une faille de sécurité ou si personne n'arrive à le lancer en local.
 
 Ce référentiel garantit :
 

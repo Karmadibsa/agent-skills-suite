@@ -276,19 +276,13 @@ Cette étape évalue la viabilité de l'ingénierie et la pérennité architectu
 
 ## 4. bis Arbitrage Complémentaire : Priorisation Quantitative, Risques & Métriques
 
-### Priorisation quantitative structurée (Score RICE & WSJF)
+### Prioriser sans fausse précision
 
-En complément de la qualification Kano, les fonctionnalités candidates sont départagées à l'aide du score RICE pour établir un classement objectif basé sur les données :
+**Par défaut, MoSCoW** (définitions dans la fiche 03) : une catégorie et **une raison écrite** par idée. C'est suffisant dans la plupart des projets.
 
-- Reach (Portée) : Nombre d'utilisateurs ou d'événements impactés sur une période donnée.
+**RICE = (portée × impact × confiance) / effort**, seulement si la portée et l'effort viennent de données réelles (usage mesuré, historique de l'équipe). Même alors, le score reste une estimation : il aide à discuter, il ne tranche pas. Sans donnée, ne pas calculer : des chiffres supposés donnent un résultat précis et faux.
 
-- Impact : Effet estimé sur l'utilisateur (3 = massif, 2 = fort, 1 = moyen, 0.5 = faible, 0.25 = minime).
-
-- Confidence (Confiance) : Pourcentage de certitude sur les estimations (100% = données précises, 80% = confirmation qualitative, 50% = intuition).
-
-- Effort : Temps total requis par l'équipe globale (personnes-mois ou story points).
-
-Formule RICE = (Reach × Impact × Confidence) / Effort
+**Kano** aide à distinguer l'attendu du plaisir, à partir de réponses d'utilisateurs. Sans réponses, le classement est une hypothèse [N6].
 
 ### Analyse des risques précoces, éthique IA & Conformité RGPD
 
@@ -316,15 +310,11 @@ Ce gabarit synthétique doit être renseigné pour trancher objectivement l'oppo
 | --- | --- | --- |
 | 01 | Nom de la Feature | [Ex. Exportation Automatisée des Rapports Hebdomadaires] |
 | 02 | Formule JTBD (3 Dimensions) | Quand [situation], je veux [action/progrès], afin de [bénéfice fonctionnel, émotionnel & social]. |
-| 03 | Classification Kano (5 Catégories) | [ ] Obligatoire    [ ] Performance    [ ] Attractif    [ ] Indifférent    [ ] Inverse |
-| 04 | Score RICE & Priorisation | R: [ ] × I: [ ] × C: [ ]% / E: [ ] = Score RICE Final : [ Score ] |
+| 03 | Kano (facultatif, si des utilisateurs ont répondu) | [ ] Obligatoire · [ ] Performance · [ ] Attractif · [ ] Indifférent · [ ] Inverse |
+| 04 | Priorité | Must / Should / Could / Won't : [catégorie], parce que [raison]. RICE seulement avec données réelles. |
 | 05 | Validation Comportementale | Deci & Ryan (3 besoins), Charge Sweller/Cowan & Divulgation progressive : [Validé / À réviser] |
 | 06 | Test de Falsifiabilité (Popper) | Critère d'invalidation produit : [Objectif interne chiffré + horizon temporel] |
 | 07 | Risques, RGPD & Éthique IA | Privacy by Design : [Conforme] — Risk Register & Éthique : [Validé / Risque identifié] |
 | 08 | Faisabilité & Business Case | Stack compatible & Edge Cases : [Oui/Non] — Viabilité économique : [Validée] |
 | 09 | KPI & North Star Metric | Métrique de succès actionnable : [Indicateur clé de valeur mesurable] |
-| 10 | DÉCISION FINALE | [ GO / NO-GO / RE-DESIGN ] — Réviseur : Personne |
-
-```
-[ GO / NO-GO / RE-DESIGN ] — Réviseur : 
-```
+| 10 | DÉCISION FINALE | [ VALIDÉ / ADAPTÉ / À TESTER AVANT DE CODER / ÉCARTÉ ou REPORTÉ ] — Décidé par : [nom] |

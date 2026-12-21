@@ -128,9 +128,9 @@ Chaque tranche traverse toutes les couches techniques (BDD, logique, API, UI) ma
 
 - Optimisations visuelles et enrichissement de l'expérience utilisateur.
 
-- Critère de passage (Gate 4) : Itérations pilotées par les retours terrain continus et le scoring RICE / Kano.
+- Critère de passage (Gate 4) : Itérations pilotées par les retours terrain continus et les mesures d'usage.
 
-- Gouvernance & Validation : Validé par le Comité Produit / Steering Committee sur base du scoring RICE et des retours utilisateurs.
+- Gouvernance & Validation : Validé par le Comité Produit / Steering Committee sur base des mesures d'usage et des retours utilisateurs.
 
 - Métriques & Lean Business Case : ROI par fonctionnalité, rétention utilisateur (LTV/CAC) et évolution de la North Star Metric.
 
@@ -152,37 +152,11 @@ S'appuyant sur la méthodologie de Teresa Torres (Continuous Discovery Habits), 
 | Jalon 1 | Noyau Métier (Core Engine) | Valider la faisabilité de la logique centrale | Algorithmes, BDD, API internes, UI brute ou tests | Gate 1 : Logique métier centrale et stockage fonctionnels de bout en bout sur données réelles. |
 | Jalon 2 | MVP Testable & Prototype Terrain | Valider l'usage principal en conditions réelles | Exigences Must-Have, UI ergonomique, gestion des erreurs | Gate 2 : Validation sur prototype HTML interactif (avec module « Bug ou idée ? ») et parcours principal réussi sans blocage sur les fonctions Must-be. |
 | Jalon 3 | Stabilisation & V1.0 | Assurer la fiabilité et polir l'expérience | Corrections de bugs, optimisations UX, documentation | Gate 3 : Zéro bug bloquant, sauvegarde/export vérifiés, métriques de succès instrumentées. |
-| Jalon 4+ | Évolutions & Découverte Continue (V1.1, V2…) | Maximiser la valeur et la différenciation | Features Should/Could-Have, automatisations | Gate 4 : Itérations pilotées par les retours terrain continus et le scoring RICE / Kano. |
+| Jalon 4+ | Évolutions & Découverte Continue (V1.1, V2…) | Maximiser la valeur et la différenciation | Features Should/Could-Have, automatisations | Gate 4 : Itérations pilotées par les retours terrain continus et les mesures d'usage. |
 
-## 4. Priorisation du Backlog : Articulation Kano + RICE + MoSCoW
+## 4. Priorisation du Backlog : MoSCoW
 
-Pour éviter le surgonflement du périmètre (Scope Creep), l'attribution de chaque fonctionnalité suit un processus d'arbitrage en trois étapes articulant le Modèle de Kano, le score RICE et la qualification MoSCoW :
-
-- 1. Modèle de Kano (Nature de la Valeur) : Classifier la fonctionnalité selon le type d'attente utilisateur (Must-be, One-dimensional, Attractive).
-
-- 2. Score RICE (Score d'Arbitrage Quantitatif) : Calculer la formule RICE = (Reach × Impact × Confidence) / Effort pour obtenir une valeur objective d'arbitrage.
-
-- 3. Classification MoSCoW (Affectation aux Jalons) : Déduire la catégorie MoSCoW finale pour positionner l'élément dans le jalon approprié de la roadmap.
-
-       IMPACT UTILISATEUR
-
-             ^
-
-             |
-
-        HIGH |  [ MUST HAVE ]         [ SHOULD HAVE ]
-
-             |  Jalon 2 (MVP)          Jalon 3 (V1.0)
-
-             |
-
-         LOW |  [ WON'T HAVE ]        [ COULD HAVE ]
-
-             |  Écarté / Exclu         Jalon 4+ (V1.1+)
-
-             +---------------------------------------->
-
-                LOW                    HIGH      EFFORT TECHNIQUE
+Pour éviter que le périmètre gonfle, chaque fonctionnalité reçoit une catégorie MoSCoW et une raison. Kano et RICE sont des aides facultatives, seulement avec de vraies réponses ou mesures (fiche 02). Ne jamais présenter un score comme objectif.
 
 ### Définitions des Catégories MoSCoW
 
@@ -228,4 +202,4 @@ Avant de lancer le développement, la roadmap doit être auditée en s'assurant 
 
 - 7. Gestion des Erreurs et Éligibilité UX : L'effort d'intégration ergonomique (états vides, retours visuels) est-il bien budgété au Jalon 2 ?
 
-- 8. Procédure d'Évolution Rigoest : La règle imposant le passage de toute nouvelle idée par une fiche de validation avant intégration est-elle formalisée ?
+- 8. Procédure d'Évolution : La règle imposant le passage de toute nouvelle idée par une fiche de validation avant intégration est-elle formalisée ?

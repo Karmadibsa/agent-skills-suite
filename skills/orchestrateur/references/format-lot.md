@@ -42,4 +42,5 @@ Si bloqué : écrire BLOQUE.md et s'arrêter.
 3. Le contexte est copié, pas pointé. Le petit modèle ne lit ni la suite entière ni le brief.
 4. Les critères sont exécutables quand c'est possible : commande, test, mesure.
 5. Un lot qui touche à la production ou à un paiement n'est jamais confié seul à un petit modèle.
-6. `INDEX.md` résume : vague, id, titre, skill, modèle, `[P]`. Il est généré par `check_lots.py --index`.
+6. Ordonner par story, pas par couche : finir une story visible avant d'en ouvrir une autre. Citer ses critères (`US-01.AC2`) dans « Réussite ». Le dernier lot d'une story dépend des autres et les vérifie ensemble, en général avec `qa-perf-observability`.
+7. `INDEX.md` résume : vague, id, titre, skill, modèle, `[P]`. Il est généré par `check_lots.py --index`.

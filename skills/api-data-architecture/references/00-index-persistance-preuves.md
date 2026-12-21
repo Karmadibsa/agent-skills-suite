@@ -1,8 +1,8 @@
-# 00 — Index, Architecture de Persistance & Niveaux de Preuve (Skill 3 : api-data-architecture)
+# 00 — Index, Architecture de Persistance & Niveaux de Preuve (`api-data-architecture`)
 
 Statut : Référentiel Données & Contrats API V2.0 · Standards : ISO/IEC 25010, RFC 9457, OpenAPI 3.1, RGPD.
 
-## 1. Mission du Skill 3
+## 1. Mission du skill `api-data-architecture`
 
 Le modèle de données constitue la fondation la plus coûteuse à modifier une fois qu'une application est déployée et alimentée par des données réelles. L'objectif fondamental de ce skill est d'établir des structures de persistance robustes et des interfaces d'échange rigoureusement typées.
 
@@ -10,7 +10,7 @@ Ce référentiel garantit :
 
 - L'intégrité des données : Absence totale de données orphelines grâce aux contraintes de clés étrangères explicites, élimination stricte des erreurs d'arrondi financier via l'interdiction absolue des types à virgule flottante (FLOAT/DOUBLE) au profit de types décimaux exacts (NUMERIC/DECIMAL ou montants entiers en cents, se référer au Document 01), et prévention des pertes d'information lors des phases de migration de schéma.
 
-- Des contrats d'échange clairs et prévisibles : Établissement d'interfaces strictes entre le système de présentation (Skill 2) et la logique métier backend (Skill 4), basées sur OpenAPI 3.1 et la spécification RFC 9457 pour la gestion normalisée des erreurs.
+- Des contrats d'échange clairs et prévisibles : Établissement d'interfaces strictes entre le système de présentation (skill `ux-ui-design`) et la logique métier backend (skill `clean-code-security`), basées sur OpenAPI 3.1 et la spécification RFC 9457 pour la gestion normalisée des erreurs.
 
 - La souveraineté et la protection des données : Intégration native des principes de Privacy by Design et de Privacy by Default (RGPD Art. 25), assurant le cloisonnement des données à caractère personnel (DCP), le respect du droit à l'oubli et la mise en œuvre de pistes d'audit immuables.
 
@@ -32,7 +32,7 @@ Chaque choix d'architecture de données ou d'exposition d'API dans ce projet doi
 
 ## 3. Arbitrage de Persistance : Local-First vs Client-Serveur
 
-Le choix d'architecture de persistance doit s'aligner sur le contexte opérationnel validé au sein du Skill 0 (Cahier des charges) et du Skill 1 (Architecture globale).
+Le choix d'architecture de persistance doit s'aligner sur le contexte opérationnel validé au sein de `project-discovery-validation` (périmètre) et de `product-spec-docs` (règles et modèle conceptuel).
 
 | Critère d'évaluation | Architecture Local-First [N5](SQLite / IndexedDB / Fichiers locaux) | Architecture Client-Serveur [N5](PostgreSQL / API REST / Cloud) |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Le présent skill s'articule autour de quatre documents de référence spéciali
 
 | Document | Titre & Description | Condition de chargement / Usage |
 | --- | --- | --- |
-| 00 | Index, Architecture de Persistance & Niveaux de PreuveDocument cadre définissant les objectifs, la taxonomie des preuves, le choix d'architecture de persistance et la grille de validation QA. | Toujours chargé comme point d'entrée pour le Skill 3. |
+| 00 | Index, Architecture de Persistance & Niveaux de PreuveDocument cadre définissant les objectifs, la taxonomie des preuves, le choix d'architecture de persistance et la grille de validation QA. | Toujours chargé comme point d'entrée pour le skill `api-data-architecture`. |
 | 01 | Modélisation de la Persistance & MigrationsSpécification des schémas SQL/NoSQL, règles de normalisation, contraintes d'intégrité, indexation et stratégies de migration sans perte de données. | À charger dès lors qu'il s'agit d'avoir à créer, modifier ou auditer la structure de la base de données. |
 | 02 | Design des API REST & Contrats d'ÉchangeRègles de conception des points d'accès API, formalisation des schémas OpenAPI 3.1, typage des données et gestion unifiée des erreurs (RFC 9457). | À charger pour la définition, la modification ou la documentation des contrats d'interface API. |
 | 03 | Souveraineté des Données, RGPD & AuditabilityPatrons de conception pour l'isolation des DCP, la gestion des consentements, l'anonymisation/pseudonymisation et la traçabilité des opérations. | À charger lors de l'implémentation de fonctionnalités touchant aux données personnelles ou au journal d'audit. |
@@ -66,8 +66,8 @@ Le présent skill s'articule autour de quatre documents de référence spéciali
 
 Avant tout passage en production ou validation d'étape, l'architecture de données doit valider l'ensemble des six points de contrôle suivants :
 
-- Alignement avec le Modèle de Domaine (Skill 1) [N4]
-Toutes les entités, relations et invariants définis dans la carte des domaines du Skill 1 sont traduits de manière transparente dans le schéma de persistance et les contrats d'API, sans rupture conceptuelle.
+- Alignement avec le Modèle de Domaine (skill `product-spec-docs`) [N4]
+Toutes les entités, relations et invariants définis dans la carte des domaines du skill `product-spec-docs` sont traduits de manière transparente dans le schéma de persistance et les contrats d'API, sans rupture conceptuelle.
 
 - Absence de perte de données lors des migrations [N2]
 Toute évolution de schéma dispose d'un script de migration aller (up) et retour (down) testé, appliquant le pattern Expand-Contract pour garantir un fonctionnement ininterrompu sans altération ni suppression accidentelle de données.
@@ -84,11 +84,11 @@ Les données à caractère personnel (DCP) sont isolées ou identifiées de mani
 - Indexation et contrôle de volumétrie [N4]
 Toutes les clés étrangères et les colonnes utilisées fréquemment dans les clauses de filtrage (WHERE), de jointure (JOIN) ou de tri (ORDER BY) possèdent des index explicites. Toutes les requêtes d'API retournant des listes imposent une pagination bornée par défaut.
 
-## 6. Protocole d'Évaluation Comparative (Avec Skill 3 vs Sans Skill 3) & Portes Go/No-Go
+## 6. Protocole d'Évaluation Comparative (avec et sans ce skill) & Portes Go/No-Go
 
 Afin de valider objectivement l'apport des normes d'architecture de données et de formalisation d'API, l'évaluation comparative suivante est appliquée sur l'ensemble des composants de persistance :
 
-| Axe d'évaluation | Sans Skill 3 (Pratiques ad hoc) | Avec Skill 3 (Référentiel Données V2.0) |
+| Axe d'évaluation | Sans ce skill | Avec ce skill |
 | --- | --- | --- |
 | Intégrité financière & typage | Présence de types FLOAT/DOUBLE provoquant des erreurs cumulatives d'arrondis monétaires. | Types décimaux exacts (NUMERIC/DECIMAL ou entiers en cents) garantissant zéro écart de calcul. |
 | Gestion des erreurs API | Formats de retours d'erreur hétérogènes (textes bruts, structures JSON variables selon les endpoints). | Spécification RFC 9457 (Problem Details) appliquée uniformément sur 100 % des points d'accès. |

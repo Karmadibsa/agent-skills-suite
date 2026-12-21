@@ -3,7 +3,7 @@ name: orchestrateur
 description: "Chef de chantier multi-tâches : brief vers spec.md court, plan.md et lots autonomes (1 skill, contexte copié, critères vérifiables, dépendances/[P]) avec relais petits modèles (BLOQUE.md, DEBLOCAGE.md, style télégraphique). Pour « découpe ce projet en tâches », « prépare le travail pour de petits modèles », « cahier des charges et lots », « orchestre ce site ». Portes : start-here. Compatible Spec Kit / OpenCode."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "0.1.1"
+  version: "0.2.0"
   standard: "agentskills.io"
   order: "orchestration"
 ---
@@ -36,7 +36,7 @@ Tu es le chef de chantier. Tu ne fais aucun travail de domaine : tu cadres, tu d
 
 Règle de base : **un index court, le détail à la demande**. Ne charger que la fiche de l'étape en cours.
 
-**Frontières** : si une spécification `product-spec-docs` existe déjà, la résumer dans `spec.md` sans la réécrire ; les portes projet 0–6 (`porte.py`) relèvent de `start-here` (`portes-par-etape.md`), pas du découpage en lots.
+**Frontières** : si une spécification `product-spec-docs` existe déjà, la résumer dans `spec.md` sans la réécrire : son brief d'une page en est la source, `spec.md` n'en est que l'extrait ; les portes projet 0–6 (`porte.py`) relèvent de `start-here` (`portes-par-etape.md`), pas du découpage en lots.
 
 # 2. Pipeline
 
@@ -62,7 +62,7 @@ Les noms `spec.md`, `plan.md`, `tasks.md` et la marque `[P]` suivent Spec Kit : 
 
 # 4. Règles dures
 
-1. Un lot = un skill, un livrable, 1 à 5 fichiers écrits. Plus gros : le couper.
+1. Un lot = un skill, un livrable, 1 à 5 fichiers écrits. Plus gros : le couper. Une **story** (tranche complète et visible) peut demander plusieurs lots : le **dernier lot de la story** vérifie tous ses critères de bout en bout, et elle n'est finie que là.
 2. Le contexte du lot est **copié** dedans (5 à 15 lignes), jamais « voir le brief ».
 3. Chaque lot a au moins un critère vérifiable, de préférence une commande.
 4. Deux lots sont parallèles seulement si aucun fichier écrit n'est commun et s'ils ne dépendent pas l'un de l'autre. `check_lots.py` le contrôle.

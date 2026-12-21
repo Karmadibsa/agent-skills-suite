@@ -1,6 +1,6 @@
 # Cahier des charges : tableau de consolidation (#260)
 
-21 décembre 2026. **Proposition à valider, aucun skill modifié.** Inventaire **lu dans le code** ; aucun cas d'évaluation joué.
+21 décembre 2026. **Validé par le responsable le 21 décembre 2026, lots 1 à 4 appliqués.** Reste le lot 5 : jouer les cas `CDC-1` à `CDC-8` avant et après. Les numéros de ligne ci-dessous désignent la version `d1374f0`, avant modification.
 
 Abréviations des preuves (`fichier:ligne`) :
 

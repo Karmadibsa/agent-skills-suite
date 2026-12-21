@@ -2,12 +2,15 @@
 """Suivi des portes : checklist par étape, état dans .portes/<nom>.json.
 
 Usage :
-    python scripts/porte.py init <checklist.md> [--etat .portes/nom.json]   # crée l'état (tout « non_verifiable »)
+    python scripts/porte.py init <checklist.md> [--etat .portes/nom.json] [--niveau module]   # crée l'état (tout « non_verifiable »)
     python scripts/porte.py check <etat.json>                               # code 1 si la porte n'est pas franchissable
     python scripts/porte.py resume <etat.json>                              # compte par type et statut
 
 Règles (docs/atelier-open-claude/05-portes-et-checklists.md) :
-- statuts : vert, rouge, non_verifiable, sans_objet ; non_verifiable compte comme rouge ;
+- statuts : vert, rouge, non_verifiable, sans_objet, differe ; non_verifiable compte comme rouge ;
+- differe : exige « raison » et « echeance » (AAAA-MM-JJ) ; un point bloquant différé bloque toujours,
+  un point conseillé bloque une fois l'échéance dépassée ;
+- niveau : « produit » (défaut) garde tous les points, « module » ceux de la ligne « Niveau module : » de la checklist ;
 - sans_objet : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence ;
   si elle existe ou si son absence n'est pas établie, le point n'est pas sans_objet ;
 - aucun vert sans preuve ; un point [Responsable] vert doit porter « par » : le nom d'une personne, jamais une IA ;
@@ -18,13 +21,15 @@ from __future__ import annotations
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 ROW = re.compile(r"^\|\s*([A-Za-z]{0,3}\d+(?:\.[A-Za-z0-9]+)*[a-z]?)\s*\|(.*)\|\s*$")
 BULLET = re.compile(r"^\s*[-*]\s+\*{0,2}\[(Auto|Relecture|Responsable|Axel)\]")
 TYPE = re.compile(r"\[(Auto|Relecture|Responsable|Axel)\]")
 ROLES_IA = {"claude", "ia", "ai", "agent", "assistant", "codex", "gpt", "chatgpt", "gemini", "copilot", "cursor", "script", "auto", "responsable", "<nom de la personne>"}
-STATUTS = {"vert", "rouge", "non_verifiable", "sans_objet"}
+STATUTS = {"vert", "rouge", "non_verifiable", "sans_objet", "differe"}
+NIVEAUX = ("module", "produit")
 
 
 def _bloquant(ligne: str) -> bool:
@@ -79,6 +84,29 @@ def extraire(texte: str, prefixe: str = "") -> list[dict]:
     return points
 
 
+def filtrer(points: list[dict], texte: str, niveau: str) -> list[dict]:
+    """Garde les points du niveau demandé. Lève ValueError si la checklist ne le définit pas correctement."""
+    if niveau not in NIVEAUX:
+        raise ValueError(f"niveau « {niveau} » inconnu ({', '.join(NIVEAUX)}) ; une correction ciblée n'a pas de porte")
+    if niveau == "produit":
+        return points
+    m = re.search(rf"^Niveau {niveau}\s*:\s*(.+)$", texte, re.M)
+    if not m:
+        raise ValueError(f"cette checklist n'a pas de ligne « Niveau {niveau} : »")
+    voulus = {x.strip() for x in m.group(1).split(",") if x.strip()}
+    inconnus = voulus - {p["id"] for p in points}
+    if inconnus:
+        raise ValueError(f"points inconnus dans « Niveau {niveau} » : {', '.join(sorted(inconnus))}")
+    return [p for p in points if p["id"] in voulus]
+
+
+def _echeance(valeur) -> date | None:
+    try:
+        return date.fromisoformat(str(valeur))
+    except ValueError:
+        return None
+
+
 def verifier(etat: dict) -> tuple[list[str], list[str]]:
     """Retourne (erreurs d'état, points qui bloquent encore la porte)."""
     erreurs, bloquants = [], []
@@ -97,11 +125,18 @@ def verifier(etat: dict) -> tuple[list[str], list[str]]:
                 erreurs.append(f"{pid}: vert sans preuve")
             if p.get("type") in ("Responsable", "Axel") and not _personne(p.get("par")):
                 erreurs.append(f"{pid}: point [Responsable] vert sans « par » : nom de la personne qui a décidé")
+        en_retard = False
+        if st == "differe":
+            limite = _echeance(p.get("echeance"))
+            if not str(p.get("raison", "")).strip() or limite is None:
+                erreurs.append(f"{pid}: différé incomplet (raison, echeance: AAAA-MM-JJ)")
+            else:
+                en_retard = limite < date.today()
         d = p.get("derogation")
         if d is not None and not (d.get("raison") and d.get("date") and _personne(d.get("par"))):
             erreurs.append(f"{pid}: dérogation incomplète (raison, date, par: nom de la personne)")
             d = None
-        if p.get("bloquant", True) and st not in ("vert", "sans_objet") and not d:
+        if (p.get("bloquant", True) or en_retard) and st not in ("vert", "sans_objet") and not d:
             bloquants.append(f"{pid} [{p.get('type')}] {st} : {p.get('point', '')}")
     return erreurs, bloquants
 
@@ -121,12 +156,18 @@ def main(argv: list[str]) -> int:
     cmd, src = argv[1], Path(argv[2])
     if cmd == "init":
         dest = Path(argv[argv.index("--etat") + 1]) if "--etat" in argv else Path(".portes") / (src.stem + ".json")
-        points = extraire(src.read_text(encoding="utf-8"), src.stem.split("-")[0])
+        texte = src.read_text(encoding="utf-8")
+        niveau = argv[argv.index("--niveau") + 1] if "--niveau" in argv[:-1] else "produit"
+        try:
+            points = filtrer(extraire(texte, src.stem.split("-")[0]), texte, niveau)
+        except ValueError as e:
+            print("ERREUR", e)
+            return 2
         if not points:
             print("aucun point trouvé dans", src)
             return 1
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(json.dumps({"checklist": src.name, "points": points}, ensure_ascii=False, indent=2), encoding="utf-8")
+        dest.write_text(json.dumps({"checklist": src.name, "niveau": niveau, "points": points}, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"{len(points)} points écrits dans {dest}")
         return 0
     etat = json.loads(src.read_text(encoding="utf-8"))

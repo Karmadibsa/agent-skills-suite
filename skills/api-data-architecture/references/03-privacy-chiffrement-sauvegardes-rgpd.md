@@ -1,6 +1,6 @@
 # 03 — Privacy-by-Design, Chiffrement, Sauvegardes & Portabilité RGPD (Version 2.0)
 
-Statut : Référentiel Données & Contrats API V2.0 · Skill 3 : api-data-architecture.
+Statut : Référentiel Données & Contrats API V2.0 · Skill : api-data-architecture.
 
 ## 1. Minimisation & Isolation des Données Personnelles (RGPD Art. 5 & 25) [N1]
 

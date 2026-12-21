@@ -3,7 +3,7 @@ name: full-project-audit
 description: Audit 360° en lecture seule d'un dépôt (code, sécurité, architecture, API/données, UX/WCAG/DA, tests/perf, orientation statu quo/refonte), gravité P0–P3 et plan par lots. Complète ux-fundamentals-audit, design-excellence-review et blind-journey-audit.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.7.0"
+  version: "2.7.1"
   standard: "agentskills.io"
   order: "transverse-audit"
 ---

@@ -10,7 +10,7 @@ L'objectif du triage est d'évaluer immédiatement la gravité de chaque événe
 | --- | --- | --- |
 | Priorité 1 (Urgent) | Perte ou risque de perte de données, faille de sécurité critique, blocage total du parcours principal sans contournement possible. | Intervention immédiate. Isolation du périmètre, restauration des sauvegardes si nécessaire, communication de crise. |
 | Priorité 2 (Important) | Fonctionnalité clé dégradée mais avec solution de contournement temporaire, ou erreur de calcul sur un cas d'usage concret. | Prise en charge prioritaire. Correction planifiée dans le sprint courant ou sous 24-48h selon le SLA. |
-| Priorité 3 (Courant / Évolution) | Bug mineur, anomalie d'affichage, imprécision cosmétique ou idée d'amélioration UI/UX. | Évaluation via le Skill 0 avant d'ajouter de la complexité. Inscription au backlog pour arbitrage ultérieur. |
+| Priorité 3 (Courant / Évolution) | Bug mineur, anomalie d'affichage, imprécision cosmétique ou idée d'amélioration UI/UX. | Évaluation via le skill `project-discovery-validation` avant d'ajouter de la complexité. Inscription au backlog pour arbitrage ultérieur. |
 
 ## 2. Protection des Données & Sauvegardes Avant Intervention [N1 / N4]
 

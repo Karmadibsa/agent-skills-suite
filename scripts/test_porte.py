@@ -69,6 +69,36 @@ class Porte(unittest.TestCase):
         self.assertEqual([(x["id"], x["type"], x["bloquant"]) for x in pts],
                          [("04-01", "Auto", True), ("04-02", "Responsable", False)])
 
+    def test_differe(self):
+        e = self.etat()
+        for x in e["points"]:
+            x["statut"] = "differe"
+        self.assertEqual(len(p.verifier(e)[0]), 3)
+        for x in e["points"]:
+            x.update(raison="attend le contenu", echeance="2999-01-31")
+        err, blo = p.verifier(e)
+        self.assertEqual(err, [])
+        self.assertEqual([x.split()[0] for x in blo], ["A1", "A2"])  # le point conseillé ne bloque pas
+        e["points"][2]["echeance"] = "2020-01-31"
+        self.assertIn("A3", [x.split()[0] for x in p.verifier(e)[1]])  # échéance dépassée
+        e["points"][2]["echeance"] = "bientôt"
+        self.assertEqual(len(p.verifier(e)[0]), 1)
+
+    def test_niveaux(self):
+        texte = TABLE + "\nNiveau module : A1, A3\n"
+        pts = p.extraire(texte)
+        self.assertEqual([x["id"] for x in p.filtrer(pts, texte, "module")], ["A1", "A3"])
+        self.assertEqual(p.filtrer(pts, texte, "produit"), pts)
+        for t, n in ((TABLE, "module"), (texte, "correction"), (texte.replace("A3\n", "Z9\n"), "module")):
+            with self.assertRaises(ValueError):
+                p.filtrer(pts, t, n)
+
+    def test_niveau_module_du_cadrage(self):
+        f = Path(__file__).resolve().parent.parent / "docs/atelier-open-claude/checklists/01-cadrage-cahier-des-charges.md"
+        t = f.read_text(encoding="utf-8")
+        pts = p.extraire(t, "01")
+        self.assertLess(len(p.filtrer(pts, t, "module")), len(pts) * 0.6)
+
     def test_checklists_du_depot(self):
         racine = Path(__file__).resolve().parent.parent / "docs" / "atelier-open-claude" / "checklists"
         for f in sorted(racine.glob("0*.md")):

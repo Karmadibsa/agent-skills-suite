@@ -1,10 +1,10 @@
-# 00 — Index, Hiérarchie des Sources & Statuts de Décision (Skill 1 : product-spec-docs)
+# 00 — Index, Hiérarchie des Sources & Statuts de Décision (`product-spec-docs`)
 
-Statut : Référentiel Cahier des Charges & Documentation Dev V1.0 · Norme de référence : ISO/IEC/IEEE 29148.
+Statut : Référentiel Cahier des Charges & Documentation Dev V1.0 · Repère : ISO/IEC/IEEE 29148:2018, texte non consulté, aucune conformité revendiquée.
 
-## 1. Mission du Skill 1
+## 1. Mission du skill `product-spec-docs`
 
-Ce référentiel transforme les décisions validées en phase de Discovery (Skill 0) en un cahier des charges exécutable, non ambigu et maintenable sur le long terme. Conformément aux exigences de la norme ISO/IEC/IEEE 29148 (Ingénierie des exigences), il établit une formalisation rigoureuse des intentions produit pour guider le développement sans équivoque.
+Ce référentiel transforme les décisions validées en phase de Discovery (skill `project-discovery-validation`) en un cahier des charges exécutable, non ambigu et maintenable sur le long terme. Gabarits à copier : `assets/gabarits/` (`brief.md`, `exigence.md`, `story.md`, `page.md`, `changement.md`). N'utiliser que ceux qui servent : une correction n'a pas besoin de dossier.
 
 Il empêche deux dérives majeures au sein des projets d'ingénierie logicielle :
 
@@ -16,13 +16,13 @@ Il empêche deux dérives majeures au sein des projets d'ingénierie logicielle 
 
 Tout dossier de spécification d'un projet doit obligatoirement s'ouvrir par un document maître intitulé 00 — LIRE EN PREMIER. Ce document constitue l'ancre conceptuelle de tout le projet et doit impérativement contenir :
 
-- La vision du projet en 3 phrases maximum : Définition ultra-synthétique du produit, précisant explicitement ce qu'il est, et de manière tout aussi explicite ce qu'il n'est pas (périmètre négatif).
+- Le brief d'une page (`assets/gabarits/brief.md`), source unique reprise par `spec.md` de l'`orchestrateur` : Définition ultra-synthétique du produit, précisant explicitement ce qu'il est, et de manière tout aussi explicite ce qu'il n'est pas (périmètre négatif).
 
 - L'ordre de lecture obligatoire : Séquence d'assimilation immuable pour toute IA ou tout développeur rejoignant le projet.
 
 - La hiérarchie stricte des sources de vérité : Règle d'arbitrage automatisée en cas de contradiction entre deux fichiers.
 
-- L'état courant du projet : Le jalon actif (articulé aux Gates 0 à 4 du Skill 0 pour le passage en phase Discovery/Développement), les dernières décisions verrouillées, et les sections/composants qu'il est strictly interdit de modifier sans protocole spécifique.
+- L'état courant du projet : Le jalon actif (articulé aux Gates 0 à 4 du skill `project-discovery-validation` pour le passage en phase Discovery/Développement), les dernières décisions verrouillées, et les sections/composants qu'il est strictly interdit de modifier sans protocole spécifique.
 
 ## 3. Hiérarchie Stricte des Sources de Vérité (Résolution des Conflits)
 
@@ -44,19 +44,27 @@ Articulation entre Hiérarchie des Sources et Statuts de Décision : Les statuts
 
 ## 4. Taxonomie Officielle des Statuts de Décision (Gouvernance)
 
-Pour assurer la traçabilité et l'intégrité des exigences selon ISO/IEC/IEEE 29148, chaque section, règle métier, composant ou choix technique au sein de la documentation doit obligatoirement porter l'un des 4 statuts explicites suivants :
+Chaque décision, règle métier et exigence porte l'un des 4 statuts suivants. Inutile d'étiqueter les explications.
 
-- [VERROUILLÉ] : Décision formellement validée par le décideur du projet. Une IA ou un développeur a l'interdiction formelle de la remettre en cause ou de la modifier silencieusement. Si une IA détecte une faille critique ou une incohérence majeure, elle doit la signaler de manière explicite via un alerte formelle avant d'envisager toute modification.
+- [VERROUILLÉ] : Décision formellement validée par le décideur du projet. Une IA ou un développeur a l'interdiction formelle de la remettre en cause ou de la modifier silencieusement. Si une IA détecte une faille critique ou une incohérence majeure, elle doit la signaler de manière explicite via une alerte formelle avant d'envisager toute modification.
 
 - [PROPOSÉ] : Recommandation structurée et étayée, rédigée et prête à être appliquée, mais demeurant en attente de validation explicite par le responsable du projet.
 
 - [À TESTER] : Hypothèse de travail ou choix technique dont la validité dépend d'un résultat d'expérimentation (prototype, benchmark technique, test d'utilisabilité). Ce statut doit obligatoirement être associé à un critère de décision mesurable et une date de fin d'évaluation.
 
-- [OUVERT] : Question structurante non encore tranchée. Ce point bloque une décision ultérieure et doit être obligatoirement arbitré avant de lancer le codage du module concerné.
+- [OUVERT] : Question non tranchée. **Bloquante** si la réponse change le périmètre, les données, les droits, une obligation légale ou le coût : elle se règle avant de coder le module. Sinon, elle devient une hypothèse réversible marquée [N6] ou se diffère avec une échéance.
+
+Trois informations différentes, à ne pas confondre : le **statut de la décision** (ci-dessus), l'**état de la preuve** (observé, documenté, hypothèse) et le **résultat du contrôle** (vert, rouge, non vérifiable, sans objet, différé).
+
+Les ADR gardent leur vocabulaire : Proposé = [PROPOSÉ], Accepté = [VERROUILLÉ], Rejeté et Remplacé restent dans l'historique. Ne pas renommer les anciens.
+
+### Identifiants
+
+`EX` exigence (fonction ou qualité), `RM` règle métier, `US` story, `AC` critère rattaché (`US-01.AC2`), `KPI` mesure, `ADR` décision, `CH` changement, `LOT` lot. Un identifiant ne change pas et ne se réutilise pas. Si un projet emploie déjà d'autres sigles, les garder et écrire la correspondance.
 
 ## 5. Carte des Documents du Référentiel (references/)
 
-Le tableau ci-dessous détaille l'organisation des fichiers de référence constituant le standard de documentation du Skill 1.
+Le tableau ci-dessous détaille l'organisation des fichiers de référence constituant le standard de documentation du skill `product-spec-docs`.
 
 | Fichier | Nom du Document | Description & Contenu Principal | Condition de Chargement |
 | --- | --- | --- | --- |
@@ -66,20 +74,8 @@ Le tableau ci-dessous détaille l'organisation des fichiers de référence const
 | 03 | 03 — Carnet de Décisions (ADR), Changelog & Mémoire Long Terme du Projet | Journal d'ADR immuable, Glossaire Métier unique Ubiquitous Language, CHANGELOG.md SemVer/Keep a Changelog et protocole de passation HANDOFF.md. | Chargé lors des arbitrages d'architecture, de la mise à jour des définitions métier ou du versionnage des versions. |
 | 04 | 04 — Découpage en Lots Atomiques, Issues, Pull Requests & Documentation Projet (README) | Découpage vertical en lots atomiques, README.md 1-command, taxonomie des labels GitHub, templates Issues/PR et Definition of Done. | Chargé pour la planfication des sprints, la création d'issues/PR et la préparation des déploiements. |
 
-## 6. Grille de Validation QA de l'Architecture Documentaire
+## 6. Contrôle
 
-Avant toute transmission d'une documentation aux équipes de développement ou à une IA d'exécution, le dossier doit valider les 6 points de contrôle suivants :
+La seule liste de contrôle est la porte 1 (points A à I) dans `01-cadrage-cahier-des-charges.md` de `start-here`. Si `start-here` n'est pas installé, vérifier la ligne « Prêt quand » de chaque gabarit de `assets/gabarits/` et le dire.
 
-- Présence du point d'entrée unique : Le fichier 00 — LIRE EN PREMIER est présent à la racine de la documentation et contient l'ordre de lecture immuable.
-
-- Périmètre négatif explicite : Le document définit clairement au moins 3 éléments majeurs que le produit ne fera pas dans la version visée.
-
-- Hiérarchie d'autorité déclarée : La règle de résolution des conflits est explicitement stipulée et acceptée par l'équipe.
-
-- Étiquetage exhaustif des statuts : 100 % des règles métier, choix techniques et sections stratégiques portent un tag parmi [VERROUILLÉ], [PROPOSÉ], [À TESTER] ou [OUVERT].
-
-- Absence de décision critique flottante : Aucun élément tagué [OUVERT] ne subsiste dans le périmètre du jalon actif (Jalon Actif).
-
-- Qualité des exigences (ISO/IEC/IEEE 29148) : unicité, clarté et vérifiabilité : Chaque exigence est unique, non ambiguë, vérifiable et rattachée à une source identifiée.
-
-- Traçabilité bidirectionnelle & Versionnage : Traçabilité complète garantie de bout en bout (User Story [US-XX] ↔ Scénario BDD ↔ Lot Atomique ↔ Test automatisé) et baselines documentaires scellées par version.
+Traçabilité attendue, dans les deux sens : besoin → exigence → story et règle → critère → lot → test. Chaque version validée porte une date et un numéro ; toute évolution passe par `assets/gabarits/changement.md`.

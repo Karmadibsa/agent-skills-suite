@@ -7,7 +7,7 @@ Une **porte** est un point de passage avec une checklist. Tant qu'un point bloqu
 | Porte | Checklist (`assets/portes/`) | Skill qui la porte | Quand l'ouvrir |
 | --- | --- | --- | --- |
 | 0 Reprise | `07-reprise-projet.md` | `start-here` (`reprise-audit-refonte.md` § 7) | Reprise suivie par étapes, remise en ligne, passation |
-| 1 Cadrage | `01-cadrage-cahier-des-charges.md` | `product-spec-docs`, `project-discovery-validation` | Avant tout code d'un site ou d'une appli |
+| 1 Cadrage | `01-cadrage-cahier-des-charges.md` | `product-spec-docs`, `project-discovery-validation` | Avant le code à livrer d'un site, d'une appli ou d'un module ; prototype jetable permis |
 | 2 Direction artistique | `02-direction-artistique-landing.md` | `ux-art-direction` | Avant de produire les pages, ou quand le rendu paraît générique |
 | 3 Accessibilité | `03-accessibilite.md` | `ux-ui-design` | Avant prévisualisation et mise en ligne |
 | 4 Performance et sobriété | `04-performance-eco-conception.md` | `qa-perf-observability` | Avant mise en ligne, sur le build servi comme en production |
@@ -20,10 +20,11 @@ Le découpage en lots et la fin de lot relèvent de `orchestrateur` (`check_lots
 
 Seulement si la demande suit le projet par étapes ; un correctif ponctuel n'en a pas besoin.
 
-1. `python scripts/porte.py init <checklist> --etat .portes/<nom>.json`. Le script se trouve aussi dans `assets/portes/porte.py` de ce skill.
+1. `python scripts/porte.py init <checklist> --etat .portes/<nom>.json`. Pour un module, ajouter `--niveau module` (porte 1) : seuls ses points sont gardés. Une correction ciblée n'a pas de porte. Le script se trouve aussi dans `assets/portes/porte.py` de ce skill.
 2. Remplir en **lecture seule** : `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure) qui montre que l'**exigence est satisfaite**. Sinon `non_verifiable` avec la raison (« Non fait : ... »). Point [Responsable] : `"par": "<nom de la personne>"`.
    - **Exigence absente = rouge, pas vert.** Une règle qui manque (ex. aucun bloc `prefers-reduced-motion` alors que le site a des animations) est `rouge`.
    - **`sans_objet`** : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence (citation du fichier : « aucune animation dans `index.html` »). Si la fonctionnalité existe, ou si son absence n'est pas établie, le point n'est pas `sans_objet`.
+   - **`differe`** : `"raison"` et `"echeance": "AAAA-MM-JJ"`. Un point bloquant différé bloque toujours ; un point conseillé bloque une fois la date passée.
 3. Dérogation : `{"raison", "date", "par": "<nom de la personne>"}`, écrite par le responsable.
 4. `python scripts/porte.py check .portes/<nom>.json` liste ce qui bloque ; `resume` compte par type.
 5. Annoncer : verts prouvés, bloquants restants, `Non fait`. Ne jamais lancer un déploiement tant que la porte 6 n'est pas verte et que le responsable n'a pas dit oui.

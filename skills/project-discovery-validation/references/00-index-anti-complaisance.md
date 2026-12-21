@@ -1,11 +1,11 @@
 # 00 — Index, Taxonomie des Preuves & Anti-Complaisance IA (Version 2.0)
 
 Statut : Référentiel Discovery & Roadmap V2.0 · Destiné aux agents IA avant toute rédaction de cahier des charges ou de code
-Skill : project-discovery-validation (Maillon 0)
+Skill : project-discovery-validation
 
-## 1. Mission du Maillon 0
+## 1. Mission du skill `project-discovery-validation`
 
-Le Maillon 0 (project-discovery-validation) constitue le socle critique et obligatoire de tout processus de conception logicielle. Il intervient en tout premier lieu, amont aux phases de spécification fonctionnelle (product-spec-docs) et d'architecture d'interface (ux-ui-design).
+Le skill `project-discovery-validation` constitue le socle critique et obligatoire de tout processus de conception logicielle. Il intervient en tout premier lieu, amont aux phases de spécification fonctionnelle (product-spec-docs) et d'architecture d'interface (ux-ui-design).
 
 Sa mission est triple :
 
