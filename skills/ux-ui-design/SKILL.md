@@ -1,7 +1,7 @@
 ---
 name: ux-ui-design
 description: Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu. Pour un seul formulaire, graphique, composant réutilisable ou effet, privilégier le spécialiste concerné.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "3.14.0"
   standard: "agentskills.io"

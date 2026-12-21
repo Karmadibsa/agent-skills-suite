@@ -10,28 +10,20 @@ du site (website/).
 Licence
 -------
 Ces contenus sont mis à disposition selon les termes de la licence Creative Commons
-Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International
-(CC BY-NC-SA 4.0). Identifiant SPDX : CC-BY-NC-SA-4.0.
+Attribution - Partage dans les Mêmes Conditions 4.0 International
+(CC BY-SA 4.0). Identifiant SPDX : CC-BY-SA-4.0.
 
 Texte juridique complet (il fait foi) :
-  https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode.fr
 Résumé :
-  https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr
+  https://creativecommons.org/licenses/by-sa/4.0/deed.fr
 
 En résumé (ce résumé ne remplace pas le texte juridique) :
-- Vous pouvez utiliser, copier, partager et adapter ces contenus gratuitement.
+- Vous pouvez utiliser, copier, partager et adapter ces contenus gratuitement, y compris à des fins commerciales.
 - Attribution : créditez « Agent Skills Suite » et ses contributeurs, donnez le lien vers
   https://github.com/Karmadibsa/agent-skills-suite et indiquez si des modifications ont été faites.
-- Pas d'utilisation commerciale : vous ne pouvez pas utiliser ces contenus à des fins commerciales,
-  notamment les vendre, les inclure dans une offre, un produit ou un service payant, ou les publier
-  sur une place de marché payante.
-- Partage dans les mêmes conditions : toute version modifiée doit être diffusée sous cette même licence.
-
-Licence commerciale
--------------------
-Pour tout usage commercial, une licence commerciale séparée peut être accordée par l'auteur.
-Prendre contact via https://github.com/Karmadibsa (ouvrir une issue intitulée « Licence commerciale »
-sur le dépôt agent-skills-suite).
+- Partage dans les mêmes conditions : toute version modifiée ou adaptée doit être diffusée sous cette même licence
+  (CC BY-SA 4.0).
 
 Exclusions
 ----------
@@ -44,4 +36,8 @@ Exclusions
 - Les textes de loi, normes et publications cités restent la propriété de leurs auteurs ; seuls les
   références et commentaires de la suite sont couverts ici.
 
-Les versions antérieures au 27 novembre 2026 étaient publiées sous CC BY 4.0 (contenus) et MIT (code).
+Historique des licences
+-----------------------
+- Versions antérieures au 27 novembre 2026 : CC BY 4.0 (contenus) et MIT (code).
+- Versions du 27 novembre au 21 décembre 2026 : CC BY-NC-SA 4.0 (contenus) et MIT (code).
+- À compter du 21 décembre 2026 : CC BY-SA 4.0 (contenus) et MIT (code).

@@ -1,7 +1,7 @@
 ---
 name: brand-ui-redesign
 description: Repartir de zéro sur la marque ET l’interface d’un produit existant. Refonte globale associant positionnement, logo, charte, design system, maquettes et migration. Pour une page seule, conserver le périmètre de la page.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.4.0"
   standard: "agentskills.io"

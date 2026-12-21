@@ -1,7 +1,7 @@
 ---
 name: synthetic-data
 description: Règles et recettes pour créer des fausses données cohérentes, sans aucune vraie personne — démos, captures d'écran, tests, formation, présentations et jeux d'évaluation d'une IA. Distributions plausibles (montants log-normaux, saisonnalité, calendrier français), cohérence interne (soldes, dates, clés étrangères, machines à états), générateur à graine reproductible, cas limites voulus, formats de test publiés pour IBAN, cartes et numéros sensibles, étiquette « fictif » visible, statut observé / simulé / supposé des chiffres. Recettes foyers et budget, commerce, ventes de magasin en séries temporelles, comptes SaaS, questions étiquetées pour évaluer un assistant. Fournit un générateur foyer/budget sans dépendance qui vérifie ses invariants. À activer dès qu'il faut inventer des données de démonstration, remplir une base de test, préparer une capture ou une présentation chiffrée, ou construire un jeu d'évaluation.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.0.2"
   standard: "agentskills.io"

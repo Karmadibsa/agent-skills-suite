@@ -1,7 +1,7 @@
 ---
 name: ux-feedback-module
 description: Ajouter, corriger ou auditer le module de signalement contextuel « Bug ou idée ? » pour testeurs avec sélection de zone, diagnostic, capture optionnelle et export. Les messages d’erreur d’un formulaire et les incidents de production suivent leurs propres parcours.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "2.0.0"
   standard: "agentskills.io"

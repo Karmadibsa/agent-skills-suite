@@ -1,7 +1,7 @@
 ---
 name: decision-reporting
 description: Rédaction de documents pour un décideur (COMEX, direction, jury décideur, client) où la décision se trouve en 30 secondes — conclusion d'abord (pyramide de Minto, SCQA), titres qui affirment, un message par paragraphe. Modèles prêts à l'emploi (note de synthèse d'une page, mémo de décision avec options chiffrées et décision demandée, rapport d'avancement vert / orange / rouge, version direction d'un rapport technique ou d'un audit qui traduit P0–P3 en risques métier), chiffres avec statut observé / simulé / supposé et fourchettes, liste noire de jargon par public, chasse au remplissage, gabarit HTML imprimable sur une page A4 (assets/one-pager.html) et recette (test des 30 secondes, chaque chiffre sourcé). À activer pour écrire, réécrire ou relire une note, un mémo, un rapport, une synthèse d'audit ou un compte rendu destiné à quelqu'un qui doit décider. Complète presentation-html et full-project-audit.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.0.1"
   standard: "agentskills.io"

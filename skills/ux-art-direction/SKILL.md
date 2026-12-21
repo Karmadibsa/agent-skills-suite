@@ -1,7 +1,7 @@
 ---
 name: ux-art-direction
 description: Définir une identité visuelle, une charte graphique, des pistes de design, une palette, la typographie ou des planches d’ambiance. Aider à donner du caractère à un site trop générique ou à créer une page sans charte avec ux-ui-design. Conserver la charte validée lors d’une retouche locale.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.13.0"
   standard: "agentskills.io"

@@ -1,7 +1,7 @@
 ---
 name: presentation-html
 description: Création de présentations et soutenances en HTML qui impressionnent dès le premier jet — trois registres au choix (sobre, éditorial motion ou spectaculaire, avec titres animés, révélations par masque, profondeur, transitions sans balayage) — structure assertion-preuve, une idée par diapo, direction artistique forte, animations utiles par étapes, transitions qui morphent, graphiques animés honnêtes, mode présentateur invisible, deuxième écran synchronisé, chrono par bloc et par intervenant, sommaire en vignettes, annexes et plan B, fichier unique hors ligne avec PDF de secours, script modifiable par toute l'équipe depuis le prompteur avec retours prêts pour l'IA, recette automatique avec planche contact anti-slop. Fournit un moteur prêt à l'emploi (assets/starter.html) et un script de recette (assets/recette.mjs). À activer pour créer, refaire ou répéter un pitch, une soutenance, une démo produit ou une présentation d'équipe.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.3.1"
   standard: "agentskills.io"

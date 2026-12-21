@@ -1,7 +1,7 @@
 ---
 name: blind-journey-audit
 description: Faire auditer une application par une IA qui n'y a pas accès, à partir d'une description textuelle complète du parcours utilisateur (écrans, clics, états), pour obtenir un regard extérieur sur l'UX, l'accessibilité et l'éthique. Pour « fais auditer l'app à l'aveugle », « prépare un prompt d'audit UX pour une autre IA », « regard neuf sur le parcours ». Pour un audit du dépôt avec accès au code, utiliser ux-fundamentals-audit ou full-project-audit.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.0.0"
   standard: "agentskills.io"

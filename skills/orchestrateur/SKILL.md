@@ -1,7 +1,7 @@
 ---
 name: orchestrateur
 description: Chef de chantier d'un projet multi-tâches. Transforme un brief en cahier des charges court (spec.md), en plan, puis en lots de travail, chacun lié à UN skill de la suite, à un contexte minimal copié et à des critères de réussite vérifiables, avec dépendances et marque [P] pour les lots parallèles. Prépare le relais petit modèle vers modèle fort (BLOQUE.md, DEBLOCAGE.md) et le style de communication télégraphique. Pour « découpe ce projet en tâches », « prépare le travail pour de petits modèles », « fais un cahier des charges et des lots », « orchestre ce site ». Pour ouvrir ou vérifier une porte (checklist par étape), utiliser start-here. Compatible Spec Kit et OpenCode sans en dépendre.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "0.1.0"
   standard: "agentskills.io"

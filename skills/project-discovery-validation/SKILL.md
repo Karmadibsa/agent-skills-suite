@@ -1,7 +1,7 @@
 ---
 name: project-discovery-validation
 description: Référentiel scientifique et méthodologique de cadrage produit, d'analyse de l'existant (GitHub, Reddit, concurrents), de validation/infirmation des fonctionnalités par la science et de construction de Roadmap (Jalon 0 → Jalon 1 → Jalon 2 → Jalon 3 → Jalon 4+). À activer dès le démarrage d'un projet ou avant d'ajouter une nouvelle fonctionnalité. À activer aussi quand on demande d'ajouter plusieurs fonctionnalités d'un coup ou de confirmer qu'une idée vaut la peine d'être codée (« mon idée est géniale, confirme-moi qu'il faut la coder »), et répondre alors avec ce skill, qui fixe des critères d'invalidation.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "2.1.1"
   standard: "agentskills.io"

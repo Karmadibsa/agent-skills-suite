@@ -1,7 +1,7 @@
 ---
 name: ux-motion-design
 description: Nommer, concevoir, régler ou auditer les animations d’interface et de présentation. Pour « la page se construit », « comment s’appelle cet effet de rebond ? », « ralentis cette transition », « anime le titre », « fluidifie le scroll », chorégraphie de lancement ou mouvement réduit. Intervenir quand le mouvement est le sujet de la demande.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.9.0"
   standard: "agentskills.io"

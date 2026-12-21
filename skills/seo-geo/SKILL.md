@@ -1,7 +1,7 @@
 ---
 name: seo-geo
 description: "Audit et mise en œuvre du SEO technique (HTML sémantique, indexation, canonical, hreflang, sitemap.xml, robots.txt, Schema.org JSON-LD, Open Graph) et du GEO honnête (gouvernance des crawlers IA, contenu structuré citable, statut [N6] de llms.txt), sans bullshit marketing ni spam SEO. À activer pour préparer la visibilité d'un site, portfolio, documentation ou SaaS sur les moteurs de recherche et moteurs de réponse IA. Ne couvre pas la conformité juridique (legal-compliance) ni le profilage CWV complet (qa-perf-observability)."
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.0.0"
   standard: "agentskills.io"

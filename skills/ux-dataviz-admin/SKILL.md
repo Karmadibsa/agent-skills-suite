@@ -1,7 +1,7 @@
 ---
 name: ux-dataviz-admin
 description: Créer ou revoir un dashboard, graphique, tableau de données dense ou back-office. Pour « dashboard des ventes », « comment comparer ces séries ? », choix d’échelle, indicateurs, filtrage et performance perçue des vues de données. Le stockage de ces données relève de l’API.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.6.0"
   standard: "agentskills.io"

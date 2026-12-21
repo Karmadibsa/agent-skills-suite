@@ -1,7 +1,7 @@
 ---
 name: api-data-architecture
 description: Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQLite/PostgreSQL), migrations sans perte, transactions ACID et accès concurrents, contrats d'API REST/JSON (OpenAPI 3.1, RFC 9457) et conformité RGPD Privacy-by-Design. À activer dès qu'on conçoit ou modifie un schéma de base de données, une migration, un stockage local ou une API. Par exemple « ajoute une colonne et la migration », « crée la table », « ajoute un endpoint », même sans détail.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "2.2.0"
   standard: "agentskills.io"

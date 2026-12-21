@@ -1,7 +1,7 @@
 ---
 name: design-excellence-review
 description: Donner un avis critique indépendant en lecture seule sur le design d’une interface, d’un composant ou d’un design system. Pour « est-ce original ? », « critique le rendu sans rien modifier », évaluer la hiérarchie, le caractère et l’utilité sur preuves visuelles. Si la demande est de corriger la page, utiliser ux-ui-design.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.3.0"
   standard: "agentskills.io"

@@ -1,7 +1,7 @@
 ---
 name: ux-fundamentals-audit
 description: Auditer les fondamentaux d’une interface ou d’un parcours de bout en bout, en lecture seule. Pour « vérifie les indispensables », « audit UX complet », « on se perd entre les écrans », contrôler ensemble sécurité d’action, accessibilité, divulgation progressive, transitions aller et retour, focus et reprise. Pour une simple retouche ou une animation à créer, laisser le spécialiste intervenir.
-license: CC-BY-NC-SA-4.0 (contenus, usage non commercial ; licence commerciale sur demande)
+license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
   version: "1.1.2"
   standard: "agentskills.io"

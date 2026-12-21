@@ -4,7 +4,7 @@ Des skills au format ouvert [agentskills.io](https://agentskills.io) pour encadr
 
 Site : [agent-skills-suite.am-creative.fr](https://agent-skills-suite.am-creative.fr/)
 
-Gratuit pour tout usage non commercial : contenus sous CC BY-NC-SA 4.0, scripts sous MIT. Licence commerciale sur demande. Les assistants, hébergeurs et services tiers peuvent avoir leurs propres coûts.
+Contenus sous CC BY-SA 4.0, code et scripts sous MIT. Les assistants, hébergeurs et services tiers peuvent avoir leurs propres coûts.
 
 ## Pourquoi
 
@@ -202,7 +202,7 @@ agent-skills-suite/
 ├── start.bat            # aperçu local de la vitrine sous Windows (http://localhost:8080)
 ├── .github/workflows/   # vérification automatique à chaque push et PR
 ├── LICENSE              # MIT (scripts et code du site)
-└── LICENSE-DOCS         # CC BY-NC-SA 4.0 (contenus), licence commerciale sur demande
+└── LICENSE-DOCS         # CC BY-SA 4.0 (contenus)
 ```
 
 ## Contribuer
@@ -239,10 +239,9 @@ Les signalements d'erreurs scientifiques sont particulièrement bienvenus : indi
 
 ## Licences
 
-- **Contenus** (skills, références, documentation, textes du site) : [CC BY-NC-SA 4.0](LICENSE-DOCS). Utilisation, partage et modification gratuits, à condition de créditer la suite, de ne pas en faire un usage commercial et de diffuser les versions modifiées sous la même licence.
-- **Usage commercial** (vente, intégration dans une offre ou un produit payant, publication sur une place de marché payante) : licence commerciale séparée, sur demande en [ouvrant une issue](https://github.com/Karmadibsa/agent-skills-suite/issues/new) intitulée « Licence commerciale ».
+- **Contenus** (skills, références, documentation, textes du site) : [CC BY-SA 4.0](LICENSE-DOCS). Utilisation, partage et modification gratuits (y compris en contexte professionnel ou commercial), à condition de créditer la suite, d'indiquer les modifications et de diffuser les versions modifiées sous la même licence.
 - **Scripts et code du site** : [MIT](LICENSE).
 - **Nom, logo et identité visuelle** : tous droits réservés.
 - **Polices** (`website/assets/fonts/`) : SIL Open Font License 1.1.
 
-Les versions antérieures au 27 novembre 2026 étaient publiées sous CC BY 4.0 et MIT.
+Historique : les versions antérieures au 27 novembre 2026 étaient publiées sous CC BY 4.0 et MIT ; les versions du 27 novembre au 21 décembre 2026 sous CC BY-NC-SA 4.0 et MIT.
