@@ -45,10 +45,11 @@ const walk = (p) => {
 targets.forEach(walk);
 
 const findings = [];
+const exempted = []; // constats tus par « slop-ok » : comptés, jamais cachés
 const add = (id, sev, file, line, excerpt, msg, raw) => {
   if (ONLY && !ONLY.has(id)) return;
   const lines = raw.split('\n');
-  if (/slop-ok/i.test(lines[line - 1] || '') || /slop-ok/i.test(lines[line - 2] || '')) return;
+  if (/slop-ok/i.test(lines[line - 1] || '') || /slop-ok/i.test(lines[line - 2] || '')) { exempted.push({ id, severity: sev, file: relative(process.cwd(), file), line }); return; }
   findings.push({ id, severity: sev, file: relative(process.cwd(), file), line, excerpt: excerpt.trim().slice(0, 110), message: msg });
 };
 
@@ -231,7 +232,7 @@ if (pseudoAnimSeen && !reducedCoversPseudo) add('K9', 'à vérifier', pseudoAnim
 
 const order = { fort: 0, 'à vérifier': 1 };
 findings.sort((a, b) => order[a.severity] - order[b.severity] || a.file.localeCompare(b.file) || a.line - b.line);
-if (JSON_OUT) console.log(JSON.stringify({ files: files.length, findings }, null, 1));
+if (JSON_OUT) console.log(JSON.stringify({ files: files.length, findings, exempted }, null, 1));
 else {
   let cur = '';
   for (const x of findings) {
@@ -240,5 +241,9 @@ else {
   }
   const strong = findings.filter((x) => x.severity === 'fort').length;
   console.log(`\n${files.length} fichier(s) lus · ${strong} fort · ${findings.length - strong} à vérifier. Fiche 17 pour le détail et le format des plans de correction.`);
+  if (exempted.length) {
+    const ids = [...new Set(exempted.map((x) => x.id))].join(', ');
+    console.log(`${exempted.length} constat(s) tus par « slop-ok » (${ids}), à annoncer dans le compte rendu.${exempted.length >= 8 ? ' À ce nombre, ce ne sont plus des exceptions : relire la règle ou le design.' : ''}`);
+  }
 }
 process.exit(findings.some((x) => x.severity === 'fort') ? 1 : 0);

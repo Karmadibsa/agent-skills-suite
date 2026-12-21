@@ -9,7 +9,7 @@ import porte as p  # noqa: E402
 TABLE = """| # | Point | Type | Bloquant | Preuve |
 | --- | --- | --- | --- | --- |
 | A1 | Mandat fixé et écrit en lecture seule | [Auto] | Oui | sortie |
-| A2 | Périmètre validé par la personne | [Axel] | Oui | trace |
+| A2 | Périmètre validé par la personne | [Responsable] | Oui | trace |
 | A3 | Rappel conseillé de l'outillage | [Relecture] | *(conseillé)* | note |
 | A1 | Mandat fixé et écrit en lecture seule | [Auto] | Oui | sortie |
 """
@@ -34,18 +34,21 @@ class Porte(unittest.TestCase):
         e["points"][0]["statut"] = "vert"
         self.assertTrue(any("sans preuve" in x for x in p.verifier(e)[0]))
 
-    def test_axel_vert_exige_axel(self):
+    def test_vert_du_responsable_exige_une_personne(self):
         e = self.etat()
         e["points"][1].update(statut="vert", preuve="oui")
-        self.assertTrue(any("Axel" in x for x in p.verifier(e)[0]))
-        e["points"][1]["par"] = "Axel"
+        self.assertTrue(any("nom de la personne" in x for x in p.verifier(e)[0]))
+        for faux in ("Claude", "claude-opus", "IA", "agent", "<nom de la personne>", " "):
+            e["points"][1]["par"] = faux
+            self.assertEqual(len(p.verifier(e)[0]), 1, faux)
+        e["points"][1]["par"] = "Camille Roux"
         self.assertEqual(p.verifier(e)[0], [])
 
     def test_derogation(self):
         e = self.etat()
         e["points"][0]["derogation"] = {"raison": "images = contenu"}
         self.assertTrue(any("dérogation" in x for x in p.verifier(e)[0]))
-        e["points"][0]["derogation"] = {"raison": "r", "date": "2026-12-20", "par": "Axel"}
+        e["points"][0]["derogation"] = {"raison": "r", "date": "2026-12-20", "par": "Camille Roux"}
         e["points"][1]["derogation"] = e["points"][0]["derogation"]
         self.assertEqual(p.verifier(e), ([], []))
 
@@ -64,7 +67,7 @@ class Porte(unittest.TestCase):
     def test_puces_sans_identifiant(self):
         pts = p.extraire("- [Auto] **Profil mobile** mesuré\n- [Axel] Tu regardes la page *(conseillé)*\n", "04")
         self.assertEqual([(x["id"], x["type"], x["bloquant"]) for x in pts],
-                         [("04-01", "Auto", True), ("04-02", "Axel", False)])
+                         [("04-01", "Auto", True), ("04-02", "Responsable", False)])
 
     def test_checklists_du_depot(self):
         racine = Path(__file__).resolve().parent.parent / "docs" / "atelier-open-claude" / "checklists"

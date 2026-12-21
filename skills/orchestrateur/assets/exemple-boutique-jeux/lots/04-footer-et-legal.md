@@ -17,5 +17,5 @@ Contexte minimal :
 Réussite :
 - [ ] `python scripts/check_legal.py socle/site.params.example.json --exemple` sans erreur
 - [ ] aucun champ légal vide
-Hors périmètre : validité juridique finale, qui revient à Axel.
+Hors périmètre : validité juridique finale, qui revient au responsable.
 Si bloqué : écrire BLOQUE.md et s'arrêter.

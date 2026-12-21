@@ -10,7 +10,7 @@ Ce document constitue le cadre opérationnel pour la définition de l'expérienc
 
 Conformément aux travaux d'Alan Cooper (The Inmates Are Running the Asylum) et du Nielsen Norman Group (NN/g), les personas définis ici ne sont pas des fiches marketing fictives ou démographiques. Ce sont des archétypes comportementaux directement issus de contraintes réelles d'usage, de charge cognitive, d'environnement matériel et d'objectifs opérationnels.
 
-Afin de maintenir une sobriété conceptuelle et d'éviter la dispersion des efforts d'ingénierie, le projet se limite strict à 3 Personas maximum (1 Principal, 2 Secondaires).
+Afin de maintenir une sobriété conceptuelle et d'éviter la dispersion des efforts d'ingénierie, le projet se limite strict à 3 Personas maximum, sauf besoin distinct qui change une décision (1 Principal, 2 Secondaires).
 
 ### 1.2 Grille des Personas du Projet
 

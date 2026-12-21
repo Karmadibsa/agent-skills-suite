@@ -3,7 +3,7 @@ name: orchestrateur
 description: "Chef de chantier multi-tâches : brief vers spec.md court, plan.md et lots autonomes (1 skill, contexte copié, critères vérifiables, dépendances/[P]) avec relais petits modèles (BLOQUE.md, DEBLOCAGE.md, style télégraphique). Pour « découpe ce projet en tâches », « prépare le travail pour de petits modèles », « cahier des charges et lots », « orchestre ce site ». Portes : start-here. Compatible Spec Kit / OpenCode."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
   standard: "agentskills.io"
   order: "orchestration"
 ---
@@ -57,7 +57,7 @@ Les noms `spec.md`, `plan.md`, `tasks.md` et la marque `[P]` suivent Spec Kit : 
 | references/format-spec.md | Gabarit de `spec.md`, limite de 3 questions, champs « À FOURNIR », exemple | Étape 1, dès qu'il faut écrire ou relire un cahier des charges |
 | references/format-lot.md | Gabarit d'un lot, règles de découpage, parallélisme `[P]`, contexte copié, modèle petit ou fort | Étape 3, à chaque création de lot |
 | references/choix-du-skill.md | Table de routage livrable vers skill, ordre de décision, cas de conflit ou d'absence | Étape 3, pour remplir le champ `skill` |
-| references/relais.md | `BLOQUE.md`, `DEBLOCAGE.md`, compte rendu de lot télégraphique, fiche de décision pour Axel | Étapes 5 à 7, dès qu'un lot bloque ou se termine |
+| references/relais.md | `BLOQUE.md`, `DEBLOCAGE.md`, compte rendu de lot télégraphique, fiche de décision pour le responsable | Étapes 5 à 7, dès qu'un lot bloque ou se termine |
 | references/compat-opencode.md | Utilisation avec OpenCode, Claude Code, Spec Kit ; ce qui reste à vérifier au pilote | Quand on lance les lots avec un outil précis |
 
 # 4. Règles dures
@@ -67,8 +67,8 @@ Les noms `spec.md`, `plan.md`, `tasks.md` et la marque `[P]` suivent Spec Kit : 
 3. Chaque lot a au moins un critère vérifiable, de préférence une commande.
 4. Deux lots sont parallèles seulement si aucun fichier écrit n'est commun et s'ils ne dépendent pas l'un de l'autre. `check_lots.py` le contrôle.
 5. Jamais de secret, de donnée réelle ou de code privé dans un lot : les lots peuvent partir vers un modèle externe.
-6. Jamais de mise en production dans un lot exécuté par un petit modèle : prévisualisation seulement, la production attend le oui d'Axel.
-7. Goût, budget, client, juridique, risque : lot marqué `modele: fort` ou remonté à Axel en fiche de décision. Le reste se tranche seul et se note.
+6. Jamais de mise en production dans un lot exécuté par un petit modèle : prévisualisation seulement, la production attend le oui du responsable.
+7. Goût, budget, client, juridique, risque : lot marqué `modele: fort` ou remonté au responsable en fiche de décision. Le reste se tranche seul et se note.
 8. Aucun champ inventé : inconnu = « À FOURNIR ».
 
 # 5. Contrôle local
@@ -86,4 +86,4 @@ Exemple complet fictif : `assets/exemple-boutique-jeux/`.
 
 # 6. Sorties attendues
 
-Après l'étape 3, livrer à Axel : `spec.md`, `plan.md`, `lots/INDEX.md` (vagues, skill et modèle de chaque lot) et les éventuelles fiches de décision. Distinguer Exécuté, Lu dans le code, Simulé, Non fait.
+Après l'étape 3, livrer au responsable : `spec.md`, `plan.md`, `lots/INDEX.md` (vagues, skill et modèle de chaque lot) et les éventuelles fiches de décision. Distinguer Exécuté, Lu dans le code, Simulé, Non fait.

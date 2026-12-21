@@ -4,7 +4,7 @@ Une page au maximum. Écrit une seule fois par le modèle fort ; chaque lot en r
 
 ```
 # Spec : <nom du site ou du projet>
-Brief : <1 à 3 lignes d'Axel, telles quelles>
+Brief : <1 à 3 lignes du responsable, telles quelles>
 Objectif : <1 ligne>
 Public : <1 ligne>
 Pages : <liste>
@@ -18,7 +18,7 @@ Questions ouvertes : <3 au plus, chacune avec recommandation>
 
 ## Règles
 
-- Déduire d'abord du dépôt ou d'une spécification existante ; au plus 3 questions à Axel (sans cumuler avec `start-here`), chacune en fiche de décision (voir `relais.md`). Ce que la documentation ou une checklist tranche n'est pas une question.
+- Déduire d'abord du dépôt ou d'une spécification existante ; au plus 3 questions au responsable (sans cumuler avec `start-here`), chacune en fiche de décision (voir `relais.md`). Ce que la documentation ou une checklist tranche n'est pas une question.
 - Tout champ inconnu s'écrit « À FOURNIR ». On n'invente ni raison sociale, ni SIRET, ni avis clients, ni chiffre.
 - Registre visuel : standardiser la méthode, pas le rendu. Pas de glassmorphism par défaut, pas de site générique ; le choix est motivé par le public et l'objectif.
 - Critères mesurables : « Lighthouse accessibilité 100 », « 0 champ légal vide », pas « beau » ni « rapide ».

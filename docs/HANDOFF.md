@@ -10,10 +10,13 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 | `chore/reconcile-main-dev-lot1` | `e44e705` | **Lot 1 fait** : 48 fiches `website/connaissances/`, pont panier ↔ 85 composants, fix `#237`, fix mobile `.tm-mob-fill`, scripts `index_components.py` + `--knowledge`/`--flows`/`--charts`, `run_local_checks.py`, `check_counts.py`, `--budget` Tier 1, `start.bat` fiabilisé, licence **CC BY-SA 4.0** (`MIT` code). |
 | `chore/lot2-skills-token-efficiency` | `ac32f62` | **Lot 2 fait** : contradictions trio `start-here` / `product-spec-docs` / `orchestrateur`, portes 0–6 et 4 audits résolues (`#260`) ; Tier 1 **~2 691 → ~1 784 tok (−33,7 %)** ; `index-fiches.md` **~8 416 → ~6 130 tok (−27,2 %)**, couverture **27/27 skills** (`#53`, `#54`). |
 | `chore/lot3-prototype-da-abc` | `51f236d` | Prototype DA isolé (`docs/da/prototype-lot3/`). **Rejeté / mis en pause par Axel** : ne pas intégrer dans `website/`. |
-| `chore/lot4-skills-docs-finish` | courant | Consolidation skills (`#259` KPI, 4ᵉ test anti-variante), évals déclenchement **11/11 triggers OK**, sync `~/.claude/skills/` **28/28**, passation (`AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `trace-waterfall.html`). |
+| `chore/lot4-skills-docs-finish` | `a19defc` | Consolidation skills (`#259` KPI, 4ᵉ test anti-variante), évals déclenchement **11/11 triggers OK**, sync `~/.claude/skills/` **28/28**, passation (`AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `trace-waterfall.html`). |
+| `chore/lot5-skills-detecteur` | **courant** | Fiche `25` (16 familles de hero, `#241`), signatures `S34`/`S35`, cadrage aligné et portes sans prénom en dur (`#260`). |
+| `feat/vitrine-correction` | `f4d5ee4` | Essai d'accueil **en pause** : jugé trop chargé. Ne pas reprendre tel quel ; il liste toutefois les 28 skills (24 sur les autres branches). |
 
 ## 2. Vérifications exécutées & baseline tokens
 - **Exécuté** : `python scripts/run_local_checks.py` → **23/23 verts** (inclut `check_skills.py --strict`, `check_evals.py --couverture`, `check_counts.py`, `check_components.py`, `check_briques.py`, `check_graphiques.py`, `test_motion_times.mjs`, `test_feedback_security.mjs`, syntaxe JS).
+- **Exécuté** (Lot 5, 21 décembre) : 23/23 contrôles rapides, `test_slop_check.mjs` 4/4, 7 parcours navigateur dont 410 chargements sans échec. **Non fait** : évaluations avec modèle (`HE-1`, `SG-3`, `PR-1`, `PR-9`, `ORC-1`, quota) ; resynchronisation de `~/.claude/skills/` après le lot 5.
 - **Exécuté** (Lot 1, avec `SMOKE_CHANNEL=chrome`) : suite Playwright complète (`test_reprise.mjs`, `test_exemples.mjs`, `test_component_studio.mjs`, `smoke_site.mjs` sur les 85 démos, `--knowledge`, `--flows`, `--charts` 25/25).
 - **Exécuté** : `python scripts/run_evals.py --id AW-1,DR-2,SD-1,TD-1,TD-4,TD-6,TR-6,TR-9,TR-11,TR-17,SG-3 --sans-juge --budget-total 3.5 --budget-cas 0.50` (`evals/resultats/20261221-215633/rapport.md`, `2,53 USD`) → **11/11 `premier_skill` exacts (100 %)**, **10/11 cas verts** (`SG-3` : faux négatif lexical du regex `/authentification|contrôle d.accès|autorisation/` face à « connexion côté serveur / vérifier les droits / protection d'accès »).
 - **Exécuté** : resynchronisation locale de `C:\Users\mompe\.claude\skills\` depuis `repo/skills/` → **28/28 skills identiques (SHA-256), 0 manquant, 0 écart**.
@@ -29,6 +32,9 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - **Licence** : contenus **CC BY-SA 4.0** (`LICENSE-DOCS`), code/scripts **MIT** (`LICENSE`), nom/logo/brand réservés. Historique : CC BY 4.0 avant le 27 nov. 2026 ; CC BY-NC-SA 4.0 du 27 nov. au 21 déc. 2026.
 - **Git & sécurité** : ne rien pousser ni merger sur `main`/`dev`, ne fermer aucune issue sans accord ; laisser `socle/ci-proposition/` intact et non suivi ; zéro secret brut (`[REDACTED]`).
 
+- **Hero** : garder « Votre IA code vite. Faites-la [vérifier] juste. » et son mot qui change (`#241`) ; ouverture légère, une idée, une preuve, une action.
+- **Issues** : `#258` pilote la suite, `#260` donne le modèle de cahier des charges, `#244` l'arborescence. Les lire avant de proposer un plan.
+
 ## 4. Repères de la suite (28 skills, 85 composants, 48 fiches)
 - **Aiguillage & portes** : `start-here` (Porte 0, `portes-par-etape.md`, `porte.py`), `orchestrateur` (`check_lots.py`), `product-spec-docs` (specs 00–04, documentation vivante, reprise humaine).
 - **Audits (4 rôles distincts)** : `full-project-audit` (360°), `ux-fundamentals-audit` (F01–F10), `design-excellence-review` (critique DA positive), `blind-journey-audit` (prompt externe sans accès code).
@@ -42,6 +48,6 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 
 ## 6. Décisions en attente (regroupées)
 1. Arbitrer l'écart **`catalogue.jsonl` (80) vs `catalog.js` (85)** (importer les 4 démos de `dev` → 89 composants, ou aligner sur 85).
-2. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, assouplissement du regex lexical de `SG-3`, ou reprise humaine à froid `#225`).
+2. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, gabarits du cahier des charges `#260`, ou reprise humaine à froid `#225`).
 3. Après stabilisation des skills : reprendre **DA, logo, sitemap et vitrine `website/`** en appliquant intégralement les skills maison.
 4. Déverrouiller et fusionner sur `main` uniquement après validation explicite d'Axel.

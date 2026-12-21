@@ -3,7 +3,7 @@ name: product-spec-docs
 description: Rédiger ou auditer une documentation vivante, aide intégrée, guide métier, procédure de reprise humaine sans IA, dossier de maintenance, contrat documenté ou export hors ligne. Aussi pour spécifications, critères BDD, ADR, README et lots Git. Pour une panne en cours, une correction de code ou la conception d’une API, privilégier le spécialiste du livrable.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
   standard: "agentskills.io"
   order: "1-specifications"
 ---
@@ -71,7 +71,7 @@ Charger uniquement les fiches nécessaires à l'étape en cours :
 
 - Fixer le Glossaire Métier Unique (Doc 03) : Définir chaque concept clé par un seul terme officiel et son nom exact dans le code (bannir les synonymes). DoD : glossaire partagé entre doc, UI et modèle de données.
 
-- Rédiger Personas, User Stories & Scénarios BDD (Doc 01) : Créer 2 à 4 personas sourçés, les User Stories INVEST et au moins 3 scénarios Gherkin par story (nominal, alternatif, erreur). DoD : 100 % des stories du MVP ont leurs 3 scénarios testables.
+- Rédiger Personas, User Stories & Scénarios BDD (Doc 01) : Créer 1 à 3 personas sourcés (un de plus seulement si ses besoins changent une décision), les User Stories INVEST et au moins 3 scénarios Gherkin par story (nominal, alternatif, erreur). DoD : 100 % des stories du MVP ont leurs 3 scénarios testables.
 
 - Verrouiller Règles Métier, NFR, MCD & 8 Cas Limites (Doc 02) : Formaliser chaque règle (RM-XX + exemple chiffré + contre-exemple), les exigences non fonctionnelles mesurables (latence, sécurité, RGPD, accessibilité), le MCD (avec automates d'états) et les 8 catégories de cas limites (Zero Data, Stress Data, Données partielles/corrompues, Conflits/Doublons, Suppression/Dépendances, Interruption/Reprise, Dates/Fuseaux/Arrondis, Permissions/Confidentialité). DoD : zéro règle ambiguë ni cas limite non traité.
 

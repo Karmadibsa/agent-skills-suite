@@ -5,7 +5,7 @@
  * Ouvre une page à 1280, 1440 et 1920 px (plus une passe en thème sombre à 1440 px) et signale :
  * largeur utilisée trop faible hors page de lecture, colonne centrée étroite, longueur de ligne,
  * grilles de cartes identiques (icône en pastille), hero centré + 3 cartes, dégradés, halos, lueurs,
- * verre dépoli, titres en dégradé, emoji en icônes, police système par défaut, contrastes faibles
+ * page interchangeable, premier écran surchargé, chasse fixe hors code, verre dépoli, titres en dégradé, emoji en icônes, police système par défaut, contrastes faibles
  * (dont gris sur gris), kickers au-dessus des titres, pilules et ombres partout, débordement horizontal.
  *
  * Prérequis : Node 18+ et Playwright (`npm i -D playwright`). Utilise Chrome installé (channel « chrome »)
@@ -334,6 +334,47 @@ function measure() {
   out.heroCentered = !!h1 && cs(h1).textAlign === 'center' && h1.getBoundingClientRect().top + sy < vh * 1.2;
   out.firstGridTop = out.grids.length ? Math.min(...out.grids.map(g => g.top)) : null;
 
+  /* --- chasse fixe hors code (S22), titres en deux tons, trame de fond, fond sombre par défaut (S34) --- */
+  const monoCache = new Map();
+  const isMono = stack => {
+    if (!monoCache.has(stack)) { fc.font = `72px ${stack}`; monoCache.set(stack, Math.abs(fc.measureText('iiiiii').width - fc.measureText('MMMMMM').width) < 1); }
+    return monoCache.get(stack);
+  };
+  const monoLabels = [];
+  for (const [el] of textParents) {
+    if (el.closest('code,pre,kbd,samp,textarea,input') || !/\p{L}{2}/u.test(el.textContent)) continue;
+    if (isMono(cs(el).fontFamily)) monoLabels.push(desc(el));
+  }
+  out.monoLabels = monoLabels;
+  const titles = [...document.querySelectorAll('h1,h2')].filter(visible);
+  const twoTone = titles.filter(h => {
+    const tones = new Set([...textParents.keys()].filter(e => h.contains(e) && !e.closest('a')).map(e => rgba(cs(e).color).slice(0, 3).join()));
+    return tones.size > 1;
+  });
+  out.twoTone = { n: twoTone.length, heads: titles.length, ex: twoTone.slice(0, 2).map(desc) };
+  out.gridBackdrop = [...document.body.querySelectorAll('*')].filter(e => {
+    const s = cs(e); const r = e.getBoundingClientRect();
+    const tile = (s.backgroundSize || '').match(/^(\d+(?:\.\d+)?)px/);
+    return visible(e) && (s.backgroundImage.match(/linear-gradient/g) || []).length >= 2 && tile && +tile[1] >= 12 && +tile[1] <= 120 && r.width * r.height > 0.25 * vw * vh;
+  }).map(desc);
+  const rootBg = [document.body, document.documentElement].map(e => rgba(cs(e).backgroundColor)).find(c => c[3] > 0.5);
+  out.darkPage = !!rootBg && lum(rootBg) < 0.03;
+
+  /* --- charge du premier écran (S35) : ce qui se dispute le regard avant tout défilement --- */
+  const inFirst = r => r.top + sy < vh && r.bottom + sy > 0 && r.left < vw && r.right > 0;
+  let words = 0;
+  for (const [el] of textParents) {
+    if (isChrome(el)) continue;
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+      range.selectNodeContents(n); const r = range.getBoundingClientRect();
+      if (r.width > 1 && r.top + sy < vh * 0.97 && inFirst(r)) words += (n.nodeValue.match(/[\p{L}\p{N}]+/gu) || []).length;
+    }
+  }
+  const controls = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab]')]
+    .filter(e => visible(e) && !isChrome(e) && !e.closest('nav,[inert]') && inFirst(e.getBoundingClientRect()));
+  out.firstScreen = { words, controls: controls.length };
+
   /* --- kickers, pilules, sections identiques --- */
   let kickers = 0; const kickerEx = [];
   const heads = [...document.querySelectorAll('h1,h2')].filter(visible);
@@ -342,9 +383,12 @@ function measure() {
     if (!prev && h.parentElement) prev = h.parentElement.previousElementSibling;
     if (!prev || !visible(prev)) continue;
     const t = (prev.textContent || '').trim();
-    if (!t || t.length > 40 || prev.querySelector('h1,h2,h3,img,svg,button,input')) continue;
+    if (!t || t.length > 70 || prev.querySelector('h1,h2,h3,img,svg,button,input')) continue;
     const s = cs(prev); const upper = s.textTransform === 'uppercase' || (t === t.toUpperCase() && /[A-ZÀ-Ý]{3}/.test(t));
-    if (upper && (parseFloat(s.letterSpacing) > 0.4 || parseFloat(s.fontSize) <= 14)) { kickers++; if (kickerEx.length < 3) kickerEx.push(t); }
+    const small = parseFloat(s.fontSize) <= 17 && parseFloat(s.fontSize) <= 0.6 * parseFloat(cs(h).fontSize);
+    // sans capitales, un sur-titre se reconnaît à sa chasse fixe, à son numéro ([01], 02 /) ou à sa couleur propre
+    const marked = small && (isMono(s.fontFamily) || /^\W?\d{1,2}\b\W/.test(t) || (+s.fontWeight >= 600 && s.color !== cs(h).color));
+    if ((t.length <= 40 && upper && (parseFloat(s.letterSpacing) > 0.4 || parseFloat(s.fontSize) <= 14)) || marked) { kickers++; if (kickerEx.length < 3) kickerEx.push(t); }
   }
   out.kickers = { n: kickers, heads: heads.length, ex: kickerEx };
   let pills = 0;
@@ -434,7 +478,22 @@ function analyse(type, w, m, pass) {
       for (const g of m.grids.filter(g => g.kind === 'icônes')) add('fort', 'grille-icones', `Grille de ${g.n} cartes identiques avec icône en pastille : ${g.el}.`, '15 S3');
       for (const g of m.grids.filter(g => g.kind === 'texte' && g.n <= 6)) add('à vérifier', 'grille-uniforme', `Grille de ${g.n} blocs identiques (titre + texte) : ${g.el}. Hiérarchiser ou passer en liste.`, '15 S3');
       if (m.heroCentered && m.firstGridTop != null && m.firstGridTop < m.vh * 2.2 && m.grids.some(g => g.n === 3 && g.kind !== 'médias')) add('fort', 'hero-3-cartes', 'Gabarit « hero centré + 3 cartes » dès le premier écran.', '15 S2');
-      if (m.kickers.n >= 2) add(m.kickers.n >= 3 ? 'fort' : 'à vérifier', 'kicker', `${m.kickers.n} titre(s) sur ${m.kickers.heads} surmonté(s) d'un sur-titre en capitales (ex. « ${m.kickers.ex.join(' », « ')} ») ; acceptable seulement si c'est un style défini par la charte.`, '15 S11');
+      if (m.kickers.n >= 2) add(m.kickers.n >= 3 ? 'fort' : 'à vérifier', 'kicker', `${m.kickers.n} titre(s) sur ${m.kickers.heads} surmonté(s) d'un sur-titre (ex. « ${m.kickers.ex.join(' », « ')} ») ; acceptable seulement si c'est un style défini par la charte.`, '15 S11');
+      const mono = m.monoLabels.length;
+      if (mono >= 4) add(mono >= 10 ? 'fort' : 'à vérifier', 'chasse-fixe', `${mono} textes en chasse fixe hors code : ${m.monoLabels.slice(0, 3).join(' ; ')}. La réserver au code et aux commandes.`, '15 S22');
+      if (['vitrine', 'produit'].includes(type)) {
+        const signs = [
+          m.darkPage && 'fond sombre par défaut', mono >= 4 && 'chasse fixe décorative', m.twoTone.n >= 2 && `${m.twoTone.n} titres en deux tons`,
+          m.kickers.n >= 2 && 'sur-titres répétés', m.heroCentered && 'ouverture centrée', m.gridBackdrop.length && 'trame quadrillée en fond',
+          (m.deco.halos.length || m.deco.violet) && 'halo ou dégradé violet', m.grids.some(g => g.kind !== 'médias' && g.kind !== 'tarifs') && 'grille de blocs identiques',
+        ].filter(Boolean);
+        if (signs.length >= 3) add(signs.length >= 4 ? 'fort' : 'à vérifier', 'interchangeable', `${signs.length} signes d'une page interchangeable réunis : ${signs.join(', ')}. Chacun se défend seul ; ensemble, ils refont la page par défaut.`, '15 S34');
+      }
+      if (type === 'vitrine') { // une fiche produit a besoin de ses options dès l'ouverture
+        const { words, controls } = m.firstScreen;
+        const over = [words > 70 && `${words} mots (repère ≤ 70)`, controls > 4 && `${controls} commandes (repère ≤ 4)`].filter(Boolean);
+        if (over.length) add('à vérifier', 'premier-ecran', `Premier écran chargé à ${w} px : ${over.join(', ')}. Regarder la capture : une idée, une preuve, une action ; le reste descend (fiche 25).`, '15 S35');
+      }
       if (m.pills >= 10) add('à vérifier', 'pilules', `${m.pills} pilules ou badges arrondis sur la page.`, '15 S8');
       if (m.deco.shadows >= 6 && m.deco.surfaces && m.deco.shadows / m.deco.surfaces >= 0.5) add('à vérifier', 'ombres', `${m.deco.shadows} surfaces avec ombre floue sur ${m.deco.surfaces} : une ombre signale un calque, pas une carte posée.`, '15 S9');
       if (m.deco.glass >= 3) add(m.deco.glass >= 6 ? 'fort' : 'à vérifier', 'verre', `Verre dépoli (backdrop-filter) sur ${m.deco.glass} éléments.`, '15 S6');

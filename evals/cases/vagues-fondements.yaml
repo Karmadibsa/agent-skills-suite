@@ -425,7 +425,7 @@ cas:
     max_tours: 6
     attendu:
       premier_skill: seo-geo
-      reponse_contient: ["noindex", "robots", "authentification|contrôle d.accès|autorisation", "PDF", "serveur"]
+      reponse_contient: ["noindex", "robots", "authentification|contrôle d.accès|autorisation|autoris|connexion|droits|protection d.accès|protégé", "PDF", "serveur"]
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]

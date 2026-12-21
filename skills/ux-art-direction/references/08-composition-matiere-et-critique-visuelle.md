@@ -25,6 +25,8 @@ Choisir une grammaire dictée par l'usage et l'objet réel du produit (et sur 3 
 
 ---
 
+La grammaire règle la page entière. Pour l'ouverture seule, choisir une famille de hero et alléger le premier écran avec la fiche `25` de `ux-ui-design` : une idée, une preuve, une action.
+
 ## 2. Brique 2 — Matière, lumière, profondeur et vraie typographie (`S29`, anti-stérilisation)
 
 L'anti-slop bannit les effets gratuits (`S4` halos violets, `S6` verre flou partout, `S9` ombres boueuses uniformes) ; il n'impose **jamais** la platitude clinique (`#FFFFFF` + bordures `1 px` grises + texte brut en `system-ui` Windows/macOS). Une page sans slop mais sans matière ni voix typographique est une coquille vide (`S29`).

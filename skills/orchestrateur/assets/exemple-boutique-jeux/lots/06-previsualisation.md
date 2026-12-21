@@ -8,10 +8,10 @@ parallele: false
 fichiers_ecrits: [netlify.toml]
 modele: fort
 ---
-Objectif : préparer la prévisualisation (brouillon) ; la production attend le oui d'Axel.
+Objectif : préparer la prévisualisation (brouillon) ; la production attend le oui du responsable.
 Contexte minimal :
 - Hébergement 0 €/mois.
-- Jamais de mise en production sans validation d'Axel.
+- Jamais de mise en production sans validation du responsable.
 - Modèle de configuration : socle/netlify.toml.proposition.
 À lire : fiche déploiement du skill.
 Réussite :

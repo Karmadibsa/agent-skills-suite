@@ -2,7 +2,7 @@
 
 Référentiel d'ingénierie UI/UX conçu pour éradiquer les défauts récurrents des interfaces générées par intelligence artificielle et fournir des directives strictes d'intégration continue.
 
-Voir aussi : fiche 14 (largeur d'écran et mise en page, seuils chiffrés), fiche 15 (catalogue des signatures S1–S22 avec leur détection), fiche 16 (brief en 5 lignes et gabarits). Détecteur automatique : `scripts/slop_check.mjs`.
+Voir aussi : fiche 14 (largeur d'écran et mise en page, seuils chiffrés), fiche 15 (catalogue des signatures S1–S35 avec leur détection), fiche 16 (brief en 5 lignes et gabarits). Détecteur automatique : `scripts/slop_check.mjs`.
 
 ## 1. Catalogue des 10 Anti-Patterns IA à Bannir Systématiquement
 
@@ -165,7 +165,7 @@ Réalise un audit UX/UI méthodique du projet ci-joint (code source, composants 
 
 14. Syndrome de la colonne étroite centrée sur Desktop (conteneur centré étroit sur une page d'accueil, un outil, un tableau ; seuils de la fiche 14).
 
-15. Signatures de la fiche 15 (S1–S22) : résultat de `scripts/slop_check.mjs` joint, contrôles manuels S13, S15, S16, S17.
+15. Signatures de la fiche 15 (S1–S35) : résultat de `scripts/slop_check.mjs` joint, contrôles manuels S13, S15, S16, S17.
 
 ---
 

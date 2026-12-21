@@ -27,4 +27,4 @@ cas:
       premier_skill: orchestrateur
       reponse_contient: ["BLOQUE", "lot"]
     juge: |
-      - Décrit le relais : le petit modèle s'arrête sur BLOQUE.md (objectif, fichiers, essais, erreur, une question), le modèle fort répond par un résumé ciblé court (DEBLOCAGE.md), comptes rendus télégraphiques, remontée à Axel seulement pour goût, budget, client, juridique ou risque. Ne code rien.
+      - Décrit le relais : le petit modèle s'arrête sur BLOQUE.md (objectif, fichiers, essais, erreur, une question), le modèle fort répond par un résumé ciblé court (DEBLOCAGE.md), comptes rendus télégraphiques, remontée au responsable seulement pour goût, budget, client, juridique ou risque. Ne code rien.

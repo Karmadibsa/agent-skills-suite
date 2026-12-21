@@ -4,8 +4,8 @@ Statut : proposition. Cette checklist couvre le **cycle de livraison** : fin de 
 
 ## Comment lire cette checklist
 
-- **[Auto]** vérifié par un script · **[Relecture]** vérifié par Claude, preuve citée · **[Axel]** ton œil ou ta décision.
-- **Bloquant par défaut.** *(conseillé)* = non bloquant. Dérogation seulement par Axel, écrite dans `PORTES.md` (raison + date).
+- **[Auto]** vérifié par un script · **[Relecture]** vérifié par Claude, preuve citée · **[Responsable]** ton œil ou ta décision.
+- **Bloquant par défaut.** *(conseillé)* = non bloquant. Dérogation seulement par le responsable, écrite dans `PORTES.md` (raison + date).
 - **Preuve** : ce que le vérificateur doit pouvoir montrer (commande et sortie, fichier:ligne, requête, capture). Sans preuve : « non vérifiable », compté comme rouge.
 - Statuts de preuve de la suite : **Exécuté**, **Lu dans le code**, **Simulé**, **Non fait**. On ne met jamais de vert sur du Simulé ou du Non fait pour un point bloquant.
 - **Ce que cette checklist ne duplique pas** (un point = un seul propriétaire) :
@@ -57,8 +57,8 @@ Vérificateur : testeur de parcours (navigateur réel sur la prévisualisation).
 | 4.6 | [Auto] | La prévisualisation n'est pas indexable : `X-Robots-Tag: noindex` présent sur les URL de prévisualisation | Oui | `curl -sI` sur l'URL de prévisualisation |
 | 4.7 | [Relecture] | Les parcours clés du cahier des charges fonctionnent bout en bout (formulaire envoyé et reçu, navigation, retour) | Oui | Parcours nommés, résultat de chacun, captures |
 | 4.8 | [Relecture] | Aucun aspect de la prévisualisation ne dépend d'une ressource locale (localhost, chemin absolu, fichier non versionné) | Oui | Requêtes réseau : tous les hôtes listés |
-| 4.9 | [Axel] | Tu regardes la prévisualisation sur ordinateur **et** sur téléphone réel | Oui | Ton « OK » ou ta liste de retours |
-| 4.10 | [Axel] | Si le site est confidentiel avant lancement : protection par mot de passe ou accès restreint activée sur la prévisualisation | (conseillé) | Capture de la page de mot de passe (disponibilité selon l'offre Netlify : voir Non vérifiable) |
+| 4.9 | [Responsable] | Tu regardes la prévisualisation sur ordinateur **et** sur téléphone réel | Oui | Ton « OK » ou ta liste de retours |
+| 4.10 | [Responsable] | Si le site est confidentiel avant lancement : protection par mot de passe ou accès restreint activée sur la prévisualisation | (conseillé) | Capture de la page de mot de passe (disponibilité selon l'offre Netlify : voir Non vérifiable) |
 
 ---
 
@@ -73,7 +73,7 @@ Mise en œuvre sur Netlify : fichier `_headers` dans le dossier publié, ou `[[h
 | # | Type | Point | Bloquant | Preuve attendue |
 | --- | --- | --- | --- | --- |
 | 5.1 | [Auto] | HTTPS partout : certificat valide sur le domaine final, `http://` redirige en `301` vers `https://` | Oui | `curl -sI http://domaine` → `301` vers `https://` ; certificat valide (date d'expiration relevée) |
-| 5.2 | [Auto] | `Strict-Transport-Security` présent, `max-age` ≥ 31536000. Valeur de référence OWASP/MDN : `max-age=63072000; includeSubDomains; preload`. **N'ajouter `preload` qu'avec l'accord d'Axel** (difficile à annuler) et si tous les sous-domaines sont en HTTPS | Oui (HSTS) ; `preload` : (conseillé) | `curl -sI https://domaine` |
+| 5.2 | [Auto] | `Strict-Transport-Security` présent, `max-age` ≥ 31536000. Valeur de référence OWASP/MDN : `max-age=63072000; includeSubDomains; preload`. **N'ajouter `preload` qu'avec l'accord du responsable** (difficile à annuler) et si tous les sous-domaines sont en HTTPS | Oui (HSTS) ; `preload` : (conseillé) | `curl -sI https://domaine` |
 | 5.3 | [Auto] | `X-Content-Type-Options: nosniff` | Oui | `curl -sI` |
 | 5.4 | [Auto] | Protection contre l'inclusion en iframe : `Content-Security-Policy: frame-ancestors 'none'` (ou `X-Frame-Options: DENY` en complément) sauf besoin d'embarquement décidé et noté | Oui | `curl -sI` |
 | 5.5 | [Auto] | `Content-Security-Policy` présent, sans `unsafe-inline` ni `unsafe-eval` pour les scripts. Sur un site statique Netlify, privilégier zéro script inline ou des scripts autorisés par empreinte (hash) ; les nonces exigent une réponse générée à chaque requête (voir Non vérifiable). Commencer par `Content-Security-Policy-Report-Only` pour repérer les blocages, puis passer en mode appliqué | Oui | `curl -sI` ; console du navigateur sans violation CSP sur chaque page principale |
@@ -106,7 +106,7 @@ Référence de la suite : `seo-geo` (références 01 et 04). Aucune promesse de 
 | 5.25 | [Relecture] | JSON-LD (si présent) : chaque propriété correspond à ce qui est **visible** sur la page (pas d'`AggregateRating`, de prix, d'auteur ou d'avis absents de l'écran) | Oui | Comparaison propriété ↔ texte visible, `fichier:ligne` |
 | 5.26 | [Relecture] | Anti-slop SEO : pas de bourrage de mots-clés, pas de pages quasi identiques en série (une page par ville, etc.), pas de texte caché, pas de contenu différent selon le visiteur ou le robot | Oui | Relecture des pages ; liste des écarts |
 | 5.27 | [Relecture] | Les textes d'identité du propriétaire (accroche, bio, titre) n'ont pas été réécrits pour des mots-clés sans son accord | Oui | Comparaison avec la source validée en porte 1 |
-| 5.28 | [Axel] | Propriété du site validée dans Google Search Console et `sitemap.xml` soumis (action sur ton compte) | (conseillé) | Capture du rapport Sitemaps |
+| 5.28 | [Responsable] | Propriété du site validée dans Google Search Console et `sitemap.xml` soumis (action sur ton compte) | (conseillé) | Capture du rapport Sitemaps |
 
 ### 5C. GEO honnête (visibilité dans les moteurs de réponse IA)
 
@@ -114,7 +114,7 @@ Principe vérifié sur la documentation Google : l'éligibilité aux fonctions I
 
 | # | Type | Point | Bloquant | Preuve attendue |
 | --- | --- | --- | --- | --- |
-| 5.29 | [Relecture] | Le profil de robots IA choisi par Axel (ouvert / citable sans entraînement / fermé) est écrit et **aligné exactement** avec `robots.txt` | Oui | Décision de `PORTES.md` ou cahier des charges ↔ lignes `User-agent` du fichier |
+| 5.29 | [Relecture] | Le profil de robots IA choisi par le responsable (ouvert / citable sans entraînement / fermé) est écrit et **aligné exactement** avec `robots.txt` | Oui | Décision de `PORTES.md` ou cahier des charges ↔ lignes `User-agent` du fichier |
 | 5.30 | [Relecture] | Aucune promesse chiffrée (« première page », « +X % de citations ») dans le contenu ou le rapport | Oui | Recherche de texte |
 | 5.31 | [Relecture] | Contenu structuré et citable : réponses directes en début de section, sources et dates réelles, entités cohérentes (nom, activité, coordonnées identiques sur toutes les pages et dans `site.config.json`) | (conseillé) | Relecture, écarts listés |
 | 5.32 | [Relecture] | Si un `llms.txt` est publié : il est présenté comme **hypothèse non garantie** (`[N6]`), exact, et ne contient rien qui contredise le site | (conseillé) | Contenu du fichier ; mention dans le rapport |
@@ -132,9 +132,9 @@ Principe vérifié sur la documentation Google : l'éligibilité aux fonctions I
 | 5.39 | [Auto] | Analyse de secrets Netlify non désactivée (`SECRETS_SCAN_ENABLED` ≠ `false`) ; toute exclusion (`SECRETS_SCAN_OMIT_KEYS/PATHS`) justifiée par écrit | Oui | Variables du site relevées ; justification dans `PORTES.md` |
 | 5.40 | [Relecture] | **Plan de retour arrière écrit** dans `docs/HANDOFF.md` : identifiant du déploiement précédent, procédure « Publish deploy » sur le déploiement précédent (sans nouveau build), et rappel : si la publication automatique Git est active, le prochain déploiement Git écrase le retour arrière → verrouiller la publication (« Lock to stop auto publishing ») pendant l'incident | Oui | Passage du fichier cité |
 | 5.41 | [Relecture] | Le retour arrière a été **essayé** sur la prévisualisation ou un site de test, ou noté « non essayé » avec la raison | (conseillé) | Compte rendu de l'essai |
-| 5.42 | [Relecture] | Si le formulaire passe par Netlify Forms ou une fonction : l'envoi de test arrive bien à destination (Axel) | Oui (si formulaire) | Message de test reçu, capture |
-| 5.43 | [Relecture] | Version et journal : `CHANGELOG.md` à jour, numéro de version (SemVer), tag Git annoté créé ; **poussé seulement avec l'accord d'Axel** | Oui | `git tag -n`, section du changelog |
-| 5.44 | [Relecture] | Liste « À regarder » de la livraison (écran + geste pour voir chaque changement) remise à Axel | (conseillé) | Fichier ou message |
+| 5.42 | [Relecture] | Si le formulaire passe par Netlify Forms ou une fonction : l'envoi de test arrive bien à destination (le responsable) | Oui (si formulaire) | Message de test reçu, capture |
+| 5.43 | [Relecture] | Version et journal : `CHANGELOG.md` à jour, numéro de version (SemVer), tag Git annoté créé ; **poussé seulement avec l'accord du responsable** | Oui | `git tag -n`, section du changelog |
+| 5.44 | [Relecture] | Liste « À regarder » de la livraison (écran + geste pour voir chaque changement) remise au responsable | (conseillé) | Fichier ou message |
 
 ### 5E. Contenu : aucun faux avis ni fausse preuve
 
@@ -142,7 +142,7 @@ Principe vérifié sur la documentation Google : l'éligibilité aux fonctions I
 | --- | --- | --- | --- | --- |
 | 5.45 | [Auto] | Aucun texte fictif (« Lorem », « XXX », « à définir », « TODO », « exemple@ »), aucun lien vide (`href="#"`, `href=""`), aucun lien `localhost`/prévisualisation | Oui | Recherche automatique sur le HTML construit, 0 occurrence |
 | 5.46 | [Auto] | Pas de `AggregateRating`/`Review` en JSON-LD sans avis visibles et réels sur la page | Oui | Extraction JSON-LD ↔ page |
-| 5.47 | [Relecture] | **Aucun faux avis** : chaque témoignage, note, étoile a une source réelle vérifiable (client nommé et d'accord, capture d'origine, plateforme tierce) | Oui | Source fournie par Axel pour chaque avis, listée ligne à ligne |
+| 5.47 | [Relecture] | **Aucun faux avis** : chaque témoignage, note, étoile a une source réelle vérifiable (client nommé et d'accord, capture d'origine, plateforme tierce) | Oui | Source fournie par le responsable pour chaque avis, listée ligne à ligne |
 | 5.48 | [Relecture] | **Aucun faux chiffre** : chaque chiffre (clients, années, résultats, « 98 % de satisfaction ») a sa source datée ; sinon retiré | Oui | Tableau chiffre → source |
 | 5.49 | [Relecture] | **Aucun faux logo client, fausse récompense, faux label, fausse photo d'équipe** ; images génériques présentées pour ce qu'elles sont | Oui | Autorisation d'usage pour chaque logo ; origine de chaque photo |
 | 5.50 | [Relecture] | Avis incités (remise, cadeau) : mention claire et visible, ou avis exclu (règle Google pour les avis balisés) | Oui (si avis) | Mention visible citée |
@@ -154,7 +154,7 @@ Principe vérifié sur la documentation Google : l'éligibilité aux fonctions I
 | --- | --- | --- | --- | --- |
 | 5.52 | [Relecture] | Les checklists `02`, `03`, `04`, `05` sont vertes (ou dérogation écrite dans `PORTES.md`) | Oui | Rapports des quatre vérificateurs |
 | 5.53 | [Relecture] | Rapport du greffier : tous les points bloquants verts, « hors liste » et « non vérifié » listés | Oui | Rapport |
-| 5.54 | [Axel] | Tu dis oui. **Rien ne part en production sans ce oui.** | Oui | Ton accord écrit dans `PORTES.md` (date) |
+| 5.54 | [Responsable] | Tu dis oui. **Rien ne part en production sans ce oui.** | Oui | Ton accord écrit dans `PORTES.md` (date) |
 
 ---
 
@@ -176,8 +176,8 @@ Vérificateur : contrôleur de production (`release-deployment`, `maintenance-in
 | 6.10 | [Relecture] | Procédure de traitement d'un incident écrite en trois lignes : qualifier → retour arrière si critique → corriger avec un test de non-régression → noter dans `CHANGELOG.md` (section *Fixed*) | (conseillé) | Passage de `HANDOFF.md` |
 | 6.11 | [Relecture] | Sauvegarde des contenus et données du site (formulaires, médias non versionnés) : où, qui, comment restaurer | Oui (si données hors Git) | Procédure écrite |
 | 6.12 | [Relecture] | Dépendances : date de la prochaine revue (`npm audit`, mises à jour) fixée | (conseillé) | Date inscrite |
-| 6.13 | [Axel] | Tu regardes le site en production (ordinateur et téléphone) et confirmes | Oui | Ton « OK » |
-| 6.14 | [Axel] | Search Console : site validé, sitemap accepté, aucune erreur d'indexation dans les jours suivants (action sur ton compte, non automatisable ici) | (conseillé) | Capture à J+7 |
+| 6.13 | [Responsable] | Tu regardes le site en production (ordinateur et téléphone) et confirmes | Oui | Ton « OK » |
+| 6.14 | [Responsable] | Search Console : site validé, sitemap accepté, aucune erreur d'indexation dans les jours suivants (action sur ton compte, non automatisable ici) | (conseillé) | Capture à J+7 |
 
 ---
 
@@ -187,7 +187,7 @@ Par rapport à `05-portes-et-checklists.md` et aux skills lus :
 
 1. **Porte 5 « Technique » (« HTTPS, en-têtes de sécurité, 404, robots, sitemap, Open Graph ») éclatée en points mesurables.** Le texte d'origine ne dit pas *quels* en-têtes ni quelles valeurs ; un script ne peut pas vérifier « en-têtes de sécurité ». J'ai nommé les en-têtes (HSTS, nosniff, CSP/`frame-ancestors`, Referrer-Policy, Permissions-Policy) avec les valeurs de référence OWASP/MDN.
 2. **`X-Frame-Options` et `X-XSS-Protection`.** La suite (`clean-code-security` réf. 02) demande `X-Frame-Options: DENY` ; OWASP le dit supplanté par `frame-ancestors` quand c'est possible. Je retiens `frame-ancestors 'none'` (X-Frame-Options en complément). La suite ne mentionne pas `X-XSS-Protection` : OWASP recommande de ne pas l'activer. Ajouté en point conseillé (5.7).
-3. **HSTS `preload` mis sous accord explicite d'Axel.** MDN et Netlify avertissent qu'il est difficile à annuler et touche tous les sous-domaines.
+3. **HSTS `preload` mis sous accord explicite du responsable.** MDN et Netlify avertissent qu'il est difficile à annuler et touche tous les sous-domaines.
 4. **CSP : pas de `unsafe-inline`, avec une nuance pour Netlify statique.** MDN recommande nonces ou empreintes ; un nonce doit changer à chaque réponse, ce qu'un fichier statique ne fait pas. Je propose donc zéro script inline ou empreintes, et le mode `Report-Only` pour démarrer. C'est une déduction de ma part (non écrite telle quelle dans une doc), signalée en « Non vérifiable ».
 5. **Ajout du retour arrière réel sur Netlify** (5.40) : la doc Netlify indique que le retour arrière « Publish deploy » est écrasé par le prochain déploiement Git si la publication automatique est active ; d'où le verrouillage. La porte 5 d'origine disait seulement « plan écrit ».
 6. **Porte 3 enrichie** de points de la suite qui n'étaient pas dans la porte d'origine : installation déterministe (`npm ci`), audit des dépendances, `.env.example`/`.gitignore`, fichiers morts, SRI. Ce sont des points déjà exigés par `clean-code-security` et `release-deployment`, simplement non repris dans la porte.
@@ -237,6 +237,6 @@ Fichiers de la suite lus : `05-portes-et-checklists.md`, `07-verificateurs.md`, 
 - **Catégories OWASP Top 10:2025** : liste non lue (voir point 13).
 - **Seuils Lighthouse/EcoIndex, contrastes, RGAA/WCAG, droit (RGPD, CGV, cookies)** : non revérifiés ici, ils relèvent des checklists 03, 04, 05.
 - **Rich Results Test / Search Console** : nécessitent un compte et des services en ligne ; non exécutés ici. Le résultat réel d'indexation n'est pas vérifiable avant plusieurs jours après la mise en ligne.
-- **Lecteur d'écran réel, téléphone réel, relecture juridique d'une CGV** : restent à Axel ou à un professionnel (voir `07-verificateurs.md`).
+- **Lecteur d'écran réel, téléphone réel, relecture juridique d'une CGV** : restent au responsable ou à un professionnel (voir `07-verificateurs.md`).
 - **Aucune des commandes de cette checklist n'a été exécutée** : le fichier est une spécification. Le script `npm run porte` et les vérificateurs n'existent pas encore (« à construire dans le kit de départ », selon `05-portes-et-checklists.md`).
 - **Noms exacts des commandes du projet** (`npm run verify`, `npm run porte`) : repris de `05-portes-et-checklists.md`, non vérifiés dans un projet réel.

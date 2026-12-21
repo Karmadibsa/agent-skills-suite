@@ -1,0 +1,60 @@
+/* Tests du détecteur visuel : signaux S11, S22, S34 et S35 (skill ux-ui-design, fiche 15).
+   Usage : node --test scripts/test_slop_check.mjs   (Playwright et Chrome ou Chromium requis) */
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const SCRIPT = resolve('skills/ux-ui-design/scripts/slop_check.mjs');
+const CODE = resolve('skills/ux-ui-design/scripts/code_check.mjs');
+let dir;
+const run = (script, args) => new Promise((done) => execFile(process.execPath, [script, ...args], (e, out, err) => done({ code: e ? e.code : 0, out, err })));
+async function signals(name, body, css = '', type = 'vitrine') {
+  const page = join(dir, `${name}.html`);
+  const json = join(dir, `${name}.json`);
+  await writeFile(page, `<!doctype html><html lang="fr"><meta charset="utf-8"><title>t</title><style>body{margin:0;font:16px Georgia}h1{font-size:64px}h2{font-size:40px}${css}</style><body>${body}</body></html>`);
+  const r = await run(SCRIPT, [page, '--type', type, '--widths', '1440', '--no-dark', '--json', json]);
+  assert.notEqual(r.code, 2, r.err);
+  return Object.fromEntries(JSON.parse(await readFile(json, 'utf8'))[0].findings.map((f) => [f.id, f.sev]));
+}
+before(async () => { dir = await mkdtemp(join(tmpdir(), 'slop-')); });
+after(() => rm(dir, { recursive: true, force: true }));
+
+const mots = (n) => Array.from({ length: n }, (_, i) => `mot${i}`).join(' ');
+const boutons = (n) => '<button>Choisir</button>'.repeat(n);
+
+test('page interchangeable : les signes réunis donnent un signal fort', { concurrency: true }, async () => {
+  const sec = (n) => `<section><p class="k">[0${n}] Section</p><h2>Titre <span>pâle</span></h2><p>Texte.</p></section>`;
+  const s = await signals('interchangeable', `<main><section class="h"><h1>Titre centré</h1></section>${sec(1)}${sec(2)}${sec(3)}<p class="m">Un</p><p class="m">Deux</p></main>`,
+    'body{background:#080d10;color:#fff}.h{text-align:center}h2 span{color:#9aa8b0}.k,.m{font:700 14px "Courier New",monospace;color:#eab86b}');
+  assert.equal(s.interchangeable, 'fort');
+  assert.equal(s.kicker, 'fort');
+  assert.equal(s['chasse-fixe'], 'à vérifier');
+});
+
+test('page sobre : aucun des nouveaux signaux', async () => {
+  const s = await signals('sobre', `<main><h1>Réparer un vélo</h1><p>${mots(30)}</p><button>Réserver</button><pre>npm test</pre><h2>Tarifs</h2><p>Lire <code>README</code></p></main>`);
+  for (const id of ['interchangeable', 'premier-ecran', 'chasse-fixe', 'kicker']) assert.equal(s[id], undefined, id);
+});
+
+test('premier écran : texte et commandes en excès', async () => {
+  const [deux, un, produit, plusBas] = [
+    await signals('charge', `<main><h1>Titre</h1><p>${mots(90)}</p>${boutons(6)}</main>`),
+    await signals('commandes', `<main><h1>Titre</h1><p>${mots(20)}</p>${boutons(6)}</main>`),
+    await signals('produit', `<main><h1>Titre</h1><p>${mots(90)}</p>${boutons(6)}</main>`, '', 'produit'),
+    await signals('plus-bas', `<main><h1>Titre</h1><div style="height:1200px"></div><p>${mots(90)}</p>${boutons(6)}</main>`),
+  ];
+  assert.equal(deux['premier-ecran'], 'à vérifier');
+  assert.equal(un['premier-ecran'], 'à vérifier');
+  assert.equal(produit['premier-ecran'], undefined);
+  assert.equal(plusBas['premier-ecran'], undefined);
+});
+
+test('code_check annonce les constats tus par slop-ok', async () => {
+  const css = join(dir, 'x.css');
+  await writeFile(css, 'a { transition: transform 900ms ease-in; /* slop-ok: essai */ }\n@media (prefers-reduced-motion: reduce) { * { transition: none; } }\n');
+  const r = await run(CODE, [css]);
+  assert.match(r.out, /constat\(s\) tus par « slop-ok »/);
+});

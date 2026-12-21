@@ -10,7 +10,7 @@ Ne jamais demander à une IA de développer l'intégralité d'un cahier des char
 
 ### Règle de découpage d'un Lot Atomique (LOT-01, LOT-02…)
 
-Chaque lot correspond strictement à 1 tranche verticale complète et testable (UI, logique d'application, persistance et tests) exécutable au cours d'une seule micro-session IA (1 à 4 fichiers modifiés maximum).
+Chaque lot correspond strictement à 1 tranche verticale complète et testable (UI, logique d'application, persistance et tests) exécutable au cours d'une seule micro-session IA (1 à 5 fichiers écrits, même limite que l'`orchestrateur`).
 
 #### Fiche Standard d'un Lot Atomique
 
@@ -323,7 +323,7 @@ Scénario: [Titre du scénario principal]
 
 | N° | Point de contrôle | Critère d'évaluation |
 | --- | --- | --- |
-| 1 | Granularité des Lots | Chaque lot décrit une tranche verticale exécutable en 1 micro-session (1 à 4 fichiers max). |
+| 1 | Granularité des Lots | Chaque lot décrit une tranche verticale exécutable en 1 micro-session (1 à 5 fichiers écrits). |
 | 2 | Format BDD / Gherkin | Les lots et feature requests incluent des critères d'acceptation formalisés en Gherkin. |
 | 3 | Compréhension README | Le README.md contient les 7 blocs obligatoires et permet un démarrage rapide en 1 commande. |
 | 4 | Sécurité & Variables | Absence totale de clés d'API ou secrets en dur ; présence d'un template .env.example. |

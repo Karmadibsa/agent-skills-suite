@@ -4,7 +4,7 @@ Périmètre : mentions légales, données personnelles (RGPD), cookies et traceu
 Rattachement : volet « Mentions légales et données » de la porte 5 (`Open Claude/05-portes-et-checklists.md`), vérificateur « Juridique et données » (`07-verificateurs.md`). Sources internes : skill `legal-compliance`, fiches 00 à 05.
 Textes et pages officielles consultés : décembre 2026 (voir « Sources consultées »). **Ce document n'est pas un conseil juridique** : il liste des contrôles techniques et documentaires. Un point vert ne prouve pas la conformité juridique.
 
-Légende : **[Auto]** script · **[Relecture]** Claude, avec preuve · **[Axel]** décision ou œil d'Axel · **(conseillé)** non bloquant, tout le reste bloque. Statut du vérificateur : vert / rouge / non vérifiable (= rouge). Dérogation : seulement par Axel, écrite dans `PORTES.md`.
+Légende : **[Auto]** script · **[Relecture]** Claude, avec preuve · **[Responsable]** décision ou œil du responsable · **(conseillé)** non bloquant, tout le reste bloque. Statut du vérificateur : vert / rouge / non vérifiable (= rouge). Dérogation : seulement par le responsable, écrite dans `PORTES.md`.
 
 ## A. Qualification (à faire avant tout le reste)
 
@@ -13,7 +13,7 @@ Légende : **[Auto]** script · **[Relecture]** Claude, avec preuve · **[Axel]*
 | A1 | `site.config.json` contient éditeur (statut : particulier non pro / EI / société / association), hébergeur, contact, données collectées, outils tiers ; aucun champ vide ni « À COMPLÉTER », « Lorem », « XXX » | [Auto] | Oui | Sortie du script (champ, fichier) |
 | A2 | Matrice des obligations `docs/legal/obligations.md` : pour chaque obligation, source (texte + article), applicable ou non, raison | [Relecture] | Oui | Fichier, lignes |
 | A3 | Inventaire technique réel : formulaires, scripts et iframes tiers, polices, cartes, vidéos, paiement, e-mail, cookies et `localStorage` écrits. Fait **dans le code et sur le site construit**, pas de mémoire | [Relecture] + [Auto] | Oui | Liste des domaines externes (extraction du build, requêtes réseau), `fichier:ligne` |
-| A4 | Cas qui sortent de la checklist signalés à Axel : données de santé/sensibles, mineurs, grande échelle, transferts hors UE, place de marché, vente internationale, abonnement avec reconduction, publicité ciblée, litige en cours | [Axel] | Oui (le signalement) | Mention dans le rapport ; renvoi à un juriste (voir « Non vérifiable ») |
+| A4 | Cas qui sortent de la checklist signalés au responsable : données de santé/sensibles, mineurs, grande échelle, transferts hors UE, place de marché, vente internationale, abonnement avec reconduction, publicité ciblée, litige en cours | [Responsable] | Oui (le signalement) | Mention dans le rapport ; renvoi à un juriste (voir « Non vérifiable ») |
 | A5 | Groupe informel non déclaré : le site ne parle pas d'« association », « adhérents », « cotisation » (fiche 00) | [Relecture] | Oui si concerné | Recherche texte dans le build |
 
 ## B. Mentions légales
@@ -28,7 +28,7 @@ Base : LCEN (loi 2004-575) ; Bercy/service-public.fr (liste des mentions). Atten
 | B4 | Entrepreneur individuel : nom, prénom + mention « EI » / « entrepreneur individuel », adresse, e-mail, téléphone, immatriculation et TVA si existantes | [Relecture] | Oui | Idem |
 | B5 | Directeur/directrice de la publication nommé(e) (et responsable de rédaction si applicable) | [Relecture] | Oui | Page |
 | B6 | Hébergeur : nom, adresse, téléphone, **identique à l'hébergeur réellement utilisé** (`netlify.toml`, `vercel.json`, config Cloudflare…), recopié depuis la page légale de l'hébergeur | [Relecture] | Oui | Fichier de déploiement `fichier:ligne` ≈ page |
-| B7 | Particulier non professionnel : anonymat possible vis-à-vis du public, **à condition** d'indiquer l'hébergeur et de lui avoir remis ses coordonnées (règle de la fiche 01, numérotation non vérifiée) | [Axel] | Oui si concerné | Décision écrite dans `PORTES.md` ; juriste en cas de doute |
+| B7 | Particulier non professionnel : anonymat possible vis-à-vis du public, **à condition** d'indiquer l'hébergeur et de lui avoir remis ses coordonnées (règle de la fiche 01, numérotation non vérifiée) | [Responsable] | Oui si concerné | Décision écrite dans `PORTES.md` ; juriste en cas de doute |
 | B8 | Activité réglementée : ordre, titre professionnel, État d'obtention, règles applicables ; autorité d'autorisation le cas échéant | [Relecture] | Oui si concerné | Page |
 | B9 | Aucun `[À COMPLÉTER]` / donnée inventée dans le build | [Auto] | Oui | `grep -ri "à compléter\|lorem\|xxx"` sur `dist/` = 0 résultat |
 | B10 | Licences annoncées (code, contenus, marques) = fichiers `LICENSE` du dépôt | [Relecture] | (conseillé) | Fichier ≈ page |
@@ -43,9 +43,9 @@ Base : LCEN (loi 2004-575) ; Bercy/service-public.fr (liste des mentions). Atten
 | C3 | **Cohérence document ↔ code** : chaque traitement de l'inventaire (A3) figure dans la politique ; aucun traitement dans la politique absent du code | [Relecture] | Oui | Tableau inventaire/document |
 | C4 | Chaque formulaire : mention courte (finalité, base légale, durée, lien confidentialité) ; champs strictement nécessaires ; facultatifs signalés | [Relecture] + [Auto] (présence du lien) | Oui | Capture + `fichier:ligne` du gabarit |
 | C5 | Case de consentement newsletter/marketing : distincte, **décochée**, ne conditionne pas le service ; aucune autre case pré-cochée | [Auto] | Oui | Recherche `checked` sur les `input` du build ; test E2E |
-| C6 | Contact fonctionnel pour exercer ses droits (adresse testée) | [Axel] | Oui | Test d'envoi + réponse reçue |
+| C6 | Contact fonctionnel pour exercer ses droits (adresse testée) | [Responsable] | Oui | Test d'envoi + réponse reçue |
 | C7 | Registre des traitements `docs/legal/registre-traitements.md` : une ligne par traitement (finalité, catégories, destinataires, transferts, durée, sécurité) | [Relecture] | Oui si des données personnelles sont traitées | Fichier |
-| C8 | Sous-traitants (hébergeur, e-mail, support, paiement) : contrat/DPA accepté, listé | [Axel] | Oui si concerné | Capture de l'acceptation ou référence du contrat |
+| C8 | Sous-traitants (hébergeur, e-mail, support, paiement) : contrat/DPA accepté, listé | [Responsable] | Oui si concerné | Capture de l'acceptation ou référence du contrat |
 | C9 | Durées de conservation annoncées appliquées dans le code (purge, rotation des journaux) | [Relecture] | Oui | `fichier:ligne` de la tâche de purge |
 | C10 | Procédure en cas de violation de données écrite (notification CNIL sous 72 h si risque ; information des personnes si risque élevé) | [Relecture] | (conseillé) | Fichier `docs/legal/` |
 
@@ -61,7 +61,7 @@ Base : article 82 de la loi Informatique et Libertés ; lignes directrices et re
 | D4 | Contenus externes intégrés (YouTube, cartes, réseaux sociaux, widgets) : chargés seulement après accord, ou remplacés par un espace réservé cliquable ; **aucune requête vers le tiers avant le clic**. La CNIL (FAQ Q23) exige le consentement avant d'activer une vidéo tierce qui dépose des traceurs | [Auto] | Oui si présents | HAR avant/après activation |
 | D5 | Polices, CDN, scripts tiers : inventoriés ; auto-hébergement préféré. Statut « consentement requis ou non » pour chacun décidé et écrit (la FAQ CNIL consultée ne traite pas les polices) | [Relecture] | Oui | Tableau domaine → traceur ou non → décision |
 | D6 | Mesure d'audience : soit **sans cookie/exemptée** (finalité limitée à la mesure d'audience pour l'éditeur seul, statistiques anonymes, pas de recoupement, pas d'identifiant commun à plusieurs sites, configuration conforme au guide de l'outil), soit soumise au consentement comme D1–D3 | [Relecture] | Oui si un outil existe | Configuration de l'outil, `fichier:ligne`, HAR |
-| D7 | Si aucun traceur non exempté n'existe : **pas de bandeau** (n'en ajouter « par principe » qu'avec décision d'Axel) | [Auto] + [Relecture] | Oui | Conclusion de D1 + inventaire ; la page confidentialité mentionne les traceurs exemptés |
+| D7 | Si aucun traceur non exempté n'existe : **pas de bandeau** (n'en ajouter « par principe » qu'avec décision du responsable) | [Auto] + [Relecture] | Oui | Conclusion de D1 + inventaire ; la page confidentialité mentionne les traceurs exemptés |
 | D8 | Bandeau (si traceurs) : « Tout accepter » et « Tout refuser » **sur le même écran, même format**, même poids visuel (CNIL, recommandation § 2.3) | [Relecture] | Oui | Capture ordinateur + téléphone |
 | D9 | Fermeture/non-réponse : si la fermeture de la fenêtre vaut refus, c'est dit clairement sur le bandeau ; elle ne vaut jamais acceptation | [Relecture] | Oui | Capture + test de la croix |
 | D10 | Second niveau : une case par finalité, **décochée** par défaut ; finalités décrites clairement ; liste des responsables de traitement accessible au moment du choix | [Relecture] | Oui | Capture, DOM |
@@ -79,27 +79,27 @@ Non obligatoires en soi ; fortement recommandées dès qu'il y a des comptes ou 
 | --- | --- | --- | --- | --- |
 | E1 | Comptes ou contenus d'utilisateurs → page `/cgu` présente et liée ; sinon marquée « non applicable » dans `obligations.md` avec la raison | [Relecture] | (conseillé) | Fichier |
 | E2 | Acceptation démontrable (case non pré-cochée ou acte clair à l'inscription), version acceptée conservée | [Relecture] | (conseillé) | Code `fichier:ligne` |
-| E3 | Contenus publiés par des utilisateurs : mécanisme de signalement et contact ; applicabilité du règlement DSA examinée | [Axel] | Oui si contenus d'utilisateurs | Décision écrite ; juriste (voir « Non vérifiable ») |
+| E3 | Contenus publiés par des utilisateurs : mécanisme de signalement et contact ; applicabilité du règlement DSA examinée | [Responsable] | Oui si contenus d'utilisateurs | Décision écrite ; juriste (voir « Non vérifiable ») |
 | E4 | Texte décrivant ce que fait réellement le service (pas de clause copiée sans lien avec le produit) | [Relecture] | Oui si CGU présentes | Relecture clause par clause |
 
 ## F. CGV (vente en ligne) — **la relecture par un professionnel du droit est exigée par la porte 5**
 
 | # | Point | Type | Bloquant | Preuve attendue |
 | --- | --- | --- | --- | --- |
-| F0 | Un juriste/avocat a relu les CGV, le tunnel de commande et la médiation | [Axel] | Oui | Date, nom, retour écrit dans `PORTES.md` |
+| F0 | Un juriste/avocat a relu les CGV, le tunnel de commande et la médiation | [Responsable] | Oui | Date, nom, retour écrit dans `PORTES.md` |
 | F1 | Page `/cgv` présente, liée (pied de page + tunnel) ; CGV consommateurs sur le site | [Auto] | Oui si vente | Crawl |
 | F2 | Information précontractuelle avant commande : caractéristiques essentielles, prix **TTC**, frais, délais de livraison, identité/coordonnées du vendeur, paiement, conditions du droit de rétractation et formulaire type | [Relecture] | Oui | Captures du tunnel, `fichier:ligne` |
 | F3 | Livraison/exécution : date ou délai indiqué (à défaut, 30 jours maximum selon la DGCCRF) | [Relecture] | Oui | CGV, tunnel |
 | F4 | Rétractation 14 jours : délai, exercice sans motif, formulaire type accessible, remboursement sous 14 jours, exceptions (biens personnalisés, contenus numériques commencés avec accord exprès, etc.) annoncées | [Relecture] | Oui | CGV + formulaire |
 | F5 | Prestation commençant avant la fin du délai : accord exprès du consommateur recueilli dans le tunnel | [Relecture] | Oui si concerné | Capture, code |
 | F6 | Garanties légales (conformité, vices cachés) mentionnées ; aucune clause ne les écarte | [Relecture] | Oui | CGV |
-| F7 | **Médiateur de la consommation désigné** (obligation pour tout professionnel vendant à des consommateurs, sans seuil de taille) : nom, adresse postale et site web visibles sur le site **et** dans les CGV/bons de commande ; le médiateur existe réellement | [Relecture] + [Axel] (désignation) | Oui si B2C | CGV, page, courrier d'adhésion/contrat de médiation |
+| F7 | **Médiateur de la consommation désigné** (obligation pour tout professionnel vendant à des consommateurs, sans seuil de taille) : nom, adresse postale et site web visibles sur le site **et** dans les CGV/bons de commande ; le médiateur existe réellement | [Relecture] + [Responsable] (désignation) | Oui si B2C | CGV, page, courrier d'adhésion/contrat de médiation |
 | F8 | Récapitulatif avant validation (articles, prix TTC, frais) ; bouton final « Commande avec obligation de paiement » ou formule équivalente non ambiguë | [Auto] + [Relecture] | Oui | Test E2E : libellé du bouton ; capture |
 | F9 | Case d'acceptation des CGV décochée ; **aucune option payante pré-cochée** | [Auto] | Oui | Test E2E ; recherche `checked` |
 | F10 | Confirmation de commande sur support durable (e-mail) avec informations précontractuelles/CGV et formulaire de rétractation | [Relecture] | Oui | E-mail réel reçu en test |
 | F11 | Abonnement : fonctionnalité de résiliation en ligne gratuite (en vigueur depuis le 1ᵉʳ juin 2023, art. L215-1-1 et D215-1 à D215-3 cités par service-public.fr) | [Relecture] | Oui si abonnement | Parcours testé |
 | F12 | Version des CGV acceptée conservée avec chaque commande | [Relecture] | Oui | Schéma de données, `fichier:ligne` |
-| F13 | B2B : CGV communiquées sur demande ; délais de paiement, pénalités de retard et indemnité forfaitaire de recouvrement (40 €) mentionnés (fiche 03 ; non revérifié, voir « Non vérifiable ») | [Relecture] + [Axel] | Oui si B2B | CGV |
+| F13 | B2B : CGV communiquées sur demande ; délais de paiement, pénalités de retard et indemnité forfaitaire de recouvrement (40 €) mentionnés (fiche 03 ; non revérifié, voir « Non vérifiable ») | [Relecture] + [Responsable] | Oui si B2B | CGV |
 | F14 | Aucun lien mort vers l'ancienne plateforme européenne de règlement en ligne des litiges (affirmation de la fiche 03, non vérifiée par moi) | [Auto] | (conseillé) | Recherche de l'URL dans le build |
 
 ## G. Droit à l'image
@@ -110,8 +110,8 @@ Base : droit au respect de la vie privée et de l'image (Code civil art. 9, juri
 | --- | --- | --- | --- | --- |
 | G1 | Inventaire des photos/vidéos où une personne est reconnaissable, avec pour chacune : modèle d'autorisation retenu | [Relecture] | Oui | Tableau image → autorisation (fichier, date) |
 | G2 | Modèle **autorisation écrite** (recommandé) : datée, signée ou case en ligne, conservée, précisant support, finalité, durée (CNIL) | [Relecture] | Oui si ce modèle | Autorisations présentes |
-| G3 | Mineurs : autorisation écrite des titulaires de l'autorité parentale (CNIL) ; à défaut, aucun mineur reconnaissable publié | [Relecture] + [Axel] | Oui | Autorisations ; contrôle visuel des images |
-| G4 | Modèle « faible friction » (accord non écrit) : choisi **par Axel en connaissance du risque**, écrit dans `docs/legal/obligations.md` avec ses limites ; jamais pour les mineurs, l'usage commercial ou publicitaire sans avis d'un juriste | [Axel] | Oui si ce modèle | Décision écrite |
+| G3 | Mineurs : autorisation écrite des titulaires de l'autorité parentale (CNIL) ; à défaut, aucun mineur reconnaissable publié | [Relecture] + [Responsable] | Oui | Autorisations ; contrôle visuel des images |
+| G4 | Modèle « faible friction » (accord non écrit) : choisi **par le responsable en connaissance du risque**, écrit dans `docs/legal/obligations.md` avec ses limites ; jamais pour les mineurs, l'usage commercial ou publicitaire sans avis d'un juriste | [Responsable] | Oui si ce modèle | Décision écrite |
 | G5 | Procédure de retrait : contact indiqué dans la politique de confidentialité ; retrait possible sans justification ; délai annoncé réellement tenu (les « 72 h » de la fiche 05 sont un choix interne, non une règle légale) | [Relecture] | Oui | Page + test d'une demande |
 | G6 | Aucune personne ayant refusé, aucune photo humiliante ou prise en lieu privé | [Relecture] | Oui | Contrôle visuel de chaque image |
 | G7 | Politique de confidentialité : finalité, durée, retrait pour les photos | [Relecture] | Oui | Page |
@@ -136,7 +136,7 @@ Formulaires cachés ou tiers (Netlify Forms, Formspree) ; pixels de suivi dans l
 - Montants B2B (40 € d'indemnité, L441-10, D441-5), L221-14 et L221-28 pris tels quels dans la fiche 03 : L221-14 (bouton) et L221-13 (confirmation), L221-18 et suivants, L221-5, L215-1-1 sont recoupés par les pages DGCCRF/service-public ; les autres non.
 - Fermeture de la plateforme européenne de règlement en ligne des litiges (règl. 2024/3228) : non recoupée.
 - Droit d'opposition pour la mesure d'audience exemptée : non mentionné sur la page CNIL consultée.
-- Lecteur d'écran réel sur le bandeau (NVDA) : à tester par Axel ou un testeur.
+- Lecteur d'écran réel sur le bandeau (NVDA) : à tester par le responsable ou un testeur.
 - Vérifier la version en vigueur de chaque texte avant publication ; les pages consultées peuvent évoluer.
 
 ## Sources consultées (décembre 2026)
@@ -166,4 +166,4 @@ Par rapport à la checklist juridique de la porte 5 et à la fiche 04 du skill :
 7. **Droit à l'image** : les « 72 h » sont désignées comme choix interne et non comme règle ; la fiche 05 cite l'article 9 du Code civil sans que la CNIL consultée détaille un « droit à l'image » : je renvoie à « Code civil art. 9 et jurisprudence ».
 8. **Mentions légales** : je n'ai pas repris « LCEN art. 6 III » comme certain, car la numérotation a changé avec la loi SREN et je n'ai pas pu ouvrir Légifrance ; renvoi à contrôle.
 9. **Section « Non vérifiable »** : sépare ce qui relève d'un juriste de ce que je n'ai simplement pas pu confirmer, et liste chaque URL consultée ou tentée.
-10. Point [Axel] F0 conservé : relecture par un professionnel du droit exigée pour toute vente en ligne (porte 5), le contrôle automatique ne remplace pas un avocat.
+10. Point [Responsable] F0 conservé : relecture par un professionnel du droit exigée pour toute vente en ligne (porte 5), le contrôle automatique ne remplace pas un avocat.

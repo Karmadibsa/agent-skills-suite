@@ -45,6 +45,7 @@ def etapes(a):
         e.append(("Contrôle légal du site", [PY, "scripts/check_legal.py", a.params, "--site-dir", "website"], "python"))
     if a.full:
         e += [
+            ("Détecteur visuel (navigateur)", ["node", "--test", "scripts/test_slop_check.mjs"], "node"),
             ("Pilote de reprise (navigateur)", ["node", "scripts/test_reprise.mjs"], "node"),
             ("Exemples locaux (navigateur)", ["node", "scripts/test_exemples.mjs"], "node"),
             ("Studio composants (navigateur)", ["node", "scripts/test_component_studio.mjs"], "node"),

@@ -4,7 +4,7 @@
 
 - Entre agents, dans les journaux et les comptes rendus : télégraphique. Pas de politesse, pas de reformulation de la consigne, seulement ce qui a changé, ce qui bloque, ce qui reste.
 - Ce style ne s'applique jamais au contenu du site (textes, pages légales) ni au code.
-- Vers Axel : une fiche de décision complète, en phrases claires.
+- Vers le responsable : une fiche de décision complète, en phrases claires.
 
 ## Compte rendu de fin de lot
 
@@ -32,7 +32,7 @@ Le petit modèle s'arrête là. Il ne contourne pas, ne désactive aucun test, n
 
 Résumé ciblé, 10 lignes au plus : cause probable, correction ou piste, fichier et ligne, critère à revérifier. Pas de cours. Le petit modèle reprend avec ce seul ajout. Après un 2e blocage sur le même lot, le lot passe en `modele: fort`.
 
-## Fiche de décision pour Axel
+## Fiche de décision pour le responsable
 
 Seulement pour goût, budget, client, juridique, risque.
 

@@ -10,8 +10,8 @@ Règles (docs/atelier-open-claude/05-portes-et-checklists.md) :
 - statuts : vert, rouge, non_verifiable, sans_objet ; non_verifiable compte comme rouge ;
 - sans_objet : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence ;
   si elle existe ou si son absence n'est pas établie, le point n'est pas sans_objet ;
-- aucun vert sans preuve ; un point [Axel] vert doit porter « par »: « Axel » ;
-- un point bloquant non vert n'est levé que par une dérogation {raison, date, par: Axel}.
+- aucun vert sans preuve ; un point [Responsable] vert doit porter « par » : le nom d'une personne, jamais une IA ;
+- un point bloquant non vert n'est levé que par une dérogation {raison, date, par: nom de la personne}.
 """
 from __future__ import annotations
 
@@ -21,13 +21,25 @@ import sys
 from pathlib import Path
 
 ROW = re.compile(r"^\|\s*([A-Za-z]{0,3}\d+(?:\.[A-Za-z0-9]+)*[a-z]?)\s*\|(.*)\|\s*$")
-BULLET = re.compile(r"^\s*[-*]\s+\*{0,2}\[(Auto|Relecture|Axel)\]")
-TYPE = re.compile(r"\[(Auto|Relecture|Axel)\]")
+BULLET = re.compile(r"^\s*[-*]\s+\*{0,2}\[(Auto|Relecture|Responsable|Axel)\]")
+TYPE = re.compile(r"\[(Auto|Relecture|Responsable|Axel)\]")
+ROLES_IA = {"claude", "ia", "ai", "agent", "assistant", "codex", "gpt", "chatgpt", "gemini", "copilot", "cursor", "script", "auto", "responsable", "<nom de la personne>"}
 STATUTS = {"vert", "rouge", "non_verifiable", "sans_objet"}
 
 
 def _bloquant(ligne: str) -> bool:
     return "(conseillé)" not in ligne
+
+
+def _personne(nom) -> bool:
+    """Vrai si « par » nomme quelqu'un : ni vide, ni un modèle, ni le texte d'exemple."""
+    n = str(nom or "").strip().lower()
+    return bool(n) and n not in ROLES_IA and re.split(r"[\s\-_]", n)[0] not in ROLES_IA
+
+
+def _type(ligne: str) -> str:
+    t = TYPE.search(ligne).group(1)
+    return "Responsable" if t == "Axel" else t  # ancien nom du type, états et checklists d'avant décembre 2026
 
 
 def extraire(texte: str, prefixe: str = "") -> list[dict]:
@@ -58,7 +70,7 @@ def extraire(texte: str, prefixe: str = "") -> list[dict]:
         vus.add(pid)
         points.append({
             "id": pid,
-            "type": TYPE.search(ligne).group(1),
+            "type": _type(ligne),
             "bloquant": _bloquant(ligne),
             "point": titre[:160],
             "statut": "non_verifiable",
@@ -78,16 +90,16 @@ def verifier(etat: dict) -> tuple[list[str], list[str]]:
         if st == "sans_objet":
             if not str(p.get("preuve", "")).strip():
                 erreurs.append(f"{pid}: sans_objet sans preuve (citer le fichier qui montre l'absence de la fonctionnalité)")
-            if p.get("type") == "Axel" and p.get("par") != "Axel":
-                erreurs.append(f"{pid}: point [Axel] sans_objet sans « par »: « Axel »")
+            if p.get("type") in ("Responsable", "Axel") and not _personne(p.get("par")):
+                erreurs.append(f"{pid}: point [Responsable] sans_objet sans « par » : nom de la personne qui a décidé")
         if st == "vert":
             if not str(p.get("preuve", "")).strip():
                 erreurs.append(f"{pid}: vert sans preuve")
-            if p.get("type") == "Axel" and p.get("par") != "Axel":
-                erreurs.append(f"{pid}: point [Axel] vert sans « par »: « Axel »")
+            if p.get("type") in ("Responsable", "Axel") and not _personne(p.get("par")):
+                erreurs.append(f"{pid}: point [Responsable] vert sans « par » : nom de la personne qui a décidé")
         d = p.get("derogation")
-        if d is not None and not (d.get("raison") and d.get("date") and d.get("par") == "Axel"):
-            erreurs.append(f"{pid}: dérogation incomplète (raison, date, par: Axel)")
+        if d is not None and not (d.get("raison") and d.get("date") and _personne(d.get("par"))):
+            erreurs.append(f"{pid}: dérogation incomplète (raison, date, par: nom de la personne)")
             d = None
         if p.get("bloquant", True) and st not in ("vert", "sans_objet") and not d:
             bloquants.append(f"{pid} [{p.get('type')}] {st} : {p.get('point', '')}")

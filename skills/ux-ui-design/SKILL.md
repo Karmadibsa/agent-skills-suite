@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu. Pour un seul formulaire, graphique, composant réutilisable ou effet, privilégier le spécialiste concerné.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "3.14.0"
+  version: "3.15.0"
   standard: "agentskills.io"
 ---
 
@@ -55,7 +55,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/12-coga-humain-ia-ethique-i18n.md | Recommandations cognitives W3C COGA, guidage des interactions Humain-IA, prévention des Dark Patterns, internationalisation (LTR/RTL) & gestion de l'état déconnecté. | Interfaces intégrant de l'IA, applications internationales ou public spécifique |
 | references/13-conventions-icones-visionneuse.md | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de visionneuse photo accessible | Dès qu'un écran utilise des actions en icône ou affiche des photos en grand |
 | references/14-largeur-et-mise-en-page.md | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de page, colonne de lecture 45–75 caractères, quand un conteneur étroit est légitime, grilles asymétriques, fond perdu, images débordantes | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un contenu est « au centre » avec du vide autour |
-| references/15-signatures-slop-detectables.md | Catalogue S1–S33 des signatures d'interface générée par IA (dont squelette `S28`, platitude stérile `S29` et mot coupé en titre `S30`) : pourquoi ça se voit, quoi faire à la place, comment le détecter | Audit « ça fait IA » ou vérification d’un signal sur le rendu |
+| references/15-signatures-slop-detectables.md | Catalogue S1–S35 des signatures d'interface générée par IA (dont squelette `S28`, platitude stérile `S29` et mot coupé en titre `S30`) : pourquoi ça se voit, quoi faire à la place, comment le détecter | Audit « ça fait IA » ou vérification d’un signal sur le rendu |
 | references/16-brief-et-gabarits.md | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lire`, `exposer`), gabarits HTML/CSS prêts à l'emploi | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qui fait « générée » |
 | references/17-audit-code-et-plans.md | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécutables par un autre agent (drapeaux DÉCISION et TOUCHE-DS), contrôles K1–K30 du détecteur de code, contrôles manuels, crédits UNSLOP | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 | references/18-socle-excellence-et-actions.md | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
@@ -65,6 +65,7 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/22-composer-par-le-geste.md | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans charte |
 | references/23-confiance-calibree-et-credibilite.md | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve sociale factice et friction graduée (#109) | Aide à la décision, fonction IA, scores, données sensibles ou parcours d'engagement |
 | references/24-facteurs-humains-ergonomie-et-inclusion.md | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation (#71, #91) et retour sensoriel opt-in (#95) | Usage long, prévention d'erreurs critiques, inclusion élargie ou réglage du design émotionnel |
+| references/25-heros-familles-et-premier-ecran.md | Seize familles de hero (quand choisir, pièce maîtresse, mobile, échec typique), règle du premier écran « une idée, une preuve, une action » et recette | Ouverture d’une vitrine à créer ou refaire ; « le hero est moche », « trop chargé », « ça fait IA » |
 
 ## Skills spécialisés de la même famille
 
@@ -113,7 +114,7 @@ Lire le brief, le profil du projet et le système existant. Réutiliser les gest
 ## Dessiner la décision
 
 1. Partir d’un contenu vérifiable ou d’un exemple explicitement fictif. Quel objet faut-il voir, quelle action faut-il pouvoir faire, quel changement prouve qu’elle a réussi ? Sur une page de lecture, la preuve peut être un passage ou une figure.
-2. Pour sortir d’une composition générique, consulter la fiche 22. Essayer deux ordres de lecture sur le même contenu. Si retirer l’effet et changer le titre suffit à vendre un autre produit, revoir la structure. Les gabarits servent de ressources techniques.
+2. Pour sortir d’une composition générique, consulter la fiche 22. Essayer deux ordres de lecture sur le même contenu. Si retirer l’effet et changer le titre suffit à vendre un autre produit, revoir la structure. Les gabarits servent de ressources techniques. Pour l’ouverture d’une vitrine, suivre la fiche 25.
 3. Décliner l’état nominal, puis les cas pertinents parmi vide, chargement, erreur récupérable, hors ligne, données longues et permissions limitées. Éviter les faux contrôles et les chiffres inventés. Le module de retours est réservé aux contextes de test prévus par le profil ou la demande.
 4. Regrouper par proximité et alignement avant d’ajouter des cadres. Réserver les panneaux persistants aux tâches simultanées. Sur mobile, préserver l’état clé et l’action prioritaire à portée de main. Avec zoom ou clavier ouvert, laisser défiler pour garder toute l’information accessible.
 5. Distinguer action principale, lien et sélection par la composition, le contraste et un signe d’état. Réserver les capsules à un usage identifié ou à une charte qui les justifie. Vérifier à petite taille et sans couleur que le choix actif reste perceptible.

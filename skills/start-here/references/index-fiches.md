@@ -105,7 +105,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/format-spec.md` | Gabarit de `spec.md`, limite de 3 questions, champs « À FOURNIR », exemple | Étape 1, dès qu'il faut écrire ou relire un cahier des charges |
 | `references/format-lot.md` | Gabarit d'un lot, règles de découpage, parallélisme `[P]`, contexte copié, modèle petit ou fort | Étape 3, à chaque création de lot |
 | `references/choix-du-skill.md` | Table de routage livrable vers skill, ordre de décision, cas de conflit ou d'absence | Étape 3, pour remplir le champ `skill` |
-| `references/relais.md` | `BLOQUE.md`, `DEBLOCAGE.md`, compte rendu de lot télégraphique, fiche de décision pour Axel | Étapes 5 à 7, dès qu'un lot bloque ou se termine |
+| `references/relais.md` | `BLOQUE.md`, `DEBLOCAGE.md`, compte rendu de lot télégraphique, fiche de décision pour le responsable | Étapes 5 à 7, dès qu'un lot bloque ou se termine |
 | `references/compat-opencode.md` | Utilisation avec OpenCode, Claude Code, Spec Kit ; ce qui reste à vérifier au pilote | Quand on lance les lots avec un outil précis |
 
 ## oss-governance
@@ -269,7 +269,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/12-coga-humain-ia-ethique-i18n.md` | Recommandations cognitives W3C COGA, guidage des interactions Humain-IA, prévention des Dark Patterns, intern… | Interfaces intégrant de l'IA, applications internationales ou public… |
 | `references/13-conventions-icones-visionneuse.md` | Table de conventions d'icônes à fixer en début de projet (quand une icône seule est acceptable), modèle de vi… | Dès qu'un écran utilise des actions en icône ou affiche des photos en… |
 | `references/14-largeur-et-mise-en-page.md` | Usage de la largeur d'écran : part de largeur, marges et colonnes attendues à 1280, 1440, 1920 px par type de… | Toute page web ou écran desktop, avant de fixer la grille ; dès qu'un… |
-| `references/15-signatures-slop-detectables.md` | Catalogue S1–S33 des signatures d'interface générée par IA (dont squelette `S28`, platitude stérile `S29` et… | Audit « ça fait IA » ou vérification d’un signal sur le rendu |
+| `references/15-signatures-slop-detectables.md` | Catalogue S1–S35 des signatures d'interface générée par IA (dont squelette `S28`, platitude stérile `S29` et… | Audit « ça fait IA » ou vérification d’un signal sur le rendu |
 | `references/16-brief-et-gabarits.md` | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lir… | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qu… |
 | `references/17-audit-code-et-plans.md` | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérif… | Audit « ça fait IA » d'un dépôt existant, revue de code front avant l… |
 | `references/18-socle-excellence-et-actions.md` | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre comma… | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« p… |
@@ -279,6 +279,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/22-composer-par-le-geste.md` | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans ch… |
 | `references/23-confiance-calibree-et-credibilite.md` | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve social… | Aide à la décision, fonction IA, scores, données sensibles ou parcour… |
 | `references/24-facteurs-humains-ergonomie-et-inclusion.md` | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation… | Usage long, prévention d'erreurs critiques, inclusion élargie ou régl… |
+| `references/25-heros-familles-et-premier-ecran.md` | Seize familles de hero (quand choisir, pièce maîtresse, mobile, échec typique), règle du premier écran « une… | Ouverture d’une vitrine à créer ou refaire ; « le hero est moche », «… |
 
 ## Compléments externes (facultatifs)
 

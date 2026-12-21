@@ -88,8 +88,8 @@ Avant toute maquette ou refonte, établir cette matrice (statut de **proposition
 Quand la reprise est suivie par étapes (projet à remettre en ligne, refonte, passation), la checklist de la porte 0 (`assets/portes/07-reprise-projet.md` de ce skill, copie de `docs/atelier-open-claude/checklists/`) devient un fichier d'état. Sans cette demande, ne pas l'imposer : un correctif ponctuel n'en a pas besoin.
 
 1. `python scripts/porte.py init <skills>/start-here/assets/portes/07-reprise-projet.md --etat .portes/reprise.json` crée l'état, tous les points `non_verifiable`.
-2. Remplir en **lecture seule** : un point passe `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure). Un point non vérifié reste `non_verifiable` avec la raison (« Non fait : projet non lançable »). Un point `[Axel]` ne passe vert qu'avec `"par": "Axel"`.
-3. Une dérogation est écrite par Axel : `{"raison", "date", "par": "Axel"}`.
+2. Remplir en **lecture seule** : un point passe `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure). Un point non vérifié reste `non_verifiable` avec la raison (« Non fait : projet non lançable »). Un point `[Responsable]` ne passe vert qu'avec `"par": "<nom de la personne>"`.
+3. Une dérogation est écrite par le responsable : `{"raison", "date", "par": "<nom de la personne>"}`.
 4. `python scripts/porte.py check .portes/reprise.json` liste ce qui bloque encore ; `resume` compte par type. Annoncer au retour : verts prouvés, bloquants restants, `Non fait`.
 
 Les autres portes suivent la même méthode : voir `portes-par-etape.md`. Si `scripts/porte.py` est absent du projet repris, copier celui de `assets/portes/porte.py`, ou à défaut le dire et tenir le même tableau à la main dans `.portes/reprise.md`, sans l'inventer.

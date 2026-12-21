@@ -2,9 +2,9 @@
 
 Statut : proposition, révisée le 2026-12-19. Source des seuils actuels : `05-portes-et-checklists.md` (porte 5). Vérificateur : `07-verificateurs.md`, ligne « Performance et sobriété », skill `qa-perf-observability`.
 
-Légende : **[Auto]** script, **[Relecture]** Claude avec preuve, **[Axel]** ton œil ou ta décision. **Bloquant** par défaut, *(conseillé)* sinon. Chaque point donne la preuve attendue. Pas de vert sans preuve ; « non vérifiable » compte comme rouge. Dérogation : seulement par Axel, écrite dans `PORTES.md` (raison + date).
+Légende : **[Auto]** script, **[Relecture]** Claude avec preuve, **[Responsable]** ton œil ou ta décision. **Bloquant** par défaut, *(conseillé)* sinon. Chaque point donne la preuve attendue. Pas de vert sans preuve ; « non vérifiable » compte comme rouge. Dérogation : seulement par le responsable, écrite dans `PORTES.md` (raison + date).
 
-Origine des chiffres, notée à chaque budget : **[Source]** = vérifié sur une page officielle (liste en fin de fichier) ; **[Choix]** = seuil du projet, sans source officielle, à valider par Axel.
+Origine des chiffres, notée à chaque budget : **[Source]** = vérifié sur une page officielle (liste en fin de fichier) ; **[Choix]** = seuil du projet, sans source officielle, à valider par le responsable.
 
 ---
 
@@ -46,7 +46,7 @@ Seuils « bon », au 75e centile des chargements, mobile et ordinateur séparés
 
 ## 4. Budgets concrets
 
-Mesurés sur chaque page principale, chargement à froid, **octets transférés (compressés)**. Les seuils [Choix] sont des propositions à valider par Axel : aucune source officielle ne fixe de poids de page « bon ». Dépassement = écrire l'écart et sa raison ; il ne passe qu'avec dérogation écrite pour les points bloquants.
+Mesurés sur chaque page principale, chargement à froid, **octets transférés (compressés)**. Les seuils [Choix] sont des propositions à valider par le responsable du projet : aucune source officielle ne fixe de poids de page « bon ». Dépassement = écrire l'écart et sa raison ; il ne passe qu'avec dérogation écrite pour les points bloquants.
 
 | Budget | Seuil | Statut | Origine |
 | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ Mesurés sur chaque page principale, chargement à froid, **octets transférés 
 - [Relecture] **Conditions EcoIndex ≠ conditions Lighthouse mobile.** Le service ecoindex.fr mesure avec Chrome sans interface, session vierge, fenêtre 1920×1080, attente 3 s, défilement jusqu'en bas, attente 3 s, connexion modélisée « ADSL Wi-Fi » sur poste fixe (la 4G n'est pas gérée). Écrire dans le rapport quel outil et quelles conditions ont produit le score. Preuve : mention dans le rapport. *Bloquant.* [Source : ecoindex.fr]
 - [Relecture] Ne comparer que des pages de même type ; le score est un ordre de grandeur, pas une mesure précise, et ne dit rien de la maturité d'éco-conception. Preuve : rapport. *Bloquant.* [Source : ecoindex.fr]
 - [Auto] Service ecoindex.fr : limite de 10 tests par jour et par domaine (429 = limite atteinte, 403 = blocage anti-robot). Prévoir la mesure locale plutôt que de relancer en boucle. *(conseillé)* [Source : ecoindex.fr]
-- [Axel] Dérogation d'EcoIndex (ex. portfolio photo où les images sont le contenu) : décision écrite dans `PORTES.md`. *Seule voie pour passer avec un B ou moins.*
+- [Responsable] Dérogation d'EcoIndex (ex. portfolio photo où les images sont le contenu) : décision écrite dans `PORTES.md`. *Seule voie pour passer avec un B ou moins.*
 
 ## 6. RGESN (référentiel d'éco-conception)
 
@@ -83,7 +83,7 @@ Le RGESN (version 2024, présenté le 17 mai 2024) compte **78 critères** avec 
 Ce n'est **pas** un score et il n'a pas de seuil chiffré : on ne peut pas le « passer » par script.
 
 - [Relecture] Pour chaque critère du RGESN 2024 applicable à un site vitrine ou à une application web (Frontend, Contenus, UX/UI, Architecture, Hébergement, Spécifications, Stratégie), statut : respecté / non respecté / non applicable avec raison, preuve à l'appui. Preuve : tableau critère par critère dans `docs/`. *Bloquant pour le tableau rempli ; la conformité de chaque critère est une décision (voir ci-dessous).*
-- [Axel] Tu arbitres les critères non respectés : acceptés, corrigés ou non applicables. Aucun seuil de conformité du RGESN n'a été trouvé dans les sources consultées : le seuil de réussite est donc **ton choix**, écrit dans `PORTES.md`. *Bloquant.*
+- [Responsable] Tu arbitres les critères non respectés : acceptés, corrigés ou non applicables. Aucun seuil de conformité du RGESN n'a été trouvé dans les sources consultées : le seuil de réussite est donc **ton choix**, écrit dans `PORTES.md`. *Bloquant.*
 - [Relecture] Points RGESN les plus souvent concernés par le web, à cocher dans le tableau (formulation du projet, à rattacher aux numéros officiels lors du remplissage, je n'ai pas lu la liste des 78 critères) : pas de lecture automatique de médias, pas de défilement infini imposé, pas de ressources inutiles chargées, compatibilité avec des navigateurs et appareils anciens, durée de vie des données/images maîtrisée. *Bloquant pour la présence dans le tableau.*
 - [Relecture] Déclaration d'éco-conception : le cadre prévoit qu'on puisse publier une déclaration ; décider si le projet en publie une. Preuve : décision dans `PORTES.md`. *(conseillé)*
 
@@ -117,7 +117,7 @@ Par rapport aux seuils et méthodes actuels (`05`, `07`, skill `qa-perf-observab
 3. **« Profil mobile » précisé** : throttling simulé par défaut de Lighthouse (150 ms, 1,6 Mbit/s, CPU ×4). Le skill 02 parle de « Slow 3G » en DevTools : ce n'est pas le réglage par défaut de Lighthouse (« Slow 4G » simulé), j'ai donc écrit les valeurs réelles.
 4. **EcoIndex : conditions distinguées de Lighthouse** (ecoindex.fr : 1920×1080, ADSL Wi-Fi, session vierge, 10 tests/jour/domaine). La porte 5 laissait croire à un même profil mobile pour tout.
 5. **INP ajouté** à la porte comme point de relecture (seuil 200 ms) car Lighthouse ne le mesure pas en chargement ; seuils LCP/INP/CLS confirmés sur web.dev.
-6. **RGESN** : remplacé « DINUM/Arcep » (skill 02) par ce que disent les sources : publié par l'Arcep et l'Arcom avec l'ADEME, 78 critères, 9 familles côté DINUM. Pas de seuil chiffré : la conformité devient une **décision d'Axel** avec tableau critère par critère, au lieu d'un faux point [Auto].
+6. **RGESN** : remplacé « DINUM/Arcep » (skill 02) par ce que disent les sources : publié par l'Arcep et l'Arcom avec l'ADEME, 78 critères, 9 familles côté DINUM. Pas de seuil chiffré : la conformité devient une **décision du responsable** avec tableau critère par critère, au lieu d'un faux point [Auto].
 7. **Budgets chiffrés ajoutés**, chacun étiqueté Source ou Choix. Le seul chiffre sourcé est 170 Ko de ressources critiques (web.dev, repère ancien) ; les autres sont des propositions. Le « poids < 1 Mo » reste *(conseillé)* comme dans la porte 5.
 8. **Pièges ajoutés** (cache, consentement, redirections, défilement, dérive de version).
 
@@ -131,7 +131,7 @@ Par rapport aux seuils et méthodes actuels (`05`, `07`, skill `qa-perf-observab
 - **Caractère obligatoire du RGESN** : non indiqué sur la page Arcep consultée.
 - **Option de médiane en CI** (`assert` / `numberOfRuns` de Lighthouse CI) et syntaxe de `budget.json` : non vérifiées.
 - **Plugin `lighthouse-plugin-ecoindex`** : mode et conditions de mesure par défaut, dernière version et date (« septembre 2026 » dans `05`) non confirmés ; la page consultée ne les donne pas.
-- **Valeurs [Choix]** (requêtes ≤ 30, images ≤ 150/250 Ko, polices ≤ 100 Ko, DOM < 700, bonne pratique `fetchpriority`) : sans source officielle ; à valider par Axel ou à mesurer sur un projet réel.
+- **Valeurs [Choix]** (requêtes ≤ 30, images ≤ 150/250 Ko, polices ≤ 100 Ko, DOM < 700, bonne pratique `fetchpriority`) : sans source officielle ; à valider par le responsable ou à mesurer sur un projet réel.
 - **Aucune mesure réelle** n'a été faite : cette checklist n'a pas été testée sur un site.
 
 ## Sources consultées

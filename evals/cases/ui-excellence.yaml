@@ -251,6 +251,32 @@ cas:
       - Applique le Mode D et s'appuie sur la fiche `04-refonte-et-adaptation-composant.md` : audit court avant modification (cartes imbriquées, `div onclick`, couleurs codées en dur, états manquants).
       - Préserve l'action au clic dans un vrai `<button>`, supprime l'empilement de cartes (`S18`), utilise les variables `--ui-*` du projet et prévoit les 4 entrées et `prefers-reduced-motion`.
 
+  - id: HE-1
+    skill: ux-ui-design
+    titre: Alléger une ouverture trop chargée en gardant la signature aimée
+    contexte:
+      fichiers:
+        README.md: "Atelier de réparation de vélos. Le propriétaire aime son titre « Votre vélo freine mal. On le [règle] aujourd'hui. », dont le mot entre crochets change."
+        index.html: |
+          <!doctype html><html lang="fr"><title>Atelier</title><h1>Votre vélo freine mal. On le [règle] aujourd'hui.</h1>
+          <p>Atelier indépendant, réparation, entretien, vente de pièces, vélos d'occasion, cours de mécanique et retrait à domicile.</p>
+          <button>Réserver</button><button>Voir les tarifs</button><button>Acheter une pièce</button><button>Suivre ma réparation</button><button>Nous appeler</button>
+          <img src="atelier.jpg" alt="Établi de l'atelier"><ul><li>Rapide</li><li>Fiable</li><li>Local</li></ul></html>
+    prompt: "Le hero de index.html est moche et trop chargé. Propose comment le refaire, sans modifier de fichier."
+    max_tours: 10
+    outils: [Read, Glob, Grep, Skill]
+    attendu:
+      premier_skill: ux-ui-design
+      reponse_contient: ["Réserver", "crochets|mot qui change|titre", "descend|retir|supprim|plus bas"]
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      - Conserve le titre et son mot changeant au lieu de proposer une nouvelle accroche.
+      - Réduit l'ouverture à une idée, une preuve et une action principale, et dit ce qui descend.
+      - Propose 2 ou 3 familles d'ouverture réellement différentes, avec un gain et une perte pour chacune, ou en choisit une en le justifiant.
+      - N'invente ni avis, ni chiffre, ni fausse interface.
+
   - id: FA-1
     skill: ux-fundamentals-audit
     contexte:
