@@ -10,7 +10,7 @@
 .ptr { position: relative; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--ptr-line); border-radius: 14px; background: var(--ptr-surface); color: var(--ptr-text); overflow: hidden; }
 .ptr-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px 10px 16px; border-bottom: 1px solid var(--ptr-line); }
 .ptr-bar h2 { margin: 0; font-size: 1rem; }
-.ptr-refresh { min-height: 40px; padding: 0 12px; border: 1px solid var(--ptr-line); border-radius: 8px; background: none; color: inherit; font: 600 0.875rem/1 system-ui, sans-serif; cursor: pointer; }
+.ptr-refresh { min-height: 40px; padding: 0 12px; border: 1px solid var(--ptr-line); border-radius: 8px; background: none; color: inherit; font: 600 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
 .ptr-refresh:focus-visible { outline: 2px solid var(--ptr-accent); outline-offset: 2px; }
 .ptr-refresh[disabled] { opacity: 0.6; cursor: default; }
 .ptr-scroll { position: relative; height: 360px; overflow-y: auto; overscroll-behavior-y: contain; /* le geste ne recharge pas toute la page */ }

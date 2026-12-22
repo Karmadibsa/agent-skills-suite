@@ -5,7 +5,7 @@
   --fr-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
   --fr-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14)));
   --fr-ok: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
-  --fr-warn: var(--ui-chart-2, light-dark(#9a4d09, #f0a25c));
+  --fr-warn: color-mix(in srgb, var(--ui-chart-4, light-dark(#9a4d09, #f0a25c)) 74%, var(--ui-text, light-dark(#1c1b19, #ecebe7)));
   --fr-stale: var(--ui-danger, light-dark(#b42318, #f08a7a));
   --fr-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
@@ -20,7 +20,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--fr-surface);
   color: var(--fr-text);
-  font: 400 0.9375rem/1.4 system-ui, sans-serif;
+  font: 400 0.9375rem/1.4 var(--ui-font-ui, system-ui, sans-serif);
 }
 .fresh-badge {
   display: inline-flex;
@@ -42,7 +42,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: none;
   color: var(--fr-text);
-  font: 600 0.875rem/1 system-ui, sans-serif;
+  font: 600 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
   transition: border-color var(--ui-dur-fast, 120ms) ease-out;
 }

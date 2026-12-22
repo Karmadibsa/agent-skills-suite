@@ -9,11 +9,13 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
 <link rel="stylesheet" href="sheet.css">
-<style>.demo-btn { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: light-dark(#1c1b19, #ecebe7); color: light-dark(#f6f5f2, #1c1b19); font: 600 1rem/1 system-ui, sans-serif; cursor: pointer; }</style>
+<style>.lieux { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--demo-line); } .lieux li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--demo-line); } .lieux span { color: var(--demo-muted); }</style>
 </head>
 <body>
-  <main class="demo-center">
-    <div style="display:grid;gap:16px;justify-items:center">
+  <main class="demo-prose">
+    <h2>Ressourceries près de chez vous</h2>
+    <p>Adresses fictives. Le bouton ouvre les filtres : feuille à tirer sur téléphone, panneau latéral sur ordinateur.</p>
+    <div>
       <div data-snippet>
         <button type="button" class="demo-btn" data-sheet-open="filters">Filtres</button>
         <dialog class="sheet" id="filters" aria-labelledby="filters-title">
@@ -30,7 +32,12 @@
           </div>
         </dialog>
       </div>
-      <p class="demo-hint">Sur téléphone : tirez la poignée vers le haut ou vers le bas.<br>Sur ordinateur : panneau latéral.</p>
+      <ul class="lieux">
+        <li><strong>La Remise</strong><span>1,2 km · ouvert</span></li>
+        <li><strong>Atelier des Quais</strong><span>2,8 km · ouvert</span></li>
+        <li><strong>Le Grenier vert</strong><span>4,1 km · ferme à 18 h</span></li>
+        <li><strong>Seconde main du Port</strong><span>12 km · fermé</span></li>
+      </ul>
     </div>
   </main>
 

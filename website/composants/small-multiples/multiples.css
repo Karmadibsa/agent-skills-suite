@@ -17,7 +17,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--sm-surface);
   color: var(--sm-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 14px;
 }
@@ -40,7 +40,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: inherit;
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .sm-btn:hover { background: var(--sm-bg); }
@@ -97,11 +97,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sm-path {
-    stroke-dasharray: 1;
+  .sm-svg {
     animation: sm-draw 680ms var(--ui-ease-out, cubic-bezier(0.22, 1, 0.36, 1)) backwards;
   }
-  @keyframes sm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sm-draw { from { clip-path: inset(-6px 100% -6px 0); } to { clip-path: inset(-6px -6px -6px 0); } }
 }
 @media (prefers-reduced-motion: reduce) {
   .sm-tile, .sm-btn { transition: none; }

@@ -7,15 +7,15 @@
   --ui-font-mono: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
 
   /* Surfaces et texte (suivent color-scheme: light dark / data-theme) */
-  --ui-bg: light-dark(#FFFFFF, #130D1B);
+  --ui-bg: light-dark(#FBF4E6, #130D1B);
   --ui-surface: light-dark(#FFFFFF, #221830);
   --ui-text: light-dark(#1A1220, #FFF6E6);
   --ui-muted: light-dark(#5C5266, #C9BFD3);
   --ui-line: light-dark(rgba(26, 18, 32, 0.14), rgba(255, 246, 230, 0.16));
-  --ui-accent: light-dark(#D23A14, #FFC21F);
+  --ui-accent: light-dark(#C93510, #FFC21F);
   --ui-accent-text: light-dark(#FFFFFF, #1A1220);
   --ui-danger: light-dark(#B42318, #FCA5A5);
-  --ui-success: light-dark(#1E824C, #6EE7B7);
+  --ui-success: light-dark(#1B7544, #6EE7B7);
   --ui-scrim: light-dark(rgba(8, 13, 16, 0.42), rgba(4, 7, 9, 0.68));
 
   /* Élévation : 3 niveaux au plus */

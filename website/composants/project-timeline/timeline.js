@@ -4,14 +4,14 @@
     { name: 'Cadrage & maquettes', start: 0, dur: 2, status: 'done', label: 'Livré · S1–S2' },
     { name: 'API & base SQL', start: 1.5, dur: 2.5, status: 'late', label: 'En retard · S2–S4' },
     { name: 'Composants UI', start: 2, dur: 3, status: 'active', label: 'En cours · S3–S5' },
-    { name: 'Tests clavier E2E', start: 4.5, dur: 2, status: 'active', label: 'Planifié · S5–S7' },
-    { name: 'Mise en ligne', start: 6.5, dur: 1.5, status: 'active', label: 'Jalon · S7–S8' },
+    { name: 'Tests clavier E2E', start: 4.5, dur: 2, status: 'plan', label: 'Planifié · S5–S7' },
+    { name: 'Mise en ligne', start: 6.5, dur: 1.5, status: 'plan', label: 'Jalon · S7–S8' },
   ];
 
   const SCALES = {
     week: { cols: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'], span: 5, offset: 2, today: 2.4 },
-    month: { cols: ['Sem. 1', 'Sem. 2', 'Sem. 3', 'Sem. 4', 'Sem. 5', 'Sem. 6'], span: 6, offset: 0, today: 2.6 },
-    quarter: { cols: ['Mois 1', 'Mois 2', 'Mois 3'], span: 8, offset: 0, today: 2.6 },
+    month: { cols: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8'], span: 8, offset: 0, today: 2.6 },
+    quarter: { cols: ['Mois 1', 'Mois 2', 'Mois 3'], span: 12, offset: 0, today: 2.6 },
   };
 
   document.querySelectorAll('[data-timeline]').forEach((root) => {
@@ -61,10 +61,11 @@
         if (cw > 2) {
           const bar = document.createElement('button');
           bar.type = 'button';
-          bar.className = `tl-bar${t.status === 'done' ? ' is-done' : t.status === 'late' ? ' is-late' : ''}`;
+          bar.className = `tl-bar${t.status === 'done' ? ' is-done' : t.status === 'late' ? ' is-late' : t.status === 'plan' ? ' is-plan' : ''}`;
           bar.style.left = `${cl.toFixed(1)}%`;
           bar.style.width = `${cw.toFixed(1)}%`;
-          bar.textContent = t.label;
+          // Seul le statut s'écrit dans la barre : l'axe donne déjà les semaines
+          bar.textContent = t.label.split(' · ')[0];
           bar.setAttribute('aria-label', `${t.name} : ${t.label}`);
           const inspect = () => {
             readout.innerHTML = `<strong>${t.name}</strong> — ${t.label}`;

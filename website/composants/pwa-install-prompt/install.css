@@ -30,10 +30,10 @@
 .pi[hidden] { display: none; }
 .pi.is-entering { transform: translateY(24px); opacity: 0; }
 .pi-icon { grid-row: span 2; width: 48px; height: 48px; border-radius: 12px; background: var(--pi-icon, #2f6fde); }
-.pi strong { font: 650 1rem/1.3 system-ui, sans-serif; }
-.pi p { margin: 0; color: var(--pi-muted); font: 0.875rem/1.4 system-ui, sans-serif; }
+.pi strong { font: 650 1rem/1.3 var(--ui-font-ui, system-ui, sans-serif); }
+.pi p { margin: 0; color: var(--pi-muted); font: 0.875rem/1.4 var(--ui-font-ui, system-ui, sans-serif); }
 .pi-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-.pi-actions button { min-height: 44px; padding: 0 16px; border-radius: 10px; font: 600 0.9375rem/1 system-ui, sans-serif; cursor: pointer; }
+.pi-actions button { min-height: 44px; padding: 0 16px; border-radius: 10px; font: 600 0.9375rem/1 var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
 .pi-later { border: 1px solid var(--pi-line); background: none; color: var(--pi-text); }
 .pi-install { border: 0; background: var(--pi-accent); color: var(--pi-accent-ink); }
 .pi-actions button:focus-visible { outline: 2px solid var(--pi-focus); outline-offset: 2px; }

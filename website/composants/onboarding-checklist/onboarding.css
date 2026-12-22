@@ -9,7 +9,7 @@
   --ob-success: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
 }
 
-.ob-wrap { width: min(560px, 100%); margin: 0; font: 400 0.9375rem/1.45 system-ui, sans-serif; color: var(--ob-text); }
+.ob-wrap { width: min(560px, 100%); margin: 0; font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif); color: var(--ob-text); }
 
 .ob-card {
   padding: 20px;
@@ -43,7 +43,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: inherit;
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .ob-icon-btn:hover,

@@ -37,12 +37,12 @@
 }
 
 :root {
-  --demo-bg: var(--ui-bg, light-dark(#FFFFFF, #130D1B));
+  --demo-bg: var(--ui-bg, light-dark(#FBF4E6, #130D1B));
   --demo-surface: var(--ui-surface, light-dark(#FFFFFF, #221830));
   --demo-text: var(--ui-text, light-dark(#1A1220, #FFF6E6));
   --demo-muted: var(--ui-muted, light-dark(#5C5266, #C9BFD3));
   --demo-line: var(--ui-line, light-dark(rgba(26, 18, 32, 0.14), rgba(255, 246, 230, 0.16)));
-  --demo-accent: var(--ui-accent, light-dark(#D23A14, #FFC21F));
+  --demo-accent: var(--ui-accent, light-dark(#C93510, #FFC21F));
   --demo-accent-text: var(--ui-accent-text, light-dark(#FFFFFF, #1A1220));
 }
 

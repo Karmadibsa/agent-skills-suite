@@ -17,7 +17,7 @@
   width: 88px;
   border: 0;
   color: var(--ui-accent-text, #fff);
-  font: 600 0.875rem/1.2 system-ui, sans-serif;
+  font: 600 0.875rem/1.2 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .swa-actions [data-action="archive"] { background: var(--swa-archive); }

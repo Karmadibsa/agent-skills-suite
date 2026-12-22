@@ -19,7 +19,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--fc-surface);
   color: var(--fc-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
 }
 
 .fc-views { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -30,7 +30,7 @@
   border-radius: 999px;
   background: transparent;
   color: var(--fc-muted);
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .fc-views button[aria-pressed="true"] {
@@ -59,7 +59,7 @@
   border-radius: 4px;
   background: transparent;
   color: var(--fc-muted);
-  font: 600 1rem/1 system-ui, sans-serif;
+  font: 600 1rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .fc-chip button:hover { color: var(--fc-text); background: var(--fc-surface); }
@@ -72,7 +72,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: var(--fc-surface);
   color: var(--fc-text);
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .fc-clear[hidden] { display: none; }

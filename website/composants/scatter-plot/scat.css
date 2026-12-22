@@ -5,13 +5,14 @@
   --scat-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
   --scat-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
   --scat-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
-  --scat-c1: light-dark(#2f6fde,#6d9cf0); --scat-c2: light-dark(#1e824c,#6ee7b7); --scat-c3: light-dark(#b45309,#fbbf24); --scat-c4: light-dark(#7c3aed,#c4b5fd);
+  --scat-c1: var(--ui-chart-2, light-dark(#2f6fde,#6d9cf0)); --scat-c2: var(--ui-chart-3, light-dark(#1e824c,#6ee7b7)); --scat-c3: var(--ui-chart-4, light-dark(#b45309,#fbbf24)); --scat-c4: var(--ui-chart-5, light-dark(#7c3aed,#c4b5fd));
 }
-.scat { margin: 0; color: var(--scat-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
-.scat-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.scat { margin: 0; color: var(--scat-text); font: 400 0.9375rem/1.4 var(--ui-font-ui, system-ui, sans-serif); }
+.scat-title { margin: 0 0 4px; font: 650 1.125rem/1.3 var(--ui-font-display, system-ui, sans-serif); text-wrap: balance; }
 .scat-sub { margin: 0 0 12px; color: var(--scat-muted); font-size: 0.875rem; }
-.scat svg { display: block; width: 100%; height: auto; overflow: visible; }
-.scat svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.scat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.scat svg.fluide { width: calc(100% - 66px); margin-left: 52px; height: 256px; } /* positions en % : les textes gardent leur taille à toute largeur */
+.scat svg text { fill: currentColor; font: 400 12px var(--ui-font-ui, system-ui, sans-serif); }
 .scat .t-muted { fill: var(--scat-muted); }
 .scat .t-strong { font-weight: 650; }
 .scat .axis { stroke: var(--scat-line); stroke-width: 1; }

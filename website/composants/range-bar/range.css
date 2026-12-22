@@ -16,7 +16,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--rb-surface);
   color: var(--rb-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 14px;
 }
@@ -28,7 +28,7 @@
 .rb-row {
   width: 100%;
   display: grid;
-  grid-template-columns: 112px 44px minmax(0, 1fr) 44px;
+  grid-template-columns: 172px 52px minmax(0, 1fr) 52px;
   align-items: center;
   gap: 10px;
   min-height: 40px;
@@ -70,8 +70,9 @@
 .rb-readout strong { color: var(--rb-text); }
 
 @media (max-width: 480px) {
-  .rb-row { grid-template-columns: 1fr 44px 44px; gap: 6px; }
-  .rb-track { grid-column: 1 / -1; }
+  .rb-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 4px; }
+  .rb-track { grid-column: 1 / -1; order: 1; }
+  .rb-num-max::before { content: "à "; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

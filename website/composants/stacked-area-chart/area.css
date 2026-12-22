@@ -5,13 +5,14 @@
   --area-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
   --area-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
   --area-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
-  --area-c1: light-dark(#2f6fde,#6d9cf0); --area-c2: light-dark(#1e824c,#6ee7b7); --area-c3: light-dark(#b45309,#fbbf24); --area-c4: light-dark(#7c3aed,#c4b5fd);
+  --area-c1: var(--ui-chart-2, light-dark(#2f6fde,#6d9cf0)); --area-c2: var(--ui-chart-3, light-dark(#1e824c,#6ee7b7)); --area-c3: var(--ui-chart-4, light-dark(#b45309,#fbbf24)); --area-c4: var(--ui-chart-5, light-dark(#7c3aed,#c4b5fd));
 }
-.area { margin: 0; color: var(--area-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
-.area-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.area { margin: 0; color: var(--area-text); font: 400 0.9375rem/1.4 var(--ui-font-ui, system-ui, sans-serif); }
+.area-title { margin: 0 0 4px; font: 650 1.125rem/1.3 var(--ui-font-display, system-ui, sans-serif); text-wrap: balance; }
 .area-sub { margin: 0 0 12px; color: var(--area-muted); font-size: 0.875rem; }
-.area svg { display: block; width: 100%; height: auto; overflow: visible; }
-.area svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.area svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.area svg.fluide { width: calc(100% - 144px); margin-left: 32px; height: 230px; } /* positions en % : les textes gardent leur taille à toute largeur */
+.area svg text { fill: currentColor; font: 400 12px var(--ui-font-ui, system-ui, sans-serif); }
 .area .t-muted { fill: var(--area-muted); }
 .area .t-strong { font-weight: 650; }
 .area .axis { stroke: var(--area-line); stroke-width: 1; }

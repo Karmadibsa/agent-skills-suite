@@ -26,12 +26,12 @@
       const med = pct(r.med);
 
       btn.innerHTML = `<span class="rb-name">${r.name}</span>
-        <span class="rb-num">${r.min} m</span>
+        <span class="rb-num">${r.min} min</span>
         <span class="rb-track" aria-hidden="true">
           <span class="rb-span" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></span>
           <span class="rb-med" style="left:${med.toFixed(1)}%"></span>
         </span>
-        <span class="rb-num rb-num-max">${r.max} m</span>`;
+        <span class="rb-num rb-num-max">${r.max} min</span>`;
 
       const show = () => {
         readout.innerHTML = `<strong>${r.name}</strong> : mini ${r.min} min · médiane <strong>${r.med} min</strong> · maxi ${r.max} min (amplitude ${r.max - r.min} min)`;

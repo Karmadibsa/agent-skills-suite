@@ -19,7 +19,15 @@
   document.querySelectorAll('[data-slope]').forEach((root) => {
     const svg = root.querySelector('.sl-svg');
     const readout = root.querySelector('.sl-readout');
-    const x1 = 165, x2 = 395, padT = 36, padB = 22;
+    let last = 0;
+    const draw = () => {
+    // Le dessin suit la largeur réelle : les textes gardent leur taille sur téléphone
+    const TW = Math.max(280, Math.round(svg.clientWidth) || 560);
+    if (TW === last) return;
+    last = TW;
+    svg.setAttribute('viewBox', `0 0 ${TW} 280`);
+    svg.replaceChildren();
+    const x1 = TW < 420 ? 112 : 165, x2 = TW - (TW < 420 ? 84 : 165), padT = 36, padB = 22;
     const H = 280 - padT - padB;
     const y = (v) => padT + H - ((v - 25) / 65) * H;
 
@@ -72,6 +80,9 @@
       row.g.addEventListener('focus', () => select(row));
       row.g.addEventListener('click', () => select(row));
     });
-    svg.addEventListener('mouseleave', () => select(null));
+    svg.onmouseleave = () => select(null);
+    };
+    draw();
+    new ResizeObserver(draw).observe(svg);
   });
 })();

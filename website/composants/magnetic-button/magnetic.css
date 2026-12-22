@@ -14,7 +14,7 @@
   border-radius: var(--mag-radius, 999px);
   background: var(--mag-bg);
   color: var(--mag-text);
-  font: 600 1rem/1 system-ui, sans-serif;
+  font: 600 1rem/1 var(--ui-font-ui, system-ui, sans-serif);
   text-decoration: none;
   cursor: pointer;
   transform: translate3d(var(--mag-x, 0), var(--mag-y, 0), 0);

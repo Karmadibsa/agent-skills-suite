@@ -24,7 +24,7 @@
   border: 0;
   background: none;
   color: var(--tabs-muted);
-  font: 600 0.9375rem/1 system-ui, sans-serif;
+  font: 600 0.9375rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .tabs-list [role="tab"][aria-selected="true"] { color: var(--tabs-text); }

@@ -5,13 +5,14 @@
   --map-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
   --map-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
   --map-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
-  --map-c1: light-dark(#2f6fde,#6d9cf0); --map-c2: light-dark(#1e824c,#6ee7b7); --map-c3: light-dark(#b45309,#fbbf24); --map-c4: light-dark(#7c3aed,#c4b5fd);
+  --map-k1: light-dark(#e3ecfb, #1e2a40); --map-k2: light-dark(#b9cff5, #2d4673); --map-k3: light-dark(#8fb3f5, #6d9cf0); --map-k4: light-dark(#2558bd, #b9cff5);
+  --map-c1: var(--ui-chart-2, light-dark(#2f6fde,#6d9cf0)); --map-c2: var(--ui-chart-3, light-dark(#1e824c,#6ee7b7)); --map-c3: var(--ui-chart-4, light-dark(#b45309,#fbbf24)); --map-c4: var(--ui-chart-5, light-dark(#7c3aed,#c4b5fd));
 }
-.map { margin: 0; color: var(--map-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
-.map-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.map { margin: 0; color: var(--map-text); font: 400 0.9375rem/1.4 var(--ui-font-ui, system-ui, sans-serif); }
+.map-title { margin: 0 0 4px; font: 650 1.125rem/1.3 var(--ui-font-display, system-ui, sans-serif); text-wrap: balance; }
 .map-sub { margin: 0 0 12px; color: var(--map-muted); font-size: 0.875rem; }
 .map svg { display: block; width: 100%; height: auto; overflow: visible; }
-.map svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.map svg text { fill: currentColor; font: 400 12px var(--ui-font-ui, system-ui, sans-serif); }
 .map .t-muted { fill: var(--map-muted); }
 .map .t-strong { font-weight: 650; }
 .map .axis { stroke: var(--map-line); stroke-width: 1; }
@@ -23,4 +24,18 @@
 .map-note { margin: 12px 0 0; color: var(--map-muted); font-size: 0.8125rem; }
 @media (max-width: 480px) { .map svg text { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .map * { animation: none !important; transition: none !important; } }
-.map .tile rect { stroke: var(--map-line); } .map .k1 rect { fill: light-dark(#e3ecfb,#1e2a40); } .map .k2 rect { fill: light-dark(#b9cff5,#2d4673); } .map .k3 rect { fill: light-dark(#6d9cf0,#4a76c4); } .map .k4 rect { fill: light-dark(#2f6fde,#8fb3f5); } .map .k1 text, .map .k2 text { fill: light-dark(#1c1b19,#ecebe7); } .map .k3 text, .map .k4 text { fill: light-dark(#fff,#0b1220); }
+.map-vue { display: flex; flex-wrap: wrap; align-items: start; gap: 16px 32px; }
+.map-vue > svg { flex: 1 1 300px; max-width: 460px; }
+.map .tile rect, .map-leg i { stroke: var(--map-line); }
+.map .k1 rect, .map-leg .k1 { fill: var(--map-k1); background: var(--map-k1); }
+.map .k2 rect, .map-leg .k2 { fill: var(--map-k2); background: var(--map-k2); }
+.map .k3 rect, .map-leg .k3 { fill: var(--map-k3); background: var(--map-k3); }
+.map .k4 rect, .map-leg .k4 { fill: var(--map-k4); background: var(--map-k4); }
+.map .k1 text, .map .k2 text { fill: light-dark(#1a1220, #fff6e6); }
+.map .k3 text { fill: #1a1220; }
+.map .k4 text { fill: light-dark(#fff, #1a1220); }
+.map-leg { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.map-leg li { display: flex; align-items: center; gap: 8px; }
+.map-leg i { width: 28px; height: 20px; border: 1px solid var(--map-line); border-radius: 4px; }
+.map-leg .map-aide { max-width: 22ch; color: var(--map-muted); }
+@media (max-width: 480px) { .map-leg { grid-template-columns: 1fr 1fr; } .map-leg .map-aide { grid-column: 1 / -1; max-width: none; } }

@@ -5,13 +5,14 @@
   --hist-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
   --hist-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
   --hist-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
-  --hist-c1: light-dark(#2f6fde,#6d9cf0); --hist-c2: light-dark(#1e824c,#6ee7b7); --hist-c3: light-dark(#b45309,#fbbf24); --hist-c4: light-dark(#7c3aed,#c4b5fd);
+  --hist-c1: var(--ui-chart-2, light-dark(#2f6fde,#6d9cf0)); --hist-c2: var(--ui-chart-3, light-dark(#1e824c,#6ee7b7)); --hist-c3: var(--ui-chart-4, light-dark(#b45309,#fbbf24)); --hist-c4: var(--ui-chart-5, light-dark(#7c3aed,#c4b5fd));
 }
-.hist { margin: 0; color: var(--hist-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
-.hist-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.hist { margin: 0; color: var(--hist-text); font: 400 0.9375rem/1.4 var(--ui-font-ui, system-ui, sans-serif); }
+.hist-title { margin: 0 0 4px; font: 650 1.125rem/1.3 var(--ui-font-display, system-ui, sans-serif); text-wrap: balance; }
 .hist-sub { margin: 0 0 12px; color: var(--hist-muted); font-size: 0.875rem; }
-.hist svg { display: block; width: 100%; height: auto; overflow: visible; }
-.hist svg text { fill: currentColor; font: 400 12px system-ui, sans-serif; }
+.hist svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hist svg.fluide { width: calc(100% - 26px); margin-left: 12px; height: 240px; } /* positions en % : les textes gardent leur taille à toute largeur */
+.hist svg text { fill: currentColor; font: 400 12px var(--ui-font-ui, system-ui, sans-serif); }
 .hist .t-muted { fill: var(--hist-muted); }
 .hist .t-strong { font-weight: 650; }
 .hist .axis { stroke: var(--hist-line); stroke-width: 1; }

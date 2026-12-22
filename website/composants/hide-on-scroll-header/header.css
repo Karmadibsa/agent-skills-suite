@@ -25,7 +25,7 @@
 }
 .hd.is-hidden { transform: translateY(-100%); }
 .hd:focus-within { transform: none; } /* jamais caché quand le clavier est dedans */
-.hd h1 { margin: 0; font: 650 1.0625rem/1.2 system-ui, sans-serif; }
+.hd h1 { margin: 0; font: 650 1.0625rem/1.2 var(--ui-font-ui, system-ui, sans-serif); }
 .hd button { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
 .hd button:focus-visible { outline: 2px solid var(--hd-focus); outline-offset: -2px; }
 .hd svg { width: 22px; height: 22px; }

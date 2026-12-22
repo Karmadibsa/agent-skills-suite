@@ -12,14 +12,21 @@
     const nextBtn = root.querySelector('[data-next]');
     const allBtn = root.querySelector('[data-all]');
 
-    const w = 420, h = 200, padX = 28, padY = 22;
+    const h = 210, padX = 22, padY = 26;
     const min = 700, max = 2300;
-    const pts = VALUES.map((v, i) => [
+    let w, pts, pathD;
+    const measure = () => {
+    w = Math.max(260, Math.round(svg.clientWidth) || 420);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    pts = VALUES.map((v, i) => [
       padX + (i / (VALUES.length - 1)) * (w - padX * 2),
       h - padY - ((v - min) / (max - min)) * (h - padY * 2),
       v,
     ]);
-    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+
+    };
+    measure();
 
     let activeStep = 0;
     let showAll = false;
@@ -44,7 +51,7 @@
         callout.innerHTML = `<strong>Vue complète</strong> — de ${nf.format(VALUES[0])} en ${MONTHS[0]} à ${nf.format(VALUES[VALUES.length - 1])} visites/jour en ${MONTHS[MONTHS.length - 1]}.`;
       }
 
-      const labelsHtml = pts.map((p, i) => `<text x="${p[0].toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="11" fill="var(--as-muted)">${MONTHS[i]}</text>`).join('');
+      const labelsHtml = pts.map((p, i) => `<text x="${p[0].toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="13" fill="var(--as-muted)">${MONTHS[i]}</text>`).join('');
       const dotsHtml = pts.map((p) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.2" fill="var(--as-series)"/>`).join('');
 
       const animCls = svg.dataset.drawn ? '' : ' class="as-path-init"';
@@ -84,5 +91,7 @@
     });
 
     renderChart();
+    let lastW = svg.clientWidth;
+    new ResizeObserver(() => { if (svg.clientWidth !== lastW) { lastW = svg.clientWidth; measure(); renderChart(); } }).observe(svg);
   });
 })();

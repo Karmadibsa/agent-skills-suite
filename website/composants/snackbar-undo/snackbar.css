@@ -27,7 +27,7 @@
   background: var(--sb-bg);
   color: var(--sb-text);
   box-shadow: var(--ui-shadow-2, 0 8px 24px rgba(0, 0, 0, 0.2));
-  font: 500 0.9375rem/1.35 system-ui, sans-serif;
+  font: 500 0.9375rem/1.35 var(--ui-font-ui, system-ui, sans-serif);
   pointer-events: auto;
   animation: sb-in 250ms var(--ui-ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
 }
@@ -35,7 +35,7 @@
 @keyframes sb-in { from { transform: translateY(16px); opacity: 0; } }
 @keyframes sb-out { to { transform: translateY(8px); opacity: 0; } }
 .sb-msg { flex: 1; }
-.sb button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--sb-action); font: 700 0.875rem/1 system-ui, sans-serif; letter-spacing: 0.02em; cursor: pointer; }
+.sb button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--sb-action); font: 700 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif); letter-spacing: 0.02em; cursor: pointer; }
 .sb button:focus-visible { outline: 2px solid var(--sb-focus); outline-offset: 0; }
 .sb .sb-close { color: var(--sb-text); opacity: 0.8; font-weight: 400; }
 

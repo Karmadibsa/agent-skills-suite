@@ -29,7 +29,7 @@
         return `<tr>
           <td>${p.label}</td>
           <td class="tb-bar-cell"><div class="tb-bar-track" aria-hidden="true"><div class="tb-bar-fill" style="transform:scaleX(${ratio})"></div></div></td>
-          <td><strong>${nf.format(p.amount)} €</strong> (${share} %)</td>
+          <td><strong>${nf.format(p.amount)} €</strong> (${share} %)</td>
         </tr>`;
       }).join('')}</tbody>
       <tfoot><tr><th>Total</th><th class="tb-bar-cell"></th><th>${nf.format(sum)} €</th></tr></tfoot>`;
