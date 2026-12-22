@@ -3,7 +3,7 @@ name: api-data-architecture
 description: Référentiel d'ingénierie des données, modélisation relationnelle/locale (SQLite/PostgreSQL), migrations sans perte, transactions ACID et accès concurrents, contrats d'API REST/JSON (OpenAPI 3.1, RFC 9457) et conformité RGPD Privacy-by-Design. À activer dès qu'on conçoit ou modifie un schéma de base de données, une migration, un stockage local ou une API. Par exemple « ajoute une colonne et la migration », « crée la table », « ajoute un endpoint », même sans détail.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.2.2"
+  version: "2.3.0"
   standard: "agentskills.io"
   order: "3-data-api"
 ---
@@ -62,7 +62,7 @@ Pour un nouveau stockage ou une refonte, suivre les six étapes dans l'ordre. Po
 | --- | --- | --- |
 | 1. Cadrer | Relire entités, règles `RM-XX` et besoins ; choisir local ou client-serveur (fiche `00`) | Chaque entité a un lieu de stockage choisi et justifié |
 | 2. Schéma | Types, contraintes `FOREIGN KEY` / `UNIQUE` / `CHECK`, index des requêtes critiques (fiche `01`) | Le schéma contient les contraintes métier |
-| 3. Migrations | Scripts versionnés, sauvegarde avant tout changement destructif (fiche `01`) | Migration et retour arrière testés sur une copie, sans perte |
+| 3. Migrations | Scripts versionnés, sauvegarde avant tout changement destructif ; limites de SQLite et verrous PostgreSQL (fiche `01`, §4) | Migration et retour arrière testés sur une copie, sans perte |
 | 4. Contrats d'API | Contrats, validation des entrées, erreurs, pagination, idempotence (fiche `02`) | Chaque endpoint a son contrat avec exemples 2xx et 4xx/5xx |
 | 5. Données personnelles | Minimisation, chiffrement, effacement, export, sauvegarde (fiche `03`) | Effacement et restauration essayés ; aucune donnée personnelle dans les journaux |
 | 6. Vérifier et transmettre | Tests aux limites : unicité, requête rejouée, migration interrompue, restauration, import à blanc | Tests au vert, puis passage à `clean-code-security` |

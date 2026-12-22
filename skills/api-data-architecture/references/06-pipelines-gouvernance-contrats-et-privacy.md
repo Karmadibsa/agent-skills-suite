@@ -20,12 +20,10 @@ Architecture de référence en 4 étapes sûres pour tout import/ETL (`#159`) :
 - **[DGOV-01] Dictionnaire métier & contrat de données (`#161`)** [N4] : tenir un référentiel unique pour les données critiques (nom canonique, type, unité, fuseau/monnaie, plage valide, nullabilité, source autoritaire et responsable). Interdire deux unités ou définitions implicites sous le même champ (`amount` = centimes ou décimal ?).
 - **[DGOV-02] Contrats HTTP, compatibilité et dépréciation (`#141`)** [N4] :
 
-| Exigence API | Règle opérationnelle | Erreur fréquente |
-|---|---|---|
-| Sémantique HTTP | `GET`/`HEAD` sans effet de bord ; `PUT`/`DELETE` idempotents ; `POST` mutation | Action destructive ou création déclenchée sur `GET` |
-| Codes explicites | `400`/`422` validation (RFC 9457), `409` conflit, `429` avec `Retry-After` | Tout renvoyer en `200 { ok: false }` ou `500` générique |
-| Évolution compatible | Ajouter des champs optionnels sans casser l'existant ; sinon `/v2/` + `Deprecation`/`Sunset` | Renommer/supprimer un champ sans versionnement ni préavis |
-| Test de contrat | Valider schéma OpenAPI / JSON Schema en CI face aux réponses réelles | Documentation OpenAPI écrite à la main divergente du code |
+Sémantique HTTP, codes et erreurs : fiche `02`. Ici, l'évolution d'un contrat publié :
+
+- ajouter des champs facultatifs sans casser l'existant ; sinon `/v2/`, avec les en-têtes `Deprecation` et `Sunset` et un préavis ; ne jamais renommer ou supprimer un champ sans version ni préavis ;
+- valider les réponses réelles contre le schéma OpenAPI ou JSON Schema en CI : une documentation écrite à la main diverge du code.
 
 ## 3. Privacy by Design & cycle de vie des données (`[PRIV-01..02]`)
 
@@ -34,5 +32,5 @@ Architecture de référence en 4 étapes sûres pour tout import/ETL (`#159`) :
 
 ## 4. Sources & recette
 
-- **Sources vérifiées** : RGPD (UE 2016/679 Art. 5 et 25, texte officiel `[N1]`), RFC 9110 (sémantique HTTP, texte officiel `[N4]`), RFC 9457 (Problem Details, texte officiel `[N4]`).
+- **Sources vérifiées** : RGPD (UE 2016/679 Art. 5 et 25, texte officiel `[N1]`), RFC 9110 (sémantique HTTP, `[N3]`), RFC 9457 (Problem Details, `[N3]`).
 - **Recette** : rejouer 2 fois le même import mixte (lignes valides + invalides) et vérifier `0` doublon + compte exact des rejets ; valider l'OpenAPI/JSON Schema sur un jeu de requêtes valides et invalides ; vérifier l'absence de PII dans logs et la suppression réelle d'un compte de test.

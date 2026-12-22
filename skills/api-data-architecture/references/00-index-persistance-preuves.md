@@ -39,11 +39,7 @@ S'appuyer sur le périmètre (`project-discovery-validation`) et le modèle (`pr
 - **Navigateur / PWA** : `localStorage` est limité à environ 5 Mio par origine et ne convient pas aux données métier. Utiliser IndexedDB et demander `navigator.storage.persist()` : sans cela, le navigateur peut effacer les données quand l'espace disque manque ([MDN](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)). IndexedDB n'est pas chiffré par le navigateur pour l'application : pour des données sensibles, prévoir un chiffrement applicatif et dire où vit la clé.
 - **SQLite (bureau / mobile)** : mode WAL, un seul écrivain, `PRAGMA foreign_keys = ON` à chaque connexion (détails : fiches `01` et `04`). Ne pas placer une base en mode WAL sur un partage réseau (NFS, SMB) : risque de corruption ([SQLite](https://www.sqlite.org/wal.html)) [N2].
 
-## 4. Fiches
-
-La table de routage du `SKILL.md` dit quelle fiche charger.
-
-## 5. Contrôles avant mise en production
+## 4. Contrôles avant mise en production
 
 Ne garder que ceux qui ont un objet (pas d'API : pas de contrôle 4 ; pas de données personnelles : pas de contrôle 5).
 
