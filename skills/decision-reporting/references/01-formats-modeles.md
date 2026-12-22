@@ -173,7 +173,7 @@ Rapport complet : [lien], [date]. Gravités P0–P3 définies dans le rapport so
 ## 6. Sources
 
 - HM Treasury (2022). *The Green Book: Central Government Guidance on Appraisal and Evaluation*. Exigence d'une option « business as usual » comme référence.
-- AXELOS (2017). *Managing Successful Projects with PRINCE2*, 6e éd. Produits de gestion « Highlight Report » et « Exception Report », tolérances. Une 7e édition est parue en 2023 (PeopleCert), non consultée ici.
+- AXELOS (2017). *Managing Successful Projects with PRINCE2*, 6e éd. Produits de gestion « Highlight Report » et « Exception Report », tolérances. Une 7e édition (2023, PeopleCert) existe ; son manuel n'a pas été consulté. Des sources secondaires indiquent que ces deux rapports y sont maintenus [N6].
 - Klein, G. (2007). « Performing a Project Premortem ». *Harvard Business Review*, septembre 2007.
 - Kahneman, D., Lovallo, D. & Sibony, O. (2011). « Before You Make That Big Decision… ». *Harvard Business Review*, juin 2011.
 - Shaw, G., Brown, R. & Bromiley, P. (1998). « Strategic Stories: How 3M Is Rewriting Business Planning ». *Harvard Business Review*, mai–juin 1998.

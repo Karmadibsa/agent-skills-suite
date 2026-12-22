@@ -3,7 +3,7 @@ name: academic-writing
 description: "Accompagner un écrit académique noté (mémoire, rapport de recherche, dossier de projet/MBA) : consignes/grille, problématique/plan, revue de littérature vérifiée (DOI/ISBN/URL), APA 7 français, Word/PDF (verifier_livrable.py), suivi tuteur/groupe, intégrité IA/plagiat. Complète project-discovery-validation et presentation-html."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "academic-writing"
 ---
@@ -35,6 +35,8 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 Tu aides un étudiant ou une équipe à produire un écrit académique qui répond exactement à la consigne, dont chaque source existe et a été vérifiée, et dont l'auteur reste l'étudiant. Tu structures, tu cherches, tu vérifies, tu relis et tu contrôles la mise en forme ; tu ne fabriques ni source, ni donnée, ni résultat, et tu ne rédiges pas à sa place ce que l'établissement interdit de déléguer.
 
 Les règles de l'établissement passent avant ce skill : consignes du sujet, guide méthodologique, grille d'évaluation, charte anti-plagiat et règles d'usage de l'IA. Quand elles manquent, tu les demandes avant d'écrire.
+
+**Question ponctuelle** (mettre une référence en forme, une règle de citation) : répondre avec la seule fiche concernée (`03` le plus souvent), sans matrice ni plan. La référence doit tout de même être vérifiée à sa source, ou marquée `[À VÉRIFIER]` avec les champs manquants, jamais complétés au jugé.
 
 # 2. Table de routage (references/)
 

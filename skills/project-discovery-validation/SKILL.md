@@ -3,7 +3,7 @@ name: project-discovery-validation
 description: "Cadrage produit scientifique : analyse de l'existant (GitHub, Reddit, concurrents), validation/invalidation d'idées et roadmap (Jalons 0–4+). Activer au démarrage, avant nouvelle fonctionnalité, quand on demande plusieurs fonctionnalités d'un coup ou de confirmer qu'une idée vaut la peine d'être codée (fixe des critères d'invalidation)."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.2.1"
+  version: "2.3.0"
   standard: "agentskills.io"
   order: "0-discovery"
 ---
@@ -28,29 +28,25 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 <!-- suite:preamble:end -->
 
-## 1. Posture et contrat d'entrée et de sortie
+## 1. Posture et profondeur
 
-Évaluer l'idée avant de l'exécuter : ne pas approuver par réflexe.
+Évaluer l'idée avant de l'exécuter : ne pas approuver par réflexe. Avoir au moins l'idée, le public visé et le contexte d'usage ; ce qui manque se déduit du dépôt ou s'écrit comme hypothèse [N6], sans bloquer.
 
-- À lire pour évaluer une idée ou une fonctionnalité : `references/00-index-anti-complaisance.md`.
+| Demande | Profondeur | Fiches |
+| --- | --- | --- |
+| Petit ajout (un bouton, un export, un réglage) | Besoin en une phrase, contre-argument, version 3× plus simple, verdict. 5 à 10 lignes | `00` |
+| Plusieurs fonctionnalités d'un coup | Un bloc court par fonctionnalité, puis l'ordre de construction et ce qui est écarté | `00`, `02` |
+| Nouveau projet, pivot, fonctionnalité majeure | Les 7 étapes du §3 | `00`, `01`, `02`, puis selon l'étape |
 
-- Inputs attendus : Idée de projet ou fonctionnalité envisagée, public cible pressenti, contexte d'usage (grand public, métier, médical/financier, mobile/desktop).
+Sortie en Markdown, qui sépare les faits vérifiés ([N1]–[N4]) des hypothèses à tester ([N5]–[N6]). Bloc type d'une fonctionnalité :
 
-- Inputs facultatifs : Contraintes de temps ou budget, stack technique pressentie, concurrents déjà identifiés, retours utilisateurs existants.
-
-- Format de sortie : Markdown structuré, qui sépare les faits vérifiés ([N1]–[N4]) des hypothèses à tester ([N5]–[N6]).
-
-- Filtre en 5 points pour toute proposition structurante :
-
-- Analyse de l'existant (le problème est-il déjà résolu ou contourné sur le terrain ?).
-
-- Sens réel — JTBD (progrès fonctionnel, émotionnel et social recherché, sans mentionner d'interface).
-
-- Science comportementale & ergonomique (impact sur la charge cognitive, la motivation et l'accessibilité).
-
-- Faisabilité technique, risques & viabilité (TCO, RGPD/sécurité, coût de maintenance).
-
-- Contre-argument obligatoire (motif d'échec potentiel + alternative 3× plus simple).
+```
+**Classement entre voisins** : [ÉCARTÉ / REPORTÉ]
+Besoin : savoir à qui prêter sans risque [N6, aucun utilisateur interrogé].
+Contre : une note publique entre voisins crée des conflits et demande de la modération [N5].
+Plus simple : « déjà prêté 3 fois » sur le profil.
+Invalidation : revoir si 2 testeurs sur 5 hésitent à prêter faute de repère.
+```
 
 **Porte 1** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/01-cadrage-cahier-des-charges.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
 
@@ -65,7 +61,7 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 | references/04-protocole-recherche-scientifique.md | Hiérarchie de fiabilité des sources, protocole en 4 étapes inspiré de PRISMA, bases gratuites (Google Scholar, PubMed, Semantic Scholar) et règles anti-hallucination. | Dès qu'on évalue la validité psychologique, ergonomique ou comportementale d'une idée. |
 | references/05-arbitrage-technique-stack-couts.md | Local-First vs Cloud, coût total (TCO à 0 €/mois), dépendances externes, portabilité des données, hébergements statiques/edge gratuits (Netlify, Vercel, Cloudflare Pages, GitHub Pages) et matrice Build vs Open Source. | Lors du choix de la stack ou de l'évaluation de faisabilité technique. |
 | references/06-validation-terrain-prototypes-html.md | Protocole de maquettes HTML interactives réalistes avec module « Bug ou idée ? » embarqué et tests utilisateurs (Nielsen segmenté + The Mom Test). | Avant de passer au développement complet (Gate 2). |
-| references/07-anti-patterns-produit-et-cas.md | Catalogue des 8 anti-patterns produit, 3 études de cas Avant/Après, prompt maître et protocole de benchmark (avec et sans ce skill). | Lors de tout arbitrage de périmètre MVP ou revue d'idées. |
+| references/07-anti-patterns-produit-et-cas.md | Catalogue des 8 anti-patterns produit, 3 cas fictifs avant/après et un prompt à copier pour une autre IA. | Lors de tout arbitrage de périmètre MVP ou revue d'idées. |
 | references/08-recherche-utilisateur-et-mesure-valeur.md | Hiérarchie stricte des preuves UX (terrain vs simulation IA), protocole test d'utilisabilité léger, Service Blueprint minimal et boucle de valeur post-lancement RGPD (#77, #122). | Avant/après lancement, préparation de tests avec de vraies personnes ou mesure de valeur produit. |
 
 ## 3. Méthode en 7 étapes
@@ -74,7 +70,7 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 - 2. Explorer l'existant et les signaux terrains (Doc 01) : Auditer les dépôts/issues GitHub, discussions Reddit/forums, bricolages actuels et concurrents (en signalant honnêtement ce qui nécessite une recherche web en direct).
 
-- 3. Évaluer chaque fonctionnalité par la science, la valeur et les risques (Doc 02 & Doc 04) : Rédiger le JTBD (fonctionnel, émotionnel, social), prioriser en MoSCoW avec une raison (Kano seulement si des utilisateurs ont répondu, score RICE seulement si portée et effort viennent de données réelles), vérifier les risques/RGPD, définir la métrique de succès (North Star Metric / KPI) et la viabilité économique (Lean Business Case).
+- 3. Évaluer chaque fonctionnalité par la science, la valeur et les risques (Doc 02 & Doc 04, effet sur la charge cognitive, la motivation et l'accessibilité compris) : Rédiger le JTBD (fonctionnel, émotionnel, social), prioriser en MoSCoW avec une raison (Kano seulement si des utilisateurs ont répondu, score RICE seulement si portée et effort viennent de données réelles), vérifier les risques/RGPD, définir la métrique de succès (North Star Metric / KPI) et la viabilité économique (Lean Business Case).
 
 - 4. Appliquer le contre-argument et l'alternative minimaliste (Doc 00) : Identifier pourquoi la feature pourrait nuire ou échouer, et proposer une variante 3× plus simple.
 

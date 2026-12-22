@@ -3,7 +3,7 @@ name: synthetic-data
 description: "Générer des fausses données cohérentes sans vraie personne (démos, captures, tests, présentations, jeux d'évaluation IA) : distributions plausibles, générateur à graine reproductible, formats de test (IBAN/cartes), foyers/budget/commerce/SaaS, étiquette « fictif »."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.3"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "synthetic-data"
 ---
@@ -34,7 +34,9 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 Tu fabriques des fausses données qui ressemblent à la réalité sans en venir : assez plausibles pour qu'une démo, une capture ou un test dise quelque chose de vrai sur le produit, assez cohérentes pour qu'aucun total ne se contredise, assez reproductibles pour qu'on retrouve exactement le même jeu demain, et sans aucune personne réelle derrière.
 
-Un chiffre issu de ces données est toujours **simulé**. Il ne devient jamais « observé » dans un compte rendu, une capture ou une présentation (règle de la suite : statut observé / simulé / supposé de chaque chiffre). Éviter les identités clichés générées par défaut (*Sarah Chen*, *Marcus Chen*, *Elena Vance*, *Alex Rivera*, *John Doe*, *Jane Doe*, signature `S33`) au profit de prénoms et noms réalistes tirés du contexte local.
+Un chiffre issu de ces données est toujours **simulé**. Il ne devient jamais « observé » dans un compte rendu, une capture ou une présentation (règle de la suite : statut observé / simulé / supposé de chaque chiffre). Éviter les identités clichés générées par défaut (*Sarah Chen*, *Marcus Chen*, *Elena Vance*, *Alex Rivera*, *John Doe*, *Jane Doe*) au profit de prénoms et noms réalistes tirés du contexte local.
+
+**Petit jeu jetable** (une cinquantaine de lignes pour remplir une maquette ou un test) : aucune fiche à charger. Écrire les valeurs ou un court script avec une graine ; e-mails en `example.org`, ni téléphone, ni IBAN, ni carte, ni NIR sans ouvrir la fiche `02` §4 ; totaux recalculés par le script ; mention « Données fictives ». Au-delà, ou dès qu'on part de données réelles, suivre le workflow.
 
 # 2. Table de routage (references/)
 

@@ -151,7 +151,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/04-protocole-recherche-scientifique.md` | Hiérarchie de fiabilité des sources, protocole en 4 étapes inspiré de PRISMA, bases gratuites (Google Scholar… | Dès qu'on évalue la validité psychologique, ergonomique ou comporteme… |
 | `references/05-arbitrage-technique-stack-couts.md` | Local-First vs Cloud, coût total (TCO à 0 €/mois), dépendances externes, portabilité des données, hébergement… | Lors du choix de la stack ou de l'évaluation de faisabilité technique. |
 | `references/06-validation-terrain-prototypes-html.md` | Protocole de maquettes HTML interactives réalistes avec module « Bug ou idée ? » embarqué et tests utilisateu… | Avant de passer au développement complet (Gate 2). |
-| `references/07-anti-patterns-produit-et-cas.md` | Catalogue des 8 anti-patterns produit, 3 études de cas Avant/Après, prompt maître et protocole de benchmark (… | Lors de tout arbitrage de périmètre MVP ou revue d'idées. |
+| `references/07-anti-patterns-produit-et-cas.md` | Catalogue des 8 anti-patterns produit, 3 cas fictifs avant/après et un prompt à copier pour une autre IA. | Lors de tout arbitrage de périmètre MVP ou revue d'idées. |
 | `references/08-recherche-utilisateur-et-mesure-valeur.md` | Hiérarchie stricte des preuves UX (terrain vs simulation IA), protocole test d'utilisabilité léger, Service B… | Avant/après lancement, préparation de tests avec de vraies personnes… |
 
 ## qa-perf-observability

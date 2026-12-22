@@ -53,4 +53,4 @@ Une décision par fiche, toujours une recommandation.
 
 ## Relecture
 
-Le modèle fort relit les comptes rendus et la sortie de `verify`, pas tout le code. Celui qui fait ne vérifie pas : les vérificateurs de l'atelier démarrent avec un contexte neuf. Le gain en tokens est à mesurer au pilote avant toute conclusion.
+Celui qui fait ne vérifie pas : le relecteur (modèle fort, contexte neuf) reprend chaque lot terminé, rejoue les critères « Réussite » et compare les fichiers modifiés à `fichiers_ecrits`. Il lit les comptes rendus et les sorties de commandes, puis seulement le code que les doutes désignent. Verdict par lot : accepté, ou renvoyé avec `DEBLOCAGE.md`. Ne pas annoncer d'économie de tokens sans l'avoir mesurée.

@@ -17,7 +17,7 @@ Statut : référentiel Écrit académique · Skill : academic-writing. Sources a
 | Achat, rédaction par un tiers ou par une IA non déclarée | Rendre un texte qu'on n'a pas produit | Fraude |
 | Fabrication ou falsification | Inventer ou modifier des données, des entretiens, des références | Fraude, parmi les fautes les plus graves [Charte nationale de déontologie 2015, N1] |
 
-Le droit de **courte citation** (CPI art. L122-5, 3°, a) autorise à citer un extrait court, justifié par le caractère critique, pédagogique ou scientifique de l'œuvre qui l'incorpore, avec le nom de l'auteur et la source [N1]. Une figure reprise telle quelle relève du même régime : source sous la figure, et autorisation si la reprise dépasse la citation (figure entière d'un ouvrage commercial dans un document diffusé publiquement).
+Le droit de **courte citation** (CPI art. L122-5, 3°, a) autorise, pour une œuvre déjà divulguée et en indiquant clairement le nom de l'auteur et la source, les « analyses et courtes citations justifiées par le caractère critique, polémique, pédagogique, scientifique ou d'information de l'œuvre à laquelle elles sont incorporées » [N1 ; formulation relevée dans des sources secondaires concordantes, à relire sur Légifrance]. Une figure reprise telle quelle relève du même régime : source sous la figure, et autorisation si la reprise dépasse la citation (figure entière d'un ouvrage commercial dans un document diffusé publiquement).
 
 Dans les établissements publics d'enseignement supérieur, la fraude relève de la section disciplinaire (Code de l'éducation, art. R811-11 et suivants ; décret n° 2020-785 du 26 juin 2020) ; les établissements privés appliquent leur propre règlement [N1].
 

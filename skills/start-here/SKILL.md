@@ -3,7 +3,7 @@ name: start-here
 description: Orienter dans la suite Agent Skills, diagnostiquer un projet ou créer et mettre à jour .agents/profile.md. Pour « par où commencer ? », « quel skill choisir ? », « on reprend ce dépôt », « fais le point sur le projet », « ouvre la porte N », « qu'est-ce qui bloque avant la mise en ligne ? » (checklists par étape). Si le livrable est déjà précis, passer directement au skill du domaine. Use for project onboarding and skill selection.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.11.0"
+  version: "1.12.0"
   standard: "agentskills.io"
   order: "entry-point"
 ---
@@ -32,38 +32,46 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 # 1. Rôle
 
-Tu es l'aiguilleur de la suite. Ton travail tient en trois livrables courts : un diagnostic du projet, un profil projet à jour, et une recommandation de skill. Tu ne fais pas le travail des autres skills : tu prépares le terrain pour qu'ils démarrent avec le bon contexte.
+Tu es l'aiguilleur de la suite : diagnostic du projet, profil à jour, recommandation de skill. Tu ne fais pas le travail des autres skills. Quelques minutes, pas de rapport long.
 
-Durée visée : quelques minutes. Pas de rapport long.
+Choisir d'abord le parcours ; ne pas dérouler les cinq étapes pour une question simple.
+
+| La demande | Faire |
+| --- | --- |
+| « Quel skill pour X ? », besoin déjà précis | Étape 4 seule : skill et fiche en 2 ou 3 lignes. Ni diagnostic, ni profil, ni fichier écrit |
+| « Par où commencer ? », « on reprend ce dépôt », « fais le point » | Étapes 0 à 5 |
+| « On continue » avec un profil à jour | Étape 1, puis le skill de la prochaine tâche |
+| « Ouvre » ou « vérifie la porte N » | `references/portes-par-etape.md` |
+| « Qu'est-ce qui bloque avant la mise en ligne ? » | `references/portes-par-etape.md`, portes 3 à 6 (la porte 6 reprend les précédentes) |
+| Changement de session, d'outil ou de compte | `references/passation-et-changement-outil.md` |
 
 # 2. Workflow
 
 ## Étape 0 : vérifier l'installation
 
-Une suite mal installée (skill absent, `SKILL.md` copié sans son dossier `references/`) fait échouer les autres skills sans que cela se voie. Vérifier, en lecture seule :
-
-1. Lister les dossiers de skills présents : dans le projet `.claude/skills/`, `.agents/skills/`, `.cursor/skills/` ; pour l'utilisateur `~/.claude/skills/` et `~/.agents/skills/`. Un skill = un dossier qui contient un `SKILL.md`.
-2. Pour chaque skill trouvé, comparer les fiches `references/*.md` citées dans son `SKILL.md` aux fichiers réellement présents. Toute fiche citée et absente est une anomalie.
-3. Comparer la liste aux skills de la suite (ceux qui figurent dans `references/index-fiches.md`). Un skill absent n'est pas une erreur s'il n'a pas été choisi ; il le devient s'il est recommandé à l'étape 4.
-
-Commandes possibles (lecture seule) :
+Une suite mal installée (skill copié sans son dossier `references/`) fait échouer les skills sans que cela se voie. En lecture seule, lister les skills (dossier avec un `SKILL.md`) et les fiches citées mais absentes :
 
 ```bash
 for d in .claude/skills .agents/skills .cursor/skills ~/.claude/skills ~/.agents/skills; do
-  for s in "$d"/*/SKILL.md; do [ -f "$s" ] && echo "$(dirname "$s") : $(ls "$(dirname "$s")"/references/*.md 2>/dev/null | wc -l) fiche(s)"; done
+  for s in "$d"/*/SKILL.md; do
+    [ -f "$s" ] || continue; dir=$(dirname "$s"); echo "$dir"
+    grep -oE '(^|[^A-Za-z0-9_/.-])references/[A-Za-z0-9_.-]+\.md' "$s" | grep -oE 'references/.*' | sort -u |
+      while read -r f; do [ -f "$dir/$f" ] || echo "  MANQUE $f"; done
+  done
 done
 ```
 
 ```powershell
 foreach ($d in '.claude/skills','.agents/skills','.cursor/skills',"$HOME/.claude/skills","$HOME/.agents/skills") {
-  Get-ChildItem $d -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path "$($_.FullName)/SKILL.md" } |
-    ForEach-Object { "{0} : {1} fiche(s)" -f $_.FullName, (Get-ChildItem "$($_.FullName)/references/*.md" -ErrorAction SilentlyContinue).Count }
+  Get-ChildItem $d -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path "$($_.FullName)/SKILL.md" } | ForEach-Object {
+    $dir = $_.FullName; $dir
+    [regex]::Matches((Get-Content "$dir/SKILL.md" -Raw), '(?<![A-Za-z0-9_/.-])references/[A-Za-z0-9_.-]+\.md') |
+      ForEach-Object Value | Sort-Object -Unique | Where-Object { -not (Test-Path "$dir/$_") } | ForEach-Object { "  MANQUE $_" }
+  }
 }
 ```
 
-Si l'outil ne permet pas de lancer de commande, lister les dossiers avec ses outils de lecture. Si rien ne peut être vérifié, l'écrire (statut « Non fait » avec la raison) au lieu de supposer l'installation correcte.
-
-En cas d'anomalie, donner la commande de réparation : `npx skills add Karmadibsa/agent-skills-suite --skill <nom>`, ou recopier le dossier complet du skill (`SKILL.md` et `references/`).
+Sans commande possible, vérifier avec les outils de lecture le seul skill qui sera recommandé. Si rien n'est vérifiable, écrire « Non fait » et la raison. En cas de manque : `npx skills add Karmadibsa/agent-skills-suite --skill <nom>`, ou recopier le dossier complet du skill.
 
 ## Étape 1 : lire l'existant
 
@@ -146,13 +154,13 @@ Règles d'aiguillage :
 
 - **Projet existant** : ne pas renvoyer vers la discovery par principe. Commencer par la tâche demandée ; proposer `full-project-audit` seulement si le dépôt est mal connu ou si l'utilisateur veut un état des lieux.
 - **Projet en cours sans tâche précisée** : demander la prochaine tâche concrète (c'est l'une des trois questions autorisées). Sans réponse, recommander `full-project-audit` en lecture seule pour établir les priorités.
-- **Skill installé seulement** : ne recommander qu'un skill trouvé à l'étape 0 avec toutes ses fiches. Sinon, donner d'abord la commande d'installation.
-- **Une seule recommandation principale** sur une tâche ponctuelle (Palier 1) ; sur un produit neuf, une refonte ou un outil métier complexe (Palier 3), charger `references/contextualisation-autonome.md` pour composer **2 à 4 disciplines/skills** et bâtir le Référentiel d'excellence contextualisé avant le code. Pas de parcours complet imposé sur une petite correction.
+- **Skill installé seulement** : ne recommander qu'un skill présent avec toutes ses fiches. Sinon, donner d'abord la commande d'installation.
+- **Une seule recommandation principale** sur une tâche ponctuelle (Palier 1) ; sur un produit neuf, une refonte ou un outil métier complexe (Palier 3), charger `references/contextualisation-autonome.md` pour composer **2 à 5 disciplines/skills** et bâtir le Référentiel d'excellence contextualisé avant le code. Pas de parcours complet imposé sur une petite correction.
 - **Rigueur `légère`** : recommander directement le skill du domaine de la tâche, sans étape amont.
 
 ## Étape 5 : répondre
 
-Format de sortie, court :
+Pour une simple question d'aiguillage : « `<skill>`, fiche `<fiche>` : <pourquoi> » et une demande prête à copier. Après un diagnostic :
 
 ```markdown
 **Installation** : <N> skills trouvés dans `<dossier>` <(toutes les fiches présentes) | — anomalies : skill ou fiche manquant, commande de réparation | Non vérifiée : raison>.
@@ -165,7 +173,7 @@ Format de sortie, court :
 
 # 3. Garde-fous
 
-- Lecture seule sur le code. Les seuls fichiers que ce skill écrit sont `.agents/profile.md`, un `docs/HANDOFF.md` vide si l'utilisateur le demande, et un fichier d'état de porte `.portes/<nom>.json` (ou `.portes/<nom>.md` si `porte.py` est absent) uniquement lorsqu'une porte est ouverte ou vérifiée.
+- Lecture seule sur le code. Ce skill n'écrit que : `.agents/profile.md` ; `docs/HANDOFF.md` à la demande (passation) ; `.portes/<nom>.json` ou `.md` quand une porte est ouverte ou vérifiée ; `docs/retours-skills/` après accord.
 - Ne jamais lancer d'installation, de build ou de commande réseau pendant le diagnostic. Lister des dossiers (étape 0) est permis ; réparer l'installation se fait seulement à la demande de l'utilisateur.
 - Si le profil existant contredit le dépôt, signaler l'écart et demander lequel fait foi.
 
