@@ -3,7 +3,7 @@ name: product-spec-docs
 description: Rédiger ou auditer une documentation vivante, aide intégrée, guide métier, procédure de reprise humaine sans IA, dossier de maintenance, contrat documenté ou export hors ligne. Aussi pour spécifications, critères BDD, ADR, README et lots Git. Pour une panne en cours, une correction de code ou la conception d’une API, privilégier le spécialiste du livrable.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.2.2"
+  version: "2.3.0"
   standard: "agentskills.io"
   order: "1-specifications"
 ---
@@ -72,7 +72,7 @@ Charger uniquement les fiches nécessaires à l'étape en cours :
 | references/00-index-hierarchie-sources.md | Point d'entrée 00, hiérarchie des 6 sources, statuts, identifiants (EX, RM, US, AC, CH) et traçabilité. | Spécification complète. |
 | references/01-personas-user-stories-bdd.md | Utilisateurs et preuves, stories, critères selon le risque, parcours et pages. | Lors de la définition des besoins et scénarios utilisateurs. |
 | references/02-regles-metier-donnees-edge-cases.md | Règles métier déterministes (RM-XX avec exemple chiffré + contre-exemple), exigences de qualité avec protocole, Modèle Conceptuel de Données (MCD Mermaid + automates d'états) et matrice des 8 catégories de cas limites. | Lors du verrouillage de la logique métier, des données et des cas limites. |
-| references/03-adr-changelog-memoire-projet.md | Carnet de décisions (ADR immuables), Glossaire Métier Unique (Ubiquitous Language), gestion des baselines documentaires, CHANGELOG.md (Keep a Changelog + SemVer) et protocole docs/HANDOFF.md. | Pour la gouvernance long terme et la continuité inter-sessions IA. |
+| references/03-adr-changelog-memoire-projet.md | Carnet de décisions (ADR immuables), Glossaire Métier Unique (Ubiquitous Language), gestion des baselines documentaires, CHANGELOG.md (Keep a Changelog + SemVer) et règles de passation docs/HANDOFF.md. | Pour la gouvernance long terme et la continuité inter-sessions IA. |
 | references/04-lots-atomiques-git-readme.md | De la story aux lots, Definition of Ready / Done, matrice de traçabilité (US ↔ RM ↔ BDD ↔ LOT ↔ Test), README.md 1-command, labels GitHub et templates Issues/PR. | Lors de la préparation du dépôt Git et du plan d'exécution développeur. |
 | references/05-documentation-vivante.md | Profils, manifeste, modèles par public, preuve de couverture et audit. | Documentation humaine ou aide intégrée. |
 | references/06-portail-contrats-exports.md | Recherche française, API, droits, erreur, exports et pilote hors ligne. | Centre d’aide, référence API, catalogue d’erreurs ou portabilité. |

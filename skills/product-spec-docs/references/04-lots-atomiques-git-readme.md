@@ -91,113 +91,36 @@ Deux niveaux :
 
 ### A. Taxonomie Standardisée des Tags / Labels GitHub
 
-| Catégorie | Tag / Label | Code Couleur | Description |
-| --- | --- | --- | --- |
-| Type | feat | #A2EEEF | Nouvelle fonctionnalité applicative ou technique. |
-|  | bug | #D73A4A | Dysfonctionnement avéré ou comportement non conforme. |
-|  | ux | #7057FF | Amélioration ergonomique, visuelle ou d'accessibilité. |
-|  | security | #B60205 | Correction de vulnérabilité ou renforcement sécuritaire. |
-|  | perf | #D4C5F9 | Optimisation des temps de réponse ou de la mémoire. |
-|  | tech-debt | #008672 | Refactoring, nettoyage de code ou mise à jour de dépendances. |
-|  | docs | #0075CA | Modification ou ajout de documentation explicite. |
-| Priorité | prio:critique | #B60205 | Bloquant total en production ou sur le flux principal. |
-|  | prio:haute | #D93F0B | Requis pour le MVP ou jalon imminent. |
-|  | prio:normale | #FBCA04 | Traitement standard dans le backlog opérationnel. |
-|  | prio:basse | #0E8A16 | Amélioration secondaire à traiter à opportunité. |
-| Statut | mvp | #0052CC | Inclus dans le périmètre du Produit Minimum Viable. |
-|  | v1 | #1D76DB | Programmé pour la version 1.0 post-MVP. |
-|  | needs-repro | #E99695 | Manque d'éléments pour reproduire l'anomalie. |
-|  | wontfix | #FFFFFF | Ticket classé sans suite après arbitrage produit. |
+Jeu de labels à adapter (couleurs libres) :
 
-Exemple de jeu de labels, à adapter. On peut le décrire dans `.github/labels.yml`, mais GitHub ne lit pas ce fichier seul : il faut un outil ou une action qui synchronise les labels.
+- Type : `feat`, `bug`, `ux` (ergonomie, accessibilité), `security`, `perf`, `tech-debt`, `docs`.
+- Priorité : `prio:critique` (bloque le flux principal), `prio:haute` (jalon proche), `prio:normale`, `prio:basse`.
+- Statut : `mvp`, `v1`, `needs-repro`, `wontfix`.
 
-### B. Templates d'Issues GitHub (.github/ISSUE_TEMPLATE/)
+On peut les décrire dans `.github/labels.yml`, mais GitHub ne lit pas ce fichier seul : il faut un outil ou une action qui synchronise les labels.
 
-#### 1. Rapport de bug (`.github/ISSUE_TEMPLATE/bug_report.md`)
+### B. Modèles d'issues et de PR (.github/)
 
-````markdown
----
-name: Bug Report
-about: Signaler un dysfonctionnement ou un comportement inattendu.
-title: 'bug: [Description synthétique du problème]'
-labels: 'bug, prio:normale'
-assignees: ''
----
-## Contexte & Environnement
-- **Version du logiciel / Commit** : [ex. v1.2.0 ou hash commit]
-- **Environnement** : [ex. Production, Staging, Local (OS, Navigateur)]
-- **Rôle utilisateur** : [ex. Administrateur, Client standard]
-## Étapes de reproduction
-1. Aller sur '...'
-2. Cliquer sur '...'
-3. Saisir la valeur '...'
-4. Observer l'erreur.
-## Comportement observé vs Attendu
-- **Comportement observé** : [Description précise de l'anomalie ou message d'erreur]
-- **Comportement attendu** : [Ce qui aurait dû se produire conformément aux spécifications]
-## Diagnostic & Captures d'écran
-- **Traces de logs / Console** (sans secret ni donnée personnelle) :
-```text
-[Insérer les logs ou l'exception stack trace ici]
-```
-- **Captures / Vidéo** : [Ajouter un fichier ou lien visualisable]
-## Gravité estimée
-- Bloquant (Empêche l'utilisation d'une fonctionnalité clé sans contournement)
-- Majeur (Fonctionnalité altérée mais un contournement existe)
-- Mineur (Problème d'affichage, de libellé ou cosmétique)
-````
-
-#### 2. Demande de fonctionnalité (`.github/ISSUE_TEMPLATE/feature_request.md`)
-
-````markdown
----
-name: Feature Request
-about: Proposer une nouvelle fonctionnalité ou une amélioration.
-title: 'feat: [Nom explicite de la fonctionnalité]'
-labels: 'feat, prio:normale'
-assignees: ''
----
-## Besoin (story)
-En tant que **[type d'utilisateur]**,
-Je souhaite **[action / objectif à accomplir]**,
-Afin de **[bénéfice métier ou gain de temps]**.
-## Solution proposée
-[Description détaillée de la fonctionnalité demandée et du comportement souhaité]
-## Alternatives envisagées
-[Description des solutions de contournement ou alternatives plus simples étudiées]
-## Critères d'acceptation (Gherkin)
-```gherkin
-Scénario: [Titre du scénario principal]
-  Étant donné [contexte initial]
-  Quand [action effectuée]
-  Alors [résultat attendu]
-```
-## Impact technique pressenti
-- Nouveaux champs en base de données
-- Modifications d'API / Contrats de service
-- Impact sur l'interface utilisateur (UI/UX)
-````
-
-#### 3. Modèle de Pull Request (`.github/pull_request_template.md`)
+En-tête d'un modèle d'issue (`.github/ISSUE_TEMPLATE/bug_report.md`, puis `feature_request.md`) :
 
 ```markdown
-## Résumé des changements
-- [Pourquoi cette PR existe et quel lot / issue elle résout : Closes #XX]
-- [Description concrète des modifications apportées dans le code]
-## Décisions & Impacts
-- [Règles métier impactées ou décisions d'architecture (ADR)]
-- [Mentionner si `CHANGELOG.md`, `README.md` ou la documentation API a été mise à jour]
-## Checklist de vérification avant fusion (Merge)
-- [ ] Les critères d'acceptation du ticket sont tous validés (Validation DoD)
-- [ ] Aucun fichier mort (`*_old`, `*_backup`, code commenté) ni secret en dur n'a été ajouté
-- [ ] Les tests automatisés passent localement (`npm test` / `pytest` / `cargo test`)
-- [ ] Exigences non fonctionnelles validées (accessibilité UI, sécurité des données, performances)
-- [ ] Documentation (`README.md`, `CHANGELOG.md`, `HANDOFF.md`) à jour
+---
+name: Signaler un bug
+about: Dysfonctionnement ou comportement inattendu.
+title: 'bug: '
+labels: 'bug, prio:normale'
+---
 ```
+
+| Fichier | Rubriques à demander |
+| --- | --- |
+| `bug_report.md` | Version ou commit ; environnement et rôle ; étapes de reproduction ; observé et attendu ; journaux et captures **sans secret ni donnée personnelle** ; gravité (bloquant, contournable, cosmétique) |
+| `feature_request.md` | Story « En tant que…, je veux…, afin de… » ; solution proposée ; alternative plus simple ; critères d'acceptation ; données, API et écrans touchés |
+| `.github/pull_request_template.md` | Pourquoi et quel lot ou issue (`Closes #`) ; règles métier et ADR touchés ; cases : critères validés, tests lancés (commande), pas de fichier mort ni de secret, accessibilité et sécurité vues, documentation à jour |
 
 ## 4. Contrôle
 
-Découpage : porte 2 de `01-cadrage-cahier-des-charges.md` (`start-here`) et `check_lots.py`. Dépôt : README lançable en une commande, aucun secret, `.env.example` présent, documentation utilisateur séparée de la documentation technique.
+Découpage : partie « Découpage en lots » (points 2.x) de la checklist `01-cadrage-cahier-des-charges.md` de `start-here`, et `check_lots.py`. Dépôt : README lançable en une commande, aucun secret, `.env.example` présent, documentation utilisateur séparée de la documentation technique.
 
 ## Compléments (Retour terrain LunAndRun, novembre 2026)
 

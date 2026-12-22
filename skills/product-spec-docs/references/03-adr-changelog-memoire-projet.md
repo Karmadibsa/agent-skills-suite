@@ -101,7 +101,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Rubriques Standardisées Autorisées
 
-Chaque version classe ses changements dans les 6 rubriques suivantes :
+La page française de Keep a Changelog garde les noms des rubriques et `Unreleased` en anglais : les écrire tels quels, le texte des entrées en français. Chaque version classe ses changements dans ces 6 rubriques :
 
 - Added : Nouvelles fonctionnalités déployées.
 
@@ -129,36 +129,12 @@ Pour que la spécification suive les versions livrées :
 
 Pour garder le contexte d'une session ou d'un modèle à l'autre, mettre à jour `docs/HANDOFF.md` à la fin de chaque étape de travail importante.
 
-### Contraintes Temporelles et de Format
+Format de la vue « Reprendre ici », modèle complet et renvoi depuis `CLAUDE.md` : skill `start-here`, `references/passation-et-changement-outil.md`. Règles à tenir même sans ce skill (#53) :
 
-- Le fichier doit rester très concis : moins de 80 lignes au total.
-- Il s'agit d'une vue synthétique « à chaud » de l'état du projet au moment où la session s'interrompt, datée avec le commit SHA courant.
-
-### 5.1 Protocole de reprise à froid et portabilité multi-outils (#53)
-
-Voir aussi `skills/start-here/references/passation-et-changement-outil.md`.
-
-1. **Commencer par « Reprendre ici » (vue courante réécrite, pas un journal)** : `docs/HANDOFF.md` s'ouvre toujours sur l'état actuel réécrit à chaque session (jamais un journal chronologique dont le haut est périmé) : statut vérifié (`Exécuté` vs `Non fait` / non testé sur téléphone), manière de travailler du propriétaire (`Mode de retours`), **toutes les règles du propriétaire**, carte des fichiers, **tableau `issue → skills → fiches`**, commandes exactes et pièges connus.
-2. **Vérifier avant de croire la passation** : à l'ouverture d'une session vierge, croiser `docs/HANDOFF.md` avec `git status`, `git log -n 10` et l'état réel des fichiers et tests. Si un ADR, la passation et le code se contredisent, **signaler la contradiction** à l'utilisateur avant d'agir (ne jamais choisir silencieusement).
-3. **Ne jamais hériter d'un « vert » non prouvé** : un test déclaré validé dans une passation ancienne ou sans commande/date vérifiée reste `Non fait` tant qu'il n'a pas été relancé.
-4. **Portabilité sans mémoire native partagée** : la mémoire automatique d'un outil (`CLAUDE.md` / mémoire locale) ne se partage pas avec d'autres comptes ou outils (Cursor, Codex, Gemini CLI). Toute règle formulée en conversation est recopiée le jour même dans `.agents/profile.md` ou `docs/HANDOFF.md`, un `CLAUDE.md` / `AGENTS.md` court y renvoie, et les décisions en attente sont regroupées dans **un seul ticket récapitulatif**.
-
-### Template de Passation
-
-```markdown
-# Reprendre ici — [Date] (`<branche> @ <sha>`)
-- **Priorité immédiate :** <tâche / issue #N>
-- **Règles du propriétaire :** <mode de retours, interdits, vie privée, styles refusés>
-- **État vérifié (`Exécuté` vs `Non testé`) :** <commandes lancées + résultat | restes non testés>
-
-## Tableau issue → skills → fiches
-| Issue / Chantier | Skill principal | Fiches à charger | État |
-| --- | --- | --- | --- |
-
-## Carte des fichiers, commandes et pièges connus
-- <chemins clés, commandes de dev/test/vérif, pièges environnement>
-- **Décisions en attente :** <lien vers le ticket unique>
-```
+1. **Vue courante réécrite, pas un journal**, moins de 80 lignes, datée avec le SHA : priorité immédiate, règles du propriétaire (`Mode de retours`), état `Exécuté` / `Non fait` avec les commandes, carte des fichiers et pièges, décisions en attente dans un seul ticket.
+2. **Vérifier avant de croire la passation** : la croiser avec `git status`, `git log -n 10` et les tests. Si un ADR, la passation et le code se contredisent, le **signaler** avant d'agir.
+3. **Ne jamais hériter d'un « vert » non prouvé** : un test sans commande ni date vérifiée reste `Non fait`.
+4. **La mémoire d'un outil ne suit pas** d'un compte ou d'un outil à l'autre : toute règle dite en conversation est recopiée le jour même dans `.agents/profile.md` ou `docs/HANDOFF.md`.
 
 ## 6. Contrôle de la mémoire du projet
 
