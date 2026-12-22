@@ -5,16 +5,16 @@ issues: "#97, #156, #185"
 
 # Gouvernance, ingénierie des connaissances et registre sourcé
 
-À charger avant d'ajouter une discipline, une règle normative ou une source scientifique dans la suite (`#97`, `#156`, `#185`). Empêche l'empilement de citations décoratives, la dérive sémantique et les règles contredites.
+À charger avant d'ajouter une discipline, une règle normative ou une source scientifique dans la suite. Empêche l'empilement de citations décoratives, la dérive sémantique et les règles contredites.
 
-## 1. Taxonomie, provenance & récupération ciblée (`[KNOW-01..02]`, `#156`)
+## 1. Taxonomie, provenance & récupération ciblée (`[KNOW-01..02]`)
 
-- **[KNOW-01] Schéma canonique de toute règle ou source (`#97`, `#185`)** [N4] : toute entrée ajoutée au registre (`00B`) ou à une fiche `references/` consigne :
+- **[KNOW-01] Schéma canonique de toute règle ou source** [N4] : toute entrée ajoutée au registre (`00B`) ou à une fiche `references/` consigne :
   1. **ID stable et unique** (vérifié automatiquement par `scripts/check_skills.py`, jamais réattribué après retrait) ;
   2. **Intention, déclencheur, portée & exceptions explicites** ;
   3. **Source primaire exacte** : auteur/organisme, année/version/section, URL officielle ou DOI vérifié, date de vérification, et **statut d'accès réel** (`texte intégral`, `abstract`, `notice`, `repéré`) ;
   4. **Niveau `[N1]`–`[N6]` honnête** (voir §2) + **critère de recette testable**.
-- **[KNOW-02] Taxonomie & anti-duplication (`#156`)** [N4] : rattacher chaque fiche à un seul skill propriétaire via `index-fiches.md` (généré par `check_skills.py --fix`) ; renvoyer par lien plutôt que dupliquer le même bloc entre deux skills (sauf copies strictement synchronisées comme `00B` et `skill-preamble.md`).
+- **[KNOW-02] Taxonomie & anti-duplication** [N4] : rattacher chaque fiche à un seul skill propriétaire via `index-fiches.md` (généré par `check_skills.py --fix`) ; renvoyer par lien plutôt que dupliquer le même bloc entre deux skills (sauf copies strictement synchronisées comme `00B` et `skill-preamble.md`).
 
 ## 2. Séparation étanche preuve scientifique / obligation / décision maison (`[KNOW-03]`)
 
@@ -25,7 +25,7 @@ issues: "#97, #156, #185"
 - `[N5]` **Décision interne de la suite ou choix esthétique** (ex. les 8 principes maison inspirés d'Apple HIG sont un choix `[N5]`, jamais présentés comme une loi `[N1]` ni un résultat `[N2]`).
 - `[N6]` **Hypothèse ou simulation LLM non testée** auprès de vrais utilisateurs.
 
-## 3. Exemples normatifs vérifiables (WCAG 2.2 & WAI-APG, `#185`)
+## 3. Exemples normatifs vérifiables (WCAG 2.2 & WAI-APG)
 
 | Référence vérifiée (`[N1]/[N3]`) | Clause & valeur exacte | Précision / limite obligatoire |
 |---|---|---|
@@ -37,5 +37,5 @@ issues: "#97, #156, #185"
 
 ## 4. Hygiène continue & retrait (`[KNOW-04..05]`)
 
-- **[KNOW-04] Zéro source ou taux inventé (`#97`)** [N4] : si une norme ou étude est derrière un paywall (`ISO 9241-210` texte complet, rapports Baymard payants), indiquer `notice / accès restreint`, ne jamais inventer de numéro de clause ni citer de passage protégé.
-- **[KNOW-05] Contrôle de couverture & contradictions (`#156`, `#185`)** [N4] : lors de toute vague d'enrichissement, traquer liens morts, règles orphelines non routées et contradictions avec `00B`, et vérifier par `python scripts/check_skills.py --strict` + un scénario dans `evals/`.
+- **[KNOW-04] Zéro source ou taux inventé** [N4] : si une norme ou étude est derrière un paywall (`ISO 9241-210` texte complet, rapports Baymard payants), indiquer `notice / accès restreint`, ne jamais inventer de numéro de clause ni citer de passage protégé.
+- **[KNOW-05] Contrôle de couverture & contradictions** [N4] : lors de toute vague d'enrichissement, traquer liens morts, règles orphelines non routées et contradictions avec `00B`, et vérifier par `python scripts/check_skills.py --strict` + un scénario dans `evals/`.

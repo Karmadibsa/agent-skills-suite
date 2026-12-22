@@ -5,7 +5,7 @@ issues: "#66, #70, #76, #80"
 
 # 01 — Grille d'excellence maison, évaluation positive et finition
 
-À charger à chaque revue `design-excellence-review` (`#66`, `#70`, `#76`, `#80`). Objectif : vérifier positivement ce qui rend une interface remarquable, séparer exigences bloquantes et qualité contextuelle, et conduire la passe de finition visuelle sans note esthétique inventée.
+À charger à chaque revue `design-excellence-review`. Objectif : vérifier positivement ce qui rend une interface remarquable, séparer exigences bloquantes et qualité contextuelle, et conduire la passe de finition visuelle sans note esthétique inventée.
 
 ## 1. Socle interne obligatoire (`DER-01..08`)
 
@@ -22,14 +22,14 @@ Décision interne obligatoire de la suite `[N5]` pour **toutes les plateformes**
 | `DER-07` | **Craft** (Soin) | Alignements, micro-typo, états limites et tokens sont-ils finis ? | États vide/chargement/erreur, contraste `>= 4,5:1`, tokens | Démo parfaite qui casse sur libellé long |
 | `DER-08` | **Delight** (Juste plaisir) | Satisfaction venue d'une réponse juste plutôt que d'effets ? | Transitions courtes `<= 300 ms`, geste tiré du métier | Animations lentes sur tâche urgente |
 
-## 2. Évaluation positive & métriques HEART (`[POS-01..03]`, `#76`)
+## 2. Évaluation positive & métriques HEART (`[POS-01..03]`)
 
 - **[POS-01] Séparer trois ordres de jugement** [N3, N4] : ne **jamais** agréger en un score factice (« UI notée 91/100 ») :
   1. **Seuils bloquants (`[N1]`)** : sécurité, accessibilité, perte de données, bugs fonctionnels (non négociables).
   2. **Qualité qualitative contextualisée (`[N3]/[N5]`)** : utilité, utilisabilité, originalité (`ORI-01`), identité, cohérence, finition selon le mode de surface (`opérer` ≠ `persuader`).
   3. **Préférences artistiques (`[N5]`)** : arbitrées par le propriétaire, jamais présentées comme des défauts techniques.
 - **[POS-02] Valoriser ce qui fonctionne avant d'ajuster** [N4] : citer nommément les réussites à préserver lors d'une passe de retouche pour éviter les régressions esthétiques.
-- **[POS-03] Cadre Goals–Signals–Metrics / HEART sobre (`#76`)** [N3] : Rodden, Hutchinson & Fu (2010, CHI `doi:10.1145/1753326.1753687`, notice) — *Happiness, Engagement, Adoption, Retention, Task success* utilisés uniquement pour mesurer réussite de tâche et utilité réelle avec minimisation des données, **jamais** pour maximiser un temps passé addictif.
+- **[POS-03] Cadre Goals–Signals–Metrics / HEART sobre** [N3] : Rodden, Hutchinson & Fu (2010, CHI `doi:10.1145/1753326.1753687`, notice) — *Happiness, Engagement, Adoption, Retention, Task success* utilisés uniquement pour mesurer réussite de tâche et utilité réelle avec minimisation des données, **jamais** pour maximiser un temps passé addictif.
 
 ## 3. Originalité et tests visuels
 

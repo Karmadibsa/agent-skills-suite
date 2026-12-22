@@ -17,14 +17,14 @@ Un prompt qui a fonctionné une fois dans un chat ne prouve rien. En production 
 
 - **[EVL-01] Jeu fixe & contrôles déterministes d'abord** [N3] : avant de toucher un prompt ou un skill, geler un jeu de cas représentatifs ; exécuter d'abord des assertions objectives (fichiers créés, formats, regex, absence de fuite) avant tout juge LLM.
 - **[EVL-02] Comparaison à l'aveugle & anti-régression** [N3] : comparer les variantes sur les mêmes entrées avec ordre masqué (`aveugle.html`), vérifier les journaux de déclenchement réels (`_meta.json`) et ré-exécuter les cas existants après modification.
-- **[EVL-03] Validité de l'indicateur (#177)** [N2/N4] : éviter la loi de Goodhart : un proxy facile (nombre de mots, score de juge unique, couverture brute) ne remplace jamais la mesure directe de la tâche réelle réussie.
+- **[EVL-03] Validité de l'indicateur** [N2/N4] : éviter la loi de Goodhart : un proxy facile (nombre de mots, score de juge unique, couverture brute) ne remplace jamais la mesure directe de la tâche réelle réussie.
 
 ## Contre-exemples & recette
 
 - **À rejeter** : modifier un skill et le déclarer « meilleur » sans relancer ni comparer ses sorties, ou injecter un mail brut sans balisage ni validation de sortie.
 - **Recette** : 1 jeu de test versionné + 1 contrôle déterministe automatisé + séparation explicite `donnees` / `instructions`.
 
-## 3. Pensée critique & autocorrection outillée (`[CRIT-01..02]`, #170)
+## 3. Pensée critique & autocorrection outillée (`[CRIT-01..02]`)
 
 Repère honnête : Flavell (1979) et Facione (1990) décrivent la métacognition humaine (`[N2]`) ; ils **ne prouvent pas** qu'un LLM possède une introspection fiable en boucle fermée. La fiabilité vient d'une **vérification externalisée**.
 

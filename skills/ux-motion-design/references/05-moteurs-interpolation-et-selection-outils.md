@@ -7,17 +7,17 @@ issues: "#229"
 
 Pour une interruption en cours de trajet, adapter [le chariot à trois destinations](../assets/exemples/interruption.html). Le nouveau segment reprend position et vitesse à l’instant du geste. Tester C puis B, démonter pendant le trajet et activer la réduction du mouvement.
 
-Complète `02` (recettes CSS/WAAPI sans dépendance) lorsque le projet hésite entre natif, moteur JS/React, Canvas 2D/3D ou vidéo programmatique, ou gère des interruptions rapides (`#229`, issu de l'audit source de 14 dépôts).
+Complète `02` (recettes CSS/WAAPI sans dépendance) lorsque le projet hésite entre natif, moteur JS/React, Canvas 2D/3D ou vidéo programmatique, ou gère des interruptions rapides (issu de l'audit source de 14 dépôts).
 
 ## 1. Architecture d'exécution & interruption fluide (`[ENG-01..04]`)
 
-- **[ENG-01] Moteur hybride, batching lecture/écriture & `delta` borné (`#229`, leçon `Motion` `batcher.ts`)** [N4] :
+- **[ENG-01] Moteur hybride, batching lecture/écriture & `delta` borné (leçon `Motion` `batcher.ts`)** [N4] :
   - Exécuter `transform`, `opacity` et `clip-path` via CSS ou Web Animations API (compositeur 120 fps hors thread principal) ; réserver `requestAnimationFrame` (`rAF`) aux ressorts physiques, transitions `FLIP` et valeurs numériques non CSS.
   - En boucle `rAF`, ordonner chaque image en phases strictes (**toutes les lectures DOM** `getBoundingClientRect` **avant toutes les écritures** de style) pour éviter le *layout thrashing*, et **plafonner le pas `delta` écoulé (`<= 40 ms`)** afin qu'un retour d'onglet en arrière-plan ne fasse jamais sauter l'animation.
-- **[ENG-02] Continuité de vélocité `v0` & évaluation paresseuse (`#229`, leçon `Ola` `ola.js`)** [N2, N4] :
+- **[ENG-02] Continuité de vélocité `v0` & évaluation paresseuse (leçon `Ola` `ola.js`)** [N2, N4] :
   - Lorsqu'une cible change en plein mouvement (glisser-déposer, suivi curseur, clic rapide), calculer la vitesse instantanée courante `v0` et l'injecter comme tangente de départ d'une spline cubique d'Hermite (ou d'un ressort physique), sans arrêt brutal ni saut.
   - Sur des valeurs lues ponctuellement ou pilotées par une boucle hôte existante, préférer l'**évaluation paresseuse à la lecture** (calculer `position(t)` depuis `start` uniquement au `get`, zéro `rAF` tournant au repos).
-- **[ENG-03] Séparer étapes scrubbables et actions impératives (`#229`, `TweenJS` / `Motion Canvas` / `Manim`)** [N4] :
+- **[ENG-03] Séparer étapes scrubbables et actions impératives (`TweenJS` / `Motion Canvas` / `Manim`)** [N4] :
   - **Étapes déterministes** *(interpolations sur `t`, signaux réactifs ou curseur scalaire type `ValueTracker`)* : pures fonctions du temps, rejouables librement en avant et en arrière (*scrubbing*).
   - **Actions impératives** *(effets de bord : logs, son, callback métier, navigation)* : jamais fondues dans le calcul d'image ; déclenchées sur seuils explicites et une seule fois même en cas d'interruption ou retour arrière. Pour des chorégraphies complexes multi-temps, préférer des flux séquentiels lisibles (`Promise`/générateurs) aux callbacks imbriqués.
 - **[ENG-04] `Scope`, buffers typés hors boucle & découplage rendu (`Anime.js` / `Shifty` / `Konva` / `gifenc` / `Two.js`)** [N4] :

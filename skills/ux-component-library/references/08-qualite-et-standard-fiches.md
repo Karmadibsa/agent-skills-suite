@@ -5,9 +5,9 @@ issues: "#181, #186"
 
 # 08 — Cadre qualité des composants (`CQF`) & standard de fiche (`CDS`)
 
-Complète `02-format-et-recette.md` avec la grille d'audit qualité par composant (`#181`) et le standard de documentation universel adaptable selon niveau d'objet (`#186`).
+Complète `02-format-et-recette.md` avec la grille d'audit qualité par composant et le standard de documentation universel adaptable selon niveau d'objet.
 
-## 1. Component Quality Framework — 12 critères (`[CQF-01..02]`, `#181`)
+## 1. Component Quality Framework — 12 critères (`[CQF-01..02]`)
 
 - **[CQF-01] Séparer bloquant, recommandé et appréciation contextuelle** [N1, N3, N5] : aucune note esthétique ne compense un échec bloquant d'accessibilité, de perte de donnée ou d'incompréhension.
 
@@ -28,7 +28,7 @@ Complète `02-format-et-recette.md` avec la grille d'audit qualité par composan
 
 - **[CQF-02] Validation avant/après documentée** [N3] : accompagner chaque revue composant d'épreuves observables (captures états, clavier, 320/1440 px) et marquer explicitement l'absence de test utilisateur humain le cas échéant.
 
-## 2. Component Documentation Standard (`[CDS-01..02]`, `#186`)
+## 2. Component Documentation Standard (`[CDS-01..02]`)
 
 - **[CDS-01] Champs canoniques & règles conditionnelles** [N4] : toute fiche catalogue/design system précise : `Nom FR/EN`, `Catégorie & niveau` (*composant / pattern / bloc / écran / DA / animation*), `Définition & question résolue`, `Mécanisme d'efficacité`, `Quand utiliser / éviter & alternatives`, `Erreurs fréquentes avant/après`, `Anatomie & états pertinents`, `Clavier / tactile / accessibilité / responsive / données extrêmes`, `Tokens & dépendances`, `Démo / prompt / code`, `Sources & limites`, et **statut réel (`idea` | `prototype` | `ready`)**.
 - **[CDS-02] Adaptation par niveau d'objet** [N4] : les champs conditionnels s'adaptent sans formalisme absurde — ex. une fiche **Direction Artistique** décrit lumière, matière, typo et contrastes plutôt que `hover/focus` d'un bouton ; une fiche **Mouvement** décrit courbe, interruptibilité et repli `reduced-motion`.

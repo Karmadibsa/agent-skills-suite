@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="slop-check:type" content="lecture">
 <title>Mémo de décision — pilote Atlas</title>
 <!--
   Gabarit « une page A4 » du skill decision-reporting (Agent Skills Suite).
@@ -107,6 +108,20 @@
     .decision, .cols { grid-template-columns: 1fr; }
     .decision .wide, .decision h2 { grid-column: auto; }
   }
+  @media screen and (max-width: 600px) {
+    /* chaque critère devient un titre, chaque option une ligne nommée */
+    body { font-size: 12pt; }
+    #options, #options tbody, #options tr, #options th, #options td { display: block; width: auto; font-size: 11pt; }
+    #options thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    #options tbody th { padding: 14px 0 4px; border: 0; }
+    #options td { padding: 8px; }
+    .meta { flex-direction: column; gap: 4px; }
+    .meta, h2, .decision .label, .chart figcaption, footer { font-size: 10.5pt; }
+    h2, .decision h2 { font-size: 13pt; }
+    .chart text { font-size: 13px; }
+    .chart .tick { font-size: 12px; }
+    #options td::before { content: attr(data-option); display: block; color: var(--ink-2); font-size: 10pt; }
+  }
 
   @page { size: A4; margin: 0; }
   @media print {
@@ -158,10 +173,10 @@
     <table id="options">
       <thead><tr><th scope="col"></th><th scope="col">Statu quo</th><th scope="col">A. Remplacement complet</th><th scope="col" class="reco">B. Pilote puis déploiement (recommandée)</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Coût sur 3 ans</th><td data-n="opt.statu"></td><td data-n="opt.A"></td><td class="reco" data-n="opt.B"></td></tr>
-        <tr><th scope="row">Bénéfice attendu</th><td>Aucun ; incidents en hausse</td><td>Incidents −<span data-n="gainA"></span>, dans 9 mois</td><td class="reco">Incidents −<span data-n="gainB"></span>, mesuré à 12 semaines</td></tr>
-        <tr><th scope="row">Principal risque</th><td>Panne longue après juin 2027 (probable)</td><td>Bascule ratée sur deux sites à la fois (peu probable, impact fort)</td><td class="reco">Pilote non concluant (aussi probable qu'improbable), perte limitée au pilote</td></tr>
-        <tr><th scope="row">Réversible</th><td>Oui, jusqu'en juin 2027</td><td>Non, contrat de 3 ans</td><td class="reco">Oui, jusqu'à la fin du pilote</td></tr>
+        <tr><th scope="row">Coût sur 3 ans</th><td data-option="Statu quo" data-n="opt.statu"></td><td data-option="A. Remplacement complet" data-n="opt.A"></td><td data-option="B. Pilote (recommandée)" class="reco" data-n="opt.B"></td></tr>
+        <tr><th scope="row">Bénéfice attendu</th><td data-option="Statu quo">Aucun ; incidents en hausse</td><td data-option="A. Remplacement complet">Incidents −<span data-n="gainA"></span>, dans 9 mois</td><td data-option="B. Pilote (recommandée)" class="reco">Incidents −<span data-n="gainB"></span>, mesuré à 12 semaines</td></tr>
+        <tr><th scope="row">Principal risque</th><td data-option="Statu quo">Panne longue après juin 2027 (probable)</td><td data-option="A. Remplacement complet">Bascule ratée sur deux sites à la fois (peu probable, impact fort)</td><td data-option="B. Pilote (recommandée)" class="reco">Pilote non concluant (aussi probable qu'improbable), perte limitée au pilote</td></tr>
+        <tr><th scope="row">Réversible</th><td data-option="Statu quo">Oui, jusqu'en juin 2027</td><td data-option="A. Remplacement complet">Non, contrat de 3 ans</td><td data-option="B. Pilote (recommandée)" class="reco">Oui, jusqu'à la fin du pilote</td></tr>
       </tbody>
     </table>
   </section>
@@ -241,7 +256,7 @@ document.querySelectorAll('[data-n]').forEach((el) => {
 });
 
 /* Barres de fourchette, d'après la recette ux-dataviz-admin fiche 10 §2 (axe commun à zéro) */
-function ranges(rows, { width = 680, rowH = 22, left = 150, right = 130 } = {}) {
+function ranges(rows, { width = 680, rowH = 22, left = 150, right = 130, stacked = false } = {}) {
   const max = Math.ceil(Math.max(...rows.map((r) => r.high)) / 50) * 50;
   const x = (v) => left + (v / max) * (width - left - right);
   const h = rows.length * rowH + 22;
@@ -250,14 +265,17 @@ function ranges(rows, { width = 680, rowH = 22, left = 150, right = 130 } = {}) 
   return `<svg viewBox="0 0 ${width} ${h}" role="img" aria-label="${label}">
     ${ticks.map((t) => `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="0" y2="${rows.length * rowH}"/><text class="tick" x="${x(t)}" y="${h - 4}" text-anchor="middle">${t}</text>`).join('')}
     <line class="axis" x1="${x(0)}" x2="${x(0)}" y1="0" y2="${rows.length * rowH}"/>
-    ${rows.map((r, i) => { const cy = i * rowH + rowH / 2; const c = r.reco ? ' reco' : ''; return `
-      <text x="0" y="${cy + 4}"${r.reco ? ' font-weight="600"' : ''}>${r.label}</text>
+    ${rows.map((r, i) => { const cy = i * rowH + (stacked ? rowH * 0.68 : rowH / 2), ty = stacked ? i * rowH + 14 : cy + 4; const c = r.reco ? ' reco' : ''; return `
+      <text x="0" y="${ty}"${r.reco ? ' font-weight="600"' : ''}>${r.label}</text>
       <line class="range${c}" x1="${x(r.low)}" x2="${x(r.high)}" y1="${cy}" y2="${cy}"/>
       <rect class="mid${c}" x="${x(r.mid) - 1.5}" y="${cy - 7}" width="3" height="14"/>
-      <text class="val" x="${x(r.high) + 8}" y="${cy + 4}">${r.low}–${r.high} (central ${r.mid})</text>`; }).join('')}
+      <text class="val" x="${stacked ? width : x(r.high) + 8}" y="${ty}"${stacked ? ' text-anchor="end"' : ''}>${r.low}–${r.high}${stacked ? '' : ` (central ${r.mid})`}</text>`; }).join('')}
   </svg>`;
 }
-document.getElementById('chart').innerHTML = ranges(DATA.options);
+/* Téléphone : libellé au-dessus de la barre, texte à taille lisible ; l'impression garde la version A4 */
+const phone = matchMedia('screen and (max-width: 600px)');
+const drawChart = () => { document.getElementById('chart').innerHTML = ranges(DATA.options, phone.matches ? { width: 340, rowH: 46, left: 10, right: 14, stacked: true } : {}); };
+phone.addEventListener('change', drawChart); drawChart();
 
 /* Sources : générées depuis DATA, donc toujours complètes */
 const srcs = [...Object.values(DATA.numbers), ...DATA.options].map((n) => n.source);
@@ -282,16 +300,18 @@ function onePagerAudit() {
 window.onePagerAudit = onePagerAudit;
 function showAudit() {
   const a = onePagerAudit(), el = document.getElementById('audit'), pbs = [];
-  if (!a.fitsOnePage) pbs.push(`dépasse la page : ${a.contentMm} mm pour 294 utiles`);
+  const narrow = matchMedia('screen and (max-width: 840px)').matches;
+  if (!a.fitsOnePage && !narrow) pbs.push(`dépasse la page : ${a.contentMm} mm pour 294 utiles`);
   if (a.forbiddenFound.length) pbs.push('liste noire : ' + a.forbiddenFound.join(', '));
   if (a.unsourced.length) pbs.push('chiffres sans statut ou source : ' + a.unsourced.join(', '));
   if (a.unknownKeys) pbs.push(`${a.unknownKeys} clé(s) inconnue(s)`);
-  el.textContent = pbs.length ? 'À corriger — ' + pbs.join(' · ') : `Une page tenue (${a.contentMm} mm sur 297, marge de sécurité 3 mm), aucun mot de la liste noire, chaque chiffre a son statut et sa source.`;
+  el.textContent = pbs.length ? 'À corriger — ' + pbs.join(' · ') : narrow ? 'Longueur A4 à vérifier sur un écran plus large ; mots et sources vérifiés.' : `Une page tenue (${a.contentMm} mm sur 297, marge de sécurité 3 mm), aucun mot de la liste noire, chaque chiffre a son statut et sa source.`;
   el.classList.toggle('bad', pbs.length > 0);
   if (pbs.length) console.warn('[one-pager]', pbs.join(' | '));
 }
 /* La mesure se fait à la largeur A4 : sur petit écran, elle n'est indicative que dans la recette */
 window.addEventListener('load', showAudit);
+matchMedia('screen and (max-width: 840px)').addEventListener('change', showAudit);
 
 /* Thème : automatique → clair → sombre */
 const themes = ['auto', 'light', 'dark'], names = { auto: 'automatique', light: 'clair', dark: 'sombre' };

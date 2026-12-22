@@ -71,4 +71,4 @@ Dans un projet existant, montrer d'abord ce qui changerait : pages ajoutées, d�
 
 Seulement si aucun voisin ne couvre le besoin après retrait ou ajout d'une page. Copier une entrée du catalogue, garder les identifiants stables, puis lancer `python scripts/squelettes.py verifier`. Écrire soi-même : aucune reprise d'un kit sous licence incompatible.
 
-Fiche de pratique [N5], issue des tickets #257 et #258. Les squelettes n'ont pas encore été essayés avec des utilisateurs.
+Fiche de pratique [N5], issue de retours d'usage. Les squelettes n'ont pas encore été essayés avec des utilisateurs.

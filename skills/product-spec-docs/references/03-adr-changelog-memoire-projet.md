@@ -129,7 +129,7 @@ Pour que la spécification suive les versions livrées :
 
 Pour garder le contexte d'une session ou d'un modèle à l'autre, mettre à jour `docs/HANDOFF.md` à la fin de chaque étape de travail importante.
 
-Format de la vue « Reprendre ici », modèle complet et renvoi depuis `CLAUDE.md` : skill `start-here`, `references/passation-et-changement-outil.md`. Règles à tenir même sans ce skill (#53) :
+Format de la vue « Reprendre ici », modèle complet et renvoi depuis `CLAUDE.md` : skill `start-here`, `references/passation-et-changement-outil.md`. Règles à tenir même sans ce skill :
 
 1. **Vue courante réécrite, pas un journal**, moins de 80 lignes, datée avec le SHA : priorité immédiate, règles du propriétaire (`Mode de retours`), état `Exécuté` / `Non fait` avec les commandes, carte des fichiers et pièges, décisions en attente dans un seul ticket.
 2. **Vérifier avant de croire la passation** : la croiser avec `git status`, `git log -n 10` et les tests. Si un ADR, la passation et le code se contredisent, le **signaler** avant d'agir.

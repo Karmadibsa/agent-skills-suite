@@ -46,7 +46,7 @@ Au-delà d'une correction locale, commencer par `references/00-index-pyramide-te
 | references/01-tests-e2e-accessibles-recette.md | Tests Playwright par rôles accessibles, axe-core, tests instables, plan de recette | Tests fonctionnels ou de bout en bout |
 | references/02-performance-cwv-sobriete-rgesn.md | Core Web Vitals (LCP, INP, CLS), budgets, requêtes N+1, sobriété (RGESN), hors ligne, mémoire | Temps de chargement, consommation ou écoconception |
 | references/03-observabilite-logs-sans-pii.md | Journaux JSON, niveaux, masquage des données personnelles, corrélation, santé du service | Instrumentation ou préparation de la production |
-| references/04-tests-proprietes-et-contrats.md | Tests par propriétés, mutation ciblée (#134), quatre signaux, `request_id` (#143) | Calculs critiques, parseurs, qualité des tests |
+| references/04-tests-proprietes-et-contrats.md | Tests par propriétés, mutation ciblée, quatre signaux, `request_id` | Calculs critiques, parseurs, qualité des tests |
 | references/05-choisir-et-lire-les-outils-de-mesure.md | Quel outil pour quelle question, terrain ou laboratoire, médiane, estimation carbone | Mesurer une page, comparer deux versions |
 
 # 3. Étapes

@@ -1,4 +1,4 @@
-# Reprise autonome, audit orienté transformation & refonte sans régression (`#239`)
+# Reprise autonome, audit orienté transformation & refonte sans régression
 
 Objectif : reprendre un dépôt déjà développé sans repartir aveuglément de zéro ni imposer de questionnaire, distinguer strictement lecture seule, proposition et exécution, conserver ce qui fonctionne et migrer sans régression.
 
@@ -27,7 +27,7 @@ Avant toute proposition de transformation, reconstituer le produit en **lecture 
 
 1. **État technique** : commit/branche, arbre Git (`clean`/`dirty`), modifications locales en cours, environnement, versions, stack, commandes documentées et blocages réels.
 2. **Recoupement doc × code** : lire `README*`, `.agents/profile.md`, `docs/HANDOFF.md`, `AGENTS.md`/`CLAUDE.md`, `docs/adr/`, specs, tickets, historique Git récent, manifestes, configuration sans secret (`SEC-AUDIT-REDACT`), routeur, modèles, migrations, tests, composants, styles et assets. Séparer systématiquement : **état documenté**, **état observé**, **comportement vérifié**, **hypothèses `[N6]`** et **inconnues**.
-3. **Cartographie proportionnée (`#225`)** : `pages / routes / états → fonctionnalités → règles et invariants métier → composants / API / données → tests → documentation`, en relevant éléments partagés, orphelins, duplication, dette réelle et dépendances. Ne jamais inventer d'utilisateurs réels ni de règles non vérifiées, et ne jamais écraser une décision validée du propriétaire.
+3. **Cartographie proportionnée** : `pages / routes / états → fonctionnalités → règles et invariants métier → composants / API / données → tests → documentation`, en relevant éléments partagés, orphelins, duplication, dette réelle et dépendances. Ne jamais inventer d'utilisateurs réels ni de règles non vérifiées, et ne jamais écraser une décision validée du propriétaire.
 4. **Dépôt sans profil** : proposer une ébauche sourcée de `.agents/profile.md` (< 60 lignes : faits observés / inférences / inconnues), sans bloquer un correctif ponctuel pour l'exiger.
 5. **Environnement non lançable** : isoler le blocage exact, exploiter les preuves statiques et marquer les vérifications navigateur/runtime **`Non fait`** (ne jamais prétendre avoir testé l'UI).
 
@@ -37,7 +37,7 @@ Avant toute proposition de transformation, reconstituer le produit en **lecture 
 
 Distinguer strictement trois axes orthogonaux :
 - **Périmètre** : `technique/code` | `interface UX/UI` | `global 360°`.
-- **Profondeur** : `ciblé` | `exploratoire` | `exhaustif` (ne jamais confondre *global* et *exhaustif* ; `#81`, conserver les unités bloquées dans le dénominateur).
+- **Profondeur** : `ciblé` | `exploratoire` | `exhaustif` (ne jamais confondre *global* et *exhaustif* ; conserver les unités bloquées dans le dénominateur).
 - **Mandat** : `diagnostic lecture seule` | `audit + propositions de transformation` | `audit + exécution autorisée`. Un audit seul n'autorise **jamais** de modification.
 
 Si une demande d'audit global complet est claire, démarrer l'inspection sans questionnaire. Si périmètre ou mandat restent réellement ambigus, proposer un choix bref : *(1) audit global code + UX/UI avec proposition de refonte recommandée*, *(2) technique uniquement*, *(3) interface uniquement*.
@@ -59,7 +59,7 @@ Avant toute maquette ou refonte, établir cette matrice (statut de **proposition
 | *Ex. Navigation latérale surchargée* | `Remplacer` *(proposé)* | 14 entrées au 1er niveau (`CHK-NAV-04`) | Rôles/permissions, raccourcis clavier | Moyen | Tâches fréquentes ≤ 3 actions, focus intact |
 
 - Distinguer **contraintes immuables** (règles métier, permissions, contrats/API, données, obligations légales, URLs publiques), **conventions utiles**, **dette réelle** et **choix esthétiques ouverts**.
-- Zéro questionnaire design par défaut (`#126`). Sur nouvelle DA / refonte majeure : conserver les moodboards `#112` distincts ; sur retouche : réutiliser la DA existante. Produire maquettes interactives avant/après sur données synthétiques à contenu comparable. *Design Brief Studio* reste strictement facultatif.
+- Zéro questionnaire design par défaut. Sur nouvelle DA / refonte majeure : conserver les moodboards distincts ; sur retouche : réutiliser la DA existante. Produire maquettes interactives avant/après sur données synthétiques à contenu comparable. *Design Brief Studio* reste strictement facultatif.
 
 ---
 
@@ -67,11 +67,11 @@ Avant toute maquette ou refonte, établir cette matrice (statut de **proposition
 
 1. **Baseline avant édition autorisée** : état Git propre ou modifications locales identifiées et préservées, capture écran/état de référence, et **tests de caractérisation** sur les comportements à préserver (contrats/API, permissions, filtres/tri, navigation aller/retour, erreurs, données, focus). Ne jamais modifier une attente de test uniquement pour faire passer une nouvelle UI.
 2. **Lots atomiques réversibles** : `tokens → coquille/navigation → composants partagés → écrans → finitions`, chacun avec dépendances, critères de recette et plan de rollback (coexistence / feature flags uniquement si risque production le justifie).
-3. **Preuve avant/après & passation** : rejouer les mêmes scénarios avant/après (les captures seules ne prouvent jamais l'équivalence fonctionnelle), passer `design-excellence-review` + `ux-fundamentals-audit`, puis mettre à jour `.agents/profile.md`, `CHANGELOG.md`, ADR et `docs/HANDOFF.md` (`#225`).
+3. **Preuve avant/après & passation** : rejouer les mêmes scénarios avant/après (les captures seules ne prouvent jamais l'équivalence fonctionnelle), passer `design-excellence-review` + `ux-fundamentals-audit`, puis mettre à jour `.agents/profile.md`, `CHANGELOG.md`, ADR et `docs/HANDOFF.md`.
 
 ---
 
-## 6. Recette canonique de routage (`#239` §7)
+## 6. Recette canonique de routage
 
 | Demande type | Comportement attendu |
 | --- | --- |

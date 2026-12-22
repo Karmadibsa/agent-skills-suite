@@ -79,4 +79,4 @@ Pages relues le 21 décembre 2026 :
 - NN/g, *Auto-Forwarding Carousels* (2013) : observation d'une utilisatrice, illustration et non mesure générale. https://www.nngroup.com/articles/auto-forwarding/
 - W3C, *Understanding SC 2.2.2* https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html et web.dev, *Optimize LCP* https://web.dev/articles/optimize-lcp
 
-Les seize familles sont une classification de travail validée par le propriétaire de la suite (#241) [N5], pas une norme. Aucun test comparatif entre familles n'a été mené. Exemples réels par famille : non fait, prévu avec le catalogue visuel (#248).
+Les seize familles sont une classification de travail validée par le propriétaire de la suite [N5], pas une norme. Aucun test comparatif entre familles n'a été mené. Exemples réels par famille : non fait, prévu avec le catalogue visuel.

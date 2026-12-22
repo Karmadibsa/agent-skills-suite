@@ -9,6 +9,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
   - `code_check.mjs` regroupe les constats par cause, cinq au plus (`--tout` pour chaque ligne) ; moins de fausses alertes sur le focus, les commentaires et les formulaires masqués ;
   - « Cet écran est-il mémorable, et pourquoi ? » devient obligatoire ; `ux-art-direction` traite le cas « charte existante, rendu banal » ;
   - introduction commune des 28 skills raccourcie d'environ 40 %.
+- **Lot 12 : nettoyage** :
+  - modèle de planches d'ambiance refait : un même contenu dans trois compositions différentes (l'ancien montrait trois fois la même) ;
+  - mémo A4 (`decision-reporting`) lisible sur téléphone, impression toujours sur une page ;
+  - numéros d'issues internes retirés du texte des fiches (la trace reste dans l'en-tête `issues:`) ;
+  - tests visuels annoncés partout de la même façon, renvois du registre `00B` précisés ;
+  - `slop_check.mjs` ne prend plus une ombre très foncée pour une lueur.
 
 - **Lot 10 : sources de design et nettoyage (`#32` à `#35`)** :
   - `code_check.mjs` repère six obstacles de plus (K31 à K36) : zoom ou collage bloqué, clic sur un élément neutre, bouton-icône sans nom, champ sans étiquette, image sans dimensions ; testés sur le défaut et sur la forme correcte ;

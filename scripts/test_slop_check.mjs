@@ -67,6 +67,13 @@ test('cartes : page tout en cadres signalée, liste à filets et tableau à dép
   for (const s of [liste, kanban]) { assert.equal(s.cartes, undefined); assert.equal(s['cartes-imbriquees'], undefined); }
 });
 
+test('lueur : halo de couleur signalé, ombre très foncée teintée acceptée', async () => {
+  const page = `<main><h1>Séance</h1><div class="b"><p>${mots(30)}</p></div></main>`;
+  const ombre = (c) => `.b{background:#fff;padding:24px;box-shadow:0 20px 48px ${c}}`;
+  assert.equal((await signals('halo', page, ombre('rgb(90 60 255 / .4)'), 'outil')).lueur, 'fort');
+  assert.equal((await signals('ombre', page, ombre('rgb(20 50 58 / .3)'), 'outil')).lueur, undefined);
+});
+
 test('code_check annonce les constats tus par slop-ok', async () => {
   const css = join(dir, 'x.css');
   await writeFile(css, 'a { transition: transform 900ms ease-in; /* slop-ok: essai */ }\n@media (prefers-reduced-motion: reduce) { * { transition: none; } }\n');

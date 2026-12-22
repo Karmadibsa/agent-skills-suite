@@ -90,5 +90,5 @@ Un portfolio pour un recruteur ou une école n'est pas une page de freelance [N3
 2. Logo et nom cachés, reconnaît-on encore ce projet ?
 3. La direction tient-elle sur un formulaire, une erreur et une liste vide, pas seulement sur l'accueil ?
 4. Contrastes mesurés, thèmes prévus, licences connues ?
-5. Les quatre tests visuels de la fiche 08 sont-ils passés sur captures ?
+5. Les tests visuels éliminatoires de la fiche 08 sont-ils passés sur captures ?
 6. Une personne a-t-elle choisi, ou le choix lui a-t-il été clairement délégué ?

@@ -84,17 +84,17 @@ Le pied de page doit avoir une raison d’être après le dernier contenu. N’a
 
 Exemple pour un atelier de reliure. Le choix du format fixe les dimensions du patron. Le nombre de pages détermine les feuilles et les blancs. L’épreuve utilise ces mêmes valeurs. Un changement de format conserve le contenu et invalide seulement les mesures incompatibles. Le récapitulatif reprend les choix, offre un retour à la page concernée et ne prétend jamais qu’une commande a été envoyée. Pour un simple calcul de feuilles, une saisie et une réponse suffisent.
 
-## Spécifications de patrons complexes (hors démos catalogue `website/`, `#68`, `#69`, `#178`)
+## Spécifications de patrons complexes (hors démos catalogue `website/`)
 
 Ces contrats complètent le catalogue lorsque le projet nécessite un constructeur de requêtes, une saisie critique ou une dataviz exploratoire (les démos HTML dédiées dans `website/composants/` restent au backlog vitrine).
 
-### Constructeur de requêtes multicritères `AdvancedFilterBuilder` (`[AFB-01..03]`, `#178`)
+### Constructeur de requêtes multicritères `AdvancedFilterBuilder` (`[AFB-01..03]`)
 
 - **[AFB-01] Modèle de groupes sans ambiguïté** [N3, N4] : choisir **un seul modèle** — composition par groupe explicite (*Toutes les conditions ET* / *Au moins une OU* / *Négation du groupe*), avec parenthèses et phrase lisible en français au-dessus — plutôt que mélanger des connecteurs par ligne ambigus.
 - **[AFB-02] Typage dynamique & entités liées sur schéma** [N4] : changer de champ adapte automatiquement opérateurs et contrôle de saisie et réinitialise ou revalide toute valeur incompatible ; rechercher dans les champs métier regroupés (y compris propriétés d'entités liées via schéma déclaratif côté serveur, sans charger toute la base côté client).
 - **[AFB-03] Brouillon vs appliqué, validation & concurrence** [N3, N4] : séparer filtres en cours d'édition et requête appliquée, signaler les critères incomplets sans jamais les ignorer silencieusement, conserver les jetons actifs modifiables en 1 clic, et utiliser `AbortController`/debounce si précomptage automatique (distinguer comptage exact vs estimé).
 
-### Saisie de confiance & dataviz d'incertitude (`[FRM-P01]`, `[DV-P01]`, `#68`, `#69`)
+### Saisie de confiance & dataviz d'incertitude (`[FRM-P01]`, `[DV-P01]`)
 
-- **[FRM-P01] Saisie structurée critique (`#68`)** [N3] : champs à format visible (IBAN, SIRET, date, unité accolée), vérification à la sortie sans bloquer le collage (`paste`), brouillon local récupérable et résumé modifiable avant soumission.
-- **[DV-P01] Dataviz exploratoire avec incertitude (`#69`)** [N2, N3] : montrer valeur centrale + fourchette/effectif `n` (`ux-dataviz-admin` `13`–`14`), permettre zoom/brosse réversible avec vue d'ensemble conservée, et proposer table accessible équivalente.
+- **[FRM-P01] Saisie structurée critique** [N3] : champs à format visible (IBAN, SIRET, date, unité accolée), vérification à la sortie sans bloquer le collage (`paste`), brouillon local récupérable et résumé modifiable avant soumission.
+- **[DV-P01] Dataviz exploratoire avec incertitude** [N2, N3] : montrer valeur centrale + fourchette/effectif `n` (`ux-dataviz-admin` `13`–`14`), permettre zoom/brosse réversible avec vue d'ensemble conservée, et proposer table accessible équivalente.

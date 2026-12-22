@@ -5,7 +5,7 @@ issues: "#89"
 
 # 09 — Psychologie des couleurs, perception et palettes accessibles
 
-Complète `06` (palettes) et `ux-ui-design/references/04` (WCAG/OKLCH) pour les choix chromatiques sans stéréotypes (`#89`).
+Complète `06` (palettes) et `ux-ui-design/references/04` (WCAG/OKLCH) pour les choix chromatiques sans stéréotypes.
 
 ## 1. Ce que dit la recherche (et ce qu'elle ne dit pas) (`[COL-01..02]`)
 
@@ -31,7 +31,7 @@ Complète `06` (palettes) et `ux-ui-design/references/04` (WCAG/OKLCH) pour les 
 
 ## 3. Protocole de test en 4 étapes
 
-1. **Contrastes rendus réels `[N1]`** : `>= 4,5:1` texte courant, `>= 3:1` grand titre et UI (y compris `:hover`, `:focus`, fonds translucides `#58` et thèmes clair/sombre/contraste élevé).
+1. **Contrastes rendus réels `[N1]`** : `>= 4,5:1` texte courant, `>= 3:1` grand titre et UI (y compris `:hover`, `:focus`, fonds translucides et thèmes clair/sombre/contraste élevé).
 2. **Surface réelle `[N3]`** : tester la teinte à son échelle d'usage réelle (bouton, panneau, titre), jamais sur un petit carré isolé.
 3. **Simulation déficience visuelle `[N3]`** : vérifier protanopie/deutéranopie/tritanopie et niveaux de gris (outil indicatif, ne remplace pas de vrais utilisateurs) pour confirmer qu'aucune information ne dépend de la seule teinte.
 4. **Test des 3 mots spontanés `[N6]`** : montrer l'écran d'ouverture `5 s` à `3–5` personnes cibles sans contexte et comparer leurs adjectifs avec l'intention posée au brief.

@@ -3,7 +3,7 @@ name: decision-reporting
 description: "Rédiger un document pour décideur (COMEX, direction, jury, client) lisible en 30 s : conclusion d'abord (pyramide de Minto/SCQA), note de synthèse, mémo de décision avec options chiffrées, rapport d'avancement, synthèse direction d'audit (P0–P3 en risques métier), assets/one-pager.html. Complète presentation-html et full-project-audit."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   standard: "agentskills.io"
   order: "decision-reporting"
 ---

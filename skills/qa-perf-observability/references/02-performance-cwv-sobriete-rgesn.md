@@ -139,11 +139,11 @@ Toute application web doit supporter un réseau instable sans perdre la saisie n
 - **[MEM-01] Protocole des 3 clichés mémoire (*3-snapshot heap diff*) [N4]** : sur une application longue session, SPA ou serveur Node, prendre (1) un cliché après stabilisation initiale, (2) répéter le parcours clé 5 à 10 fois (navigation, ouverture/fermeture modale, tri/filtre), forcer le ramasse-miettes (*GC*) et prendre un cliché (3) ; comparer les objets retenus qui croissent linéairement à chaque cycle (Chrome DevTools Memory, `node --heap-prof` ou `process.memoryUsage().rss`).
 - **[MEM-02] Sources fréquentes de fuites à contrôler [N4]** : nœuds DOM détachés encore référencés, écouteurs ou observateurs non démontés (`removeEventListener`, `ResizeObserver.disconnect()`, `IntersectionObserver.disconnect()`, `clearInterval`), caches en mémoire non bornés, et URL d'objet non libérées (`URL.revokeObjectURL`).
 
-### 3.4 Profilage système, budgets de ressources & FinOps (`#94`, `#133`, `#145`)
+### 3.4 Profilage système, budgets de ressources & FinOps
 
-- **[PSYS-01] Mesurer avant d'optimiser (`#133`) [N4]** : profiler CPU, latence E/S et requêtes réseau sur données réalistes (p95, jamais moyenne seule) avant toute réécriture ; rejeter toute optimisation prématurée sans mesure avant/après.
-- **[PSYS-02] Budgets mesurables de sobriété (`#94`) [N3]** : fixer un plafond explicite (poids total transfert initial, requêtes par écran, durée moyenne de traitement) dans le profil projet et vérifier l'impact à chaque lot.
-- **[FINO-01] Maîtrise des coûts cloud & API (`#145`) [N4]** : estimer le coût unitaire par opération (stockage, bande passante, appels LLM/API payantes), poser des quotas/plafonds en dur et des alertes avant mise en production pour éviter les factures surprises.
+- **[PSYS-01] Mesurer avant d'optimiser [N4]** : profiler CPU, latence E/S et requêtes réseau sur données réalistes (p95, jamais moyenne seule) avant toute réécriture ; rejeter toute optimisation prématurée sans mesure avant/après.
+- **[PSYS-02] Budgets mesurables de sobriété [N3]** : fixer un plafond explicite (poids total transfert initial, requêtes par écran, durée moyenne de traitement) dans le profil projet et vérifier l'impact à chaque lot.
+- **[FINO-01] Maîtrise des coûts cloud & API [N4]** : estimer le coût unitaire par opération (stockage, bande passante, appels LLM/API payantes), poser des quotas/plafonds en dur et des alertes avant mise en production pour éviter les factures surprises.
 
 ## 4. Grille de Validation QA Performance & Sobriété
 

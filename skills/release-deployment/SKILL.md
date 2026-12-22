@@ -34,7 +34,7 @@ Commencer par `references/00-builds-semver-ci-rollback.md`.
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | references/00-builds-semver-ci-rollback.md | SemVer 2.0.0, CI, limites des hébergements gratuits, smoke check et retour arrière | Version ou déploiement |
-| references/01-builds-reproductibles-et-config.md | Builds reproductibles, configuration vérifiée au démarrage, feature flags (#144, #155) | Préparation du build ou de la configuration |
+| references/01-builds-reproductibles-et-config.md | Builds reproductibles, configuration vérifiée au démarrage, feature flags | Préparation du build ou de la configuration |
 
 **Porte 6** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/06-qualite-mise-en-ligne.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
 

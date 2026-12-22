@@ -282,7 +282,7 @@ function measure() {
         const col = colorsIn(p)[0]; const nums = p.replace(/(rgba?|oklch|oklab|hsla?|lab|lch|color)\([^()]*\)/g, '').match(/-?\d+(\.\d+)?px/g) || [];
         const bl = nums[2] ? parseFloat(nums[2]) : 0;
         if (bl >= 6) soft = true;
-        if (col && bl >= 24 && hsl(col)[1] >= 0.35 && col[3] >= 0.2 && !p.includes('inset')) deco.glows.push(desc(el));
+        if (col && bl >= 24 && hsl(col)[1] >= 0.35 && hsl(col)[2] >= 0.25 && col[3] >= 0.2 && !p.includes('inset')) deco.glows.push(desc(el));
       }
       if (soft && !['fixed', 'sticky'].includes(s.position) && !el.matches('dialog,[role=dialog],[role=menu],[popover]')) deco.shadows++;
     }

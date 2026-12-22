@@ -38,8 +38,8 @@ Quand une page web complète est livrée et que `ux-ui-design` est installé, pa
 | references/01-principes-systeme-choregraphie.md | Les 3 profils (Sobre / Équilibré / Expressif), 16 notions techniques, 10 paramètres du Motion Design System, 6 technologies comparées, courbes et chorégraphie | Création d'ensemble (profil et système à poser) ou nom d'un effet ; inutile pour corriger un geste existant |
 | references/02-techniques-recettes.md | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (`view-transition-name` transitoire), FLIP, scènes épinglées, reflet sur bouton, autocollant décollable, mascotte réactive | Au moment de réaliser un effet |
 | references/03-accessibilite-performance-recette.md | Mouvement réduit (`*, *::before, *::after, ::backdrop`), troubles vestibulaires, WCAG 2.2/2.3, 3D vs 2D, recette scènes/tactile (`scripts/verif/`) | Avant de livrer, et pour auditer des animations existantes |
-| references/04-principes-animation-cinema-et-espace.md | Transposition des 12 principes d'animation (#115), raccords cinématographiques (#114), profondeur et confort spatial (#107) et séquences motion (#55) | Chorégraphie expressive, transition spatiale entre vues ou présentation animée |
-| references/05-moteurs-interpolation-et-selection-outils.md | Moteur hybride WAAPI/rAF, continuité de vélocité à l'interruption (Hermite), séparation steps/actions, scope et matrice de 14 outils (#229) | Choix entre natif, Motion/Anime, Canvas/Konva/Two, Lottie/3D/vidéo ou mouvement interrompu |
+| references/04-principes-animation-cinema-et-espace.md | Transposition des 12 principes d'animation, raccords cinématographiques, profondeur et confort spatial et séquences motion | Chorégraphie expressive, transition spatiale entre vues ou présentation animée |
+| references/05-moteurs-interpolation-et-selection-outils.md | Moteur hybride WAAPI/rAF, continuité de vélocité à l'interruption (Hermite), séparation steps/actions, scope et matrice de 14 outils | Choix entre natif, Motion/Anime, Canvas/Konva/Two, Lottie/3D/vidéo ou mouvement interrompu |
 
 # 3. Workflow
 

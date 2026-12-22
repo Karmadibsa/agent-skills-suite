@@ -5,18 +5,18 @@ issues: "#72"
 
 # 02 — Plateforme de marque, logo SVG, sémiotique et Distinctive Brand Assets
 
-Complète `01-methode-refonte-globale.md` et `ux-art-direction` pour bâtir une identité complète, reconnaissable au-delà du logo, déclinable sur tous points de contact et mesurable sans prétention factice (`#72`).
+Complète `01-methode-refonte-globale.md` et `ux-art-direction` pour bâtir une identité complète, reconnaissable au-delà du logo, déclinable sur tous points de contact et mesurable sans prétention factice.
 
 ## 1. Plateforme de marque courte (avant toute couleur)
 
 Remplir en 5 lignes concrètes :
 1. **Mécanisme singulier** : ce que ce produit permet de faire mieux ou différemment, sans slogan creux (`S17`).
 2. **Public & contexte réel** : où l'utilisateur ouvre l'outil et quelles références crédibles il consulte ailleurs.
-3. **Ton de voix & identité verbale (`[DBA-01]`, `#72`)** : 3 adjectifs opérationnels + **5 mots interdits**, déclinés par contexte (**interface / erreur / support / marketing**) — jamais d'humour déplacé sur incident critique (`ux-forms-navigation` `13`).
+3. **Ton de voix & identité verbale (`[DBA-01]`)** : 3 adjectifs opérationnels + **5 mots interdits**, déclinés par contexte (**interface / erreur / support / marketing**) — jamais d'humour déplacé sur incident critique (`ux-forms-navigation` `13`).
 4. **Concept visuel source** : tiré d'un objet ou geste réel du domaine (carnet, jauge, rail, encoche), jamais d'une mode SaaS.
 5. **Palette hors cliché (`S25`)** : refuser la couleur réflexe du secteur ; définir fond principal, surface, encre, accent fonctionnel et sémantique d'état.
 
-## 2. Distinctive Brand Assets & système d'actifs (`[DBA-02..03]`, `#72`)
+## 2. Distinctive Brand Assets & système d'actifs (`[DBA-02..03]`)
 
 D'après Ward, Yang, Romaniuk & Beal (2020, *Journal of Brand Management*, `doi:10.1057/S41262-020-00187-6`, notice `[N2]`) : **originalité subjective ≠ reconnaissance et attribution réelle**. Le test interne du logo caché (`ORI-01`) reste une **heuristique de conception**, jamais une mesure statistique de notoriété publique.
 
@@ -29,7 +29,7 @@ D'après Ward, Yang, Romaniuk & Beal (2020, *Journal of Brand Management*, `doi:
 ## 3. Grammaire sémiotique & déclinaison multi-supports
 
 - **Tableau Signe → Sens unique → Emplacement** : un jeu SVG unifié unique, chaque icône utilitaire accompagnée d'un libellé accessible (`S27`), statuts triplement codés (couleur + forme/icône + texte) et divulgation progressive (`<details>` au niveau 2).
-- **Cohérence des points de contact (`#72`)** : vérifier au moins 3 surfaces concrètes (interface web/mobile, e-mails transactionnels/PDF, documentation ou présentation HTML) sous mêmes tokens, mêmes noms et contrastes `>= 4,5:1` en monochrome/petite taille.
+- **Cohérence des points de contact** : vérifier au moins 3 surfaces concrètes (interface web/mobile, e-mails transactionnels/PDF, documentation ou présentation HTML) sous mêmes tokens, mêmes noms et contrastes `>= 4,5:1` en monochrome/petite taille.
 - **Limite juridique** : la disponibilité juridique d'un nom ou d'une marque déposée (INPI/EUIPO) reste hors périmètre technique ; signaler à faire vérifier par conseil compétent.
 
 ## 4. Sources & recette

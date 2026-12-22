@@ -46,8 +46,8 @@ Pour modéliser ou choisir une architecture, commencer par `references/00-index-
 | references/02-contrats-api-erreurs-pagination.md | API REST/JSON, erreurs RFC 9457, codes HTTP, pagination bornée, tri, `Idempotency-Key`, `ETag`, CORS et CSRF | Endpoints ou échanges front/back |
 | references/03-privacy-chiffrement-sauvegardes-rgpd.md | Données personnelles : minimisation, conservation, chiffrement, effacement, sauvegardes, export | Données d'utilisateurs ou sensibles stockées |
 | references/04-transactions-acid.md | Périmètre d'une transaction, effets externes après validation (outbox), niveaux d'isolation PostgreSQL et SQLite, verrous optimiste ou pessimiste, idempotence | Écriture multi-tables, paiement, stock, réservation, accès concurrents ou import |
-| references/05-local-first-et-plans-bdd.md | `EXPLAIN`, index composites, requêtes N+1 (#138), stockage local durable, file hors ligne et conflits (#140) | Requête SQL critique, index, application hors ligne ou locale |
-| references/06-pipelines-gouvernance-contrats-et-privacy.md | Pipelines idempotents et traçables (#159), dictionnaire de données et contrats (#141, #161), rétention (#154) | Import/ETL, API versionnée, cycle de vie des données |
+| references/05-local-first-et-plans-bdd.md | `EXPLAIN`, index composites, requêtes N+1, stockage local durable, file hors ligne et conflits | Requête SQL critique, index, application hors ligne ou locale |
+| references/06-pipelines-gouvernance-contrats-et-privacy.md | Pipelines idempotents et traçables, dictionnaire de données et contrats, rétention | Import/ETL, API versionnée, cycle de vie des données |
 
 # 3. Étapes
 

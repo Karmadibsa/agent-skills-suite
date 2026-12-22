@@ -40,7 +40,7 @@ Pour un écran complet, partager le brief et la recette de `ux-ui-design` si dis
 | references/10-navigation-listes-kanban-statuts.md | Se repérer, choisir entre page, panneau et fenêtre, listes et filtres, tableau de tâches, états d'un objet, personnalisation | Navigation d'application, vues de gestion, listes, tableaux, statuts |
 | references/11-formulaires-modales-espace.md | Choix du champ, erreurs, étapes, fenêtre stable, densité, contrôle | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | references/12-guide-choix-navigation.md | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palette de commandes et stepper ; contre-exemples et composants | Choix d'architecture de navigation ou doute entre deux patrons de bascule/parcours |
-| references/13-architecture-info-wayfinding-et-voix.md | Architecture de l'information (#103, #106), wayfinding (#118), cohérence systémique & Dieter Rams (#104, #105) et UX Writing (#74, #108) | Menus profonds, recherche, repères de navigation multi-écrans ou rédaction des libellés/erreurs |
+| references/13-architecture-info-wayfinding-et-voix.md | Architecture de l'information, wayfinding, cohérence systémique & Dieter Rams et UX Writing | Menus profonds, recherche, repères de navigation multi-écrans ou rédaction des libellés/erreurs |
 | references/14-construire-et-tester-une-arborescence.md | Inventaire, besoins, noms, comparaison de structures, tri de cartes et test d'arborescence, pages orphelines, adresses, navigation par un agent IA ; gabarit `assets/gabarits/arborescence.md` | Organiser les pages d'un site, refaire un menu ou préparer une refonte |
 
 # 3. Workflow

@@ -39,4 +39,4 @@ Garder stables le menu, le titre et l'emplacement des messages : seul le contenu
 
 Déclencher réellement chaque état prévu : couper le réseau, vider les données, retirer un droit, expirer la session, recharger. Un état dessiné mais jamais déclenché reste **Non fait**.
 
-Fiche de pratique [N5], fondée sur les états déjà exigés par la suite et le retour d'usage de l'issue #257. À adapter au produit.
+Fiche de pratique [N5], fondée sur les états déjà exigés par la suite et un retour d'usage. À adapter au produit.

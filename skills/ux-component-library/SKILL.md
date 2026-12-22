@@ -52,7 +52,7 @@ Le skill installé seul contient un index consultable hors ligne, des pistes de 
 | references/05-choisir-par-usage.md | Besoin → geste → composant, limites et version mobile | Choisir sans connaître le nom, explorer une alternative ou éviter un doublon |
 | references/06-repertoire-de-compositions.md | Navigation, édition, comparaison, configuration, coordination, fins de page. Du plus simple au plus expressif | Mode E, recherche de diversité, de blocs originaux ou de variantes d’un même besoin |
 | references/07-demonstration-en-contexte.md | Scénarios interactifs, alternatives, contrat du composant et preuves | Démontrer une interaction, combiner des composants, documenter ou évaluer une nouvelle fiche |
-| references/08-qualite-et-standard-fiches.md | Cadre qualité 12 critères CQF (#181) et standard universel de fiche CDS (#186) | Auditer la qualité d'un composant ou normaliser une nouvelle fiche catalogue/design system |
+| references/08-qualite-et-standard-fiches.md | Cadre qualité 12 critères CQF et standard universel de fiche CDS | Auditer la qualité d'un composant ou normaliser une nouvelle fiche catalogue/design system |
 
 # 3. Workflow
 

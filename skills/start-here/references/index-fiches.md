@@ -24,8 +24,8 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/02-contrats-api-erreurs-pagination.md` | API REST/JSON, erreurs RFC 9457, codes HTTP, pagination bornée, tri, `Idempotency-Key`, `ETag`, CORS et CSRF | Endpoints ou échanges front/back |
 | `references/03-privacy-chiffrement-sauvegardes-rgpd.md` | Données personnelles : minimisation, conservation, chiffrement, effacement, sauvegardes, export | Données d'utilisateurs ou sensibles stockées |
 | `references/04-transactions-acid.md` | Périmètre d'une transaction, effets externes après validation (outbox), niveaux d'isolation PostgreSQL et SQL… | Écriture multi-tables, paiement, stock, réservation, accès concurrent… |
-| `references/05-local-first-et-plans-bdd.md` | `EXPLAIN`, index composites, requêtes N+1 (#138), stockage local durable, file hors ligne et conflits (#140) | Requête SQL critique, index, application hors ligne ou locale |
-| `references/06-pipelines-gouvernance-contrats-et-privacy.md` | Pipelines idempotents et traçables (#159), dictionnaire de données et contrats (#141, #161), rétention (#154) | Import/ETL, API versionnée, cycle de vie des données |
+| `references/05-local-first-et-plans-bdd.md` | `EXPLAIN`, index composites, requêtes N+1, stockage local durable, file hors ligne et conflits | Requête SQL critique, index, application hors ligne ou locale |
+| `references/06-pipelines-gouvernance-contrats-et-privacy.md` | Pipelines idempotents et traçables, dictionnaire de données et contrats, rétention | Import/ETL, API versionnée, cycle de vie des données |
 
 ## blind-journey-audit
 
@@ -51,11 +51,11 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/03-hygiene-git-nettoyage-scripts-locaux.md` | Fichiers morts, `.gitignore`, scripts de lancement, commits (Conventional Commits) | Création de dépôt, fin de lot, nettoyage |
 | `references/04-solid-mesure.md` | Les cinq principes SOLID avec exemples, et quand ils deviennent de la sur-ingénierie | Avant d'ajouter une abstraction ; revue d'un module métier |
 | `references/05-agent-ia-en-production.md` | Compte IA en production : lecture seule, droits temporaires, textes publics non fiables, validation humaine,… | Un assistant IA accède à une application en service |
-| `references/06-etats-metier-et-precision-numerique.md` | Machines à états, transitions interdites (#150) ; monnaie, arrondis, unités, fuseaux (#152) | Statuts critiques, paiements, mesures, dates |
-| `references/07-securite-design-et-contrats.md` | Modèle de menaces léger, refus par défaut, dépendances (#135), préconditions, erreurs typées (#142) | Fonction critique, gestion d'accès, dépendance |
-| `references/08-ingenierie-ia-prompts-et-evals.md` | Consignes séparées des données, sorties validées, jeu d'essai fixe (#174, #175, #177) | Fonctionnalité LLM, prompt applicatif, évaluation |
-| `references/09-architecture-graphes-et-resilience.md` | Monolithe modulaire, dépendances sans cycle, timeouts, réessais, circuit breaker (#129, #136, #139, #151) | Décision d'architecture, appels réseau, tolérance aux pannes |
-| `references/10-ddd-complexite-algo-et-concurrence.md` | Exigences vérifiables (#130, #167), DDD (#131, #132), complexité (#137), concurrence (#110, #153) | Modélisation métier riche, performance algorithmique, accès concurren… |
+| `references/06-etats-metier-et-precision-numerique.md` | Machines à états, transitions interdites ; monnaie, arrondis, unités, fuseaux | Statuts critiques, paiements, mesures, dates |
+| `references/07-securite-design-et-contrats.md` | Modèle de menaces léger, refus par défaut, dépendances, préconditions, erreurs typées | Fonction critique, gestion d'accès, dépendance |
+| `references/08-ingenierie-ia-prompts-et-evals.md` | Consignes séparées des données, sorties validées, jeu d'essai fixe | Fonctionnalité LLM, prompt applicatif, évaluation |
+| `references/09-architecture-graphes-et-resilience.md` | Monolithe modulaire, dépendances sans cycle, timeouts, réessais, circuit breaker | Décision d'architecture, appels réseau, tolérance aux pannes |
+| `references/10-ddd-complexite-algo-et-concurrence.md` | Exigences vérifiables, DDD, complexité, concurrence | Modélisation métier riche, performance algorithmique, accès concurren… |
 
 ## decision-reporting
 
@@ -162,7 +162,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/01-tests-e2e-accessibles-recette.md` | Tests Playwright par rôles accessibles, axe-core, tests instables, plan de recette | Tests fonctionnels ou de bout en bout |
 | `references/02-performance-cwv-sobriete-rgesn.md` | Core Web Vitals (LCP, INP, CLS), budgets, requêtes N+1, sobriété (RGESN), hors ligne, mémoire | Temps de chargement, consommation ou écoconception |
 | `references/03-observabilite-logs-sans-pii.md` | Journaux JSON, niveaux, masquage des données personnelles, corrélation, santé du service | Instrumentation ou préparation de la production |
-| `references/04-tests-proprietes-et-contrats.md` | Tests par propriétés, mutation ciblée (#134), quatre signaux, `request_id` (#143) | Calculs critiques, parseurs, qualité des tests |
+| `references/04-tests-proprietes-et-contrats.md` | Tests par propriétés, mutation ciblée, quatre signaux, `request_id` | Calculs critiques, parseurs, qualité des tests |
 | `references/05-choisir-et-lire-les-outils-de-mesure.md` | Quel outil pour quelle question, terrain ou laboratoire, médiane, estimation carbone | Mesurer une page, comparer deux versions |
 
 ## release-deployment
@@ -170,7 +170,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
 | `references/00-builds-semver-ci-rollback.md` | SemVer 2.0.0, CI, limites des hébergements gratuits, smoke check et retour arrière | Version ou déploiement |
-| `references/01-builds-reproductibles-et-config.md` | Builds reproductibles, configuration vérifiée au démarrage, feature flags (#144, #155) | Préparation du build ou de la configuration |
+| `references/01-builds-reproductibles-et-config.md` | Builds reproductibles, configuration vérifiée au démarrage, feature flags | Préparation du build ou de la configuration |
 
 ## seo-geo
 
@@ -202,7 +202,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/09-sens-des-couleurs.md` | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de pr… | Question sur le sens ou l'effet d'une couleur, choix de teinte identi… |
 | `references/10-repertoire-styles-et-da.md` | Répertoire approfondi des 6 directions artistiques majeures (Liquid Glass Apple, Liquid Design / Metaballs, N… | Nommer une DA précise dès le brief, comparer plusieurs esthétiques ou… |
 | `references/11-illustrations-objets-et-metaphores.md` | Illustrations d'objets (silhouette 48 px, registre adulte vs enfantin, planche côte à côte) et règle « métaph… | Illustrations, autocollants, badges dessinés, terminal factice ou écr… |
-| `references/12-grammaires-lumiere-matieres-et-generatif.md` | Grammaires graphiques (#59, #73, #113), matières optiques verre dépoli/Acrylic/Mica (#58), direction photo/lu… | Explorer d'autres styles, appliquer un effet verre sûr, cadrer des mé… |
+| `references/12-grammaires-lumiere-matieres-et-generatif.md` | Grammaires graphiques, matières optiques verre dépoli/Acrylic/Mica, direction photo/lumière et design générat… | Explorer d'autres styles, appliquer un effet verre sûr, cadrer des mé… |
 
 ## ux-component-library
 
@@ -215,7 +215,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/05-choisir-par-usage.md` | Besoin → geste → composant, limites et version mobile | Choisir sans connaître le nom, explorer une alternative ou éviter un… |
 | `references/06-repertoire-de-compositions.md` | Navigation, édition, comparaison, configuration, coordination, fins de page. Du plus simple au plus expressif | Mode E, recherche de diversité, de blocs originaux ou de variantes d’… |
 | `references/07-demonstration-en-contexte.md` | Scénarios interactifs, alternatives, contrat du composant et preuves | Démontrer une interaction, combiner des composants, documenter ou éva… |
-| `references/08-qualite-et-standard-fiches.md` | Cadre qualité 12 critères CQF (#181) et standard universel de fiche CDS (#186) | Auditer la qualité d'un composant ou normaliser une nouvelle fiche ca… |
+| `references/08-qualite-et-standard-fiches.md` | Cadre qualité 12 critères CQF et standard universel de fiche CDS | Auditer la qualité d'un composant ou normaliser une nouvelle fiche ca… |
 
 ## ux-dataviz-admin
 
@@ -225,8 +225,8 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/10-graphiques-decisionnels.md` | Quatre recettes SVG générées depuis les données : cascade, barres de fourchette bas–central–haut, droite de s… | Graphique qui aide à décider (coût, options, incertitude, seuil), dan… |
 | `references/11-mesures-kpi-et-qualite-donnees.md` | Échelles statistiques ([STAT-01..03]), contrats KPI liés à une décision et garde-fou ([KPI-01..05], dictionna… | Choix des KPI d'un dashboard, agrégations statistiques, contrôle qual… |
 | `references/12-guide-question-graphique.md` | Arbre question métier → graphique → composant (`kpi-tile`, `bullet-chart`, `bar-chart`, `line-chart`, `sankey… | Choix de visualisation pour un tableau de bord ou une donnée métier |
-| `references/13-causalite-incertitude-et-bi.md` | Couche sémantique unique, grain explicite (#158), causalité vs corrélation et biais de sélection (#164), comm… | Définition de métriques BI, analyse comparative ou narration d'un tab… |
-| `references/14-series-temporelles-optimisation-et-risques.md` | Séries temporelles & prévisions (#162), optimisation sous contraintes (#163), risques sans fausse précision (… | Prévisions, simulateur budgétaire/planning, analyse de risques ou com… |
+| `references/13-causalite-incertitude-et-bi.md` | Couche sémantique unique, grain explicite, causalité vs corrélation et biais de sélection, communication de l… | Définition de métriques BI, analyse comparative ou narration d'un tab… |
+| `references/14-series-temporelles-optimisation-et-risques.md` | Séries temporelles & prévisions, optimisation sous contraintes, risques sans fausse précision et assurance an… | Prévisions, simulateur budgétaire/planning, analyse de risques ou com… |
 
 ## ux-feedback-module
 
@@ -242,7 +242,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/10-navigation-listes-kanban-statuts.md` | Se repérer, choisir entre page, panneau et fenêtre, listes et filtres, tableau de tâches, états d'un objet, p… | Navigation d'application, vues de gestion, listes, tableaux, statuts |
 | `references/11-formulaires-modales-espace.md` | Choix du champ, erreurs, étapes, fenêtre stable, densité, contrôle | Formulaire, assistant multi-étapes, modale, tiroir, écran dense |
 | `references/12-guide-choix-navigation.md` | Arbre de décision entre sidebar, topbar, barre basse mobile, onglets, contrôle segmenté, fil d'Ariane, palett… | Choix d'architecture de navigation ou doute entre deux patrons de bas… |
-| `references/13-architecture-info-wayfinding-et-voix.md` | Architecture de l'information (#103, #106), wayfinding (#118), cohérence systémique & Dieter Rams (#104, #105… | Menus profonds, recherche, repères de navigation multi-écrans ou réda… |
+| `references/13-architecture-info-wayfinding-et-voix.md` | Architecture de l'information, wayfinding, cohérence systémique & Dieter Rams et UX Writing | Menus profonds, recherche, repères de navigation multi-écrans ou réda… |
 | `references/14-construire-et-tester-une-arborescence.md` | Inventaire, besoins, noms, comparaison de structures, tri de cartes et test d'arborescence, pages orphelines,… | Organiser les pages d'un site, refaire un menu ou préparer une refonte |
 
 ## ux-fundamentals-audit
@@ -258,7 +258,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/01-principes-systeme-choregraphie.md` | Les 3 profils (Sobre / Équilibré / Expressif), 16 notions techniques, 10 paramètres du Motion Design System,… | Création d'ensemble (profil et système à poser) ou nom d'un effet ; i… |
 | `references/02-techniques-recettes.md` | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (`view-transition-name` trans… | Au moment de réaliser un effet |
 | `references/03-accessibilite-performance-recette.md` | Mouvement réduit (`*, *::before, *::after, ::backdrop`), troubles vestibulaires, WCAG 2.2/2.3, 3D vs 2D, rece… | Avant de livrer, et pour auditer des animations existantes |
-| `references/04-principes-animation-cinema-et-espace.md` | Transposition des 12 principes d'animation (#115), raccords cinématographiques (#114), profondeur et confort… | Chorégraphie expressive, transition spatiale entre vues ou présentati… |
+| `references/04-principes-animation-cinema-et-espace.md` | Transposition des 12 principes d'animation, raccords cinématographiques, profondeur et confort spatial et séq… | Chorégraphie expressive, transition spatiale entre vues ou présentati… |
 | `references/05-moteurs-interpolation-et-selection-outils.md` | Moteur hybride WAAPI/rAF, continuité de vélocité à l'interruption (Hermite), séparation steps/actions, scope… | Choix entre natif, Motion/Anime, Canvas/Konva/Two, Lottie/3D/vidéo ou… |
 
 ## ux-ui-design
@@ -278,12 +278,12 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/16-brief-et-gabarits.md` | Brief de direction en 5 lignes à remplir avant de coder, quatre modes de surface (`persuader`, `opérer`, `lir… | Nouvelle page ou nouvel écran à produire vite ; refonte d'une page qu… |
 | `references/17-audit-code-et-plans.md` | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérif… | Audit « ça fait IA » d'un dépôt existant, revue de code front avant l… |
 | `references/18-socle-excellence-et-actions.md` | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre comma… | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« p… |
-| `references/19-profils-sectoriels-socle.md` | Architecture 4 couches, packs sectoriels pilotes (santé/finance #84, sport/IoT #85) et approfondissement auto… | Dès qu'un produit touche un secteur spécifique, un outil métier compl… |
+| `references/19-profils-sectoriels-socle.md` | Architecture 4 couches, packs sectoriels pilotes (santé/finance, sport/IoT) et approfondissement autonome hor… | Dès qu'un produit touche un secteur spécifique, un outil métier compl… |
 | `references/20-perception-gestalt-typo-latence.md` | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`45–75ch`, `tabula… | Travail fin sur le groupement visuel, la lecture longue, les chiffres… |
 | `references/21-semiotique-et-affordances.md` | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation pr… | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque… |
 | `references/22-composer-par-le-geste.md` | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans ch… |
 | `references/23-confiance-calibree-et-credibilite.md` | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve social… | Aide à la décision, fonction IA, scores, données sensibles ou parcour… |
-| `references/24-facteurs-humains-ergonomie-et-inclusion.md` | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation… | Usage long, prévention d'erreurs critiques, inclusion élargie ou régl… |
+| `references/24-facteurs-humains-ergonomie-et-inclusion.md` | Ergonomie prolongée, slips vs mistakes, conception universelle, plaisir sans manipulation et retour sensoriel… | Usage long, prévention d'erreurs critiques, inclusion élargie ou régl… |
 | `references/25-heros-familles-et-premier-ecran.md` | Seize familles de hero (quand choisir, pièce maîtresse, mobile, échec typique), règle du premier écran « une… | Ouverture d’une vitrine à créer ou refaire ; « le hero est moche », «… |
 | `references/26-ecrans-et-etats-a-prevoir.md` | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, repri… | Nouveau produit, module ou écran relié à des données |
 | `references/27-du-besoin-aux-pages.md` | Chemin complet en dix étapes, du besoin au contrôle ; 24 squelettes neutres de sites et d'applications à cher… | Site, application ou module neuf ; « par quoi commencer », « quelles… |

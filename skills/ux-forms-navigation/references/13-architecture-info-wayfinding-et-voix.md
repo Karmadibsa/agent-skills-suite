@@ -5,7 +5,7 @@ issues: "#74, #103, #104, #105, #106, #108, #118"
 
 # 13 — Architecture de l'information, wayfinding, cohérence systémique et UX writing
 
-À charger lorsque l'application comporte plusieurs niveaux, recherches et filtres, parcours multi-écrans ou besoins d'écriture d'interface (`#74`, `#103`, `#104`, `#105`, `#106`, `#108`, `#118`).
+À charger lorsque l'application comporte plusieurs niveaux, recherches et filtres, parcours multi-écrans ou besoins d'écriture d'interface.
 
 ## 1. Ranger et retrouver
 

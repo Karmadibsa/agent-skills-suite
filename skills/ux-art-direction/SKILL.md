@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Définir une identité visuelle, une charte graphique, des pistes de design, une palette, la typographie ou des planches d’ambiance. Aider à donner du caractère à un site trop générique ou à créer une page sans charte avec ux-ui-design. Avec une charte en place, garder la marque et renforcer la composition.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.18.0"
+  version: "1.18.1"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -40,11 +40,11 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 | references/00B-registre-central-regles.md | Registre central des règles et niveaux de preuve, copie identique de celui de ux-ui-design | Arbitrage entre règles, audit formel ou demande de preuve |
 | references/06-direction-artistique-logos-refs.md | Ce que la charte doit fixer, cohérence des formes et de la lumière, logo de l'idée à la livraison, références dont on reprend le principe, portfolio de candidat | Identité visuelle, charte graphique, refonte esthétique, brief visuel |
 | references/07-monde-visuel-et-planches.md | Monde visuel avant le brief, planches d'ambiance obligatoires (`docs/da/planches.html`), créativité sans copie ([MB-01], [ORI-01]), outil `scripts/tirage_direction.mjs` | Nouvelle DA, refonte graphique majeure, sortir d'un rendu générique |
-| references/08-composition-matiere-et-critique-visuelle.md | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, 4 tests visuels éliminatoires sur captures (dont *anti-variante cosmétique*) | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
+| references/08-composition-matiere-et-critique-visuelle.md | Six grammaires de composition hors squelette IA (`S28`), matière maîtrisée vs platitude stérile (`S29`), vrai objet en ouverture, tests visuels éliminatoires sur captures | Toute vitrine, planche DA (`planches.html`) ou revue visuelle sur captures `1440`/`375` |
 | references/09-sens-des-couleurs.md | Associations culturelles par famille chromatique (bordeaux, rouge signal, ocre, indigo, vert…), niveaux de preuve honnêtes et protocole de test en 4 étapes | Question sur le sens ou l'effet d'une couleur, choix de teinte identitaire ou hésitation sur une palette |
 | references/10-repertoire-styles-et-da.md | Répertoire approfondi des 6 directions artistiques majeures (Liquid Glass Apple, Liquid Design / Metaballs, Néo-Brutalisme Gumroad, Style Suisse Müller-Brockmann, Industriel Dieter Rams / Braun, Éditorial Stripe Press) avec références réelles, anatomie optique/matérielle et pièges anti-slop | Nommer une DA précise dès le brief, comparer plusieurs esthétiques ou appliquer un style cohérent de bout en bout |
 | references/11-illustrations-objets-et-metaphores.md | Illustrations d'objets (silhouette 48 px, registre adulte vs enfantin, planche côte à côte) et règle « métaphore fidèle » (codes d'un terminal ou objet connu avant la charte du site) | Illustrations, autocollants, badges dessinés, terminal factice ou écran imitant un objet réel |
-| references/12-grammaires-lumiere-matieres-et-generatif.md | Grammaires graphiques (#59, #73, #113), matières optiques verre dépoli/Acrylic/Mica (#58), direction photo/lumière (#117) et design génératif borné (#116) | Explorer d'autres styles, appliquer un effet verre sûr, cadrer des médias ou coder un visuel procédural |
+| references/12-grammaires-lumiere-matieres-et-generatif.md | Grammaires graphiques, matières optiques verre dépoli/Acrylic/Mica, direction photo/lumière et design génératif borné | Explorer d'autres styles, appliquer un effet verre sûr, cadrer des médias ou coder un visuel procédural |
 
 # 3. Workflow
 

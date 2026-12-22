@@ -52,12 +52,12 @@ Au-delà d'une correction locale, commencer par `references/00-index-clean-code-
 | references/02-securite-applicative-owasp-secrets.md | Secrets, injections, XSS, SSRF, uploads, contrôle d'accès, en-têtes et HTTPS, dépendances (OWASP) | Entrées utilisateur, authentification, fichiers ou réseau |
 | references/03-hygiene-git-nettoyage-scripts-locaux.md | Fichiers morts, `.gitignore`, scripts de lancement, commits (Conventional Commits) | Création de dépôt, fin de lot, nettoyage |
 | references/04-solid-mesure.md | Les cinq principes SOLID avec exemples, et quand ils deviennent de la sur-ingénierie | Avant d'ajouter une abstraction ; revue d'un module métier |
-| references/05-agent-ia-en-production.md | Compte IA en production : lecture seule, droits temporaires, textes publics non fiables, validation humaine, bornes (#146) | Un assistant IA accède à une application en service |
-| references/06-etats-metier-et-precision-numerique.md | Machines à états, transitions interdites (#150) ; monnaie, arrondis, unités, fuseaux (#152) | Statuts critiques, paiements, mesures, dates |
-| references/07-securite-design-et-contrats.md | Modèle de menaces léger, refus par défaut, dépendances (#135), préconditions, erreurs typées (#142) | Fonction critique, gestion d'accès, dépendance |
-| references/08-ingenierie-ia-prompts-et-evals.md | Consignes séparées des données, sorties validées, jeu d'essai fixe (#174, #175, #177) | Fonctionnalité LLM, prompt applicatif, évaluation |
-| references/09-architecture-graphes-et-resilience.md | Monolithe modulaire, dépendances sans cycle, timeouts, réessais, circuit breaker (#129, #136, #139, #151) | Décision d'architecture, appels réseau, tolérance aux pannes |
-| references/10-ddd-complexite-algo-et-concurrence.md | Exigences vérifiables (#130, #167), DDD (#131, #132), complexité (#137), concurrence (#110, #153) | Modélisation métier riche, performance algorithmique, accès concurrents |
+| references/05-agent-ia-en-production.md | Compte IA en production : lecture seule, droits temporaires, textes publics non fiables, validation humaine, bornes | Un assistant IA accède à une application en service |
+| references/06-etats-metier-et-precision-numerique.md | Machines à états, transitions interdites ; monnaie, arrondis, unités, fuseaux | Statuts critiques, paiements, mesures, dates |
+| references/07-securite-design-et-contrats.md | Modèle de menaces léger, refus par défaut, dépendances, préconditions, erreurs typées | Fonction critique, gestion d'accès, dépendance |
+| references/08-ingenierie-ia-prompts-et-evals.md | Consignes séparées des données, sorties validées, jeu d'essai fixe | Fonctionnalité LLM, prompt applicatif, évaluation |
+| references/09-architecture-graphes-et-resilience.md | Monolithe modulaire, dépendances sans cycle, timeouts, réessais, circuit breaker | Décision d'architecture, appels réseau, tolérance aux pannes |
+| references/10-ddd-complexite-algo-et-concurrence.md | Exigences vérifiables, DDD, complexité, concurrence | Modélisation métier riche, performance algorithmique, accès concurrents |
 
 ## Skills voisins
 

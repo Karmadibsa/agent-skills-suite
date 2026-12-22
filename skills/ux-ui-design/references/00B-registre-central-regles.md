@@ -2,6 +2,8 @@
 
 Statut : Référentiel UX/UI V2.1 (Consolidation Scientifique) · Révision : Décembre 2026 (ajout LAY-01, LAY-02, SLOP-02).
 
+Une fiche citée par son seul numéro appartient à `ux-ui-design` ; la fiche 08 (grammaires de composition) appartient à `ux-art-direction`.
+
 ## 1. Taxonomie Officielle des Niveaux de Preuve et d'Obligation
 
 Toute règle issue de ce référentiel est désormais classée selon six niveaux de preuve et d'obligation rigoureusement définis. Cette classification garantit une étanchéité absolue entre les exigences normatives légales, les résultats de la recherche scientifique et les choix d'orientation artistique ou de conventions d'ingénierie.
