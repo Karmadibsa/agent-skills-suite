@@ -76,17 +76,7 @@ Juste  : « Le carnet de chantier » : liste datée pleine largeur, le devis en 
 
 # 5. Signature propre : ne pas avoir l'air généré par une IA
 
-Une interface « propre » mais interchangeable est l'échec le plus courant des IA : elle respecte les règles et ne ressemble à rien. L'identité ne vient pas d'un effet, elle vient du produit.
-
-**Signes d'une interface interchangeable** (à éviter quand ils sont combinés et non justifiés) :
-
-- fond sombre, une seule couleur d'accent vive, police à chasse fixe partout pour faire « technique » ;
-- grand titre en deux couleurs, petit label au-dessus de chaque titre, sous-titre gris ;
-- grilles de cartes identiques avec une icône générique dans un carré arrondi ;
-- même capsule pour les actions, la navigation, les filtres et les statuts, sans hiérarchie perceptible ;
-- dégradés, halos, verre dépoli, formes 3D ou « blobs » sans lien avec le produit ;
-- chiffres ronds, faux logos clients, témoignages génériques ;
-- textes vagues (« Boostez votre productivité ») qui pourraient décrire n'importe quoi.
+Une interface « propre » mais interchangeable respecte les règles et ne ressemble à rien. L'identité vient du produit, pas d'un effet. Signaux quand ils se cumulent sans raison : fond sombre à accent vif et chasse fixe « technique » ; titre bicolore sous un petit label ; cartes identiques à icône ; capsules partout ; halos, verre ou « blobs » sans lien avec le produit ; chiffres ronds, faux clients ; accroche qui décrirait n'importe quoi (catalogue complet : `ux-ui-design` fiche `15`).
 
 **Méthode en quatre temps :**
 
@@ -99,7 +89,7 @@ Une interface « propre » mais interchangeable est l'échec le plus courant des
 
 **Délimiter sans cartes.** Retirer les cartes oblige à les remplacer : deux niveaux de surface au plus, filets de 1 px, titres de zone, jamais de zone dans une zone. Critère : chaque zone se repère sur une capture réduite à 25 % (Retour terrain LunAndRun, novembre 2026) [N3].
 
-**Thème sombre.** Demander dès le cadrage si un thème sombre est voulu, même pour plus tard. Dès le premier écran, faire passer **toute couleur — teintes translucides (`rgba()`, `color-mix()`) comprises — par une variable CSS nommée selon son rôle dans `:root`** (jamais de valeur écrite en dur hors `:root`), pour que changer de thème ne demande que de nouvelles valeurs. Livrer le thème sombre après la refonte de structure, jamais pendant, pour ne pas tout faire deux fois [N4].
+**Thème sombre** [N4]. Demander au cadrage s'il est voulu, même plus tard. Dès le premier écran, toute couleur, translucides comprises, passe par une variable de `:root` nommée selon son rôle. Le livrer après la refonte de structure.
 
 # 6. Règles qui ne se négocient pas
 
