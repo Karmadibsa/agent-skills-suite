@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu. Pour un seul formulaire, graphique, composant réutilisable ou effet, privilégier le spécialiste concerné.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "3.18.0"
+  version: "3.19.0"
   standard: "agentskills.io"
 ---
 
@@ -60,43 +60,54 @@ Ce skill porte le socle commun à toute interface : registre des règles, cognit
 | references/17-audit-code-et-plans.md | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » valable), format des plans de correction exécutables par un autre agent (drapeaux DÉCISION et TOUCHE-DS), contrôles K1–K30 du détecteur de code, contrôles manuels, crédits UNSLOP | Audit « ça fait IA » d'un dépôt existant, revue de code front avant livraison, corrections à déléguer |
 | references/18-socle-excellence-et-actions.md | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre commandes d'action (`plus audacieux`, `plus calme`, `épurer`, `finition`) | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« plus audacieux », « épurer », « finition ») |
 | references/19-profils-sectoriels-socle.md | Architecture 4 couches, packs sectoriels pilotes (santé/finance #84, sport/IoT #85) et approfondissement autonome hors pack + pont multi-disciplines | Dès qu'un produit touche un secteur spécifique, un outil métier complexe ou un projet neuf (Palier 3) |
-| references/20-perception-gestalt-typo-latence.md | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`55–75ch`, `tabular-nums`) et seuils de latence de Nielsen (`<= 100 ms`, `1 s`, `10 s`) | Travail fin sur le groupement visuel, la lecture longue, les chiffres ou les états d'attente |
+| references/20-perception-gestalt-typo-latence.md | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`45–75ch`, `tabular-nums`) et seuils de latence de Nielsen (`<= 100 ms`, `1 s`, `10 s`) | Travail fin sur le groupement visuel, la lecture longue, les chiffres ou les états d'attente |
 | references/21-semiotique-et-affordances.md | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation progressive en 3 étages | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque la surcharge dès le 1er niveau |
 | references/22-composer-par-le-geste.md | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans charte |
 | references/23-confiance-calibree-et-credibilite.md | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve sociale factice et friction graduée (#109) | Aide à la décision, fonction IA, scores, données sensibles ou parcours d'engagement |
 | references/24-facteurs-humains-ergonomie-et-inclusion.md | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation (#71, #91) et retour sensoriel opt-in (#95) | Usage long, prévention d'erreurs critiques, inclusion élargie ou réglage du design émotionnel |
 | references/25-heros-familles-et-premier-ecran.md | Seize familles de hero (quand choisir, pièce maîtresse, mobile, échec typique), règle du premier écran « une idée, une preuve, une action » et recette | Ouverture d’une vitrine à créer ou refaire ; « le hero est moche », « trop chargé », « ça fait IA » |
-| references/26-ecrans-et-etats-a-prevoir.md | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, reprise) |
-| references/27-du-besoin-aux-pages.md | Chemin complet en dix étapes, du besoin au contrôle ; 24 squelettes neutres de sites et d'applications à chercher, comparer, dessiner en gris et assembler | Site, application ou module neuf ; « par quoi commencer », « quelles pages prévoir », structure à revoir | Nouveau produit, module ou écran relié à des données |
+| references/26-ecrans-et-etats-a-prevoir.md | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, reprise) | Nouveau produit, module ou écran relié à des données |
+| references/27-du-besoin-aux-pages.md | Chemin complet en dix étapes, du besoin au contrôle ; 24 squelettes neutres de sites et d'applications à chercher, comparer, dessiner en gris et assembler | Site, application ou module neuf ; « par quoi commencer », « quelles pages prévoir », structure à revoir |
+
+## Combien lire
+
+| Demande | Fiches d'abord | Ensuite, seulement si le cas se présente |
+| --- | --- | --- |
+| Retouche locale | Aucune, ou celle du défaut | — |
+| Écran ou page à créer | 16, puis une parmi 25 (vitrine), 14 (outil, large écran), 26 (données, états) | 22 (composition), 04 (jetons, accessibilité) |
+| Site ou application neuve | 27 | 19 (métier complexe), 26 |
+| « Ça fait IA », audit d'un écran | 15 | 07, 17 (audit du code, plans de correction) |
 
 ## Skills spécialisés de la même famille
 
 | Skill | Contenu | À charger quand |
 | --- | --- | --- |
-| `ux-forms-navigation` | Mobile à une main et desktop, navigation, listes, kanban, statuts, formulaires, modales, optimisation de l'espace | La tâche touche un formulaire, une navigation, une liste ou l'adaptation mobile/desktop |
-| `ux-dataviz-admin` | Choix des graphiques, back-office, dashboards, Core Web Vitals côté interface, défilement | Dashboard, graphique, écran d'administration ou performance perçue |
-| `ux-motion-design` | Continuité, rythme, mouvement réduit | Évaluer les deux gestes ci-dessous dès la conception d’un écran, même sans mot-clé. Consulter le spécialiste si la réalisation ou la chorégraphie le demande. |
-| `ux-component-library` | Choisir, comparer, démontrer ou intégrer des composants sur les jetons du projet | Sélection guidée, variantes d’un bloc ou démo en contexte. Pour un écran entier, le consulter sur le geste distinctif seulement |
-| `ux-art-direction` | Direction artistique, monde visuel hors cliché, lumière et élévation, typographie de marque, logos, archétypes produits | Obligatoire sur toute interface ou page neuve sans charte existante ; identité visuelle, charte, refonte esthétique |
-| `brand-ui-redesign` | Refonte globale de zéro : diagnostic, plateforme de marque, logo SVG, moodboards, design system, maquettes HTML et migration | Refonte complète de la DA et de l'interface en repartant de zéro |
-| `ux-feedback-module` | Spécification complète du module « Bug ou idée ? » | Ajout ou maintenance du module de retours contextuels |
-| `api-data-architecture` / `clean-code-security` | Modèles de flux, automates d'états (`06`), résilience et sécurité/RGPD | Dès que l'interface repose sur des flux critiques, pannes, droits ou données sensibles |
-| `ux-fundamentals-audit` | Audit transversal de parcours et changements d’état | Demande d’audit UX complet, de vérification des fondamentaux ou de la continuité entre écrans |
-| `qa-perf-observability` / `design-excellence-review` | Observabilité (`04`), seuils de latence et revue indépendante d'excellence (`#80`) | Dès qu'un chantier exige preuve de fiabilité ou validation finale bout-en-bout |
+| `ux-forms-navigation` | Navigation, listes, kanban, formulaires, modales, mobile et desktop | Formulaire, navigation, liste ou adaptation au support |
+| `ux-dataviz-admin` | Graphiques, tableaux de bord, back-office | Données à comparer ou écran d'administration |
+| `ux-motion-design` | Continuité, rythme, mouvement réduit | Réalisation ou chorégraphie qui le demande |
+| `ux-component-library` | Choisir, comparer, intégrer des composants | Geste distinctif ou variantes d'un bloc |
+| `ux-art-direction` | Identité, typographie, lumière, logos | Toute page neuve sans charte, ou refonte esthétique |
+| `brand-ui-redesign` | Marque et interface repensées de zéro | Refonte globale demandée |
+| `ux-feedback-module` | Module « Bug ou idée ? » | Retours des testeurs |
+| `api-data-architecture` / `clean-code-security` | Flux, états, sécurité, RGPD | Flux critiques, droits ou données sensibles |
+| `ux-fundamentals-audit` / `design-excellence-review` | Audit de parcours ; revue indépendante du rendu | Validation transversale ou avis extérieur |
+| `qa-perf-observability` | Latence, observabilité | Preuve de fiabilité exigée |
 
 Si le skill spécialisé n'est pas installé, le signaler et appliquer le socle de ce skill sans inventer les règles manquantes.
 
 ## Outils fournis
+
+Les chemins `scripts/` et `assets/` partent du dossier de ce skill ; les fichiers à contrôler sont ceux du projet.
 
 | Fichier | Rôle | Usage |
 | --- | --- | --- |
 | `assets/gabarits/*.html` | Six gabarits sans dépendance, clair et sombre, adaptatifs (fiches 16 et 21) | Réutiliser les mécanismes adaptés, vérifier la composition sur le contenu réel |
 | `assets/squelettes/catalogue.json` | 24 squelettes, 12 gabarits de page, 6 coquilles, 11 parcours, sans aucun style (fiche 27) | Passer par `scripts/squelettes.py` plutôt que de lire tout le fichier |
 | `scripts/squelettes.py` | Chercher, comparer, dessiner en gris, assembler, contrôler la couverture | `python scripts/squelettes.py chercher "besoin"` ; Python seul |
-| `scripts/slop_check.mjs` | Détecteur Playwright : largeur utilisée, colonne centrée, longueur de ligne, grilles d'icônes, dégradés, halos, verre, emoji, police par défaut, contrastes, sur-titres, débordement (fiches 14 et 15) | `node scripts/slop_check.mjs page.html [--type outil] [--mobile] [--json r.json] [--shots dossier]` ; code 1 s'il reste un signal « fort » |
-| `scripts/code_check.mjs` | Détecteur sans dépendance qui lit le code (CSS, HTML, JSX, Vue, Svelte) : couleurs et ombres en dur, mouvement (`ease-in`, durées, `transition: all`, mouvement réduit absent), focus retiré, petits textes, interlignes, textes de remplissage, images sans `alt`, emoji en icône, dates machine (fiche 17) | `node scripts/code_check.mjs src/ [--json] [--only K4,K5]` ; code 1 s'il reste un constat « fort » ; exception déclarée dans le code avec `slop-ok: raison` |
+| `scripts/slop_check.mjs` | Contrôle le rendu (Playwright) : largeur, lignes, motifs génériques, contrastes, débordement (fiches 14, 15) | `node scripts/slop_check.mjs page.html [--type outil] [--mobile] [--json r.json] [--shots dossier]` ; code 1 s'il reste un signal « fort » |
+| `scripts/code_check.mjs` | Lit le code, sans dépendance : valeurs en dur, mouvement, focus, textes, images (fiche 17) | `node scripts/code_check.mjs src/ [--json] [--only K4,K5]` ; code 1 s'il reste un constat « fort » ; exception : `slop-ok: raison` |
 
-Prérequis du détecteur : Node 18+ et Playwright (`npm i -D playwright`) ; il utilise Chrome installé s'il existe, sinon `npx playwright install chromium`. S'il ne peut pas tourner, faire les contrôles de la fiche 15 à la main et marquer la ligne « Non fait » avec la raison.
+Prérequis du détecteur : Node 18+ et Playwright (`npm i -D playwright` dans le projet ; si le skill est installé hors du projet, `npm i playwright` dans le dossier du skill, d'où Node résout le module) ; il utilise Chrome installé s'il existe, sinon `npx playwright install chromium`. S'il ne peut pas tourner, faire les contrôles de la fiche 15 à la main et marquer la ligne « Non fait » avec la raison.
 
 # 3. Concevoir et vérifier un écran complet
 
@@ -110,12 +121,12 @@ Sur un produit neuf ou métier complexe, lire la fiche 19. Pour une nouvelle com
 
 ## Prévoir les mouvements dès la conception
 
-Pour toute création ou refonte d’écran, même si le brief ne parle pas d’animation, décider séparément de deux gestes [N5].
+À toute création ou refonte d’écran, même sans demande d’animation, décider séparément de deux gestes [N5] :
 
-- **Transition de vue** (*View Transition*). Quand on change de page, de fiche ou d’étape, choisir ce qui reste visible et comment revenir. Par exemple, la vignette choisie devient la couverture, puis retrouve sa place dans la liste. Une seule vue statique ne justifie pas un changement de page.
-- **Entrée en cascade** (*stagger*). Au premier affichage, faire apparaître deux ou trois groupes dans l’ordre de lecture si cela aide à découvrir le contenu. Laisser accessibles immédiatement action principale, valeurs utiles et erreurs. Ne pas rejouer au filtrage, à l’actualisation ni au retour dans une liste déjà lue.
+- **Transition de vue** (*View Transition*) : au changement de page, de fiche ou d’étape, ce qui reste visible et comment revenir (la vignette choisie devient la couverture, puis retrouve sa place).
+- **Entrée en cascade** (*stagger*) : au premier affichage, deux ou trois groupes dans l’ordre de lecture si cela aide ; action principale, valeurs et erreurs accessibles tout de suite ; jamais rejouée au filtrage, à l’actualisation ni au retour.
 
-Lire le brief, le profil du projet et le système existant. Réutiliser les gestes validés sans redemander. En mode **automatique**, appliquer les gestes utiles. En mode **à valider**, ou quand la direction reste ouverte, proposer une seule fois pour le projet un choix concret et une alternative immobile. Exemple « Je garderais la couverture entre les vues et décalerais le titre et le résumé de 45 ms. Les deux, la transition seule ou l’affichage direct ? » Si la réalisation est déjà déléguée, avancer avec une variante réversible et indiquer le choix. Si une validation est requise, poursuivre le travail indépendant sans activer l’effet en attente. En mode **immédiat** ou avec mouvement réduit, supprimer déplacements et délais. Garder titre, focus et sélection comme repères. Ne pas élargir une correction ponctuelle.
+Réutiliser les gestes déjà validés. Mode **automatique** : appliquer les gestes utiles. Mode **à valider** ou direction ouverte : proposer une seule fois un choix concret et une alternative immobile, poursuivre le reste sans activer l’effet en attente. Mode **immédiat** ou mouvement réduit : ni déplacement ni délai ; titre, focus et sélection servent de repères. Une correction ponctuelle ne s’élargit pas.
 
 ## Dessiner la décision
 
@@ -125,6 +136,14 @@ Lire le brief, le profil du projet et le système existant. Réutiliser les gest
 4. Regrouper par proximité et alignement avant d’ajouter des cadres. Réserver les panneaux persistants aux tâches simultanées. Sur mobile, préserver l’état clé et l’action prioritaire à portée de main. Avec zoom ou clavier ouvert, laisser défiler pour garder toute l’information accessible.
 5. Distinguer action principale, lien et sélection par la composition, le contraste et un signe d’état. Réserver les capsules à un usage identifié ou à une charte qui les justifie. Vérifier à petite taille et sans couleur que le choix actif reste perceptible.
    Favoriser HTML sémantique, libellés explicites, boutons natifs, focus visible et ordre clavier logique. Donner un nom aux icônes interactives et exposer leur état. Annoncer le résultat utile. Vérifier la lisibilité et le mouvement réduit. Traiter les causes de débordement (contenu intrinsèque, `min-width: 0`, retour à la ligne), sans cacher le problème sur le document.
+
+```text
+Faible : titre « Gérez votre activité simplement », trois cartes à icône, bouton « Commencer ».
+Juste  : titre « Un devis signé avant de quitter le chantier » ; à côté, un vrai devis qui se recalcule
+         quand on change une quantité ; bouton « Créer un devis » ; la suite montre l'envoi et la signature.
+```
+
+Valeurs de départ, quand le projet n'en a pas : texte courant 16 px, 45–75 caractères par ligne ; contraste 4,5:1 (3:1 pour le grand texte et les éléments d'interface) ; cibles d'au moins 24 px, 44 px visés au doigt ; transitions de 150 à 300 ms.
 
 ## Vérifier et livrer
 

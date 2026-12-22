@@ -73,7 +73,7 @@ Exécution : un plan à la fois, sur une branche dédiée ou dans un arbre de tr
 | K6 | `transition: all` | fort | Anime des propriétés imprévues, coûte cher | Lister les propriétés (`opacity, transform`) |
 | K7 | Animation de `width`, `height`, `top`, `left`… | à vérifier | Recalcule la mise en page à chaque image, saccade | `transform` et `opacity` ; `grid-template-rows` pour un dépliage |
 | K8 | `scale(0)` | à vérifier | Rien dans le monde réel n'apparaît de nulle part | Partir de `scale(0.9)` à `0.97` avec un fondu |
-| K9 | Aucun `prefers-reduced-motion` dans le projet | fort | WCAG 2.3.3 ; nausées pour une partie du public | Un bloc par fichier animé : mouvement retiré, fondu court gardé |
+| K9 | Aucun `prefers-reduced-motion` dans le projet | fort | WCAG 2.3.3 (niveau AAA) et exigence de la suite ; nausées pour une partie du public | Un bloc par fichier animé : mouvement retiré, fondu court gardé |
 | K10 | `outline: none` sans `:focus-visible` | fort | Le clavier perd sa position (WCAG 2.4.7) | Un anneau de focus visible, au contraste suffisant |
 | K11 | Texte de moins de 14 px | à vérifier | Fatigue de lecture, surtout sur téléphone | 14 px minimum pour lire ; 12–13 px pour étiquettes, axes, badges |
 | K12 | Interligne sous 1,3 sur du texte courant | à vérifier | Lignes collées, lecture pénible | 1,4 à 1,6 pour le texte ; 1,1 à 1,25 réservé aux grands titres |

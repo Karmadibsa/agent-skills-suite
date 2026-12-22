@@ -60,6 +60,7 @@ HTML et CSS sans dépendance, un fichier par gabarit, thème clair et sombre (pr
 | `dashboard.html` | dashboard | Résumé sur une ligne d'en-tête, « à traiter » 4 + tendance 8, répartition, tableau pleine largeur ; 3 zones sur une rangée dès 1680 px | 96 % / 96 % / 97 % |
 | `page-produit.html` | produit | Galerie 7 colonnes qui déborde à gauche + panneau d'achat collant 5 colonnes, caractéristiques sur 2 colonnes, avis en état vide, produits liés | 90 % / 88 % / 73 % |
 | `article-lecture.html` | lecture | Sommaire collant 220 + texte 68 caractères + notes en marge 260, figures qui débordent sur les notes | 66 % / 68 % / 56 % (légitime : type lecture) |
+| `page-liens-rencontre.html` | mobile | Colonne unique de liens : deux actions principales en tuiles, QR code plein écran (fiche 21 §5) | pensée pour 375 px, non mesurée |
 
 Résultat du détecteur sur ces gabarits (Exécuté, décembre 2026) : 0 signal « fort », 0 « à vérifier », en clair et en sombre, avec passe mobile à 390 px.
 

@@ -278,14 +278,14 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 | `references/17-audit-code-et-plans.md` | Audit du code d'une interface : méthode (système de design d'abord, détecteur puis jugement puis contre-vérif… | Audit « ça fait IA » d'un dépôt existant, revue de code front avant l… |
 | `references/18-socle-excellence-et-actions.md` | Socle positif d'excellence ([EXC-01] : 8 principes Apple transposés, 9 piliers, ISO 9241-210) et quatre comma… | Viser l'excellence au-delà de l'anti-slop ; demande d'ajustement (« p… |
 | `references/19-profils-sectoriels-socle.md` | Architecture 4 couches, packs sectoriels pilotes (santé/finance #84, sport/IoT #85) et approfondissement auto… | Dès qu'un produit touche un secteur spécifique, un outil métier compl… |
-| `references/20-perception-gestalt-typo-latence.md` | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`55–75ch`, `tabula… | Travail fin sur le groupement visuel, la lecture longue, les chiffres… |
+| `references/20-perception-gestalt-typo-latence.md` | Lois de Gestalt (proximité avant bordures, similitude, continuité), typographie cognitive (`45–75ch`, `tabula… | Travail fin sur le groupement visuel, la lecture longue, les chiffres… |
 | `references/21-semiotique-et-affordances.md` | Triade sémiotique (icône, indice, symbole), affordances perçues, grammaire de signes unique et divulgation pr… | Dès qu'un écran mêle icônes, états, étiquettes et actions, ou risque… |
 | `references/22-composer-par-le-geste.md` | Pistes de design par métier, variantes structurelles et tests de singularité | Page interchangeable, recherche d’idées, nouvelle composition sans ch… |
 | `references/23-confiance-calibree-et-credibilite.md` | Confiance calibrée (Lee & See 2004), provenance/fraîcheur/incertitude, limites explicites, zéro preuve social… | Aide à la décision, fonction IA, scores, données sensibles ou parcour… |
 | `references/24-facteurs-humains-ergonomie-et-inclusion.md` | Ergonomie prolongée (#90), slips vs mistakes (#96), conception universelle (#120), plaisir sans manipulation… | Usage long, prévention d'erreurs critiques, inclusion élargie ou régl… |
 | `references/25-heros-familles-et-premier-ecran.md` | Seize familles de hero (quand choisir, pièce maîtresse, mobile, échec typique), règle du premier écran « une… | Ouverture d’une vitrine à créer ou refaire ; « le hero est moche », «… |
-| `references/26-ecrans-et-etats-a-prevoir.md` | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, repri… |  |
-| `references/27-du-besoin-aux-pages.md` | Chemin complet en dix étapes, du besoin au contrôle ; 24 squelettes neutres de sites et d'applications à cher… | Nouveau produit, module ou écran relié à des données |
+| `references/26-ecrans-et-etats-a-prevoir.md` | Liste de couverture (vide, erreur, hors ligne, accès refusé, session expirée, 404, destruction, succès, repri… | Nouveau produit, module ou écran relié à des données |
+| `references/27-du-besoin-aux-pages.md` | Chemin complet en dix étapes, du besoin au contrôle ; 24 squelettes neutres de sites et d'applications à cher… | Site, application ou module neuf ; « par quoi commencer », « quelles… |
 
 ## Compléments externes (facultatifs)
 

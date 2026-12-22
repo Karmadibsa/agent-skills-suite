@@ -6,7 +6,7 @@ Règles [LAY-01] et [LAY-02] du registre 00B. Détecteur : `scripts/slop_check.m
 
 Les assistants enferment presque toute page dans un conteneur centré de 640 à 1200 px (`max-w-3xl`, `max-w-5xl`, `container mx-auto`). Sur un écran de 1440 px, cela laisse 25 à 55 % de la largeur vide de chaque côté ; à 1920 px, souvent plus de la moitié. La page paraît « posée au milieu », sans intention, et un outil métier perd la moitié de sa surface utile.
 
-La confusion de départ : **la longueur de ligne du texte** et **la largeur de la mise en page** sont deux choses différentes. Le texte courant doit rester étroit (60–75 caractères) ; la page, elle, doit occuper l'écran avec autre chose que du texte : images, tableaux, colonnes, panneaux, notes, aplats de couleur.
+La confusion de départ : **la longueur de ligne du texte** et **la largeur de la mise en page** sont deux choses différentes. Le texte courant doit rester étroit (45–75 caractères) ; la page, elle, doit occuper l'écran avec autre chose que du texte : images, tableaux, colonnes, panneaux, notes, aplats de couleur.
 
 ## 2. Ce qu'on mesure
 
@@ -26,7 +26,7 @@ La valeur retenue est la médiane des bandes. Une bande est une **colonne centr�
 | Page produit | ≥ 80 % | ≥ 75 % | ≥ 65 % | ≥ 2 (galerie + achat) | idem, galerie bord à bord autorisée |
 | Outil métier, back-office | ≥ 90 % | ≥ 90 % | ≥ 88 % | ≥ 3 (navigation, liste, détail) | 0–24 px |
 | Dashboard | ≥ 90 % | ≥ 90 % | ≥ 88 % | ≥ 2, ≥ 3 à partir de 1680 px | 16–32 px |
-| Lecture longue, documentation, formulaire | pas de minimum | pas de minimum | à vérifier sous 45 % | — | colonne de texte 60–75 caractères |
+| Lecture longue, documentation, formulaire | pas de minimum | pas de minimum | à vérifier sous 45 % | — | colonne de texte 45–75 caractères |
 
 Lecture : « Contenu sur 61 % de la largeur à 1920 px » pour une vitrine est un signal **fort** ; la correction n'est pas d'élargir le texte mais d'élargir la **grille** (conteneur plus large, images débordantes, sections à fond perdu avec contenu en plusieurs colonnes).
 
@@ -36,7 +36,7 @@ Pourquoi ces chiffres : un conteneur de 1680 px avec une gouttière `clamp(16px,
 
 | Situation | Largeur du contenu principal | Ce qui occupe le reste |
 | --- | --- | --- |
-| Article, billet, documentation | Texte 60–75 caractères (≈ 34–42 em) | Sommaire collant, notes en marge, figures qui débordent sur la marge, liens « dans cet article » |
+| Article, billet, documentation | Texte 45–75 caractères (≈ 26–42 em) | Sommaire collant, notes en marge, figures qui débordent sur la marge, liens « dans cet article » |
 | Formulaire seul (connexion, inscription, paiement) | 360–560 px | Rien d'obligatoire ; à 1440 px et plus, un panneau de contexte (récapitulatif de commande, aide, sécurité) est un plus |
 | Message unique (confirmation, erreur 404, état vide plein écran) | ≤ 640 px | Rien |
 | Fenêtre modale, tiroir | Selon le contenu | La page derrière |
@@ -77,7 +77,7 @@ Squelette CSS minimal :
 | Contrôle | Méthode | Statut attendu |
 | --- | --- | --- |
 | Part de largeur par type de page à 1280, 1440, 1920 px | `node scripts/slop_check.mjs page.html` | 0 signal « fort » `largeur` ou `colonne-etroite` |
-| Longueur de ligne | même script, signal `ligne-longue` | médiane 55–75, aucun paragraphe > 90 |
+| Longueur de ligne | même script, signal `ligne-longue` | médiane 45–75, aucun paragraphe > 90 |
 | Débordement | même script avec `--mobile` | 0 signal `debordement` |
 | Colonne étroite justifiée | lecture du brief (fiche 16) | type `lecture` ou `formulaire` déclaré, marges occupées à 1440 px et plus |
 | Capture à 25 % | captures `--shots`, réduites | chaque zone se repère d'un coup d'œil |
