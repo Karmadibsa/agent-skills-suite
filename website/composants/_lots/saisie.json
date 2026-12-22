@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "combobox-autocomplete",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Saisie avec suggestions",
+    "terms": [
+      "combobox autocomplete",
+      "autosuggest",
+      "typeahead",
+      "liste de suggestions",
+      "recherche d’arrêt"
+    ],
+    "question": "Quel est le nom exact de l’arrêt, et quelles lignes y passent ?",
+    "twist": "Chaque suggestion montre les lignes qui desservent l’arrêt, et les accents ne sont pas exigés.",
+    "what": "Trois départs récents en raccourci. La liste s’ouvre à la frappe, filtre sans tenir compte des accents ni des traits d’union et souligne le passage trouvé. Le choix annonce le prochain passage.",
+    "use": "Choisir dans une liste longue et connue dont on se rappelle un morceau du nom.",
+    "avoid": "Moins de dix options, mieux servies par une liste native ou des boutons radio ; recherche libre sans liste fermée.",
+    "phone": "Lignes de 52 px et liste qui défile sur elle-même. La suggestion passe à la ligne si le nom est long.",
+    "reduced": "La surbrillance change sans transition.",
+    "keyboard": "Flèches haut et bas parcourent les suggestions, Alt + Flèche bas ouvre la liste, Entrée choisit, Échap ferme puis efface. Le nombre de résultats est annoncé. Le focus reste dans le champ.",
+    "code": {
+      "css": "combobox.css",
+      "js": "combobox.js",
+      "note": "Remplacer le JSON de la balise .cbx-data (nom, lignes, minutes) ou le brancher sur votre service. data-recent liste les raccourcis. Écouter l’événement combobox:choose pour récupérer la valeur."
+    }
+  },
+  {
+    "slug": "code-verification",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Code à 6 chiffres",
+    "terms": [
+      "one-time code input",
+      "OTP input",
+      "verification code",
+      "code SMS",
+      "saisie de code"
+    ],
+    "question": "Mon code est-il bon, et quel casier s’ouvre ?",
+    "twist": "Le message entier peut être collé, et le casier à ouvrir est désigné sur le mur avant et après la saisie.",
+    "what": "Un seul champ natif est posé sur six cases groupées par trois. Le collage garde les six chiffres utiles. La porte du casier s’entrouvre quand le code est accepté.",
+    "use": "Retrait de colis, confirmation d’adresse ou connexion avec un code reçu.",
+    "avoid": "Mot de passe, référence longue ou code contenant des lettres sans adapter le champ.",
+    "phone": "Clavier numérique et remplissage proposé depuis le SMS (autocomplete one-time-code). Le mur passe au-dessus du champ.",
+    "reduced": "La porte s’ouvre sans mouvement de rotation.",
+    "keyboard": "Saisie, collage et effacement natifs dans un seul champ. Entrée envoie. Les erreurs sont écrites, annoncées et le focus reste dans le champ.",
+    "code": {
+      "css": "code.css",
+      "js": "code.js",
+      "note": "data-code ne sert qu’à la démonstration : vérifiez le code côté serveur et limitez les essais. data-locker choisit la porte. Événement otp:success."
+    }
+  },
+  {
+    "slug": "file-dropzone",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Dépôt de fichiers",
+    "terms": [
+      "file dropzone",
+      "drag and drop upload",
+      "file upload",
+      "téléversement",
+      "justificatifs"
+    ],
+    "question": "Quels justificatifs sont prêts, et que faut-il remplacer ?",
+    "twist": "Un fichier refusé reste dans la liste avec sa raison et la correction à faire.",
+    "what": "Dépôt par glisser ou par le sélecteur natif, contrôle du format et du poids, progression simulée par fichier, retrait, total des pièces prêtes.",
+    "use": "Note de frais, dossier d’inscription ou pièces d’une demande.",
+    "avoid": "Une seule photo de profil, ou un envoi sans possibilité de reprise sur de très gros fichiers.",
+    "phone": "Le bouton ouvre le sélecteur du téléphone (fichiers ou appareil photo selon le système). Le glisser n’est pas nécessaire.",
+    "reduced": "La barre de progression avance par paliers sans transition.",
+    "keyboard": "Tab atteint « Choisir des fichiers » puis chaque « Retirer ». Après un retrait le focus passe au fichier voisin. Refus, fin d’envoi et total sont annoncés.",
+    "code": {
+      "css": "dropzone.css",
+      "js": "dropzone.js",
+      "note": "data-max-mb et data-types règlent les limites. L’envoi est simulé : remplacez la temporisation par votre requête et revérifiez format et poids côté serveur."
+    }
+  },
+  {
+    "slug": "dual-range",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Plage à deux curseurs",
+    "terms": [
+      "dual range slider",
+      "range slider",
+      "min max slider",
+      "double curseur",
+      "fourchette de prix"
+    ],
+    "question": "Combien de résultats restent dans ma fourchette, et qu’est-ce qu’elle écarte ?",
+    "twist": "La répartition des annonces montre ce que la plage garde en plein et ce qu’elle écarte en hachures.",
+    "what": "Deux curseurs natifs superposés et deux champs chiffrés restent synchronisés par pas de 50 €. Le titre donne le nombre de logements dans la fourchette.",
+    "use": "Filtrer par prix, surface ou durée quand la répartition des résultats aide à choisir.",
+    "avoid": "Valeur unique, ou bornes exactes à saisir sans intérêt pour la répartition.",
+    "phone": "Poignées de 44 px, appui sur le rail pour déplacer la plus proche, champs numériques sous la piste.",
+    "reduced": "Les barres changent d’état sans transition.",
+    "keyboard": "Tab atteint le minimum puis le maximum. Flèches, Page, Début et Fin natifs. La valeur est lue en euros, le résultat annoncé. Les champs s’appliquent à la sortie ou à Entrée.",
+    "code": {
+      "css": "range.css",
+      "js": "range.js",
+      "note": "data-min, data-max, data-step et le tableau .rng-data (une valeur par annonce). La hauteur de la répartition se règle avec --rng-chart."
+    }
+  },
+  {
+    "slug": "quantity-stepper",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Quantité par unité de vente",
+    "terms": [
+      "quantity stepper",
+      "number stepper",
+      "spinbutton",
+      "quantité",
+      "panier"
+    ],
+    "question": "Combien puis-je commander, et pour quel total ?",
+    "twist": "Le pas suit l’unité de vente : une saisie libre est arrondie à la boîte ou au demi-kilo, et la raison est écrite.",
+    "what": "Boutons plus et moins, saisie au clavier, pas et stock propres à chaque produit, total recalculé. Distinct de la pesée par fournée, qui met à l’échelle une recette entière.",
+    "use": "Petite commande avec lots, poids ou stock limité.",
+    "avoid": "Grandes quantités saisies en série, ou choix parmi deux ou trois valeurs fixes.",
+    "phone": "Boutons de 48 px, clavier numérique ou décimal. Le contrôle passe sous le nom si la place manque.",
+    "reduced": "Aucun rétrécissement à la pression.",
+    "keyboard": "Flèches haut et bas ajoutent ou retirent un pas, Début met à zéro, Fin au stock. Les boutons à la limite restent focalisables et annoncés indisponibles.",
+    "code": {
+      "css": "stepper.css",
+      "js": "stepper.js",
+      "note": "Chaque ligne porte data-step, data-max, data-price, data-value, data-unit et data-rule. Revérifiez stock et prix côté serveur."
+    }
+  },
+  {
+    "slug": "password-criteria",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Mot de passe avec critères",
+    "terms": [
+      "password strength criteria",
+      "password requirements",
+      "show password",
+      "mot de passe",
+      "création de compte"
+    ],
+    "question": "Mon mot de passe sera-t-il accepté ?",
+    "twist": "La longueur se lit sur une règle graduée et aucun symbole n’est imposé.",
+    "what": "Trois critères écrits avec leur état (longueur, mot trop courant, nom), règle de douze crans, bouton Afficher, alerte majuscules.",
+    "use": "Création ou changement de mot de passe.",
+    "avoid": "Écran de connexion, où les critères n’aident pas et renseignent un attaquant.",
+    "phone": "Champ et bouton Afficher sur une ligne, correcteur et majuscule automatique coupés.",
+    "reduced": "La règle se remplit sans transition.",
+    "keyboard": "Tab : champ, Afficher (état pressé annoncé), Créer. Une annonce seulement quand un critère change d’état. À l’envoi, ce qui manque est écrit et le focus revient au champ.",
+    "code": {
+      "css": "password.css",
+      "js": "password.js",
+      "note": "data-min règle la longueur. La liste de mots courants est une démonstration : contrôlez côté serveur contre les mots de passe divulgués."
+    }
+  },
+  {
+    "slug": "tag-input",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Liste d’adresses à étiquettes",
+    "terms": [
+      "tag input",
+      "token field",
+      "multi-value input",
+      "chips input",
+      "destinataires"
+    ],
+    "question": "Qui recevra le message, et quelle adresse faut-il corriger ?",
+    "twist": "Une liste entière se colle d’un coup : doublons écartés, adresses incomplètes marquées et reprises dans le champ.",
+    "what": "Entrée, virgule, point-virgule ou collage ajoutent les adresses en lignes retirables et modifiables. Les noms entre chevrons sont compris.",
+    "use": "Inviter un petit groupe à partir d’une liste copiée d’un message ou d’un tableur.",
+    "avoid": "Mots-clés issus d’une liste fermée (préférer des cases), ou des centaines d’adresses (préférer un import).",
+    "phone": "Une adresse par ligne, lisible en entier, retrait de 48 px. La liste défile au-delà de six lignes.",
+    "reduced": "La surbrillance change sans transition.",
+    "keyboard": "Entrée ou virgule ajoute. Retour arrière dans le champ vide vise le retrait de la dernière adresse sans la supprimer. Après un retrait, le focus passe à la voisine. Ajouts et doublons annoncés.",
+    "code": {
+      "css": "tags.css",
+      "js": "tags.js",
+      "note": "Les li initiaux fixent les valeurs de départ. La vérification d’adresse est volontairement simple : confirmez côté serveur."
+    }
+  },
+  {
+    "slug": "inline-edit",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Modifier sur place",
+    "terms": [
+      "inline edit",
+      "edit in place",
+      "click to edit",
+      "édition en ligne",
+      "cartel"
+    ],
+    "question": "Comment corriger une ligne sans quitter ce que je lis, et revenir en arrière ?",
+    "twist": "Le champ reprend la typographie du texte au même endroit, puis la dernière correction reste annulable.",
+    "what": "Chaque ligne d’un cartel a son bouton Modifier. Enregistrer, Abandonner, valeur vide refusée, annulation de la dernière correction.",
+    "use": "Corriger quelques valeurs courtes dans une fiche lue bien plus souvent qu’elle n’est modifiée.",
+    "avoid": "Saisie de plusieurs champs liés : préférer un formulaire avec un seul envoi.",
+    "phone": "Boutons toujours visibles, sans survol. Les actions passent sous le champ si la largeur manque.",
+    "reduced": "Aucun rétrécissement à la pression.",
+    "keyboard": "Tab jusqu’à Modifier, Entrée ouvre et sélectionne le texte, Entrée enregistre, Échap abandonne et rend le focus au bouton. Quitter le champ n’enregistre rien.",
+    "code": {
+      "css": "inline.css",
+      "js": "inline.js",
+      "note": "Un élément .ied-value par ligne avec data-field sur la ligne. Enregistrez côté serveur dans commit et affichez l’échec s’il y en a un."
+    }
+  },
+  {
+    "slug": "confirm-destructive",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Confirmation de suppression",
+    "terms": [
+      "destructive action confirmation",
+      "confirm dialog",
+      "delete modal",
+      "confirmer la suppression",
+      "type to confirm"
+    ],
+    "question": "Qu’est-ce que je perds exactement si je confirme ?",
+    "twist": "La fenêtre oppose ce qui disparaît à ce qui reste, avec les quantités.",
+    "what": "Dialogue natif avec conséquence écrite, nom à recopier, bouton actif qui dit ce qui manque, focus rendu au déclencheur ou au titre après suppression.",
+    "use": "Suppression définitive d’un ensemble que l’on ne peut pas reconstituer.",
+    "avoid": "Toute action réversible : agir puis proposer d’annuler.",
+    "phone": "Fenêtre ajustée à l’écran, boutons empilés pleine largeur, contenu défilant si le clavier est ouvert.",
+    "reduced": "Aucun rétrécissement à la pression.",
+    "keyboard": "Focus d’abord sur « Garder le dossier », Échap ferme sans rien supprimer, focus piégé par le dialogue natif puis rendu. Erreur et résultat annoncés.",
+    "code": {
+      "css": "confirm.css",
+      "js": "confirm.js",
+      "note": "data-name est le nom à recopier. Écoutez confirm:delete pour supprimer côté serveur, et n’annoncez la réussite qu’après sa réponse."
+    }
+  },
+  {
+    "slug": "context-actions",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Menu d’actions d’une ligne",
+    "terms": [
+      "context menu",
+      "action menu",
+      "overflow menu",
+      "menu contextuel",
+      "menu d’actions"
+    ],
+    "question": "Que puis-je faire sur cette ligne, et pourquoi pas le reste ?",
+    "twist": "Une action indisponible reste dans le menu avec sa raison, et le résultat s’écrit sur la ligne concernée.",
+    "what": "Bouton « Actions » ou clic droit ouvrent un menu ARIA propre à la ligne : prolonger, signaler, référence, retour.",
+    "use": "Liste d’objets avec trois à six actions secondaires.",
+    "avoid": "Une ou deux actions fréquentes, à laisser visibles en boutons.",
+    "phone": "Le bouton Actions ouvre le menu ; l’appui long peut aussi le faire selon le navigateur, sans être nécessaire. Cibles de 44 px.",
+    "reduced": "Le menu apparaît sans agrandissement.",
+    "keyboard": "Entrée, Espace ou flèches ouvrent. Flèches, Début, Fin et première lettre parcourent, Échap et Tab ferment et rendent le focus. Touche Menu ou Maj + F10 ouvrent aussi.",
+    "code": {
+      "css": "actions.css",
+      "js": "actions.js",
+      "note": "Adaptez le tableau actions dans le JS : libellé, blocked() qui renvoie la raison, run() qui renvoie le message."
+    }
+  }
+]

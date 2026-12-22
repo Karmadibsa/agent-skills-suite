@@ -1,0 +1,19 @@
+/* Un cartel de musée : le champ reprend la typographie du texte, à la même place, sans saut. */
+.ied { width: min(100%, 32rem); color: var(--ui-text, light-dark(#11161A, #F7F5F0)); }
+.ied [hidden] { display: none; }
+.ied-context { margin: 0 0 1rem; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); font-size: .9375rem; }
+.ied-label { padding: clamp(1rem, 4vw, 1.8rem); background: var(--ui-surface, light-dark(#fff, #111B21)); box-shadow: var(--ui-shadow-1, 0 4px 14px rgba(0,0,0,.08)); }
+.ied-row { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 0 .8rem; min-height: 3.6rem; padding-block: 6px; box-sizing: border-box; --ied-font: 400 1.05rem/1.3 var(--ui-font-ui, system-ui, sans-serif); }
+.ied-row + .ied-row { border-top: 1px solid var(--ui-line, rgba(127,127,127,.25)); }
+.ied-title { --ied-font: italic 700 clamp(1.45rem, 6vw, 2rem)/1.2 var(--ui-font-display, Georgia, serif); }
+.ied-value { display: flex; flex: 1; align-items: center; min-width: 0; min-height: 44px; font: var(--ied-font); overflow-wrap: anywhere; }
+.ied-row input { flex: 1 0 100%; width: 100%; min-width: 0; min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid var(--ui-accent, light-dark(#C82323, #EAB86B)); background: transparent; color: inherit; font: var(--ied-font); border-radius: 0; }
+.ied button { min-height: 44px; padding: 0 .5rem; border: 0; background: transparent; color: inherit; font: 700 .875rem var(--ui-font-ui, system-ui, sans-serif); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.ied button:focus-visible, .ied input:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.ied-actions { display: flex; gap: .4rem; margin: .3rem 0 .5rem auto; }
+.ied-actions .ied-save { background: var(--ui-text, light-dark(#11161A, #F7F5F0)); color: var(--ui-bg, light-dark(#F5F3EE, #0E161B)); border-radius: var(--ui-radius-s, 6px); text-decoration: none; padding: 0 .9rem; }
+.ied-error { flex-basis: 100%; margin: .2rem 0 .5rem; font-size: .875rem; font-weight: 700; color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+.ied-status { min-height: 1.6em; margin: .9rem 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ied button:active { transform: scale(.96); }
+}

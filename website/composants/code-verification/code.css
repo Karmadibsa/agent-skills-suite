@@ -1,0 +1,28 @@
+/* Un seul vrai champ, transparent, posé sur six cases : le collage et le remplissage par SMS restent natifs. */
+.otp { display: flex; flex-wrap: wrap; gap: 2rem 2.5rem; align-items: center; justify-content: center; width: min(100%, 40rem); color: var(--ui-text, light-dark(#11161A, #F7F5F0)); }
+.otp-wall { display: grid; grid-template-columns: repeat(3, 3.2rem); grid-auto-rows: 3.4rem; gap: 3px; padding: 3px; background: currentColor; }
+.otp-wall span { position: relative; background: var(--ui-bg, light-dark(#F5F3EE, #0E161B)); font: 700 .8rem var(--ui-font-mono, monospace); color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); }
+.otp-wall span::after { content: attr(data-n); position: absolute; left: 6px; top: 4px; }
+.otp-wall .is-mine { background: var(--ui-text, light-dark(#11161A, #F7F5F0)); }
+.otp-wall .is-mine b { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; padding: 5px; background: var(--ui-accent, light-dark(#C82323, #EAB86B)); color: var(--ui-accent-text, light-dark(#fff, #080D10)); transform-origin: left; font-size: .95rem; }
+.otp-wall .is-mine::after { content: none; }
+.otp.is-open .otp-wall .is-mine b { transform: perspective(12rem) rotateY(-68deg); }
+.otp-form { flex: 1 1 16rem; min-width: 0; max-width: 20rem; }
+.otp h2 { margin: 0 0 .6rem; font: 700 2.2rem/1.1 var(--ui-font-display, Georgia, serif); }
+.otp label { font-weight: 700; }
+.otp-box { position: relative; margin-top: .5rem; }
+.otp-slots { display: grid; grid-template-columns: repeat(3, 1fr) .5rem repeat(3, 1fr); gap: 5px; }
+.otp-slots i { display: flex; align-items: center; justify-content: center; height: 58px; font: 700 1.6rem var(--ui-font-mono, monospace); font-style: normal; border-bottom: 3px solid var(--ui-muted, light-dark(#46525A, #B9C5CC)); background: var(--ui-surface, light-dark(#fff, #111B21)); }
+.otp-slots i:nth-child(4) { grid-column: 5; }
+.otp input { position: absolute; inset: 0; z-index: 1; width: 100%; opacity: .001; font-size: 16px; }
+.otp input:focus + .otp-slots i.is-next { border-bottom-color: var(--ui-accent, light-dark(#C82323, #EAB86B)); border-bottom-width: 6px; }
+.otp input:focus-visible + .otp-slots { outline: 3px solid currentColor; outline-offset: 4px; }
+.otp input[aria-invalid="true"] + .otp-slots i { border-bottom-color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+.otp p { margin: .6rem 0; font-size: .9375rem; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); }
+.otp button { min-height: 48px; width: 100%; border: 0; border-radius: var(--ui-radius-s, 6px); background: var(--ui-text, light-dark(#11161A, #F7F5F0)); color: var(--ui-bg, light-dark(#F5F3EE, #0E161B)); font: 700 1rem var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
+.otp button:focus-visible { outline: 3px solid var(--ui-accent, light-dark(#C82323, #EAB86B)); outline-offset: 3px; }
+.otp .otp-message { min-height: 1.6rem; font-weight: 700; color: var(--ui-text, light-dark(#11161A, #F7F5F0)); }
+.otp input[aria-invalid="true"] ~ * , .otp .otp-message.is-error { color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+@media (prefers-reduced-motion: no-preference) {
+  .otp-wall .is-mine b { transition: transform var(--ui-dur-slow, 300ms) var(--ui-ease-out, ease-out); }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Code à 6 chiffres</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="code.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="otp" data-otp data-code="482913" data-locker="14" data-snippet aria-label="Ouvrir un casier à colis">
+      <div class="otp-wall" aria-hidden="true"></div>
+      <form class="otp-form" novalidate>
+        <h2>Casier 14</h2>
+        <label for="otp-champ">Code à 6 chiffres reçu par SMS</label>
+        <div class="otp-box">
+          <input id="otp-champ" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" aria-describedby="otp-aide otp-message">
+          <span class="otp-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <p id="otp-aide">Vous pouvez coller le message entier. Démo : le bon code est 482913.</p>
+        <button type="submit">Ouvrir le casier</button>
+        <p id="otp-message" class="otp-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <script src="code.js"></script>
+</body>
+</html>

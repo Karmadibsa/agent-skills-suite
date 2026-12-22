@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Liste d’adresses</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="tags.css">
+</head>
+<body>
+  <main class="demo-center">
+    <form class="tags" data-tags data-snippet novalidate aria-label="Prévenir la chorale">
+      <h2>Répétition déplacée</h2>
+      <p id="tags-aide">Collez toute la liste d’un coup, ou validez chaque adresse par Entrée ou une virgule.</p>
+      <label for="tags-champ">Destinataires</label>
+      <div class="tags-box">
+        <ul aria-label="Adresses ajoutées">
+          <li>lea.martin@example.org</li>
+          <li>n.benali@example.org</li>
+          <li>paul.durand@example</li>
+        </ul>
+        <input id="tags-champ" type="text" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="tags-aide" placeholder="adresse@example.org">
+      </div>
+      <p class="tags-report" role="status"></p>
+      <button type="submit">Envoyer le message</button>
+    </form>
+  </main>
+  <script src="tags.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Confirmer une suppression</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="confirm.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="cfm" data-confirm data-name="Saison 2025" data-snippet aria-label="Supprimer un dossier partagé">
+      <h2 tabindex="-1">Jardin partagé</h2>
+      <p class="cfm-context">Dossiers d’une association fictive.</p>
+      <ul class="cfm-folders">
+        <li><span><strong>Saison 2026</strong> en cours</span></li>
+        <li class="cfm-target"><span><strong>Saison 2025</strong> 38 photos, 12 plannings</span><button type="button" class="cfm-open">Supprimer…</button></li>
+      </ul>
+      <p class="cfm-status" role="status"></p>
+      <dialog aria-labelledby="cfm-titre" aria-describedby="cfm-effet">
+        <form novalidate>
+          <h3 id="cfm-titre">Supprimer « Saison 2025 » ?</h3>
+          <p id="cfm-effet">Cette suppression est définitive.</p>
+          <dl>
+            <div><dt>Disparaît</dt><dd>38 photos et 12 plannings. Les 6 membres perdent l’accès au dossier.</dd></div>
+            <div><dt>Reste</dt><dd>La saison 2026 et les copies déjà téléchargées par les membres.</dd></div>
+          </dl>
+          <label for="cfm-champ">Pour confirmer, écrivez <b>Saison 2025</b></label>
+          <input id="cfm-champ" type="text" autocomplete="off" spellcheck="false" aria-describedby="cfm-erreur">
+          <p id="cfm-erreur" class="cfm-error" role="alert"></p>
+          <div class="cfm-actions">
+            <button type="button" class="cfm-keep" autofocus>Garder le dossier</button>
+            <button type="submit" class="cfm-delete">Supprimer définitivement</button>
+          </div>
+        </form>
+      </dialog>
+    </section>
+  </main>
+  <script src="confirm.js"></script>
+</body>
+</html>

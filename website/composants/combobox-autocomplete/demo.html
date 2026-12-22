@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Saisie avec suggestions</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="combobox.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="cbx" data-combobox data-snippet aria-label="Recherche d’un arrêt">
+      <h2><label for="cbx-champ">D’où partez-vous ?</label></h2>
+      <p id="cbx-aide">Réseau fictif des Coteaux. Les accents sont facultatifs.</p>
+      <div class="cbx-field">
+        <input id="cbx-champ" type="text" role="combobox" autocomplete="off" spellcheck="false" aria-autocomplete="list" aria-expanded="false" aria-controls="cbx-liste" aria-describedby="cbx-aide" placeholder="Nom de l’arrêt">
+        <button type="button" class="cbx-clear" aria-label="Effacer la saisie" hidden>×</button>
+      </div>
+      <ul id="cbx-liste" role="listbox" aria-label="Arrêts proposés" hidden></ul>
+      <p class="cbx-result" role="status">Tapez quelques lettres, par exemple « gare ».</p>
+      <div class="cbx-recent">
+        <h3>Vos derniers départs</h3>
+        <ul data-recent="Hôtel de Ville|Piscine des Sablons|Pont-Vieux"></ul>
+      </div>
+      <script type="application/json" class="cbx-data">[["Gare des Coteaux",["2","5","11"],4],["Gare Saint-Éloi",["7"],12],["Hôtel de Ville",["2","7"],6],["Lycée Camille-Claudel",["5"],9],["Marché aux Grains",["2","11"],3],["Médiathèque",["5","7"],15],["Piscine des Sablons",["11"],8],["Pont-Vieux",["2"],2],["Quartier des Vignes",["7","11"],18]]</script>
+    </section>
+  </main>
+  <script src="combobox.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* Une ardoise de prix : chaque ligne obéit à son unité de vente et le dit. */
+.qty { width: min(100%, 31rem); color: var(--ui-text, light-dark(#11161A, #F7F5F0)); font-variant-numeric: tabular-nums; }
+.qty h2 { margin: 0; font: 700 clamp(1.7rem, 6vw, 2.2rem)/1.15 var(--ui-font-display, Georgia, serif); }
+.qty p { margin: .35rem 0 0; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); }
+.qty ul { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 3px solid currentColor; }
+.qty li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--ui-line, rgba(127,127,127,.3)); }
+.qty li > label { flex: 1 1 9rem; min-width: 0; }
+.qty-label { display: block; font-weight: 700; font-size: 1.1rem; }
+.qty-rule { display: block; font-size: .875rem; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); }
+.qty-control { display: flex; align-items: stretch; margin-left: auto; border: 1px solid var(--ui-muted, light-dark(#46525A, #B9C5CC)); border-radius: var(--ui-radius-s, 6px); background: var(--ui-surface, light-dark(#fff, #111B21)); }
+.qty-control button { width: 48px; min-height: 48px; border: 0; background: transparent; color: inherit; font: 700 1.4rem var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
+.qty-control button:hover { background: var(--ui-line, rgba(127,127,127,.2)); }
+.qty-control button[aria-disabled="true"] { color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); opacity: .45; cursor: default; }
+.qty-control input { width: 4.2rem; border: 0; border-inline: 1px solid var(--ui-line, rgba(127,127,127,.3)); background: transparent; color: inherit; text-align: center; font: 700 1.2rem var(--ui-font-mono, monospace); }
+.qty-control button:focus-visible, .qty-control input:focus-visible { outline: 3px solid var(--ui-accent, light-dark(#C82323, #EAB86B)); outline-offset: -3px; }
+.qty .qty-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: .9rem; color: inherit; font-weight: 700; }
+.qty output { font: 700 1.9rem var(--ui-font-display, Georgia, serif); }
+.qty .qty-message { min-height: 1.6em; font-size: .9375rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .qty-control button:active:not([aria-disabled="true"]) { transform: scale(.96); }
+}
