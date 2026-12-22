@@ -37,6 +37,16 @@ Exemple rempli :
 5. Éviter S3, S8, S9, S18 ; aucune donnée inventée (étiquette « données d'exemple ») ; recette slop_check + clavier.
 ```
 
+### 1.0 Compter la matière avant de dessiner [N5]
+
+Trois listes courtes, avant la grille. La forme de la page en découle, jamais l'inverse :
+
+- **Réel** : ce que la demande et le projet fournissent (nom, prix, lieux, dates, chiffres sourcés, photos).
+- **À montrer** : chaque image et son origine (photo du client, capture du produit qui tourne, composant réel). Une page riche en images ouvre par elles ; une page de mots s'appuie sur la typographie et les faits.
+- **Absent** : les preuves qu'on n'a pas (avis, logos, résultats). Elles n'apparaissent nulle part, et aucune section vide ne les attend.
+
+Nommer ensuite ce que le visiteur vient faire (réserver, comparer, s'inscrire, venir sur place) : les sections répondent à ce geste. La suite « ouverture, trois cartes, étapes, bandeau e-mail » n'est pas un plan.
+
 ### 1.1 Relire le brief avant de coder : le test du choix par défaut
 
 Une comparaison menée en décembre 2026 (même demande, avec et sans skill de design) a montré qu'un brief rempli trop vite donne une page propre mais interchangeable. Avant de coder, relire chaque ligne du brief et se demander : « aurais-je écrit la même chose pour n'importe quel produit du même type ? » Si oui, la remplacer par un choix tiré de la ligne 2 (matière du sujet), et dire dans la réponse ce qui a changé.

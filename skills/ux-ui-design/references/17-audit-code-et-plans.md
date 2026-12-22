@@ -90,6 +90,12 @@ Exécution : un plan à la fois, sur une branche dédiée ou dans un arbre de tr
 | K28 | Police système ou générique sur un titre (`h1`, `h2`) | à vérifier | Manque de caractère sur vitrine/portfolio (S26) | Police choisie pour le ton, ou `slop-ok` sur outil dense |
 | K29 | Logo/marque terminé par un point final isolé (`Nom.`) | à vérifier | Tic de nom de marque généré (S24) | Retirer le point sauf vraie marque existante |
 | K30 | Sur-titre HTML placé juste avant `<h1>` | à vérifier | Sur-titre systématique au-dessus du titre principal (S11) | Ouvrir directement sur le `<h1>` et l'objet du produit |
+| K31 | Zoom bloqué (`user-scalable=no`, `maximum-scale=1`) | fort | Empêche d'agrandir le texte (WCAG 1.4.4) | Retirer ces deux réglages |
+| K32 | Clic sur un `div`, `span`, `li`… sans rôle | à vérifier | Ni focus, ni clavier, ni annonce (WCAG 2.1.1, 4.1.2) | `<button>` pour agir, `<a href>` pour aller ailleurs |
+| K33 | Bouton réduit à une icône, sans nom | fort | Annoncé « bouton », sans dire lequel (WCAG 4.1.2) | `aria-label` qui nomme l'action |
+| K34 | Collage bloqué | fort | Bloque les gestionnaires de mots de passe et les codes reçus (WCAG 3.3.8) | Accepter le collage, nettoyer ensuite |
+| K35 | Champ sans étiquette dans le fichier | à vérifier | Le but du champ se perd à la frappe (WCAG 1.3.1, 3.3.2) | `<label for>` visible |
+| K36 | Image sans `width` ni `height` | à vérifier | La page saute au chargement (CLS) | Dimensions réelles, ou `aspect-ratio` en CSS |
 
 Limites : lecture par expressions régulières, pas d'analyse complète du CSS ni de la cascade. Les classes utilitaires (Tailwind) ne sont pas résolues : relire les valeurs arbitraires `[…]` à la main. Les seuils sont des choix [N5] à régler par projet ; une exception se déclare dans le code avec `slop-ok` et sa raison.
 
@@ -119,4 +125,5 @@ Pour chaque constat retenu : règle, `fichier:ligne`, gravité, plan associé. P
 - Registre 00B : [SLOP-01], [SLOP-02], [ACC-01] ; WCAG 2.2 (1.1.1, 2.3.3, 2.4.7) [N1].
 - **Méthode et règles adaptées d'UNSLOP par Oleg.Design** (https://oleg.design/unslop), canon de règles sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.fr). Modifications : règles reformulées en français, regroupées, réduites à des critères vérifiables ; détecteur `code_check.mjs` écrit pour cette suite, sans reprise du code d'UNSLOP. Reprises en particulier : audit en lecture seule, système de design d'abord, détecteur puis jugement puis contre-vérification, « déjà bon » comme résultat, plans autonomes avec drapeaux, contenu du dépôt traité comme donnée, contrôles de mouvement, d'élévation et de casse.
 - Sources citées par UNSLOP et dont viennent plusieurs de ces règles : Emil Kowalski (mouvement d'interface), Jakub Krehel (détails d'interface), impeccable.style, *Refactoring UI* (Wathan et Schoger), Nielsen Norman Group.
+- K31 à K36 : contrôles repérés dans [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) de Vercel (licence MIT, lu le 22 décembre 2026), réécrits et reliés aux critères WCAG ; aucun code repris.
 - Seuils du détecteur : choix de cette suite [N5], calibrés sur la bibliothèque de composants et les gabarits ; à ajuster par projet.

@@ -1,13 +1,14 @@
 # Profil utilisateur — Préférences durables du projet
 
 ## Direction artistique & identité
-- **Direction retenue :** **Galerie d'Épreuve — Édition Startup** (mur d'atelier obsidienne `#080D10`, plateau clair surélevé `#F5F3EE` / `#FFFFFF`, accent signal `#C82323`, repère laiton `#EAB86B`).
+- **Direction : aucune validée** (22 décembre 2026). « Galerie d'Épreuve » est l'habillage actuel du site, pas un choix à défendre (mur d'atelier obsidienne `#080D10`, plateau clair surélevé `#F5F3EE` / `#FFFFFF`, accent signal `#C82323`, repère laiton `#EAB86B`).
 - **Typographie :** mix assumé `Fraunces` (titres d'affichage) × `JetBrains Mono` (code, repères, index et compteurs tabulaires) × `Atkinson Hyperlegible` (corps de texte).
 - **Contraste & accessibilité :** WCAG 2.2 AA strict (`4.5:1` texte courant, `3:1` grands titres et composants), focus clavier net, zéro dépendance externe, polices auto-hébergées (`SIL OFL 1.1`).
 
 ## Ouverture & structure des pages
 - **Premier écran (`100dvh`) :** centré, impactant, sans faire dépasser la section suivante dans le bas de l'ouverture ; mot-clé typographique nu (ex. `[penser]` sans boîte/cartouche jaune derrière).
-- **Actions immédiates en haut de page :** proposer directement dès l'ouverture **1)** la commande d'installation CLI et **2)** le prompt complet « Laisser l'IA tout faire » copiable en un clic.
+- **Ouverture légère (décision du 21 décembre 2026, prioritaire sur le reste de cette section) :** une idée, une preuve, une action ; garder « Votre IA code vite. Faites-la [vérifier] juste. ».
+- **Actions faciles à trouver, sans charger l'ouverture :** **1)** la commande d'installation CLI et **2)** le prompt complet « Laisser l'IA tout faire » copiable en un clic.
 - **Pédagogie sans sur-explication :** montrer visuellement plutôt que justifier par un bloc de texte bavard :
   - un TL;DR limpide (« c'est quoi / comment ça marche ») en défilement horizontal épinglé ;
   - un comparatif visuel **Avant / Après** plein cadre, avec repères directs sur les défauts (`Sans suite`), puis transformation au défilement (`Avec suite`) — **sans** bloc de code minimisé gadget ni colonne explicative redondante.

@@ -181,6 +181,23 @@ function checkCss(css, file, raw, lineOffset = 0) {
 }
 
 const EMOJI = /\p{Extended_Pictographic}/u;
+// Balises ouvrantes, guillemets et accolades JSX compris : « onClick={() => x} » contient un « > » qui ne ferme rien.
+function openTags(text) {
+  const tags = [];
+  for (const m of text.matchAll(/<([a-zA-Z][\w.-]*)(?=[\s/>])/g)) {
+    let i = m.index + m[0].length, quote = '', depth = 0;
+    for (; i < text.length; i++) {
+      const c = text[i];
+      if (quote) { if (c === quote) quote = ''; } else if (c === '"' || c === "'" || c === '`') quote = c;
+      else if (c === '{') depth++; else if (c === '}') depth--;
+      else if (c === '>' && depth <= 0) break;
+    }
+    tags.push({ name: m[1], attrs: text.slice(m.index + m[0].length, i), start: m.index, end: i + 1 });
+  }
+  return tags;
+}
+const NAMED = /(^|\s)(aria-label|aria-labelledby|title)\s*=\s*(\{|"\s*[^"\s]|'\s*[^'\s])/;
+const SPREAD = /\{\s*\.\.\./;
 function checkMarkup(src, file) {
   const lineAt = (idx) => src.slice(0, idx).split('\n').length;
   // CSS embarqué
@@ -207,6 +224,36 @@ function checkMarkup(src, file) {
   }
   // K22 : image sans alt
   for (const m of text.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/gi)) add('K22', 'fort', file, lineAt(m.index), m[0], 'Image sans attribut alt : alt="" si décorative, sinon ce que montre l\'image.', src);
+  // K31 à K36 : obstacles à l'usage que le balisage montre sans navigateur
+  const tags = openTags(text);
+  const labelled = new Set([...text.matchAll(/\b(?:for|htmlFor)=["']([^"']+)["']/g)].map((m) => m[1]));
+  const dynamicLabels = /\bhtmlFor=\{/.test(text);
+  for (const t of tags) {
+    const a = t.attrs, line = lineAt(t.start), ex = `<${t.name}${a}`.replace(/\s+/g, ' ').slice(0, 90);
+    if (t.name === 'meta' && /viewport/i.test(a) && /user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0*)?(?![\d.])/i.test(a))
+      add('K31', 'fort', file, line, ex, 'Zoom bloqué : retirer user-scalable et maximum-scale (WCAG 1.4.4).', src);
+    if (/^(div|span|li|td|tr|p)$/.test(t.name) && /\son(click|Click)\s*=/.test(a) && !/\srole\s*=/.test(a) && !SPREAD.test(a))
+      add('K32', 'à vérifier', file, line, ex, 'Clic posé sur un élément neutre : <button> pour une action, <a href> pour aller ailleurs. Sans objet si un vrai bouton à l’intérieur fait la même chose.', src);
+    if (/\sonPaste\s*=[\s\S]*preventDefault|\sonpaste\s*=\s*["']\s*return false/.test(a))
+      add('K34', 'fort', file, line, ex, 'Collage bloqué : il sert aux gestionnaires de mots de passe et aux codes reçus (WCAG 3.3.8).', src);
+    if (t.name === 'button' && !NAMED.test(a) && !SPREAD.test(a)) {
+      const end = text.indexOf('</button>', t.end);
+      const inner = end < 0 || /\/\s*$/.test(a) ? '' : text.slice(t.end, end);
+      const image = /<svg\b/i.test(inner) || /<img\b/i.test(inner);
+      const words = inner.replace(/<title\b[^>]*>([^<]+)<\/title>/gi, '$1').replace(/<[^>]*>/g, ' ').trim();
+      const alt = /\balt=(\{|"[^"]*[^"\s][^"]*"|'[^']*[^'\s][^']*')/.test(inner);
+      if (image && !words && !alt && !/aria-label/.test(inner)) add('K33', 'fort', file, line, ex, 'Bouton réduit à une icône sans nom : ajouter aria-label (« Fermer », « Supprimer la ligne »).', src);
+    }
+    if (/^(input|select|textarea)$/.test(t.name) && !/\stype\s*=\s*["'](hidden|submit|button|reset|image)["']/i.test(a) && !NAMED.test(a) && !SPREAD.test(a) && !/\shidden(?=[\s=/]|$)|\saria-hidden\s*=\s*["']true/.test(a)) {
+      const id = a.match(/\sid\s*=\s*["']([^"']+)["']/);
+      const before = text.slice(0, t.start);
+      const wrapped = before.lastIndexOf('<label') > before.lastIndexOf('</label>');
+      const dynamic = /\sid\s*=\s*\{/.test(a) && dynamicLabels;
+      if (!wrapped && !dynamic && !(id && labelled.has(id[1]))) add('K35', 'à vérifier', file, line, ex, 'Champ sans étiquette trouvée dans ce fichier : <label for> visible ; un placeholder disparaît à la frappe.', src);
+    }
+    if (t.name === 'img' && !SPREAD.test(a) && !(/\swidth\s*=/.test(a) && /\sheight\s*=/.test(a)) && !/aspect-ratio/.test(a))
+      add('K36', 'à vérifier', file, line, ex, 'Image sans width et height : la page saute au chargement, sauf si le CSS réserve déjà la place (aspect-ratio).', src);
+  }
   // K24 : emoji en icône dans un bouton, un lien, un titre ou un début d'élément de liste
   for (const m of text.matchAll(/<(button|a|h[1-6]|li)\b[^>]*>\s*([^<]{0,6})/gi)) {
     if (EMOJI.test(m[2])) add('K24', 'à vérifier', file, lineAt(m.index), m[0], "Emoji utilisé comme icône d'interface : rendu variable selon le système ; prendre une icône du jeu choisi (signature S10).", src);

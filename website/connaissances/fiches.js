@@ -55,7 +55,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N1]',
         url: 'https://www.w3.org/TR/WCAG22/#target-size-minimum',
         ceQuelleDit: 'La norme WCAG 2.2 fixe un plancher minimal de 24×24 CSS px (44×44 px en niveau AAA / recommandé en ergonomie tactile) pour éviter les frappes accidentelles.',
-        application: 'Contrôle automatique des cibles d’action dans les grilles d’audit et les 80 démos.'
+        application: 'Contrôle automatique des cibles d’action dans les grilles d’audit et les démos de composants.'
       }
     ],
     skill: { label: 'ux-forms-navigation · fiche 05', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/references/05-desktop-et-mobile-une-main.md' },
@@ -1563,7 +1563,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/05-methode-excellence-marque-et-collaboration-ia.md',
         ceQuelleDit: 'Définit les 3 paliers d’autonomie, l’accord explicite avant push/fusion et l’exigence d’une boucle fermée règle + test sur chaque retour.',
-        application: 'Encadre start-here, full-project-audit et le préambule commun de tous les 26 skills.'
+        application: 'Encadre start-here, full-project-audit et le préambule commun à tous les skills.'
       }
     ],
     skill: { label: 'start-here · Gouvernance & Sources', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/references/gouvernance-connaissances.md' },

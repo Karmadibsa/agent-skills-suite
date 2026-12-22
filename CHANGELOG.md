@@ -4,6 +4,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Lot 10 : sources de design et nettoyage (`#32` à `#35`)** :
+  - `code_check.mjs` repère six obstacles de plus (K31 à K36) : zoom ou collage bloqué, clic sur un élément neutre, bouton-icône sans nom, champ sans étiquette, image sans dimensions ; testés sur le défaut et sur la forme correcte ;
+  - `ux-ui-design` : inventaire de la matière avant la grille (fiche 16), réglages natifs souvent oubliés (fiche 18) ;
+  - `ux-art-direction` : couleurs relevées sur le terrain, marque existante jamais citée de mémoire (fiche 07), comparaison qui commence par la vue la plus faible (fiche 08), six questions pour relire un dessin (fiche 11) ;
+  - `docs/sources-design-externes.md` : ce qui est repris ou écarté de sept sources, avec leur licence ;
+  - `docs/HANDOFF.md` réécrit autour de l'état actuel ; profil corrigé : aucune direction artistique n'est validée.
+
 - **Lot 9 : skills relus à l'usage, bibliothèque à 109 composants, README** :
   - les 28 skills relus à partir de demandes réelles : voies courtes pour les petites demandes, contradictions levées, exemples « faible / juste » ;
   - nouvelle fiche de sauvegarde et restauration testée ; marches à suivre pour un secret exposé, une page lente et un retour arrière par hébergeur ;

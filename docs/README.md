@@ -1,6 +1,6 @@
 # Index de la documentation
 
-État au 21 décembre 2026. Pour reprendre le projet, lire d'abord [HANDOFF.md](HANDOFF.md). Le mode d'emploi de la suite est dans le [README du dépôt](../README.md).
+État au 22 décembre 2026. Pour reprendre le projet, lire d'abord [HANDOFF.md](HANDOFF.md). Le mode d'emploi de la suite est dans le [README du dépôt](../README.md).
 
 - **À jour et utile** : on peut s'y fier ou travailler avec.
 - **Historique** : document daté, gardé comme trace. Ses chiffres et ses branches sont ceux de sa date.
@@ -14,6 +14,7 @@
 | [plans/2026-12-cahier-des-charges-260.md](plans/2026-12-cahier-des-charges-260.md) | Consolidation du cahier des charges (#260) |
 | [socle-commun.md](socle-commun.md) | Paramètres d'un site, documents légaux, contrôles et déploiement |
 | [ecosysteme-outils-externes.md](ecosysteme-outils-externes.md) | Outils et dépôts externes repérés |
+| [sources-design-externes.md](sources-design-externes.md) | Skills de design publics : repris, déjà couvert, écarté (#32 à #35) |
 | [connaissances/](connaissances/README.md) | Six cahiers de principes sourcés |
 | [catalogue-graphiques/](catalogue-graphiques/LISEZ-MOI.md) | Quel graphique pour quelle question (`graphiques.jsonl`) |
 | [audit/prompt-audit-complet.md](audit/prompt-audit-complet.md) | Prompt prêt à coller pour auditer un autre projet |

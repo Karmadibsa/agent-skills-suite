@@ -42,6 +42,7 @@ def etapes(a):
         ("Tests démo atelier", [PY, "scripts/test_build_atelier_demo.py"], "python"),
         ("Cohérence compteurs (skills/composants/connaissances)", [PY, "scripts/check_counts.py"], "python"),
         ("Durées et délais CSS (motion)", ["node", "--test", "scripts/test_motion_times.mjs"], "node"),
+        ("Obstacles d'usage dans le balisage (K31 à K36)", ["node", "--test", "scripts/test_code_check.mjs"], "node"),
         ("Sécurité module retours (#240)", ["node", "--test", "scripts/test_feedback_security.mjs"], "node"),
         ("Syntaxe JS du site", [PY, "-c", "import subprocess,sys,pathlib;from concurrent.futures import ThreadPoolExecutor as T;fs=[str(p) for p in pathlib.Path('website').rglob('*.js')];sys.exit(max(list(T(4).map(lambda f:subprocess.call(['node','--check',f]),fs))+[0]))"], "node"),
     ]
