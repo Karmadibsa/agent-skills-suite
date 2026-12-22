@@ -16,6 +16,7 @@ Mise à jour du **22 décembre 2026**. À lire en premier par toute nouvelle ses
 | `feat/vitrine-correction` | `f4d5ee4` | Essai d'accueil **en pause** : jugé trop chargé. Ne pas reprendre tel quel ; il liste toutefois les 28 skills (24 sur les autres branches). |
 
 ## 2. Vérifications exécutées & baseline tokens
+- **Exécuté** (Lot 9, 22 décembre) : après fusion des cinq branches, `run_local_checks.py --full --jobs 3` 33/34 ; la recherche par usage a échoué (« annuler une suppression »), corrigée puis rejouée seule avec succès, comme les contrôles touchés. **Non fait** : tout essai avec modèle.
 - **Exécuté** (Lot 8, 22 décembre) : après fusion des quatre branches, `run_local_checks.py --full --jobs 4` 34/34, navigateur compris (Chrome). **Non fait** : tout essai avec modèle ; aucun gain n'est démontré.
 - **Exécuté** : `python scripts/run_local_checks.py` → **23/23 verts** (inclut `check_skills.py --strict`, `check_evals.py --couverture`, `check_counts.py`, `check_components.py`, `check_briques.py`, `check_graphiques.py`, `test_motion_times.mjs`, `test_feedback_security.mjs`, syntaxe JS).
 - **Exécuté** (Lot 7, #242 à #247, #249, #257, 21 décembre) : `run_local_checks.py --full` 33/33, navigateur compris (Chrome). `audit_url.py` essayé en ligne sur deux sites publics. **Non fait** : cas `WEB-1` à `WEB-6` avec un modèle ; recette des cookies sur un vrai site tiers.
