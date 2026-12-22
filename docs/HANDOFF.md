@@ -46,7 +46,7 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - **Ingénierie, conformité & livrables** : `project-discovery-validation` (Porte 1), `api-data-architecture`, `clean-code-security`, `qa-perf-observability` (Porte 4), `release-deployment` (Porte 6), `maintenance-incident`, `oss-governance`, `legal-compliance` (Porte 5), `seo-geo`, `presentation-html`, `decision-reporting`, `academic-writing`, `synthetic-data`.
 
 ## 5. Pièges connus & commandes rapides
-- Catalogue du site et index du skill alignés à **89** le 22 décembre. Après toute modification de `catalog.js` : `python scripts/index_components.py --fix`. Les 21 briques de page (`nav-*`, `hero-*`, `footer-*`) ont leur propre catalogue, `docs/catalogue-sites-web/`, et ne comptent pas dans les 89.
+- Catalogue du site et index du skill alignés à **89** le 22 décembre. Après toute modification de `catalog.js` : `python scripts/index_components.py --fix`. Les 21 briques de page (`nav-*`, `hero-*`, `footer-*`) ont chacune leur `catalogue.jsonl` dans leur dossier et ne comptent pas dans les 89.
 - `website/composants/treemap-drill/treemap.js` : sur `main`, `render()` remplace `canvasEl.innerHTML` sans restaurer le focus clavier (corrigé sur `dev`).
 - Auto-publication Netlify : dernier état connu `"locked": true` (à vérifier avant toute mise en ligne).
 
