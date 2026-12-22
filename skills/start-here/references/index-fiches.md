@@ -254,7 +254,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/01-principes-systeme-choregraphie.md` | Les 3 profils (Sobre / Équilibré / Expressif), 16 notions techniques, 10 paramètres du Motion Design System,… | Toujours, avant le premier effet : choisir le profil et poser les 10… |
+| `references/01-principes-systeme-choregraphie.md` | Les 3 profils (Sobre / Équilibré / Expressif), 16 notions techniques, 10 paramètres du Motion Design System,… | Création d'ensemble (profil et système à poser) ou nom d'un effet ; i… |
 | `references/02-techniques-recettes.md` | Recettes sans dépendance : typographie cinétique, masques, tracés SVG, morphing (`view-transition-name` trans… | Au moment de réaliser un effet |
 | `references/03-accessibilite-performance-recette.md` | Mouvement réduit (`*, *::before, *::after, ::backdrop`), troubles vestibulaires, WCAG 2.2/2.3, 3D vs 2D, rece… | Avant de livrer, et pour auditer des animations existantes |
 | `references/04-principes-animation-cinema-et-espace.md` | Transposition des 12 principes d'animation (#115), raccords cinématographiques (#114), profondeur et confort… | Chorégraphie expressive, transition spatiale entre vues ou présentati… |

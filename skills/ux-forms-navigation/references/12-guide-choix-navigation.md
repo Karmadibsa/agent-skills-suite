@@ -9,6 +9,8 @@ Une interface échoue rarement par manque de boutons, mais souvent par empilemen
 
 ## Matrice de choix
 
+Les noms de la dernière colonne désignent des démos de `website/composants/` dans le dépôt de la suite ; hors du dépôt, les ignorer.
+
 | Patron | Quand l'utiliser | Seuils & limites | Composant de référence |
 |---|---|---|---|
 | **Barre latérale fixe (`app-shell`)** | Application de travail desktop ou back-office avec 4 à 9 sections persistantes de même rang | Max 2 niveaux ; repliable sous 768 px ; éviter un second menu latéral interne | `collapsible-sidebar` |
@@ -22,7 +24,7 @@ Une interface échoue rarement par manque de boutons, mais souvent par empilemen
 
 ## Règles de tranche rapide
 
-1. **Ne jamais empiler 3 barres fixes** : sidebar + topbar + rangée d'onglets mangent > 30 % de la hauteur utile sur ordinateur portable. Limiter à 2 niveaux visibles simultanément.
+1. **Ne jamais empiler 3 barres fixes** : barre latérale, barre haute et rangée d'onglets repoussent le travail et se concurrencent. Deux niveaux visibles au plus.
 2. **Ne pas confondre `tabs` et `segmented-control`** : un onglet découpe un écran ou un objet en sections ; un contrôle segmenté bascule la vue ou le filtre d'un bloc précis sans recharger l'écran.
 3. **Mobile ≠ desktop rétréci** : si l'usage est quotidien sur téléphone, remplacer la barre latérale par une `bottom-tab-bar` de 3–5 entrées et placer l'action primaire dans la zone du pouce (fiche 05).
 4. **Pagination vs flux continu (`pagination`)** : préférer une pagination explicite pour les tables de gestion et résultats retrouvables (permet de mémoriser une position et d'atteindre le pied de page).
