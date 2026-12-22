@@ -156,6 +156,8 @@ def resume(etat: dict) -> dict:
 
 
 def main(argv: list[str]) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     if len(argv) < 3 or argv[1] not in {"init", "check", "resume"}:
         print(__doc__)
         return 2

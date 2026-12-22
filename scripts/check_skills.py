@@ -238,6 +238,7 @@ def duplicate_registry_ids(text: str) -> list[str]:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     fix = "--fix" in sys.argv
     budget = "--budget" in sys.argv
     budget_rows: list[tuple[str, int, int, int]] = []

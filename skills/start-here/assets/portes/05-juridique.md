@@ -61,7 +61,7 @@ Niveau module : JU2, JU3, JU9, JU11, JU12, JU13, JU16, JU17, JU19, JU20, JU21, J
 | JU27 | [Responsable] | Oui | Vente : les CGV et le tunnel ont été relus par un professionnel. | Nom, date, retour |
 | JU28 | [Relecture] | Oui | Avant de payer : vendeur, produit, prix total, frais, délais et droit de rétractation. | Captures |
 | JU29 | [Relecture] | Oui | Le bouton final annonce clairement l'obligation de paiement ; aucune option payante précochée. | Capture |
-| JU30 | [Relecture] | Oui | Rétractation, garanties, livraison et remboursement suivent la règle applicable et ses exceptions. | Texte et source |
+| JU30 | [Relecture] | Oui | Rétractation (dont la fonction « renoncer au contrat ici » dans l'interface, si le droit existe), garanties, livraison et remboursement suivent la règle applicable et ses exceptions. | Texte et source |
 | JU31 | [Responsable] | Oui | Vente aux consommateurs : un médiateur réel est désigné et affiché. | Adhésion et page |
 | JU32 | [Auto] | Oui | La confirmation arrive sur un support durable, avec la version des conditions acceptée. | Message de test |
 | JU33 | [Relecture] | Oui | Abonnement : résiliation en ligne accessible et réellement prise en compte. | Essai |
