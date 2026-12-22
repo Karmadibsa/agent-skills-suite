@@ -17,7 +17,7 @@ Repos → Choisir l'endroit → Écrire → Vérifier → Terminé
              ↘ « Sans choisir d'élément » ↗
 ```
 
-1. **Repos.** Deux accès discrets : « Bug ou idée ? » et « Mes retours », avec leur nombre. Aucune écoute de la page.
+1. **Repos.** Deux accès discrets : « Bug ou idée ? » et « Mes retours », avec leur nombre. Aucune écoute de la page. Ils ne recouvrent jamais l'action principale ni une barre basse (`env(safe-area-inset-bottom)`), font au moins 44 px au doigt et disparaissent à l'impression.
 2. **Choisir.** L'élément survolé ou parcouru est entouré. Une consigne et « Annuler » restent visibles. Le clic **désigne** sans déclencher l'action de la page.
 3. **Écrire.** Type (bug ou idée) et description obligatoires. Titre, étapes et gravité facultatifs. « Élargir la zone » et « Changer d'élément » gardent le texte.
 4. **Vérifier.** Aperçu exact du texte, des données jointes et des images. Chaque pièce se retire seule.
@@ -74,6 +74,7 @@ Si le texte du testeur contient un e-mail ou ce qui ressemble à une clé, le pr
 - L'appel doit suivre un geste de la personne. Cacher le formulaire pendant la prise.
 - Arrêter toutes les pistes dans `finally`, même après un refus ou une erreur.
 - Refus ou navigateur incompatible : continuer sans image.
+- **Téléphones** : Safari iOS et les navigateurs Android ne capturent pas l'écran avec `getDisplayMedia()` ([caniuse](https://caniuse.com/mdn-api_mediadevices_getdisplaymedia), décembre 2026). La méthode peut exister et être rejetée : traiter l'erreur, pas seulement tester sa présence. Proposer alors « Joindre une capture » (`<input type="file" accept="image/*">`), aperçue et retirable comme les autres pièces, en prévenant que l'image entière sera jointe.
 
 ## 5. Points techniques difficiles
 
@@ -101,7 +102,7 @@ Le dernier `<dialog>` du document n'est pas toujours celui du dessus : garder la
 
 ## 6. Garder et transmettre
 
-**Local, par défaut.** Textes dans `localStorage`, images dans `IndexedDB`. Export en archive : `retours.md`, `retours.json`, `images/`. Effacement après sept jours au plus, au changement de compte et par « Tout effacer ». Stockage plein : garder le texte à l'écran et le dire.
+**Local, par défaut.** Textes dans `localStorage`, images dans `IndexedDB`. Export : `retours.md`, `retours.json`, `images/`. Le navigateur n'a pas de fonction ZIP prête à l'emploi : sans bibliothèque déjà au projet (ou ajoutée après contrôle de sa licence), télécharger les fichiers un par un. Effacement après sept jours au plus, au changement de compte et par « Tout effacer ». Stockage plein : garder le texte à l'écran et le dire.
 
 **Vers un serveur.** Envoi volontaire, compte vérifié, protection contre les requêtes d'un autre site, débit limité, mêmes champs autorisés revérifiés, type et taille des images contrôlés, séparation entre clients, suppression possible.
 
@@ -117,7 +118,7 @@ Le dernier `<dialog>` du document n'est pas toujours celui du dessus : garder la
 | QA-06 | Échap pendant le choix, puis dans le formulaire | Annule ; demande avant de perdre |
 | QA-07 | Capture de zone, puis écran complet | Deux accords séparés, bon cadrage |
 | QA-08 | Refuser la capture | Retour enregistré sans image, pistes arrêtées |
-| QA-09 | Capture interdite par le navigateur | Message clair, pas de blocage |
+| QA-09 | Capture interdite ou absente (téléphone) | Message clair, image joignable, pas de blocage |
 | QA-10 | Charger la page sans rien activer | Aucune fonction du navigateur remplacée, rien d'enregistré |
 | QA-11 | Mettre de faux secrets dans la page, les champs et l'adresse | Absents de l'aperçu, du JSON, du Markdown et de l'archive |
 | QA-12 | Écrire `<script>` dans le texte | Affiché, jamais exécuté |
