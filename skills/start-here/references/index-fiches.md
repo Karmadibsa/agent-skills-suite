@@ -19,13 +19,13 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/00-index-persistance-preuves.md` | Taxonomie des preuves [N1] à [N6] · Principes ACID & fondements Local-First · Règles de cohérence stricte ave… | Toujours obligatoire dès l'activation du skill |
-| `references/01-modelisation-indexation-migrations.md` | Normalisation relationnelle (3NF mesurée) · Typage strict (UUIDv7/v4, décimaux exacts, UTC ISO 8601) · Contra… | Dès qu'on crée ou modifie un schéma SQLite / PostgreSQL / IndexedDB |
-| `references/02-contrats-api-erreurs-pagination.md` | Conception d'API REST/JSON claire · En-têtes d'idempotence (Idempotency-Key) · Pagination par curseur ou page… | Dès qu'on conçoit ou documente des endpoints ou échanges front/back |
-| `references/03-privacy-chiffrement-sauvegardes-rgpd.md` | Privacy by Design (RGPD Art. 5 & 25) & minimisation · Chiffrement au repos et en transit · Anonymisation / So… | Dès que l'application stocke des données utilisateurs ou sensibles |
-| `references/04-transactions-acid.md` | Garanties ACID, délimitation d'une transaction autour d'une opération métier, effets externes après validatio… | Toute écriture multi-tables, paiement, stock, réservation, accès conc… |
-| `references/05-local-first-et-plans-bdd.md` | Plans d'exécution EXPLAIN, index composites ordonnés, zéro N+1 (#138), stockage Local-First durable, file hor… | Requête SQL critique, optimisation d'index, application hors ligne ou… |
-| `references/06-pipelines-gouvernance-contrats-et-privacy.md` | Pipelines idempotents et lignage (#159), gouvernance & contrats de données/API (#141, #161), Privacy by Desig… | Import/ETL, API versionnée, dictionnaire de données ou cycle de vie R… |
+| `references/00-index-persistance-preuves.md` | Niveaux de preuve [N1] à [N6], choix local ou client-serveur, contrôles avant mise en production | Modélisation ou architecture |
+| `references/01-modelisation-indexation-migrations.md` | Normalisation, types (identifiants, montants, dates), contraintes, index, migrations sans perte (Expand-Contr… | Schéma SQLite / PostgreSQL / IndexedDB créé ou modifié |
+| `references/02-contrats-api-erreurs-pagination.md` | API REST/JSON, erreurs RFC 9457, codes HTTP, pagination bornée, tri, `Idempotency-Key`, `ETag`, CORS et CSRF | Endpoints ou échanges front/back |
+| `references/03-privacy-chiffrement-sauvegardes-rgpd.md` | Données personnelles : minimisation, conservation, chiffrement, effacement, sauvegardes, export | Données d'utilisateurs ou sensibles stockées |
+| `references/04-transactions-acid.md` | Périmètre d'une transaction, effets externes après validation (outbox), niveaux d'isolation PostgreSQL et SQL… | Écriture multi-tables, paiement, stock, réservation, accès concurrent… |
+| `references/05-local-first-et-plans-bdd.md` | `EXPLAIN`, index composites, requêtes N+1 (#138), stockage local durable, file hors ligne et conflits (#140) | Requête SQL critique, index, application hors ligne ou locale |
+| `references/06-pipelines-gouvernance-contrats-et-privacy.md` | Pipelines idempotents et traçables (#159), dictionnaire de données et contrats (#141, #161), rétention (#154) | Import/ETL, API versionnée, cycle de vie des données |
 
 ## blind-journey-audit
 
@@ -45,17 +45,17 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/00-index-clean-code-preuves.md` | Taxonomie des niveaux de preuve [N1] à [N6], primauté du principe KISS sur la sur-abstraction, et règles de q… | Obligatoire (Toujours actif) |
-| `references/01-architecture-modulaire-kiss-decouplage.md` | Séparation stricte Domaine Métier / Persistance / Interface UI, application pragmatique des principes SOLID,… | Structure, écriture ou refactoring de code métier ou UI |
-| `references/02-securite-applicative-owasp-secrets.md` | Application des contrôles OWASP Top 10 et OWASP ASVS : validation stricte aux frontières, requêtes paramétrée… | Manipulation d'entrées utilisateur, auth, fichiers ou réseau |
-| `references/03-hygiene-git-nettoyage-scripts-locaux.md` | Propreté du dépôt (absence de fichiers *_old, *_backup, *_v2 ou de code commenté), configuration strict du .g… | Création de dépôt, fin de lot ou phase de nettoyage |
-| `references/04-solid-mesure.md` | Les cinq principes SOLID (responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interf… | Conception ou revue d'un module métier, d'une interface ou d'une hiér… |
-| `references/05-agent-ia-en-production.md` | Compte IA connecté à la production : lecture seule par défaut, écriture temporaire, secrets chiffrés, textes… | Dès qu'un assistant IA reçoit un accès à une application en productio… |
-| `references/06-etats-metier-et-precision-numerique.md` | Machines à états finis, transitions interdites, idempotence (#150) ; précision numérique, monnaie sans float… | Statuts métier critiques, paiements, facturation, mesures physiques,… |
-| `references/07-securite-design-et-contrats.md` | Modèle de menaces léger, fail-closed, chaîne de dépendances (#135), préconditions aux frontières, erreurs typ… | Conception d'une fonction critique, gestion d'accès, dépendance ou co… |
-| `references/08-ingenierie-ia-prompts-et-evals.md` | Séparation consignes/données, sorties structurées validées, jeu d'eval fixe avant retouche et validité des me… | Fonctionnalité LLM/agent, prompt applicatif, évaluation ou benchmark… |
-| `references/09-architecture-graphes-et-resilience.md` | Monolithe modulaire d'abord, graphe de dépendances acyclique (DAG), SWEBOK pragmatique, timeouts, réessais id… | Décision d'architecture, découpage de modules, appels réseau ou tolér… |
-| `references/10-ddd-complexite-algo-et-concurrence.md` | Exigences vérifiables (#130, #167), DDD pragmatique (#131, #132), complexité & structures adaptées (#137), co… | Modélisation métier complexe, goulet d'étranglement algorithmique ou… |
+| `references/00-index-clean-code-preuves.md` | Niveaux de preuve [N1] à [N6], KISS avant l'abstraction, grille de revue | Au-delà d'une correction locale |
+| `references/01-architecture-modulaire-kiss-decouplage.md` | Séparation métier / stockage / interface, nommage, taille des fonctions, erreurs typées | Écriture ou refactoring de code métier ou d'interface |
+| `references/02-securite-applicative-owasp-secrets.md` | Secrets, injections, XSS, SSRF, uploads, contrôle d'accès, en-têtes et HTTPS, dépendances (OWASP) | Entrées utilisateur, authentification, fichiers ou réseau |
+| `references/03-hygiene-git-nettoyage-scripts-locaux.md` | Fichiers morts, `.gitignore`, scripts de lancement, commits (Conventional Commits) | Création de dépôt, fin de lot, nettoyage |
+| `references/04-solid-mesure.md` | Les cinq principes SOLID avec exemples, et quand ils deviennent de la sur-ingénierie | Avant d'ajouter une abstraction ; revue d'un module métier |
+| `references/05-agent-ia-en-production.md` | Compte IA en production : lecture seule, droits temporaires, textes publics non fiables, validation humaine,… | Un assistant IA accède à une application en service |
+| `references/06-etats-metier-et-precision-numerique.md` | Machines à états, transitions interdites (#150) ; monnaie, arrondis, unités, fuseaux (#152) | Statuts critiques, paiements, mesures, dates |
+| `references/07-securite-design-et-contrats.md` | Modèle de menaces léger, refus par défaut, dépendances (#135), préconditions, erreurs typées (#142) | Fonction critique, gestion d'accès, dépendance |
+| `references/08-ingenierie-ia-prompts-et-evals.md` | Consignes séparées des données, sorties validées, jeu d'essai fixe (#174, #175, #177) | Fonctionnalité LLM, prompt applicatif, évaluation |
+| `references/09-architecture-graphes-et-resilience.md` | Monolithe modulaire, dépendances sans cycle, timeouts, réessais, circuit breaker (#129, #136, #139, #151) | Décision d'architecture, appels réseau, tolérance aux pannes |
+| `references/10-ddd-complexite-algo-et-concurrence.md` | Exigences vérifiables (#130, #167), DDD (#131, #132), complexité (#137), concurrence (#110, #153) | Modélisation métier riche, performance algorithmique, accès concurren… |
 
 ## decision-reporting
 
@@ -98,7 +98,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/00-triage-runbooks-sauvegardes.md` | Matrice de triage P0–P3, runbooks d'urgence, sauvegardes et restauration | Toujours dès l'activation |
+| `references/00-triage-runbooks-sauvegardes.md` | Priorités 1 à 3, marche à suivre, sauvegardes et restauration | Incident, bug ou maintenance |
 
 ## orchestrateur
 
@@ -114,7 +114,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/00-licences-sca-security-codeowners.md` | Licences SPDX, compatibilité dépendances, audit SCA, SECURITY.md et CODEOWNERS | Toujours dès l'activation |
+| `references/00-licences-sca-security-codeowners.md` | Licences SPDX, compatibilité des dépendances, audit des vulnérabilités, `SECURITY.md`, `CODEOWNERS` | Dépôt open source, dépendance ajoutée, release majeure |
 
 ## presentation-html
 
@@ -157,19 +157,19 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/00-index-pyramide-tests-preuves.md` | Taxonomie des preuves [N1]–[N6], Pyramide des tests (Mike Cohn) et stratégie de validation proportionnelle | Toujours obligatoire dès l'activation du skill |
-| `references/01-tests-e2e-accessibles-recette.md` | Rédaction de tests E2E résilients (Playwright / Testing Library : ciblage par rôles ARIA getByRole / getByLab… | Dès qu'on écrit ou exécute des tests fonctionnels ou E2E |
-| `references/02-performance-cwv-sobriete-rgesn.md` | Optimisation Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1 au 75e percentile), budgets JS/CSS/images… | Dès qu'on optimise les temps de chargement, la consommation mémoire/r… |
-| `references/03-observabilite-logs-sans-pii.md` | Journalisation structurée JSON, niveaux de logs (INFO, WARN, ERROR), masquage strict des données personnelles… | Dès qu'on instrumente une application ou qu'on prépare la mise en pro… |
-| `references/04-tests-proprietes-et-contrats.md` | Tests par propriétés/invariants, mutation ciblée contre assertions factices (#134), quatre signaux utiles et… | Tests de calculs critiques/parseurs/automates, revue de qualité de te… |
-| `references/05-choisir-et-lire-les-outils-de-mesure.md` | Quel outil pour quelle question (Lighthouse, PageSpeed, CrUX, WebPageTest, axe, EcoIndex, Website Carbon, RGE… | Mesurer une page, comparer deux versions, choisir un outil |
+| `references/00-index-pyramide-tests-preuves.md` | Niveaux de preuve [N1] à [N6], pyramide des tests, stratégie selon le projet | Au-delà d'une correction locale |
+| `references/01-tests-e2e-accessibles-recette.md` | Tests Playwright par rôles accessibles, axe-core, tests instables, plan de recette | Tests fonctionnels ou de bout en bout |
+| `references/02-performance-cwv-sobriete-rgesn.md` | Core Web Vitals (LCP, INP, CLS), budgets, requêtes N+1, sobriété (RGESN), hors ligne, mémoire | Temps de chargement, consommation ou écoconception |
+| `references/03-observabilite-logs-sans-pii.md` | Journaux JSON, niveaux, masquage des données personnelles, corrélation, santé du service | Instrumentation ou préparation de la production |
+| `references/04-tests-proprietes-et-contrats.md` | Tests par propriétés, mutation ciblée (#134), quatre signaux, `request_id` (#143) | Calculs critiques, parseurs, qualité des tests |
+| `references/05-choisir-et-lire-les-outils-de-mesure.md` | Quel outil pour quelle question, terrain ou laboratoire, médiane, estimation carbone | Mesurer une page, comparer deux versions |
 
 ## release-deployment
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/00-builds-semver-ci-rollback.md` | SemVer 2.0.0, CI/CD, hébergement 0 €/mois, smoke check et rollback | Toujours dès l'activation |
-| `references/01-builds-reproductibles-et-config.md` | Builds reproductibles, validation fail-fast de config et feature flags (#144, #155) | Lors de la préparation du build ou de la configuration |
+| `references/00-builds-semver-ci-rollback.md` | SemVer 2.0.0, CI, limites des hébergements gratuits, smoke check et retour arrière | Version ou déploiement |
+| `references/01-builds-reproductibles-et-config.md` | Builds reproductibles, configuration vérifiée au démarrage, feature flags (#144, #155) | Préparation du build ou de la configuration |
 
 ## seo-geo
 

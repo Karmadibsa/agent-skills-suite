@@ -12,11 +12,11 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 | `chore/lot3-prototype-da-abc` | `51f236d` | Prototype DA isolé (`docs/da/prototype-lot3/`). **Rejeté / mis en pause par Axel** : ne pas intégrer dans `website/`. |
 | `chore/lot4-skills-docs-finish` | `a19defc` | Consolidation skills (`#259` KPI, 4ᵉ test anti-variante), évals déclenchement **11/11 triggers OK**, sync `~/.claude/skills/` **28/28**, passation (`AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `trace-waterfall.html`). |
 | `chore/lot5-skills-detecteur` | **courant** | Lots 5 à 8 : hero, cadrage, site complet, puis audit de fond (checklists, squelettes, fiches réécrites). Voir `CHANGELOG.md`. |
-| `nettoyage/skills-techniques`, `nettoyage/skills-redaction`, `nettoyage/relecture-essais`, `nettoyage/rangement-docs` | locales | Nettoyage fait en parallèle, relu, **pas encore fusionné** dans la branche courante. Dossiers `../wt-*`. Après fusion : `check_skills.py --fix`. |
+| `nettoyage/*` (quatre) | locales | Nettoyage fait en parallèle, **fusionné** dans la branche courante le 22 décembre. Dossiers `../wt-*` encore présents. |
 | `feat/vitrine-correction` | `f4d5ee4` | Essai d'accueil **en pause** : jugé trop chargé. Ne pas reprendre tel quel ; il liste toutefois les 28 skills (24 sur les autres branches). |
 
 ## 2. Vérifications exécutées & baseline tokens
-- **Exécuté** (Lot 8, 22 décembre) : `check_skills.py --strict --budget` 0 erreur, `test_porte.py`, `test_squelettes.py`, `check_evals.py` (126 cas) ; les mêmes sur une copie d'essai réunissant les quatre branches `nettoyage/*`, sans conflit. **Non fait** : tout essai avec modèle ; aucun gain n'est démontré.
+- **Exécuté** (Lot 8, 22 décembre) : après fusion des quatre branches, `run_local_checks.py --full --jobs 4` 34/34, navigateur compris (Chrome). **Non fait** : tout essai avec modèle ; aucun gain n'est démontré.
 - **Exécuté** : `python scripts/run_local_checks.py` → **23/23 verts** (inclut `check_skills.py --strict`, `check_evals.py --couverture`, `check_counts.py`, `check_components.py`, `check_briques.py`, `check_graphiques.py`, `test_motion_times.mjs`, `test_feedback_security.mjs`, syntaxe JS).
 - **Exécuté** (Lot 7, #242 à #247, #249, #257, 21 décembre) : `run_local_checks.py --full` 33/33, navigateur compris (Chrome). `audit_url.py` essayé en ligne sur deux sites publics. **Non fait** : cas `WEB-1` à `WEB-6` avec un modèle ; recette des cookies sur un vrai site tiers.
 - **Exécuté** (Lot 6, #260, 21 décembre) : 23/23 contrôles rapides, `test_porte.py` 12/12. **Non fait** : cas `CDC-1` à `CDC-8` avec un modèle ; aucun gain de qualité ou de tokens n'est donc démontré.
@@ -51,7 +51,7 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - Auto-publication Netlify : dernier état connu `"locked": true` (à vérifier avant toute mise en ligne).
 
 ## 6. Décisions en attente (regroupées)
-0. Fusionner les quatre branches `nettoyage/*` dans la branche courante. Ensuite : relire les cas d'essai face aux skills nettoyés, puis lancer la campagne unique avec `--budget-total` adapté (vérifier avec `--dry-run`).
+0. Campagne unique d'essais, sur accord seulement : cas relus face aux skills nettoyés ; régler `--budget-total` avec `--dry-run`.
 0 bis. Avant le site : `.agents/profile.md` dit encore « Galerie d'Épreuve » retenue, alors qu'aucune charte n'est validée (§ 3) et que le hero doit être allégé. Supprimer ou non les anciens documents signalés « Dépassé » dans `docs/README.md`.
 1. Arbitrer l'écart **`catalogue.jsonl` (80) vs `catalog.js` (85)** (importer les 4 démos de `dev` → 89 composants, ou aligner sur 85).
 2. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, gabarits du cahier des charges `#260`, ou reprise humaine à froid `#225`).

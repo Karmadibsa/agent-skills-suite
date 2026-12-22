@@ -8,6 +8,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
   - les sept checklists d'étape réécrites, points lisibles par `porte.py`, qui signale désormais un point illisible ;
   - catalogue de squelettes dans `ux-ui-design` : 24 types de sites et d'applications, 91 pages, parcours et états, avec l'outil `squelettes.py` (chercher, comparer, dessiner une maquette, assembler) et ses tests ; fiche `27` « du besoin aux pages » ;
   - douze anciennes fiches d'interface et d'audit raccourcies : chiffres sans source, formules, hauteurs imposées et notes sur 100 retirés, redites remplacées par des renvois ;
+  - skills techniques, produit et rédaction nettoyés, avec faits corrigés à la source (OWASP 2025, RGPD, licences, épinglage des actions, limites des hébergeurs) ;
+  - documentation classée dans `docs/README.md` (à jour, historique, dépassé) ; 87 cas d'essai relus ;
+  - `run_local_checks.py --jobs N` lance plusieurs contrôles à la fois ;
   - cas d'essai `WEB-7` et `WEB-8` écrits, non joués ; banc d'essai corrigé : le juge lit des fichiers plus longs et sait quand ils sont coupés, une session arrêtée par un plafond est « non concluante », les questions citées ne comptent plus, le rapport est gardé après chaque cas, alerte si le budget total est trop bas.
 
 - **Lot 7 : skills du site complet (`#242` à `#247`, `#249`, `#257`)** : arborescence construite et testée (`ux-forms-navigation` fiche 14 et gabarit) ; écrans et états à prévoir (`ux-ui-design` fiche 26) ; audit d'un site par son adresse avec relevé passif `audit_url.py` (`full-project-audit` fiche 03) ; choix et lecture des outils de mesure et d'écoconception (`qa-perf-observability` fiche 05) ; recette des cookies jouée dans un navigateur, `recette-cookies.mjs` (`legal-compliance` fiche 06) ; indexable et indexé distingués (`seo-geo`), HTTPS précisé (`clean-code-security`), inventaire des transitions (`ux-motion-design`). Cas `WEB-1` à `WEB-6` écrits, non joués.

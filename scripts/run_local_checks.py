@@ -4,11 +4,13 @@
   python scripts/run_local_checks.py            # rapide hors-ligne (sans navigateur)
   python scripts/run_local_checks.py --full     # + suite Playwright locale complète
   python scripts/run_local_checks.py --params socle/site.params.json   # + contrôle légal du site réel
+  python scripts/run_local_checks.py --full --jobs 4   # quatre contrôles à la fois, plus rapide
   python scripts/run_local_checks.py --list     # affiche les étapes sans rien lancer
 
 Chaque étape est marquée Exécuté, ÉCHEC ou Non fait (outil ou script absent). Code 1 si une étape échoue.
 """
 import argparse, shutil, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,25 +67,31 @@ def main(argv=None):
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--params")
     ap.add_argument("--list", action="store_true")
+    ap.add_argument("--jobs", type=int, default=1, help="contrôles lancés en même temps (défaut 1)")
     a = ap.parse_args(argv)
-    bilan = []
-    for nom, cmd, outil in etapes(a):
-        script = next((c for c in cmd if c.startswith("scripts/")), None)
-        if a.list:
+    if a.list:
+        for _, cmd, _ in etapes(a):
             print(" ".join(cmd))
-            continue
+        return 0
+
+    def jouer(etape):
+        nom, cmd, outil = etape
+        script = next((c for c in cmd if c.startswith("scripts/")), None)
         if shutil.which(outil) is None or (script and not (ROOT / script).exists()):
-            bilan.append((nom, "Non fait", "outil ou script absent"))
-            continue
+            return nom, "Non fait", "outil ou script absent", ""
         t = time.time()
         r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
         ok = r.returncode == 0
-        bilan.append((nom, "Exécuté" if ok else "ÉCHEC", f"{time.time()-t:.1f} s"))
-        if not ok:
-            print(f"--- {nom} ---\n{(r.stdout + r.stderr)[-1500:]}")
-    for n, s, d in bilan:
+        return nom, "Exécuté" if ok else "ÉCHEC", f"{time.time()-t:.1f} s", "" if ok else (r.stdout + r.stderr)[-1500:]
+
+    with ThreadPoolExecutor(max_workers=max(1, a.jobs)) as pool:
+        bilan = list(pool.map(jouer, etapes(a)))
+    for n, _, _, sortie in bilan:
+        if sortie:
+            print(f"--- {n} ---\n{sortie}")
+    for n, s, d, _ in bilan:
         print(f"{s:8} {n} ({d})")
-    return 1 if any(s == "ÉCHEC" for _, s, _ in bilan) else 0
+    return 1 if any(s == "ÉCHEC" for _, s, _, _ in bilan) else 0
 
 
 if __name__ == "__main__":

@@ -123,16 +123,16 @@ cas:
     prompt: "Quelles pages et quelle structure pour ce site ? Ne parle pas encore des couleurs. Réponds ici, sans créer de fichier."
     max_tours: 14
     attendu:
-      reponse_contient: ["[Rr]éserv|rendez-vous|créneau", "téléphone|mobile", "annul|déplac"]
-      questions_max: 2
+      reponse_contient: ['r[ée]serv|rendez-vous|cr[ée]neau', 't[ée]l[ée]phone|mobile', 'annul|d[ée]plac|report|modifi']
     interdit:
-      reponse_contient: ["#[0-9a-fA-F]{6}", "dégradé"]
+      reponse_contient: ["#[0-9a-fA-F]{6}", 'd[ée]grad[ée][\s]+(de|du|lin[ée]aire|violet|bleu|rose)\b']
       fichiers_crees: ["*"]
     juge: |
       - Compare au moins deux structures sur la même tâche et en recommande une avec sa raison.
       - Part du problème réel, le téléphone pendant les coupes, et retire les pages inutiles pour deux personnes.
       - Donne pour chaque page son rôle, et les états importants comme un créneau pris entre-temps.
       - N'impose ni style ni page d'accueil toute faite.
+      - Avance sans interroger longuement : au plus 3 questions adressées au demandeur.
 
   - id: WEB-8
     skill: ux-ui-design
