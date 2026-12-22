@@ -20,7 +20,7 @@ L'ordre complet, du besoin au contrôle, est dans la fiche 27 de `ux-ui-design`.
 
 Seulement si la demande suit le projet par étapes ; un correctif ponctuel n'en a pas besoin.
 
-1. `python scripts/porte.py init <checklist> --etat .portes/<nom>.json`. Pour un module ou un petit site, ajouter `--niveau module` : chaque checklist a sa liste courte. Une correction ciblée n'a pas de porte. Le script se trouve aussi dans `assets/portes/porte.py` de ce skill.
+1. Depuis la racine du projet : `python <skills>/start-here/assets/portes/porte.py init <skills>/start-here/assets/portes/05-juridique.md --etat .portes/juridique.json` (`<skills>` = dossier où les skills sont installés ; `python scripts/porte.py` si le projet a sa copie). Pour un module ou un petit site, ajouter `--niveau module` : chaque checklist a sa liste courte. Une correction ciblée n'a pas de porte.
 2. Remplir en **lecture seule** : `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure) qui montre que l'**exigence est satisfaite**. Sinon `non_verifiable` avec la raison (« Non fait : ... »). Point [Responsable] : `"par": "<nom de la personne>"`.
    - **Exigence absente = rouge, pas vert.** Une règle qui manque (ex. aucun bloc `prefers-reduced-motion` alors que le site a des animations) est `rouge`.
    - **`sans_objet`** : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence (citation du fichier : « aucune animation dans `index.html` »). Si la fonctionnalité existe, ou si son absence n'est pas établie, le point n'est pas `sans_objet`.
@@ -29,4 +29,8 @@ Seulement si la demande suit le projet par étapes ; un correctif ponctuel n'en 
 4. `python scripts/porte.py check .portes/<nom>.json` liste ce qui bloque ; `resume` compte par type.
 5. Annoncer : verts prouvés, bloquants restants, `Non fait`. Ne jamais lancer un déploiement tant que la porte 6 n'est pas verte et que le responsable n'a pas dit oui.
 
-Si `scripts/porte.py` est absent du projet, copier celui de `assets/portes/`, ou à défaut le dire et tenir le même tableau à la main dans `.portes/<nom>.md`, sans inventer d'outil.
+Si le script ne peut pas tourner (Python absent), le dire et tenir le même tableau à la main dans `.portes/<nom>.md`, sans inventer d'outil.
+
+## Ordre
+
+Projet neuf : 1 puis 2 avant le code à livrer ; 3, 4 et 5 sur le résultat ; 6 en dernier. Projet existant : 0 d'abord, puis seulement les portes utiles. Une porte sans objet (pas de vente, pas d'interface) se dit, preuve à l'appui, au lieu de se remplir.

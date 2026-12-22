@@ -4,7 +4,7 @@ Objectif : permettre à une session neuve (autre modèle, autre compte ou autre 
 
 ## 1. Format « Reprendre ici » en tête de `docs/HANDOFF.md` [N3]
 
-Un journal chronologique de 180 lignes où la section du haut date du premier jour rend la passation inutilisable. **`docs/HANDOFF.md` commence toujours par une vue courante réécrite à chaque session** (sous ~80 lignes au total) :
+**`docs/HANDOFF.md` commence toujours par une vue courante, réécrite à chaque session** (moins de 80 lignes au total) : un journal chronologique dont le haut date du premier jour rend la passation inutilisable.
 
 1. **État réel** : ce qui est `Exécuté` (commande + résultat daté), ce qui est `Non fait` ou `Simulé`, et ce qui n'est pas encore testé sur mobile/téléphone.
 2. **Manière de travailler du propriétaire** : `Mode de retours` (`avis d'abord` vs `appliquer puis montrer`), dictée vocale éventuelle, périmètres exigeant un accord explicite (fusion `main`, texte d'identité, données privées).
