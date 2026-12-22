@@ -3,7 +3,7 @@ name: full-project-audit
 description: Audit 360° en lecture seule d'un dépôt ou d'un site par son adresse (code, sécurité, architecture, API/données, UX/WCAG/DA, tests/perf, orientation statu quo/refonte), gravité P0–P3 et plan par lots. Complète ux-fundamentals-audit, design-excellence-review et blind-journey-audit.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.8.0"
+  version: "2.9.0"
   standard: "agentskills.io"
   order: "transverse-audit"
 ---
@@ -60,25 +60,25 @@ Tu agis comme un Auditeur Technique, Produit & UX Indépendant.
 - **Profondeur** : `ciblé` (périmètre nommé), `exploratoire` (échantillonné explicitement) ou `exhaustif` (100 % des unités applicables). Une demande « audit complet / exhaustif » prime sur `rigueur: légère` et interdit tout échantillonnage caché ; ne jamais confondre *global* et *exhaustif*.
 - **Mandat** : `lecture seule` par défaut, `audit + propositions de transformation` (orientation statu quo / ciblé / modernisation / refonte majeure + forces à conserver + opportunités distinctes des bugs P0–P3), ou `audit + exécution autorisée` (lots atomiques + re-audit indépendant). Quand un audit global complet avec UI est demandé, démarrer sans questionnaire ; ne poser un choix bref en 3 options (*global avec refonte recommandée* / *technique seul* / *UX/UI seul*) que si l'intention reste réellement ambiguë. Pour `REPRISE-02`, matrice `REDESIGN-01` et `MIG-01`, consulter la fiche `reprise-audit-refonte` du skill `start-here`.
 
-- Contexte & dépôt : relever l'état Git (commit SHA, clean/dirty, environnement), fixer le mode et produire un **inventaire reproductible** des unités du périmètre (fichiers, modules, routes/API, schémas, tests, pages ; exclusions de `node_modules`/vendors/générés motivées).
+1. Contexte & dépôt : relever l'état Git (`git rev-parse HEAD`, `git status --short`, environnement), partir de `git ls-files` pour l'inventaire, fixer le mode et produire un **inventaire reproductible** des unités du périmètre (fichiers, modules, routes/API, schémas, tests, pages ; exclusions de `node_modules`/vendors/générés motivées).
 
-- Gouvernance & propreté : vérifier la cohérence du README.md (sans déclencher de déploiement externe), repérer les fichiers morts (*_old, *_backup), secrets et .gitignore.
+2. Gouvernance & propreté : vérifier la cohérence du README.md (sans déclencher de déploiement externe), repérer les fichiers morts (*_old, *_backup), secrets et .gitignore.
 
-- Architecture, données & sécurité : vérifier le découplage métier/UI, le principe KISS, la validation des entrées, les failles d'accès/injections, le typage/migrations et la confidentialité.
+3. Architecture, données & sécurité : vérifier le découplage métier/UI, le principe KISS, la validation des entrées, les failles d'accès/injections, le typage/migrations et la confidentialité.
 
-- Interfaces et parcours. Pour tout périmètre comprenant une interface, appliquer CHK-UX-01 à 08 et le bloc G si navigation. Charger `ux-fundamentals-audit` s’il est installé et `design-excellence-review` en volet positif/DA (utilité, identité, hiérarchie, composition, typographie, motion) si audit global/interface. Sinon suivre la fiche 01 ci-dessous. Recouper les preuves de sécurité déjà collectées avec les parcours concernés. Vérifier les changements d’écran dans les deux sens et les interruptions. Un inventaire de pages ou une feuille CSS ne prouvent pas le comportement de la navigation.
+4. Interfaces et parcours. Pour tout périmètre comprenant une interface, appliquer CHK-UX-01 à 08 et le bloc G si navigation. Charger `ux-fundamentals-audit` s’il est installé et `design-excellence-review` en volet positif/DA (utilité, identité, hiérarchie, composition, typographie, motion) si audit global/interface. Sinon suivre la fiche 01 ci-dessous. Recouper les preuves de sécurité déjà collectées avec les parcours concernés. Vérifier les changements d’écran dans les deux sens et les interruptions. Un inventaire de pages ou une feuille CSS ne prouvent pas le comportement de la navigation.
 
-- Vérifications réelles sûres : lancer les commandes locales sûres que le dépôt documente (tests, linter, build, démarrage local) et noter leur résultat exact. Une commande non lancée (risquée, réseau, outil absent) devient une ligne « Non fait » avec la raison, jamais un silence.
+5. Vérifications réelles sûres : lancer les commandes locales sûres que le dépôt documente (tests, linter, build, démarrage local) et noter leur résultat exact. Une commande non lancée (risquée, réseau, outil absent) devient une ligne « Non fait » avec la raison, jamais un silence.
 
-- Rapport & remédiation : rendre le rapport dans la réponse en lecture seule ou dans `docs/audit/AAAA-MM-JJ-rapport.md` si la création du fichier est demandée selon references/02-template-rapport-remediation.md avec P0–P3, Table Rase (coûts vs risques) et lots atomiques.
+6. Rapport & remédiation : rendre le rapport dans la réponse en lecture seule ou dans `docs/audit/AAAA-MM-JJ-rapport.md` si la création du fichier est demandée selon references/02-template-rapport-remediation.md avec P0–P3, Table Rase (coûts vs risques) et lots atomiques.
 
 # 4. Couverture obligatoire (porte de sortie)
 
-Le rapport contient une table « Couverture » : une ligne par contrôle `CHK-…` du profil appliqué (noyau minimal compris, Bloc G dès qu'il y a une navigation), même quand le contrôle ne donne aucun constat. En mode `exhaustif`, joindre la **matrice unités × contrôles applicables** distinguant `inventorié`, `lu partiellement`, `inspecté en profondeur`, `vérifié par exécution`, `simulé`, `non fait`, `non applicable motivé` (un `grep` seul ne vaut jamais inspection). Chaque ligne porte un statut du bloc commun et sa preuve ou sa raison.
+Le rapport contient une table « Couverture » : une ligne par contrôle `CHK-…` du profil appliqué (noyau minimal compris, Bloc G dès qu'il y a une navigation), même quand le contrôle ne donne aucun constat. En profondeur `ciblé`, le profil se limite au noyau et aux contrôles du périmètre nommé ; le rapport dit ce qui est hors périmètre. En mode `exhaustif`, joindre la **matrice unités × contrôles applicables** distinguant `inventorié`, `lu partiellement`, `inspecté en profondeur`, `vérifié par exécution`, `simulé`, `non fait`, `non applicable motivé` (un `grep` seul ne vaut jamais inspection). Chaque ligne porte un statut du bloc commun et sa preuve ou sa raison.
 
 Avant de déclarer l'audit terminé :
 
-1. Compter les contrôles du profil dans references/01-grille-inspection-multi-domaine.md et les lignes de la table : les deux nombres sont égaux.
+1. Compter les contrôles du profil (liste en tête de references/01-grille-inspection-multi-domaine.md) et les lignes de la table : les deux nombres sont égaux.
 2. Chaque ligne « Non fait » ou « Simulé » figure dans « Reste à faire » et dans « Limites de l'audit ».
 3. Pour chaque changement d’état, les résultats observés et inconnus sont séparés. Une transition sans essai réel reste à vérifier. Aucun verdict global favorable si un parcours critique reste inconnu.
 4. Les fiches 00 et 01 figurent dans « Fiches lues ».
