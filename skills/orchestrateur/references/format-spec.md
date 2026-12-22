@@ -9,7 +9,7 @@ Objectif : <1 ligne>
 Public : <1 ligne>
 Pages : <liste>
 Registre visuel : <choisi, pourquoi, 1 ligne>
-Briques retenues : nav-… / hero-… / footer-… (identifiants du catalogue)
+Briques retenues : nav-… / hero-… / footer-… (identifiants du catalogue du projet, sinon « aucun »)
 Données et légal : <formulaires, cookies, mentions : valeur ou « À FOURNIR »>
 Contraintes : accessibilité AA, budget, hébergement, délai
 Critères de réussite globaux : <3 à 6, mesurables>

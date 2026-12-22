@@ -3,7 +3,7 @@ name: orchestrateur
 description: "Chef de chantier multi-tâches : brief vers spec.md court, plan.md et lots autonomes (1 skill, contexte copié, critères vérifiables, dépendances/[P]) avec relais petits modèles (BLOQUE.md, DEBLOCAGE.md, style télégraphique). Pour « découpe ce projet en tâches », « prépare le travail pour de petits modèles », « cahier des charges et lots », « orchestre ce site ». Portes : start-here. Compatible Spec Kit / OpenCode."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   standard: "agentskills.io"
   order: "orchestration"
 ---
@@ -36,6 +36,8 @@ Tu es le chef de chantier. Tu ne fais aucun travail de domaine : tu cadres, tu d
 
 Règle de base : **un index court, le détail à la demande**. Ne charger que la fiche de l'étape en cours.
 
+**Ne pas découper** une demande qu'une session finit seule (un skill, 5 fichiers écrits au plus) : le dire et passer au skill du domaine. Découper quand il y a plusieurs skills, des dépendances ou des exécutants différents.
+
 **Frontières** : si une spécification `product-spec-docs` existe déjà, la résumer dans `spec.md` sans la réécrire : son brief d'une page en est la source, `spec.md` n'en est que l'extrait ; les portes projet 0–6 (`porte.py`) relèvent de `start-here` (`portes-par-etape.md`), pas du découpage en lots.
 
 # 2. Pipeline
@@ -48,12 +50,16 @@ Règle de base : **un index court, le détail à la demande**. Ne charger que la
 | 4. Contrôler le découpage | — | `python scripts/check_lots.py lots/` vert | script |
 | 5. Exécuter | implement | code + compte rendu de lot | petit |
 | 6. Relayer un blocage | — | `BLOQUE.md` puis `DEBLOCAGE.md` | petit puis fort |
-| 7. Relire | — | portes et vérificateurs de l'atelier | fort |
+| 7. Relire | — | critères rejoués sur le résultat, verdict par lot | fort, contexte neuf |
+
+Après l'étape 3, **s'arrêter** : faire valider `spec.md` et `lots/INDEX.md` avant d'exécuter, sauf consigne contraire explicite.
 
 Les noms `spec.md`, `plan.md`, `tasks.md` et la marque `[P]` suivent Spec Kit : s'il est adopté plus tard, il remplace les étapes 1 à 3, le reste ne change pas. Sans lui, ce skill suffit. Aucun outil à installer.
 
 # 3. Table de routage (references/)
 
+| Fiche | Contenu | Quand la charger |
+| --- | --- | --- |
 | references/format-spec.md | Gabarit de `spec.md`, limite de 3 questions, champs « À FOURNIR », exemple | Étape 1, dès qu'il faut écrire ou relire un cahier des charges |
 | references/format-lot.md | Gabarit d'un lot, règles de découpage, parallélisme `[P]`, contexte copié, modèle petit ou fort | Étape 3, à chaque création de lot |
 | references/choix-du-skill.md | Table de routage livrable vers skill, ordre de décision, cas de conflit ou d'absence | Étape 3, pour remplir le champ `skill` |
@@ -80,9 +86,9 @@ python scripts/check_lots.py <dossier des lots> --index     # écrit INDEX.md
 python scripts/test_check_lots.py                           # tests du contrôleur
 ```
 
-Le script vit dans le dépôt de la suite (`scripts/check_lots.py`). S'il est absent du projet, ne pas inventer un résultat : relire chaque lot avec la liste de `references/format-lot.md` (skill existant, 5 fichiers écrits au plus, dépendances connues, pas de fichier écrit en commun entre lots simultanés, critère vérifiable), écrire `INDEX.md` à la main et marquer le contrôle « Non fait : script absent ».
+Le script vit dans le dépôt de la suite (`scripts/check_lots.py`) ; depuis un autre projet, lui passer le dossier des skills installés (`--skills-dir .claude/skills`). S'il est absent du projet, ne pas inventer un résultat : relire chaque lot avec la liste de `references/format-lot.md` (skill existant, 5 fichiers écrits au plus, dépendances connues, pas de fichier écrit en commun entre lots simultanés, critère vérifiable), écrire `INDEX.md` à la main et marquer le contrôle « Non fait : script absent ».
 
-Exemple complet fictif : `assets/exemple-boutique-jeux/`.
+Exemple complet fictif : `assets/exemple-boutique-jeux/`. Ses chemins `socle/`, `scripts/check_legal.py` et ses identifiants de briques viennent du dépôt de la suite : ne pas les recopier dans un autre projet.
 
 # 6. Sorties attendues
 
