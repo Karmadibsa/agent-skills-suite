@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Page introuvable</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="not-found.css">
+</head>
+<body>
+<main class="demo-center">
+  <section class="nf" data-not-found data-path="/expositions/indigo-2024/billets" data-snippet aria-labelledby="nf-title">
+    <p class="nf-site">Musée du Fil · Roubelles</p>
+    <h1 id="nf-title">Le fil s'arrête ici : cette page n'existe pas</h1>
+    <p class="nf-lead">Erreur 404. Voici jusqu'où l'adresse demandée mène encore.</p>
+    <ol class="nf-thread" data-thread aria-label="Adresse demandée, niveau par niveau"></ol>
+
+    <div class="nf-cols">
+      <div>
+        <h2>Vous cherchiez peut-être</h2>
+        <ul class="nf-links" data-guesses></ul>
+      </div>
+      <div>
+        <h2>Ou cherchez dans le site</h2>
+        <form role="search" method="dialog">
+          <label for="nf-q">Mot-clé</label>
+          <input id="nf-q" type="search" autocomplete="off" placeholder="horaires, atelier…">
+        </form>
+        <p class="nf-count" role="status" data-count></p>
+        <ul class="nf-links" data-results></ul>
+      </div>
+    </div>
+    <a class="nf-home" href="#/">Retour à l'accueil du musée</a>
+  </section>
+</main>
+<script src="not-found.js"></script>
+</body>
+</html>

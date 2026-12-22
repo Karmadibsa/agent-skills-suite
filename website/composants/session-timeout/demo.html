@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Fin de session annoncée</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="session.css">
+</head>
+<body>
+<main class="demo-center">
+  <div class="ses-page">
+    <section class="ses" data-session data-duration="900" data-warn="120" data-snippet aria-labelledby="ses-title">
+      <div class="ses-gone" data-gone hidden>
+        <p><strong>Session fermée.</strong> Votre saisie est toujours là, mais elle n'est pas envoyée.</p>
+        <button type="button" data-reopen>Me reconnecter</button>
+      </div>
+      <h2 id="ses-title">Réserver la salle des fêtes</h2>
+      <p class="ses-clock" data-clock></p>
+      <div class="ses-gauge" aria-hidden="true"><span data-gauge></span><i data-notch></i></div>
+      <form method="dialog" data-request>
+        <label>Association<input name="asso" autocomplete="organization" value="Les Jardins partagés"></label>
+        <label>Date souhaitée<input name="date" type="date" value="2027-03-13"></label>
+        <label>Ce que vous organisez<textarea name="what" rows="3" placeholder="Bourse aux graines, environ 80 personnes…"></textarea></label>
+        <button class="ses-primary">Envoyer la demande</button>
+        <p class="ses-msg" role="status" data-sent></p>
+      </form>
+
+      <dialog class="ses-dialog" data-dialog aria-labelledby="ses-d-title" aria-describedby="ses-d-text">
+        <h3 id="ses-d-title" data-d-title></h3>
+        <p id="ses-d-text" data-d-text></p>
+        <p class="ses-count" data-count aria-hidden="true"></p>
+        <div data-warning>
+          <button type="button" class="ses-primary" data-extend>Rester connecté</button>
+          <button type="button" data-quit>Me déconnecter</button>
+        </div>
+        <form method="dialog" data-login novalidate hidden>
+          <label>Mot de passe<input type="password" autocomplete="current-password" data-pass></label>
+          <p class="ses-err" data-pass-err role="alert" hidden>Saisissez votre mot de passe.</p>
+          <button class="ses-primary">Reprendre où j'en étais</button>
+          <button type="button" data-later>Revoir ma saisie d'abord</button>
+        </form>
+        <span class="ses-sr" aria-live="assertive" data-live></span>
+      </dialog>
+    </section>
+    <p class="ses-demo"><button type="button" class="demo-btn" id="ses-sim">Démo : fermer la session dans 20 s</button></p>
+  </div>
+</main>
+<script src="session.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Comparaison de formules</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="pricing.css">
+</head>
+<body>
+<main class="demo-center">
+  <section class="prc" data-pricing data-snippet aria-labelledby="prc-title">
+    <h1 id="prc-title">Vélos en libre-service : quelle formule pour vous ?</h1>
+    <form method="dialog" class="prc-inputs">
+      <label><span>Trajets par mois roulé</span><output data-out="rides">8</output>
+        <input type="range" name="rides" min="1" max="60" value="8"></label>
+      <label><span>Mois par an à vélo</span><output data-out="months">12</output>
+        <input type="range" name="months" min="1" max="12" value="12"></label>
+      <label class="prc-check"><input type="checkbox" name="elec"> Plutôt en vélo électrique</label>
+    </form>
+    <p class="prc-verdict" role="status" data-verdict></p>
+    <table role="table">
+      <caption>Coût sur un an et conditions des trois formules</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader"><span class="prc-sr">Critère</span></th>
+          <th scope="col" role="columnheader" data-col="0">À la course</th>
+          <th scope="col" role="columnheader" data-col="1">Au mois</th>
+          <th scope="col" role="columnheader" data-col="2">À l'année</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row" class="prc-cost"><th scope="row" role="rowheader">Votre coût sur un an</th>
+          <td role="cell" data-col="0"></td><td role="cell" data-col="1"></td><td role="cell" data-col="2"></td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Prix affiché</th>
+          <td role="cell" data-col="0">1,70 € les 30 min</td><td role="cell" data-col="1">9 € par mois</td><td role="cell" data-col="2">79 € en une fois</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">30 premières minutes</th>
+          <td role="cell" data-col="0">payantes</td><td role="cell" data-col="1">comprises</td><td role="cell" data-col="2">comprises</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Supplément électrique, par trajet</th>
+          <td role="cell" data-col="0">1 €</td><td role="cell" data-col="1">0,50 €</td><td role="cell" data-col="2">0,50 €</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Pour arrêter</th>
+          <td role="cell" data-col="0">rien à faire</td><td role="cell" data-col="1">en ligne, à la fin du mois</td><td role="cell" data-col="2">12 mois payés, sans reconduction</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Caution</th>
+          <td role="cell" data-col="0">150 € bloqués 7 jours</td><td role="cell" data-col="1">150 € bloqués 7 jours</td><td role="cell" data-col="2">150 € bloqués 7 jours</td></tr>
+      </tbody>
+      <tfoot role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader"><span class="prc-sr">Choisir</span></th>
+          <td role="cell" data-col="0"><button type="button" data-pick="À la course">Choisir<span class="prc-sr"> à la course</span></button></td>
+          <td role="cell" data-col="1"><button type="button" data-pick="Au mois">Choisir<span class="prc-sr"> au mois</span></button></td>
+          <td role="cell" data-col="2"><button type="button" data-pick="À l'année">Choisir<span class="prc-sr"> à l'année</span></button></td>
+        </tr>
+      </tfoot>
+    </table>
+    <p class="prc-note">Calcul pour des trajets de moins de 30 minutes. Tarifs fictifs.</p>
+    <p class="prc-picked" role="status" data-picked></p>
+  </section>
+</main>
+<script src="pricing.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+.bc {
+  --bc-muted: var(--ui-muted, light-dark(#46525A, #B9C5CC));
+  --bc-line: var(--ui-line, light-dark(rgba(17,22,26,.12), rgba(255,255,255,.13)));
+  --bc-accent: var(--ui-accent, light-dark(#C82323, #EAB86B));
+  --bc-surface: var(--ui-surface, light-dark(#fff, #111B21));
+  width: min(100%, 52rem);
+  align-self: start;
+}
+.bc [hidden] { display: none !important; }
+.bc-nav { position: relative; border-bottom: 2px solid currentColor; }
+.bc-nav > ol:first-child { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; }
+.bc-nav > ol:first-child > li { display: flex; align-items: center; min-width: 0; }
+.bc-nav > ol:first-child > li + li::before { content: ""; flex: none; width: .45rem; height: .45rem; margin: 0 .55rem 0 .35rem; border: solid var(--bc-muted); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.bc a, .bc button { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: inherit; font: inherit; }
+.bc a { text-underline-offset: 3px; }
+.bc a[aria-current="page"] { text-decoration: none; font-weight: 700; }
+.bc button { justify-content: center; white-space: nowrap; background: none; border: 1px solid var(--bc-muted); border-radius: var(--ui-radius-s, 6px); padding: 0 .7rem; cursor: pointer; }
+.bc :is(a, button):focus-visible { outline: 3px solid var(--bc-accent); outline-offset: 2px; }
+/* Niveaux repliés : un escalier, chaque marche dit ce qu'elle est. */
+.bc-panel { position: absolute; z-index: 2; top: calc(100% + 6px); left: 0; width: min(100%, 26rem); list-style: none; margin: 0; padding: .4rem .9rem; background: var(--bc-surface); border-radius: var(--ui-radius-m, 12px); box-shadow: var(--ui-shadow-3, 0 18px 44px rgba(0,0,0,.3)); }
+.bc-panel a { text-decoration: none; }
+.bc-panel li { padding-left: calc(var(--depth) * .9rem); border-top: 1px solid var(--bc-line); }
+.bc-panel li:first-child { border-top: 0; }
+.bc-panel a { width: 100%; justify-content: space-between; gap: 1rem; }
+.bc-panel small { color: var(--bc-muted); white-space: nowrap; }
+.bc-leaf { margin-top: 1.5rem; }
+.bc h1 { margin: 0; font: 650 1.7rem/1.2 var(--ui-font-display, Georgia, serif); }
+.bc-leaf > p { margin: .3rem 0 1rem; color: var(--bc-muted); }
+.bc-act { display: grid; grid-template-columns: 11rem minmax(0, 1fr); background: var(--bc-surface); box-shadow: var(--ui-shadow-1, 0 4px 14px rgba(0,0,0,.08)); font-family: var(--ui-font-display, Georgia, serif); }
+.bc-margin { margin: 0; padding: 1.1rem 1rem; border-right: 3px double var(--bc-accent); }
+.bc-margin b, .bc-margin small { display: block; }
+.bc-margin small { margin-top: 1rem; font: .875rem/1.45 var(--ui-font-ui, system-ui); color: var(--bc-muted); }
+.bc-lines { padding: .5rem 1.25rem 1.25rem; font-style: italic; font-size: 1.15rem; }
+.bc-lines p { margin: 0; padding: .65rem 0 .15rem; border-bottom: 1px solid var(--bc-line); }
+/* Téléphone : retour au parent en clair, le reste derrière un bouton, la page courante dessous. */
+.bc-nav[data-compact] > ol:first-child > li::before { display: none; }
+.bc-nav[data-compact] > ol:first-child > li.is-parent { order: -1; flex: 1; }
+.bc-nav[data-compact] > ol:first-child > li.is-parent::before { display: block; content: ""; border-width: 0 0 2px 2px; margin: 0 .55rem 0 .2rem; }
+.bc-nav[data-compact] > ol:first-child > li.is-current { order: 1; width: 100%; }
+@media (max-width: 620px) {
+  .bc-act { grid-template-columns: minmax(0, 1fr); }
+  .bc-margin { border-right: 0; border-bottom: 3px double var(--bc-accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bc-panel:not([hidden]) { animation: bc-in var(--ui-dur-fast, 120ms) ease-out; }
+}
+@keyframes bc-in { from { opacity: 0; transform: translateY(-4px); } }
