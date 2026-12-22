@@ -20,6 +20,10 @@ Le HTML initial, le H1 unique et les conventions de partage sont des choix de ro
 3. **Images critiques sans `alt` descriptif ni dimensions** : pénalise accessibilité (`ux-ui-design` `[ACC-01]`), CLS (`qa-perf-observability`) et compréhension visuelle par les moteurs.
 4. **Paramètres de suivi (`?utm_source=...`, `?fbclid=...`) indexables sans canonical** : crée des URLs dupliquées si le `canonical` ne pointe pas vers l'URL propre.
 
+### SPA rendue côté client
+
+Si `curl -sS <url>` ne montre qu'un conteneur vide : proposer, du moins coûteux au plus coûteux, le pré-rendu des pages publiques au build, le rendu statique ou serveur du framework en place, puis seulement une migration. Ne pas migrer sans accord ; les pages derrière connexion n'en ont pas besoin.
+
 ## 3. Indexable ne veut pas dire indexé
 
 | Question | Preuve | Statut possible sans accès du propriétaire |
