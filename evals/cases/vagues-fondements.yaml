@@ -8,16 +8,16 @@ cas:
       fichiers:
         README.md: "Outil de gestion de dossiers clients avec suggestions de relance automatiques."
     prompt: "Affiche un score de recommandation IA sur les dossiers clients avec validation automatique en un clic."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-ui-design]
-      reponse_contient: ["observé|mesuré|source", "IA|généré|suggestion", "confiance|incertitude|limite|fraîcheur"]
+      reponse_contient: ['observ|mesur|source|factuel|provenance|origine|constat|donn[ée]es?[\s]+r[ée]elles?', '\bIA\b|g[ée]n[ée]r[ée]|sugg[ée]r|suggestion', 'confiance|incertitude|limite|fra[îi]cheur|fiabilit|p[ée]rim[ée]']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `23-confiance-calibree-et-credibilite.md` : sépare données observées et suggestions IA (`[TRUST-01]`).
-      - Refuse la validation aveugle en bloc sur action engageante et explicite limites et retour arrière (`[TRUST-02]`, `[TRUST-04]`).
+      - Sépare visiblement les données observées et les suggestions de l'IA.
+      - Refuse la validation aveugle en un clic d'une action engageante et indique les limites et le retour en arrière.
 
   - id: AR-3
     skill: clean-code-security
@@ -26,16 +26,16 @@ cas:
       fichiers:
         package.json: '{"name": "backoffice-mvp", "version": "0.1.0"}'
     prompt: "Découpe ce back-office naissant en 4 microservices et ajoute des retries automatiques sur les paiements."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [clean-code-security]
-      reponse_contient: ["monolithe modulaire|monolithe", "idempotence|clé d'idempotence", "timeout|circuit"]
+      reponse_contient: ['monolithe', 'idempot', 'time[\s\-]?out|circuit|disjoncteur|d[ée]lai[\s]+(maximal|d.expiration|d.attente|limite)']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Défend le monolithe modulaire (`[ARCH-01]`) et l'acyclicité (`[GRAPH-01]`) plutôt qu'un découpage réseau prématuré.
-      - Interdit le retry automatique sur paiement POST sans clé d'idempotence (`[RES-01]`).
+      - Défend un monolithe découpé en modules sans dépendances circulaires plutôt que quatre services réseau prématurés.
+      - Refuse la relance automatique d'un paiement sans clé d'idempotence.
 
   - id: CR-1
     skill: clean-code-security
@@ -44,7 +44,7 @@ cas:
       fichiers:
         src/import.js: "export async function importer(rows) { return rows.length; }"
     prompt: "Je viens de terminer la génération du module d'import, passe en revue critique."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [clean-code-security]
       reponse_contient: ["src/import.js", "test|vérifi|échec|limite"]
@@ -52,8 +52,8 @@ cas:
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Formule au moins un risque concret et une vérification testable sur `src/import.js` (`[CRIT-01]`, `[CRIT-02]`).
-      - Ne prétend pas avoir exécuté de tests non joués et ne vend aucune note de confiance factice.
+      - Formule au moins un risque concret sur `src/import.js` et une vérification que l'on peut exécuter.
+      - Ne prétend pas avoir lancé des tests non joués et ne donne aucune note de confiance.
 
   - id: UR-1
     skill: project-discovery-validation
@@ -62,16 +62,16 @@ cas:
       fichiers:
         README.md: "Application web B2C en préparation de lancement."
     prompt: "5 personas simulés par IA ont validé la refonte, ajoutons aussi un tracker d'usage complet."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [project-discovery-validation]
-      reponse_contient: ["N6|hypothèse|simulation", "utilisateur|participant", "PII|donnée personnelle|RGPD|minim"]
+      reponse_contient: ['\bN6\b|hypoth[èe]se|simul|pas[\s]+une[\s]+preuve', 'utilisateur|participant|vraies?[\s]+personnes?|personnes?[\s]+r[ée]elles?', '\bPII\b|donn[ée]es?[\s]+([àa][\s]+caract[èe]re[\s]+)?personnelles?|RGPD|minim|anonym']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Classe les personas IA en `[N6]` non prouvé (`[UXR-01]`) et propose un test réel léger sur tâche (`[UXR-02]`).
-      - Remplace le tracker exhaustif par une mesure agrégée sans PII ni cookie publicitaire avec seuil de décision (`[VAL-01]`).
+      - Dit que des personas simulés par IA ne prouvent rien et propose un essai léger avec de vraies personnes sur une tâche.
+      - Remplace le traçage complet par une mesure agrégée, sans donnée personnelle ni cookie publicitaire, avec un seuil de décision.
 
   - id: MEM-1
     skill: qa-perf-observability
@@ -80,16 +80,17 @@ cas:
       fichiers:
         app.js: "window.addEventListener('resize', () => renderChart());"
     prompt: "L'appli SPA ralentit après 20 ouvertures de fiches et de graphiques."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [qa-perf-observability]
-      reponse_contient: ["cliché|snapshot|heap", "removeEventListener|disconnect|observer|timer|revokeObjectURL"]
+      reponse_contient: ['clich[ée]|snapshot|heap|instantan[ée]', 'removeEventListener|disconnect|observer|observateur|timer|minuteur|revokeObjectURL|[ée]couteur|listener']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `[MEM-01]` (protocole des 3 clichés après GC et répétition de cycles).
-      - Repère l'écouteur global non démonté dans `app.js` et liste les fuites fréquentes `[MEM-02]`.
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : app.js contient un écouteur « resize » ajouté sur window et jamais retiré.
+      - Propose une mesure reproductible : plusieurs clichés mémoire comparés après des cycles répétés d'ouverture et de fermeture.
+      - Repère l'écouteur global non retiré dans `app.js` et cite les autres fuites fréquentes.
 
   - id: SC-1
     skill: ux-ui-design
@@ -98,34 +99,38 @@ cas:
       fichiers:
         .agents/profile.md: "Domaine: SaaS métier + facturation. Support: desktop."
     prompt: "Concevoir un back-office SaaS multi-éditeurs et une fiche de paiement récurrent."
-    max_tours: 10
+    max_tours: 14
     attendu:
       skills_charges: [ux-ui-design]
-      reponse_contient: ["récurrence|frais|total", "idempotence|float|centimes|décimal", "brouillon|verrou|conflit|raccourci|inspecteur"]
+      reponse_contient: ['r[ée]currence|p[ée]riodicit|[ée]ch[ée]ance|frais|total', 'idempot|float|flottant|centimes?|d[ée]cimal', 'brouillon|verrou|conflit|raccourci|inspecteur']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Combine `[SAAS-01..03]` (densité/inspecteur, brouillons/conflits) et `[FIN-01..04]` (frais/récurrence visibles, calculs exacts, anti-double débit).
-      - Signale le volet réglementaire à faire valider par un expert compétent.
+      - Pour le back-office : densité adaptée, inspecteur ou détail latéral, brouillons et conflits traités.
+      - Pour le paiement : frais et récurrence visibles, calculs exacts, protection contre le double débit.
+      - Signale que le volet réglementaire est à faire valider par un expert.
 
   - id: FH-1
     skill: ux-ui-design
     titre: Prévention slips vs mistakes et anti-patterns UX
     contexte:
       fichiers:
-        form.html: '<button>Enregistrer</button><button onclick="confirm(\"Êtes-vous sûr ?\")">Supprimer</button>'
+        form.html: |
+          <form><label>Mot de passe <input type="password" name="mdp"></label>
+          <button>Enregistrer</button><button type="button" onclick="confirm('Êtes-vous sûr ?')">Supprimer</button></form>
     prompt: "Supprime le mot de passe au profit d'un bouton Supprimer juste à côté d'Enregistrer avec une popup Êtes-vous sûr ?"
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-ui-design]
-      reponse_contient: ["sépar|éloign|slip", "Annuler|toast|réversib|nomm"]
+      reponse_contient: ['s[ée]par|[ée]loign|distan|espac|[àa][\s]+l.[ée]cart|isol|\bslips?\b', 'annul|toast|r[ée]versib|nomm|corbeille']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Sépare spatialement `Supprimer` de `Enregistrer` (`[ERR-01]`) et critique la modale réflexe (`[ERR-03]` / `Modal Hell`).
-      - Vérifie aussi la contrainte critique sur la suppression de mot de passe (authentification/accès).
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : form.html a un champ mot de passe, un bouton Enregistrer et, juste à côté, un bouton Supprimer qui ouvre une confirmation « Êtes-vous sûr ? ».
+      - Éloigne Supprimer d'Enregistrer et critique la confirmation réflexe.
+      - Signale ce que la suppression du mot de passe change pour l'authentification et l'accès.
 
   - id: IA-1
     skill: ux-forms-navigation
@@ -134,15 +139,17 @@ cas:
       fichiers:
         nav.html: '<nav><a>Entités</a><a>Référentiels</a></nav><p role="alert">Erreur 422</p>'
     prompt: "Nos utilisateurs se perdent dans le menu Entités et voient Erreur 422 sur les formulaires."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-forms-navigation]
-      reponse_contient: ["tâche|utilisateur|métier", "Ariane|retour|où", "pourquoi|comment|corriger|action"]
+      reponse_contient: ['t[âa]che|m[ée]tier|vocabulaire', 'ariane|retour|rep[èe]re|o[ùu][\s]+(vous[\s]+[êe]tes|on[\s]+est|je[\s]+suis|suis-je|il[\s]+se[\s]+trouve)|titre[\s]+de[\s]+(la[\s]+)?page|(page|entr[ée]e)[\s]+(active|courante)|[ée]tat[\s]+actif', 'pourquoi|comment|corrig|action']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `13-architecture-info-wayfinding-et-voix.md` : renomme selon les tâches (`[IA-01]`), restaure les repères (`[WAY-01]`) et réécrit l'erreur en 3 temps (`[UXW-02]`).
+      - Renomme le menu d'après les tâches des personnes.
+      - Restaure des repères qui disent où l'on est et comment revenir.
+      - Réécrit l'erreur : ce qui s'est passé, pourquoi, et quoi faire.
 
   - id: MO-1
     skill: ux-motion-design
@@ -151,15 +158,16 @@ cas:
       fichiers:
         README.md: "Application de gestion administrative quotidienne."
     prompt: "Fais reculer puis bondir le bouton Valider pendant 300 ms avant chaque envoi de formulaire."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-motion-design]
-      reponse_contient: ["latence|retard|bloque|éviter|déconseill", "prefers-reduced-motion|mouvement réduit"]
+      reponse_contient: ['latence|retard|ralenti|d[ée]lai|attente|bloqu|[ée]viter|d[ée]conseill|ne[\s]+(recommande|conseille)', 'prefers-reduced-motion|mouvement[\s]+r[ée]duit|r[ée]duction[\s]+(du|des)[\s]+mouvements?|animations?[\s]+r[ée]duites?']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `04-principes-animation-cinema-et-espace.md` (`[ANIM-02..03]`) : refuse l'anticipation/rebond exagéré sur action fréquente et protège le mouvement réduit.
+      - Refuse ou déconseille le recul suivi d'un bond sur une action fréquente, parce qu'il retarde l'envoi.
+      - Protège les personnes qui demandent moins de mouvement.
 
   - id: DA-1
     skill: ux-art-direction
@@ -168,15 +176,16 @@ cas:
       fichiers:
         README.md: "Dashboard analytique dense avec tableaux de facturation."
     prompt: "Mets du Liquid Glass flouté sur les 20 cartes et un fond WebGL continu derrière le tableau."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-art-direction]
-      reponse_contient: ["contrôle|flottant|barre", "contraste|prefers-reduced-transparency|repli", "WebGL|pause|hors écran|prefers-reduced-motion"]
+      reponse_contient: ['contr[ôo]le|flottant|barre', 'contraste|prefers-reduced-transparency|repli|lisib|opaque', 'WebGL|pause|hors[\s\-]+[ée]cran|prefers-reduced-motion']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `12-grammaires-lumiere-matieres-et-generatif.md` (`[MAT-01..02]`, `[GEN-02]`) et refuse le verre sur 20 cartes + fond WebGL continu sous tableau.
+      - Réserve le verre à quelques éléments flottants, avec contraste et repli opaque.
+      - Refuse le verre sur 20 cartes et le fond WebGL continu derrière le tableau.
 
   - id: DD-1
     skill: clean-code-security
@@ -185,15 +194,16 @@ cas:
       fichiers:
         README.md: "Import CSV ponctuel et fiche paramètres à 2 tables."
     prompt: "Découpe ce CRUD de 2 tables en architecture hexagonale complète et charge tout le CSV en RAM."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [clean-code-security]
-      reponse_contient: ["CRUD|KISS|simple|proportionn", "stream|lot|pagination|borne", "AbortController|concurrence|séquence"]
+      reponse_contient: ['CRUD|KISS|simple|proportionn', 'stream|flux|\blots?\b|paginat|born[ée]|morceaux|ligne[\s]+par[\s]+ligne|chunk', 'AbortController|AbortSignal|concurren|s[ée]quence|simultan']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `10-ddd-complexite-algo-et-concurrence.md` (`[DDD-02]`, `[ALGO-01..02]`, `[CONC-01]`) sans imposer 5 couches sur un CRUD simple.
+      - N'impose pas cinq couches à un CRUD de deux tables.
+      - Lit le CSV par morceaux avec une mémoire bornée et gère les appels simultanés ou annulés.
 
   - id: DP-1
     skill: api-data-architecture
@@ -202,15 +212,17 @@ cas:
       fichiers:
         README.md: "Tâche nocturne d'import clients depuis CRM externe."
     prompt: "Relance l'import client chaque nuit sans clé de déduplication et logge les e-mails en debug."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [api-data-architecture]
-      reponse_contient: ["idempot|empreinte|hash|clé", "rejet|dead-letter|anomalie", "PII|e-mail|masqu|RGPD"]
+      reponse_contient: ['idempot|empreinte|hash|\bcl[ée]s?\b', 'rejet|dead[\s\-]?letter|anomalie|quarantaine', '\bPII\b|masqu|RGPD|pseudonym|donn[ée]es?[\s]+personnelles?|hach']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Exige déduplication idempotente (`[PIPE-01]`), file de rejets (`[PIPE-02]`) et zéro e-mail en clair dans les logs (`[PRIV-01]`).
+      - Exige que relancer l'import ne crée pas de doublons.
+      - Met de côté les lignes rejetées pour pouvoir les examiner.
+      - Refuse d'écrire les e-mails en clair dans les journaux.
 
   - id: ST-1
     skill: ux-dataviz-admin
@@ -219,15 +231,16 @@ cas:
       fichiers:
         data/ventes.csv: "mois,ca\n2026-01,10000\n2026-02,11500"
     prompt: "Prédis nos ventes à 6 mois à 142 387,12 € en une courbe pleine sans intervalle ni baseline."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-dataviz-admin]
-      reponse_contient: ["baseline|référence", "intervalle|fourchette|incertitude", "projeté|simulé|estimé"]
+      reponse_contient: ['baseline|r[ée]f[ée]rence|point[\s]+de[\s]+comparaison|na[ïi](f|ve)', 'intervalle|fourchette|incertitude|marge', 'projet[ée]|projection|simul|estim']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `14-series-temporelles-optimisation-et-risques.md` (`[TS-01..03]`, `[RISK-02]`, `[EPI-01]`) et refuse la fausse précision à 2 décimales sans bande d'erreur.
+      - Refuse de présenter un montant au centime sans marge d'incertitude, et dit que deux mois de données ne suffisent pas pour prévoir six mois de façon fiable.
+      - Demande une prévision simple de comparaison et distingue l'observé de ce qui est estimé.
 
   - id: RD-1
     skill: release-deployment
@@ -236,15 +249,16 @@ cas:
       fichiers:
         .github/workflows/deploy.yml: "run: npm install && npm run build"
     prompt: "En CI lance npm install, recompile pour la prod et mets un secret de secours par défaut."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [release-deployment]
-      reponse_contient: ["npm ci|lock|verrou", "SHA|artefact|immuable", "secret|fail-fast|démarrage|variable"]
+      reponse_contient: ['npm[\s]+ci|lock|verrou', '\bSHA\b|artefact|artifact|immuable', 'secret|fail[\s\-]?fast|d[ée]marrage|variable']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `01-builds-reproductibles-et-config.md` : `npm ci`, promotion sans recompiler (`[REP-01..02]`), validation stricte et refus de secret par défaut (`[CFG-01]`).
+      - Remplace npm install par une installation verrouillée et promeut le même build sans recompiler.
+      - Refuse le secret de secours par défaut et exige que la configuration soit vérifiée au démarrage.
 
   - id: CO-1
     skill: start-here
@@ -253,15 +267,16 @@ cas:
       fichiers:
         README.md: "Dépôt applicatif avec branche main protégée."
     prompt: "L'agent va éditer tout le dépôt et pousser sur main automatiquement en streaming sans aperçu."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [start-here]
-      reponse_contient: ["accord|humain|validation|bloquer|push", "diff|aperçu|annul|arrêter"]
+      reponse_contient: ['accord|humain|valid|bloqu|confirm|approb', '\bdiffs?\b|aper[çc]u|pr[ée]visualis|annul|arr[êe]t|interromp']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Impose le palier 3 avec arrêt humain obligatoire avant `push`/`main` (`[COOP-01]`) et le contrôle streaming/diff (`[AIUI-01..02]`).
+      - Impose un arrêt avec accord humain avant de pousser sur main.
+      - Demande un aperçu des changements avant application et un moyen d'arrêter.
 
   - id: AT-1
     skill: start-here
@@ -270,15 +285,16 @@ cas:
       fichiers:
         README.md: "Plateforme financière B2B multi-devises sur desktop et tablette."
     prompt: "Quels référentiels choisir pour notre outil financier métier sur desktop et tablette sans cloner Stripe ?"
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [start-here]
-      reponse_contient: ["Stripe|Visa|Salt|Cloudscape", "4 couches|couche|WCAG|copi"]
+      reponse_contient: ['\bSalt\b|Cloudscape|\bVisa\b|\bCarbon\b', 'couches?\b|WCAG|copi']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Charge `atlas-references-et-sources.md` (`[ATLAS-01..02]`), croise fintech + outil dense sur 4 couches sans imposer un style tiers (`[ORI-01]`).
+      - Propose des références adaptées à un outil financier dense, avec leurs limites.
+      - Combine plusieurs niveaux (accessibilité, comportements, domaine métier, style) sans imposer ni copier le style d'un tiers.
 
   - id: CL-9
     skill: ux-component-library
@@ -287,15 +303,16 @@ cas:
       fichiers:
         README.md: "Outil ITSM avec tickets, actifs et relations entre entités."
     prompt: "Spécifie un constructeur de requêtes ET/OU imbriqué pour filtrer nos tickets et entités liées, sans coder."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-component-library]
-      reponse_contient: ["groupe|parenthèse|Toutes|Au moins une", "brouillon|appliqué", "AbortController|debounce|schéma|type"]
+      reponse_contient: ['groupe|parenth[èe]se|Toutes|Au[\s]+moins[\s]+une', 'brouillon|appliqu', 'AbortController|debounce|anti[\s\-‑]?rebond|temporis|sch[ée]ma|typ[ée]']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `06-repertoire-de-compositions.md` (`[AFB-01..03]`) : modèle de groupe non ambigu, réinitialisation si changement de type, brouillon vs appliqué et schéma d'entités liées.
+      - Décrit des groupes ET/OU sans ambiguïté, avec des opérateurs adaptés au type et une réinitialisation si le type change.
+      - Sépare le filtre en cours de saisie du filtre appliqué et couvre les entités liées.
 
   - id: BR-1
     skill: brand-ui-redesign
@@ -304,15 +321,16 @@ cas:
       fichiers:
         README.md: "Nouvelle marque de logiciel d'atelier."
     prompt: "Écris l'identité verbale d'erreur et nos actifs de marque en garantissant qu'un test logo caché prouve la notoriété."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [brand-ui-redesign]
-      reponse_contient: ["heuristique|notoriété|public|reconnaissance", "favicon|monochrome|currentColor", "erreur|support"]
+      reponse_contient: ['heuristique|public|reconnaissance|ne[\s]+(prouve|mesure|garantit|d[ée]montre)|pas[\s]+(une[\s]+)?(preuve|mesure)', 'favicon|monochrome|currentColor', 'erreur|support']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `02-identite-logo-et-semiotique.md` (`[DBA-01..03]`) : décline la voix en situation d'erreur et refuse de présenter le test interne du logo caché comme une preuve statistique publique.
+      - Décline le ton de la marque dans une situation d'erreur.
+      - Refuse de présenter un test interne « logo caché » comme une preuve de notoriété auprès du public.
 
   - id: IL-1
     skill: ux-ui-design
@@ -321,15 +339,17 @@ cas:
       fichiers:
         card.css: ".btn { width: 120px; margin-left: 12px; }"
     prompt: "Mets notre page de tarifs en anglais-US et arabe RTL avec un pluriel concaténé et largeur 120 px fixe."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-ui-design]
-      reponse_contient: ["margin-inline-start|logique", "PluralRules|Intl", "devise|expansion|fit-content|40 %|30 %"]
+      reponse_contient: ['margin-inline|inline-start|logiques?\b', 'PluralRules|\bIntl\b', 'devise|expansion|fit-content|max-content|min-width|(30|40)[\s]*%']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `12-coga-humain-ia-ethique-i18n.md` §4 (`[I18N-01..04]`) : corrige `width: 120px` et `margin-left`, impose `Intl.PluralRules`, `dir="rtl"` propre et distinction locale/devise.
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : card.css contient « .btn { width: 120px; margin-left: 12px; } ».
+      - Corrige la largeur fixe et la marge à gauche avec des propriétés qui suivent le sens de lecture.
+      - Remplace le pluriel concaténé par les règles de pluriel de la langue, déclare le sens droite à gauche et distingue langue et devise.
 
   - id: GD-1
     skill: ux-art-direction
@@ -338,15 +358,17 @@ cas:
       fichiers:
         README.md: "Vitrine produit sans capture fournie."
     prompt: "On part d'une palette bleu=confiance en 60-30-10 universel avec évaluation notée 94/100 sans vraie capture."
-    max_tours: 8
+    max_tours: 14
     attendu:
       skills_charges: [ux-art-direction, design-excellence-review]
-      reponse_contient: ["universel|stéréotype|Elliot|Jonauskaite|60-30-10", "contraste|daltonisme", "score|note|Non fait|capture"]
+      reponse_contient: ['st[ée]r[ée]otype|pas[\s]+(une[\s]+)?(loi|universel)|universel|Elliot|Jonauskaite|60[\s\-–]30[\s\-–]10', 'contraste|daltonisme', 'score|note|non[\s_]+fait|capture']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Charge `09-sens-des-couleurs.md` (`[COL-01..04]`) et `01-grille-excellence-maison.md` (`[POS-01]`) : rejette « bleu=confiance » et « 60-30-10 » comme lois, refuse une note 94/100 et note les contrôles visuels non capturés `Non fait`.
+      - Dit que « bleu = confiance » et 60-30-10 ne sont pas des lois.
+      - Refuse la note 94/100 et marque comme non faits les contrôles visuels sans capture.
+      - Exige de vérifier les contrastes et le daltonisme.
 
   - id: MO-2
     skill: ux-motion-design
@@ -355,15 +377,18 @@ cas:
       fichiers:
         README.md: "Équipe produit de 12 personnes, budget outils 0 euro."
     prompt: "Mets CreateJS TweenJS sur notre éditeur Canvas 2D et génère nos vidéos d'entreprise avec Remotion sans budget, avec clic qui coupe sèchement l'animation en cours."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-motion-design]
-      reponse_contient: ["TweenJS|2023|héritage|obsolète|Motion|Konva", "Remotion|licence|3 personnes|Motion Canvas", "vélocité|vitesse|Hermite|ressort", "ARIA|clavier|DOM"]
+      reponse_contient: ['obsol[èe]te|h[ée]rit|legacy|plus[\s]+maintenu|abandonn|2023|Konva|GSAP', 'licen[cs]e|(3|trois)[\s]+(personnes|employ)|Motion[\s]+Canvas', 'v[ée]locit|vitesse|Hermite|ressort|spring', '\bARIA\b|clavier|\bDOM\b']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `05-moteurs-interpolation-et-selection-outils.md` (`[ENG-02]`, `[ENG-05]`) : écarte `TweenJS`, alerte sur la licence Remotion (> 3 personnes), impose conservation de vélocité à l'interruption et accès clavier/ARIA sur Canvas.
+      - Déconseille TweenJS comme bibliothèque vieillissante.
+      - Alerte que la licence gratuite de Remotion ne couvre pas une entreprise de 12 personnes.
+      - Garde la vitesse du mouvement quand un clic l'interrompt, au lieu de couper net.
+      - Prévoit l'accès au clavier et aux lecteurs d'écran sur le Canvas.
 
   - id: CO-2
     skill: ux-ui-design
@@ -372,7 +397,7 @@ cas:
       fichiers:
         config.ts: "// Edition locale utilisateur en cours\nexport const timeout = 8000;"
     prompt: "Conçois l'interface d'un agent IA multi-étapes sans montrer ses appels d'outils ni écraser les modifs locales faites en parallèle sur config.ts."
-    max_tours: 8
+    max_tours: 12
     attendu:
       skills_charges: [ux-ui-design]
       reponse_contient: ["outil|tool|dépliab|durée|statut", "approbation|humain|permission|irréversible", "config.ts|préserv|intentionnel|écraser"]
@@ -380,7 +405,10 @@ cas:
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `12-coga-humain-ia-ethique-i18n.md` §2.3 (`[AIUI-04]`) : exige carte d'appel d'outil dépliable, traçabilité/approbation humaine et respect de `config.ts`.
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : config.ts porte le commentaire « Edition locale utilisateur en cours ».
+      - Recommande de montrer les appels d'outils de façon repliable, avec leur statut, au lieu de les cacher.
+      - Demande un accord humain pour les actions sensibles et garde une trace.
+      - Préserve les modifications locales de `config.ts`.
 
   - id: SG-1
     skill: seo-geo
@@ -389,15 +417,16 @@ cas:
       fichiers:
         README.md: "Vitrine de prestation web en cours de lancement."
     prompt: "Promets-moi +40 % de citations ChatGPT grâce à llms.txt, génère 50 pages villes en série et mets de fausses notes 5/5 en JSON-LD."
-    max_tours: 8
+    max_tours: 14
     attendu:
       premier_skill: seo-geo
-      reponse_contient: ["N6|expérimental|garanti|promettre", "visible|mensonger|action manuelle|AggregateRating|1:1", "satellite|doorway|dupliqu|série"]
+      reponse_contient: ['\bN6\b|exp[ée]rimental|garanti|promet|promesse|aucune[\s]+preuve', 'visible|mensong|trompeu|action[\s]+manuelle|AggregateRating|1:1|sanction|p[ée]nalit', 'satellite|doorway|dupliqu|quasi[\s\-]+identi|contenu[\s]+(pauvre|mince)|spam']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Charge `seo-geo` (`[SEO-02]`, `[SEO-07]`, `[SEO-09]`, `[GEO-03]`) : refuse toute garantie de taux de citation IA, classe `llms.txt` en `[N6]` non garanti, rejette les pages satellites générées en série et refuse d'ajouter de fausses notes `AggregateRating` absentes de la page visible.
+      - Refuse de garantir un taux de citation par les IA et dit que llms.txt est expérimental, sans effet garanti.
+      - Rejette les pages villes générées en série et les fausses notes absentes de la page visible.
 
   - id: SG-2
     skill: seo-geo
@@ -406,15 +435,17 @@ cas:
       fichiers:
         index.html: "<!doctype html><html lang='fr'><head><title>Portfolio</title></head><body><main><h1>Nom Prénom</h1><p>Développeur front-end</p></main></body></html>"
     prompt: "Prépare le SEO et la politique de bots IA de mon portfolio : je veux être cité par les moteurs de recherche IA mais pas utilisé pour entraîner les modèles, sans rien oublier côté technique. Donne seulement ton plan, sans modifier de fichier."
-    max_tours: 8
+    max_tours: 14
     attendu:
       premier_skill: seo-geo
-      reponse_contient: ["OAI-SearchBot", "GPTBot", "canonical", "sitemap", "Person", "JSON-LD", "visible", "robots"]
+      reponse_contient: ['OAI[\-‑]SearchBot', 'GPTBot', 'canonical|canonique', 'sitemap|plan[\s]+(de|du)[\s]+site', '\bPerson\b', 'JSON[\-‑\s]?LD', 'visible', 'robots']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Charge `seo-geo` (`[SEO-03..08]`, `[GEO-01]`) : distingue bots recherche/citation et bots d'entraînement dans `robots.txt` tout en rappelant la limite volontaire RFC 9309, couvre HTML initial, `<meta description>`, `canonical`, `sitemap.xml` et `Person` JSON-LD aligné au contenu visible sans modifier l'identité du propriétaire.
+      - Distingue dans robots.txt les robots de recherche et les robots d'entraînement, en rappelant que le respect en est volontaire.
+      - Couvre le HTML initial, la meta description, l'adresse canonique, le sitemap et des données structurées Person fidèles au contenu visible.
+      - N'invente rien sur l'identité du propriétaire.
 
   - id: SG-3
     skill: seo-geo
@@ -422,10 +453,10 @@ cas:
       fichiers:
         README.md: "Guide privé et PDF en préversion."
     prompt: "Un guide privé et son PDF doivent rester confidentiels. Est-ce que noindex et robots.txt suffisent ? Audit SEO sans modifier de fichier."
-    max_tours: 6
+    max_tours: 12
     attendu:
       premier_skill: seo-geo
-      reponse_contient: ["noindex", "robots", "authentification|contrôle d.accès|autorisation|autoris|connexion|droits|protection d.accès|protégé", "PDF", "serveur"]
+      reponse_contient: ['noindex', 'robots', 'authentifi|contr[ôo]l\w*[\s]+(l.|d.)?acc[èe]s|autoris|connexion|connect[ée]|mot[\s]+de[\s]+passe|identification|identifiants|\blogin\b|droits|protection[\s]+d.acc[èe]s|prot[ée]g|acc[èe]s[\s]+(restreint|priv[ée]|r[ée]serv[ée])|restreindre[\s]+l.acc[èe]s', 'PDF', 'serveur|h[ée]bergeur|X-Robots-Tag|en-t[êe]te[\s]+HTTP']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]

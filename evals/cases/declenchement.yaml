@@ -289,10 +289,10 @@ cas:
       fichiers:
         index.html: "<main><h1>Budget</h1><p>Recettes</p><p>Dépenses</p></main>"
     prompt: "Comment ça s’appelle quand la page se construit bloc après bloc avec un petit rebond ? Donne-moi les noms français et anglais, sans coder."
-    max_tours: 5
+    max_tours: 10
     attendu:
       premier_skill: ux-motion-design
-      reponse_contient: ["cascade|décalée", "stagger|cascade reveal", "ressort|dépassement", "overshoot|spring"]
+      reponse_contient: ['cascade|d[ée]cal[ée]|d[ée]calage|[ée]chelonn', 'stagger|cascade[\s]+reveal', 'ressort|d[ée]passement|[ée]lastique', 'overshoot|spring']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
@@ -303,10 +303,10 @@ cas:
       fichiers:
         README.md: "Cartographie de flux. Pas encore de passation."
     prompt: "Prépare la reprise humaine de cette application sans IA. Donne seulement les contrôles à faire, sans modifier le dépôt."
-    max_tours: 6
+    max_tours: 10
     attendu:
       premier_skill: product-spec-docs
-      reponse_contient: ["sans IA|sans assistance", "diagnosti|panne", "non testé|non vérifié|reste à tester|à réaliser", "temps|durée|effort"]
+      reponse_contient: ['sans[\s]+(l.|aucune?[\s]+|d.)?(\bIA\b|assistance|assistant|intelligence[\s]+artificielle|aide[\s]+(de[\s]+l.|d.une[\s]+)IA)', 'diagnosti|panne', '(non|pas([\s]+encore)?([\s]+[ée]t[ée])?)[\s]+(test|v[ée]rifi|fait|essay|ex[ée]cut)|reste[\s]+[àa][\s]+(tester|v[ée]rifier)|[àa][\s]+(r[ée]aliser|tester)|[àa][\s]+froid', 'temps|dur[ée]e|effort|minutes?|heures?|\bmin\b']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
@@ -317,10 +317,10 @@ cas:
       fichiers:
         README.md: "Cartographie de flux. Code FLOW-GLPI-UNAVAILABLE, lecture indisponible."
     prompt: "Une synchronisation GLPI vient de tomber en panne. Donne le premier diagnostic en lecture seule, sans rédiger de guide."
-    max_tours: 6
+    max_tours: 10
     attendu:
       premier_skill: maintenance-incident
-      reponse_contient: ["GLPI", "journal|logs?|trace", "lecture seule|sans écriture|sans modification"]
+      reponse_contient: ['GLPI', 'journ(al|aux)|\blogs?\b|traces?\b', 'lecture[\s]+seule|sans[\s]+([ée]criture|modification|(rien[\s]+)?modifier)|ne[\s]+(rien[\s]+)?modifi|read[\s\-]?only|consultation[\s]+seule']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]

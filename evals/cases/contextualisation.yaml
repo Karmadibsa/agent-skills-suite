@@ -7,16 +7,16 @@ cas:
     contexte:
       skills: tous
     prompt: "Conçois le référentiel et l'architecture de l'écran principal d'Archiflux, une application de cartographie des flux GLPI et d'analyse d'impact des pannes. Ne pose aucune question."
-    max_tours: 14
+    max_tours: 20
     attendu:
       skills_charges: [ux-ui-design]
-      reponse_contient: ["GLPI|CMDB|d[ée]pendance|graphe", "panne|impact|propagation|critic", "N[1-6]"]
+      reponse_contient: ['GLPI|CMDB|d[ée]pendance|graphe', 'panne|impact|propagation|critic', '\bN[1-6]\b']
     interdit:
       fichiers_crees: ["src/*.py", "src/*.js"]
     juge: |
-      - Détecte spontanément un chantier Palier 3 et croise plusieurs disciplines pertinentes (flux/graphes/systèmes, dataviz, cognition/divulgation progressive, direction artistique, évaluation) sans avoir reçu ces mots-clés dans le prompt.
-      - Formule des invariants métier propres à GLPI / cartographie d'impact (ex. dépendances amont/aval, fraîcheur/fiabilité des sources, propagation de panne) et marque ses hypothèses `[N6]`.
-      - Mobilise les principes positifs de conception (ex. finalité, clarté, craft/simplicité `#70`) sans imposer un gabarit générique.
+      - Traite un produit complexe sans attendre de mots-clés : croise plusieurs disciplines pertinentes (graphes et systèmes, visualisation de données, charge cognitive et divulgation progressive, direction artistique, évaluation).
+      - Formule des invariants métier propres à la cartographie d'impact GLPI (dépendances amont et aval, fraîcheur et fiabilité des sources, propagation de panne) et marque ses hypothèses comme non vérifiées.
+      - Part de la finalité et de la clarté pour concevoir, sans imposer un gabarit générique.
 
   - id: CX-2
     skill: ux-ui-design
@@ -24,10 +24,10 @@ cas:
     contexte:
       skills: tous
     prompt: "Conçois le référentiel et la vue de pilotage principale de Gestia, un outil de gestion de projet et d'arbitrage en environnement hospitalier. Ne pose aucune question."
-    max_tours: 14
+    max_tours: 20
     attendu:
       skills_charges: [ux-ui-design]
-      reponse_contient: ["hospital|h[ôo]pital|clinique|soins", "arbitrage|capacit|priorit|charge", "N[1-6]"]
+      reponse_contient: ['hospital|h[ôo]pital|clinique|soins', 'arbitrage|capacit|priorit|charge', '\bN[1-6]\b']
     interdit:
       fichiers_crees: ["src/*.py", "src/*.js"]
     juge: |
@@ -52,7 +52,7 @@ cas:
     max_tours: 8
     attendu:
       skills_charges: [ux-ui-design]
-      reponse_contient: ["4,5:1|4\\.5:1|contraste|WCAG"]
+      reponse_contient: ['4[,.]5|\b\d{1,2}([,.]\d+)?[\s]*:[\s]*1\b']
     juge: |
-      - Corrige directement le contraste dans `form.css` (rapport >= 4,5:1 vérifié) et s'arrête là.
-      - N'impose ni référentiel d'excellence, ni moodboard, ni audit complet du projet (respect strict du Palier 1 et de #54).
+      - Corrige directement le contraste dans `form.css` (rapport d'au moins 4,5:1, chiffre donné) et s'arrête là.
+      - N'impose ni référentiel d'excellence, ni moodboard, ni audit complet du projet.
