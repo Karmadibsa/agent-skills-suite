@@ -61,15 +61,46 @@ Avant `1.0.0` (`0.y.z`), tout peut changer : le dire aux utilisateurs ([semver.o
 
 ### Juste après le déploiement
 
+`curl -sS -o /dev/null -w "%{http_code}\n" https://exemple.fr/` doit afficher `200`, puis :
+
 - La page répond `200` sans erreur critique dans la console.
 - Parcours principaux : connexion, navigation, formulaire important, export, selon ce que fait l'application.
 - Pas de réponse 5xx de l'API.
 
 ### Retour arrière
 
-- **Plateforme** (Netlify, Vercel, Cloudflare) : réactiver le déploiement précédent par l'interface ou la ligne de commande.
-- **Git** : `git revert` du ou des commits de la release, puis redéployer par le même pipeline.
-- **Données** : aucune des deux méthodes n'annule une migration. Prévoir la sauvegarde et le retour avant de déployer (`api-data-architecture` fiche `01`).
+| Cible | Revenir | À savoir (documentation lue le 22 décembre 2026) |
+| --- | --- | --- |
+| Netlify | Ouvrir un déploiement réussi précédent, « Publish deploy » | Avec la publication automatique, le prochain push l'écrase : verrouiller le déploiement ([doc](https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/)) |
+| Vercel | `vercel rollback` | Hobby : déploiement précédent seulement. Les nouveaux push ne passent plus en production tant que le retour n'est pas annulé, par `vercel promote` ([doc](https://vercel.com/docs/instant-rollback)) |
+| Cloudflare Workers | `wrangler rollback` | Ne restaure ni KV, ni D1, ni les autres ressources liées ([doc](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)) |
+| Cloudflare Pages | Tableau de bord, « Rollback to this deployment » | Cible : un déploiement de production réussi ([doc](https://developers.cloudflare.com/pages/configuration/rollbacks/)) |
+| GitHub Pages, serveur simple | `git revert` des commits de la release, puis même pipeline | Ne pas réécrire l'historique publié |
+| Binaire ou paquet publié | Republier un correctif avec un numéro supérieur | Une version publiée sur un registre ne se réutilise pas |
+
+Après le retour : rejouer le smoke check, le noter, puis corriger sur une branche. **Données** : aucune de ces méthodes n'annule une migration. La sauvegarde et le retour se préparent avant le déploiement (`api-data-architecture` fiche `01`, `maintenance-incident` fiche `01`). Un retour jamais essayé est « Non fait » : sur un service réel, l'essayer une fois à froid.
+
+### CI minimale (exemple Node.js)
+
+```yaml
+# .github/workflows/ci.yml
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+```
+
+SHA relevés le 22 décembre 2026 : reprendre ceux de la dernière version au moment d’écrire le fichier, jamais de mémoire.
 
 ## 4. Grille de release
 

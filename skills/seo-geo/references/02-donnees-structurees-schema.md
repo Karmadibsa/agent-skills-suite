@@ -55,7 +55,7 @@ Adapter uniquement les champs vrais et visibles (ne jamais inventer `aggregateRa
 
 ### D. Note importante sur `FAQPage` (`[N3]`)
 
-[Google a retiré les résultats enrichis FAQ en 2026](https://developers.google.com/search/updates). Garder la FAQ utile et visible. Réserver `FAQPage` à un consommateur identifié. Tester la cohérence des faits selon les [règles Google](https://developers.google.com/search/docs/appearance/structured-data/sd-policies). Les clés techniques comme `@context` n’ont pas à être imprimées dans la page.
+[Google n'affiche plus les résultats enrichis FAQ depuis mai 2026](https://developers.google.com/search/updates). Garder la FAQ utile et visible. Réserver `FAQPage` à un consommateur identifié. Tester la cohérence des faits selon les [règles Google](https://developers.google.com/search/docs/appearance/structured-data/sd-policies). Les clés techniques comme `@context` n’ont pas à être imprimées dans la page.
 
 ## 3. Contrôle avant livraison
 

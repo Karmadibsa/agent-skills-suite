@@ -20,6 +20,18 @@ Un secret publié par erreur dans Git est une cause fréquente d'incident grave.
 
 - Mettre un secret dans le code distribué au client (SPA, mobile, bureau) : tout ce qui est distribué est public.
 
+### Secret exposé : marche à suivre
+
+« J'ai laissé une clé dans le code. » Dans cet ordre :
+
+1. **Révoquer ou renouveler chez le fournisseur.** C'est la seule étape qui protège ; la personne propriétaire du compte la fait. Ne jamais tester la clé.
+2. Lire les journaux d'usage du fournisseur depuis la date d'exposition (factures, appels inconnus).
+3. Remplacer la valeur dans le code par une variable d'environnement, la poser chez l'hébergeur et en CI, redéployer, vérifier.
+4. Chercher d'autres copies sans afficher de valeur : `gitleaks git --redact` (historique) et `gitleaks dir --redact` (fichiers). Sans cet outil, ne lister que les noms : `git grep -lIE "MOTIF"` et `git log --all --oneline -G "MOTIF"`, avec un motif qui décrit la forme de la clé, jamais sa valeur.
+5. Réécrire l'historique (`git filter-repo`) seulement sur décision du propriétaire : il casse les clones, demande un envoi forcé et, sur GitHub, ne supprime ni les forks ni les caches. Une fois la clé révoquée, il est généralement inutile ([GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)).
+6. Données personnelles accessibles avec cette clé : violation possible, voir `legal-compliance` (72 h) et `maintenance-incident`.
+7. Prévenir la récidive : `.gitignore`, `.env.example`, analyse des secrets en CI ou avant commit.
+
 ## 2. Validation des entrées et injections (OWASP A05:2025) [N3]
 
 La défense : valider strictement à l'entrée de l'application, puis ne jamais mélanger données et instructions.
@@ -78,7 +90,7 @@ Le SSRF survient lorsqu'une application web effectue une requête HTTP vers une 
 
 - Liste blanche de domaines & protocoles : Interdire les requêtes serveur (ex. fetch, curl, requests) vers une URL fournie par l'utilisateur sans validation préalable via une liste blanche stricte de domaines autorisés et restreinte au protocole https:// uniquement.
 
-- Blocage des réseaux privés & métadonnées : Filtrer et bloquer les adresses IP privées et locales (ex. 127.0.0.1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) ainsi que l'accès aux services de métadonnées cloud (ex. 169.254.169.254).
+- Blocage des réseaux privés & métadonnées : Filtrer et bloquer les adresses IP privées et locales (ex. 127.0.0.1, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) ainsi que l'accès aux services de métadonnées cloud (ex. 169.254.169.254) et leurs équivalents IPv6 (`::1`, `fc00::/7`, `fe80::/10`). Contrôler l'adresse réellement résolue, pas le texte de l'URL, et revérifier à chaque redirection (ou les refuser).
 
 ### Injection de Commandes Système (CWE-78)
 
@@ -97,6 +109,8 @@ L'acceptation de fichiers téléchargés nécessite des contrôles stricts afin 
 - Contraintes de stockage et renommage : Plafonner la taille maximale autorisée des fichiers, générer un nom aléatoire unique (UUID) pour chaque fichier importé, et stocker le contenu en dehors du répertoire web public.
 
 ## 3. Authentification, Sessions & Contrôle d'Accès (OWASP A01 & A07:2025) [N1 / N3]
+
+Hachage des mots de passe (Argon2id, bcrypt) : `api-data-architecture` fiche `03`, §2. Sans ce skill : Argon2id (19 Mio, 2 itérations au minimum), jamais SHA ou MD5 seuls.
 
 Le contrôle d’accès définit si un utilisateur authentifié possède la légitimité requise pour exécuter une action spécifique sur une ressource donnée.
 
@@ -174,7 +188,23 @@ La configuration adéquate des en-têtes HTTP et de CORS restreint la capacité 
 
 - Épingler les actions de CI par leur SHA de commit complet : une étiquette comme `@v4` peut être déplacée ([GitHub](https://docs.github.com/en/actions/reference/security/secure-use)). Se contenter d'une étiquette seulement pour un éditeur de confiance.
 
-## 5. Grille de Validation QA Sécurité (10 points de contrôle)
+## 5. Chercher des failles dans un projet existant
+
+Pour « vérifie qu'il n'y a pas de faille » : lecture seule, puis corrections sur accord.
+
+1. **Inventorier les entrées** : routes, commandes IPC, formulaires, imports, webhooks, tâches planifiées. Une entrée non listée n'est pas vérifiée.
+2. **Droits d'abord** : pour chaque route qui reçoit un identifiant, chercher la comparaison avec l'utilisateur connecté (SEC-07). C'est la faille que les outils voient le moins.
+3. **Motifs à risque** (signaux à lire, pas des preuves) :
+
+```text
+git grep -nE 'innerHTML|dangerouslySetInnerHTML|v-html|eval\(|new Function|shell: *true|os\.system|shell=True'
+git grep -niE '(select|update|delete|insert) .*(\$\{|%s|\.format\(| \+ )'
+```
+
+4. **Secrets** : commandes de la section 1. **Dépendances** : `npm audit`, `pip-audit`, `cargo audit`, selon le projet.
+5. **Rendre** : un constat par ligne (`fichier:ligne`, scénario d'attaque concret, correction, essai), puis ce qui n'a pas été examiné. Un motif trouvé sans chemin d'attaque est « à vérifier », pas une faille.
+
+## 6. Grille de Validation QA Sécurité (10 points de contrôle)
 
 En revue de code et avant mise en production, pour les points qui ont un objet dans le projet.
 

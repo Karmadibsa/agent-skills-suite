@@ -20,11 +20,21 @@ La performance agit sur l'expérience et le référencement. Mesurer les Core We
 
 - CLS (Cumulative Layout Shift) : <= 0,1
 
-- Évalue la stabilité visuelle de la page en calculant le cumul des décalages d'infrastructures inattendus.
+- Évalue la stabilité visuelle : le cumul des décalages inattendus de la mise en page.
 
 - Objectif plus exigeant : 0 (aucun saut après le premier affichage).
 
-### 1.2 Budgets de Ressources Recommandés (Chargement Initial)
+### 1.2 « Ma page est lente » : trouver la cause avant de corriger
+
+Mesurer (fiche `05`), relever l'élément en cause dans l'onglet Performance ou dans le rapport Lighthouse, corriger une chose, remesurer.
+
+| Métrique | Regarder | Causes fréquentes et correction |
+| --- | --- | --- |
+| LCP | Quel élément ? Puis le temps en quatre parts : réponse du serveur, début de chargement de la ressource, téléchargement, affichage ([web.dev](https://web.dev/articles/optimize-lcp)) | Serveur lent : cache, rendu statique. Image découverte tard : la mettre dans le HTML, `fetchpriority="high"`, jamais `loading="lazy"`. Image lourde : dimensions et format. Affichage retardé : CSS ou JavaScript bloquant |
+| INP | Quelle interaction, et la tâche longue qu'elle déclenche | Calcul ou rendu synchrone au clic : afficher d'abord le retour visuel, découper le travail, virtualiser les longues listes |
+| CLS | Quel élément bouge, et quand | Image ou vidéo sans `width`/`height`, bandeau inséré après coup, police de repli très différente : réserver la place |
+
+### 1.3 Budgets de Ressources Recommandés (Chargement Initial)
 
 Repères de départ [N5] pour un site ou une application web. Les adapter au projet, à sa direction artistique et noter le choix.
 
@@ -50,7 +60,7 @@ Repères de départ [N5] pour un site ou une application web. Les adapter au pro
 
 - Chargement différé : `loading="lazy"` sur les images hors du premier écran (jamais sur l'image principale).
 
-### 1.3 Performance Base de Données & Backend
+### 1.4 Performance Base de Données & Backend
 
 - Pas de requêtes N+1 : ne pas charger des sous-ressources une par une dans une boucle ; utiliser une jointure, un chargement groupé ou une agrégation (`api-data-architecture` fiche `05`).
 
@@ -68,7 +78,7 @@ Le Référentiel Général d'Éco-conception de Services Numériques (RGESN vers
 
 - Stratégie de Cache Amont : Exploitation maximale des mécanismes de cache navigateur (HTTP Cache Headers, IndexedDB, LocalStorage) pour stocker les référentiels statiques ou peu évolutifs.
 
-- Traitements Déportés : Privilégier l'exécution des fonctions d'assainissement ou de formatage de données côté client plutôt qu'au travers d'allers-retours serveurs systématiques.
+- Faire le formatage d'affichage côté client plutôt que par un aller-retour serveur. La validation et l'assainissement qui protègent les données restent côté serveur (`clean-code-security` fiche `02`).
 
 ### 2.2 Annulation des Traitements Inutiles en Arrière-Plan
 
@@ -143,7 +153,7 @@ Avant une mise en production, pour les points qui ont un objet (seuils : section
 | --- | --- | --- | --- | --- |
 | 01 | Core Web Vitals (p75) | Performance Client | LCP <= 2,5 s, INP <= 200 ms (remplaçant du FID), CLS <= 0,1 mesurés au 75e percentile (p75 — Mobile et Desktop). TBT utilisé en labo comme proxy partiel. | Chrome UX Report (CrUX) / PageSpeed Insights / bibliothèque JS web-vitals / Chrome DevTools |
 | 02 | Budget JavaScript Initial | Empreinte Code | Bundle JS principal compressé < 150–200 Ko (gzip/brotli), repère de sobriété. Dynamic imports en place pour les sous-routes. | Vite Visualizer / Webpack Bundle Analyzer |
-| 03 | Optimisation des Polices & Images | Assets Web | Polices WOFF2 uniquement avec font-display: swap. Images au format AVIF/WebP avec width/height définis et loading="lazy". | Audits Lighthouse / Developer Tools (Network Tab) |
+| 03 | Optimisation des Polices & Images | Assets Web | Polices WOFF2 uniquement avec font-display: swap. Images au format AVIF/WebP avec width/height définis ; `loading="lazy"` hors du premier écran seulement. | Audits Lighthouse / Developer Tools (Network Tab) |
 | 04 | Absence de Requêtes N+1 | Backend & BDD | Aucune boucle exécutant des appels SQL/API séquentiels. Chargement groupé ou jointures vérifiés sur les API complexes. | Profiler ORM / Logs Backend / Network Tracing |
 | 05 | Veille CPU & Mise en Pause | Sobriété (RGESN 2024) | Arrêt complet des animations JS, timers et requêtes de polling lorsque l'onglet est masqué (visibilityState === 'hidden'). | Chrome DevTools (Performance & Rendering Tab) |
 | 06 | Résilience Réseau & Timeout | Robustesse | Chaque requête a un délai maximal. Bandeau discret en cas de perte de réseau. Simulation DevTools (« Offline » / « Slow 3G »). | Simulation "Offline" & "Slow 3G" dans DevTools |

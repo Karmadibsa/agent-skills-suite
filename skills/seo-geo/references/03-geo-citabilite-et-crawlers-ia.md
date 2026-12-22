@@ -15,6 +15,32 @@ Commencer par le niveau d’accès. Une ressource privée exige authentification
 
 Vérifier au moment du projet les [usages OpenAI](https://developers.openai.com/api/docs/bots) et le [périmètre Google-Extended](https://developers.google.com/crawling/docs/google-extended). Pour les autres éditeurs, rechercher leur règle actuelle avant de généraliser. Respecter les décisions déjà prises et les restrictions de chemin existantes, y compris dans les groupes spécifiques. Signaler les usages indissociables avant de changer une préférence.
 
+### Écrire le `robots.txt`
+
+Noms relevés le 22 décembre 2026 chez [OpenAI](https://developers.openai.com/api/docs/bots), [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers) et [Google](https://developers.google.com/crawling/docs/google-extended) : les revérifier au moment du projet.
+
+| Éditeur | Recherche | Entraînement | Visite à la demande |
+| --- | --- | --- | --- |
+| OpenAI | `OAI-SearchBot` | `GPTBot` | `ChatGPT-User` |
+| Anthropic | `Claude-SearchBot` | `ClaudeBot` | `Claude-User` |
+| Perplexity | `PerplexityBot` | non déclaré | `Perplexity-User` |
+
+Exemple « citable sans entraînement », à adapter :
+
+```text
+User-agent: *
+Disallow: /admin/
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://exemple.fr/sitemap.xml
+```
+
+Les moteurs de recherche à réponse IA non cités suivent le groupe `*`. Piège : un robot n'applique **que** le groupe le plus précis qui le nomme. Ajouter un groupe `OAI-SearchBot` sans y recopier `Disallow: /admin/` lui ouvre `/admin/` ([Google](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt), RFC 9309).
+
 ## 2. Structure éditoriale extractible & citable (`[GEO-02]` `[N3]`/`[N5]`)
 
 Un contenu bien conçu pour être cité par un moteur RAG/LLM est d'abord un contenu plus clair pour un lecteur humain :

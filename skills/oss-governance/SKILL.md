@@ -3,7 +3,7 @@ name: oss-governance
 description: Référentiel de gouvernance open source (licences SPDX, compatibilité des dépendances, audit SCA, SECURITY.md et CODEOWNERS) pour maintenir un dépôt sain à 0 €/mois. À activer lors de la création d'un dépôt open source, de l'ajout de dépendances tierces ou d'une release majeure.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "oss-governance"
 ---
@@ -50,7 +50,7 @@ Commencer par `references/00-licences-sca-security-codeowners.md`.
 
 ## Étape 1 : Licences du dépôt
 
-- Un fichier `LICENSE` à la racine, avec une licence identifiée par son code SPDX (`MIT`, `Apache-2.0`, `BSD-3-Clause`…). Le choix appartient au propriétaire.
+- Un fichier `LICENSE` à la racine, avec une licence identifiée par son code SPDX (`MIT`, `Apache-2.0`, `BSD-3-Clause`…). Le choix appartient au propriétaire : l'aider avec le tableau de la fiche `00`, sans modifier une licence existante sans son accord.
 - Si la documentation doit avoir une licence différente, un fichier dédié (ex. `LICENSE-DOCS` en `CC-BY-4.0`).
 - En-têtes `SPDX-License-Identifier` dans les sources seulement si la politique du projet le demande.
 

@@ -3,7 +3,7 @@ name: release-deployment
 description: Référentiel de mise en version (SemVer 2.0.0), de builds reproductibles, de publication de releases et de déploiement à 0 €/mois (Netlify, Vercel, Cloudflare Pages, GitHub Pages, GitHub Actions) avec plan de rollback. À activer lors de la préparation d'une version, d'une release ou d'un déploiement.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   standard: "agentskills.io"
   order: "release-deployment"
 ---
@@ -69,11 +69,14 @@ Noter chaque commande avec son statut : « Exécuté » avec la sortie, ou « No
 1. Choisir `MAJEUR.MINEUR.CORRECTIF` selon SemVer 2.0.0 (règles : fiche `00`).
 2. Dans `CHANGELOG.md`, déplacer `[Unreleased]` sous la nouvelle version, avec la date du jour (`YYYY-MM-DD`).
 3. Mettre la version à jour dans `package.json` ou son équivalent.
-4. Créer le tag annoté. Le pousser seulement avec l'accord explicite de l'utilisateur : un push est public et difficile à reprendre.
+4. Committer ces fichiers, **puis** créer le tag annoté : un tag posé avant le commit désigne l'ancienne version.
+5. Pousser seulement avec l'accord explicite de l'utilisateur : un push est public et difficile à reprendre. Si l'hébergeur est relié à Git, pousser la branche de production **déploie** : l'accord couvre alors la mise en ligne, et l'étape 5 se prépare avant.
 
 ```bash
+git add CHANGELOG.md package.json
+git commit -m "chore(release): vX.Y.Z"
 git tag -a vX.Y.Z -m "Release vX.Y.Z"
-git push origin main vX.Y.Z   # après accord de l'utilisateur
+git push origin <branche-de-release> vX.Y.Z   # après accord
 ```
 
 ## Étape 3 : Build reproductible
@@ -112,5 +115,6 @@ Le déploiement n'est réussi que si ces lignes sont « Exécuté » et au vert.
 
 ## Étape 5 : Retour arrière et passation
 
-- Retour arrière : revenir au déploiement précédent sur la plateforme ; pour un binaire ou des fichiers simples, `git revert` ou republier la version précédente. Une migration de données ne s'annule pas ainsi (fiche `00`).
-- Dans `docs/HANDOFF.md` : état de la production, tag, date, URL, commande de retour arrière, statuts des étapes 1 et 4 et « Reste à faire ».
+**Avant** de déployer, noter l'identifiant de la version en ligne et la commande de retour (fiche `00`, §3). Une migration de données ne s'annule pas avec le code.
+
+Dans `docs/HANDOFF.md` : état de la production, tag, date, URL, commande de retour arrière, statuts des étapes 1 et 4 et « Reste à faire ».

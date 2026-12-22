@@ -4,11 +4,16 @@ Statut : Référentiel Audit Global V2.2 · Skill : full-project-audit
 
 ### 0. Profilage Conditionnel (Adapter l'Audit au Projet)
 
-- Noyau Minimal (toujours actif) : CHK-GOV-01, CHK-GOV-03, CHK-SEC-01, CHK-SEC-02, CHK-ARC-01, CHK-ARC-02, CHK-QA-01.
+La liste d'un profil est exacte : c'est elle qu'on compte dans la table « Couverture ». Un contrôle listé mais sans objet y reste, avec sa raison.
 
-- Profil Web / SaaS : Noyau Minimal + contrôle d'accès/IDOR, CORS/CSRF, pagination/erreurs API, parcours d’interface (CHK-UX-01 à 08 si applicable), performance (CHK-QA-02) et logs (CHK-QA-03).
-
-- Profil Desktop / CLI Local-First : Noyau Minimal + intégrité/sauvegarde locale (CHK-DAT-01/02), ergonomie (CHK-UX-01 à 08 pour une interface graphique) et logs sans données personnelles (CHK-QA-03).
+| Profil | Contrôles |
+| --- | --- |
+| Noyau minimal (toujours) | `CHK-GOV-01`, `CHK-GOV-03`, `CHK-SEC-01`, `CHK-SEC-02`, `CHK-ARC-01`, `CHK-ARC-02`, `CHK-QA-01` |
+| Web / SaaS | Noyau + `CHK-SEC-03`, `CHK-DAT-01` à `03`, `CHK-QA-02`, `CHK-QA-03` |
+| Bureau / CLI local | Noyau + `CHK-DAT-01`, `CHK-DAT-02`, `CHK-QA-03` |
+| Ajout : interface graphique | `CHK-UX-01` à `08` |
+| Ajout : navigation | `CHK-NAV-01` à `05` |
+| Ajout : audit global ou exhaustif | `CHK-GOV-02`, `CHK-GOV-04`, `CHK-PRD-01` |
 
 ## Bloc A — Gouvernance, Documentation & Hygiène Git
 

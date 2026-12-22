@@ -54,7 +54,7 @@ Dénormaliser seulement de façon voulue et documentée (ex. capture immuable d'
 
 - Indexer les colonnes à fort taux de filtrage (status, created_at) et les colonnes fréquemment utilisées pour les triages applicatifs.
 
-- Mettre en place des index composites ordonnés selon la sélectivité des requêtes : (tenant_id, status, created_at DESC).
+- Index composite calé sur la requête, dans l'ordre égalité → tri → plage (détail : fiche `05`, `[DB-02]`) : `(tenant_id, status, created_at DESC)`.
 
 - Vérifier les requêtes critiques avec `EXPLAIN` / `EXPLAIN ANALYZE` (fiche `05`).
 
@@ -68,25 +68,39 @@ Dénormaliser seulement de façon voulue et documentée (ex. capture immuable d'
 
 ### Règles
 
-- Scripts versionnés et numérotés (`001_init.sql`, `002_add_budget_notes.sql`), avec montée et retour arrière. Quand un retour arrière ne peut pas recréer les données, le dire : le retour passe par la sauvegarde. Ne pas modifier le schéma de production à la main.
-
-- Sauvegarder avant la migration (copie horodatée, ex. `backup-before-migration-v2.sqlite`).
-
+- Scripts versionnés et numérotés (`001_init.sql`, `002_add_orders_note.sql`), avec montée et retour arrière. Quand un retour arrière ne peut pas recréer les données, le dire : le retour passe par la sauvegarde. Ne pas modifier le schéma de production à la main.
+- Suivre l'outil de migration déjà présent dans le projet (Prisma, Alembic, Diesel, Flyway…) plutôt que d'en ajouter un.
+- Sauvegarder avant la migration (copie horodatée ; méthode et essai de restauration : `maintenance-incident` fiche `01`).
 - Expand-Contract (changement en parallèle), quand plusieurs versions du code tournent sur la même base ou qu'aucune interruption n'est permise. Une application locale mise à jour d'un bloc peut se contenter d'une sauvegarde et d'une migration testée.
+  1. Expand : ajouter la nouvelle colonne ou table à côté de l'existante.
+  2. Migrate : copier les données existantes, par lots si la table est grande.
+  3. Basculer les écritures, puis les lectures.
+  4. Contract : supprimer l'ancienne structure dans un déploiement ultérieur.
 
-- Phase 1 (Expand) : Ajouter la nouvelle colonne ou table à côté de l'existante.
+### Ajouter une colonne : exemple fictif
 
-- Phase 2 (Migrate) : Copier et synchroniser les données existantes.
+```sql
+-- 002_add_orders_note.up.sql
+ALTER TABLE orders ADD COLUMN note TEXT;                             -- nullable : rien à remplir
+ALTER TABLE orders ADD COLUMN currency TEXT NOT NULL DEFAULT 'EUR';  -- NOT NULL exige une valeur par défaut
+-- 002_add_orders_note.down.sql (perd ce qui a été saisi depuis la montée)
+ALTER TABLE orders DROP COLUMN note;
+ALTER TABLE orders DROP COLUMN currency;
+```
 
-- Phase 3 (Write/Read) : Basculer les écritures puis les lectures applicatives sur le nouveau champ.
+### SQLite
 
-- Phase 4 (Contract) : Supprimer l'ancienne structure dans une version de déploiement ultérieure.
+- À chaque connexion : `PRAGMA foreign_keys = ON` et `busy_timeout` ; mode `journal_mode = WAL` ; écritures en `BEGIN IMMEDIATE`.
+- `ADD COLUMN` refuse `PRIMARY KEY`, `UNIQUE`, un défaut `CURRENT_TIMESTAMP` et un `NOT NULL` sans défaut.
+- Changer un type, une contrainte `CHECK` ou `UNIQUE`, ou une clé : reconstruire la table selon la [procédure officielle en 12 étapes](https://www.sqlite.org/lang_altertable.html). En bref : `foreign_keys = OFF` **avant** la transaction ; créer la nouvelle table, copier, supprimer l'ancienne, renommer la nouvelle ; recréer index, déclencheurs et vues ; `PRAGMA foreign_key_check` ; valider puis réactiver. Ne pas renommer l'ancienne table en premier : les références des autres tables suivraient le renommage.
 
-- Contexte d'application (Mono-Utilisateur Local vs Serveur Multi-Utilisateurs) :
+### PostgreSQL
 
-- Application locale mono-utilisateur (Tauri / Electron / PWA avec SQLite) : activer `PRAGMA foreign_keys = ON` sur chaque connexion, passer en PRAGMA journal_mode = WAL avec un busy_timeout approprié et des transactions d'écriture en BEGIN IMMEDIATE. Réaliser la sauvegarde pré-migration via VACUUM INTO 'backup.sqlite' (ou l'API Online Backup) pour garantir une copie à chaud cohérente incluant le journal WAL.
-
-- Serveur multi-utilisateurs en production (PostgreSQL) : Appliquer le pattern complet Expand-Contract sur plusieurs versions pour garantir zéro interruption de service. Prendre en compte la gestion MVCC (maintenance de l'autovacuum), implémenter la ré-exécution (retries) des transactions sur erreur de sérialisation (SQLSTATE 40001) et vérifier la prise de verrous de table exclusive lors des DDL (ALTER TABLE) sur gros volumes avant exécution.
+- La plupart des `ALTER TABLE` prennent un verrou `ACCESS EXCLUSIVE` : poser `SET lock_timeout = '5s'` avant, et relancer plutôt que bloquer le service.
+- `ADD COLUMN` avec un défaut constant ne réécrit pas la table ; un défaut volatil (`clock_timestamp()`) la réécrit ([doc](https://www.postgresql.org/docs/current/sql-altertable.html)).
+- Index sur une table en service : `CREATE INDEX CONCURRENTLY`, hors transaction. En cas d'échec il reste un index `INVALID` à supprimer ([doc](https://www.postgresql.org/docs/current/sql-createindex.html)).
+- Contrainte `CHECK` ou clé étrangère sur une grosse table : l'ajouter `NOT VALID`, puis `VALIDATE CONSTRAINT`.
+- Transactions `Serializable` : relancer sur l'erreur `40001` (fiche `04`).
 
 ### Interdits (DON'T)
 

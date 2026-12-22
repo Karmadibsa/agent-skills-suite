@@ -3,7 +3,7 @@ name: maintenance-incident
 description: Référentiel de support post-déploiement, de triage structuré des incidents et retours utilisateurs, de restauration/sauvegarde et de maintenance corrective sans dette. À activer lors d'un incident, d'un bug signalé en production/usage réel ou d'une opération de maintenance.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.3"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "maintenance-incident"
 ---
@@ -39,11 +39,12 @@ Garder une application en service après sa mise en ligne, sans bureaucratie inu
 - **Les données d'abord** : les protéger avant toute manipulation corrective.
 - **Correctif le plus petit possible**, sans créer de dette.
 
-Commencer par `references/00-triage-runbooks-sauvegardes.md`.
+Pour un incident ou un bug, commencer par `references/00-triage-runbooks-sauvegardes.md`. Pour une sauvegarde ou une restauration, aller à `references/01-sauvegarde-restauration-testee.md`.
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| references/00-triage-runbooks-sauvegardes.md | Priorités 1 à 3, marche à suivre, sauvegardes et restauration | Incident, bug ou maintenance |
+| references/00-triage-runbooks-sauvegardes.md | Priorités 1 à 3, contenir un incident, compte rendu, clôture | Incident ou bug |
+| references/01-sauvegarde-restauration-testee.md | Copier SQLite, PostgreSQL et fichiers ; essai de restauration | Sauvegarde, restauration, avant toute manipulation de données |
 
 # 2. Entrées et sorties
 
@@ -53,13 +54,14 @@ Commencer par `references/00-triage-runbooks-sauvegardes.md`.
 
 # 3. Étapes
 
-`Qualifier → Reproduire → Corriger → Tester → Documenter`
+`Qualifier → (priorité 1 : contenir) → Reproduire → Corriger → Tester → Documenter`
 
 ## Étape 1 : Qualifier le signal
 
 - Nature : bug (écart avec ce qui est prévu ou panne), demande d'évolution, ou problème de compréhension de l'interface.
 - Gravité : priorité 1 à 3 (fiche `00`).
-- Si des données sont en jeu : vérifier l'état des sauvegardes avant d'intervenir.
+- Si des données sont en jeu : vérifier l'état des sauvegardes avant d'intervenir (fiche `01`).
+- Priorité 1 : contenir les dégâts avant de chercher la cause (fiche `00`, §3).
 
 ## Étape 2 : Reproduire et trouver la cause
 

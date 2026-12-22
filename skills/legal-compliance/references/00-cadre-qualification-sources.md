@@ -1,6 +1,6 @@
 # 00 — Cadre, qualification du projet et sources
 
-Statut : référentiel de conformité juridique · Skill : legal-compliance · Textes consultés : novembre 2026. Vérifier la version en vigueur avant toute publication.
+Statut : référentiel de conformité juridique · Skill : legal-compliance · Textes consultés : novembre et décembre 2026. Vérifier la version en vigueur avant toute publication.
 
 ## 1. Avertissement à reprendre dans chaque livrable
 
@@ -24,7 +24,7 @@ Statut : référentiel de conformité juridique · Skill : legal-compliance · T
 
 | Situation | Obligation | Source principale | Niveau |
 | --- | --- | --- | --- |
-| Tout site publié | Identifier l'éditeur et l'hébergeur | LCEN (loi n° 2004-575), article 6 III ; numérotation à vérifier, la loi SREN de 2024 a restructuré la LCEN | [N1] |
+| Tout site publié | Identifier l'éditeur et l'hébergeur | LCEN (loi n° 2004-575), article 1-1 (issu de la loi SREN n° 2024-449 ; auparavant article 6 III) ; numéro à confirmer sur Légifrance | [N1] |
 | Données personnelles collectées | Informer les personnes au moment de la collecte | RGPD, articles 12 à 14 | [N1] |
 | Données personnelles collectées | Disposer d'une base légale pour chaque finalité | RGPD, article 6 | [N1] |
 | Données personnelles collectées | Tenir un registre des traitements (dérogation limitée pour moins de 250 salariés, rarement applicable en pratique) | RGPD, article 30 | [N1] |
@@ -33,6 +33,7 @@ Statut : référentiel de conformité juridique · Skill : legal-compliance · T
 | Traceurs non strictement nécessaires | Consentement préalable, libre, éclairé, refus aussi simple que l'acceptation | Loi Informatique et Libertés, article 82 ; lignes directrices et recommandation CNIL d'octobre 2020 | [N1] / [N3] |
 | Vente à des consommateurs | Information précontractuelle, prix TTC, rétractation, garanties légales, médiation | Code de la consommation, articles L111-1, L221-5, L221-18, L217-3, L612-1 | [N1] |
 | Vente à des professionnels | Communiquer ses CGV sur demande, mentionner les pénalités de retard et l'indemnité forfaitaire de recouvrement | Code de commerce, articles L441-1 et L441-10 | [N1] |
+| Contrat à distance conclu par une interface en ligne, avec droit de rétractation | Fonctionnalité gratuite « renoncer au contrat ici » (contrats conclus depuis le 19 juin 2026) | Code de la consommation, articles L221-21 et D221-5 (fiche `03`) | [N1] |
 | Commande en ligne | Bouton de commande explicite (« commande avec obligation de paiement » ou formule équivalente) | Code de la consommation, article L221-14 | [N1] |
 | Certains services de commerce en ligne | Accessibilité des services et déclaration d'accessibilité (acte européen sur l'accessibilité, transposé par la loi n° 2023-171, applicable depuis juin 2025, microentreprises de services exemptées) | Directive (UE) 2019/882 ; loi n° 2005-102, article 47 | [N1], champ d'application à vérifier |
 | Comptes ou contenus d'utilisateurs | CGU : non obligatoires en soi, fortement recommandées | Bonne pratique contractuelle | [N4] |

@@ -44,23 +44,31 @@ Ajouter à chaque parcours E2E un contrôle automatique d'accessibilité.
 
 ### Mise en œuvre automatisée
 
-- Intégrer le package @axe-core/playwright au sein de la suite E2E.
+Avec `@playwright/test` et `@axe-core/playwright`. Analyser les pages et les états critiques (dialogue ouvert, formulaire envoyé, erreurs affichées), pas seulement la page au chargement. Exemple à adapter :
 
-- Lancer l'analyseur sur les pages et états critiques du parcours utilisateur (ex. ouverture d'un dialogue, soumission d'un formulaire, affichage des messages d'erreur).
+```js
+// tests/inscription.spec.js
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
-- Faire échouer le build sur ces violations :
+async function graves(page) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  return violations.filter((v) => ['critical', 'serious'].includes(v.impact)).map((v) => v.id);
+}
 
-- Contrastes de couleurs insuffisants.
+test('inscription : erreur annoncée, sans violation grave', async ({ page }) => {
+  await page.goto('/inscription');
+  expect(await graves(page)).toEqual([]);
 
-- Libellés et labels manquants sur les champs de saisie.
-
-- Rôles et attributs ARIA invalides ou mal imbriqués.
-
-- Absence d'attribut lang sur le document HTML.
+  await page.getByRole('button', { name: 'Créer le compte' }).click();
+  await expect(page.getByRole('alert')).toHaveText(/adresse e-mail/i);
+  expect(await graves(page)).toEqual([]);
+});
+```
 
 ### Nuance Opérationnelle Obligatoire [N1]
 
-Les outils de détection automatisés basés sur axe-core permettent d'identifier environ ~50–57 % des problèmes courants d'accessibilité (étude Deque Systems). Cependant, un rapport axe-core sans erreur critique/sérieuse (impact: critical | serious) ne garantit pas la conformité complète WCAG 2.2 AA.
+Deque annonce qu'axe-core trouve en moyenne 57 % des problèmes WCAG ([dépôt](https://github.com/dequelabs/axe-core), chiffre de l'éditeur). Un rapport sans violation grave ne prouve donc pas la conformité WCAG 2.2 AA.
 
 Compléter par une vérification au clavier (Tab, Shift+Tab, Enter, Space, Esc) et un lecteur d'écran (NVDA / VoiceOver) afin de valider :
 

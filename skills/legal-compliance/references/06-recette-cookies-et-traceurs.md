@@ -25,10 +25,10 @@ Un nom inconnu reste « à qualifier ». Ne pas deviner sa finalité à partir d
 Automatisé pour les quatre situations principales : [`assets/recette-cookies.mjs`](../assets/recette-cookies.mjs).
 
 ```text
-node recette-cookies.mjs https://… --refuser "text=Tout refuser" --accepter "text=Tout accepter" --rouvrir "text=Gérer les cookies"
+node <dossier-du-skill>/assets/recette-cookies.mjs https://… --refuser "text=Tout refuser" --accepter "text=Tout accepter" --rouvrir "text=Gérer les cookies"
 ```
 
-Il relève les noms, durées, protections et domaines appelés, jamais les valeurs. `--exempts` n'accepte que des noms justifiés dans l'inventaire. Code 2 : une étape n'a pas été jouée, le résultat est incomplet. Playwright absent : refaire les mêmes situations à la main, en navigation privée (outils du navigateur, onglets Application et Réseau), et le noter.
+Le lancer depuis la racine du projet testé : il y cherche Playwright. Il relève les noms, durées, protections et domaines appelés, jamais les valeurs. `--exempts` n'accepte que des noms justifiés dans l'inventaire. Code 2 : une étape n'a pas été jouée, le résultat est incomplet. Playwright absent : refaire les mêmes situations à la main, en navigation privée (outils du navigateur, onglets Application et Réseau), et le noter.
 
 Le fournisseur peut retirer un accès sans effacer un cookie tiers : dans ce cas, noter ce qui reste et vérifier qu'il n'est plus lu.
 
