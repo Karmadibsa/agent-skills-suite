@@ -18,6 +18,24 @@ SPDX (System Package Data Exchange, [spdx.dev](https://spdx.dev/learn/overview/)
 - Copyleft fort : `GPL-3.0-only`, `AGPL-3.0-only`
 - Documentation et contenus : `CC-BY-4.0`, `CC0-1.0`
 
+### Aider à choisir (le propriétaire décide)
+
+Sans fichier de licence, le code est sous droit d'auteur exclusif : personne n'a le droit de le réutiliser ([choosealicense.com](https://choosealicense.com/no-permission/)). Poser la question qui tranche, proposer une réponse et sa conséquence :
+
+| Le propriétaire veut… | Proposer | Conséquence à dire |
+| --- | --- | --- |
+| Que tout le monde réutilise, même dans un produit fermé, avec un texte court | `MIT` | Aucune clause de brevet explicite |
+| La même chose, avec une licence de brevet accordée par les contributeurs | `Apache-2.0` | Conserver les avis, signaler les fichiers modifiés |
+| Que les modifications de ses fichiers restent ouvertes, sans imposer la sienne au reste du projet qui l'utilise | `MPL-2.0` | Copyleft fichier par fichier |
+| Que tout programme distribué qui l'intègre reste ouvert | `GPL-3.0-only` | Freine l'intégration en entreprise |
+| Étendre cela à un service en ligne modifié | `AGPL-3.0-only` | Certaines entreprises l'interdisent |
+| Garder tous les droits | Aucune licence libre ; l'écrire dans le `README.md` | Le projet n'est pas open source |
+
+- Des textes et images : `CC-BY-4.0` ou `CC0-1.0`. Ne pas utiliser de licence Creative Commons pour du code ([CC](https://creativecommons.org/faq/)).
+- Contribuer à un projet existant : suivre sa licence.
+- **Changer** la licence d'un projet à plusieurs : il faut l'accord des titulaires de droits sur les contributions ; les versions déjà publiées restent sous l'ancienne. Ne pas modifier `LICENSE` sans décision écrite.
+- Copier le texte officiel complet (sélecteur de licence de GitHub, ou texte SPDX), avec l'année et le titulaire ; ne pas le réécrire de mémoire. Titulaire inconnu : `[À COMPLÉTER]`.
+
 ### Compatibilité (repères, à confirmer par un juriste en cas de doute)
 
 | Projet | Dépendance | Risque | Que faire |
@@ -32,11 +50,19 @@ SPDX (System Package Data Exchange, [spdx.dev](https://spdx.dev/learn/overview/)
 - Pour un projet distribué à des tiers, générer un inventaire des composants (SBOM, SPDX ou CycloneDX).
 - Ne pas utiliser une dépendance sans licence explicite (`UNLICENSED`, inconnue).
 
+Inventaire des licences (outils tiers : accord avant de les télécharger) :
+
+```text
+npx license-checker-rseidelsohn --summary      # Node.js (la version 5 demande Node 24)
+pip-licenses --summary                         # Python, dans l'environnement du projet
+cargo deny check licenses                      # Rust, après « cargo deny init » et choix des licences admises
+```
+
+L'outil lit ce que les paquets déclarent : ouvrir le fichier de licence des cas signalés ou inconnus.
+
 ## 2. Dépendances et vulnérabilités [N3]
 
-### Fichiers de verrouillage
-
-Les versionner et installer en mode strict en CI (commandes : `release-deployment` fiche `00`).
+Versionner les fichiers de verrouillage et installer en mode strict en CI (commandes : `release-deployment` fiche `00`).
 
 ### Audit
 
@@ -49,7 +75,7 @@ cargo audit
 uv run pip-audit --strict
 ```
 
-L'automatiser en CI et le rendre bloquant pour les failles critiques non traitées.
+L'automatiser en CI et le rendre bloquant pour les failles critiques ou élevées non traitées.
 
 ### Traiter
 
