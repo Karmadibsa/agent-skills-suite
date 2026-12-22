@@ -55,11 +55,11 @@ Appliquer la fiche 01. Inspecter le code et exécuter les parcours accessibles d
 
 Pour F07 et F08, examiner séparément la transition de vue et l’entrée en cascade, et comparer chacune au choix du projet. Une absence justifiée est recevable si la continuité reste perceptible ; une convention non décidée appelle une recommandation. Sont des défauts : un mouvement validé mais absent, une cascade rejouée à chaque frappe, un délai sur une action urgente.
 
-Sur une page Playwright fournie par le projet, `scripts/observe-transition.mjs` mesure un changement dans le même document. Pour les textes et commandes sur fond uni, utiliser `scripts/inspect-contrast.mjs` dans chaque état, y compris sélection, focus et erreur. Ces deux modules facultatifs ne collectent ni texte ni valeur de formulaire. Voir les limites de mesure dans la fiche 01. Sans navigateur, exploiter les fichiers et tests existants. Marquer les observations dynamiques manquantes **Non fait**.
+Avec Playwright, deux modules facultatifs aident à mesurer (`scripts/observe-transition.mjs`, `scripts/inspect-contrast.mjs` ; usage et limites dans la fiche 01). Sans navigateur, exploiter fichiers et tests existants et marquer les observations dynamiques **Non fait**.
 
 ## Contrôler la couverture
 
-Pour un audit complet, fixer la liste des trajets avant les essais. Avec Python, préparer les deux sens et les dix contrôles avec `scripts/check_coverage.py --init --inventory -`. Confronter la matrice finale à cette liste indépendante via `--inventory` ou la fonction `evaluate` en mémoire. La fiche 01 détaille le format et le mode strict. Sans inventaire indépendant, signaler qu’un trajet entier peut manquer. Résumer les inconnues, les écarts et les limites. Aucun fichier à créer pour un audit en lecture seule.
+Pour un audit complet, fixer la liste des trajets avant les essais, puis confronter la matrice à cette liste avec `scripts/check_coverage.py` (format et mode strict : fiche 01). Sans inventaire indépendant, signaler qu’un trajet entier peut manquer. Aucun fichier à créer en lecture seule.
 
 ## Conclure
 
