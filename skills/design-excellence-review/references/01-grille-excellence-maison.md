@@ -35,6 +35,8 @@ Décision interne obligatoire de la suite `[N5]` pour **toutes les plateformes**
 
 **`ORI-01`, « est-ce original ? »** Masquer logo et nom, puis citer trois éléments du premier écran qui ne pourraient appartenir qu'à ce produit (un objet du métier, une manière de montrer ses données, une composition, des mots). Moins de deux : **Écart**, et dire à quel modèle l'écran ressemble. Une palette ou une police seules ne comptent pas. Heuristique de la suite, pas une mesure de notoriété.
 
+**Question obligatoire : « Cet écran est-il mémorable, et pourquoi ? »** Répondre en une phrase qui cite un élément visible, ou « non » et la cause. Compter aussi les cadres : si presque tout le texte est en carte, c’est un **Écart**, même quand chaque carte est propre.
+
 Sur les captures `1440×900` et `375×812` :
 
 1. **Test du flou** : réduit à 25 % ou flouté, l'écran garde une hiérarchie propre et n'est pas le squelette `S28` (bandeau, rangée de cartes identiques, appel à l'action). Plusieurs planches doivent avoir des architectures différentes.
@@ -56,7 +58,7 @@ Sur les captures `1440×900` et `375×812` :
 
 Rendre, dans cet ordre :
 
-1. **Verdict**, mode de surface, périmètre et captures regardées.
+1. **Verdict**, mode de surface, périmètre et captures regardées, puis la réponse à « mémorable, et pourquoi ? ».
 2. **À préserver** : deux ou trois réussites précises.
 3. **Cinq priorités au plus**, chacune avec gravité, preuve, effet et correction proposée.
 4. **Table** `DER-01..08`, `ORI-01`, `POS-01`, trois tests, finition : `Conforme`, `Écart`, `Non applicable motivé` ou `Non fait`, avec la preuve. En mode rapide, ne lister que les écarts et les `Non fait`.

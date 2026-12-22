@@ -4,6 +4,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Lot 11 : retour d'une vraie refonte** ([détail](docs/retours-skills/2026-12-22-refonte-cartes-et-caractere.md)) :
+  - `slop_check.mjs` mesure les cartes imbriquées et les pages tout en cadres (S18) ;
+  - `code_check.mjs` regroupe les constats par cause, cinq au plus (`--tout` pour chaque ligne) ; moins de fausses alertes sur le focus, les commentaires et les formulaires masqués ;
+  - « Cet écran est-il mémorable, et pourquoi ? » devient obligatoire ; `ux-art-direction` traite le cas « charte existante, rendu banal » ;
+  - introduction commune des 28 skills raccourcie d'environ 40 %.
+
 - **Lot 10 : sources de design et nettoyage (`#32` à `#35`)** :
   - `code_check.mjs` repère six obstacles de plus (K31 à K36) : zoom ou collage bloqué, clic sur un élément neutre, bouton-icône sans nom, champ sans étiquette, image sans dimensions ; testés sur le défaut et sur la forme correcte ;
   - `ux-ui-design` : inventaire de la matière avant la grille (fiche 16), réglages natifs souvent oubliés (fiche 18) ;

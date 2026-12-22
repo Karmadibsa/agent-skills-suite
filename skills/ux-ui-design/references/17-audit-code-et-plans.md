@@ -63,6 +63,8 @@ Exécution : un plan à la fois, sur une branche dédiée ou dans un arbre de tr
 
 `node scripts/code_check.mjs <fichier|dossier> [--json] [--only K4,K5]` ; code de sortie 1 s'il reste un constat « fort ».
 
+L'affichage regroupe les « à vérifier » par cause, les plus gênants pour la personne d'abord, cinq au plus ; `--tout` liste chaque ligne. Dans un compte rendu, citer les causes, jamais le nombre de lignes. Lancer sur l'application livrée, pas sur les maquettes et archives.
+
 | N° | Signal | Gravité | Pourquoi | À la place |
 | --- | --- | --- | --- | --- |
 | K1 | Couleur en dur dans un fichier qui utilise déjà des variables | à vérifier | La couleur échappe au thème (sombre, contraste élevé) et à la charte | Un jeton existant, ou un nouveau jeton nommé par son rôle |
@@ -74,7 +76,7 @@ Exécution : un plan à la fois, sur une branche dédiée ou dans un arbre de tr
 | K7 | Animation de `width`, `height`, `top`, `left`… | à vérifier | Recalcule la mise en page à chaque image, saccade | `transform` et `opacity` ; `grid-template-rows` pour un dépliage |
 | K8 | `scale(0)` | à vérifier | Rien dans le monde réel n'apparaît de nulle part | Partir de `scale(0.9)` à `0.97` avec un fondu |
 | K9 | Aucun `prefers-reduced-motion` dans le projet | fort | WCAG 2.3.3 (niveau AAA) et exigence de la suite ; nausées pour une partie du public | Un bloc par fichier animé : mouvement retiré, fondu court gardé |
-| K10 | `outline: none` sans `:focus-visible` | fort | Le clavier perd sa position (WCAG 2.4.7) | Un anneau de focus visible, au contraste suffisant |
+| K10 | `outline: none` sans `:focus-visible` | fort ; à vérifier si le projet a un anneau global ; rien sur un titre à `tabindex="-1"` | Le clavier perd sa position (WCAG 2.4.7) | Un anneau de focus visible, au contraste suffisant |
 | K11 | Texte de moins de 14 px | à vérifier | Fatigue de lecture, surtout sur téléphone | 14 px minimum pour lire ; 12–13 px pour étiquettes, axes, badges |
 | K12 | Interligne sous 1,3 sur du texte courant | à vérifier | Lignes collées, lecture pénible | 1,4 à 1,6 pour le texte ; 1,1 à 1,25 réservé aux grands titres |
 | K13 | Interlettrage au-delà de 0,05 em ou sous −0,03 em sur du texte | à vérifier | Mots qui se délitent ou qui se collent | Interlettrage large réservé aux petites capitales courtes ; resserré aux très grands titres |

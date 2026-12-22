@@ -4,7 +4,7 @@ Mise à jour du **22 décembre 2026**. À lire en premier (voir aussi [AGENTS.md
 
 ## 1. Où on en est
 
-- **Branche de travail** : `chore/lot5-skills-detecteur`, poussée sur GitHub le 22 décembre avec l’accord d’Axel. Elle contient tout le travail validé, lots 1 à 10. Ni demande de fusion, ni fusion sur `main`.
+- **Branche de travail** : `chore/lot5-skills-detecteur`, poussée sur GitHub le 22 décembre avec l’accord d’Axel. Elle contient tout le travail validé, lots 1 à 11 (le lot 11 est local, pas encore poussé). Ni demande de fusion, ni fusion sur `main`.
 - **Contenu** : 28 skills, 109 composants, 48 fiches de connaissances sur le site.
 - **Ordre décidé par Axel (22 décembre)** : 1. finir et nettoyer les skills et le dépôt ; 2. pousser sur GitHub, sur son accord ; 3. refaire notre site vitrine avec nos skills, ce qui servira d'essai final.
 - **Prochaine étape** : § 5.
@@ -17,6 +17,7 @@ Mise à jour du **22 décembre 2026**. À lire en premier (voir aussi [AGENTS.md
 
 ## 2. Ce qui est vérifié, ce qui ne l'est pas
 
+- **Exécuté** (lot 11, retour d'une refonte réelle) : `run_local_checks.py --full --jobs 2`, 35 contrôles sur 35, navigateur compris (Chrome). **Non fait** : nouvelle refonte avec les skills corrigés.
 - **Exécuté** (lot 10) : `run_local_checks.py --jobs 2`, 26 contrôles rapides sur 26. **Non fait** : série avec navigateur depuis ce lot (deux phrases changées sur le site, aucun composant).
 - **Exécuté** (lot 9) : série complète avec navigateur (Chrome), 33/34 ; la recherche par usage a échoué, a été corrigée puis rejouée seule avec succès.
 - **Exécuté** (lot 4, 21 décembre) : 11 cas de déclenchement avec modèle, le bon skill choisi 11 fois sur 11.

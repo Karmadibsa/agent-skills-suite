@@ -27,7 +27,7 @@ Une signature n'est pas interdite si elle est **un choix écrit de la charte** d
 | S15 | Logo inventé : une lettre blanche dans un carré coloré arrondi | Marque factice, reconnue comme placeholder | Le vrai logo, ou le nom composé en texte | Manuel : chaque logo a un fichier source de la marque |
 | S16 | Étincelle, baguette magique ou pastille « IA » en dégradé pour une fonction d'IA | Dit seulement « il y a de l'IA », pas ce qui va se passer | Libellé d'action : « Résumer le fil », « Expliquer l'échec » | Manuel : lire chaque bouton d'IA icône masquée |
 | S17 | Accroches creuses (« Votre espace intelligent », « Libérez votre potentiel », « Gérez facilement ») | Applicables à n'importe quel produit | Une phrase qui dit ce que fait le produit pour qui, avec un mot du métier | Manuel : la phrase reste-t-elle vraie pour un concurrent ? Si oui, la réécrire |
-| S18 | Tout dans des cartes, cartes dans des cartes | Cadres redondants, densité faible | **1 niveau de conteneur bordé maximum ; jamais de carte dans une carte** ; créer la hiérarchie par le rythme (filets `1 px`, graduations renforcées tous les 5 pas, espace et typographie) plutôt qu'en ajoutant des cadres ou badges (Dinggao, `@VaneAILab`) | Manuel ; `[ombres]` donne un indice |
+| S18 | Tout dans des cartes, cartes dans des cartes | Cadres redondants, densité faible | **1 niveau de conteneur bordé maximum ; jamais de carte dans une carte** ; créer la hiérarchie par le rythme (filets `1 px`, graduations renforcées tous les 5 pas, espace et typographie) plutôt qu'en ajoutant des cadres ou badges (Dinggao, `@VaneAILab`) | Auto `[cartes-imbriquees]` (fort dès 3) et `[cartes]` (à vérifier dès 5 blocs qui enferment 60 % du texte, fort dès 8 blocs et 75 %) [N6]. Exceptions : objets qu'on déplace ou qu'on compare, tableau, fenêtre |
 | S19 | Tout apparaît en fondu vers le haut, au même délai, à chaque chargement | Animation sans hiérarchie | Pas d'animation d'entrée par défaut ; une partition si l'entrée est voulue (skill `ux-motion-design` §5) | Manuel (le détecteur tourne en mouvement réduit) |
 | S20 | Palette par défaut du framework (gris ardoise + indigo 500) | Reconnaissable entre mille | Neutres teintés par la couleur de marque, un accent choisi pour le sujet | Manuel ; `[violet]` couvre le cas des dégradés |
 | S21 | Tout centré (titres, paragraphes, listes) | Lecture en zigzag, aucune ligne d'alignement | Aligné à gauche ; centrage réservé aux messages courts isolés | Indice : `[colonne-etroite]` ; manuel sinon |
@@ -51,6 +51,7 @@ Une signature n'est pas interdite si elle est **un choix écrit de la charte** d
 1. Avant de coder : remplir le brief (fiche 16) et partir du gabarit le plus proche (`assets/gabarits/`).
 2. Pendant : pour chaque élément décoratif ajouté, se demander quelle information il porte.
 3. Avant de livrer : lancer le détecteur, puis faire les contrôles manuels S13, S15, S16, S17.
+   **Puis répondre par écrit, capture ouverte : « Cet écran est-il mémorable, et pourquoi ? »** Citer ce qu'on reconnaîtrait demain sans le logo : un objet du métier, une façon de montrer la donnée, une composition, un geste. « C'est propre » ou « la couleur » ne répond pas. Si rien ne vient, le dire, puis retravailler la composition, pas le décor. Dans un outil, c'est la clarté du geste principal qui marque ; ne pas ajouter d'effet.
 4. Pour le code lui-même (couleurs et ombres en dur, mouvement, focus, tailles de texte, textes de remplissage) : `scripts/code_check.mjs` et les contrôles manuels de la fiche 17, qui donne aussi le format des plans de correction.
 
 ```bash
@@ -65,6 +66,7 @@ Lecture du résultat : **fort** = à corriger, ou à justifier par écrit dans l
 - Heuristiques calibrées sur les gabarits de ce skill et une page témoin : seuils [N5]/[N6], à ajuster par projet.
 - Contraste : mesuré sur la couleur de fond calculée ; un texte posé sur une image ou un dégradé est compté « non mesurable », pas validé.
 - Police : détecte la famille réellement disponible dans le navigateur de test, pas celle des visiteurs.
+- Un bilan à zéro veut dire « aucun défaut connu », jamais « bien » : une page correcte et banale passe.
 - Ne juge ni le contenu (S13, S16, S17), ni le mouvement (S19), ni la pertinence d'une icône.
 - Résultat = statut « Exécuté » pour ce qui est mesuré, « Lu dans le code » ou « Non fait » pour les contrôles manuels.
 

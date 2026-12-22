@@ -4,7 +4,7 @@
  *
  * Ouvre une page à 1280, 1440 et 1920 px (plus une passe en thème sombre à 1440 px) et signale :
  * largeur utilisée trop faible hors page de lecture, colonne centrée étroite, longueur de ligne,
- * grilles de cartes identiques (icône en pastille), hero centré + 3 cartes, dégradés, halos, lueurs,
+ * cartes imbriquées ou partout, grilles de cartes identiques (icône en pastille), hero centré + 3 cartes, dégradés, halos, lueurs,
  * page interchangeable, premier écran surchargé, chasse fixe hors code, verre dépoli, titres en dégradé, emoji en icônes, police système par défaut, contrastes faibles
  * (dont gris sur gris), kickers au-dessus des titres, pilules et ombres partout, débordement horizontal.
  *
@@ -291,6 +291,32 @@ function measure() {
   }
   out.deco = deco;
 
+  /* --- blocs encadrés (S18) : combien, l'un dans l'autre, et quelle part du texte ils enferment --- */
+  const cards = [];
+  for (const el of document.body.querySelectorAll('*')) {
+    if (el.closest('[draggable=true],svg,table,pre,dialog,[role=dialog],[role=menu],[popover]') || el.matches('html,main,button,input,select,textarea,img,video,canvas,iframe,picture,fieldset,summary')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 160 || r.height < 72 || (r.left < 4 && r.right > vw - 4) || r.height > vh * 2.5) continue; // bord à bord : une bande, pas une carte
+    if (!visible(el) || isChrome(el) || (el.textContent || '').trim().length < 12) continue;
+    const s = cs(el);
+    const border = ['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== 'none' && rgba(s[`border${k}Color`])[3] > 0.05);
+    const shadow = s.boxShadow !== 'none' && !/inset/.test(s.boxShadow) && colorsIn(s.boxShadow).some(c => c[3] > 0.02);
+    let filled = false;
+    if (rgba(s.backgroundColor)[3] > 0.03 && el.parentElement) {
+      const [own, under] = [effectiveBg(el), effectiveBg(el.parentElement)];
+      filled = !!own && !!under && ratio(own, under) >= 1.03;
+    }
+    if (!border && !shadow && !filled) continue;
+    const outer = cards.find(c => c.el.contains(el) && Math.abs(c.r.width - r.width) < 12 && Math.abs(c.r.height - r.height) < 12);
+    if (!outer) cards.push({ el, r }); // deux calques superposés forment une seule carte
+  }
+  const cardSet = new Set(cards.map(c => c.el));
+  const parentCard = el => { for (let e = el.parentElement; e; e = e.parentElement) if (cardSet.has(e)) return e; return null; };
+  const nested = cards.filter(c => parentCard(c.el));
+  let textAll = 0, textIn = 0;
+  for (const [el, n] of textParents) { if (isChrome(el)) continue; textAll += n; if (cardSet.has(el) || parentCard(el)) textIn += n; }
+  out.cards = { n: cards.length, nested: nested.length, share: textAll ? textIn / textAll : 0, ex: cards.slice(0, 2).map(c => desc(c.el)), nestedEx: nested.slice(0, 2).map(c => `${desc(c.el)} dans ${desc(parentCard(c.el))}`) };
+
   /* --- grilles de cartes identiques, hero centré + 3 cartes --- */
   const grids = [];
   const sig = el => el.tagName + '|' + [...el.children].map(c => c.tagName).join(',');
@@ -443,6 +469,13 @@ function guessType(h) {
   return ['vitrine', 'deviné (par défaut)'];
 }
 
+// Une carte se défend ; une page où presque tout le texte est encadré n'a plus de hiérarchie (S18).
+function cardSignals(m, add) {
+  const c = m.cards;
+  if (c.nested) add(c.nested >= 3 ? 'fort' : 'à vérifier', 'cartes-imbriquees', `${c.nested} carte(s) dans une autre carte : ${c.nestedEx.join(' ; ')}. Garder un seul cadre, séparer l'intérieur par l'espace ou un filet.`, '15 S18');
+  if (c.n >= 5 && c.share >= 0.6) add(c.n >= 8 && c.share >= 0.75 ? 'fort' : 'à vérifier', 'cartes', `${c.n} blocs encadrés, qui enferment ${pct(c.share)} du texte (ex. ${c.ex.join(' ; ')}). Pour chacun : que perd-on sans le cadre ? Rien : l'enlever (fiche 07 §6).`, '15 S18');
+}
+
 function analyse(type, w, m, pass) {
   const F = [];
   const add = (sev, id, msg, fiche) => F.push({ sev, id, w, pass, msg, fiche });
@@ -455,6 +488,7 @@ function analyse(type, w, m, pass) {
   const ncShare = contentBands.length ? narrowCentered / contentBands.length : 0;
   const layout = { span, ml: Math.round(ml), mr: Math.round(mr), maxCols, ncShare };
   if (pass === 'mobile') {
+    cardSignals(m, add);
     if (m.overflow.sw > m.overflow.cw + 1) add('fort', 'debordement', `Défilement horizontal : page de ${m.overflow.sw} px pour ${m.overflow.cw} px. ${m.overflow.offenders.join(' ; ')}`, '14 §6');
     if (m.brokenHeadingWords?.length) add('fort', 'mot-coupe-titre', `Mot coupé en plein mot dans un titre : ${m.brokenHeadingWords.slice(0, 2).map(x => `« ${x.word} » (${x.el})`).join(' ; ')}.`, '15 S30');
     return { F, layout };
@@ -494,6 +528,7 @@ function analyse(type, w, m, pass) {
         const over = [words > 70 && `${words} mots (repère ≤ 70)`, controls > 4 && `${controls} commandes (repère ≤ 4)`].filter(Boolean);
         if (over.length) add('à vérifier', 'premier-ecran', `Premier écran chargé à ${w} px : ${over.join(', ')}. Regarder la capture : une idée, une preuve, une action ; le reste descend (fiche 25).`, '15 S35');
       }
+      cardSignals(m, add);
       if (m.pills >= 10) add('à vérifier', 'pilules', `${m.pills} pilules ou badges arrondis sur la page.`, '15 S8');
       if (m.deco.shadows >= 6 && m.deco.surfaces && m.deco.shadows / m.deco.surfaces >= 0.5) add('à vérifier', 'ombres', `${m.deco.shadows} surfaces avec ombre floue sur ${m.deco.surfaces} : une ombre signale un calque, pas une carte posée.`, '15 S9');
       if (m.deco.glass >= 3) add(m.deco.glass >= 6 ? 'fort' : 'à vérifier', 'verre', `Verre dépoli (backdrop-filter) sur ${m.deco.glass} éléments.`, '15 S6');
@@ -549,7 +584,7 @@ for (const t of targets) {
   // fusion des signaux identiques sur plusieurs largeurs
   const merged = new Map();
   for (const f of findings) {
-    const key = f.sev + f.id + (['largeur', 'colonne-etroite', 'colonnes', 'ligne-longue', 'debordement', 'marges-vides'].includes(f.id) ? '' : f.msg);
+    const key = f.sev + f.id + (['largeur', 'colonne-etroite', 'colonnes', 'ligne-longue', 'debordement', 'marges-vides', 'cartes', 'cartes-imbriquees'].includes(f.id) ? '' : f.msg);
     if (!merged.has(key)) merged.set(key, { ...f, ws: [] });
     merged.get(key).ws.push(f.pass === 'dark' ? `${f.w} sombre` : `${f.w}`);
   }
@@ -560,6 +595,7 @@ for (const t of targets) {
   console.log('  Largeur utilisée : ' + Object.entries(layouts).map(([w, l]) => `${w} px → ${pct(l.span)} (marges ${l.ml}/${l.mr} px, ${l.maxCols} col. max)`).join(' | '));
   for (const f of list) console.log(`  ${f.sev === 'fort' ? 'FORT       ' : 'À VÉRIFIER '} [${f.id}] (${f.ws.join(', ')}) ${f.msg} → fiche ${f.fiche}`);
   console.log(`  Bilan : ${strong} fort, ${list.length - strong} à vérifier.`);
+  console.log('  Ce bilan ne juge pas le caractère. Ouvrir la capture et répondre : « Cet écran est-il mémorable, et pourquoi ? » (fiche 15, contrôle manuel).');
   report.push({ target: t, type, typeWhy, layouts, findings: list });
 }
 await browser.close();

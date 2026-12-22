@@ -1,7 +1,7 @@
 /** Contrôles K31 à K36 de code_check.mjs : chaque défaut est vu, chaque forme correcte est laissée tranquille. */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -33,4 +33,38 @@ test('JSX : flèches, accolades et propriétés transmises', () => {
   assert.deepEqual(ids('<div className="a" onClick={() => go(1 > 0)}>Ouvrir</div>', 'a.jsx'), ['K32']);
   assert.deepEqual(ids('<label htmlFor="c">Code</label><input id="c" onPaste={(e) => { e.preventDefault(); }} />', 'b.jsx'), ['K34']);
   assert.deepEqual(ids('<button {...props}><svg /></button><input {...field} /><button aria-label={nom}><svg /></button>', 'c.jsx'), []);
+});
+
+const analyse = (fichiers, ...options) => {
+  const dir = mkdtempSync(join(tmpdir(), 'code-check-'));
+  try {
+    for (const [nom, contenu] of Object.entries(fichiers)) { mkdirSync(join(dir, nom, '..'), { recursive: true }); writeFileSync(join(dir, nom), contenu); }
+    return spawnSync(process.execPath, [TOOL, dir, ...options], { encoding: 'utf8' }).stdout;
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+};
+const k10 = (fichiers) => JSON.parse(analyse(fichiers, '--json', '--only', 'K10')).findings.map((f) => f.severity);
+
+test('K10 : titre focalisé par programme accepté, commande sans anneau refusée', () => {
+  const titre = '<h2 className="t" data-screen-title tabIndex={-1}>Objectifs</h2>';
+  assert.deepEqual(k10({ 'a.tsx': titre, 'a.css': '[data-screen-title]:focus { outline: none } .form h2:focus { outline: none }' }), []);
+  assert.deepEqual(k10({ 'a.tsx': titre, 'a.css': '.bouton:focus { outline: none }' }), ['fort']);
+  assert.deepEqual(k10({ 'a.css': '.bouton { outline: none }', 'b.css': ':focus-visible { outline: 3px solid blue }' }), ['à vérifier']);
+  // un onglet hors tabulation (tabindex="-1") reste une commande
+  assert.deepEqual(k10({ 'a.html': '<button class="onglet" tabindex="-1">A</button>', 'a.css': '.onglet:focus { outline: none }' }), ['fort']);
+});
+
+test('bruit écarté : commentaires, formulaires masqués, rapports de tests', () => {
+  assert.deepEqual(ids('/* Chaque <img> reçoit ses dimensions */\n<p>Texte</p>', 'a.tsx'), []);
+  assert.deepEqual(ids('<input type="file" accept="image/*"><img src="a.jpg" alt="A">', 'b.tsx'), ['K35', 'K36']);
+  assert.deepEqual(ids('<form name="avis" netlify hidden><input name="note"></form>'), []);
+  assert.match(analyse({ 'playwright-report/x.css': 'a { transition: all 1s }', '.cache/y.css': 'a { transition: all 1s }', 'z.css': 'a { color: red }' }), /1 fichier\(s\) lus · 0 fort/);
+});
+
+test('affichage : causes regroupées, usage avant décor, détail sur demande', () => {
+  const css = `:root { --a: #000 } a { color: var(--a) } ${'b { color: #123456 } '.repeat(40)}`;
+  const page = { 'a.css': css, 'a.html': '<div onclick="ouvrir()">Ouvrir</div>' };
+  const court = analyse(page), long = analyse(page, '--tout');
+  assert.ok(court.indexOf('K32 × 1') > 0 && court.indexOf('K32 × 1') < court.indexOf('K1  × 40'));
+  assert.ok(court.split('\n').length < 15);
+  assert.equal(long.match(/À VÉRIFIER K1 /g).length, 40);
 });

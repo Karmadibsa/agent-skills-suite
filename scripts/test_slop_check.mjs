@@ -52,6 +52,21 @@ test('premier écran : texte et commandes en excès', async () => {
   assert.equal(plusBas['premier-ecran'], undefined);
 });
 
+test('cartes : page tout en cadres signalée, liste à filets et tableau à déplacer non', async () => {
+  const bloc = (n, extra = '') => Array.from({ length: n }, (_, i) => `<div class="c" ${extra}><h3>Séance ${i}</h3><p>${mots(12)}</p></div>`).join('');
+  const css = '.c{border:1px solid #bbb;padding:16px;margin:12px;min-height:80px}.l{border-bottom:1px solid #bbb;padding:16px;min-height:80px}';
+  const [tout, dedans, liste, kanban] = [
+    await signals('cartes', `<main><h1>Semaine</h1>${bloc(9)}</main>`, css, 'outil'),
+    await signals('imbriquees', `<main><h1>Semaine</h1><p>${mots(80)}</p><div class="c">${bloc(3)}</div></main>`, css, 'outil'),
+    await signals('liste', `<main><h1>Semaine</h1>${bloc(9).replaceAll('class="c"', 'class="l"')}</main>`, css, 'outil'),
+    await signals('kanban', `<main><h1>Semaine</h1>${bloc(9, 'draggable="true"')}</main>`, css, 'outil'),
+  ];
+  assert.equal(tout.cartes, 'fort');
+  assert.equal(tout['cartes-imbriquees'], undefined);
+  assert.equal(dedans['cartes-imbriquees'], 'fort');
+  for (const s of [liste, kanban]) { assert.equal(s.cartes, undefined); assert.equal(s['cartes-imbriquees'], undefined); }
+});
+
 test('code_check annonce les constats tus par slop-ok', async () => {
   const css = join(dir, 'x.css');
   await writeFile(css, 'a { transition: transform 900ms ease-in; /* slop-ok: essai */ }\n@media (prefers-reduced-motion: reduce) { * { transition: none; } }\n');

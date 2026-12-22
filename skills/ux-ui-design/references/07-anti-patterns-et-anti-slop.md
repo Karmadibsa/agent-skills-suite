@@ -60,6 +60,18 @@ Corriger une palette ne suffit pas si la structure reste celle du modèle.
 
 ## 6. Retirer les cartes sans aplatir
 
+**Par défaut, pas de carte.** Un cadre se mérite : l'objet se déplace, se sélectionne, se compare à ses voisins ou flotte au-dessus du reste. Pour chaque cadre, se demander ce qu'on perd en l'enlevant. Rien : l'enlever.
+
+| Contenu | Au lieu d'une carte |
+| --- | --- |
+| Suite d'éléments du même genre | Liste à filets, l'information clé alignée à droite |
+| Chiffres clés | Une ligne de chiffres sans cadre, le principal nettement plus grand |
+| Section d'une page | Titre, espace au-dessus deux fois plus grand qu'en dessous |
+| Réglages | Rangées libellé et contrôle, groupées sous un titre |
+| Message ou aide | Texte à sa place, trait à gauche si besoin |
+| Élément le plus important | Taille et place, pas un cadre de plus |
+
+
 Retour terrain LunAndRun, novembre 2026 [N3]. Quand on retire des cartes : un fond légèrement teinté, des zones claires avec un titre et un filet, jamais une zone dans une zone, une barre latérale sur son propre fond. Sur une capture réduite à 25 %, chaque zone doit se repérer.
 
 ## 7. Bloc court pour les règles d'un projet
