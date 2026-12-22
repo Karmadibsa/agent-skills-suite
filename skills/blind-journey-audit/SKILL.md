@@ -3,7 +3,7 @@ name: blind-journey-audit
 description: Faire auditer une application par une IA qui n'y a pas accès, à partir d'une description textuelle complète du parcours utilisateur (écrans, clics, états), pour obtenir un regard extérieur sur l'UX, l'accessibilité et l'éthique. Pour « fais auditer l'app à l'aveugle », « prépare un prompt d'audit UX pour une autre IA », « regard neuf sur le parcours ». Pour un audit du dépôt avec accès au code, utiliser ux-fundamentals-audit ou full-project-audit.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "transverse-audit-externe"
 ---
@@ -48,10 +48,10 @@ Objectifs : repérer les frictions avant les tests avec de vraies personnes ; cl
 
 # 3. Workflow
 
-1. **Cadrer** : but de l'app, public, valeurs (principes UX, ton, couleurs sémantiques, règles RGPD), parcours à couvrir. Déduire du dépôt d'abord ; demander au plus 3 questions uniquement si un point critique manque.
-2. **Lire le code réel** : routes, écrans, libellés exacts, boutons, états (vide, erreur, chargement, hors ligne), effet de chaque clic. Écrire ce qui existe, pas ce qui est prévu. Noter `fichier:ligne` pour chaque écran dans une liste à part, hors prompt. Un écran non lu est écrit « non décrit », jamais deviné.
-3. **Rédiger** avec `references/01-gabarit-prompt.md`. Pièges volontaires : facultatifs, glissés sans les signaler, listés à part pour mesurer la fiabilité de l'IA.
-4. **Relire avant remise** : aucune URL, aucun identifiant, aucune donnée réelle ; les libellés collent au code ; le prompt est lisible seul. Indiquer en fin de réponse ce qui est Exécuté, Lu dans le code, Non fait.
+1. **Cadrer** : but de l'app, public, valeurs (principes UX, ton, couleurs sémantiques, règles RGPD), parcours à couvrir. Déduire du dépôt d'abord ; demander au plus 3 questions uniquement si un point critique manque. Un à cinq parcours par prompt (les plus fréquents et les plus risqués) ; au-delà, un prompt par parcours ou par rôle. Sans accès au code, partir de captures ou d'un récit de l'utilisateur et l'écrire dans le prompt (« décrit d'après des captures »).
+2. **Lire le code réel** : routes, écrans, libellés exacts, boutons, états (vide, erreur, chargement, hors ligne), effet de chaque clic. Relever aussi la disposition : ordre de haut en bas, ce qui est visible sans défiler sur téléphone, ce qui domine. Écrire ce qui existe, pas ce qui est prévu. Noter `fichier:ligne` pour chaque écran dans une liste à part, hors prompt. Un écran non lu est écrit « non décrit », jamais deviné.
+3. **Rédiger** avec `references/01-gabarit-prompt.md`. Décrire sans juger : un mot comme « confus » ou « bien mis en avant » souffle la réponse.
+4. **Relire avant remise**, puis donner à l'utilisateur le chemin du fichier et la marche à suivre (le coller dans deux IA, rapporter les réponses) : aucune URL, aucun identifiant, aucune donnée réelle ; les libellés collent au code ; le prompt est lisible seul. Indiquer en fin de réponse ce qui est Exécuté, Lu dans le code, Non fait.
 5. **Exploiter** les retours avec `references/02-exploiter-les-retours.md`.
 
 # 4. Garde-fous
