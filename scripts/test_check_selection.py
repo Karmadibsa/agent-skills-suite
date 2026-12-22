@@ -25,7 +25,9 @@ class SelectionTest(unittest.TestCase):
 
     def test_usage(self):
         for query, slug in [("places voisines", "seat-map"), ("objectif trimestriel", "bullet-chart"),
-                            ("annuler une suppression", "snackbar-undo")]:
+                            ("annuler une suppression", "snackbar-undo"),
+                            ("supprimer définitivement", "confirm-destructive"), ("page introuvable", "not-found-page"),
+                            ("fourchette de prix", "dual-range"), ("session expirée", "session-timeout")]:
             with self.subTest(query=query):
                 self.assertEqual(self.find(query)[0], slug)
 

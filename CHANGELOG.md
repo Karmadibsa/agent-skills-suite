@@ -4,6 +4,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Lot 9 : skills relus à l'usage, bibliothèque à 109 composants, README** :
+  - les 28 skills relus à partir de demandes réelles : voies courtes pour les petites demandes, contradictions levées, exemples « faible / juste » ;
+  - nouvelle fiche de sauvegarde et restauration testée ; marches à suivre pour un secret exposé, une page lente et un retour arrière par hébergeur ;
+  - fonction de rétractation en ligne (depuis le 19 juin 2026) dans `legal-compliance` et la porte juridique ;
+  - vingt composants : dix de saisie, dix écrans, états et navigation ;
+  - critère de mouvement réduit corrigé (`playState === 'running'`) ; affichage des contrôles réparé sous Windows ;
+  - README raccourci et illustré, consignes de contribution dans `CONTRIBUTING.md`.
+
 - **Lot 8 : audit de fond des skills (`#257`, `#258`)** :
   - les sept checklists d'étape réécrites, points lisibles par `porte.py`, qui signale désormais un point illisible ;
   - catalogue de squelettes dans `ux-ui-design` : 24 types de sites et d'applications, 91 pages, parcours et états, avec l'outil `squelettes.py` (chercher, comparer, dessiner une maquette, assembler) et ses tests ; fiche `27` « du besoin aux pages » ;

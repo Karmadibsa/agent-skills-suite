@@ -1,6 +1,6 @@
 # Reprendre ici — Agent Skills Suite
 
-Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle session (voir aussi [AGENTS.md](../AGENTS.md) et [.agents/profile.md](../.agents/profile.md)).
+Mise à jour du **22 décembre 2026**. À lire en premier par toute nouvelle session (voir aussi [AGENTS.md](../AGENTS.md) et [.agents/profile.md](../.agents/profile.md)).
 
 ## 1. État réel (branches locales, rien poussé sur `main`/`dev`)
 | Branche | HEAD | Contenu vérifié |
@@ -11,8 +11,8 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 | `chore/lot2-skills-token-efficiency` | `ac32f62` | **Lot 2 fait** : contradictions trio `start-here` / `product-spec-docs` / `orchestrateur`, portes 0–6 et 4 audits résolues (`#260`) ; Tier 1 **~2 691 → ~1 784 tok (−33,7 %)** ; `index-fiches.md` **~8 416 → ~6 130 tok (−27,2 %)**, couverture **27/27 skills** (`#53`, `#54`). |
 | `chore/lot3-prototype-da-abc` | `51f236d` | Prototype DA isolé (`docs/da/prototype-lot3/`). **Rejeté / mis en pause par Axel** : ne pas intégrer dans `website/`. |
 | `chore/lot4-skills-docs-finish` | `a19defc` | Consolidation skills (`#259` KPI, 4ᵉ test anti-variante), évals déclenchement **11/11 triggers OK**, sync `~/.claude/skills/` **28/28**, passation (`AGENTS.md`, `HANDOFF.md`, `CHANGELOG.md`, `trace-waterfall.html`). |
-| `chore/lot5-skills-detecteur` | **courant** | Lots 5 à 8 : hero, cadrage, site complet, puis audit de fond (checklists, squelettes, fiches réécrites). Voir `CHANGELOG.md`. |
-| `nettoyage/*` (quatre) | locales | Nettoyage fait en parallèle, **fusionné** dans la branche courante le 22 décembre. Dossiers `../wt-*` encore présents. |
+| `chore/lot5-skills-detecteur` | **courant** | Lots 5 à 9 : hero, cadrage, site complet, audit de fond, puis relecture des 28 skills, 109 composants et README. Voir `CHANGELOG.md`. |
+| `nettoyage/*` (quatre), `lot9/*` (cinq) | locales | **Fusionnées** dans la branche courante le 22 décembre. Dossiers `../wt-*` et `../wt9-*` encore présents. |
 | `feat/vitrine-correction` | `f4d5ee4` | Essai d'accueil **en pause** : jugé trop chargé. Ne pas reprendre tel quel ; il liste toutefois les 28 skills (24 sur les autres branches). |
 
 ## 2. Vérifications exécutées & baseline tokens
@@ -29,6 +29,8 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
   - `skills/start-here/references/index-fiches.md` : `292` l. · `34 480` car. · `4 714` mots · **~`6 128` tok** (27/27 skills).
   - Total `SKILL.md` (28) : `2 757` l. · `40 059` mots · **~`52 075` tok**.
 - **Non fait** : évals LLM avec juge IA (`--sans-juge` utilisé pour ce lot de déclenchement) et 2 cas restants des 13 descriptions condensées (`PR-1`/`PR-9` `presentation-html`, `ORC-1` `orchestrateur`) ; mise à jour du cache Playwright `chromium_headless_shell-1255` (`1243` présent, contourné via `SMOKE_CHANNEL=chrome`).
+
+- **À relire avant publication** (Lot 9) : article 1-1 de la LCEN, articles L221-21 et D221-5 (rétractation) et L122-5 du CPI, établis sur sources secondaires car Légifrance refuse la lecture automatique. Les 20 nouveaux composants n'ont pas été essayés au lecteur d'écran ni sur un vrai téléphone.
 
 ## 3. Règles du propriétaire (Axel)
 - **Priorité** : terminer et éprouver d'abord les **skills**, avant de reprendre la DA, le logo et la vitrine (`website/`).

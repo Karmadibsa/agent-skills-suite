@@ -665,7 +665,9 @@ window.COMPONENT_CATALOG = [
     "terms": [
       "snackbar with undo",
       "toast with action",
-      "undo pattern"
+      "undo pattern",
+      "annuler une suppression",
+      "rétablir"
     ],
     "what": "Après une action, un court message en bas de l'écran confirme ce qui s'est passé et propose « Annuler » pendant quelques secondes.",
     "use": "Suppression, archivage, déplacement : remplace la fenêtre « Êtes-vous sûr ? ».",
@@ -2800,6 +2802,7 @@ window.COMPONENT_CATALOG = [
       "confirm dialog",
       "delete modal",
       "confirmer la suppression",
+      "supprimer définitivement",
       "type to confirm"
     ],
     "question": "Qu’est-ce que je perds exactement si je confirme ?",
