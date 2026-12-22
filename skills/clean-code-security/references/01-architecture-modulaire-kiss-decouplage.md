@@ -1,7 +1,5 @@
 # 01 — Architecture Modulaire, KISS & Découplage Métier/UI
 
-Statut : Référentiel Code Propre, Sécurité & Git V2.0 · Skill : clean-code-security
-
 ## 1. Principe KISS Avant Tout (Keep It Simple, Stupid — Kelly Johnson) [N4]
 
 ### Sources & Principes Directeurs
@@ -10,15 +8,15 @@ Le principe KISS, formulé à l'origine par l'ingénieur aéronautique Kelly Joh
 
 ### Règles Opérationnelles (DO)
 
-- Rechercher la simplicité directe : Choisir systématiquement la solution la plus simple qui résout proprement et intégralement le problème actuel sans anticiper des besoins hypothétiques (YAGNI - You Aren't Gonna Need It).
+- Choisir la solution la plus simple qui résout tout le problème actuel, sans anticiper des besoins hypothétiques (YAGNI, « tu n'en auras pas besoin »).
 
-- Appliquer la Règle des 3 Occurrences (Rule of Three — Martin Fowler) [N4] : Repère heuristique pour éviter l'abstraction prématurée. Deux blocs d'ingénierie similaires peuvent rester simples ou être explicitement commentés ; ne factoriser une abstraction générique ou créer un composant réutilisable qu'à partir de la 3e duplication réelle dans le code.
+- Règle des 3 occurrences (Rule of Three — Martin Fowler) [N4] : Repère contre l'abstraction prématurée. Deux blocs similaires peuvent rester simples ou être explicitement commentés ; ne factoriser une abstraction générique ou créer un composant réutilisable qu'à partir de la 3e duplication réelle dans le code.
 
 - Adopter des dépendances frugales : Avant d'ajouter un package externe (npm, pip, cargo), évaluer la bibliothèque standard du langage. Si la fonctionnalité s'implémente en moins de 10 à 15 lignes de code natif, privilégier l'écriture interne pour réduire la surface d'attaque et la dette de maintenance.
 
 ### Pratiques Interdites (DON'T)
 
-- Sur-ingénierie générée ou amplifiée par IA : Interdiction de multiplier les couches d'abstraction inutiles (ex: Controller → Service → Manager → Factory → Repository) pour une simple opération CRUD sur une base de données locale ou une entité basique.
+- Couches inutiles, souvent ajoutées par une IA : pas de chaîne Controller → Service → Manager → Factory → Repository pour un simple CRUD.
 
 - Résolution de problèmes futurs inexistants : Ne pas concevoir d'architectures distribuées, de systèmes d'évènements complexes ou de modèles de données ultra-génériques "au cas où" le besoin évoluerait dans plusieurs mois.
 
@@ -26,7 +24,7 @@ Le principe KISS, formulé à l'origine par l'ingénieur aéronautique Kelly Joh
 
 ### Sources & Principes Directeurs
 
-Inspirée par la séparation des préoccupations (Separation of Concerns) d'Edsger Dijkstra et formalisée par la Clean Architecture, cette règle impose une isolation claire entre la logique métier pure, le stockage de données et les mécanismes de présentation. La granularité du découpage (domain/, data/, ui/) doit s'adapter à la taille du projet : sur un petit script ou outil local simple, un fichier domaine dédié au sein d'un dossier plat suffit sans imposer une arborescence lourde.
+D'après la séparation des préoccupations (Edsger Dijkstra) et la Clean Architecture : isoler la logique métier, le stockage et la présentation. La granularité du découpage (domain/, data/, ui/) doit s'adapter à la taille du projet : sur un petit script ou outil local simple, un fichier domaine dédié au sein d'un dossier plat suffit sans imposer une arborescence lourde.
 
 ### Découpage Architecturel en 3 Zones
 
@@ -54,11 +52,11 @@ Inspirée par la séparation des préoccupations (Separation of Concerns) d'Edsg
 
 ### Exemples de Structuration
 
-| Zone Architecturelle | Responsabilités Autorisées | Éléments Stricte ment Interdits |
+| Zone | Responsabilités | À ne pas y mettre |
 | --- | --- | --- |
 | domain/ | Calculs d'éligibilité, règles d'arrondi, règles métier RM-XX, structures de données | Imports react, vue, fetch, axios, requêtes SQL, manipulation du DOM |
 | data/ | Mappings ORM, requêtes SQL, clients HTTP, lecture/écriture de fichiers | Logique de présentation visuelle, calculs de business rules complexes |
-| ui/ | Rendement JSX/HTML, bindings d'événements, états d'animation, feedback visuel | Calculs financiers directes, requêtes SQL, logique métier globale |
+| ui/ | Rendement JSX/HTML, bindings d'événements, états d'animation, feedback visuel | Calculs financiers, requêtes SQL, logique métier |
 
 ### Pratiques Interdites (DON'T)
 
@@ -76,11 +74,11 @@ Conforme à la norme ISO/IEC 25010 sur la qualité et la maintenabilité du logi
 
 #### Normes de Nommage
 
-- Fonctions et Méthodes : Utiliser impérativement la structure verbe + objet exprimant clairement l'intention métier.
+- Fonctions et méthodes : verbe + objet, qui dit l'intention métier.
 
 - Exemples recommandés : calculateCommittedBudget(), importBankCsv(), anonymizeUser().
 
-- Variables Booléennes : Préfixer obligatoirement par un verbe d'état (is, has, can, should).
+- Booléens : préfixe d'état (`is`, `has`, `can`, `should`), selon les usages du langage.
 
 - Exemples recommandés : isEligible, hasPendingOrders, canExecuteOperation.
 
@@ -117,7 +115,7 @@ function processOrder(order) {
 
 #### Constantes Nommées
 
-- Remplacer systématiquement tout nombre, valeur magique ou chaîne littérale par une constante nommée et documentée en majuscules (UPPER_SNAKE_CASE).
+- Remplacer les valeurs « magiques » (nombre ou chaîne dont le sens ne se voit pas) par une constante nommée, selon la casse habituelle du langage (souvent `UPPER_SNAKE_CASE`).
 
 - Exemple : Préférer ORDER_STATUS.PAID à 3, et ONE_DAY_IN_MS à 86400000.
 
@@ -131,7 +129,7 @@ function processOrder(order) {
 
 ### Sources & Principes Directeurs
 
-La gestion des erreurs ne doit jamais être un traitement secondaire. Un système robuste doit anticiper les défaillances et fournir des contextes précis pour le débogage et l'expérience utilisateur sans compromettre la sécurité.
+Prévoir les échecs et donner un contexte utile au débogage et à l'utilisateur, sans rien révéler de sensible.
 
 ### Règles Opérationnelles (DO)
 
@@ -141,7 +139,7 @@ La gestion des erreurs ne doit jamais être un traitement secondaire. Un systèm
 
 - Pannes Techniques Inattendues : Épuisement du stockage, coupure réseau, panne d'infrastructure. Elles doivent être capturées et converties en exceptions contrôlées.
 
-- Objets d'Erreur Structurés : Renvoyer ou lever des erreurs contenant une structure riche et exploitable :
+- Objets d'erreur structurés, exploitables par le code (exemple fictif ; format d'API : `api-data-architecture` fiche `02`) :
 
 ```
 {
@@ -157,20 +155,20 @@ La gestion des erreurs ne doit jamais être un traitement secondaire. Un systèm
 
 ### Pratiques Interdites (DON'T)
 
-- Blocs Catch Muets : Interdiction absolue d'avaler silencieusement une erreur avec un bloc catch (e) {} vide.
+- `catch (e) {}` vide : une erreur avalée devient une corruption muette.
 
-- Logging Simple Non Traité : Ne pas se contenter d'un simple console.log(e) sans réémission, transformation ou remontée d'information structurée à l'utilisateur ou au système de supervision.
+- `console.log(e)` seul, sans relancer, convertir ou informer l'utilisateur ou la supervision.
 
 ## 5. Grille de Validation QA (7 Points de Contrôle)
 
-Chaque revue de code ou validation de PR (Pull Request) doit obligatoirement valider la grille d'évaluation ci-dessous :
+À passer en revue de code. Les seuils sont des signaux : un écart justifié est permis.
 
 | N° | Point de Contrôle QA | Critère d'Acceptation | Validation |
 | --- | --- | --- | --- |
 | 1 | Testabilité Métier Pure | 100 % de la logique domain/ est exécutable via des tests unitaires sans monter de composant UI ni initialiser de DOM. | [ ] |
 | 2 | Absence de Sur-Abstraction | Moins de 3 occurrences similaires ne génèrent pas d'interface ou de classe abstraite prématurée. | [ ] |
 | 3 | Application des Guard Clauses | Aucune fonction ne comporte plus de 3 niveaux d'indentation imbriqués (if/for). | [ ] |
-| 4 | Constantes Nommées | Aucune valeur littérale (« magic number » ou string en dur) n'est présente dans la logique conditionnelle. | [ ] |
+| 4 | Constantes Nommées | Aucune valeur « magique » dont le sens ne se voit pas. | [ ] |
 | 5 | Gestion des Erreurs | Aucun bloc catch vide ou réduit à un simple log passif n'existe dans le code. | [ ] |
 | 6 | Taille des Fonctions | Aucune fonction ne dépasse 50 lignes sans justification explicite (parseur, dispatch switch). | [ ] |
 | 7 | Alignement du Nommage | Les identifiants respectent la convention verbe + objet et le vocabulaire du glossaire métier. | [ ] |

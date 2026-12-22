@@ -31,7 +31,7 @@ Complète `01` (KISS) et `04` (SOLID mesuré). Avant d'ajouter une couche, une f
 
 ## 5. Résilience & fiabilité mesurable (`[RES-01..03]`, `[REL-01..02]`)
 
-| Situation | Mécanisme obligatoire | Condition / exception |
+| Situation | Mécanisme | Condition / exception |
 |---|---|---|
 | Appel HTTP/DB/IA sortant | **[RES-01]** `timeout` borné + réessai sur `429`/`502`/`503` seulement | **Jamais** de retry automatique sur `POST`/mutation sans clé d'idempotence |
 | Dépendance instable | **[RES-02]** Coupe-circuit (*circuit breaker*) + cloisonnement des pools | Laisser un demi-état de sondage (*half-open*) pour rétablir le trafic automatiquement |

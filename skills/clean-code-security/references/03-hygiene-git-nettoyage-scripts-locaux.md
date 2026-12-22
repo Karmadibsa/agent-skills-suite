@@ -1,20 +1,18 @@
-# 03 — Hygiène Git, Nettoyage des Fichiers Morts & Scripts de Lancement Local (Version 2.0)
-
-Statut : Référentiel Code Propre, Sécurité & Git V2.0 · Skill : clean-code-security.
+# 03 — Hygiène Git, Nettoyage des Fichiers Morts & Scripts de Lancement Local
 
 ## 1. Zéro Fichier Mort & Nettoyage Systématique du Dépôt [N4]
 
 ### Le problème courant des IA
 
-Lorsqu'une IA refond un module, elle a tendance à renommer l'ancien fichier en app_old.js, component_backup.tsx, style_v2.css ou à laisser 200 lignes de code commenté « au cas où ». En quelques semaines, le dépôt devient illisible, la dette technique explose et les agents d'exécution ultérieurs finissent par lire, modifier ou importer les mauvais fichiers.
+Une IA qui refait un module a tendance à garder `app_old.js`, `component_backup.tsx` ou 200 lignes commentées « au cas où ». Vite, on lit ou modifie le mauvais fichier.
 
-### Règles impératives (DO)
+### À faire
 
-- Git est la seule archive : Supprimer immédiatement tout fichier remplacé (git rm) au lieu de le renommer avec des suffixes toxiques (*_old, *_backup, *_copy, *_v2). L'historique des commits permet de restaurer n'importe quelle version antérieure à tout moment.
+- Git est l'archive : supprimer un fichier remplacé (`git rm`) au lieu de le renommer en `*_old`, `*_backup`, `*_copy` ou `*_v2`. Ne pas supprimer un fichier non suivi par Git sans accord : rien ne permettrait de le retrouver.
 
-- Zéro code mort commenté : Ne jamais laisser de blocs de code commentés dans les fichiers versionnés. Si une fonctionnalité est désactivée, elle doit être supprimée du code source.
+- Pas de code commenté dans les fichiers versionnés : une fonctionnalité retirée est supprimée.
 
-- Nettoyage sécurisé du dépôt (Sécurité Git) : Ne jamais utiliser la commande git clean -fdx aveuglément (risque majeur de suppression définitive de vos fichiers .env contenant vos clés d'API locales ou une base de données locale SQLite non suivie). Privilégier des commandes ciblées de suppression d'artefacts (ex. rimraf ou scripts de nettoyage explicites dans package.json / Makefile).
+- Nettoyage sécurisé du dépôt (Sécurité Git) : Ne pas lancer `git clean -fdx` à l'aveugle : il efface définitivement les fichiers ignorés, dont `.env` et une base SQLite locale. Privilégier des commandes ciblées de suppression d'artefacts (ex. rimraf ou scripts de nettoyage explicites dans package.json / Makefile).
 
 - Suppression des imports et fichiers orphelins : Vérifier après chaque refactorisation qu'aucun composant, utilitaire, type ou feuille de style inutilisé ne persiste dans l'arborescence src/.
 
@@ -66,7 +64,7 @@ cypress/screenshots/
 
 ### Modèle de .gitattributes minimal (Normalisation multi-OS)
 
-Afin de garantir des fins de ligne cohérentes quel que soit le système d'exploitation et d'éviter que start.sh ne devienne inexécutable sous Linux/macOS après une modification effectuée sous Windows (erreurs de caractères \r\n), inclure obligatoirement un fichier .gitattributes à la racine :
+Si le dépôt contient des scripts utilisés sur plusieurs systèmes, ajouter un `.gitattributes` à la racine pour qu'un `start.sh` modifié sous Windows reste exécutable sous Linux et macOS (fins de ligne `\r\n`) :
 
 ```
 # Normalisation automatique des fins de ligne
@@ -82,13 +80,15 @@ Afin de garantir des fins de ligne cohérentes quel que soit le système d'explo
 
 ### Principe d'accessibilité
 
-N'importe quel développeur, auditeur ou testeur qui clone le projet doit pouvoir lancer l'application complète en local en une seule commande ou un simple double-clic, sans avoir à lire trois pages de documentation de configuration.
+Qui clone le projet doit pouvoir le lancer avec une commande ou un double-clic.
 
-### Livrables obligatoires à la racine du dépôt
+### Scripts à la racine (application à lancer en local)
+
+Les exemples ci-dessous visent un projet Node.js avec Vite (port 5173) ; adapter la commande et le port. Une bibliothèque ou un site sans serveur n'en a pas besoin.
 
 #### 1. Environnement Windows (start.bat)
 
-Script d'automatisation vérifiant les prérequis, gérant les dépendances et exécutant l'application :
+Vérifie les prérequis, installe les dépendances et démarre :
 
 ```
 @echo off
@@ -128,7 +128,7 @@ exit /b 0
 
 #### 2. Environnement Linux / macOS (start.sh)
 
-Script Shell rigoureux (chmod +x start.sh) sécurisé par set -euo pipefail :
+Exécutable (`chmod +x start.sh`), avec `set -euo pipefail` :
 
 ```
 #!/usr/bin/env bash
@@ -161,9 +161,9 @@ echo ""
 exec npm run dev
 ```
 
-#### 4. Commandes standardisées (package.json / Makefile)
+#### 3. Commandes standardisées (package.json / Makefile)
 
-Exposer systématiquement les quatre commandes canoniques suivantes :
+Proposer ces quatre commandes quand elles ont un sens :
 
 | Commande | Rôle & Action | Exécuté en arrière-plan |
 | --- | --- | --- |
@@ -189,11 +189,11 @@ Exemple d'implémentation dans package.json :
 
 ### Commits atomiques
 
-Un commit doit représenter une seule modification logique cohérente. Il convient de bannir les commits monolithiques regroupant des dizaines de fichiers modifiés aux fins de refactoring, de nouvelles fonctionnalités et de corrections de bugs simultanées.
+Un commit porte une seule modification logique ; ne pas mélanger refactoring, fonctionnalité et correction.
 
 ### Convention de messages (Conventional Commits 1.0.0)
 
-La rédaction des commits doit suivre strictement la structure <type>(<périmètre>): <description> avec l'ensemble des types standards définis par la spécification Conventional Commits 1.0.0 (feat, fix, refactor, perf, test, docs, build, ci, chore, style) :
+Structure `<type>(<périmètre>): <description>`. La [spécification 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) définit `feat` et `fix` et autorise d'autres types, comme ceux de la convention Angular (`build`, `chore`, `ci`, `docs`, `style`, `refactor`, `perf`, `test`) :
 
 - feat(budget): ajout de l'import CSV avec prévisualisation
 
@@ -213,17 +213,19 @@ La rédaction des commits doit suivre strictement la structure <type>(<périmèt
 
 ### Protection de la branche principale
 
-- Interdiction de commiter directement sur main ou master.
+À plusieurs, ou quand `main` part en production automatiquement :
 
-- Création de branches thématiques normées (feat/nom-feature, fix/nom-bug).
+- pas de commit direct sur `main` ;
 
-- Validation obligatoire des tests unitaires et du linter avant l'acceptation de toute Pull Request ou Fusion.
+- branches nommées `feat/nom` ou `fix/nom` ;
+
+- tests et linter au vert avant de fusionner.
+
+Seul sur un petit projet, commiter sur `main` peut suffire ; suivre l'usage du dépôt.
 
 ## 4. Grille de Validation QA Propreté & Lancement
 
-Contrôle de conformité obligatoire avant chaque jalon de livraison (7 points clés) :
-
-#
+Avant une livraison, pour les points qui ont un objet :
 
 | # | Point de contrôle | Critère d'acceptation | Validé |
 | --- | --- | --- | --- |

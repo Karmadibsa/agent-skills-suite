@@ -10,8 +10,8 @@ Complète `00-builds-semver-ci-rollback.md` pour garantir que le code validé en
 ## 1. Builds reproductibles & provenance (`[REP-01..02]`)
 
 - **[REP-01] Graphe de dépendances et outillage verrouillés (`#144`)** [N4] :
-  - Commiter le fichier verrou et imposer l'installation stricte en CI (`npm ci`, `pnpm install --frozen-lockfile`, `uv sync --frozen`, `pip install --require-hashes`, `cargo build --locked`).
-  - Épingler les versions de runtimes (`.nvmrc`, `.python-version`) et des actions CI (version majeure figée ou SHA de commit pour les pipelines sensibles).
+  - Commiter le fichier verrou et imposer l'installation stricte en CI (`npm ci`, `pnpm install --frozen-lockfile`, `uv sync --locked`, `pip install --require-hashes`, `cargo build --locked`).
+  - Épingler les versions de runtimes (`.nvmrc`, `.python-version`) et des actions CI (SHA de commit complet, voir fiche `00`).
 - **[REP-02] Promotion d'artefact immuable (`#144`)** [N4] : compiler une fois, calculer et journaliser l'empreinte (`SHA-256`) de l'artefact produit, puis promouvoir **ce même artefact** de staging vers production en injectant uniquement la configuration d'exécution — jamais un second build qui ré-installe des paquets différents. Générer manifeste de dépendances (SBOM CycloneDX/SPDX) en rigueur `stricte` (`oss-governance`).
 
 ## 2. Configuration, secrets & feature flags (`[CFG-01..02]`)

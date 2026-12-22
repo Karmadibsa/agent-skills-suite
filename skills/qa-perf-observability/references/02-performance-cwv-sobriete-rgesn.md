@@ -1,10 +1,8 @@
-# 02 — Performance Core Web Vitals, Sobriété Numérique (RGESN) & Résilience Offline (V2.0)
-
-Statut : Référentiel QA, Performance & Sobriété V2.0 · Skill : qa-perf-observability
+# 02 — Performance Core Web Vitals, Sobriété Numérique (RGESN) & Résilience Offline
 
 ## 1. Performance Web & Budgets de Ressources (Google Core Web Vitals) [N4]
 
-La performance Web conditionne directement la qualité de l'expérience utilisateur et le référencement. L'analyse des performances s'appuie sur la mesure des Google Core Web Vitals au 75e percentile (p75 — Mobile et Desktop) sur des profils d'appareils mobiles et desktop standard. L'évaluation s'appuie prioritairement sur des outils gratuits (Chrome DevTools, PageSpeed Insights, et la bibliothèque JavaScript officielle web-vitals).
+La performance agit sur l'expérience et le référencement. Mesurer les Core Web Vitals au 75e percentile (p75), sur mobile et ordinateur, avec des outils gratuits (Chrome DevTools, PageSpeed Insights, et la bibliothèque JavaScript officielle web-vitals).
 
 ### 1.1 Metrics Clés Core Web Vitals (Seuils p75)
 
@@ -16,29 +14,29 @@ La performance Web conditionne directement la qualité de l'expérience utilisat
 
 - INP (Interaction to Next Paint) : <= 200 ms
 
-- Mesure la réactivité globale de l'interface utilisateur lors de toutes les interactions (clics, appuis, saisies au clavier) durant tout le cycle de vie de la page. Note : L'INP a officiellement remplacé le FID (First Input Delay) en mars 2024. Le TBT (Total Blocking Time) mesuré en laboratoire ne constitue qu'un proxy partiel de l'INP réel subit sur le terrain.
+- Mesure la réactivité globale de l'interface utilisateur lors de toutes les interactions (clics, appuis, saisies au clavier) durant tout le cycle de vie de la page. Note : L'INP a officiellement remplacé le FID (First Input Delay) en mars 2024. Le TBT (Total Blocking Time) mesuré en laboratoire n'est qu'un indice partiel de l'INP réel.
 
-- Objectif interne strict : < 100 ms (aligné sur le seuil d'attention immédiate de Doherty).
+- Objectif plus exigeant, si le projet le choisit : moins de 100 ms (seuil au-delà duquel une réaction n'est plus perçue comme instantanée, [NN/g](https://www.nngroup.com/articles/response-times-3-important-limits/)).
 
 - CLS (Cumulative Layout Shift) : <= 0,1
 
 - Évalue la stabilité visuelle de la page en calculant le cumul des décalages d'infrastructures inattendus.
 
-- Objectif interne strict : 0.0 (aucun saut de mise en page après le premier affichage).
+- Objectif plus exigeant : 0 (aucun saut après le premier affichage).
 
 ### 1.2 Budgets de Ressources Recommandés (Chargement Initial)
 
-Afin de préserver des temps d'analyse CPU et de transfert réseau optimaux, toute application doit respecter le budget de taille de ressources suivant :
+Repères de départ [N5] pour un site ou une application web. Les adapter au projet, à sa direction artistique et noter le choix.
 
 - JavaScript Initial (Bundle principal) :
 
 - Taille cible compressée (gzip / brotli) : < 150–200 Ko (repère clé de sobriété numérique et d'efficacité de chargement).
 
-- Règle d'éco-conception : Interdiction d'ajouter des dépendances lourdes (ex. Moment.js, Lodash complet) pour des besoins ponctuels pouvant être résolus en JS natif. Utiliser le code-splitting dynamique par route.
+- Pas de dépendance lourde (Moment.js, Lodash complet) pour un besoin que le JavaScript natif couvre. Découper le code par route.
 
 - Polices Web (Typography) :
 
-- Format accepté : WOFF2 exclusivement (compression maximale).
+- Format WOFF2.
 
 - Optimisation : Sous-ensemblement latin (unicode-range), application de la propriété font-display: swap pour prévenir le texte invisible (FOIT).
 
@@ -50,25 +48,19 @@ Afin de préserver des temps d'analyse CPU et de transfert réseau optimaux, tou
 
 - Dimensionnement : Attributs width et height explicitement déclarés en HTML pour réserver l'espace visuel et annuler le CLS.
 
-- Chargement différé : loading="lazy" obligatoire sur toutes les images sous la ligne de flottaison (below the fold).
+- Chargement différé : `loading="lazy"` sur les images hors du premier écran (jamais sur l'image principale).
 
 ### 1.3 Performance Base de Données & Backend
 
-La performance côté client repose sur des réponses backend rapides et prévisibles.
-
-- Élimination stricte des requêtes N+1 :
-
-- Interdiction de charger des sous-ressources dans une boucle d'itération (for / forEach).
-
-- Exécution obligatoire de requêtes jointes (eager loading via ORM) ou de requêtes d'agrégation unique.
+- Pas de requêtes N+1 : ne pas charger des sous-ressources une par une dans une boucle ; utiliser une jointure, un chargement groupé ou une agrégation (`api-data-architecture` fiche `05`).
 
 - Gestion des volumes de données affichés :
 
-- Toute liste ou tableau dépassant 100 éléments doit mettre en œuvre une virtualisation d'affichage (DOM virtualization) ou une pagination côté serveur (limit/offset ou pagination par curseur).
+- Au-delà d'une centaine d'éléments, mesurer et envisager la pagination côté serveur (curseur ou limit/offset) ou la virtualisation de l'affichage.
 
 ## 2. Sobriété Numérique & Éco-conception (Référentiel RGESN) [N3]
 
-Le Référentiel Général d'Éco-conception de Services Numériques (RGESN version 2024 — DINUM/Arcep), piloté par la DINUM et l'Arcep, est un guide de bonnes pratiques structuré en familles de critères méthodologiques (sobriété réseau/CPU, compatibilité avec le matériel ancien, pause des animations lors du masquage d'onglet) et non un algorithme de calcul d'un seuil carbone chiffré universel.
+Le Référentiel Général d'Éco-conception de Services Numériques (RGESN version 2024 — DINUM/Arcep), piloté par la DINUM et l'Arcep, est un guide de bonnes pratiques organisé en familles de critères (sobriété réseau/CPU, compatibilité avec le matériel ancien, pause des animations lors du masquage d'onglet) et non un algorithme de calcul d'un seuil carbone chiffré universel.
 
 ### 2.1 Architecture Frugale & Local-First
 
@@ -80,11 +72,11 @@ Le Référentiel Général d'Éco-conception de Services Numériques (RGESN vers
 
 ### 2.2 Annulation des Traitements Inutiles en Arrière-Plan
 
-- Suppression du Polling HTTP agressif : Interdiction d'émettre des requêtes répétitives à fréquence fixe sans condition d'activité. Remplacer par des architectures événementielles (WebSockets, Server-Sent Events) si nécessaire, ou des rafraîchissements manuels à la demande.
+- Pas d'interrogation répétée du serveur sans condition d'activité : rafraîchir à la demande, ou pousser les événements (WebSockets, Server-Sent Events) si nécessaire.
 
 - Mise en pause lors du changement d'onglet : Écouter l'événement document.visibilityState.
 
-- Lorsque l'état bascule sur 'hidden', les timers, animations CSS/JS, flux de données en temps réel et cycles de pré-chargement doivent immédiatement être suspendus.
+- Quand l'état passe à `hidden`, suspendre les timers, animations, flux en direct et préchargements devenus inutiles (sauf ce qui doit continuer : audio, synchronisation en cours).
 
 ### 2.3 Sobriété Matérielle & Compatibilité Long terme
 
@@ -94,31 +86,15 @@ Le Référentiel Général d'Éco-conception de Services Numériques (RGESN vers
 
 ## 3. Résilience Réseau & Mode Hors Connexion (Offline-First) [N3 / N4]
 
-Une application web moderne doit continuer de fonctionner de manière dégradée mais stable face aux variations de connectivité (réseau instable, mode avion, zones blanches).
+Toute application web doit supporter un réseau instable sans perdre la saisie ni rester bloquée. Le mode hors ligne complet (sections 3.2) ne s'impose que si le besoin le demande.
 
-```
-         +-------------------------------------------------------+
-         |           Détection État Réseau (online/offline)      |
-|---|
-                                     |
-                    +----------------+----------------+
-                    |                                 |
-            [ En Ligne (Online) ]             [ Hors Ligne (Offline) ]
-                    |                                 |
-       +------------+------------+       +------------+------------+
-       | Recommandation réseau   |       | Activation mode dégradé |
-       | Timeout Fetch (Abort)   |       | Bandeau d'information   |
-       | Synchro file d'attente  |       | Lecture seule (Cache)   |
-       +-------------------------+       +-------------------------+
-```
-
-### 3.1 Détection Dynamique et Atténuation des Interruption Network
+### 3.1 Détection et délais
 
 - Écoute active des indicateurs de connexion : Surveillance continue via window.addEventListener('online') et window.addEventListener('offline').
 
-- Gestion stricte du Timeout Réseau :
+- Délais :
 
-- Toute requête réseau (fetch / axios) doit obligatoirement être associée à un AbortController définissant un délai d'expiration explicite (ex. 5 000 ms).
+- Donner à chaque requête un délai maximal explicite (`AbortController`), adapté à l'opération (ex. 5 s pour une lecture ; plus long pour un envoi de fichier).
 
 - Une requête ne répondant pas dans la fenêtre impartie doit échouer proprement sans bloquer le fil d'exécution JavaScript.
 
@@ -146,7 +122,7 @@ Une application web moderne doit continuer de fonctionner de manière dégradée
 
 - Vérification et demande explicite de persistance du stockage local via l'API navigator.storage.persist() pour prémunir les données hors ligne contre la purge automatique du navigateur.
 
-- Mise en œuvre d'une règle claire de gestion des conflits (ex. Last-Write-Wins ou validation utilisateur ciblée).
+- Règle de conflit écrite (ex. Last-Write-Wins ou choix de l'utilisateur ; `api-data-architecture` fiche `05`).
 
 ### 3.3 Profilage mémoire RAM & détection de fuites (`[MEM-01..02]`)
 
@@ -161,7 +137,7 @@ Une application web moderne doit continuer de fonctionner de manière dégradée
 
 ## 4. Grille de Validation QA Performance & Sobriété
 
-La grille ci-dessous constitue le protocole de recette technique à exécuter avant toute livraison en environnement de production.
+Avant une mise en production, pour les points qui ont un objet (seuils : sections 1 à 3).
 
 | N° | Point de Contrôle | Domaine | Critères d'Acceptation & Seuils | Méthode / Outil de Test |
 | --- | --- | --- | --- | --- |
@@ -170,7 +146,7 @@ La grille ci-dessous constitue le protocole de recette technique à exécuter av
 | 03 | Optimisation des Polices & Images | Assets Web | Polices WOFF2 uniquement avec font-display: swap. Images au format AVIF/WebP avec width/height définis et loading="lazy". | Audits Lighthouse / Developer Tools (Network Tab) |
 | 04 | Absence de Requêtes N+1 | Backend & BDD | Aucune boucle exécutant des appels SQL/API séquentiels. Chargement groupé ou jointures vérifiés sur les API complexes. | Profiler ORM / Logs Backend / Network Tracing |
 | 05 | Veille CPU & Mise en Pause | Sobriété (RGESN 2024) | Arrêt complet des animations JS, timers et requêtes de polling lorsque l'onglet est masqué (visibilityState === 'hidden'). | Chrome DevTools (Performance & Rendering Tab) |
-| 06 | Résilience Réseau & Timeout | Robustesse | Tous les appels fetch comportent un AbortController (timeout max 5s). Présence d'un bandeau discret non bloquant si perte de réseau. Simulation DevTools (« Offline » / « Slow 3G »). | Simulation "Offline" & "Slow 3G" dans DevTools |
+| 06 | Résilience Réseau & Timeout | Robustesse | Chaque requête a un délai maximal. Bandeau discret en cas de perte de réseau. Simulation DevTools (« Offline » / « Slow 3G »). | Simulation "Offline" & "Slow 3G" dans DevTools |
 | 07 | Comportement Offline-First | Résilience | Consultation continue des données en cache local. File d'attente bornée des mutations, gestion du cycle de vie du SW/cache et vérification de la persistance via navigator.storage.persist(). | Test fonctionnel en mode Avion sur appareil cible |
 | 08 | Empreinte Mémoire & Fuites | Stabilité RAM | Aucune croissance continue des objets retenus après 5 à 10 cycles d'ouverture/navigation (`[MEM-01]`) ; observers, timers et `ObjectURL` libérés au démontage (`[MEM-02]`). | Protocole 3 clichés (DevTools Memory / `--heap-prof`) |
 
@@ -180,7 +156,7 @@ La grille ci-dessous constitue le protocole de recette technique à exécuter av
 
 | N° | Point | Critère | Méthode |
 | --- | --- | --- | --- |
-| 1 | Core Web Vitals des pages clés au téléphone | LCP < 2,5 s, INP < 200 ms, CLS < 0,1 au p75 (ou en laboratoire si pas de données réelles, en le disant) | PageSpeed Insights, Lighthouse en profil mobile |
+| 1 | Core Web Vitals des pages clés au téléphone | LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 au p75 (ou en laboratoire si pas de données réelles, en le disant) | PageSpeed Insights, Lighthouse en profil mobile |
 | 2 | Photos | Vignettes aux dimensions d'affichage, format moderne (AVIF ou WebP), chargement différé hors écran | Inspection réseau |
 | 3 | Scripts | Chargés à la demande, aucun script tiers inutile au premier affichage | Onglet Couverture, poids transféré |
 | 4 | Hors ligne | Cache hors ligne cohérent avec les fichiers réellement servis | Test en mode avion |

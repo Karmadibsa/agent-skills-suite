@@ -3,7 +3,7 @@ name: release-deployment
 description: Référentiel de mise en version (SemVer 2.0.0), de builds reproductibles, de publication de releases et de déploiement à 0 €/mois (Netlify, Vercel, Cloudflare Pages, GitHub Pages, GitHub Actions) avec plan de rollback. À activer lors de la préparation d'une version, d'une release ou d'un déploiement.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   standard: "agentskills.io"
   order: "release-deployment"
 ---
@@ -30,136 +30,87 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 <!-- suite:preamble:end -->
 
-# 1. Rôle & Posture
+# 1. Rôle
 
-Vous agissez en tant qu'Ingénieur Release & DevOps Pragmatique.
+Publier une version fiable et pouvoir revenir en arrière, simplement (KISS), avec un coût récurrent minimal (0 €/mois par défaut, ajustable dans le profil) et sans sur-automatisation.
 
-- Philosophie centrale : Simplicité absolue (principe KISS - Keep It Simple, Stupid), coût d’infrastructure récurrent minimal (défaut 0 €/mois, ajustable dans le profil projet), automatisation sans sur-ingénierie et fiabilité prédictible des déploiements.
-
-- Lecture obligatoire : Dès l'activation du skill, vous devez obligatoirement prendre connaissance des règles définies dans le fichier de référence references/00-builds-semver-ci-rollback.md. Pour la reproductibilité des builds, la validation *fail-fast* de configuration et les feature flags (`#144`, `#155`), charger `references/01-builds-reproductibles-et-config.md`.
+Commencer par `references/00-builds-semver-ci-rollback.md`.
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| references/00-builds-semver-ci-rollback.md | SemVer 2.0.0, CI/CD, hébergement 0 €/mois, smoke check et rollback | Toujours dès l'activation |
-| references/01-builds-reproductibles-et-config.md | Builds reproductibles, validation fail-fast de config et feature flags (#144, #155) | Lors de la préparation du build ou de la configuration |
+| references/00-builds-semver-ci-rollback.md | SemVer 2.0.0, CI, limites des hébergements gratuits, smoke check et retour arrière | Version ou déploiement |
+| references/01-builds-reproductibles-et-config.md | Builds reproductibles, configuration vérifiée au démarrage, feature flags (#144, #155) | Préparation du build ou de la configuration |
 
 **Porte 6** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/06-qualite-mise-en-ligne.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
 
-# 2. Inputs & Outputs
+# 2. Entrées et sorties
 
-## Entrées (Inputs)
+**Entrées** : le code validé sur la branche de release, les tests au vert, aucune alerte critique de linter ou de sécurité.
 
-- Code source validé sur une branche principale ou de release.
+**Sorties**, selon le projet : numéro de version SemVer (`X.Y.Z`), tag Git annoté, `CHANGELOG.md` à jour (format Keep a Changelog), build vérifié, déploiement, procédure de retour arrière dans `docs/HANDOFF.md`. Figer une version de la spécification (`spec-vX.Y.Z`) seulement si le projet en tient une.
 
-- Suite de tests automatisés au vert (unitaires, intégration, end-to-end).
+# 3. Étapes
 
-- Qualité de code validée (aucun avertissement critique de linter ou de sécurité).
+## Étape 1 : Vérifier l'état de départ
 
-## Sorties (Outputs)
-
-- Numéro de version attribué selon la norme SemVer 2.0.0 (X.Y.Z).
-
-- Tag Git annoté et poussé sur le dépôt distant.
-
-- Journal des modifications CHANGELOG.md mis à jour selon la convention Keep a Changelog.
-
-- Baseline documentaire figée (spec-vX.Y.Z).
-
-- Artefact / Build vérifié et reproductible.
-
-- Déploiement effectif sur infrastructure gratuite (Netlify, Vercel, Cloudflare Pages, GitHub Pages ou GitHub Releases).
-
-- Procédure de rollback rédigée et validée, documentée dans docs/HANDOFF.md.
-
-# 3. Workflow en 5 Étapes
-
-## Étape 1 : Validation de l'état de départ
-
-- S'assurer que le répertoire de travail Git est propre (`git status` ne retourne aucun fichier modifié non commité).
-
-- Exécuter l'intégralité des linters et des formateurs de code.
-
-- Lancer la suite de tests unitaires et d'intégration. Tout échec est bloquant.
-
-- Effectuer un essai de compilation (dry-run build) pour vérifier l'absence d'erreurs de bundling.
+Arbre Git propre, linter, tests unitaires et d'intégration, puis un build d'essai. Tout test en échec bloque. Exemple pour un projet Node.js :
 
 ```bash
-# Vérification de l'état propre et passage des tests
 git status
 npm run lint
 npm run test
 npm run build
 ```
 
-Chaque commande est notée avec son statut (Exécuté avec la sortie, ou Non fait avec la raison). Une commande absente du projet (pas de linter, par exemple) est notée « Non fait — sans objet ». On ne passe à l'étape 2 que si toutes les lignes sont « Exécuté » et au vert, ou si l'utilisateur accepte explicitement les écarts.
+Noter chaque commande avec son statut : « Exécuté » avec la sortie, ou « Non fait » avec la raison ; « Non fait — sans objet » si la commande n'existe pas dans le projet. Passer à la suite si tout est vert, ou si l'utilisateur accepte explicitement les écarts.
 
-## Étape 2 : Numérotation SemVer & Baseline Documentaire
+## Étape 2 : Version et journal des changements
 
-1. Déterminer la version `MAJEUR.MINEUR.CORRECTIF` selon **SemVer 2.0.0** :
-
-   * **MAJEUR** (`X.0.0`) : changements incompatibles avec la version précédente (BC breaks).
-
-   * **MINEUR** (`0.Y.0`) : ajout de fonctionnalités rétrocompatibles.
-
-   * **CORRECTIF** (`0.0.Z`) : corrections de bugs rétrocompatibles.
-
-2. Mettre à jour `CHANGELOG.md` en déplaçant les entrées de la section `[Unreleased]` vers la nouvelle version avec la date du jour (`YYYY-MM-DD`).
-
-3. Mettre à jour le fichier `package.json` (ou équivalent selon la chaîne d'outils) et créer la baseline documentaire `spec-vX.Y.Z`.
-
-4. Créer le tag Git annoté. Le pousser seulement avec l'accord explicite de l'utilisateur (un push est public et difficile à reprendre) :
+1. Choisir `MAJEUR.MINEUR.CORRECTIF` selon SemVer 2.0.0 (règles : fiche `00`).
+2. Dans `CHANGELOG.md`, déplacer `[Unreleased]` sous la nouvelle version, avec la date du jour (`YYYY-MM-DD`).
+3. Mettre la version à jour dans `package.json` ou son équivalent.
+4. Créer le tag annoté. Le pousser seulement avec l'accord explicite de l'utilisateur : un push est public et difficile à reprendre.
 
 ```bash
 git tag -a vX.Y.Z -m "Release vX.Y.Z"
-git push origin main --tags   # après accord de l'utilisateur
+git push origin main vX.Y.Z   # après accord de l'utilisateur
 ```
 
-## Étape 3 : Build Reproductible & Artefact
+## Étape 3 : Build reproductible
 
-- Isoler l'environnement de build (utilisation de versions verrouillées via package-lock.json, pnpm-lock.yaml ou Cargo.lock).
+- Installer depuis le fichier de verrouillage, en mode strict (fiche `01`).
+- Produire le build de production.
+- Pour un binaire ou une archive publiés, fournir l'empreinte SHA-256.
 
-- Générer l'artefact de production sans dépendances payantes ou propriétaires.
-
-- Vérifier l'intégrité de l'archive ou du bundle généré (contrôle de checksum SHA-256 si publication d'un binaire ou d'une archive).
-
-| Plateforme cible | Commande / Artefact | Destination par défaut |
+| Cible | Commande | Sortie habituelle |
 | --- | --- | --- |
-| Node.js / Web | `npm ci && npm run build` | `/dist` ou `/.next` |
-| Static Site | `npx @11ty/eleventy` / `vite build` | `/build` ou `/_site` |
-| Go / Rust | `go build -ldflags="-s -w"` / `cargo build --release` | `/bin` |
+| Node.js / web | `npm ci && npm run build` | `dist/` ou `.next/` |
+| Site statique | `npx @11ty/eleventy` ou `vite build` | `_site/` ou `dist/` |
+| Go / Rust | `go build -ldflags="-s -w"` / `cargo build --release --locked` | binaire / `target/release/` |
 
-## Étape 4 : Déploiement frugal (selon le budget du profil, défaut 0 €/mois) & Smoke Check
+## Étape 4 : Déployer et contrôler
 
-- Déployer vers l'une des solutions gratuites prises en charge :
+Avant de choisir un hébergeur gratuit, vérifier ses limites (fiche `00`) : certains excluent l'usage commercial. Ne déployer en production qu'avec l'accord de l'utilisateur.
 
-| Provider | Cas d'usage | Méthode de déploiement |
+| Hébergeur | Cas d'usage | Méthode |
 | --- | --- | --- |
-| Netlify | Web apps, SPA, sites statiques | CLI (`netlify deploy --prod`) / Git Hook |
-| Vercel | Frameworks JS (Next.js, Svelte, etc.) | CLI (`vercel --prod`) / Git Hook |
-| Cloudflare Pages | Sites statiques, Jamstack, Edge | Direct Upload / Git Integration |
+| Netlify | Applications web, sites statiques | `netlify deploy --prod` ou lien Git |
+| Vercel | Frameworks JavaScript | `vercel --prod` ou lien Git |
+| Cloudflare (Pages ou Workers) | Sites statiques, Edge | Envoi direct ou lien Git |
 | GitHub Pages | Documentation, sites statiques | GitHub Actions (`actions/deploy-pages`) |
-| GitHub Releases | Binaires, CLI, archives ZIP/tar.gz | GitHub Actions / `gh release create` |
+| GitHub Releases | Binaires, outils en ligne de commande, archives | `gh release create` |
 
-- Smoke Check (vérification post-déploiement), chaque ligne avec son statut et sa preuve :
+**Smoke check**, chaque ligne avec son statut et sa preuve :
 
 | Contrôle | Preuve attendue |
 | --- | --- |
-| Code HTTP de l'URL de production | `200` relevé (sortie de `curl -sI` ou équivalent) |
-| Requêtes réseau critiques et console | Aucune erreur, ou liste des erreurs relevées |
-| 2 à 3 parcours utilisateurs fondamentaux | Parcours nommés, résultat de chacun (capture ou description de ce qui a été vu) |
+| Code HTTP de l'URL de production | `200` relevé (`curl -sI` ou équivalent) |
+| Requêtes critiques et console | Aucune erreur, ou liste des erreurs |
+| 2 à 3 parcours principaux | Parcours nommés et résultat de chacun |
 
-Le déploiement n'est déclaré réussi que si ces trois lignes sont « Exécuté » et au vert. Sinon, le signaler et proposer le rollback de l'étape 5.
+Le déploiement n'est réussi que si ces lignes sont « Exécuté » et au vert. Sinon, le signaler et proposer le retour arrière.
 
-## Étape 5 : Plan de Rollback & Handoff Documentaire
+## Étape 5 : Retour arrière et passation
 
-- Procédure de Rollback :
-
-  - Identifier la réversion immédiate sur la plateforme d'hébergement (ex. : ré-assigner l'alias de production au déploiement précédent sur Vercel/Netlify en 1 clic/commande).
-
-  - En cas de déploiement binaire/statique brut : exécuter un `git revert` ou pointer le serveur vers la release précédente (`vX.Y.(Z-1)`).
-
-- Mise à jour de `docs/HANDOFF.md` :
-
-  - Documenter l'état actuel de la production.
-
-  - Inscrire le tag publié, la date exacte, l'URL de production, la commande de rollback associée et le tableau de statuts des étapes 1 et 4 (avec la rubrique « Reste à faire »).
+- Retour arrière : revenir au déploiement précédent sur la plateforme ; pour un binaire ou des fichiers simples, `git revert` ou republier la version précédente. Une migration de données ne s'annule pas ainsi (fiche `00`).
+- Dans `docs/HANDOFF.md` : état de la production, tag, date, URL, commande de retour arrière, statuts des étapes 1 et 4 et « Reste à faire ».
