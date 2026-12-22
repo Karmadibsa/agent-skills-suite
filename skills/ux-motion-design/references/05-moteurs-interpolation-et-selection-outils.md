@@ -43,4 +43,4 @@ Rester sans dépendance par défaut (`0` dépendance dans la bibliothèque de la
 ## 3. Recette
 
 - Tester une interruption en plein vol (2 clics rapides en sens opposé) : continuité de vitesse sans à-coup (`[ENG-02]`), `delta` borné après onglet masqué (`[ENG-01]`) et zéro double exécution d'action métier (`[ENG-03]`).
-- Sur toute scène Canvas/WebGL ou lecteur Lottie/3D : vérifier navigation clavier/ARIA équivalente (`ACC-06`), pause hors vue et `getAnimations({ subtree: true }).length === 0` sous `prefers-reduced-motion: reduce`.
+- Sur toute scène Canvas/WebGL ou lecteur Lottie/3D : vérifier navigation clavier/ARIA équivalente (`ACC-06`), pause hors vue et aucune animation `running` sous `prefers-reduced-motion: reduce` (fiche `03` §1).

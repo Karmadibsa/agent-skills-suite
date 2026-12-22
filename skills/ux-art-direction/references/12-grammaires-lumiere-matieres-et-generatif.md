@@ -32,12 +32,12 @@ Au-delà des 6 DA de la fiche `10`, d'autres familles restent utilisables si l'o
 | **Glassmorphism** | Web général | Transparence + bordure fine sur arrière-plan contrasté | Limiter à 1–2 couches, jamais sur texte long ou tableau |
 
 - **[MAT-01] Règle des couches fonctionnelles (`#58`)** [N3, N4] : jamais de verre flou sur des cartes répétées ni sur des formulaires/tableaux denses ; réserver ces matières aux barres et commandes détachées passant au-dessus d'un fond suffisamment contrasté.
-- **[MAT-02] Contraste vérifié & budget GPU (`#58`)** [N1, N4] : vérifier `>= 4,5:1` sur les pires zones d'arrière-plan, ajouter un repli opaque sous `@media (prefers-reduced-transparency: reduce)` et limiter `backdrop-filter` à `<= 2–3` zones actives simultanées sur mobile.
+- **[MAT-02] Contraste vérifié & budget GPU (`#58`)** [N1, N4] : vérifier `>= 4,5:1` sur les pires zones d'arrière-plan, ajouter un repli opaque sous `@media (prefers-reduced-transparency: reduce)`, sans compter dessus : Safari ne prend pas cette requête en charge ([MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-transparency), décembre 2026), le contraste doit donc tenir sans elle et limiter `backdrop-filter` à `<= 2–3` zones actives simultanées sur mobile.
 
 ## 3. Photo, lumière & design génératif par le code (`[GEN-01..02]`)
 
 - **[GEN-01] Modèle de lumière et iconographie (`#117`)** [N4] : conserver une direction de lumière unique entre ombres, reflets et médias ; vérifier licence/crédit et éviter photos d'illustration génériques hors contexte.
-- **[GEN-02] Visuels procéduraux déterministes et bornés (`#116`)** [N4] : toute scène SVG/Canvas/WebGL générée par code utilise une graine reproductible (ou des données réelles), se met en pause hors écran (`IntersectionObserver` / `hidden`), s'immobilise sous `prefers-reduced-motion` (`ACC-05`) et respecte l'autonomie batterie (`< 60 fps` idle = `0 %` CPU quand immobile).
+- **[GEN-02] Visuels procéduraux déterministes et bornés (`#116`)** [N4] : toute scène SVG/Canvas/WebGL générée par code utilise une graine reproductible (ou des données réelles), se met en pause hors écran (`IntersectionObserver` / `hidden`), s'immobilise sous `prefers-reduced-motion` (`ACC-05`) et ne redessine rien tant que rien ne change.
 
 ## 4. Sources & recette
 

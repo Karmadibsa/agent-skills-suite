@@ -29,8 +29,19 @@ La zone d'appui peut dépasser le dessin. Espacer surtout deux actions aux cons�
 - `inputmode`, `type`, `autocomplete` et `enterkeyhint` adaptés à la réponse.
 - Le champ actif, son erreur et la suite restent atteignables clavier ouvert. Le contenu peut défiler.
 - Texte des champs à 16 px ou plus : évite le zoom automatique sur iOS.
+- Le clavier virtuel ne réduit pas toujours la mise en page : une barre `position: fixed; bottom: 0` peut finir dessous, surtout sur iOS.
 - `env(safe-area-inset-*)` avec `viewport-fit=cover` pour les encoches et la barre de gestes.
 - Hauteur : `100dvh` suit la barre du navigateur. Tester barre visible et cachée.
+
+#### Quand le clavier masque le bouton d'envoi
+
+1. Le plus robuste : bouton dans le flux, après le dernier champ, et `enterkeyhint` adapté pour envoyer depuis le clavier.
+2. Barre d'action voulue : `position: sticky; bottom: 0` **dans** le conteneur qui défile, avec `scroll-margin-bottom` sur les champs.
+3. Android : `<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">` réduit la mise en page quand le clavier s'ouvre. Safari sur iOS ne le prend pas en charge ([caniuse](https://caniuse.com/mdn-html_elements_meta_name_viewport_interactive-widget), décembre 2026).
+4. iOS, si une barre fixe reste nécessaire : mesurer la zone visible avec `window.visualViewport` (événements `resize` et `scroll`) et décaler la barre.
+5. Ni `100vh` ni `100dvh` ne tiennent compte du clavier : ne pas fixer la hauteur d'un formulaire avec eux.
+
+Vérifier sur un vrai téléphone, champ du bas actif ; sinon « Non fait ».
 
 ### Gestes
 

@@ -89,7 +89,8 @@ Le choix dépend du besoin réel, de la compatibilité cible et des performances
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);     /* entrées : arrive vite, se pose longuement (expo) */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* déplacements d'un point à un autre, morphing */
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);    /* léger dépassement : petits éléments tactiles, jamais un bloc de texte */
+  --spring: cubic-bezier(0.34, 1.3, 0.64, 1);     /* dépassement d'environ 3 % : petits éléments tactiles, jamais un bloc de texte */
+  /* 2e valeur 1.4 : environ 5 % (profil expressif) ; 1.56 : environ 10 %, effet jouet */
 }
 ```
 
@@ -101,8 +102,8 @@ Repères publiés : Material Design 3 propose par exemple une courbe « emphasiz
 | --- | --- | --- |
 | `--dur-1` | 150 ms | Survol, appui, changement d'état d'un contrôle |
 | `--dur-2` | 300 ms | Apparition d'un élément, ouverture d'un menu |
-| `--dur-3` | 600 ms | Morphing, révélation d'un bloc, transition de vue |
-| `--dur-4` | 900–1200 ms | Typographie de titre, ouverture de chapitre, tracé d'une ligne (expressif et spectaculaire seulement) |
+| `--dur-3` | 400 ms | Transition de vue, morphing, révélation d'un bloc (jusqu'à 600 ms en profil expressif) |
+| `--dur-4` | 700–1000 ms | Titre d'ouverture, tracé d'une ligne : profil expressif et présentations seulement |
 
 Plus l'objet est grand ou plus il parcourt de distance, plus la durée s'allonge ; un mouvement d'interface reste le plus souvent entre 100 et 500 ms [Laubheimer 2020, N3]. Les présentations et les ouvertures de page s'autorisent plus long, parce que le public n'attend pas pour agir.
 
@@ -160,10 +161,12 @@ Règles :
 
 ## 6. Choisir le niveau : la question à poser
 
+À poser seulement si ni la demande ni le projet ne le disent :
+
 « Pour ce projet, vous voulez plutôt :
 1. **sobre** (le mouvement aide à comprendre, presque invisible),
-2. **expressif** (titres animés, révélations et transitions soignées, style start-up),
-3. **spectaculaire** (une vraie mise en scène, façon keynote ou film d'ouverture) ? »
+2. **équilibré** (transitions entre vues et retours soignés),
+3. **expressif** (titres animés, révélations, mise en scène d'ouverture) ? »
 
 ## 7. Poids physique, amorti et lisibilité sur fond animé
 

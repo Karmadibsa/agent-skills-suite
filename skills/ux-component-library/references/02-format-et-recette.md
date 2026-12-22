@@ -82,7 +82,7 @@ Pièges rencontrés en recette (à vérifier sur chaque composant) :
 
 ## 4. Recette obligatoire
 
-Chaque ligne est jouée, puis notée dans le compte rendu avec un statut du bloc commun (section « Statut de chaque vérification » du `SKILL.md`) : **Exécuté** (avec la preuve : capture, sortie de commande, valeur mesurée), **Lu dans le code** (avec `fichier:ligne`), **Simulé** (par exemple des gestes tactiles envoyés par script) ou **Non fait** (avec la raison).
+Chaque ligne est jouée, puis notée dans le compte rendu avec un statut du bloc commun (section « 0. Contexte et preuves » du `SKILL.md`) : **Exécuté** (avec la preuve : capture, sortie de commande, valeur mesurée), **Lu dans le code** (avec `fichier:ligne`), **Simulé** (par exemple des gestes tactiles envoyés par script) ou **Non fait** (avec la raison).
 
 Règles propres à la bibliothèque :
 

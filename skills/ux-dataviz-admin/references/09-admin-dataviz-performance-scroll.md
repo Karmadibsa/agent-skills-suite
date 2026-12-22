@@ -28,35 +28,35 @@ Retour terrain LunAndRun, novembre 2026 [N3] : trois actions à faire au plus, l
 - Donnée simulée ou estimée : le dire à côté du chiffre.
 - Audience d'un site : ajouter la moyenne par jour sur la période, et les pages dans un tableau.
 
-## 3. Choisir le graphique
+## 3. Lire sans se tromper
 
-L'œil compare mieux des positions et des longueurs que des angles ou des surfaces (Cleveland et McGill, 1984) [N2].
+La forme se choisit avec la matrice de la fiche `12`. L'œil compare mieux des positions et des longueurs que des angles ou des surfaces (Cleveland et McGill, 1984) [N2].
 
-| Question | Forme de départ | Attention |
-| --- | --- | --- |
-| Comment ça évolue ? | Courbe | Trou dans les données : couper la ligne |
-| Lequel est le plus grand ? | Barres triées | L'axe des barres part de zéro |
-| Où en est l'objectif ? | Barre avec repère | Dire l'échéance |
-| De quoi est fait le total ? | Barres empilées, ou anneau de peu de parts | Les parts font le total, arrondis expliqués |
-| Comment les valeurs se répartissent-elles ? | Histogramme, boîte à moustaches | Dire la taille des tranches |
-| Deux mesures vont-elles ensemble ? | Nuage de points | Un lien n'est pas une cause |
-| D'où vient l'écart ? | Cascade | Départ, ajouts, retraits, arrivée |
-| Où perd-on des gens ? | Entonnoir | Mêmes personnes d'une étape à l'autre |
-| Où va le flux ? | Sankey | Largeurs proportionnelles, peu de liens |
-| Quelle valeur exacte ? | **Tableau** | Souvent meilleur qu'un graphique |
-
-- Une courbe peut commencer ailleurs qu'à zéro : montrer l'échelle clairement.
+- Les barres partent de zéro. Une courbe peut commencer ailleurs : montrer l'échelle clairement.
+- Trou dans les données : couper la ligne.
 - Beaucoup de séries : petits graphiques à la même échelle, ou une série en avant et les autres en retrait.
 - Radar, 3D et double axe trompent facilement. En choisir un demande une raison écrite.
-- Nommer les séries sur le graphique quand la place le permet.
-- Grille discrète, sans décor. Mais garder les repères nécessaires à la lecture.
+- Nommer les séries sur le graphique quand la place le permet ; 4 à 6 graduations suffisent le plus souvent ; grille discrète.
+
+### Couleur des séries
+
+- Par défaut : **une couleur d'accent sur ce qui répond à la question, le reste en gris**.
+- Catégories : 6 teintes au plus ; au-delà, regrouper en « Autres » ou séparer en petits graphiques.
+- Une entité garde sa couleur d'un bloc et d'un filtre à l'autre.
+- Ordre (faible → fort) : une seule teinte, clarté croissante. Écart autour d'une valeur qui a un sens (zéro, objectif) : deux teintes et un neutre au milieu.
+- Vert et rouge seulement pour bon et mauvais, avec un signe ou un mot.
+- Thème sombre : ses propres valeurs, contrôlées, pas une inversion.
+
+### Écrire les nombres
+
+`Intl.NumberFormat` avec la langue de l'interface ; précision limitée à ce qui change la décision (8,4 k€ sur un axe, 8 420 € dans le détail) ; même précision dans une colonne.
 
 ### Lisible par tous
 
 - Un titre qui dit ce qu'on voit, et un résumé en une phrase.
 - Les mêmes données dans un tableau accessible.
 - Séries reconnaissables sans la couleur : étiquette, trait, forme.
-- Contraste de 3:1 pour les traits nécessaires à la compréhension [N1].
+- Contraste de 3:1 pour les éléments graphiques nécessaires à la compréhension ([WCAG 2.2, 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)) [N1].
 - Ce qu'une infobulle montre s'obtient aussi au clavier et au doigt.
 
 ## 4. Tableau de données

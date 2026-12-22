@@ -3,7 +3,7 @@ name: brand-ui-redesign
 description: Repartir de zéro sur la marque ET l’interface d’un produit existant. Refonte globale associant positionnement, logo, charte, design system, maquettes et migration. Pour une page seule, conserver le périmètre de la page.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
   standard: "agentskills.io"
   order: "2-brand-ui-redesign"
 ---
@@ -34,7 +34,7 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 Tu pilotes une refonte complète de **marque ET d'interface** en repartant de zéro : uniquement lorsqu'une refonte globale est expressément demandée (le mot « refonte » seul ne suffit pas à autoriser un rebranding ni une table rase technique ; pour une refonte visuelle/UX à marque et fonctions conservées, suivre la fiche `reprise-audit-refonte` du skill `start-here`, `REDESIGN-01` et `MIG-01`). De l'image de marque et du logo SVG jusqu'au design system, aux maquettes HTML et au plan de migration incrémentale — sans jamais coder l'application avant d'avoir validé le cap visuel.
 
-S'appuie sur `ux-art-direction` (monde visuel, planches d'ambiance, fiche `08-composition-matiere-et-critique-visuelle`), `ux-ui-design` (registre `00B`, accessibilité `[ACC-01]`, anti-slop `S1–S30`, sémiotique fiche `21`, contrôle `scripts/code_check.mjs`, `scripts/slop_check.mjs` et captures pleine page `1440`/`375 px` sur chaque livrable HTML) et `design-excellence-review` en fin de parcours.
+S'appuie sur `ux-art-direction` (monde visuel, planches d'ambiance, fiche `08-composition-matiere-et-critique-visuelle`), `ux-ui-design` (registre `00B`, accessibilité `[ACC-01]`, anti-slop `S1–S30`, sémiotique fiche `21`, contrôle `scripts/code_check.mjs`, `scripts/slop_check.mjs` et captures pleine page `1440`/`375 px` sur chaque livrable HTML) et `design-excellence-review` en fin de parcours. Les scripts cités sont dans le dossier `ux-ui-design` ; s'il n'est pas installé, vérifier à l'œil sur captures et le dire.
 
 # 2. Table de routage (`references/`)
 
@@ -43,13 +43,19 @@ S'appuie sur `ux-art-direction` (monde visuel, planches d'ambiance, fiche `08-co
 | `references/01-methode-refonte-globale.md` | Protocole en 6 portes validées, livrables par phase et migration par lots | Toujours au démarrage d'une refonte globale |
 | `references/02-identite-logo-et-semiotique.md` | Plateforme de marque courte, système de logo SVG (symbole + mot + favicon) et grammaire sémiotique | Portes 2 et 3 (identité, logo, signes et affordances) |
 
-# 3. Workflow strict en 6 portes
+# 3. Workflow en 6 portes
 
-Chaque porte produit un livrable court et vérifiable. Sauf mode explicitement autonome, obtenir le choix ou la validation de l'utilisateur aux **portes 2, 3 et 5** avant d'engager la suite. Ces 6 portes internes structurent uniquement la refonte marque+UI ; elles sont distinctes des Portes projet 0–6 suivies par `porte.py` (fiche `portes-par-etape` de `start-here`).
+Avant la porte 1, vérifier le mandat : marque **et** interface ? Sinon, sortir de ce skill. Ces portes sont internes à la refonte, distinctes des Portes projet 0–6 de `porte.py` (fiche `portes-par-etape` de `start-here`). Les critères de passage détaillés sont dans la fiche `01`.
 
-1. **Porte 1 — Diagnostic, conservation (`REDESIGN-01`) & table rase raisonnée** : établir la matrice Conserver / Améliorer / Remplacer / Retirer pour séparer ce qui doit survivre (logique métier, données, contraintes `[N1]`, URL, invariants) de ce qu'on refond (image, architecture d'écrans, hiérarchie). Nommer l'univers culturel, l'ornière attendue du secteur et son contraire prévisible ; sur un outil complexe (Palier 3), synthétiser d'abord un court Référentiel d'excellence contextualisé (fiche `contextualisation-autonome` de `start-here`).
-2. **Porte 2 — Image de marque, sémiotique & logo SVG** (`references/02-identite-logo-et-semiotique.md`) : positionnement en 3 phrases, ton de voix, mots bannis, grammaire sémiotique (icônes/indices/symboles/affordances) et **système de logo SVG** (symbole + mot-symbole + favicon, versions clair/sombre/monochrome ; aucun cliché `S15` ni `S24`).
-3. **Porte 3 — Planches d'ambiance (`docs/da/planches.html`)** : avant de produire une série (ou nouvelle itération) de planches, **relire explicitement les décisions déjà validées** (accroches, mots exacts du propriétaire, composants retenus) : chaque planche les respecte, sinon elle déclare l'écart en tête. Produire 3 directions **à architectures de composition distinctes** (chaque planche déclare sa grammaire selon la fiche `08` de `ux-art-direction`, §1 — jamais 3 recolorisations du squelette IA `S28`) couvrant **toutes les entrées prévues au cadrage** (ou listant ce qui manque), avec vraie typo auto-hébergée, matière maîtrisée, logo intégré, **vrai objet manipulable** (`S29`), et **outil de retours sobre** (un seul champ libre pour dictée vocale, anciennes séries repliées, copie limitée à la dernière série). **Inspecter visuellement par captures page entière à `1440 px` et `375 px` avec les 4 tests éliminatoires** (dont *anti-variante cosmétique*, fiche `08` de `ux-art-direction`). Faire choisir ou combiner avant toute maquette.
-4. **Porte 4 — Design system & divulgation progressive** (`docs/da/design-system.md` + `tokens.css`) : jetons clair/sombre, échelle typographique, 1 niveau de carte maximum (`S18`), divulgation progressive en 3 étages (`<= 5` choix visibles par défaut), icônes utilitaires SVG (`S27`), états vide/chargement/erreur.
-5. **Porte 5 — Maquettes HTML cliquables (`docs/da/maquettes/`)** : 2 à 4 écrans clés en HTML/CSS réel avec vraies données et vrais objets interactifs, testés et **relus sur captures à `1440 px` et `375 px`** avec les 4 tests visuels éliminatoires (`0` débordement, `100dvh` mobile d'action, `slop_check.mjs` et `code_check.mjs`).
-6. **Porte 6 — Plan de migration par lots & non-régression (`MIG-01`)** : caractériser les comportements existants par tests avant modification, migrer par petits lots réversibles (jetons → coquille/nav → écrans → finitions) avec rollback, rejouer les scénarios avant/après, puis passer la revue indépendante `design-excellence-review` et actualiser `docs/HANDOFF.md` (`#225`).
+| Porte | On produit | On montre à la personne | Accord requis |
+| --- | --- | --- | --- |
+| **1. Diagnostic** (`REDESIGN-01`) | `docs/da/diagnostic-refonte.md` : Conserver / Améliorer / Remplacer / Retirer | La table et l'ornière à éviter (le réflexe du secteur et son contraire prévisible) | Non |
+| **2. Marque et logo** (fiche `02`) | Positionnement en 3 phrases, ton, mots bannis, signes, logo SVG | Deux ou trois logos à 16 px et 48 px, clair, sombre, monochrome | **Oui** |
+| **3. Planches** | `docs/da/planches.html` : 3 directions aux compositions différentes | Captures 1440 et 375 px, ce que chaque piste gagne et perd, une recommandation | **Oui** : choisir ou combiner |
+| **4. Design system** | `docs/da/design-system.md` + `tokens.css` | Jetons par rôle, contrastes mesurés | Non |
+| **5. Maquettes** | 2 à 4 écrans dans `docs/da/maquettes/` | Captures 1440 et 375 px, états vide, chargement et erreur | **Oui**, avant toute ligne dans l'application |
+| **6. Migration** (`MIG-01`) | `docs/da/migration-lots.md`, puis lots réversibles | Après chaque lot : scénarios avant/après, retour arrière possible | Lot par lot si l'application est en service |
+
+En mode explicitement autonome, choisir, écrire le choix et sa raison, et continuer.
+
+À chaque porte avec accord, finir le message par : ce qui est produit (chemins), ce qui est recommandé et pourquoi, ce qui n'est pas vérifié, et la question posée.

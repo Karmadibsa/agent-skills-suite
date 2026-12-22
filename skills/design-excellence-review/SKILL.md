@@ -3,7 +3,7 @@ name: design-excellence-review
 description: Donner un avis critique indépendant en lecture seule sur le design d’une interface, d’un composant ou d’un design system. Pour « est-ce original ? », « critique le rendu sans rien modifier », évaluer la hiérarchie, le caractère et l’utilité sur preuves visuelles. Si la demande est de corriger la page, utiliser ux-ui-design.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   standard: "agentskills.io"
   order: "transverse-design-review"
 ---
@@ -40,18 +40,18 @@ Tu réalises une **revue positive de l'excellence en design** en lecture seule :
 
 | Document de référence | Contenu | Quand le charger |
 | --- | --- | --- |
-| references/01-grille-excellence-maison.md | Grille des 8 principes obligatoires, 9 piliers, critères observables, contre-exemples et format du verdict | Toujours, dès l'activation |
+| references/01-grille-excellence-maison.md | Grille des 8 principes obligatoires, originalité, tests visuels, définition des verdicts et de la gravité, format du rendu | Toujours, dès l'activation |
 
-# 3. Modes et Workflow
+# 3. Modes et workflow
 
-**Trois modes proportionnés :**
-- `rapide ciblé` : sur un composant ou un écran précis après une retouche.
-- `complet design` : sur un produit, une refonte majeure ou un design system (écrans + états + captures 1440/375 px + clair/sombre).
-- `complément audit 360°` : volet design avancé rattaché à un `full-project-audit` (`AUDIT-TRANSFO`) ou revue post-migration (`MIG-01`). Évaluer explicitement l'opportunité d'une refonte graphique/UX (motiver la conservation si l'interface est déjà excellente, sinon proposer une orientation concrète au-delà d'un simple changement de couleurs/rayons, sans score inventé).
+| Mode | Quand | Preuves minimales |
+| --- | --- | --- |
+| `rapide ciblé` | Un composant ou un écran, « c'est comment ? » | 1440 et 375 px de cet écran |
+| `complet design` | Produit, refonte, design system | Écrans clés, états, 1440/375 px, clair et sombre |
+| `complément audit 360°` | Volet design d'un `full-project-audit` (`AUDIT-TRANSFO`) ou revue après migration (`MIG-01`) | Idem, plus un avis motivé : conserver, ou quelle orientation au-delà des couleurs et rayons |
 
-**Séquence en 5 temps :**
-1. **Identifier le mode de surface et le périmètre** (`persuader`, `opérer`, `lire`, `exposer`), l'état Git (commit SHA si présent) et les tailles/thèmes à vérifier.
-2. **Collecter les preuves objectives** : lancer `slop_check.mjs` / `code_check.mjs` si disponibles, inspecter les maquettes/captures (1440 px et 375 px, clair et sombre), le code des composants, les états vides/chargement/erreur et le parcours clavier. Marquer `Non fait` tout contrôle visuel ou navigateur impossible. Un `code_check = 0` sans capture inspectée ne vaut jamais preuve visuelle.
-3. **Évaluer la grille positive et les 3 tests visuels éliminatoires** (`references/01-grille-excellence-maison.md`) : les 8 principes internes obligatoires, l'originalité tirée du sujet (test du logo caché), les arbitrages du mode de surface et les 3 tests sur captures réelles (*Test du flou*, *Test du vrai objet*, *Test de référence réelle*). Un échec à l'un des 3 tests exclut le verdict `Solide`.
-4. **Distinguer** : obligations [N1] (WCAG, vie privée), principes internes obligatoires [N5] (8 axes maison), et pistes d'amélioration facultatives.
-5. **Rendre le verdict structuré** : points forts prouvés, écarts classés P0–P3 avec `fichier:ligne` ou capture, exceptions motivées, table de couverture et `Reste à faire`.
+1. **Cadrer** : écran(s), mode de surface (`persuader`, `opérer`, `lire`, `exposer`), tâche principale, thèmes, commit si présent.
+2. **Voir le rendu**. Si `ux-ui-design` est installé, depuis son dossier : `node scripts/slop_check.mjs <url ou fichier> --mobile --shots <dossier>` (captures) et `node scripts/code_check.mjs <cible>`. Sinon, captures du navigateur ou fournies par l'utilisateur. **Ouvrir les captures** : un contrôle à zéro ne dit rien du rendu. Sans aucune image, ne pas rendre de verdict visuel : livrer les constats lus dans le code, verdict « Non évalué ».
+3. **Évaluer** avec la fiche `01` : `DER-01..08`, originalité (`ORI-01`), trois tests visuels.
+4. **Classer** : obligations [N1] (WCAG, vie privée), principes de la suite [N5], préférences (au choix du propriétaire).
+5. **Rendre** au format de la fiche `01` §4. Ne rien modifier.

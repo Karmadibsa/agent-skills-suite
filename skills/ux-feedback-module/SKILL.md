@@ -3,7 +3,7 @@ name: ux-feedback-module
 description: Ajouter, corriger ou auditer le module de signalement contextuel « Bug ou idée ? » pour testeurs avec sélection de zone, diagnostic, capture optionnelle et export. Les messages d’erreur d’un formulaire et les incidents de production suivent leurs propres parcours.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   standard: "agentskills.io"
   order: "2-ux-feedback-module"
 ---
@@ -46,10 +46,16 @@ Tu intègres un moyen simple pour les testeurs de signaler un bug ou une idée e
 
 # 3. Workflow
 
+**Correction d'un module existant** : reproduire le défaut, lire la section concernée de la fiche `08`, corriger, rejouer les essais `QA` touchés et `QA-11` si les données collectées changent. S'arrêter là.
+
+**Audit** : lecture seule, les 19 essais de la fiche `08` §7 avec « Réussi », « Échoué » ou « Non fait ».
+
+**Ajout** :
+
 1. **Lire le profil** : vérifier environnement, présence de données sensibles (ou sensibilité inconnue → désactivé par défaut), stockage et captures autorisés.
 2. **Implémenter en mode minimal + opt-in** selon la fiche `08` : sélection ciblée (bloquant l'action métier), formulaire court, **aucune collecte silencieuse au chargement**, filtrage à la source par allowlist structurée avant buffer/stockage/export, diagnostics techniques uniquement sur opt-in explicite borné avec arrêt et purge immédiats.
 3. **Aperçu et contrôle avant enregistrement / copie / export** : montrer le contenu exact (Markdown, JSON, images), permettre le retrait individuel des diagnostics et de chaque capture, et signaler un motif sensible dans le récit utilisateur sans jamais le réécrire en silence.
-4. **Exporter** en ZIP local (`retours.md` lisible + `retours.json` minimisé) ou vers une API contrôlée (droits serveur, CORS/CSRF, validation, taille, rétention et isolation par utilisateur).
+4. **Exporter** en local (`retours.md` lisible + `retours.json` minimisé, en archive ZIP si elle est disponible) ou vers une API contrôlée (droits serveur, CORS/CSRF, validation, taille, rétention et isolation par utilisateur).
 5. **Tester** avec la recette de la fiche `08` (dont fixtures à secrets factices) ; indiquer chaque test exécuté et ceux qui ne l'ont pas été.
 
 ## Mode « recette par un testeur » (option, Retour terrain LunAndRun, novembre 2026)
@@ -65,5 +71,5 @@ Tu intègres un moyen simple pour les testeurs de signaler un bug ou une idée e
 - **Aucune collecte silencieuse permanente** : pas de capture d'erreurs, requêtes ou clics généraux avant opt-in explicite limité dans le temps ; arrêt et purge à l'annulation, expiration, sortie ou changement d'utilisateur.
 - **Allowlist structurée à la source, jamais HTML brut ni regex seules** : aucune capture de valeur de saisie, header, cookie, corps HTTP, query string ou identifiant réel ; aucun stockage brut avant assainissement.
 - **Aucun envoi ni transmission implicite** : aperçu exact et retrait individuel des diagnostics et images avant copie, export ou envoi.
-- **Capture zone seule par défaut** (décochée) si autorisée ; écran complet sur besoin distinct, accord séparé et vérification explicite (`getDisplayMedia` ≠ consentement juridique et ne garantit aucun masquage automatique) ; arrêt des pistes dans `finally` même en échec ; interdite sur données sensibles ou sensibilité inconnue.
+- **Capture zone seule par défaut** (décochée) si autorisée ; écran complet sur besoin distinct, accord séparé et vérification explicite (`getDisplayMedia` ≠ consentement juridique et ne garantit aucun masquage automatique) ; arrêt des pistes dans `finally` même en échec ; interdite sur données sensibles ou sensibilité inconnue. Sur téléphone, pas de capture d'écran par le navigateur : proposer de joindre une image (fiche `08` §4).
 - **Récit utilisateur respecté** : avertir si un motif sensible est détecté et proposer de le retirer, sans jamais modifier silencieusement le texte saisi ; contenu échappé contre XSS et purge complète toujours disponible.

@@ -3,7 +3,7 @@ name: ux-forms-navigation
 description: Concevoir ou corriger un formulaire, une inscription, une modale, les erreurs de saisie, une liste, un kanban ou la navigation. Pour « pénible sur mobile », « le clavier masque le bouton », « on se perd dans les menus », « quelles pages prévoir ? », arborescence. Couvre le parcours et les interactions, y compris au clavier.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
   standard: "agentskills.io"
   order: "2-ux-forms-navigation"
 ---
@@ -32,9 +32,9 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 # 1. Rôle
 
-Tu conçois ou corriges les écrans où l'utilisateur saisit, cherche ou se déplace : formulaires, modales, navigation, listes et tableaux de gestion. Tu choisis chaque composant selon les données réelles et le support (pouce sur mobile, clavier et souris sur desktop), pas selon l'habitude.
+Écrans où l'on saisit, cherche ou se déplace : formulaires, modales, navigation, listes et tableaux de gestion. Choisir chaque composant d'après les données réelles et le support (pouce, clavier, souris), pas par habitude.
 
-Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et vérifier le cas demandé. Pour un écran complet, partager le brief et la recette de `ux-ui-design` si disponible (accessibilité, `scripts/code_check.mjs`, `scripts/slop_check.mjs`, captures 1440 et 375 px). Ne lancer cette recette qu’une fois pour le livrable.
+Pour un écran complet, partager le brief et la recette de `ux-ui-design` si disponible (accessibilité, `scripts/code_check.mjs`, `scripts/slop_check.mjs`, captures 1440 et 375 px), une seule fois pour le livrable.
 
 # 2. Table de routage (references/)
 
@@ -50,14 +50,35 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 
 # 3. Workflow
 
-Pour un changement d’étape ou une navigation créée, prévoir la transition de vue aller et retour même sans demande d’animation. Examiner séparément une entrée en cascade des explications à la première visite. Appliquer le choix du projet ou proposer une fois un exemple et sa version immédiate si le choix reste ouvert. Garder champs, erreurs et actions disponibles sans délai. Restaurer saisie, position et focus au retour. En mouvement réduit, afficher l’état final directement.
+**Correction ciblée** : reproduire le défaut, lire la seule section utile, corriger, rejouer au clavier et à 375 px. Ne pas dérouler les étapes suivantes.
+
+| Symptôme | Lire |
+| --- | --- |
+| Le clavier masque un champ ou un bouton | 05 §1 |
+| Erreurs incompréhensibles, saisie perdue, double envoi | 11 §3 |
+| On se perd, menus empilés | 12, puis 13 ; 14 si l'arborescence est en cause |
+| Modale, tiroir, retour arrière qui quitte la page | 10 §2 et 11 §5 |
+
+**Écran ou parcours** :
 
 1. **Lister les données réelles** : nombre d'options, longueur des valeurs, champs obligatoires, cas d'erreur. Pas de composant choisi avant cette liste.
-2. **Choisir le support prioritaire** depuis le profil projet (`Cible d'affichage`) ou le contexte ; charger `05` en conséquence.
-3. **Choisir les composants** avec la matrice de `11` (champs) ou de `10` (navigation, listes, statuts). Justifier chaque choix par l'ID de règle et son niveau de preuve.
-4. **Concevoir tous les états** : vide, chargement, erreur de saisie, erreur serveur, succès, données très longues, hors ligne.
-5. **Implémenter** en HTML sémantique : `<label>` visible et lié, `autocomplete`, `inputmode`, erreurs annoncées (`aria-describedby`, `role="alert"`), ordre de tabulation logique, cibles d'au moins 24 × 24 px (44 px recommandé au toucher).
-6. **Vérifier** avec le contrôle final des fiches `10` et `11` ; dire ce qui a été testé (clavier, lecteur d'écran, mobile réel) et ce qui ne l'a pas été.
+2. **Choisir le support prioritaire** (profil du projet, `Cible d'affichage`, ou contexte) ; lire 05.
+3. **Choisir les composants** avec 11 (champs) ou 10 et 12 (navigation, listes, statuts). Dire en une phrase les choix qui ne vont pas de soi.
+4. **Concevoir les états** : vide, chargement, erreur de saisie, erreur serveur, succès, données très longues, hors ligne.
+5. **Implémenter** en HTML sémantique : `<label>` visible et lié, `autocomplete`, `inputmode`, erreur reliée par `aria-describedby`, ordre de tabulation logique, cibles d'au moins 24 × 24 px (44 px visés au doigt).
+6. **Vérifier** avec le contrôle final des fiches 10 et 11 ; dire ce qui a été testé (clavier, lecteur d'écran, téléphone réel) et ce qui ne l'a pas été.
+
+```html
+<!-- Faible : le libellé disparaît à la frappe, l'erreur ne dit pas quoi faire -->
+<input placeholder="Date de naissance"><span class="rouge">Format invalide</span>
+
+<!-- Juste -->
+<label for="naissance">Date de naissance</label>
+<input id="naissance" autocomplete="bday" inputmode="numeric" aria-invalid="true" aria-describedby="naissance-aide">
+<p id="naissance-aide">Ajoutez l'année, par exemple 14/03/1998.</p>
+```
+
+**Mouvement** : pour une navigation ou un changement d'étape créés, prévoir la transition aller et retour même sans demande d'animation ; appliquer le choix du projet ou le proposer une fois. Champs, erreurs et actions restent disponibles sans délai ; saisie, position et focus sont restaurés au retour ; en mouvement réduit, état final direct.
 
 # 4. Règles qui ne se négocient pas
 

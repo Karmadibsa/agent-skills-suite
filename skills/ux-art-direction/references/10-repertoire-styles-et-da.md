@@ -13,7 +13,7 @@ Chaque direction reste soumise aux invariants `[N1]` (contrastes WCAG 2.2 AA, li
   2. **Fond riche à réfracter dessous :** le verre a besoin d'un arrière-plan chromatique ou illustré contrasté qui passe dessous ; sur fond gris plat, il est invisible.
   3. **Optique en 3 couches :** flou saturé (`backdrop-filter: blur(20px) saturate(1.8)`), liseré spéculaire supérieur net (`inset 0 1px 1px`), et ombre profonde douce.
   4. **Géométrie concentrique :** tous les rayons emboîtés respectent `R_ext = R_int + padding` (`S32`).
-- **Pourquoi ça fonctionne :** la séparation figure-fond se lit par **profondeur optique** plutôt que par bordure dure ; le cerveau sépare instantanément l'outil flottant du contenu qui défile derrière.
+- **Pourquoi ça fonctionne :** la séparation figure-fond se lit par **profondeur optique** plutôt que par bordure dure ; l'outil flottant se distingue du contenu qui défile derrière.
 - **Où l'utiliser :** lecteurs média, barres d'outils HUD, interfaces superposées à une carte ou scène riche.
 - **Ce qui ne suffit pas (piège anti-slop `S6`) :** coller `backdrop-filter: blur(8px)` sur toutes les cartes d'un fond gris plat sans reflet spéculaire ni tri des couches donne un brouillard terne et illisible.
 
@@ -27,7 +27,7 @@ Chaque direction reste soumise aux invariants `[N1]` (contrastes WCAG 2.2 AA, li
 ## DA-03 · Néo-Brutalisme (`neo-brutalism`)
 - **Références réelles :** Gumroad (refonte 2022–2025), Figma Config, Poolsuite, Bloomberg Businessweek.
 - **Ce qui définit vraiment cette DA (anatomie) :** structure imprimée hyper-visible : contours noirs pleins (`2 px`), ombres portées dures sans flou (`4px 4px 0 #111`), aplats francs limités à 2 teintes maximum sans dégradé, et **enfoncement mécanique physique** au clic (`:active translate(2px, 2px)` réduisant l'ombre).
-- **Pourquoi ça fonctionne :** en 50 ms l'utilisateur distingue ce qui est cliquable de ce qui est statique et ressent un déclic physique de touche ou d'étiquette découpée.
+- **Pourquoi ça fonctionne :** l'utilisateur distingue vite ce qui est cliquable de ce qui est statique et ressent un déclic physique de touche ou d'étiquette découpée.
 - **Où l'utiliser :** outils créatifs, plateformes créateurs, produits communautaires ou événementiels à forte personnalité. À éviter en banque/santé critique.
 
 ## DA-04 · Style Suisse & Aplats (`swiss-flat`)

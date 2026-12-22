@@ -3,7 +3,7 @@ name: ux-art-direction
 description: Définir une identité visuelle, une charte graphique, des pistes de design, une palette, la typographie ou des planches d’ambiance. Aider à donner du caractère à un site trop générique ou à créer une page sans charte avec ux-ui-design. Conserver la charte validée lors d’une retouche locale.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.15.0"
+  version: "1.16.0"
   standard: "agentskills.io"
   order: "2-ux-art-direction"
 ---
@@ -53,7 +53,7 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 
 # 3. Workflow
 
-Pour une demande d’idées, proposer des pistes dans le format demandé, sans écrire de fichiers d’office. Pour un écran isolé sans charte, choisir une direction adaptée au contenu et la réaliser directement. Réserver les trois planches aux projets d’identité, aux refontes majeures ou à une demande de variantes. Respecter un choix délégué ou une consigne de livrer directement.
+Pour une demande d’idées, proposer des pistes dans le format demandé, sans écrire de fichiers d’office. Sans format demandé : trois pistes en texte (voir « Pistes en texte »), une recommandation, puis le choix à la personne. Pour un écran isolé sans charte, choisir une direction adaptée au contenu et la réaliser directement. Réserver les trois planches aux projets d’identité, aux refontes majeures ou à une demande de variantes. Respecter un choix délégué ou une consigne de livrer directement.
 
 1. **Partir du produit** : pour une nouvelle direction, lire `references/07-monde-visuel-et-planches.md` et `references/08-composition-matiere-et-critique-visuelle.md`, puis fixer public, usage, ton voulu et **préciser dans le brief le mode de surface retenu (`persuader`, `opérer`, `lire` ou `exposer`)**. Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
 1b. **Monde visuel et signature propre** avec la fiche `07` et la section 5 : mécanisme unique, ornière de la catégorie et son contraire prévisible, sept références du public, un procédé visuel qui en découle (au besoin, lancer `scripts/tirage_direction.mjs` pour casser les réflexes).
@@ -61,21 +61,22 @@ Pour une demande d’idées, proposer des pistes dans le format demandé, sans �
 2. **Fixer les tokens** avant les écrans : couleurs (OKLCH, neutres teintés, une couleur d'accent), échelle typographique, rayons concentriques, espacement 8 pt, élévation.
 3. **Définir un modèle de lumière unique** : une seule source, ombres calibrées à deux couches seulement pour les vrais calques, micro-grain ou arêtes lumineuses maîtrisés, bordures fines pour les séparations.
 4. **Choisir un ou deux moments forts** par page (objet interactif réel, composition asymétrique, frontispice marquant) et garder le reste calme.
-5. **Vérifier sur captures réelles (`1440×900` et `375×812`)** : passer la grille QA de la fiche `06`, les contrastes WCAG et **les 4 tests visuels éliminatoires de la fiche `08`** (*Test du flou*, *Test du vrai objet*, *Test de référence réelle*, *Test anti-variante cosmétique*) — un linter à 0 erreur ne valide jamais un rendu plat (`S29`). Montrer le rendu clair et sombre si les deux existent.
+5. **Vérifier sur captures réelles (`1440×900` et `375×812`)** : passer la grille QA de la fiche `06`, les contrastes WCAG et **les tests visuels éliminatoires de la fiche `08`** : trois par écran (*flou*, *vrai objet*, *référence réelle*), plus *anti-variante cosmétique* quand plusieurs pistes sont comparées — un linter à 0 erreur ne valide jamais un rendu plat (`S29`). Montrer le rendu clair et sombre si les deux existent.
+
+# 4. Pistes en texte
+
+Pour chaque piste : nom tiré du domaine ; grammaire de composition (fiche `08` §1) ; palette en valeurs avec le contraste du texte ; typographies (licence vérifiée) ; le vrai objet du premier écran ; ce que la piste fait perdre. Les trois pistes diffèrent par leur structure, pas par leur couleur.
+
+```text
+Faible : « Piste moderne : fond sombre, accent violet, Inter, cartes arrondies. »
+Juste  : « Le carnet de chantier » : liste datée pleine largeur, le devis en cours en tête ; papier #f7f4ee,
+         encre #1d1b16, orange de traçage #b9470f pour la seule action ; titres serif, chiffres tabulaires ;
+         perd la vue d'ensemble en tableau de bord.
+```
 
 # 5. Signature propre : ne pas avoir l'air généré par une IA
 
-Une interface « propre » mais interchangeable est l'échec le plus courant des IA : elle respecte les règles et ne ressemble à rien. L'identité ne vient pas d'un effet, elle vient du produit.
-
-**Signes d'une interface interchangeable** (à éviter quand ils sont combinés et non justifiés) :
-
-- fond sombre, une seule couleur d'accent vive, police à chasse fixe partout pour faire « technique » ;
-- grand titre en deux couleurs, petit label au-dessus de chaque titre, sous-titre gris ;
-- grilles de cartes identiques avec une icône générique dans un carré arrondi ;
-- même capsule pour les actions, la navigation, les filtres et les statuts, sans hiérarchie perceptible ;
-- dégradés, halos, verre dépoli, formes 3D ou « blobs » sans lien avec le produit ;
-- chiffres ronds, faux logos clients, témoignages génériques ;
-- textes vagues (« Boostez votre productivité ») qui pourraient décrire n'importe quoi.
+Une interface « propre » mais interchangeable respecte les règles et ne ressemble à rien. L'identité vient du produit, pas d'un effet. Signaux quand ils se cumulent sans raison : fond sombre à accent vif et chasse fixe « technique » ; titre bicolore sous un petit label ; cartes identiques à icône ; capsules partout ; halos, verre ou « blobs » sans lien avec le produit ; chiffres ronds, faux clients ; accroche qui décrirait n'importe quoi (catalogue complet : `ux-ui-design` fiche `15`).
 
 **Méthode en quatre temps :**
 
@@ -88,7 +89,7 @@ Une interface « propre » mais interchangeable est l'échec le plus courant des
 
 **Délimiter sans cartes.** Retirer les cartes oblige à les remplacer : deux niveaux de surface au plus, filets de 1 px, titres de zone, jamais de zone dans une zone. Critère : chaque zone se repère sur une capture réduite à 25 % (Retour terrain LunAndRun, novembre 2026) [N3].
 
-**Thème sombre.** Demander dès le cadrage si un thème sombre est voulu, même pour plus tard. Dès le premier écran, faire passer **toute couleur — teintes translucides (`rgba()`, `color-mix()`) comprises — par une variable CSS nommée selon son rôle dans `:root`** (jamais de valeur écrite en dur hors `:root`), pour que changer de thème ne demande que de nouvelles valeurs. Livrer le thème sombre après la refonte de structure, jamais pendant, pour ne pas tout faire deux fois [N4].
+**Thème sombre** [N4]. Demander au cadrage s'il est voulu, même plus tard. Dès le premier écran, toute couleur, translucides comprises, passe par une variable de `:root` nommée selon son rôle. Le livrer après la refonte de structure.
 
 # 6. Règles qui ne se négocient pas
 

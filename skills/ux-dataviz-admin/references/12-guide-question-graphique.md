@@ -5,9 +5,11 @@ issue: "#5"
 
 # Arbre de décision : de la question métier au graphique
 
-Ne jamais choisir un graphique pour sa variété visuelle. Partir de la question à laquelle l'utilisateur doit répondre en moins de 5 secondes, puis sélectionner l'encodage visuel le plus fidèle (Cleveland & McGill : position sur échelle commune > longueur > pente/angle > aire).
+Ne jamais choisir un graphique pour sa variété visuelle. Partir de la question que l'utilisateur doit résoudre d'un coup d'œil, puis sélectionner l'encodage visuel le plus fidèle (Cleveland & McGill : position sur échelle commune > longueur > pente/angle > aire).
 
 ## Tableau question → graphique → composant
+
+C'est la matrice unique du skill. La colonne « composant » désigne des démos de `website/composants/` dans le dépôt de la suite ; hors du dépôt, l'ignorer.
 
 | Question métier de l'utilisateur | Visualisation adaptée | Piège à éviter | Composant de référence |
 |---|---|---|---|
@@ -19,6 +21,11 @@ Ne jamais choisir un graphique pour sa variété visuelle. Partir de la question
 | **« Quelle part d'un objectif individuel est accomplie ? »** | Anneau de progression (`progress-rings`) limité à 1–3 anneaux avec valeur chiffrée au centre | Plus de 3 anneaux concentriques ou absence de valeur textuelle | `website/composants/progress-rings/` |
 | **« Le service a-t-il été fiable ces dernières semaines ? »** | Frise d'historique d'état (`status-history`) : états discrets horodatés + détail au focus | Moyenne « 99,9 % » seule qui cache trois pannes longues | `website/composants/status-history/` |
 | **« Que se passe-t-il si je fais varier ce paramètre ? »** | Curseur de simulation (`what-if-slider`) avec recalcul immédiat et scénario de base visible | Formulaire figé avec bouton « Calculer » sans point de comparaison | `website/composants/what-if-slider/` |
+| **« Quelle valeur exacte, ou plusieurs mesures par ligne ? »** | Tableau (fiche 09 §4) | Graphique choisi alors qu'on vient lire ou chercher une ligne | — |
+| **« Comment les valeurs se répartissent-elles ? »** | Histogramme (tranches annoncées) ou boîte à moustaches | Moyenne seule | — |
+| **« Deux mesures vont-elles ensemble ? »** | Nuage de points, effectif annoncé | Présenter un lien comme une cause (fiche 13) | — |
+| **« De quoi est fait le total, et comment change-t-il ? »** | Barres empilées (peu de segments) | Comparer des segments sans base commune : préférer des petits graphiques | — |
+| **« Où perd-on des gens entre les étapes ? »** | Barres par étape avec taux de passage | Étapes qui ne portent pas sur les mêmes personnes | — |
 | **« Les chiffres affichés sont-ils à jour ? »** | Témoin de fraîcheur (`data-freshness`) : horodatage exact, statut et action de rafraîchissement | Laisser croire à du temps réel sur un export vieux de 6 heures | `website/composants/data-freshness/` |
 
 ## Règles transversales de lecture

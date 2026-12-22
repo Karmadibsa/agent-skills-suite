@@ -10,7 +10,7 @@ Complète `06` (palettes) et `ux-ui-design/references/04` (WCAG/OKLCH) pour les 
 ## 1. Ce que dit la recherche (et ce qu'elle ne dit pas) (`[COL-01..02]`)
 
 - **[COL-01] Aucun dictionnaire universel « couleur = émotion »** [N2] :
-  - Elliot & Maier (2014, *Annual Review of Psychology* 65:95–120, notice/DOI vérifié `10.1146/annurev-psych-010213-115035`) et Elliot (2015, `PMC4383146`, notice) montrent que les effets psychologiques dépendent fortement du **contexte de tâche** et soufrent de limites méthodologiques ; il est interdit d'affirmer « le bleu génère la confiance » comme loi scientifique `[N2]`.
+  - Elliot & Maier (2014, *Annual Review of Psychology* 65:95–120, notice/DOI vérifié `10.1146/annurev-psych-010213-115035`) et Elliot (2015, `PMC4383146`, notice) montrent que les effets psychologiques dépendent fortement du **contexte de tâche** et souffrent de limites méthodologiques ; il est interdit d'affirmer « le bleu génère la confiance » comme loi scientifique `[N2]`.
   - Jonauskaite et al. (2020, *Psychological Science* 31(10), notice/DOI vérifié `10.1177/0956797620948810`) relèvent des associations déclarées communes **modulées par proximité linguistique et géographique** ; une association verbale déclarée ne garantit jamais un effet comportemental sur une action d'interface.
 - **[COL-02] Repères culturels et collision sémantique** [N3, N5] : le tableau ci-dessous résume des **usages courants situés** (contexte occidental), toujours subordonnés au contraste `[ACC-01]` et au doublage d'état non chromatique (`WCAG 1.4.1` `[N1]`) :
 

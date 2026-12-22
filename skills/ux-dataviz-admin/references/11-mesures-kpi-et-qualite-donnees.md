@@ -28,10 +28,10 @@
 
 ## 3. Six dimensions de qualité des données (#160)
 
-Avant d'afficher un graphique ou un KPI, contrôler les six dimensions utiles (DAMA / ISO 25012, adaptées selon risque) :
+Avant d'afficher un graphique ou un KPI, contrôler les six dimensions (DAMA UK, 2013, reprises par le [cadre de qualité des données du gouvernement britannique](https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework)), selon le risque :
 1. **Complétude** (% de champs requis non vides) · 2. **Exactitude** (cohérence avec la source réelle) · 3. **Cohérence** (règles croisées : `date_fin >= date_debut`) · 4. **Unicité** (absence de doublons) · 5. **Fraîcheur** (délai depuis dernière mise à jour) · 6. **Validité** (format, bornes, référentiel).
 
 ## 4. Sources
 
 - Stevens, S. S. (1946), *On the Theory of Scales of Measurement*, Science [N2].
-- NIST Engineering Statistics Handbook (measurement process & data checks) [N3] ; DAMA / ISO/IEC 25012 (six dimensions de qualité) [N4].
+- NIST Engineering Statistics Handbook (measurement process & data checks) [N3]  ; DAMA UK (2013), six dimensions de qualité, reprises par le *Government Data Quality Framework* [N4].

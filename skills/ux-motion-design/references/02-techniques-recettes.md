@@ -97,7 +97,7 @@ function changerDeVue(afficher) {
 Repères techniques [MDN sur les transitions de vue](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) et [le décalage d’animation](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay).
 
 - **Même page** : `document.startViewTransition(() => mettreAJour())`, avec `view-transition-name` posé **uniquement pendant la transition** puis retiré dans `.finished` (laissé en permanence, `view-transition-name` crée une isolation qui empêche `backdrop-filter` / le verre optique de lire le fond) [N4].
-- **Entre pages** : `@view-transition { navigation: auto; }` dans les deux pages, même `view-transition-name` de part et d'autre.
+- **Entre pages** : `@view-transition { navigation: auto; }` dans les deux pages, même `view-transition-name` de part et d'autre. Amélioration progressive seulement : la prise en charge entre documents est moins large que dans la même page ([caniuse](https://caniuse.com/cross-document-view-transitions), consulté en décembre 2026).
 - **Changement de chapitre** : deux couches plutôt qu'un balayage. La vue sortante reste au-dessus, s'estompe et recule légèrement (`opacity` 1 → 0, `scale` 1 → 0,965, 400 ms environ) ; la vue entrante est déjà en place dessous, opaque, et joue ses propres entrées. Le fond ne disparaît jamais, donc aucun flash.
 
 ```js
@@ -121,12 +121,12 @@ const first = el.getBoundingClientRect();
 changerLaMiseEnPage();
 const last = el.getBoundingClientRect();
 el.animate([{ transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)` }, { transform: 'none' }],
-  { duration: 600, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+  { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
 ```
 
 ## 7. Défilement piloté
 
-- **Apparition à l'entrée** : `animation-timeline: view(); animation-range: entry 10% cover 30%;` (composant « Apparition au défilement » pour le repli JS).
+- **Apparition à l'entrée** : `animation-timeline: view(); animation-range: entry 10% cover 30%;` (composant « Apparition au défilement » pour le repli JS). Les animations pilotées par le défilement sont prises en charge par les navigateurs à jour depuis Firefox 159, octobre 2026 ([web.dev](https://web.dev/blog/web-platform-10-2026)) : garder `@supports (animation-timeline: view())` et un état par défaut visible pour les versions antérieures.
 - **Progression** : `animation-timeline: scroll(root)` (composant « Barre de progression de lecture »).
 - **Scène épinglée pilotée par le défilement `[N4]`** :
   - `position: sticky` avec échelle normalisée `0 → 1000` pilotant des animations Web (`el.animate`) mises en pause via `.currentTime` et lissage exponentiel réversible ;
@@ -153,18 +153,18 @@ Règle : le défilement reste natif. On anime *en fonction* du défilement, on n
   - Barres / cascade / entonnoir / bullet / empilées : `scaleX` / `scaleY` depuis zéro avec léger décalage (`35–55 ms`) sans rejouer sur `ResizeObserver`.
   - Heatmaps / gaufres / treemaps : fondu + échelle légère balayée colonne par colonne (`--col` / `--i`) ; sous `prefers-reduced-motion: reduce`, état final direct sans animation.
 
-## 11. Reflet animé sur bouton (`button sheen`) [N6]
+## 10. Reflet animé sur bouton (`button sheen`) [N6]
 
 - Dessiner le reflet en dégradé à bords doux incliné (`skewX(-20deg)`) sur un calque ou pseudo-élément **sous** le libellé (texte en `position: relative; z-index: 1`), découpé par `overflow: clip` sur le bouton — jamais via un filtre SVG `goo` sur le bouton qui déformerait ses coins.
 - Vérifier sur **6 images fixes** espacées dans le cycle d'animation (animations mises en pause) que le texte reste net et les coins arrondis intacts.
 
-## 12. Autocollant décollable (`peelable sticker`) [N4]
+## 11. Autocollant décollable (`peelable sticker`) [N4]
 
 - **Géométrie animable** : pli découpé par un `clip-path: polygon(...)` à **4 points constants** ; dos papier obtenu par symétrie axiale le long de la droite du pli.
 - **Performance à 60 fps** : convertir les illustrations SVG complexes en **WebP** avant le pli (évite au navigateur de redessiner le vectoriel à chaque image), cuire l'ombre dans l'image (pas de `filter: drop-shadow` animé) et lire les bords réels sur pixels opaques.
 - **Tactile et clavier** : poser `touch-action: pan-y` pour ne jamais bloquer le défilement au doigt (1er toucher décolle, 2e pose ; appui maintenu permet de glisser) et `Entrée` au clavier pour décoller/recoller.
 
-## 13. Personnage ou mascotte interactif [N1, N6]
+## 12. Personnage ou mascotte interactif [N1, N6]
 
 - **Réactif, pas en spectacle** : zéro animation en boucle infinie ; réagit aux actions (survol, prise en main, saisie, secousse) par ressort amorti, revient au repos avec `Échap`, et reste totalement fixe sous `prefers-reduced-motion: reduce`.
 - **Morphing et synchronisation** : toutes les expressions SVG partagent exactement le même nombre de points dans le même ordre ; synchroniser les états partagés (ex. lunettes retirées) entre occurrences et fournir un **bouton clavier équivalent** (WCAG 2.1.1, 2.2.2).
