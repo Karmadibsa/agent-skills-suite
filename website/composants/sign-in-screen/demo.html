@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Écran de connexion</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="sign-in.css">
+</head>
+<body>
+<main class="demo-center">
+  <div class="sgn-page">
+    <section class="sgn" data-sign-in data-snippet aria-label="Connexion à la médiathèque">
+      <aside class="sgn-slip" aria-label="Votre demande en attente">
+        <p class="sgn-slip-head">Médiathèque des Tanneurs</p>
+        <p class="sgn-slip-lead">Après connexion, vous reprenez ici :</p>
+        <p class="sgn-slip-title">Réserver « La Maison des marées »</p>
+        <dl class="sgn-slip-facts">
+          <div><dt>Retrait</dt><dd>Comptoir du rez-de-chaussée</dd></div>
+          <div><dt>Attente prévue</dt><dd>2 personnes avant vous</dd></div>
+        </dl>
+      </aside>
+
+      <div class="sgn-panel">
+        <div data-view="form">
+          <h1 class="sgn-title" tabindex="-1">Connexion</h1>
+          <p class="sgn-alert" data-alert role="alert" hidden></p>
+          <form method="dialog" novalidate data-form>
+            <div class="sgn-field">
+              <label for="sgn-mail">Adresse e-mail</label>
+              <input id="sgn-mail" name="mail" type="email" autocomplete="username" autocapitalize="none" spellcheck="false">
+              <p class="sgn-err" id="sgn-mail-err" hidden></p>
+            </div>
+            <div class="sgn-field">
+              <label for="sgn-pass">Mot de passe</label>
+              <div class="sgn-pass">
+                <input id="sgn-pass" name="pass" type="password" autocomplete="current-password">
+                <button type="button" class="sgn-ghost" data-show aria-pressed="false" aria-controls="sgn-pass">Afficher</button>
+              </div>
+              <p class="sgn-err" id="sgn-pass-err" hidden></p>
+            </div>
+            <button class="sgn-primary" data-submit>Se connecter et réserver</button>
+          </form>
+          <button type="button" class="sgn-link" data-go="forgot">Mot de passe oublié ?</button>
+        </div>
+
+        <div data-view="forgot" hidden>
+          <h1 class="sgn-title" tabindex="-1">Mot de passe oublié</h1>
+          <p>Indiquez l'adresse de votre carte. Vous recevrez un lien valable 30 minutes.</p>
+          <form method="dialog" novalidate data-forgot>
+            <div class="sgn-field">
+              <label for="sgn-recover">Adresse e-mail</label>
+              <input id="sgn-recover" type="email" autocomplete="username" autocapitalize="none" spellcheck="false">
+              <p class="sgn-err" id="sgn-recover-err" hidden></p>
+            </div>
+            <button class="sgn-primary">Recevoir le lien</button>
+          </form>
+          <button type="button" class="sgn-link" data-go="form">Revenir à la connexion</button>
+        </div>
+
+        <div data-view="sent" hidden>
+          <h1 class="sgn-title" tabindex="-1">Regardez vos messages</h1>
+          <p>Si un compte existe pour <strong data-sent-to></strong>, un lien vient de partir. Pensez au dossier des indésirables.</p>
+          <p class="sgn-note">Démonstration : aucun message n'est envoyé.</p>
+          <button type="button" class="sgn-primary" data-go="form">Revenir à la connexion</button>
+        </div>
+
+        <div data-view="done" hidden>
+          <h1 class="sgn-title" tabindex="-1">Vous êtes connecté</h1>
+          <p>La réservation de « La Maison des marées » est prête à être confirmée.</p>
+          <p class="sgn-note">Démonstration : rien n'est envoyé ni réservé.</p>
+          <button type="button" class="sgn-ghost" data-go="form">Recommencer</button>
+        </div>
+      </div>
+    </section>
+    <p class="demo-hint">Mot de passe de démonstration : <code>maree-haute</code>. Tout autre mot de passe montre l'erreur.</p>
+  </div>
+</main>
+<script src="sign-in.js"></script>
+</body>
+</html>

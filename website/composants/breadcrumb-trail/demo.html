@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Fil d'Ariane repliable</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="breadcrumb.css">
+</head>
+<body>
+<main class="demo-center">
+  <div class="bc" data-breadcrumb data-snippet>
+    <nav class="bc-nav" aria-label="Fil d'Ariane">
+      <ol>
+        <li data-kind="Accueil"><a href="#archives">Archives</a></li>
+        <li data-kind="Fonds"><a href="#etat-civil">État civil</a></li>
+        <li data-kind="Arrondissement"><a href="#brissac">Brissac</a></li>
+        <li data-kind="Commune"><a href="#saint-orme">Saint-Orme-les-Étangs</a></li>
+        <li data-kind="Série"><a href="#naissances">Naissances</a></li>
+        <li data-kind="Registre"><a href="#registre">1893 – 1902</a></li>
+        <li data-kind="Vue"><a href="#vue-48" aria-current="page">Vue 48 sur 212</a></li>
+      </ol>
+    </nav>
+    <div class="bc-leaf">
+      <h1>Acte de naissance n° 17, avril 1895</h1>
+      <p>Registre tenu à la mairie de Saint-Orme-les-Étangs. Exemple fictif.</p>
+      <div class="bc-act">
+        <p class="bc-margin"><b>N° 17</b> Aubert Louise, Marie<small>Mention en marge : mariée le 3 juin 1919</small></p>
+        <div class="bc-lines">
+          <p>L'an mil huit cent quatre-vingt-quinze, le neuf avril,</p>
+          <p>à dix heures du matin, devant nous, maire,</p>
+          <p>a comparu Jules Aubert, tonnelier, âgé de trente ans,</p>
+          <p>lequel nous a présenté un enfant de sexe féminin…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="breadcrumb.js"></script>
+</body>
+</html>

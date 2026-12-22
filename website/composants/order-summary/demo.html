@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Récapitulatif avant paiement</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="order.css">
+</head>
+<body>
+<main class="demo-center">
+  <section class="ord" data-order data-snippet aria-labelledby="ord-title">
+    <header class="ord-head">
+      <h1 id="ord-title">Vérifiez avant de payer</h1>
+      <p>Atelier d'encadrement du Canal · votre tirage 30 × 40 cm</p>
+    </header>
+
+    <div class="ord-object">
+      <div class="ord-frame" data-frame aria-hidden="true">
+        <div class="ord-mat"><svg viewBox="0 0 90 120" preserveAspectRatio="none"><path class="ord-sky" d="M0 0h90v120H0z"/><circle class="ord-sun" cx="62" cy="34" r="11"/><path class="ord-hill" d="M0 82c18-9 31-4 45-10 17-8 30-3 45-9v57H0z"/></svg></div>
+      </div>
+      <p class="ord-dim">Cadre fini : 40 × 50 cm, chêne clair</p>
+    </div>
+
+    <form method="dialog" class="ord-options" data-options>
+      <fieldset>
+        <legend>Verre</legend>
+        <label><input type="radio" name="glass" value="2200" data-line="Verre anti-reflet" checked><span>Anti-reflet</span><b>22,00 €</b></label>
+        <label><input type="radio" name="glass" value="900" data-line="Verre standard"><span>Standard</span><b>9,00 €</b></label>
+      </fieldset>
+      <fieldset>
+        <legend>Remise</legend>
+        <label><input type="radio" name="ship" value="0" data-line="Retrait à l'atelier" checked><span>Retrait à l'atelier, prêt le 8 janvier</span><b>gratuit</b></label>
+        <label><input type="radio" name="ship" value="1290" data-line="Livraison"><span>Livraison chez vous, le 12 janvier</span><b>12,90 €</b></label>
+      </fieldset>
+      <label class="ord-extra"><input type="checkbox" name="gift" value="400" data-line="Emballage cadeau"><span>Emballage cadeau (facultatif)</span><b>4,00 €</b></label>
+    </form>
+
+    <div class="ord-ticket">
+      <h2>Ce que vous payez</h2>
+      <dl>
+        <div><dt>Cadre chêne 40 × 50 cm</dt><dd>48,00 €</dd></div>
+        <div><dt>Passe-partout coton, découpé sur mesure</dt><dd>19,50 €</dd></div>
+        <div><dt data-label="glass">Verre anti-reflet</dt><dd data-amount="glass">22,00 €</dd></div>
+        <div class="ord-fee"><dt>Frais de montage<small>Pose, fond rigide et attaches, sur toute commande</small></dt><dd>8,00 €</dd></div>
+        <div><dt data-label="ship">Retrait à l'atelier</dt><dd data-amount="ship">gratuit</dd></div>
+        <div data-row="gift" hidden><dt>Emballage cadeau</dt><dd data-amount="gift">4,00 €</dd></div>
+      </dl>
+      <p class="ord-total"><span>Total à payer</span><strong data-total>97,50 €</strong></p>
+      <p class="ord-vat">dont TVA 20 % : <span data-vat>16,25 €</span>. Aucun autre frais ensuite.</p>
+      <button type="button" class="ord-pay" data-pay>Continuer vers le paiement</button>
+      <p class="ord-terms">Sur mesure : annulation gratuite jusqu'à la découpe, prévue le 4 janvier.</p>
+      <p class="ord-msg" role="status" data-msg></p>
+    </div>
+  </section>
+</main>
+<script src="order.js"></script>
+</body>
+</html>
