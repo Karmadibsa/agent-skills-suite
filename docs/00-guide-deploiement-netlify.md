@@ -1,3 +1,5 @@
+> 26 novembre 2026 · **Dépassé** : décrit la première vitrine. Voir `netlify.toml` et [socle-commun.md](socle-commun.md) § 5.
+
 # 00 — Guide Déploiement Netlify (0 €), Architecture Vitrine & Prompt Audit Final
 
 ## 1. Ce que contient ce dossier vitrine

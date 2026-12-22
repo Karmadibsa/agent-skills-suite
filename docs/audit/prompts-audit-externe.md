@@ -1,3 +1,5 @@
+> 26 novembre 2026 · **Dépassé** : vise une ancienne branche. Voir [prompt-audit-complet.md](prompt-audit-complet.md).
+
 # Prompts d'audit externe (Codex, Antigravity)
 
 Deux audits indépendants du dépôt, lancés en local avec d'autres assistants que celui qui a écrit le code. Les deux utilisent les skills de la suite par leur chemin : ça teste aussi que les skills fonctionnent hors de Claude Code.

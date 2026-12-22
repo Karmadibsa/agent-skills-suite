@@ -1,3 +1,5 @@
+> 14 décembre 2026 · **Historique** : porte sur une branche de travail passée. État actuel : [HANDOFF](../HANDOFF.md).
+
 # Dossier d'audit ChatGPT · Branche `feat/retours-skills-dec12`
 
 Date : 14 décembre 2026 · Base : `dev` (`9d19a10`) · Branche auditée : `feat/retours-skills-dec12`.

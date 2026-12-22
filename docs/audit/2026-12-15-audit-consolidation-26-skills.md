@@ -1,3 +1,5 @@
+> 15 décembre 2026 · **Historique** : audit à 26 skills. État actuel : [HANDOFF](../HANDOFF.md).
+
 # Audit final de consolidation · 26 skills (`#121`)
 
 Date : 15 décembre 2026 · Branche auditée : `feat/reprise-audit-refonte-239` (au-dessus de `main` `2eaf15c`) · Périmètre : `skills/` (`26` skills), `shared/`, `evals/`, `scripts/`, `docs/`, `.github/workflows/`, `website/feedback/`.

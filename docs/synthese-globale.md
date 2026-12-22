@@ -1,3 +1,5 @@
+> 26 novembre 2026 · **Dépassé** : suite à 7 skills. Voir le [README du dépôt](../README.md).
+
 ## Agent Skills Suite — Référentiel Scientifique & Opérationnel pour IA (0 €/mois)
 
 Suite open source de 7 Agent Skills conformes à agentskills.io (Skills 0 à 5 + audit transverse 360°) pour guider les IA de développement (Claude Code, Cursor, Codex, ChatGPT) sans complaisance, sans slop et à 0 €/mois (hébergements gratuits Netlify / Vercel / Cloudflare Pages / GitHub Pages).

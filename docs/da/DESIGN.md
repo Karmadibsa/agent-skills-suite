@@ -1,3 +1,5 @@
+> 21 décembre 2026 · **Non validé** par le propriétaire : ce n'est pas la charte du projet. Voir [HANDOFF](../HANDOFF.md) § 3.
+
 # DESIGN.md — Direction « Galerie d'Épreuve · Édition Startup » (Porte 4)
 
 Document de spécification persistant du système de design retenu pour la refonte de `website/` à l'issue de la Porte 3 (`docs/da/planches.html`).

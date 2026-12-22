@@ -1,3 +1,5 @@
+> 26 novembre 2026 · **Dépassé** : plan initial, avant la suite actuelle. Voir le [README du dépôt](../README.md) et `skills/`.
+
 # 13 — Architecture Agent Skills Open Source (SKILL.md, Évaluation & Écosystème)
 
 Statut : Blueprint d'architecture ouverte · Budget cible : 0 €/mois.

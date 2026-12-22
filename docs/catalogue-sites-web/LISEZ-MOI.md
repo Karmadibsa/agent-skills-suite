@@ -1,3 +1,5 @@
+> 19 décembre 2026 · **Dépassé** : les 21 composants sont dans `website/composants/`.
+
 # Catalogue « Sites web » (brouillon v0, 21 briques)
 8 navigations, 7 heroes, 6 footers. Chaque dossier : fiche.md, demo.html (ouvrir dans un navigateur), catalogue.jsonl.
 `catalogue-sites-web.jsonl` = index fusionné, famille « Sites web », au format de ux-component-library.

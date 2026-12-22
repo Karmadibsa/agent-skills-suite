@@ -1,3 +1,5 @@
+> 21 décembre 2026 · **Statut mis à jour** : `seo-geo` n'est plus « candidat », il fait partie de la suite ([SKILL.md](../../skills/seo-geo/SKILL.md)).
+
 # 06 · SEO technique vérifiable & GEO honnête (`seo-geo`, candidat #233)
 
 > Statut : cahier associé au **26e skill candidat `seo-geo`** (issue [#233](https://github.com/Karmadibsa/agent-skills-suite/issues/233)), intégré sur `feat/retours-skills-dec12` pour décision **Go / Fusion / Rejet** lors de l'audit ChatGPT.

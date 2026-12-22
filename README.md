@@ -8,8 +8,6 @@ Contenus sous CC BY-SA 4.0, code et scripts sous MIT. Les assistants, hébergeur
 
 ## Pourquoi
 
-Pour transmettre un projet sans dépendre de l’historique d’un assistant, essayer le [pilote de reprise humaine](skills/product-spec-docs/assets/reprise/README.md). Il contient un cas de panne reproductible, quatre guides hors ligne par public et un export en Markdown ou PDF.
-
 Sans cadre, un assistant IA a tendance à :
 
 - **valider toutes les idées** sans vérifier leur utilité ni leur coût ;
@@ -39,13 +37,11 @@ Pas de terminal ou pas de Node.js : voir [Installation](#installation) pour copi
 
 > Lis https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/SKILL.md et applique-le à mon projet. Mon projet : [description]. Quand tu recommandes un autre skill, lis son SKILL.md dans le même dépôt avant de l'appliquer.
 
-Le site propose un prompt prêt à copier pour chaque skill, dans les deux versions (installé ou non).
+La [vitrine](https://agent-skills-suite.am-creative.fr/) propose un prompt prêt à copier pour la plupart des skills, dans les deux versions (installé ou non).
 
 Le profil projet règle la suite pour ce projet : rigueur (`légère`, `standard`, `stricte`), budget d'infrastructure, données sensibles, module de retours, conventions. Tous les skills le lisent au démarrage. Modèle : [skills/start-here/references/profile-template.md](skills/start-here/references/profile-template.md).
 
 ## Les 28 skills
-
-Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une forme de contrôles. La collection permet de réunir des composants et les conseils choisis dans le manuel. Relisez la consigne compacte ou détaillée avant de la copier. Le compteur compare des caractères. Le nombre de tokens dépend du modèle.
 
 | Skill | À utiliser pour |
 | --- | --- |
@@ -81,6 +77,19 @@ Sur la vitrine, ouvrez le Studio pour associer un style, une typographie et une 
 `start-here` s'appuie sur un index généré de toutes les fiches ([skills/start-here/references/index-fiches.md](skills/start-here/references/index-fiches.md)) pour désigner non seulement le skill, mais la fiche précise à charger. L'index cite aussi quelques skills externes facultatifs (animation, goût visuel), à installer seulement si besoin.
 
 Parcours type d'un projet neuf : discovery → spec → UX/UI, données/API, code → QA → release. Rien n'est obligatoire : chaque skill fonctionne seul. Si un livrable amont manque (spécification, lots, règles), le skill le reconstitue depuis le code, le marque `[N6] À CONFIRMER` et continue.
+
+## Nouveautés
+
+- **Auditer un site par son adresse**, avec ou sans le code : [`full-project-audit`](skills/full-project-audit/references/03-audit-a-partir-d-une-adresse.md).
+- **Construire et tester une arborescence** de site : [`ux-forms-navigation`](skills/ux-forms-navigation/references/14-construire-et-tester-une-arborescence.md).
+- **Recette des cookies et traceurs** (avant choix, refus, accord, retrait) : [`legal-compliance`](skills/legal-compliance/references/06-recette-cookies-et-traceurs.md).
+- **Choisir et lire les outils de mesure** (vitesse, accessibilité, sobriété) : [`qa-perf-observability`](skills/qa-perf-observability/references/05-choisir-et-lire-les-outils-de-mesure.md).
+
+Pour transmettre un projet sans dépendre de l’historique d’un assistant, essayez aussi le [pilote de reprise humaine](skills/product-spec-docs/assets/reprise/README.md) : un cas de panne reproductible, quatre guides hors ligne et un export Markdown ou PDF.
+
+## La vitrine
+
+Le site présente aussi une [bibliothèque de 85 composants](https://agent-skills-suite.am-creative.fr/composants/), avec un studio de styles et un panier qui prépare une consigne compacte ou détaillée à copier, et [48 fiches de connaissances](https://agent-skills-suite.am-creative.fr/connaissances/). Relisez la consigne avant de la coller : son compteur compte des caractères, pas des tokens.
 
 ## Comment ça marche
 
@@ -188,19 +197,23 @@ Le [guide de vérification des parcours](skills/ux-fundamentals-audit/references
 
 ```text
 agent-skills-suite/
-├── skills/<nom>/        # SKILL.md + references/*.md, un dossier par skill
+├── skills/<nom>/        # SKILL.md, references/*.md, parfois assets/ et scripts/
 ├── shared/              # bloc commun recopié dans chaque SKILL.md, compléments externes de l'index
-├── scripts/             # check_skills.py (suite), check_components.py (bibliothèque), smoke_site.mjs (test navigateur)
-├── evals/               # scénarios de test manuels
-├── docs/                # architecture, audits, passation (HANDOFF.md)
-├── website/             # vitrine statique publiée par Netlify sur agent-skills-suite.am-creative.fr
+├── scripts/             # contrôles (run_local_checks.py les enchaîne) et banc d'évaluation
+├── evals/               # scénarios joués à la main et cas automatisés
+├── docs/                # documentation du projet, classée dans docs/README.md
+├── briques/             # code réutilisable et testé (session, jetons, PWA)
+├── socle/               # gabarits légaux et de déploiement d'un site (voir docs/socle-commun.md)
+├── website/             # vitrine statique publiée par Netlify
 │   ├── composants/      # bibliothèque de composants (catalog.js + un dossier par composant)
-│   ├── connaissances/   # principes fondamentaux & conseils pratiques avec sources
+│   ├── connaissances/   # fiches de connaissances avec sources
 │   └── feedback/        # module « Bug ou idée ? », actif seulement en local ou avec ?retours=1
 ├── inbox/               # captures à transformer en composants (ignoré par Git, sauf son README)
+├── .github/workflows/   # vérifications automatiques
+├── AGENTS.md            # point d'entrée des assistants qui travaillent sur ce dépôt
 ├── CHANGELOG.md         # historique des versions
+├── netlify.toml         # configuration de publication
 ├── start.bat            # aperçu local de la vitrine sous Windows (http://localhost:8080)
-├── .github/workflows/   # vérification automatique à chaque push et PR
 ├── LICENSE              # MIT (scripts et code du site)
 └── LICENSE-DOCS         # CC BY-SA 4.0 (contenus)
 ```
@@ -231,7 +244,13 @@ agent-skills-suite/
    node scripts/smoke_site.mjs
    ```
 
-5. Jouer les scénarios concernés de [evals/scenarios.md](evals/scenarios.md) et noter le résultat dans la PR, puis compléter [CHANGELOG.md](CHANGELOG.md).
+5. Avant de proposer la modification, lancer tous les contrôles rapides :
+
+   ```bash
+   python scripts/run_local_checks.py
+   ```
+
+6. Jouer les scénarios concernés de [evals/scenarios.md](evals/scenarios.md) et noter le résultat dans la PR, puis compléter [CHANGELOG.md](CHANGELOG.md).
 
 **Retours d'expérience.** À la fin d'un chantier, les skills proposent un court retour d'expérience : ce qui a manqué, la règle proposée et le skill visé (modèle dans [skills/start-here/references/retour-experience.md](skills/start-here/references/retour-experience.md)). Rien n'est envoyé automatiquement ; pour le partager, ouvrez une issue avec le modèle « Retour d'expérience ».
 

@@ -1,3 +1,5 @@
+> 29 novembre 2026 · **Dépassé** : décrit une suite à 16 skills ; à réécrire avant usage. Liste actuelle : [README du dépôt](../../README.md).
+
 # Prompt de veille : les skills d'IA les plus utilisés, comparés à la suite
 
 À coller dans ChatGPT (recherche web activée, accès au dépôt GitHub de la suite). Le rapport obtenu est une piste : chaque constat sera revérifié avant d'être intégré.
