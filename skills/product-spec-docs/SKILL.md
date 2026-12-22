@@ -3,7 +3,7 @@ name: product-spec-docs
 description: Rédiger ou auditer une documentation vivante, aide intégrée, guide métier, procédure de reprise humaine sans IA, dossier de maintenance, contrat documenté ou export hors ligne. Aussi pour spécifications, critères BDD, ADR, README et lots Git. Pour une panne en cours, une correction de code ou la conception d’une API, privilégier le spécialiste du livrable.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.2.1"
+  version: "2.2.2"
   standard: "agentskills.io"
   order: "1-specifications"
 ---
@@ -59,7 +59,7 @@ Monter d'un niveau si la demande touche argent, santé, droits d'accès ou donn�
 
 - Contradiction entre documents : citer les deux passages, appliquer la hiérarchie de la fiche 00, proposer de corriger le document inférieur.
 
-- Règle d'étiquetage stricte : Chaque décision, règle ou exigence doit porter son statut ([VERROUILLÉ], [PROPOSÉ], [À TESTER], [OUVERT]) et son niveau de preuve ([N1]–[N6]). Interdiction de modifier silencieusement un élément [VERROUILLÉ]. Les textes d'identité et mots exacts fournis par le propriétaire (accroche, bio, citations, appels à l'action) sont [VERROUILLÉ] par défaut ; toute reformulation suggérée doit être marquée [PROPOSÉ] et présentée en avant/après.
+- Étiquetage : chaque décision, règle ou exigence porte son statut ([VERROUILLÉ], [PROPOSÉ], [À TESTER], [OUVERT]) et son niveau de preuve ([N1]–[N6]). Ne jamais modifier en silence un élément [VERROUILLÉ]. Les textes d'identité et mots exacts fournis par le propriétaire (accroche, bio, citations, appels à l'action) sont [VERROUILLÉ] par défaut ; toute reformulation suggérée doit être marquée [PROPOSÉ] et présentée en avant/après.
 
 **Porte 1** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/01-cadrage-cahier-des-charges.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
 
@@ -86,11 +86,11 @@ Charger uniquement les fiches nécessaires à l'étape en cours :
 
 - Rédiger utilisateurs, stories et critères (Doc 01, `story.md`, `page.md`) : 1 à 3 profils sourcés (un de plus seulement si ses besoins changent une décision), stories et critères couvrant le cas nominal et les échecs plausibles, sans nombre imposé. DoD : chaque critère se tranche par oui ou non.
 
-- Verrouiller Règles Métier, NFR, MCD & 8 Cas Limites (Doc 02) : Formaliser chaque règle (RM-XX + exemple chiffré + contre-exemple), les exigences non fonctionnelles mesurables choisies pour ce projet avec leur protocole, le MCD (avec automates d'états) et, parmi les 8 catégories de cas limites (Zero Data, Stress Data, Données partielles/corrompues, Conflits/Doublons, Suppression/Dépendances, Interruption/Reprise, Dates/Fuseaux/Arrondis, Permissions/Confidentialité). celles qui sont plausibles (`exigence.md`). DoD : aucune règle ambiguë, cas écartés justifiés.
+- Verrouiller Règles Métier, NFR, MCD & 8 Cas Limites (Doc 02) : Formaliser chaque règle (RM-XX + exemple chiffré + contre-exemple), les exigences non fonctionnelles mesurables choisies pour ce projet avec leur protocole, le MCD (avec automates d'états) et les cas limites plausibles parmi 8 catégories : Zero Data, Stress Data, Données partielles/corrompues, Conflits/Doublons, Suppression/Dépendances, Interruption/Reprise, Dates/Fuseaux/Arrondis, Permissions/Confidentialité (`exigence.md`). DoD : aucune règle ambiguë, cas écartés justifiés.
 
 - Initialiser la mémoire projet (Doc 03) : Rédiger les premiers ADR (docs/adr/), initialiser CHANGELOG.md ([Unreleased]) et préparer docs/HANDOFF.md. DoD : chaque choix d'architecture majeur est tracé avec ses compromis.
 
-- Découper en Lots Atomiques & Structurer le dépôt Git (Doc 04) : Découper chaque story (tranche complète) en lots d'un seul skill, le dernier la vérifiant de bout en bout, établir la matrice de traçabilité US ↔ RM ↔ BDD ↔ LOT ↔ Test, et générer README.md, .github/labels.yml et les templates Issues/PR. DoD : chaque lot respecte la Definition of Ready.
+- Découper en Lots Atomiques & Structurer le dépôt Git (Doc 04) : Découper chaque story (tranche complète) en lots d'un seul skill, le dernier la vérifiant de bout en bout, établir la matrice de traçabilité US ↔ RM ↔ BDD ↔ LOT ↔ Test, et générer README.md et, si le projet est suivi sur GitHub, `.github/labels.yml` et les modèles d'issues et de PR. DoD : chaque lot respecte la Definition of Ready.
 
 - Contrat de passation Go/No-Go vers les Skills aval : Passer la porte 1 au niveau choisi (seule liste de contrôle), puis transmettre les livrables verrouillés :
 

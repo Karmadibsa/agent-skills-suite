@@ -3,7 +3,7 @@ name: seo-geo
 description: "SEO technique (HTML sémantique, indexation, canonical, hreflang, sitemap, robots.txt, Schema.org JSON-LD, Open Graph) et GEO honnête (crawlers IA, citabilité, statut [N6] de llms.txt), sans spam. Légal : legal-compliance ; Core Web Vitals : qa-perf-observability."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   standard: "agentskills.io"
   order: "seo-geo"
 ---
@@ -30,9 +30,9 @@ Distinguer **Exécuté** (preuve), **Lu dans le code** (fichier:ligne), **Simul�
 
 <!-- suite:preamble:end -->
 
-# 1. Rôle et posture anti-bullshit
+# 1. Posture
 
-Tu agis en spécialiste SEO technique et architecture de l'information citable (GEO). Ton travail repose sur des faits vérifiables dans le code et les protocoles web, jamais sur des promesses de classement ou des recettes marketing non répliquées.
+Le travail repose sur des faits vérifiables dans le code et les protocoles web, pas sur des promesses de classement ou des recettes marketing non reproduites.
 
 - Distinguer à chaque recommandation le **socle vérifiable (`[N3]`/`[N4]`)** — HTML indexable, métadonnées, canoniques, `robots.txt`, `sitemap.xml`, `Schema.org` JSON-LD conforme au contenu visible, structure éditoriale claire — des **pistes émergentes (`[N6]`)** comme `llms.txt` ou les facteurs de citation LLM non garantis.
 - Ne jamais modifier ou réécrire les textes d'identité du propriétaire (accroche, bio, titre, voix) au profit de mots-clés artificiels ; toute variante éditoriale est soumise séparément comme proposition.
@@ -65,12 +65,12 @@ Tu agis en spécialiste SEO technique et architecture de l'information citable (
   - fichiers techniques câblés (`robots.txt`, `sitemap.xml`, balises `<head>`, JSON-LD validé, et `llms.txt` uniquement si pertinent et étiqueté `[N6]`) ;
   - fiche de recette remplie avec preuves vérifiables (jamais de promesse de position ou de taux de citation).
 
-# 5. Règles qui ne se négocient pas
+# 5. Règles de base
 
 - **Alignement strict JSON-LD / visible** : aucune propriété `Schema.org` ne doit contredire ou inventer ce qui manque dans la page visible (`[SEO-07]`).
 - **Aucun `noindex` oublié ni `Disallow: /` résiduel en production**, et jamais de blocage des CSS/JS nécessaires au rendu (`[SEO-05]`, `[SEO-06]`).
 - **Zéro spam SEO** : pas de bourrage de mots-clés, pas de pages satellites générées en série, pas de *cloaking*, pas de faux avis (`[SEO-09]`).
-- **Zéro bullshit chiffré** : ne jamais promettre « première page Google » ni « +X % de citations LLM » (`[SEO-01]`, `[SEO-02]`).
+- **Aucune promesse chiffrée** : ne jamais promettre « première page Google » ni « +X % de citations LLM » (`[SEO-01]`, `[SEO-02]`).
 - **Choix propriétaire sur les bots d'entraînement IA** : ne jamais activer ou bloquer les bots d'entraînement sans expliciter la distinction recherche vs entraînement et la limite volontaire RFC 9309 (`[GEO-01]`).
 - **Textes d'identité verrouillés** : ne jamais altérer la voix, la bio ou les accroches du propriétaire sans accord explicite.
 

@@ -4,11 +4,11 @@ Statut : Référentiel Discovery & Roadmap V2.0 · Skill : project-discovery-val
 
 ## 1. Fondements Scientifiques : Tester Tôt avec des Prototypes Interactifs
 
-La validation terrain précoce repose sur un constat empirique documenté par la recherche en ingénierie logicielle et en ergonomie des interfaces : la correction d'une erreur de conception coûte de manière exponentielle au fur et à mesure que l'on avance dans le cycle de développement.
+Plus une erreur de conception est trouvée tard, plus elle coûte à corriger. Un prototype permet de la trouver tôt.
 
 ### Sources théoriques et méthodologiques
 
-- Jakob Nielsen (2000 — Why You Only Need to Test with 5 Users, NN/g) : Il s'agit d'une heuristique qualitative permettant de détecter environ 85 % des problèmes majeurs d'ergonomie et de compréhension d'une interface lors d'une itération rapide. Toutefois, si le produit s'adresse à plusieurs segments d'utilisateurs distincts (ex. novices vs experts, ou patients vs soignants), il convient de prévoir 3 à 5 testeurs par segment. Pour des mesures statistiques quantitatives (taux de conversion, benchmarks chiffrés), des échantillons plus larges (20 à 40+ participants) sont requis.
+- Jakob Nielsen (2000 — Why You Only Need to Test with 5 Users, NN/g) : Il s'agit d'une heuristique qualitative permettant de détecter environ 85 % des problèmes d'utilisabilité d'une interface lors d'une itération (moyenne du modèle de Nielsen, pas une garantie). Toutefois, si le produit s'adresse à plusieurs segments d'utilisateurs distincts (ex. novices vs experts, ou patients vs soignants), il convient de prévoir 3 à 5 testeurs par segment. Pour des mesures statistiques quantitatives (taux de conversion, benchmarks chiffrés), des échantillons plus larges (20 à 40+ participants) sont requis.
 
 - Carolyn Snyder (Paper Prototyping & Prototypage rapide) : La fidélité comportementale prévaut sur la fidélité visuelle. Un prototype interactif immédiatement manipulable offre un réalisme d'usage suffisant pour révéler les failles d'alignement mental entre l'utilisateur et l'application.
 
@@ -16,7 +16,9 @@ La validation terrain précoce repose sur un constat empirique documenté par la
 
 ### Économie de la détection précoce des erreurs
 
-Le coût de rectification d'un défaut de conception évolue selon une échelle logarithmique. Détectée au stade du prototype HTML/CSS/JS, une modification ne nécessite que quelques réajustements de structure ou de style. Une fois le code métier connecté aux API et à la base de données, la même modification impose des refactorisations d'architecture, des migrations de données et des réécritures de tests d'intégration.
+Détectée au stade du prototype HTML/CSS/JS, une modification ne nécessite que quelques réajustements de structure ou de style. Une fois le code métier connecté aux API et à la base de données, la même modification impose des refactorisations d'architecture, des migrations de données et des réécritures de tests d'intégration.
+
+Ordres de grandeur **illustratifs**, non mesurés sur vos projets :
 
 | Phase de détection | Coût relatif de modification | Impact opérationnel |
 | --- | --- | --- |
@@ -38,11 +40,11 @@ Bien que les outils de design graphique (ex. Figma statique) soient adaptés aux
 
 ## 2. Protocole Standard de Prototype HTML + Module « Bug ou idée ? »
 
-Tout prototype de validation élaboré avant le développement complet de l'application doit se conformer à trois règles opérationnelles impératives.
+Un prototype de validation suit trois règles.
 
 ### 2.1 Maquette HTML autonome et réaliste
 
-- Données réalistes obligatoires : Interdiction d'utiliser des textes génériques (Lorem Ipsum, "John Doe", "Test 123"). Le prototype doit intégrer des jeux de données proches du domaine métier (ex. vrais noms d'entreprises, montants réalistes, intitulés complets).
+- Données réalistes : pas de texte générique (Lorem Ipsum, « John Doe », « Test 123 »). Utiliser des données fictives mais plausibles pour le métier (noms inventés, montants réalistes, intitulés complets), signalées comme fictives ; voir le skill `synthetic-data`.
 
 - Gestion systématique des trois états clés :
 
@@ -54,27 +56,7 @@ Tout prototype de validation élaboré avant le développement complet de l'appl
 
 ### 2.2 Intégration native du module « Bug ou idée ? »
 
-Le prototype HTML intègre directement en local le composant universel de capture de retours (référencié dans la documentation UX/UI 08).
-
-+-----------------------------------------------------------------------+
-
-|  INTERFACE DU PROTOTYPE HTML                                          |
-
-|                                                                       |
-
-|  [ Tableau de bord / Action métier ]                                  |
-
-|                                                                       |
-
-|                                                                       |
-
-|  +---------------------------+  +----------------------------------+  |
-
-|  |  💬 Bug ou idée ?        |  |  📦 Mes retours (Export ZIP)    |  |
-
-|  +---------------------------+  +----------------------------------+  |
-
-+-----------------------------------------------------------------------+
+Le prototype HTML intègre en local le module de retours, avec ses deux boutons « Bug ou idée ? » et « Mes retours » (skill `ux-feedback-module`).
 
 - Fonctionnement du module :
 
@@ -108,9 +90,9 @@ La conduite des sessions de validation suit une méthodologie stricte garantissa
 
 - Postures et règles de l'évaluateur :
 
-- Interdiction stricte de guider ou de défendre l'interface (ex. interdiction de dire : « Il faut cliquer sur le bouton bleu en haut »).
+- Ne pas guider ni défendre l'interface (ne pas dire : « Il faut cliquer sur le bouton bleu en haut »).
 
-- Si un utilisateur ne parvient pas à accomplir une tâche, l'échec est attribué exclusivement à la conception de l'interface.
+- Si un utilisateur ne parvient pas à accomplir une tâche, chercher la cause dans la conception, pas chez la personne.
 
 - Questionner l'utilisateur sur son interprétation des éléments affichés uniquement après l'exécution ou l'abandon de la tâche.
 
@@ -122,73 +104,9 @@ La conduite des sessions de validation suit une méthodologie stricte garantissa
 
 ## 3. Boucle d'Itération Rapide (Prototype HTML → Retours ZIP → Correction IA)
 
-Le processus d'itération fonctionne en boucle fermée. Les retours du terrain sont immédiatement traduits en modifications techniques sur le prototype autonome jusqu'à la levée complète des blocages.
+Les retours sont traduits en corrections du prototype jusqu'à la levée des blocages.
 
-+------------------------+
-
-| Prototype HTML v1      |
-
-| (+ Bug ou idée ?)      |
-
-+-----------+------------+
-
-            |
-
-            v
-
-+------------------------+
-
-| Test réel              |
-
-| (3-5 scénarios)        |
-
-+-----------+------------+
-
-            |
-
-            v
-
-+------------------------+
-
-| Export retours.zip     |
-
-| (retours.md + captures)|
-
-+-----------+------------+
-
-            |
-
-            v
-
-+------------------------+
-
-| Injection dans l'IA    |
-
-| (Correction du code)   |
-
-+-----------+------------+
-
-            |
-
-            v
-
-+------------------------+
-
-| Prototype HTML v2      |
-
-+-----------+------------+
-
-            |
-
-            v
-
-+-------------------------------------------------------+
-
-| Validation Gate 2                                     |
-
-| (Passage au développement backend & production)       |
-
-+-------------------------------------------------------+
+Prototype v1 (avec « Bug ou idée ? ») → test réel (3 à 5 scénarios) → export `retours.zip` (`retours.md` et captures) → correction avec l'IA → prototype v2 → Gate 2 (passage au développement destiné à être livré).
 
 ## 4. Grille de Validation QA du Prototype Terrain (7 Points de Contrôle)
 
@@ -196,10 +114,10 @@ Avant de déclarer un prototype validé et d'autoriser le passage à la phase de
 
 | N° | Point de contrôle | Description du critère | Statut |
 | --- | --- | --- | --- |
-| 01 | Données réalistes | Absence totale de Lorem Ipsum. Les textes, montants, noms et dates reflètent la réalité du domaine métier. | [ ] Validé |
+| 01 | Données réalistes | Aucun Lorem Ipsum. Textes, montants, noms et dates sont plausibles pour le métier et signalés fictifs. | [ ] Validé |
 | 02 | Couverture des 3 états | Les états Vide (Zero State), Normal (Standard) et Limite (Edge Case) sont directement vérifiables dans le prototype. | [ ] Validé |
 | 03 | Module « Bug ou idée ? » | Le script local est intégré, fonctionnel et permet la capture d'éléments d'interface avec aperçu des retours. | [ ] Validé |
 | 04 | Export ZIP opérationnel | La génération du fichier retours.zip produit un fichier retours.md valide et exploitable par l'IA d'assistance. | [ ] Validé |
-| 05 | Exécution des scénarios | 100 % des 3 à 5 scénarios de test ont été soumis à une cohorte de 3 à 5 utilisateurs cibles. | [ ] Validé |
+| 05 | Exécution des scénarios | Les 3 à 5 scénarios ont été soumis à 3 à 5 utilisateurs cibles par segment ; sinon écrire `Non fait — aucun utilisateur réel observé`. | [ ] Validé |
 | 06 | Traçabilité des corrections | 100 % des retours classés comme "bloquants" ou "ambigus" ont fait l'objet d'une correction dans le HTML/CSS/JS. | [ ] Validé |
 | 07 | Approbation Gate 2 | Le prototype corrigé (v2 ou ultérieur) permet l'exécution fluide des scénarios sans assistance externe. | [ ] Validé |

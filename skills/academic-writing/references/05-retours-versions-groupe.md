@@ -6,6 +6,8 @@ Statut : référentiel Écrit académique · Skill : academic-writing. Sources a
 
 Chaque retour (commentaire Word, courriel, remarque orale en point de suivi, grille annotée) devient une ligne. Le tableau vit à côté du document (`docs/memoire/suivi-retours.md` ou un onglet du tableur de la matrice d'exigences).
 
+Lignes d'exemple **fictives** :
+
 | ID | Date | Source | Version commentée | Commentaire (cité ou résumé fidèle) | Avis | Modification faite | Où | Statut |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | RT-01 | 2027-01-08 | Tuteur, commentaire Word | v0.3 | « La question de recherche est trop large » | d'accord | Question resserrée sur les débutants de 18–30 ans | Intro, §1.3 | fait |

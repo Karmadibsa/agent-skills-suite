@@ -6,7 +6,7 @@ Statut : Référentiel Cahier des Charges & Documentation Dev V1.0 · Skill : pr
 
 ### Principe [N4]
 
-Ne jamais demander à une IA de développer l'intégralité d'un cahier des charges en une seule instruction. L'accumulation de contexte entraîne une saturation cognitive de l'agent, le phénomène de Lost in the Middle (oubli des contraintes intermédiaires) et l'apparition de régressions silencieuses sur la base de code existante.
+Ne pas demander à une IA tout un cahier des charges en une seule instruction : dans un contexte long, un modèle exploite moins bien ce qui est au milieu (*Lost in the Middle*, Liu et al., 2023), et des régressions passent inaperçues.
 
 ### De la story au lot
 
@@ -25,7 +25,7 @@ Un lot ou un ticket ne peut être pris en charge par l'IA ou un développeur que
 
 - User Story validée : ses critères se tranchent par oui ou non (`assets/gabarits/story.md`).
 
-- Règles métier spécifiées [VERROUILLÉ] : Les règles d'entreprise associées sont explicites et validées par le Product Owner.
+- Règles métier spécifiées [VERROUILLÉ] : Les règles d'entreprise associées sont explicites et validées par le décideur du projet.
 
 - Cas limites identifiés : Les scénarios d'erreur, limites de charge et comportements aux bornes sont spécifiés.
 
@@ -35,13 +35,13 @@ Un lot ou un ticket ne peut être pris en charge par l'IA ou un développeur que
 
 Un lot est considéré comme totalement achevé et prêt pour le merge uniquement si :
 
-- Critères Gherkin passants : Tous les scénarios BDD associés au lot s'exécutent avec succès.
+- Critères passants : tous les critères d'acceptation du lot (scénarios Gherkin ou liste) sont vérifiés.
 
 - Tests automatisés verts : La suite de tests unitaires et d'intégration passe à 100% sans régression.
 
 - Code propre & sans scories : Zéro fichier temporaire (*_old, *_backup), zéro code commenté ou secret en dur.
 
-- Documentation à jour : Mise à jour synchronisée des fichiers README.md, CHANGELOG.md et HANDOFF.md.
+- Documentation à jour : README.md, CHANGELOG.md et HANDOFF.md reflètent ce que le lot change.
 
 #### Matrice de Traçabilité Bidirectionnelle
 
@@ -53,7 +53,7 @@ Le tableau ci-dessous assure la couverture de bout en bout entre l'exigence mét
 
 ## 2. Standard d'un README.md Projet Propre et Pérenne
 
-Tout dépôt logiciel doit intégrer à sa racine un fichier README.md exhaustif, à jour et structuré en 7 blocs standards :
+Un `README.md` à la racine, à jour. Pour un dépôt destiné à des développeurs, 7 blocs :
 
 - Nom & Promesse en 2 lignes : Définition claire et concise de la valeur ajoutée du logiciel et de sa cible principale.
 
@@ -71,9 +71,9 @@ Tout dépôt logiciel doit intégrer à sa racine un fichier README.md exhaustif
 
 ### 2.2 — Architecture Documentaire Duale (Documentation Utilisateur Simple vs Documentation Technique IA)
 
-Principe [N3] : Ne jamais mélanger dans un seul fichier la documentation destinée à l'utilisateur final (qui veut savoir comment installer et utiliser l'outil en 2 minutes sans jargon) et la documentation technique destinée aux agents IA et développeurs (qui ont besoin des règles verrouillées, schémas, ADR et contrats).
+Principe [N3] : quand l'utilisateur final n'est pas développeur, ne pas mélanger sa documentation (installer et utiliser sans jargon) avec celle des développeurs et des agents IA (règles verrouillées, schémas, ADR, contrats). Le README sert alors l'utilisateur, et les blocs techniques du §2 (architecture, variables, tests, contribution) passent dans la documentation technique.
 
-Séparation obligatoire en deux niveaux lisibles :
+Deux niveaux :
 
 - Documentation Utilisateur (README.md à la racine + docs/guide-utilisateur.md si besoin) :
 
@@ -109,13 +109,13 @@ Séparation obligatoire en deux niveaux lisibles :
 |  | needs-repro | #E99695 | Manque d'éléments pour reproduire l'anomalie. |
 |  | wontfix | #FFFFFF | Ticket classé sans suite après arbitrage produit. |
 
-Note : La taxonomie des labels GitHub ci-dessus peut être automatiquement provisionnée et synchronisée sur le dépôt à l'aide du fichier de configuration .github/labels.yml.
+Exemple de jeu de labels, à adapter. On peut le décrire dans `.github/labels.yml`, mais GitHub ne lit pas ce fichier seul : il faut un outil ou une action qui synchronise les labels.
 
 ### B. Templates d'Issues GitHub (.github/ISSUE_TEMPLATE/)
 
-#### 1. Bug Report (.github/ISSUE_TEMPLATE/bug_report.md)
+#### 1. Rapport de bug (`.github/ISSUE_TEMPLATE/bug_report.md`)
 
-```
+````markdown
 ---
 name: Bug Report
 about: Signaler un dysfonctionnement ou un comportement inattendu.
@@ -136,23 +136,20 @@ assignees: ''
 - **Comportement observé** : [Description précise de l'anomalie ou message d'erreur]
 - **Comportement attendu** : [Ce qui aurait dû se produire conformément aux spécifications]
 ## Diagnostic & Captures d'écran
-- **Traces de logs / Console** :
+- **Traces de logs / Console** (sans secret ni donnée personnelle) :
 ```text
 [Insérer les logs ou l'exception stack trace ici]
 ```
-```
-
-- Captures / Vidéo : [Ajouter un fichier ou lien visualisable]
-
+- **Captures / Vidéo** : [Ajouter un fichier ou lien visualisable]
 ## Gravité estimée
-
 - Bloquant (Empêche l'utilisation d'une fonctionnalité clé sans contournement)
-
 - Majeur (Fonctionnalité altérée mais un contournement existe)
-
 - Mineur (Problème d'affichage, de libellé ou cosmétique)
+````
 
-```
+#### 2. Demande de fonctionnalité (`.github/ISSUE_TEMPLATE/feature_request.md`)
+
+````markdown
 ---
 name: Feature Request
 about: Proposer une nouvelle fonctionnalité ou une amélioration.
@@ -175,17 +172,15 @@ Scénario: [Titre du scénario principal]
   Quand [action effectuée]
   Alors [résultat attendu]
 ```
-```
-
 ## Impact technique pressenti
-
 - Nouveaux champs en base de données
-
 - Modifications d'API / Contrats de service
-
 - Impact sur l'interface utilisateur (UI/UX)
+````
 
-```
+#### 3. Modèle de Pull Request (`.github/pull_request_template.md`)
+
+```markdown
 ## Résumé des changements
 - [Pourquoi cette PR existe et quel lot / issue elle résout : Closes #XX]
 - [Description concrète des modifications apportées dans le code]
@@ -193,7 +188,7 @@ Scénario: [Titre du scénario principal]
 - [Règles métier impactées ou décisions d'architecture (ADR)]
 - [Mentionner si `CHANGELOG.md`, `README.md` ou la documentation API a été mise à jour]
 ## Checklist de vérification avant fusion (Merge)
-- [ ] Les critères d'acceptation (Gherkin) du ticket sont tous validés (Validation DoD)
+- [ ] Les critères d'acceptation du ticket sont tous validés (Validation DoD)
 - [ ] Aucun fichier mort (`*_old`, `*_backup`, code commenté) ni secret en dur n'a été ajouté
 - [ ] Les tests automatisés passent localement (`npm test` / `pytest` / `cargo test`)
 - [ ] Exigences non fonctionnelles validées (accessibilité UI, sécurité des données, performances)

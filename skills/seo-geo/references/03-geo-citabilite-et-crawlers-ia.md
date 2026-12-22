@@ -29,7 +29,7 @@ Un contenu bien conçu pour être cité par un moteur RAG/LLM est d'abord un con
 | Élément | Statut honnête (`[N6]`) | Règle d'usage |
 | --- | --- | --- |
 | **`/llms.txt` (et `/llms-full.txt`)** | Convention communautaire émergente (`llmstxt.org`, Jeremy Howard) : sert d'index Markdown concis avec titres et résumés vers les pages clés. [Google Search indique que ce fichier ne change pas la visibilité ou le classement](https://developers.google.com/search/updates). Vérifier séparément les autres consommateurs. | Pertinent à coût quasi nul pour une documentation technique ou un catalogue dense déjà généré proprement ; inutile sur un petit site si cela crée un fichier statique qui dérive vite. Toujours l'indiquer comme **`[N6]` expérimental**. |
-| **Chiffres de gain GEO (« +30 % à +40 % de visibilité IA »)** | Extrapolations marketing issues d'un benchmark synthétique isolé ou de billets vendeurs non répliqués. | **Interdit** de présenter ces pourcentages comme des résultats attendus. |
+| **Chiffres de gain GEO (« +30 % à +40 % de visibilité IA »)** | Extrapolations tirées d'un seul banc d'essai de recherche (l'article annonce « jusqu'à 40 % » sur ce banc) ou de billets de vendeurs. | **Interdit** de présenter ces pourcentages comme des résultats attendus. |
 
 ## 4. Cohérence d'entité hors-site (`[GEO-04]` `[N3]`)
 

@@ -105,7 +105,7 @@ Ne jamais mélanger deux normes dans un même document. Un gestionnaire de réf�
 - **Zotero** (gratuit, libre) avec son module Word ou LibreOffice : insérer les citations depuis la bibliothèque, générer la bibliographie automatiquement, styles « APA 7th » et variantes françaises disponibles dans le dépôt de styles Zotero.
 - Importer une référence par son DOI ou son ISBN dans Zotero, puis **contrôler** les métadonnées (casse du titre, auteurs, pages) : les imports automatiques contiennent des erreurs.
 - Si les citations sont tapées à la main : le script de la fiche `04` vérifie que chaque « (Auteur, année) » a son entrée en bibliographie et l'inverse.
-- Pièges fréquents : année différente entre le texte et la bibliographie ; « et al. » dans la bibliographie (interdit sauf au-delà de 20 auteurs) ; DOI écrit « doi: » au lieu de l'URL `https://doi.org/` ; références citées dans les annexes oubliées ; bibliographie qui contient des sources jamais citées (selon l'école, « bibliographie » ou « références » : vérifier ce qui est attendu).
+- Pièges fréquents : année différente entre le texte et la bibliographie ; « et al. » dans la bibliographie (pas en APA 7 : au-delà de 20 auteurs, on met « … » puis le dernier, voir §4) ; DOI écrit « doi: » au lieu de l'URL `https://doi.org/` ; références citées dans les annexes oubliées ; bibliographie qui contient des sources jamais citées (selon l'école, « bibliographie » ou « références » : vérifier ce qui est attendu).
 
 ## 7. Sources
 
