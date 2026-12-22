@@ -89,7 +89,7 @@ Pour transmettre un projet sans dépendre de l’historique d’un assistant, es
 
 ## La vitrine
 
-Le site présente aussi une [bibliothèque de 85 composants](https://agent-skills-suite.am-creative.fr/composants/), avec un studio de styles et un panier qui prépare une consigne compacte ou détaillée à copier, et [48 fiches de connaissances](https://agent-skills-suite.am-creative.fr/connaissances/). Relisez la consigne avant de la coller : son compteur compte des caractères, pas des tokens.
+Le site présente aussi une [bibliothèque de 89 composants](https://agent-skills-suite.am-creative.fr/composants/), avec un studio de styles et un panier qui prépare une consigne compacte ou détaillée à copier, et [48 fiches de connaissances](https://agent-skills-suite.am-creative.fr/connaissances/). Relisez la consigne avant de la coller : son compteur compte des caractères, pas des tokens.
 
 ## Comment ça marche
 

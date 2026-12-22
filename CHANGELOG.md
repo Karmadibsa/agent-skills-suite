@@ -10,6 +10,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
   - douze anciennes fiches d'interface et d'audit raccourcies : chiffres sans source, formules, hauteurs imposées et notes sur 100 retirés, redites remplacées par des renvois ;
   - skills techniques, produit et rédaction nettoyés, avec faits corrigés à la source (OWASP 2025, RGPD, licences, épinglage des actions, limites des hébergeurs) ;
   - documentation classée dans `docs/README.md` (à jour, historique, dépassé) ; 87 cas d'essai relus ;
+  - bibliothèque alignée à 89 composants sur le site et dans l'index du skill : épreuve deux encres, pesée par fournée, plan de salle et marge de correspondance repris de `dev`, neuf graphiques ajoutés à l'index ;
   - `run_local_checks.py --jobs N` lance plusieurs contrôles à la fois ;
   - cas d'essai `WEB-7` et `WEB-8` écrits, non joués ; banc d'essai corrigé : le juge lit des fichiers plus longs et sait quand ils sont coupés, une session arrêtée par un plafond est « non concluante », les questions citées ne comptent plus, le rapport est gardé après chaque cas, alerte si le budget total est trop bas.
 

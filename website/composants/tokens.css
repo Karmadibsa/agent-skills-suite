@@ -1,5 +1,5 @@
 /* Socle commun de variables de la bibliothèque de composants.
-   Consommé par les 85 composants autonomes et enrichi par les 6 Directions Artistiques complètes. */
+   Consommé par les 89 composants autonomes et enrichi par les 6 Directions Artistiques complètes. */
 :root {
   /* Typographie studio (Atkinson Hyperlegible + Fraunces + JetBrains Mono) */
   --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;

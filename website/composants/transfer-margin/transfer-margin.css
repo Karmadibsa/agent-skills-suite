@@ -1,0 +1,37 @@
+.transfer { width: min(100%, 33rem); font-variant-numeric: tabular-nums; }
+.transfer h2 { font: 720 clamp(1.9rem, 6vw, 3rem)/1.1 var(--ui-font-display); margin: 0; }
+.transfer p { color: var(--ui-muted); margin: .65rem 0 1.8rem; }
+.transfer-track, .transfer label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: .6rem;
+}
+.transfer-track time { font: bold 1.1rem var(--ui-font-mono); }
+.transfer-track span {
+  grid-column: 1 / -1;
+  background: var(--ui-line);
+  height: var(--rail, 5px);
+  margin: 0 7px 1.6rem;
+  position: relative;
+}
+.transfer-track span::after {
+  content: '';
+  position: absolute;
+  left: var(--stop, 61.53846%);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: currentColor;
+  outline: 2px solid var(--ui-bg);
+}
+.transfer-track:nth-of-type(2) span::after { border-radius: 0; background: var(--ui-accent); }
+.transfer label { padding-top: 1rem; border-top: 1px solid var(--ui-muted); }
+.transfer input { grid-column: 1 / -1; width: 100%; margin: 0; height: 44px; cursor: pointer; accent-color: var(--ui-text); }
+.transfer input:hover { accent-color: var(--ui-accent); }
+.transfer input:focus-visible { outline: 3px solid var(--ui-text); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .transfer input:active { accent-color: var(--ui-accent); }
+}

@@ -1439,11 +1439,14 @@ window.COMPONENT_CATALOG = [
     "name": "Squelettes de chargement et états vides",
     "terms": [
       "skeleton loading",
+      "shimmer",
+      "reflet commun",
       "empty state",
       "error state"
     ],
-    "question": "Ça charge, c'est vide, ou il y a une erreur ?",
-    "what": "Les trois états qui manquent toujours : chargement (squelette à la forme du contenu), vide (explication et action) et erreur (cause et réessai). Inspiration : toutes les bonnes applications : c'est ce que les IA oublient le plus (principe repris, pas l'apparence).",
+    "question": "Le chargement est-il en cours, terminé sans résultat ou en échec ?",
+    "twist": "Un seul reflet traverse les six zones du squelette. Les montants et les libellés partagent la même vitesse.",
+    "what": "La liste de factures réserve son espace pendant le chargement, puis affiche les données, une explication si elle est vide ou un bouton de reprise en cas d’erreur. Le reflet s’arrête après trois passages.",
     "use": "Toute liste, tout tableau, tout graphique alimenté par des données.",
     "avoid": "Animation de chargement plein écran, état vide sans action.",
     "phone": "Squelettes à la forme exacte du contenu mobile.",
@@ -2411,5 +2414,172 @@ window.COMPONENT_CATALOG = [
       "css": "net.css",
       "note": "Sans JS : un <circle> par nœud (position fixée à la main ou par un calcul hors ligne), une <line> par lien. Placez les nœuds pour limiter les croisements, écrivez chaque nom et listez tous les liens dans le tableau."
     }
+  },
+  {
+    "slug": "ink-proof",
+    "family": "Donner du caractère",
+    "status": "ready",
+    "name": "Épreuve deux encres",
+    "terms": [
+      "overprint preview",
+      "sérigraphie",
+      "superposition",
+      "impression",
+      "affiche",
+      "risographie"
+    ],
+    "question": "Que produit la superposition de deux encres ?",
+    "twist": "Les deux calques du tirage se séparent à la demande. Leur rencontre produit un troisième ton.",
+    "what": "Retirer ou rétablir chaque passe sur une même affiche, du papier nu au tirage complet.",
+    "use": "Expliquer une technique d’impression ou explorer les couches d’une illustration.",
+    "avoid": "Bon à tirer colorimétrique ou page sans visuel à décomposer.",
+    "phone": "Le tirage précède les commandes, chacune sur une ligne.",
+    "reduced": "Les couches changent instantanément.",
+    "keyboard": "Tab puis Espace ou Entrée. Les boutons exposent leur état et une phrase décrit le résultat.",
+    "code": {
+      "css": "ink-proof.css",
+      "js": "ink-proof.js",
+      "note": "Remplacer les tracés SVG en conservant les couples data-ink et data-pass. Le papier reste clair dans les deux thèmes."
+    },
+    "controls": [
+      {
+        "id": "proof-gap",
+        "label": "Distance entre tirage et commandes",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--proof-gap",
+        "unit": "px",
+        "default": 24,
+        "min": 12,
+        "max": 40,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "slug": "batch-scale",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Pesée par fournée",
+    "terms": [
+      "recipe scaler",
+      "recette",
+      "pain",
+      "portions",
+      "ingrédients",
+      "quantités",
+      "boulangerie"
+    ],
+    "question": "Que faut-il peser pour toute la fournée ?",
+    "twist": "La liste de pesée et la masse totale changent ensemble, sans perdre les unités.",
+    "what": "Ajouter ou retirer un pain entre 1 et 24. Les quatre pesées sont calculées depuis la recette unitaire.",
+    "use": "Adapter des quantités proportionnelles, portions ou fournitures par lot.",
+    "avoid": "Températures, temps de cuisson et quantités non linéaires.",
+    "phone": "Deux commandes entourent le nombre de pains. Les masses restent alignées à droite.",
+    "reduced": "Le retour de pression est supprimé.",
+    "keyboard": "Tab puis Entrée ou Espace. Les bornes sont annoncées et le bilan est lu après chaque modification.",
+    "code": {
+      "css": "batch-scale.css",
+      "js": "batch-scale.js",
+      "note": "Renseigner data-grams par pain et data-count pour la fournée initiale. Les valeurs sont fictives."
+    },
+    "controls": [
+      {
+        "id": "weigh-gap",
+        "label": "Espace de pesée par ligne",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--weigh-gap",
+        "unit": "px",
+        "default": 9,
+        "min": 4,
+        "max": 18,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "slug": "seat-map",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Plan de salle",
+    "terms": [
+      "seat picker",
+      "cinéma",
+      "places",
+      "fauteuils",
+      "billet",
+      "réservation",
+      "sièges"
+    ],
+    "question": "Quelles places voisines restent libres ?",
+    "twist": "Le vide dessine l’allée et les numéros retenus suivent le prix du billet.",
+    "what": "Choisir ou retirer une place parmi trois rangées de cinq. Les places occupées sont barrées et le total est recalculé.",
+    "use": "Petite salle numérotée ou choix de postes proches.",
+    "avoid": "Très grandes salles sans recherche par rangée ou confirmation de réservation sans serveur.",
+    "phone": "Les cinq sièges de chaque rangée restent dans le même ordre de part et d’autre de l’allée.",
+    "reduced": "Aucun déplacement à la pression.",
+    "keyboard": "Tab passe les places occupées. Entrée ou Espace change la sélection. Le récapitulatif annonce numéros et total.",
+    "code": {
+      "css": "seat-map.css",
+      "js": "seat-map.js",
+      "note": "Renseigner data-rows et data-taken, séparés par des espaces. Tarif fictif unique de 8 €. Aucune place bloquée."
+    },
+    "controls": [
+      {
+        "id": "row-gap",
+        "label": "Distance entre rangées",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--row-gap",
+        "unit": "px",
+        "default": 10,
+        "min": 6,
+        "max": 20,
+        "step": 1
+      }
+    ]
+  },
+  {
+    "slug": "transfer-margin",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Marge de correspondance",
+    "terms": [
+      "transfer buffer",
+      "train",
+      "horaire",
+      "retard",
+      "correspondance",
+      "trajet",
+      "marge"
+    ],
+    "question": "Avec ce retard, reste-t-il du temps pour changer de quai ?",
+    "twist": "Le temps de marche occupe six minutes réelles sur le même axe que les deux trains.",
+    "what": "Simuler un retard de 0 à 20 minutes. Comparer l’arrivée à pied au départ fixe de 18 h 16. Distinguer marge positive, nulle et départ manqué.",
+    "use": "Expliquer un délai incompressible et un seuil de bascule.",
+    "avoid": "Prédiction en direct ou promesse de correspondance garantie.",
+    "phone": "Les trois horaires restent lisibles au-dessus du curseur tactile.",
+    "reduced": "Les repères suivent la valeur sans animation.",
+    "keyboard": "Flèches par minute, Début et Fin aux bornes. Le bilan est annoncé à chaque changement.",
+    "code": {
+      "css": "transfer-margin.css",
+      "js": "transfer-margin.js",
+      "note": "Exemple local de 18 h 00 à 18 h 26. Conserver un axe commun pour les trois repères et adapter les horaires ensemble."
+    },
+    "controls": [
+      {
+        "id": "rail",
+        "label": "Épaisseur des voies",
+        "type": "range",
+        "target": ":root",
+        "cssVar": "--rail",
+        "unit": "px",
+        "default": 5,
+        "min": 2,
+        "max": 10,
+        "step": 1
+      }
+    ]
   }
 ];

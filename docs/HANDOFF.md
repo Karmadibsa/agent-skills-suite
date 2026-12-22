@@ -39,21 +39,20 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 - **Hero** : garder « Votre IA code vite. Faites-la [vérifier] juste. » et son mot qui change (`#241`) ; ouverture légère, une idée, une preuve, une action.
 - **Issues** : `#258` pilote la suite, `#260` donne le modèle de cahier des charges, `#244` l'arborescence. Consolidation du cahier des charges validée et appliquée (lots 1 à 4) : [plan #260](plans/2026-12-cahier-des-charges-260.md). **Reste** : une seule campagne d'essais groupée, sur accord : `CDC-1` à `CDC-8` avant (`57bdf70`) et après, `WEB-1` à `WEB-8`, `HE-1`, `SG-3`, `PR-1`, `PR-9`, `ORC-1`. Ensuite, le site : son arborescence (`#244`) et son outil (`#256`, `#257`) restent à faire. Les lire avant de proposer un plan.
 
-## 4. Repères de la suite (28 skills, 85 composants, 48 fiches)
+## 4. Repères de la suite (28 skills, 89 composants, 48 fiches)
 - **Aiguillage & portes** : `start-here` (Porte 0, `portes-par-etape.md`, `porte.py`), `orchestrateur` (`check_lots.py`), `product-spec-docs` (specs 00–04, documentation vivante, reprise humaine).
 - **Audits (4 rôles distincts)** : `full-project-audit` (360°), `ux-fundamentals-audit` (F01–F10), `design-excellence-review` (critique DA positive), `blind-journey-audit` (prompt externe sans accès code).
 - **Design & front** : `ux-ui-design` (Porte 3), `ux-art-direction` (Porte 2), `brand-ui-redesign` (6 portes internes distinctes), `ux-forms-navigation`, `ux-dataviz-admin`, `ux-motion-design`, `ux-component-library`, `ux-feedback-module`.
 - **Ingénierie, conformité & livrables** : `project-discovery-validation` (Porte 1), `api-data-architecture`, `clean-code-security`, `qa-perf-observability` (Porte 4), `release-deployment` (Porte 6), `maintenance-incident`, `oss-governance`, `legal-compliance` (Porte 5), `seo-geo`, `presentation-html`, `decision-reporting`, `academic-writing`, `synthetic-data`.
 
 ## 5. Pièges connus & commandes rapides
-- `scripts/index_components.py --fix` **ne doit pas être lancé** tant que l'écart `catalogue.jsonl` (80 entrées incluant `seat-map`, `ink-proof`, `batch-scale`, `transfer-margin`) vs `catalog.js` (85 démos de `main`) n'est pas tranché.
+- Catalogue du site et index du skill alignés à **89** le 22 décembre. Après toute modification de `catalog.js` : `python scripts/index_components.py --fix`. Les 21 briques de page (`nav-*`, `hero-*`, `footer-*`) ont leur propre catalogue, `docs/catalogue-sites-web/`, et ne comptent pas dans les 89.
 - `website/composants/treemap-drill/treemap.js` : sur `main`, `render()` remplace `canvasEl.innerHTML` sans restaurer le focus clavier (corrigé sur `dev`).
 - Auto-publication Netlify : dernier état connu `"locked": true` (à vérifier avant toute mise en ligne).
 
 ## 6. Décisions en attente (regroupées)
 0. Campagne unique d'essais, sur accord seulement : cas relus face aux skills nettoyés ; régler `--budget-total` avec `--dry-run`.
 0 bis. Avant le site : `.agents/profile.md` dit encore « Galerie d'Épreuve » retenue, alors qu'aucune charte n'est validée (§ 3) et que le hero doit être allégé. Supprimer ou non les anciens documents signalés « Dépassé » dans `docs/README.md`.
-1. Arbitrer l'écart **`catalogue.jsonl` (80) vs `catalog.js` (85)** (importer les 4 démos de `dev` → 89 composants, ou aligner sur 85).
-2. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, gabarits du cahier des charges `#260`, ou reprise humaine à froid `#225`).
-3. Après stabilisation des skills : reprendre **DA, logo, sitemap et vitrine `website/`** en appliquant intégralement les skills maison.
-4. Déverrouiller et fusionner sur `main` uniquement après validation explicite d'Axel.
+1. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, gabarits du cahier des charges `#260`, ou reprise humaine à froid `#225`).
+2. Après stabilisation des skills : reprendre **DA, logo, sitemap et vitrine `website/`** en appliquant intégralement les skills maison.
+3. Déverrouiller et fusionner sur `main` uniquement après validation explicite d'Axel.

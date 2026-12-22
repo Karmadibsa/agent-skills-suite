@@ -1,0 +1,34 @@
+.batch {
+  width: min(100%, 28rem);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  padding: clamp(1rem, 5vw, 2rem);
+  border-top: 6px solid var(--ui-accent);
+  font-variant-numeric: tabular-nums;
+}
+.batch h2 { font: 680 clamp(1.7rem, 6vw, 2.45rem)/1.12 var(--ui-font-display); margin: 0; }
+.batch p { margin: .4rem 0 0; color: var(--ui-muted); }
+.batch-step { display: flex; justify-content: space-between; align-items: center; margin: 1.5rem 0 1rem; }
+.batch button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 1.5rem;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+}
+.batch button:hover { background: var(--ui-line); }
+.batch button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.batch button[aria-disabled="true"] { opacity: .5; cursor: default; }
+.batch strong { font-size: 1.55rem; }
+.batch dl { margin: 0; }
+.batch dl div { display: flex; align-items: baseline; padding-block: var(--weigh-gap, 9px); }
+.batch dl div::before { content: ''; order: 1; flex: 1; border-bottom: 2px dotted var(--ui-line); margin-inline: .5rem; }
+.batch dd { order: 2; margin: 0; font: bold 1.1rem var(--ui-font-mono); }
+.batch [role="status"] { border-top: 1px dashed var(--ui-muted); padding-top: 1rem; color: inherit; font-weight: bold; }
+@media (prefers-reduced-motion: no-preference) {
+  .batch button:active:not([aria-disabled="true"]) { transform: scale(.94); }
+}

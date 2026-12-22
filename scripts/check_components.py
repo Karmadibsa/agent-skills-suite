@@ -161,7 +161,8 @@ def main() -> int:
 
     if LIB.is_dir():
         for child in sorted(LIB.iterdir()):
-            if child.is_dir() and child.name not in seen:
+            # Les briques « Sites web » ont leur propre fiche et leur propre catalogue.
+            if child.is_dir() and child.name not in seen and not (child / "catalogue.jsonl").is_file():
                 warnings.append(f"dossier {child.name}/ absent du catalogue")
             elif child.is_file() and child.name not in LIB_FILES:
                 warnings.append(f"fichier inattendu : {child.name}")

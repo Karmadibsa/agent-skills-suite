@@ -13,7 +13,7 @@
   - un comparatif visuel **Avant / Après** plein cadre, avec repères directs sur les défauts (`Sans suite`), puis transformation au défilement (`Avec suite`) — **sans** bloc de code minimisé gadget ni colonne explicative redondante.
 
 ## Mouvement & dynamisme
-- **Site vivant et réactif :** animations fluides et utiles (`pinned-horizontal-scroll`, `number-ticker` animant `28` et `85` à l'entrée, `scroll-reveal` chorégraphié GPU, micro-interactions tactiles, palette `⌘K`, barre de progression de lecture).
+- **Site vivant et réactif :** animations fluides et utiles (`pinned-horizontal-scroll`, `number-ticker` animant `28` et `89` à l'entrée, `scroll-reveal` chorégraphié GPU, micro-interactions tactiles, palette `⌘K`, barre de progression de lecture).
 - **Séquence d'ouverture startup :** ample (`~1 900 ms`), **sans bouton « Passer » visible**, interruptible silencieusement au clavier (`Escape`) ou au clic, jouée une fois par session et totalement coupée sous `prefers-reduced-motion: reduce`.
 
 ## Composants & chantiers à venir
