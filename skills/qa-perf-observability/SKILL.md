@@ -3,7 +3,7 @@ name: qa-perf-observability
 description: "Tests unitaires/E2E, non-régression, performance/Core Web Vitals, écoconception/sobriété numérique et journaux sans donnée personnelle. Pour « ma page est lente », « ajoute des tests », « ne casse pas quand je modifie », « rapide et sobre avant livraison ». Code/sécurité : clean-code-security ; incident : maintenance-incident ; release : release-deployment."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.4.1"
+  version: "2.5.0"
   standard: "agentskills.io"
   order: "5-qa-perf-observability"
 ---
@@ -71,7 +71,7 @@ Sans interface web, les points web sont sans objet.
 
 ## Porte de sortie
 
-Le compte rendu contient ce tableau, une ligne par étape, avec un statut du bloc commun. **Exemple fictif** :
+Pour une demande ciblée, dire simplement ce qui a été exécuté, son résultat et ce qui reste. Pour une livraison, le compte rendu contient ce tableau, une ligne par étape, avec un statut du bloc commun. **Exemple fictif** :
 
 ```
 | Étape | Statut | Preuve ou raison |
