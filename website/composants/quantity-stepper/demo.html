@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Quantités par unité de vente</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="stepper.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="qty" data-stepper data-snippet aria-label="Commande au maraîcher">
+      <h2>Le panier de jeudi</h2>
+      <p>Ferme fictive des Trois Haies. Retrait sur la place du marché.</p>
+      <ul>
+        <li data-name="Œufs" data-unit="œufs" data-step="6" data-max="30" data-price="0.35" data-value="12" data-rule="par boîte de 6"></li>
+        <li data-name="Pommes de terre" data-unit="kg" data-step="0.5" data-max="10" data-price="2.40" data-value="1.5" data-rule="par 500 g"></li>
+        <li data-name="Courges" data-unit="pièce" data-step="1" data-max="3" data-price="3.50" data-value="0" data-rule="3 en stock"></li>
+      </ul>
+      <p class="qty-total"><span>Total à régler sur place</span> <output></output></p>
+      <p class="qty-message" role="status"></p>
+    </section>
+  </main>
+  <script src="stepper.js"></script>
+</body>
+</html>

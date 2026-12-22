@@ -1,0 +1,30 @@
+/* La conséquence s'écrit en deux lignes opposées : ce qui disparaît, ce qui reste. */
+.cfm { width: min(100%, 31rem); color: var(--ui-text, light-dark(#11161A, #F7F5F0)); }
+.cfm h2 { margin: 0; font: 700 clamp(1.6rem, 6vw, 2.1rem)/1.15 var(--ui-font-display, Georgia, serif); }
+.cfm h2:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.cfm p { margin: .35rem 0; }
+.cfm-context, .cfm-status { color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); }
+.cfm-folders { list-style: none; margin: 1rem 0; padding: 0; border-top: 3px solid currentColor; }
+.cfm-folders li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-height: 60px; padding: .5rem 0; border-bottom: 1px solid var(--ui-line, rgba(127,127,127,.3)); }
+.cfm-folders strong { display: block; font-size: 1.1rem; }
+.cfm button { min-height: 46px; padding: 0 1rem; border: 1px solid currentColor; border-radius: var(--ui-radius-s, 6px); background: transparent; color: inherit; font: 700 .9375rem var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
+.cfm button:focus-visible, .cfm input:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.cfm .cfm-open { color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+.cfm dialog { width: min(29rem, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; padding: clamp(1rem, 5vw, 1.6rem); border: 0; border-top: 6px solid var(--ui-danger, light-dark(#B42318, #FCA5A5)); border-radius: var(--ui-radius-s, 6px); background: var(--ui-surface, light-dark(#fff, #111B21)); color: var(--ui-text, light-dark(#11161A, #F7F5F0)); box-shadow: var(--ui-shadow-3, 0 24px 60px rgba(0,0,0,.3)); }
+.cfm dialog::backdrop { background: var(--ui-scrim, rgba(8,13,16,.55)); }
+.cfm h3 { margin: 0; font: 700 1.5rem/1.2 var(--ui-font-display, Georgia, serif); }
+.cfm dl { margin: .8rem 0 1.1rem; }
+.cfm dl div { display: grid; grid-template-columns: 6rem 1fr; gap: .6rem; padding: .6rem 0; border-top: 1px solid var(--ui-line, rgba(127,127,127,.3)); }
+.cfm dt { font-weight: 700; }
+.cfm dl div:first-child dt { color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+.cfm dd { margin: 0; }
+.cfm label { display: block; }
+.cfm input { width: 100%; min-height: 46px; margin-top: .35rem; padding: 0 .7rem; border: 1px solid var(--ui-muted, light-dark(#46525A, #B9C5CC)); border-radius: var(--ui-radius-s, 6px); background: transparent; color: inherit; font: 1rem var(--ui-font-ui, system-ui, sans-serif); }
+.cfm input[aria-invalid="true"] { border: 2px solid var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+.cfm .cfm-error { min-height: 1.6em; font-size: .9375rem; font-weight: 700; color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+.cfm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .6rem; }
+.cfm-actions button { flex: 1 1 13rem; }
+.cfm .cfm-delete { border-color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); background: var(--ui-danger, light-dark(#B42318, #FCA5A5)); color: var(--ui-bg, light-dark(#F5F3EE, #0E161B)); }
+@media (prefers-reduced-motion: no-preference) {
+  .cfm button:active { transform: scale(.96); }
+}

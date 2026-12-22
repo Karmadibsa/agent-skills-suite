@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Modifier sur place</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="inline.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="ied" data-inline-edit data-snippet aria-label="Cartel d’exposition modifiable">
+      <p class="ied-context">Exposition fictive « Rives ». Chaque ligne du cartel se corrige à sa place.</p>
+      <div class="ied-label">
+        <div class="ied-row ied-title" data-field="Titre"><span class="ied-value">Barque au repos</span></div>
+        <div class="ied-row" data-field="Artiste et date"><span class="ied-value">Jeanne Aubert, 1931</span></div>
+        <div class="ied-row" data-field="Technique"><span class="ied-value">Huile sur toile</span></div>
+        <div class="ied-row" data-field="Provenance"><span class="ied-value">Prêt de la famille Aubert</span></div>
+      </div>
+      <p class="ied-status" role="status"></p>
+      <button type="button" class="ied-undo" hidden>Annuler la modification</button>
+    </section>
+  </main>
+  <script src="inline.js"></script>
+</body>
+</html>

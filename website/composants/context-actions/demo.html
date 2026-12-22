@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Menu d’actions</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="actions.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="act" data-actions data-snippet aria-label="Prêts d’une outillothèque">
+      <h2>Mes emprunts</h2>
+      <p>Outillothèque fictive. Clic droit sur une ligne, ou bouton « Actions ».</p>
+      <ul class="act-list">
+        <li data-ref="P-03"><span class="act-item"><strong>Perceuse à percussion</strong><span class="act-state">À rendre samedi</span></span></li>
+        <li data-ref="E-11" data-blocked="Réservée ensuite par un autre adhérent"><span class="act-item"><strong>Échelle de 3 mètres</strong><span class="act-state">À rendre lundi</span></span></li>
+        <li data-ref="T-07"><span class="act-item"><strong>Taille-haie électrique</strong><span class="act-state">À rendre le 9 janvier</span></span></li>
+      </ul>
+      <p class="act-status" role="status"></p>
+    </section>
+  </main>
+  <script src="actions.js"></script>
+</body>
+</html>
