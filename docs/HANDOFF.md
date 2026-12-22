@@ -52,7 +52,7 @@ Mise à jour du **21 décembre 2026**. À lire en premier par toute nouvelle ses
 
 ## 6. Décisions en attente (regroupées)
 0. Campagne unique d'essais, sur accord seulement : cas relus face aux skills nettoyés ; régler `--budget-total` avec `--dry-run`.
-0 bis. Avant le site : `.agents/profile.md` dit encore « Galerie d'Épreuve » retenue, alors qu'aucune charte n'est validée (§ 3) et que le hero doit être allégé. Supprimer ou non les anciens documents signalés « Dépassé » dans `docs/README.md`.
+0 bis. Avant le site : `.agents/profile.md` dit encore « Galerie d'Épreuve » retenue, alors qu'aucune charte n'est validée (§ 3) et que le hero doit être allégé.
 1. Choisir les prochains chantiers **skills** éventuels (ex. évals avec juge IA sur `presentation-html`/`orchestrateur`/`#259`, gabarits du cahier des charges `#260`, ou reprise humaine à froid `#225`).
 2. Après stabilisation des skills : reprendre **DA, logo, sitemap et vitrine `website/`** en appliquant intégralement les skills maison.
 3. Déverrouiller et fusionner sur `main` uniquement après validation explicite d'Axel.

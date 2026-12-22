@@ -62,14 +62,7 @@
 
 | Document | Remplacé par |
 | --- | --- |
-| [00-guide-deploiement-netlify.md](00-guide-deploiement-netlify.md) | `netlify.toml` et [socle-commun.md](socle-commun.md) § 5 |
-| [13-architecture-agent-skills.md](13-architecture-agent-skills.md) | [README du dépôt](../README.md) et dossier `skills/` |
-| [synthese-globale.md](synthese-globale.md) | [README du dépôt](../README.md) |
-| [ux-ui/11-formulaires-modales-espace-variante.md](ux-ui/11-formulaires-modales-espace-variante.md) | [Fiche 11 de ux-forms-navigation](../skills/ux-forms-navigation/references/11-formulaires-modales-espace.md) |
-| [identite-visuelle.md](identite-visuelle.md) | Aucune charte validée ([HANDOFF](HANDOFF.md) § 3) |
 | [catalogue-sites-web/](catalogue-sites-web/LISEZ-MOI.md) | Les 21 composants sont dans `website/composants/` |
-| [audit/prompts-audit-externe.md](audit/prompts-audit-externe.md) | [prompt-audit-complet.md](audit/prompt-audit-complet.md) |
-| [audit/prompt-veille-skills.md](audit/prompt-veille-skills.md) et [sa correction](audit/prompt-veille-skills-correction.md) | À réécrire avant une nouvelle veille (suite à 16 skills) |
 
 ## Direction artistique : rien n'est validé
 
