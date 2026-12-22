@@ -98,7 +98,8 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/00-triage-runbooks-sauvegardes.md` | Priorités 1 à 3, marche à suivre, sauvegardes et restauration | Incident, bug ou maintenance |
+| `references/00-triage-runbooks-sauvegardes.md` | Priorités 1 à 3, contenir un incident, compte rendu, clôture | Incident ou bug |
+| `references/01-sauvegarde-restauration-testee.md` | Copier SQLite, PostgreSQL et fichiers ; essai de restauration | Sauvegarde, restauration, avant toute manipulation de données |
 
 ## orchestrateur
 
