@@ -43,7 +43,7 @@ def check(root: Path = ROOT) -> list[str]:
     check_pattern("website/app.js", r"introCounter\.textContent = String\(Math\.round\(k \* (\d+)\)\)", skills, "skills (compteur d'ouverture)")
 
     for rel in ("website/index.html", "website/composants/index.html"):
-        check_pattern(rel, r"\b(\d{2}) composants\b", comps, "composants")
+        check_pattern(rel, r"\b(\d{2,3}) composants\b", comps, "composants")
     check_pattern("website/composants/index.html", r'id="comp-hero-count" data-count="(\d+)"', comps, "composants")
     check_pattern("website/index.html", r'data-count="(\d+)">\d+</strong> composants', comps, "composants")
     check_pattern("website/app.js", r"introDemos\.textContent = String\(Math\.round\(k \* (\d+)\)\)", comps, "composants (compteur d'ouverture)")

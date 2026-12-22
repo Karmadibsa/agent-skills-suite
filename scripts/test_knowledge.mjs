@@ -79,7 +79,7 @@ export async function testKnowledge(browser, base) {
       await view.locator('.know-lot-btn').click();
       await find('.know-chapter > summary').first().click();
       await find('.know-entry .know-lot-btn').first().click();
-      // Pont vers les 89 composants de main
+      // Pont vers les 109 composants de main
       await page.evaluate(() => localStorage.setItem('ass-component-lot', JSON.stringify(['bar-chart', 'bar-chart', 'invalid', 'snackbar-undo'])));
       await page.goto(base + '/composants/?retours=0');
       await find('.da-chip:not(.da-chip-default)').first().click();
