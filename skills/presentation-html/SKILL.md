@@ -3,7 +3,7 @@ name: presentation-html
 description: "Créer, refaire ou répéter une présentation HTML (pitch, soutenance, démo produit, équipe) : 3 registres (sobre, éditorial motion, spectaculaire), structure assertion-preuve, mode présentateur, fichier unique hors ligne/PDF, assets/starter.html et recette.mjs."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.3.2"
+  version: "1.4.0"
   standard: "agentskills.io"
   order: "presentation-html"
 ---
@@ -42,6 +42,8 @@ Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet),
 
 **Le starter est un moteur, pas un thème.** Son bloc « THÈME » est volontairement neutre et provisoire : on le remplace entièrement par la direction artistique du projet, on ne le recolore pas. Ses diapos d'exemple montrent des mécaniques et des compositions variées, pas un gabarit à dupliquer.
 
+**Retouche d'un deck existant** (un titre, une diapo, une animation) : faire la retouche dans son moteur, sans rouvrir le registre ni la direction artistique, sans migrer vers le starter ; lire au plus la fiche concernée, sauvegarder si le fichier n'est pas suivi par Git, puis vérifier la diapo touchée et ses voisines. `recette.mjs` suppose le moteur du starter : sur un autre deck, vérifier à la main (captures, hors ligne) et le dire.
+
 # 2. Table de routage (references/)
 
 | Document de référence | Description & Domaine d'expertise | Condition d'activation / Déclencheur |
@@ -62,7 +64,7 @@ Toujours partir du moteur fourni, `assets/starter.html` (copié dans le projet),
 3b. **Maquette initiale** : monter d'abord 3 diapos de compositions différentes (la couverture, une diapo de respiration, une diapo de preuve : schéma ou graphique) et les faire valider avant de construire toute la présentation.
 4. **Monter les diapos** dans `starter.html` : contenu court à l'écran, détail dans les notes de l'orateur ; étapes d'animation (`data-beat`) et focus (`data-f`) calés sur le script ; schémas redessinés en SVG, jamais collés en PNG depuis un document.
 5. **Ajouter les outils de soutenance** (fiche `02`) : script par étapes, questions du jury, pense-bête, blocs chronométrés, annexes et plan B.
-6. **Vérifier** (fiche `03`) : sauvegarde horodatée si le livrable n'est pas suivi par Git, syntaxe des scripts, `node assets/recette.mjs <decks>` sans point bloquant (`deckAudit()`, transitions, mouvement réduit, mode présentateur, temps de parole de la séance), PDF de secours généré, puis **relecture écrite de la planche contact** (fiche `03` §7) : aucune livraison tant qu'une réponse est négative sans justification.
+6. **Vérifier** (fiche `03`) : sauvegarde horodatée si le livrable n'est pas suivi par Git, syntaxe des scripts, copier `assets/recette.mjs` du skill dans le projet, à côté de `node_modules` (Node y cherche Playwright ; lancé depuis le dossier du skill, l'import échoue), puis `node recette.mjs <decks>` sans point bloquant (`deckAudit()`, transitions, mouvement réduit, mode présentateur, temps de parole de la séance), PDF de secours généré, puis **relecture écrite de la planche contact** (fiche `03` §7) : aucune livraison tant qu'une réponse est négative sans justification.
 7. **Faire relire et répéter** (fiche `02` §5) : chaque membre relit son script dans le prompteur, le modifie ou pose ses questions, puis copie ses retours ; l'IA répond, fusionne et publie la nouvelle version (nouvelle clé `DECK.id`). Ensuite un filage chronométré, le bilan copié, et les ajustements.
 
 # 4. Règles de base
