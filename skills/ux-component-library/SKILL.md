@@ -87,11 +87,10 @@ Le skill installé seul contient un index consultable hors ligne, des pistes de 
 
 ## Mode D — refaire ou refondre un composant (depuis un existant ou un autre skill)
 
-1. **Lire le point de départ** : inspecter le composant existant ou les consignes/artefacts de l'autre skill/kit et figer le contrat fonctionnel à conserver (props, événements, parcours, états `normal`, `vide`, `chargement`, `erreur`).
-2. **Auditer avec la fiche `04`** : relever les cartes imbriquées (`S18`), le texte utilitaire à remplacer par une icône SVG (`S27`), les couleurs ou polices codées en dur, les manques sur les 4 entrées et le mouvement réduit.
-3. **Donner un avis avant d'agir** : résumer ce qu'on garde, ce qu'on simplifie et les éventuels changements de DOM ou d'API ; attendre l'accord si un comportement change.
-4. **Recréer sur les jetons et la pile du projet** : réécrire proprement dans les variables du projet (`var(--ui-*)` ou jetons du dépôt) sans jamais copier CSS, icônes, polices ou assets d'autrui ; si une fiche de `ux-component-library` sert de base, adapter ses variables au socle cible.
-5. **Passer la recette** : exécuter la matrice de la fiche `02` (et `code_check.mjs` si HTML/CSS disponible) et rendre compte avec le statut de chaque contrôle.
+1. **Lire le point de départ** et figer le contrat à conserver (props, événements, parcours, états `normal`, `vide`, `chargement`, `erreur`).
+2. **Auditer** avec la fiche `04`, puis **donner un avis avant d'agir** : ce qu'on garde, ce qu'on simplifie, les changements de DOM ou d'API ; attendre l'accord si un comportement change.
+3. **Recréer** dans les variables du projet, sans copier CSS, icônes, polices ni fichiers d'autrui.
+4. **Passer la recette** de la fiche `02` et rendre le statut de chaque contrôle.
 
 ## Mode E — composer et comparer
 
