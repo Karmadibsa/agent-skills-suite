@@ -35,10 +35,16 @@ target/
 *.so
 # Variables d'environnement & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+# Bases locales (données réelles) ; réautoriser une base de démonstration avec !chemin
+*.sqlite
+*.sqlite3
+*.db
 # Logs & Caches
 *.log
 npm-debug.log*
@@ -104,15 +110,17 @@ if %ERRORLEVEL% NEQ 0 (
 )
 for /f "tokens=*" %%v in ('node -v') do set NODE_VER=%%v
 for /f "tokens=*" %%v in ('npm -v') do set NPM_VER=%%v
-echo [INFO] Node.js: %NODE_VER% | npm: %NPM_VER%
+echo [INFO] Node.js: %NODE_VER% ^| npm: %NPM_VER%
 if not exist "node_modules\" (
     echo [INFO] Premier lancement detecte.
     if exist "package-lock.json" (
         echo [INFO] Installation deterministe via npm ci...
         call npm ci
+        if errorlevel 1 exit /b 1
     ) else (
         echo [INFO] Installation des dependances via npm install...
         call npm install
+        if errorlevel 1 exit /b 1
     )
 )
 echo.
@@ -123,7 +131,7 @@ echo   URL Locale : http://localhost:5173
 echo =========================================
 echo.
 call npm run dev
-exit /b 0
+exit /b %ERRORLEVEL%
 ```
 
 #### 2. Environnement Linux / macOS (start.sh)

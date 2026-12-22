@@ -139,19 +139,7 @@ Prévoir les échecs et donner un contexte utile au débogage et à l'utilisateu
 
 - Pannes Techniques Inattendues : Épuisement du stockage, coupure réseau, panne d'infrastructure. Elles doivent être capturées et converties en exceptions contrôlées.
 
-- Objets d'erreur structurés, exploitables par le code (exemple fictif ; format d'API : `api-data-architecture` fiche `02`) :
-
-```
-{
-  "type": "https://api.example.com/errors/account-disabled",
-  "title": "Account Disabled",
-  "status": 403,
-  "detail": "Votre compte utilisateur est temporairement suspendu.",
-  "instance": "/errors/req_123456",
-  "code": "ERR_ACCOUNT_DISABLED",
-  "invalid_params": []
-}
-```
+- Des objets d'erreur structurés, avec un code stable exploitable par le code appelant. À la frontière HTTP, les convertir au format RFC 9457 (`api-data-architecture` fiche `02`).
 
 ### Pratiques Interdites (DON'T)
 
