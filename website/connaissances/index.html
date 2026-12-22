@@ -1,205 +1,145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <style>@view-transition { navigation: auto; }</style>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Connaissances &amp; Sources — Agent Skills Suite</title>
-  <meta name="description" content="Essayez les transitions de vue et les entrées en cascade, consultez les sources et composez votre sélection de conseils d’interface.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://agent-skills-suite.am-creative.fr/connaissances/">
-  <meta property="og:title" content="Connaissances &amp; Sources — Agent Skills Suite">
-  <meta property="og:description" content="Essayez les transitions de vue et les entrées en cascade, consultez les sources et composez votre sélection de conseils d’interface.">
-  <link rel="canonical" href="https://agent-skills-suite.am-creative.fr/connaissances/">
-  <meta name="color-scheme" content="dark light">
-  <script>
-    (function () {
-      var d = document.documentElement, t = null;
-      try { t = localStorage.getItem('ass-theme'); } catch (e) {}
-      d.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark');
-    })();
-  </script>
-  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="connaissances.css">
-  <link rel="stylesheet" href="../feedback/feedback.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48 fiches pour savoir pourquoi | Agent Skills Suite</title>
+<meta name="description" content="48 règles d’interface, de code et de référencement expliquées simplement, chacune avec sa source et la façon de la vérifier.">
+<link rel="canonical" href="https://agent-skills-suite.am-creative.fr/connaissances/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agent-skills-suite.am-creative.fr/connaissances/">
+<meta property="og:title" content="48 fiches pour savoir pourquoi | Agent Skills Suite">
+<meta property="og:description" content="48 règles d’interface, de code et de référencement expliquées simplement, chacune avec sa source et la façon de la vérifier.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://agent-skills-suite.am-creative.fr/assets/site/partage.jpg">
+<meta name="theme-color" content="#a98bff">
+<link rel="icon" href="../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site/site.css">
+<link rel="stylesheet" href="connaissances.css">
+<noscript><style>.cherche,.tri{display:none}</style></noscript>
 </head>
-<body>
-  <a href="#contenu" class="skip-link">Aller au contenu</a>
-
-  <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
-    <filter id="gal-noise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
-    </filter>
-    <rect width="100%" height="100%" filter="url(#gal-noise)"/>
-  </svg>
-
-  <header class="topbar">
-    <div class="shell topbar-inner">
-      <a href="../" class="wordmark" translate="no" aria-label="Agent Skills Suite, accueil">
-        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
-          <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
-        </svg>
-        <span>agent-skills<span class="wordmark-dim">/suite</span></span>
-      </a>
-      <div class="topbar-actions"></div>
-    </div>
-    <div class="progress" aria-hidden="true"></div>
-  </header>
-
-  <main id="contenu" class="shell know">
-    <header class="know-head">
-      <h1>Les <em>savoir-faire.</em></h1>
-      <p class="know-lead">48 fiches classées en huit chapitres repliés par défaut : ergonomie, typographie, i18n, Motion Design System, matières optiques, sécurité, pipelines, SEO/GEO et interfaces IA.</p>
-      <nav class="know-shortcuts" aria-label="Accès rapides">
-        <a class="know-da-jump" href="#motion-design-system">Motion Design System</a>
-        <a class="know-da-jump" href="#transition-de-vue">Tester une transition de vue</a>
-        <a class="know-da-jump" href="#entree-en-cascade">Rejouer une cascade</a>
-        <a class="know-da-jump" href="../composants/#styles-da">Comparer les styles</a>
-      </nav>
-
-      <search class="know-tools">
-        <label class="know-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <span class="visually-hidden">Filtrer les principes et sources</span>
-          <input type="search" id="know-q" placeholder="Rechercher : Hick, INP, i18n, Liquid Glass, WCAG, FinOps…" autocomplete="off">
-        </label>
-        <div class="know-filter-bar">
-          <div class="know-filters" role="group" aria-label="Filtrer par type" id="know-natures"></div>
-          <div class="know-filters" role="group" aria-label="Filtrer par domaine" id="know-filters"></div>
-        </div>
-      </search>
-      <p class="know-count" id="know-count" aria-live="polite"></p>
-    </header>
-
-    <div id="know-lot-bar" hidden>
-      <strong id="know-lot-count"></strong>
-      <button id="know-lot-open" class="know-copy-ia" type="button" aria-haspopup="dialog">Voir ma sélection</button>
-    </div>
-    <p id="know-announce" role="status" class="visually-hidden"></p>
-    <dialog id="know-basket" aria-labelledby="basket-title">
-      <form method="dialog"><button class="know-copy-ia">Fermer</button></form>
-      <h2 id="basket-title">Ma sélection</h2>
-      <ul id="know-lot-names"></ul>
-      <label for="know-prompt">Consigne pour mon IA</label>
-      <textarea id="know-prompt" rows="8" readonly></textarea>
-      <div class="know-entry-actions">
-        <button class="know-copy-ia" id="know-lot-copy" type="button">Copier la consigne</button>
-        <button class="know-copy-ia" id="know-lot-clear" type="button">Vider la sélection</button>
-      </div>
-      <p role="status" id="know-copy-status"></p>
-      <a class="know-da-jump" href="../composants/">Associer des composants à ma sélection</a>
-    </dialog>
-    <div class="know-layout">
-      <aside class="know-toc" aria-label="Sommaire du manuel">
-        <p class="toc-label">Principes &amp; Conseils</p>
-        <nav id="know-toc-nav"></nav>
-      </aside>
-
-      <div>
-        <div id="know-empty" hidden>
-          <p>Aucune fiche ne correspond à ces critères.</p>
-          <button type="button" class="know-copy-ia" id="know-reset">Effacer les filtres</button>
-        </div>
-        <div class="know-stream-bar">
-          <p class="know-stream-hint">Chapitres repliés pour lire à votre rythme — ouvrez ceux qui vous servent.</p>
-          <button type="button" class="know-copy-ia" id="know-toggle-all" aria-expanded="false">Tout déplier</button>
-        </div>
-        <div class="know-stream" id="know-list"></div>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <div class="footer-brand">
-        <span class="wordmark" translate="no">
-          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-            <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
-            <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
-          </svg>
-          <span>agent-skills<span class="wordmark-dim">/suite</span></span>
-        </span>
-        <p>Contenus sous <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> · Sources vérifiées selon notre <a href="https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/references/gouvernance-connaissances.md">charte des connaissances</a></p>
-      </div>
-      <nav class="footer-links" aria-label="Liens du pied de page">
-        <a href="../">Accueil</a>
-        <a href="../composants/">Composants</a>
-        <a href="../mentions-legales.html">Mentions légales</a>
-        <a class="footer-gh" href="https://github.com/Karmadibsa/agent-skills-suite">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.8c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
-          GitHub
-        </a>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- Dock architectural en encoche soudée au bord bas + bulle satellite Thème -->
-  <nav class="site-dock island-nav" data-site-dock aria-label="Navigation du site">
-    <div class="dock-notch">
-      <svg class="dock-goo-defs" width="0" height="0" aria-hidden="true"><defs><filter id="site-dock-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" result="goo"/></filter></defs></svg>
-      <svg class="dock-notch-bg" aria-hidden="true"><path class="dock-notch-path" d=""/></svg>
-      <span class="dock-liquid" aria-hidden="true"><span class="dock-blob-home"></span><span class="dock-blob"></span></span>
-      <a class="dock-item" href="../">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
-        </span>
-        <span class="dock-lbl">Accueil</span>
-      </a>
-      <a class="dock-item" href="../composants/">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        </span>
-        <span class="dock-lbl">Composants</span>
-      </a>
-      <a class="dock-item" href="./" aria-current="page">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        </span>
-        <span class="dock-lbl">Connaissances</span>
-      </a>
-    </div>
-    <button type="button" class="dock-satellite theme-dock" id="theme-toggle" role="switch" aria-checked="true" aria-label="Passer en thème clair" hidden>
-      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg>
-    </button>
+<body class="page-savoir">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="nom" href="../" translate="no">Agent Skills Suite</a>
+  <nav aria-label="Navigation principale">
+    <a class="eq" href="../#equipe">L’équipe</a>
+    <a href="../composants/">Composants</a>
+    <a href="./" aria-current="page">Connaissances</a>
+    <a class="gh" href="https://github.com/Karmadibsa/agent-skills-suite">GitHub</a>
   </nav>
-
-  <!-- Carte d'inspection d'une source (ce qu'elle dit + lien externe direct) -->
-  <dialog class="src-dialog" id="source-dialog" closedby="any" aria-labelledby="src-dlg-title">
-    <div class="src-dlg-head">
-      <span class="ev" id="src-dlg-niv">[N2]</span>
-      <h2 id="src-dlg-title">Source</h2>
-      <button type="button" class="btn btn-ghost" id="src-dlg-close">Fermer</button>
-    </div>
-    <div class="src-dlg-body">
-      <section>
-        <h3>Ce que la source établit</h3>
-        <p id="src-dlg-says"></p>
-      </section>
-      <section>
-        <h3>Application dans Agent Skills Suite</h3>
-        <p id="src-dlg-app"></p>
-      </section>
-      <div class="src-dlg-actions">
-        <a class="btn btn-primary" id="src-dlg-ext" href="#" target="_blank" rel="noopener noreferrer">Ouvrir la source originale ↗</a>
-        <a class="btn btn-ghost" id="src-dlg-skill" href="#" target="_blank" rel="noopener noreferrer">Lire la fiche skill sur GitHub ↗</a>
-      </div>
-    </div>
-  </dialog>
-
-  <script src="../site-shell.js"></script>
-  <script src="fiches.js"></script>
-  <script src="selection.js"></script>
-  <script src="mouvement.js"></script>
-  <script src="connaissances.js"></script>
-  <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->
-  <script src="../feedback/feedback.js"></script>
+</header>
+<main id="contenu">
+<div class="bandeau" style="--fond:#a98bff"><div class="cadre">
+<div class="propos"><h1>48 fiches pour savoir pourquoi.</h1>
+<p>Une règle par fiche, et d’où elle vient : la loi, une étude, une habitude du métier ou un simple avis.</p><noscript><p>Les fiches ont besoin de JavaScript pour s’ouvrir. Leur contenu se lit aussi <a href="https://github.com/Karmadibsa/agent-skills-suite/tree/main/skills">dans les skills, sur GitHub</a>.</p></noscript>
+<label class="cherche">Chercher <input type="search" id="know-q" placeholder="couleur, bouton, attente, sécurité" autocomplete="off"></label></div>
+<img src="../assets/site/portrait-3.avif" width="678" height="663" alt="" fetchpriority="high">
+</div></div>
+<div class="cadre tri" id="tri">
+<div class="rangee" role="group" aria-label="Type de fiche"><button type="button" class="puce" data-nature="" aria-pressed="true">Tout</button><button type="button" class="puce" data-nature="principe" aria-pressed="false">Principes (39)</button><button type="button" class="puce" data-nature="conseil" aria-pressed="false">Conseils (9)</button></div>
+<label class="choix">Sujet <select id="know-domaine"><option value="">Tous</option><option>Interface</option><option>Méthode</option><option>Données</option><option>Mouvement</option><option>Code &amp; Sécurité</option><option>SEO &amp; Méthode</option></select></label>
+<p id="know-count" role="status">48 fiches</p>
+</div>
+<p class="cadre" id="know-empty" hidden>Aucune fiche ne correspond. <button type="button" class="puce" id="know-reset">Tout revoir</button></p>
+<div class="cadre chapitres" id="know-list">
+<!-- liste : écrite par scripts/build_site.py -->
+<section class="chapitre tard" aria-labelledby="c-comment-l-il-et-le-cerveau-decident">
+<h2 id="c-comment-l-il-et-le-cerveau-decident">Comment l’œil et le cerveau décident</h2>
+<div class="liste">
+<details class="know-entry" id="charge-cognitive-hick" data-d="Interface"><summary>Limiter les choix simultanés (loi de Hick)<small>Entre 2 et 4 options exclusives côte à côte se décident sans hésitation ; 9 réglages en vrac paralysent.</small></summary></details>
+<details class="know-entry" id="loi-fitts-pouce" data-d="Interface"><summary>Mettre les actions fréquentes sous le pouce (loi de Fitts)<small>Une cible fréquente doit être assez grande (≥ 44 px) et proche de la main qui tient l&#x27;écran.</small></summary></details>
+<details class="know-entry" id="divulgation-progressive" data-d="Interface"><summary>Divulgation progressive : l&#x27;essentiel d&#x27;abord, le détail au clic<small>Un bon écran reste lisible en 3 secondes quand le détail secondaire reste replié tant qu&#x27;on ne l&#x27;a pas demandé.</small></summary></details>
+<details class="know-entry" id="semiotique-affordances" data-d="Interface"><summary>Sémiotique &amp; affordances : un signe = un sens unique<small>Icône, indice, symbole : ce qui est cliquable doit le montrer sans survol, et une étiquette ne doit jamais mimer un bouton.</small></summary></details>
+<details class="know-entry" id="accessibilite-clavier-focus" data-d="Interface"><summary>Navigation clavier complète, ordre logique et focus toujours visible<small>Tout parcours utilisable à la souris doit fonctionner au clavier seul (Tab, flèches, Échap) avec anneau :focus-visible franc et retour du focus à la fermeture.</small></summary></details>
+<details class="know-entry" id="gestalt-saillance-hierarchie" data-d="Interface"><summary>Gestalt et saillance : l’espace groupe mieux que les boîtes<small>Deux éléments proches (8 px contre 24 px) s’unissent naturellement sans bordure superflue ; limiter la saillance visuelle à 2 variables maximum.</small></summary></details>
+<details class="know-entry" id="typographie-cognitive-wcag" data-d="Interface"><summary>Typographie cognitive, hauteur d’x et piège WCAG 1.4.12<small>Juger la taille au rendu réel (hauteur d’x), imposer tabular-nums sur les chiffres et survivre aux surcharges d’espacement WCAG 1.4.12 sans rien couper.</small></summary></details>
+</div>
+</section>
+<section class="chapitre tard" aria-labelledby="c-temps-mouvement-et-controle">
+<h2 id="c-temps-mouvement-et-controle">Temps, mouvement et contrôle</h2>
+<div class="liste">
+<details class="know-entry" id="latence-percue-etats" data-d="Interface"><summary>Adapter l&#x27;interface aux seuils de latence (et prévoir le vide)<small>Sous 100 ms rien ne clignote ; au-delà d&#x27;1 s il faut un squelette structuré, et toujours un plan en cas de vide ou d&#x27;erreur.</small></summary></details>
+<details class="know-entry" id="continuite-spatiale" data-d="Interface"><summary>Garder ses repères quand une vue s&#x27;ouvre (View Transitions, Révélation circulaire &amp; Transitions fluides)<small>Relier l&#x27;élément cliqué au détail, ancrer une Révélation circulaire au geste, ou enchaîner des transitions fluides entre écrans (fluid screen transitions / soft fade + slight slide).</small></summary></details>
+<details class="know-entry" id="filtres-manipulation-directe" data-d="Interface"><summary>Manipulation directe : voir ses filtres actifs et agir dessus<small>Un filtre appliqué doit rester visible sous forme de pastille supprimable, avec le compte exact de résultats restants.</small></summary></details>
+<details class="know-entry" id="retour-non-bloquant-annulation" data-d="Méthode"><summary>Privilégier le droit à l&#x27;erreur (Annuler) aux modales d&#x27;alerte<small>Demander « Êtes-vous sûr ? » à chaque action fatigue l&#x27;attention ; exécuter puis offrir 5 secondes pour annuler est plus sûr.</small></summary></details>
+<details class="know-entry" id="couleurs-contraste-oklch" data-d="Interface"><summary>Contraste mesuré (4,5:1 / 3:1) et jamais la couleur seule<small>Un texte courant exige au moins 4,5:1 de contraste (3:1 pour grands titres et bordures d’état) et tout signal critique double la teinte d’un texte ou d’une icône.</small></summary></details>
+<details class="know-entry" id="microcopie-etats-limites" data-d="Interface"><summary>Microcopie d’action et conception des 4 états réels<small>Un écran n’est jamais livré uniquement sur données parfaites : prévoir vide utile, chargement calme, erreur actionnable et libellés ×3.</small></summary></details>
+<details class="know-entry" id="cinq-temps-inp-anti-flicker" data-d="Interface"><summary>Les 5 temps de l’interaction, INP &lt;= 200 ms et anti-flicker<small>Séparer retour immédiat, prochain rendu (INP &lt;= 200 ms), réponse serveur, confirmation métier et animation ; temporiser le spinner 150–300 ms.</small></summary></details>
+<details class="know-entry" id="wayfinding-architecture-info" data-d="Interface"><summary>Architecture d’information et 4 repères de wayfinding<small>Nommer les menus selon les tâches utilisateur (pas selon les tables SQL) et garantir en permanence où l’on est et comment revenir sans rien perdre.</small></summary></details>
+<details class="know-entry" id="internationalisation-i18n-rtl" data-d="Interface"><summary>Internationalisation (i18n), expansion +40 % et RTL vérifiables<small>Prévoir +40 % de longueur de texte, utiliser les propriétés logiques CSS (inline-start), isoler les valeurs mixtes avec &lt;bdi&gt; et respecter Intl.PluralRules.</small></summary></details>
+</div>
+</section>
+<section class="chapitre tard" aria-labelledby="c-donnees-et-sincerite-principes">
+<h2 id="c-donnees-et-sincerite-principes">Données et sincérité</h2>
+<div class="liste">
+<details class="know-entry" id="encodage-cleveland-mcgill" data-d="Données"><summary>Choisir la longueur avant l&#x27;angle (Cleveland &amp; McGill)<small>L&#x27;œil compare avec précision des barres alignées sur zéro, pas des parts de camembert ni des aires.</small></summary></details>
+<details class="know-entry" id="fraicheur-qualite-donnees" data-d="Données"><summary>Afficher l&#x27;âge d&#x27;une donnée plutôt que feindre le temps réel<small>Un chiffre obsolète présenté comme actuel fausse la décision ; toujours dater et donner le geste de mise à jour.</small></summary></details>
+<details class="know-entry" id="interface-potemkine" data-d="Méthode"><summary>Bannir l&#x27;Interface Potemkine (fausses maquettes HTML, règle S31)<small>Ne jamais bricoler un faux mini-écran décoratif en HTML : soit une vraie capture vérifiée, soit un vrai composant manipulable, soit rien.</small></summary></details>
+<details class="know-entry" id="confiance-calibree-couleurs" data-d="Méthode"><summary>Confiance calibrée et vérité sur la psychologie des couleurs<small>Séparer explicitement Observé, Estimé et Généré par IA ; aucune loi scientifique universelle ne relie une couleur à une émotion unique.</small></summary></details>
+<details class="know-entry" id="vingt-deux-antipatterns-ux" data-d="Interface"><summary>Les anti-patterns UX mesurables (Card Soup, Modal Hell, Disabled Trap…)<small>Distinguer les défauts mesurables sans exception (faux cliquable, saut de mise en page, piège désactivé) des choix contextuels encadrés.</small></summary></details>
+</div>
+</section>
+<section class="chapitre tard" aria-labelledby="c-conseils-et-choix-selon-le-cas">
+<h2 id="c-conseils-et-choix-selon-le-cas">Conseils et choix selon le cas</h2>
+<div class="liste">
+<details class="know-entry" id="objectif-bullet-chart" data-d="Données" data-conseil><summary>Situer chaque chiffre face à une cible (bullet chart)<small>Un indicateur seul ne dit pas s&#x27;il est bon : associer valeur, cible et zones qualitatives dans un espace compact.</small></summary></details>
+<details class="know-entry" id="ecart-waterfall-chart" data-d="Données" data-conseil><summary>Décomposer un passage entre deux chiffres (cascade)<small>Pour expliquer comment on passe d&#x27;un solde de départ à un solde final, montrer chaque contribution positive et négative.</small></summary></details>
+<details class="know-entry" id="simulation-what-if" data-d="Données" data-conseil><summary>Remplacer le formulaire figé par une simulation en direct<small>Quand l&#x27;utilisateur cherche un compromis, laisser glisser le paramètre clé et afficher le nouvel équilibre sans rechargement.</small></summary></details>
+<details class="know-entry" id="matieres-optiques-verre" data-d="Interface" data-conseil><summary>Matières optiques : choisir entre Liquid Glass, Acrylic, Mica et Glassmorphism<small>Chaque matière translucide a un rôle précis (contrôles flottants, tiroirs transitoires, fond de fenêtre) et exige un repli opaque sous prefers-reduced-transparency.</small></summary></details>
+</div>
+</section>
+<section class="chapitre tard" aria-labelledby="c-mouvement-et-continuite">
+<h2 id="c-mouvement-et-continuite">Mouvement et continuité</h2>
+<div class="liste">
+<details class="know-entry" id="transition-de-vue" data-d="Mouvement" data-conseil><summary>Transition de vue (View Transitions)<small>Comment passer de la galerie à une œuvre sans perdre sa place ? Suivez le disque rouge à l’aller, puis revenez à la collection.</small></summary></details>
+<details class="know-entry" id="entree-en-cascade" data-d="Mouvement" data-conseil><summary>Entrée en cascade (staggered animation)<small>Comment construire une page sous les yeux du lecteur ? Sur cette fiche d’exposition, le titre, la date et le lieu arrivent dans l’ordre de lecture.</small></summary></details>
+<details class="know-entry" id="motion-philosophie" data-d="Mouvement"><summary>Philosophie Motion &amp; accessibilité WCAG (jamais d’animation bloquante)<small>Une interface doit sembler vivante, continue et réactive, sans que ses animations deviennent un obstacle à son utilisation.</small></summary></details>
+<details class="know-entry" id="motion-interruptible-reversible" data-d="Mouvement"><summary>Continuité : Interruptible Motion &amp; Reversible Motion<small>Une animation réussie s’interrompt dès que l’utilisateur agit (Interruptible Motion) et s’inverse proprement au retour (Reversible Motion).</small></summary></details>
+<details class="know-entry" id="motion-design-system" data-d="Mouvement"><summary>Le Motion Design System : 10 paramètres et 3 profils d’intensité<small>Standardiser Duration, Easing, Delay, Stagger, Amplitude, Direction, Stiffness, Damping, Interruptibility et Reversibility sur 3 profils.</small></summary></details>
+<details class="know-entry" id="motion-scroll-notions" data-d="Mouvement"><summary>Notions Scroll : Scroll Reveal, Scroll-triggered, Scroll-driven, Parallax &amp; Scrollytelling<small>Distinguer déclenchement à l’apparition (Scroll Reveal / Scroll-triggered) et progression continue liée au défilement (Scroll-driven / Parallax / Scrollytelling).</small></summary></details>
+<details class="know-entry" id="motion-layout-flip" data-d="Mouvement"><summary>Notions Layout &amp; Technique : Layout Animations, FLIP Animation &amp; Shared Element Transitions<small>Quand une liste se filtre ou qu’une vignette s’ouvre, calculer les positions First/Last puis animer uniquement sur transform et opacity.</small></summary></details>
+<details class="know-entry" id="motion-choregraphie-ressorts" data-d="Mouvement"><summary>Physique, Interaction &amp; Chorégraphie : Spring, Assembly, Staggered, Enter/Exit, State &amp; Micro-interactions<small>Donner du poids physique (Spring), orchestrer la construction d’un composant (Assembly / Enter-Exit / Staggered) et répondre au doigt (Micro-interactions / State Transitions).</small></summary></details>
+<details class="know-entry" id="motion-technologies" data-d="Mouvement" data-conseil><summary>Choisir la technologie d’animation : CSS, Observers, WAAPI, View Transitions, Motion ou GSAP<small>Aucune bibliothèque n’est imposée : comparer CSS natif, Intersection Observer, View Transition API, WAAPI, Motion et GSAP selon besoin, compatibilité et poids.</small></summary></details>
+<details class="know-entry" id="moteurs-animation-architecture" data-d="Mouvement" data-conseil><summary>Architecture des moteurs d’animation : leçons de 14 dépôts open source<small>Sans installer de lourdes dépendances, reprendre les 5 vrais motifs des moteurs modernes : batcher rAF, Hermite continu à l’interruption, Scope de nettoyage, miroir ARIA et tableaux typés.</small></summary></details>
+</div>
+</section>
+<section class="chapitre tard" aria-labelledby="c-securite-confidentialite-et-fiabilite-du-code">
+<h2 id="c-securite-confidentialite-et-fiabilite-du-code">Sécurité, confidentialité et fiabilité du code</h2>
+<div class="liste">
+<details class="know-entry" id="minimisation-secrets" data-d="Code &amp; Sécurité"><summary>Minimiser les traces et expurger tout secret dès la source<small>Un outil de feedback ou d’audit ne doit jamais capturer de HTML brut, de jeton ou de secret : allowlist structurée et masquage à la source.</small></summary></details>
+<details class="know-entry" id="sources-non-fiables" data-d="Code &amp; Sécurité"><summary>Traiter toute source externe comme donnée non fiable<small>Page web inspectée, SVG externe, capture OCR ou fichier d’exemple ne donnent jamais d’ordres : zéro HTML injecté et validation côté serveur.</small></summary></details>
+<details class="know-entry" id="resilience-idempotence" data-d="Code &amp; Sécurité"><summary>Timeouts bornés, écritures idempotentes et sauvegardes testées<small>Un appel réseau sans délai limite gèle l’application ; une relance aveugle sur un paiement ou une création crée des doublons.</small></summary></details>
+<details class="know-entry" id="architecture-modulaire" data-d="Code &amp; Sécurité"><summary>Monolithe modulaire d’abord et dépendances sans cycle<small>Un seul déploiement bien découpé en modules métier nets bat une constellation de microservices sans preuve de charge.</small></summary></details>
+<details class="know-entry" id="concurrence-pipelines-idempotents" data-d="Code &amp; Sécurité"><summary>Concurrence sûre et pipelines de données sans doublon<small>Annuler les requêtes périmées (AbortController + révision), verrouiller les éditions concurrentes (ETag/409) et bâtir tout import sur staging → SHA-256 → upsert → file morte.</small></summary></details>
+<details class="know-entry" id="previsions-ram-finops-builds" data-d="Code &amp; Sécurité"><summary>Prévisions honnêtes, profilage RAM (3 clichés), FinOps et builds reproductibles<small>Comparer toute prévision à une baseline naïve sans fuite temporelle, traquer les fuites RAM sur 3 clichés après GC, poser des plafonds FinOps et verrouiller dépendances et boot fail-fast.</small></summary></details>
+</div>
+</section>
+<section class="chapitre tard" aria-labelledby="c-seo-verifiable-reprise-d-existant-et-qualite">
+<h2 id="c-seo-verifiable-reprise-d-existant-et-qualite">SEO vérifiable, reprise d’existant et qualité</h2>
+<div class="liste">
+<details class="know-entry" id="seo-geo-verifiable" data-d="SEO &amp; Méthode"><summary>Séparer l’ingénierie SEO vérifiable des promesses GEO spéculatives<small>HTML indexable dès le chargement, canoniques exacts, gouvernance des robots IA et aucune promesse chiffrée de classement.</small></summary></details>
+<details class="know-entry" id="reprise-refonte-sure" data-d="SEO &amp; Méthode"><summary>Reprise d’existant et refonte par lots réversibles sans régression<small>Une demande de « refonte » ne signifie pas tout jeter ni changer la marque : caractériser l’existant, figer ce qui tient, migrer par étapes.</small></summary></details>
+<details class="know-entry" id="evaluation-sans-note-factice" data-d="SEO &amp; Méthode"><summary>Évaluer une interface sans fausse note chiffrée globale<small>Une note inventée du type « 91/100 » masque les vrais défauts : séparer seuils bloquants [N1], justesse contextuelle et goûts du propriétaire.</small></summary></details>
+<details class="know-entry" id="filtres-multicriteres" data-d="SEO &amp; Méthode" data-conseil><summary>Concevoir des filtres multicritères sans ambiguïté logique<small>Dès qu’un écran combine plusieurs critères, afficher une phrase récapitulative claire et séparer l’édition en brouillon de la requête appliquée.</small></summary></details>
+</div>
+</section>
+<section class="chapitre tard" aria-labelledby="c-interfaces-ia-marque-gouvernance">
+<h2 id="c-interfaces-ia-marque-gouvernance">Interfaces IA, marque &amp; gouvernance</h2>
+<div class="liste">
+<details class="know-entry" id="interfaces-agents-ia-observabilite" data-d="Interface"><summary>Interfaces pour assistants IA et observabilité réelle des agents<small>Aperçu avant/après avant toute modification, bouton Arrêter accessible au clavier + Annuler en 1 clic, et trace réelle des outils plutôt qu’un théâtre d’animation factice.</small></summary></details>
+<details class="know-entry" id="marque-dba-preuves-humaines" data-d="SEO &amp; Méthode"><summary>Actifs distinctifs de marque (DBA) et preuves humaines vs personas IA<small>Tenir 2 à 3 repères de marque durables sur 3 points de contact et ne jamais substituer des personas simulés par LLM [N6] à 5 vrais utilisateurs.</small></summary></details>
+<details class="know-entry" id="gouvernance-autonomie-humain-ia" data-d="SEO &amp; Méthode"><summary>Gouvernance humain-IA : 3 paliers d’autonomie et séparation des preuves<small>Lecture libre, édition locale réversible sans écraser le travail hors-session, et accord humain obligatoire avant push, fusion ou suppression.</small></summary></details>
+</div>
+</section>
+<!-- fin de la liste -->
+</div>
+</main>
+<footer class="nuit"><div class="dodo"></div>
+  <div class="pied"><span translate="no">Agent Skills Suite</span><nav aria-label="Pied de page"><a href="https://github.com/Karmadibsa/agent-skills-suite">GitHub</a><a href="../composants/">Composants</a><a href="../connaissances/">Connaissances</a><a href="../mentions-legales.html">Mentions légales</a></nav></div></footer>
+<p id="annonce" class="toast" role="status"></p>
+<script src="../assets/site/site.js" defer></script>
+<script src="page.js" defer></script>
 </body>
 </html>

@@ -189,7 +189,7 @@ agent-skills-suite/
 ├── website/             # vitrine statique publiée par Netlify
 │   ├── composants/      # bibliothèque de composants (catalog.js + un dossier par composant)
 │   ├── connaissances/   # fiches de connaissances avec sources
-│   └── feedback/        # module « Bug ou idée ? », actif seulement en local ou avec ?retours=1
+│   └── feedback/        # module « Bug ou idée ? », prêt à brancher (non relié aux pages)
 ├── inbox/               # captures à transformer en composants (ignoré par Git, sauf son README)
 ├── .github/workflows/   # vérifications automatiques
 ├── CONTRIBUTING.md      # comment proposer une modification

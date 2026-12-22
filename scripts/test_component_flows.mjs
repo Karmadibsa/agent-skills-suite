@@ -80,11 +80,11 @@ export async function testComponentFlows(browser, base) {
       }
       const page = await context.newPage();
       await page.setViewportSize({ width: 1280, height: 900 });
-      await page.goto(base + '/composants/?retours=0#' + slug);
+      await page.goto(base + '/composants/#' + slug);
       const dlg = page.locator('#comp-dialog');
       await dlg.waitFor({ state: 'visible' });
       await dlg.locator('.stage iframe').contentFrame().locator('[data-snippet]').waitFor();
-      await dlg.getByRole('button', { name: /^Copier le prompt/ }).click();
+      await dlg.getByRole('button', { name: /^Copier la demande/ }).click();
       assert.ok((await page.evaluate(() => window.copied)).includes(slug + '/demo.html'));
       await dlg.getByRole('button', { name: 'Voir le code' }).click();
       await dlg.locator('.code-tabs button').first().waitFor({ state: 'visible' });

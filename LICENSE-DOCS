@@ -28,7 +28,7 @@ En résumé (ce résumé ne remplace pas le texte juridique) :
 Exclusions
 ----------
 - Le nom « Agent Skills Suite », le logo (crochets autour d'un carré) et l'identité visuelle
-  (website/brand/) ne sont pas couverts par cette licence : tous droits réservés.
+  (website/assets/site/) ne sont pas couverts par cette licence : tous droits réservés.
 - Les scripts et le code du site (scripts/, .github/, website/*.js, website/*.css, start.bat) sont sous
   licence MIT : voir le fichier LICENSE.
 - Les polices de website/assets/fonts/ restent sous leur propre licence SIL Open Font License 1.1

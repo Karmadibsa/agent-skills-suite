@@ -27,7 +27,7 @@ PREFIX = "window.COMPONENT_CATALOG ="
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 TEXT_FIELDS = ("slug", "family", "status", "name", "what", "use", "avoid", "phone", "reduced", "keyboard")
 STATUSES = {"idea", "ready"}
-LIB_FILES = {"index.html", "catalog.js", "library.js", "composants.css", "demo.css", "tokens.css"}
+LIB_FILES = {"index.html", "catalog.js", "library.js", "page.js", "styles.js", "composants.css", "demo.css", "tokens.css"}
 EXTERNAL_RE = re.compile(
     r"""(?:\b(?:src|href)\s*=\s*["']\s*(?:https?:)?//)"""  # balise qui charge une ressource externe
     r"""|(?:url\(\s*["']?\s*(?:https?:)?//)"""           # image ou police externe en CSS

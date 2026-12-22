@@ -18,25 +18,19 @@ export async function testKnowledge(browser, base) {
       }
     });
     try {
-      await page.goto(base + '/connaissances/?retours=0');
-      assert.equal(await find('.know-chapter[open]').count(), 0);
-      await find('#motion-design-system').waitFor({ state: 'attached' });
-      await find('#interfaces-agents-ia-observabilite').waitFor({ state: 'attached' });
-      await find('details.know-chapter:has(#motion-design-system) > summary').click();
+      await page.goto(base + '/connaissances/');
+      assert.equal(await find('.know-entry').count(), 48);
+      assert.equal(await find('.know-entry[open]').count(), 0);
+      await find('#motion-design-system > summary').click();
       await find('#motion-design-system .know-table').waitFor({ state: 'visible' });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      await find('#know-toggle-all').click();
-      assert.equal(await find('.know-chapter:not([open])').count(), 0);
-      await find('#know-toggle-all').click();
-      assert.equal(await find('.know-chapter[open]').count(), 0);
-      await page.goto(base + '/connaissances/?retours=0#transition-de-vue');
+      await page.goto(base + '/connaissances/#transition-de-vue');
       await view.locator('.know-lot-btn').waitFor();
       await find('#know-q').fill('invitation');
       assert.equal(await find('.know-entry:visible').count(), 1);
-      assert.equal(await find('.toc-link:not([hidden])').count(), 1);
       await find('#know-q').fill('aucune-correspondance-xyz');
       await find('#know-reset').click();
-      await page.getByRole('button', { name: 'Mouvement', exact: true }).click();
+      await find('#know-domaine').selectOption('Mouvement');
       assert.equal(await find('.know-entry:visible').count(), 10);
       if (!reduced) await view.locator('select').selectOption('4');
       await button.press('Enter');
@@ -49,6 +43,7 @@ export async function testKnowledge(browser, base) {
       await view.locator('.is-detail').waitFor({ state: 'detached' });
       await page.waitForFunction(() => !document.documentElement.hasAttribute('data-print-motion'));
       assert.ok(await button.evaluate(b => b === document.activeElement));
+      await cascade.locator('summary').first().click();
       if (!reduced) await cascade.locator('select').selectOption('4');
       await cascade.locator('.print-tools button').click();
       const timings = () => cascade.locator('.print-description').evaluate(n =>
@@ -77,14 +72,16 @@ export async function testKnowledge(browser, base) {
       assert.ok(await view.locator('.is-detail').isVisible());
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       await view.locator('.know-lot-btn').click();
-      await find('.know-chapter > summary').first().click();
-      await find('.know-entry .know-lot-btn').first().click();
+      await find('#charge-cognitive-hick > summary').click();
+      await find('#charge-cognitive-hick .know-lot-btn').click();
       // Pont vers les 109 composants de main
       await page.evaluate(() => localStorage.setItem('ass-component-lot', JSON.stringify(['bar-chart', 'bar-chart', 'invalid', 'snackbar-undo'])));
-      await page.goto(base + '/composants/?retours=0');
-      await find('.da-chip:not(.da-chip-default)').first().click();
+      await page.goto(base + '/composants/');
+      await find('.da-chip').first().click();
+      await find('#dossier').waitFor({ state: 'visible' });
       await find('#lot-review').click();
       assert.equal(await find('#lot-items li').count(), 2);
+      await find('#lot-options input').first().waitFor();
       assert.equal(await find('#lot-options input').count(), 3);
       const preview = find('#lot-preview');
       assert.match(await preview.inputValue(), /Direction artistique commune/);
@@ -107,15 +104,14 @@ export async function testKnowledge(browser, base) {
       await find('#lot-copy').click();
       assert.ok(await preview.evaluate(n => n.selectionEnd === n.value.length));
       assert.ok(await find('#lot-editor').evaluate(n => n.scrollWidth <= n.clientWidth + 1));
-      await page.keyboard.press('Escape');
       await find('#lot-clear').click();
       assert.ok(await find('#lot-bar').isHidden());
       await find('#q').fill('bar-chart');
-      await find('.specimen[data-slug="bar-chart"]').click();
+      await find('.specimen[href="bar-chart/demo.html"]').click();
       const dlg = find('#comp-dialog');
       await dlg.waitFor({ state: 'visible' });
       await dlg.locator('.btn-lot').click();
-      await dlg.getByRole('button', { name: /Copier le prompt/ }).click();
+      await dlg.getByRole('button', { name: /Copier la demande/ }).click();
       assert.ok(await find('#manual-content').evaluate(n => n.selectionEnd === n.value.length && n.value.includes('bar-chart')));
       await page.keyboard.press('Escape');
       await page.keyboard.press('Escape');

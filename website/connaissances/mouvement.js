@@ -4,7 +4,7 @@ window.creerDemoMouvement = function (type, el) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const speed = el('select', {'aria-label': 'Vitesse de la démonstration'},
     ...[['1','Normale'],['4','Ralenti ×4'],['0','Sans mouvement']].map(([value,text]) => el('option',{value,text})));
-  const action = el('button', { type:'button', class:'know-copy-ia', text:view ? 'Ouvrir l’estampe' : 'Rejouer l’entrée' });
+  const action = el('button', { type:'button', class:'bouton petit', text:view ? 'Ouvrir l’estampe' : 'Rejouer l’entrée' });
   const result = el('p', { class:'know-demo-foot', role:'status' });
   const print = el('div', { class:'print-sun', 'aria-hidden':'true' });
   const panels = view ? [
@@ -71,6 +71,6 @@ window.creerDemoMouvement = function (type, el) {
   speed.onchange = reset;
   reduce.addEventListener('change',reset);
   display();
-  return el('aside',{class:'know-demo-card print-demo','aria-label':view?'Transition de vue':'Entrée en cascade'},
+  return el('div',{class:'print-demo',role:'group','aria-label':view?'Transition de vue':'Entrée en cascade'},
     scene,controls,result);
 };

@@ -763,7 +763,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/03-motion-moteurs-matieres-et-14-repos.md',
         ceQuelleDit: 'Distingue Liquid Glass, Acrylic, Mica et Glassmorphism avec leurs emplacements légitimes et l’obligation de repli réduit.',
-        application: 'Différencie clairement les DA Liquid Glass et Organique & Gooey dans website/composants/styles-da.js.'
+        application: 'Différencie clairement les DA Liquid Glass et Organique & Gooey dans website/composants/styles.js.'
       }
     ],
     skill: { label: 'ux-art-direction · Matières optiques', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-art-direction/SKILL.md' },

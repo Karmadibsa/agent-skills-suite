@@ -39,7 +39,7 @@ def etapes(a):
         ("Catalogue briques", [PY, "scripts/check_briques.py"], "python"),
         ("Tests catalogue graphiques", [PY, "scripts/test_check_graphiques.py"], "python"),
         ("Catalogue graphiques", [PY, "scripts/check_graphiques.py"], "python"),
-        ("Tests démo atelier", [PY, "scripts/test_build_atelier_demo.py"], "python"),
+        ("Listes du site à jour", [PY, "scripts/build_site.py"], "node"),
         ("Cohérence compteurs (skills/composants/connaissances)", [PY, "scripts/check_counts.py"], "python"),
         ("Durées et délais CSS (motion)", ["node", "--test", "scripts/test_motion_times.mjs"], "node"),
         ("Obstacles d'usage dans le balisage (K31 à K36)", ["node", "--test", "scripts/test_code_check.mjs"], "node"),

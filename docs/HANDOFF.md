@@ -7,6 +7,7 @@ Mise à jour du **22 décembre 2026**. À lire en premier (voir aussi [AGENTS.md
 - **Branche de travail** : `chore/lot5-skills-detecteur`, poussée sur GitHub le 22 décembre avec l’accord d’Axel. Elle contient tout le travail validé, lots 1 à 12 (les lots 11 et 12 sont locaux, pas encore poussés). Ni demande de fusion, ni fusion sur `main`.
 - **Contenu** : 28 skills, 109 composants, 48 fiches de connaissances sur le site.
 - **Ordre décidé par Axel (22 décembre)** : 1. finir et nettoyer les skills et le dépôt ; 2. pousser sur GitHub, sur son accord ; 3. refaire notre site vitrine avec nos skills, ce qui servira d'essai final.
+- **Site refait (lot 13)** : branche `feat/vitrine-refonte`, commit local, rien de poussé. Accueil accepté par Axel le 22 décembre ; choix du logo en attente (`docs/da/logo/`, hors Git).
 - **Prochaine étape** : § 5.
 
 | Autre branche | État |

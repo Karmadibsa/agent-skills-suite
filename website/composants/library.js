@@ -1,108 +1,41 @@
-/* Bibliothèque de composants : spécimens directs sans cartes cadrés à 100 %,
-   personnalisation en direct avec injection dans le prompt IA,
-   transition d'élément partagé vers la modale et lot. */
+/* Atelier des composants : recherche, styles, fiche avec réglages en direct, liste à emporter.
+   Chargé à la demande par page.js, après catalog.js. */
 (() => {
+  'use strict';
+  const { calme, charger, dire, creer: el, norme } = window.site;
   const CATALOG = window.COMPONENT_CATALOG || [];
-  const STYLES = window.DESIGN_STYLES || [];
-  const TOTAL = CATALOG.length || 109;
-  const DEFAULT_TITLE = `${TOTAL} composants vivants — Agent Skills Suite`;
+  const DEFAULT_TITLE = document.title;
   const LOT_KEY = 'ass-component-lot';
-
   const $ = (id) => document.getElementById(id);
-  const view = $('view');
-  const announce = $('announce');
-  const reducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const currentTheme = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
-  let activeCatalogDa = 'default';
-  const getCatalogDa = () => (activeCatalogDa !== 'default' ? STYLES.find((s) => s.id === activeCatalogDa) || null : null);
+  const carte = (slug) => document.querySelector(`.specimen[href="${slug}/demo.html"]`);
+  const demoUrl = (c) => new URL(`${c.slug}/demo.html`, location.href.split('#')[0]).href;
 
-  function applyDaToFrame(frame, stageEl = null) {
-    if (!frame) return;
-    try {
-      const doc = frame.contentDocument;
-      if (!doc || !doc.documentElement) return;
-      const root = doc.documentElement;
-      const da = getCatalogDa();
-      if (da) {
-        root.setAttribute('data-da', da.id);
-        root.setAttribute('data-theme', da.mode);
-        root.style.colorScheme = da.mode;
-      } else {
-        const theme = currentTheme();
-        root.removeAttribute('data-da');
-        root.setAttribute('data-theme', theme);
-        root.style.colorScheme = theme;
-      }
-    } catch (_) {}
-    if (stageEl) {
-      delete frame.dataset.cw;
-      delete frame.dataset.ch;
-      fitSpecimenFrame(stageEl, frame);
-    }
+  let STYLES = [], styleActif = '', sombre = false;
+  const getCatalogDa = () => STYLES.find((s) => s.id === styleActif) || null;
+  const theme = () => getCatalogDa()?.mode || (sombre ? 'dark' : 'light');
+  function habiller(frame) {
+    const root = frame?.contentDocument?.documentElement; if (!root) return;
+    if (getCatalogDa()) root.setAttribute('data-da', styleActif); else root.removeAttribute('data-da');
+    root.setAttribute('data-theme', theme()); root.style.colorScheme = theme();
   }
 
-  function syncIframeTheme(frame, replay = false) {
-    const slug = frame.dataset.slug;
-    if (!slug) return;
-    const da = getCatalogDa();
-    const theme = da ? da.mode : currentTheme();
-    const stamp = replay ? `&r=${Date.now()}` : '';
-    const nextUrl = `${slug}/demo.html?theme=${theme}${stamp}`;
-    if (!replay && frame.dataset.loadedTheme === theme && frame.getAttribute('src')) {
-      applyDaToFrame(frame);
-      return;
-    }
-    frame.dataset.loadedTheme = theme;
-    frame.src = nextUrl;
-  }
+  /* Les fenêtres et la barre n'existent qu'une fois l'atelier ouvert. */
+  const fermer = () => el('form', { method: 'dialog' }, el('button', { class: 'puce fermer', text: 'Fermer' }));
+  document.body.append(
+    el('div', { class: 'panier', id: 'lot-bar', hidden: '' }, el('span', { id: 'lot-count' }), el('button', { type: 'button', class: 'bouton petit', id: 'lot-review', 'aria-haspopup': 'dialog', text: 'Préparer la demande' })),
+    el('dialog', { id: 'comp-dialog', 'aria-labelledby': 'd-title', closedby: 'any' }),
+    el('dialog', { id: 'manual-copy', class: 'feuille', 'aria-labelledby': 'manual-title' }, fermer(), el('h2', { id: 'manual-title', text: 'Copie à la main' }), el('label', { for: 'manual-content', text: 'Le navigateur a bloqué la copie. Le texte est sélectionné : faites Ctrl + C.' }), el('textarea', { id: 'manual-content', rows: '9', readonly: '' })),
+    el('dialog', { id: 'lot-editor', class: 'feuille', 'aria-labelledby': 'lot-title' }, fermer(), el('h2', { id: 'lot-title', text: 'Ma liste' }), el('p', { id: 'lot-style' }), el('ol', { id: 'lot-items' }),
+      el('fieldset', { id: 'lot-guidance' }, el('legend', { text: 'Conseils à joindre' }), el('div', { id: 'lot-options' }), el('a', { href: '../connaissances/', target: '_blank', rel: 'noopener', text: 'Choisir d’autres fiches (nouvel onglet)' })),
+      el('p', { class: 'rangee' }, el('label', { for: 'lot-format', text: 'Longueur' }), el('select', { id: 'lot-format' }, el('option', { value: 'compact', text: 'Courte' }), el('option', { value: 'full', text: 'Détaillée' })), el('span', { id: 'lot-length', role: 'status' })),
+      el('textarea', { id: 'lot-preview', rows: '7', readonly: '', 'aria-label': 'Demande à copier' }),
+      el('div', { class: 'rangee' }, el('button', { type: 'button', class: 'bouton petit', id: 'lot-copy', text: 'Copier la demande' }), el('button', { type: 'button', class: 'puce', id: 'lot-clear', text: 'Vider ma liste' }), el('span', { id: 'lot-status', role: 'status' }))),
+  );
+  $('lot-clear').addEventListener('click', () => $('lot-editor').close());
 
-  /* ---------- Compteur animé à l'ouverture ---------- */
-  const heroCounter = $('comp-hero-count');
-  if (heroCounter) {
-    heroCounter.textContent = String(TOTAL);
-    heroCounter.setAttribute('aria-label', heroCounter.textContent);
-    if (!reducedMotion() && CATALOG.length) {
-      const target = CATALOG.length;
-      const start = performance.now();
-      const dur = 850;
-      const tick = (now) => {
-        const k = Math.min(1, (now - start) / dur);
-        heroCounter.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
-        if (k < 1) requestAnimationFrame(tick);
-        else heroCounter.textContent = String(target);
-      };
-      requestAnimationFrame(tick);
-    }
-  }
-
-  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const el = (tag, props = {}, ...children) => {
-    const n = document.createElement(tag);
-    for (const [k, v] of Object.entries(props)) {
-      if (k === 'class') n.className = v;
-      else if (k === 'text') n.textContent = v;
-      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
-      else n.setAttribute(k, v);
-    }
-    n.append(...children.filter(Boolean));
-    return n;
-  };
-  const demoUrl = (c) => new URL(`${c.slug}/demo.html`, location.href).href;
-
-  function makeSearchIcon() {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('fill', 'none');
-    svg.setAttribute('stroke', 'currentColor');
-    svg.setAttribute('stroke-width', '2');
-    svg.setAttribute('stroke-linecap', 'round');
-    svg.setAttribute('aria-hidden', 'true');
-    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    c.setAttribute('cx', '11'); c.setAttribute('cy', '11'); c.setAttribute('r', '7');
-    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    p.setAttribute('d', 'm20 20-3.5-3.5');
-    svg.append(c, p);
-    return svg;
+  async function copy(text, button, fait = 'Copié') {
+    try { await navigator.clipboard.writeText(text); dire(fait); }
+    catch { $('manual-content').value = text; $('manual-copy').showModal(); $('manual-content').focus(); $('manual-content').select(); }
   }
 
   /* ---------- Personnalisation contextuelle + injection dans le prompt IA ---------- */
@@ -285,23 +218,6 @@
     ].join('\n');
   };
 
-  async function copy(text, button, doneLabel = 'Copié ✓') {
-    try { await navigator.clipboard.writeText(text); }
-    catch {
-      const manual = $('manual-copy');
-      const field = $('manual-content');
-      field.value = text;
-      manual.showModal();
-      field.focus();
-      field.select();
-      return;
-    }
-    const orig = button.textContent;
-    button.textContent = doneLabel;
-    announce.textContent = doneLabel;
-    setTimeout(() => { button.textContent = orig; }, 1500);
-  }
-
   /* ---------- Lot ---------- */
   let lot = [];
   try { lot = JSON.parse(localStorage.getItem(LOT_KEY)) || []; } catch { lot = []; }
@@ -311,29 +227,26 @@
     try { localStorage.setItem(LOT_KEY, JSON.stringify(lot)); } catch {}
     const bar = $('lot-bar');
     bar.hidden = lot.length === 0;
-    const items = lot.map((s) => CATALOG.find((c) => c.slug === s));
-    $('lot-count').textContent = `${lot.length} composant${lot.length > 1 ? 's' : ''} dans le lot :`;
-    $('lot-names').textContent = items.map((c) => c.name).join(', ');
+    $('lot-count').textContent = `${lot.length} composant${lot.length > 1 ? 's' : ''} choisi${lot.length > 1 ? 's' : ''}`;
     document.querySelectorAll('.btn-lot').forEach((b) => {
       const inLot = lot.includes(b.dataset.slug);
       b.setAttribute('aria-pressed', inLot);
-      b.textContent = inLot ? 'Dans le lot' : 'Ajouter au lot';
+      b.textContent = inLot ? 'Retirer de ma liste' : 'Ajouter à ma liste';
     });
   }
   function toggleLot(slug) {
     lot = lot.includes(slug) ? lot.filter((s) => s !== slug) : [...lot, slug];
     if (!lot.length) { chosen.clear(); options = []; }
     saveLot();
-    announce.textContent = $('lot-count').textContent;
+    dire($('lot-count').textContent);
   }
   const editor = $('lot-editor');
   const chosen = new Set();
-  const guidance = window.selectionConnaissances;
   let options = [];
   function updatePrompt() {
     const items = lot.map((slug) => CATALOG.find((c) => c.slug === slug));
     const extra = options.filter((f) => chosen.has(f.id));
-    const long = promptForLot(items) + (extra.length ? '\n\n' + guidance.consigne(extra) : '');
+    const long = promptForLot(items) + (extra.length ? '\n\n' + window.selectionConnaissances.consigne(extra) : '');
     const prompt = $('lot-format').value === 'compact' ? compactBrief(items, extra) : long;
     $('lot-preview').value = prompt;
     const gain = Math.round(100 * (1 - prompt.length / long.length));
@@ -342,7 +255,7 @@
   }
   $('lot-format').onchange = updatePrompt;
   function showOptions() {
-    const saved = guidance ? guidance.lire() : [];
+    const saved = window.selectionConnaissances ? window.selectionConnaissances.lire() : [];
     const available = (window.CONNAISSANCES_FICHES || []).filter((f) => f.composant?.motion || saved.includes(f));
     if (available.length === options.length && available.every((f, i) => f === options[i])) return;
     options = available;
@@ -362,7 +275,7 @@
     $('lot-items').replaceChildren(...lot.map((slug, index) => {
       const item = CATALOG.find((c) => c.slug === slug);
       const remove = el('button', {
-        type: 'button', class: 'btn btn-ghost', text: 'Retirer',
+        type: 'button', class: 'puce', text: 'Retirer',
         'aria-label': 'Retirer ' + item.name, onclick: () => {
           toggleLot(slug);
           if (!lot.length) {
@@ -378,26 +291,25 @@
     }));
     updatePrompt();
   }
-  function returnToCatalog() {
-    const search = $('q');
-    (search && search.getClientRects().length ? search : $('tab-styles'))?.focus();
-  }
+  function returnToCatalog() { $('q').focus(); }
   $('lot-clear').addEventListener('click', () => {
     lot = [];
     chosen.clear();
     options = [];
     saveLot();
-    announce.textContent = 'Lot vidé';
+    dire('Liste vidée');
     returnToCatalog();
   });
-  $('lot-review').addEventListener('click', () => {
-    $('lot-style').textContent = ['Style', getCatalogDa()?.nom || 'Thème du projet'].filter(Boolean).join(' · ');
-    showOptions();
+  $('lot-review').addEventListener('click', async () => {
+    $('lot-style').textContent = `Style : ${getCatalogDa()?.nom || 'celui de votre projet'}`;
     renderItems();
     editor.showModal();
+    // Les fiches (130 Ko) n'arrivent qu'ici : la liste s'affiche sans les attendre.
+    await charger('../connaissances/fiches.js').then(() => charger('../connaissances/selection.js')).catch(() => {});
+    showOptions();
   });
   window.addEventListener('storage', (e) => {
-    if (editor.open && guidance && e.key === guidance.key) showOptions();
+    if (editor.open && window.selectionConnaissances && e.key === window.selectionConnaissances.key) showOptions();
   });
   $('lot-copy').addEventListener('click', async () => {
     const preview = $('lot-preview');
@@ -453,12 +365,12 @@
         tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
         code.textContent = files[i].text;
       }
-      const copyBtn = el('button', { type: 'button', class: 'btn btn-ghost', text: 'Copier ce fichier', onclick: (e) => copy(files[current].text, e.currentTarget) });
+      const copyBtn = el('button', { type: 'button', class: 'puce', text: 'Copier ce fichier', onclick: (e) => copy(files[current].text, e.currentTarget) });
       const single = () => {
         const get = (n) => files.find((f) => f.name === n)?.text || '';
         return ['<!doctype html>', '<html lang="fr">', '<head>', '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">', `<title>${c.name}</title>`, '<style>', ':root { color-scheme: light dark; }', get('CSS'), '</style>', '</head>', '<body>', get('HTML'), get('JS') ? `<script>\n${get('JS')}\n<\/script>` : '', '</body>', '</html>'].filter(Boolean).join('\n');
       };
-      const singleBtn = el('button', { type: 'button', class: 'btn btn-ghost', text: 'Tout en un fichier', onclick: (e) => copy(single(), e.currentTarget, 'HTML complet copié') });
+      const singleBtn = el('button', { type: 'button', class: 'puce', text: 'Tout en un fichier', onclick: (e) => copy(single(), e.currentTarget, 'HTML complet copié') });
       panel.replaceChildren(
         el('div', { class: 'code-bar' }, el('div', { class: 'code-tabs', role: 'tablist', 'aria-label': 'Fichiers' }, ...tabs), el('div', { class: 'code-actions' }, singleBtn, copyBtn)),
         pre,
@@ -469,41 +381,23 @@
     return panel;
   }
 
+  /* ---------- Démo dans la fiche ---------- */
   function stage(c) {
-    const da = getCatalogDa();
-    const theme = da ? da.mode : currentTheme();
     const s = el('div', { class: 'stage', 'data-device': 'desktop' });
-    const frame = el('iframe', { title: `Démo : ${c.name}`, 'data-slug': c.slug, src: `${c.slug}/demo.html?theme=${theme}` });
-    frame.addEventListener('load', () => {
-      applyDaToFrame(frame);
-      applyCustomizations(frame, c);
-    });
-
-    const seg = el('div', { class: 'seg', role: 'group', 'aria-label': "Taille d'écran" });
-    for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) {
-      seg.append(el('button', {
-        type: 'button', 'aria-pressed': device === 'desktop', text: label,
-        onclick: (e) => { s.dataset.device = device; seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === e.currentTarget)); },
-      }));
-    }
-
-    const replayBtn = el('button', {
-      type: 'button', class: 'btn btn-ghost', text: '↻ Rejouer',
-      onclick: () => syncIframeTheme(frame, true),
-    });
-
-    s.append(
-      el('div', { class: 'stage-bar' },
-        el('div', { class: 'stage-controls' }, seg, replayBtn),
-        el('a', { class: 'stage-link', href: `${c.slug}/demo.html?theme=${theme}`, target: '_blank', rel: 'noopener', text: 'Plein écran ↗' })),
-      el('div', { class: 'stage-view' }, frame));
+    const frame = el('iframe', { title: `Démo : ${c.name}`, src: `${c.slug}/demo.html?theme=${theme()}` });
+    frame.addEventListener('load', () => { habiller(frame); applyCustomizations(frame, c); });
+    const tailles = el('div', { class: 'rangee', role: 'group', 'aria-label': 'Taille d’écran' });
+    for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) tailles.append(el('button', { type: 'button', class: 'puce', 'aria-pressed': String(device === 'desktop'), text: label, onclick: (e) => { s.dataset.device = device; [...tailles.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }));
+    const nuit = el('button', { type: 'button', class: 'puce', 'aria-pressed': String(sombre), text: 'Sombre', onclick: () => { sombre = !sombre; nuit.setAttribute('aria-pressed', String(sombre)); habiller(frame); } });
+    if (getCatalogDa()) nuit.hidden = true;
+    s.append(el('div', { class: 'rangee stage-bar' }, tailles, nuit, el('button', { type: 'button', class: 'puce', text: 'Rejouer', onclick: () => { frame.src = `${c.slug}/demo.html?theme=${theme()}&r=${Date.now()}`; } }), el('a', { class: 'puce', href: `${c.slug}/demo.html?theme=${theme()}`, target: '_blank', rel: 'noopener', text: 'Plein écran' })), el('div', { class: 'stage-view' }, frame));
     return { stageEl: s, frame };
   }
 
   function customizerPanel(c, frame, onUpdatePrompt) {
     const wrap = el('section', { class: 'customizer', 'aria-labelledby': `cust-h-${c.slug}` });
     const badge = el('span', { class: 'cust-badge' });
-    const resetBtn = el('button', { type: 'button', class: 'btn btn-ghost cust-reset', text: 'Réinitialiser' });
+    const resetBtn = el('button', { type: 'button', class: 'puce cust-reset', text: 'Réinitialiser' });
     const previewPre = el('pre', { class: 'cust-preview-code' });
     const previewSummary = el('summary', { text: "Voir ce qui sera précisé à l'IA" });
     const previewDetails = el('details', { class: 'prompt-preview' }, previewSummary, previewPre);
@@ -578,7 +472,7 @@
           swatchRow.append(el('label', { class: 'cust-color-wrap' }, colorInput, el('span', { text: 'Sur mesure' })));
           controlsWrap.append(el('div', { class: 'cust-field cust-field-wide' }, el('span', { class: 'cust-label', id: cid, text: ctrl.label }), swatchRow));
         } else if (ctrl.type === 'segmented' && ctrl.options) {
-          const seg = el('div', { class: 'seg cust-seg', role: 'group', 'aria-labelledby': cid });
+          const seg = el('div', { class: 'rangee', role: 'group', 'aria-labelledby': cid });
           for (const opt of ctrl.options) {
             const b = el('button', {
               type: 'button',
@@ -617,7 +511,7 @@
           const sw = el('button', {
             type: 'button',
             id: cid,
-            class: 'btn btn-ghost cust-toggle',
+            class: 'puce cust-toggle',
             role: 'switch',
             'aria-checked': String(on),
             text: on ? (ctrl.onLabel || 'Activé') : (ctrl.offLabel || 'Désactivé'),
@@ -638,7 +532,7 @@
       customStates.set(c.slug, defaultCustomState(c));
       buildControls();
       commit();
-      announce.textContent = 'Personnalisation réinitialisée';
+      dire('Personnalisation réinitialisée');
     });
 
     buildControls();
@@ -656,350 +550,30 @@
     return wrap;
   }
 
-  /* ---------- Familles & Spécimens directs (100 % du composant visible dans son cadre) ---------- */
-  const INTENTS = [
-    ['Comprendre une donnée', 'Graphiques et chiffres animés à l’apparition : écarts, cibles, projections.'],
-    ['Se repérer et naviguer', 'Savoir où l’on est, naviguer au clavier, retrouver une action sans surcharge.'],
-    ['Saisir et agir', 'Choisir, filtrer, trier, valider d’un geste accessible à la souris, au doigt et au clavier.'],
-    ["Informer d'un état", 'Hors ligne, enregistré, annulable, fraîcheur réelle sans couleur seule.'],
-    ['Donner du caractère', 'Mouvements GPU ciblés et vivants qui servent un contenu réel, avec option immobile.'],
-    ['Écrans complets', 'Mises en page complètes adaptatives prêtes à brancher sur vos jetons.'],
-  ];
-  const intentOf = (name) => INTENTS.findIndex(([n]) => n === name);
-  const slugOf = (name) => norm(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const indexMap = new Map(CATALOG.map((c, idx) => [c.slug, idx + 1]));
-  const byIntent = INTENTS.map(([n]) => CATALOG.filter((c) => c.family === n)
-    .sort((a, b) => (a.status === 'ready' ? 0 : 1) - (b.status === 'ready' ? 0 : 1)));
-
-  const MAX_MOUNTED = 14;
-  const mountedStages = [];
-
-  function fitSpecimenFrame(stageEl, frame) {
-    const sw = stageEl.clientWidth || 320;
-    const sh = stageEl.clientHeight || Math.round(sw * 10 / 16);
-    let cw = Number(frame.dataset.cw) || 640;
-    let ch = Number(frame.dataset.ch) || 400;
-
-    try {
-      const doc = frame.contentDocument;
-      if (doc && doc.body) {
-        doc.body.classList.add('is-preview');
-        doc.documentElement.style.overflow = 'hidden';
-        const center = doc.querySelector('.demo-center');
-        if (center) center.style.minHeight = '0';
-        frame.style.width = '680px';
-        frame.style.height = '420px';
-        cw = Math.max(680, doc.documentElement.scrollWidth, doc.body.scrollWidth);
-        ch = Math.max(420, doc.documentElement.scrollHeight, doc.body.scrollHeight);
-        if (center) center.style.minHeight = `${ch}px`;
-        frame.dataset.cw = String(cw);
-        frame.dataset.ch = String(ch);
-      }
-    } catch (_) {}
-
-    frame.style.width = `${cw}px`;
-    frame.style.height = `${ch}px`;
-    const scale = Math.min((sw - 6) / cw, (sh - 6) / ch);
-    const tx = Math.max(0, Math.round((sw - cw * scale) / 2));
-    const ty = Math.max(0, Math.round((sh - ch * scale) / 2));
-    frame.style.transform = `translate(${tx}px, ${ty}px) scale(${scale.toFixed(4)})`;
-  }
-
-  function unmountStage(stageEl) {
-    const f = stageEl.querySelector('.specimen-frame');
-    if (f) f.remove();
-    const idx = mountedStages.indexOf(stageEl);
-    if (idx !== -1) mountedStages.splice(idx, 1);
-  }
-
-  function mountStage(stageEl) {
-    const slug = stageEl.dataset.slug;
-    const da = getCatalogDa();
-    const theme = da ? da.mode : currentTheme();
-    let f = stageEl.querySelector('.specimen-frame');
-    if (f) {
-      applyDaToFrame(f, stageEl);
-      return;
-    }
-    while (mountedStages.length >= MAX_MOUNTED) {
-      const oldest = mountedStages.find((st) => st.dataset.visible !== '1') || mountedStages[0];
-      if (!oldest) break;
-      unmountStage(oldest);
-    }
-    f = el('iframe', {
-      class: 'specimen-frame',
-      tabindex: '-1',
-      'aria-hidden': 'true',
-      'data-slug': slug,
-      'data-loaded-theme': theme,
-      title: `Aperçu visuel ${slug}`,
-      src: `${slug}/demo.html?theme=${theme}`
-    });
-    f.addEventListener('load', () => {
-      applyDaToFrame(f, stageEl);
-      f.classList.add('is-loaded');
-    });
-    stageEl.append(f);
-    mountedStages.push(stageEl);
-  }
-
-  const stageIO = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      const stageEl = entry.target;
-      stageEl.dataset.visible = entry.isIntersecting ? '1' : '0';
-      if (entry.isIntersecting) mountStage(stageEl);
-    });
-  }, { rootMargin: '180px 0px', threshold: 0.02 });
-
-  function specimen(c) {
-    const ready = c.status === 'ready';
-    const num = String(indexMap.get(c.slug) || 0).padStart(2, '0');
-
-    const preview = el('div', { class: 'specimen-stage', 'data-slug': c.slug },
-      el('div', { class: 'specimen-ph', text: `N° ${num} · ${c.terms[0]}` }));
-    if (ready) stageIO.observe(preview);
-
-    const a = el('a', { class: 'specimen', href: `#${c.slug}`, 'data-slug': c.slug });
-    a.append(
-      preview,
-      el('div', { class: 'specimen-meta' },
-        el('div', { class: 'specimen-top' },
-          el('span', { class: 'specimen-num', text: `N° ${num}` }),
-          el('span', { text: c.terms[0] })),
-        el('h3', { class: 'specimen-title', text: c.name }),
-        el('p', { class: 'specimen-q', text: c.question ? `« ${c.question} »` : c.what }),
-        el('span', { class: 'specimen-cue', text: ready ? 'Inspecter & code →' : 'Fiche →' })),
-    );
-    return a;
-  }
-
-  const indexView = el('div', { class: 'lib-index', id: 'panel-components', role: 'tabpanel', 'aria-labelledby': 'tab-components' });
-  const sections = INTENTS.map(([name, desc], i) => {
-    const grid = el('div', { class: 'specimen-grid' });
-    const cards = byIntent[i].map((c) => { const k = specimen(c); grid.append(k); return k; });
-    const count = el('span', { class: 'sec-count' });
-    const sec = el('section', { class: 'lib-sec', id: `famille-${slugOf(name)}`, 'aria-labelledby': `h-${slugOf(name)}` },
-      el('header', { class: 'sec-head' },
-        el('div', {}, el('h2', { id: `h-${slugOf(name)}` }, document.createTextNode(name + ' '), count)),
-        el('p', { text: desc })),
-      grid);
-    return { sec, grid, cards, count, i };
-  });
-  const empty = el('p', { class: 'empty', hidden: '', text: 'Aucun composant ne correspond. Essayez le nom anglais, par exemple « waterfall » ou « kanban ».' });
-
-  const q = el('input', { type: 'search', id: 'q', placeholder: `Rechercher parmi ${TOTAL} composants : notch, line, bar, sankey, kanban…`, autocomplete: 'off' });
-  const sortSel = el('select', { id: 'lib-sort', class: 'lib-sort', 'aria-label': 'Trier les composants' },
-    el('option', { value: 'default', text: 'Tri : Familles' }),
-    el('option', { value: 'alpha', text: 'Nom (A → Z)' }),
-    el('option', { value: 'num', text: 'Catalogue (#)' }));
-
-  const jump = el('nav', { class: 'lib-jump', 'aria-label': 'Familles' },
-    ...INTENTS.map(([n], i) => el('a', { href: `#famille-${slugOf(n)}` }, document.createTextNode(n + ' '), el('span', { text: String(byIntent[i].length) }))));
-  const countEl = el('p', { class: 'lib-count', 'aria-live': 'polite' });
-
-  /* ---------- Sélecteur DA global en tête de /composants/ + Dossier approfondi ---------- */
-  const daGlobalRow = el('div', { class: 'da-global-row', role: 'group', 'aria-label': 'Appliquer une direction artistique aux 109 composants' });
-  const daActiveHint = el('span', { class: 'da-active-hint', text: 'Thème du site' });
-  const daDossier = el('article', { class: 'da-dossier', hidden: '' });
-  const daGlobalButtons = new Map();
-
-  let setCatalogDa = () => {};
-
-  if (STYLES.length) {
-    const defBtn = el('button', {
-      type: 'button',
-      class: 'da-chip da-chip-default',
-      'aria-pressed': 'true',
-      onclick: () => setCatalogDa('default'),
-    }, el('span', { class: 'da-chip-copy' }, el('span', { class: 'da-chip-name', text: 'Par défaut' }), el('span', { class: 'da-chip-ref', text: 'Thème du site' })));
-    daGlobalButtons.set('default', defBtn);
-    daGlobalRow.append(defBtn);
-
-    STYLES.forEach((st) => {
-      const sw = el('span', { class: 'da-swatch', 'aria-hidden': 'true' });
-      if (st.swatches && st.swatches.length >= 2) {
-        sw.style.setProperty('--sw-a', st.swatches[0]);
-        sw.style.setProperty('--sw-b', st.swatches[1]);
-      }
-      const b = el('button', {
-        type: 'button',
-        class: 'da-chip',
-        'aria-pressed': 'false',
-        onclick: () => setCatalogDa(st.id),
-      },
-        sw,
-        el('span', { class: 'da-chip-copy' },
-          el('span', { class: 'da-chip-name', text: st.nom }),
-          el('span', { class: 'da-chip-ref', text: st.refShort })),
-      );
-      daGlobalButtons.set(st.id, b);
-      daGlobalRow.append(b);
-    });
-  }
-
-  const daGlobalBar = el('section', { class: 'da-global-bar', 'aria-label': 'Directions artistiques applicables en direct' },
-    el('div', { class: 'da-global-head' },
-      el('p', { class: 'da-global-kicker', text: 'Direction artistique des 109 composants' }),
-      daActiveHint),
-    daGlobalRow,
-    daDossier,
-  );
-
-  indexView.append(
-    STYLES.length ? daGlobalBar : null,
-    el('div', { class: 'lib-tools' },
-      el('label', { class: 'lib-search' }, makeSearchIcon(), el('span', { class: 'visually-hidden', text: 'Rechercher un composant' }), q),
-      sortSel),
-    jump, countEl, ...sections.map((s) => s.sec), empty);
-
-  window.addEventListener('ass:theme-change', () => {
-    mountedStages.forEach((stageEl) => {
-      const f = stageEl.querySelector('.specimen-frame');
-      if (f) syncIframeTheme(f, false);
-    });
-    const modalFrame = $('comp-dialog')?.querySelector('.stage iframe');
-    if (modalFrame) syncIframeTheme(modalFrame, false);
-  });
-
-  window.addEventListener('resize', () => {
-    mountedStages.forEach((stageEl) => {
-      const f = stageEl.querySelector('.specimen-frame');
-      if (f) fitSpecimenFrame(stageEl, f);
-    });
-  });
-
-  function filterAndSort() {
-    const words = norm(q.value).split(/\s+/).filter(Boolean);
-    const sortBy = sortSel.value;
-    let shown = 0;
-    for (const s of sections) {
-      const sorted = [...s.cards].sort((ka, kb) => {
-        const ca = CATALOG.find((x) => x.slug === ka.dataset.slug);
-        const cb = CATALOG.find((x) => x.slug === kb.dataset.slug);
-        if (sortBy === 'alpha') return ca.name.localeCompare(cb.name, 'fr');
-        if (sortBy === 'num') return indexMap.get(ca.slug) - indexMap.get(cb.slug);
-        return byIntent[s.i].indexOf(ca) - byIntent[s.i].indexOf(cb);
-      });
-      sorted.forEach((k) => s.grid.append(k));
-
-      let n = 0;
-      sorted.forEach((k) => {
-        const c = CATALOG.find((x) => x.slug === k.dataset.slug);
-        const hay = norm([c.name, c.family, c.what, c.question || '', c.slug, ...c.terms].join(' '));
-        const ok = words.every((w) => hay.includes(w));
-        k.hidden = !ok; if (ok) n++;
-      });
-      s.sec.hidden = n === 0;
-      s.count.textContent = String(n);
-      shown += n;
-    }
-    empty.hidden = shown > 0;
-    const ready = CATALOG.filter((c) => c.status === 'ready').length;
-    countEl.textContent = shown === CATALOG.length
-      ? `${CATALOG.length} composants (${ready} démos live)`
-      : `${shown} sur ${CATALOG.length} composants affichés`;
-  }
-  q.addEventListener('input', filterAndSort);
-  sortSel.addEventListener('change', filterAndSort);
-
-  /* ---------- Modale détail avec Transition d'élément partagé ---------- */
+  /* ---------- Fiche d'un composant ---------- */
   const dialog = $('comp-dialog');
-  let activeSlug = null;
-  let lastTriggerEl = null;
-  let lastTriggerStage = null;
-  let pendingTriggerStage = null;
-  let busy = false;
+  let activeSlug = null, lastTriggerEl = null, lastTriggerStage = null, pendingTriggerStage = null, busy = false;
 
   function renderDetailContent(c) {
-    const ready = c.status === 'ready';
-    const i = intentOf(c.family);
-    const sib = byIntent[i];
-    const k = sib.indexOf(c);
-    const prev = sib[k - 1], next = sib[k + 1];
-
-    const closeBtn = el('button', { type: 'button', class: 'btn btn-ghost dialog-close', 'aria-label': 'Fermer le panneau', text: 'Fermer', onclick: () => closeDialog() });
-    const crumbs = el('nav', { class: 'crumbs', 'aria-label': "Fil d'Ariane" },
-      el('a', { href: '#', text: `${TOTAL} composants`, onclick: (e) => { e.preventDefault(); closeDialog(); } }),
-      el('span', { 'aria-hidden': 'true', text: ' / ' }),
-      el('a', { href: `#famille-${slugOf(c.family)}`, text: c.family, onclick: (e) => { e.preventDefault(); const fid = `famille-${slugOf(c.family)}`; closeDialog(() => document.getElementById(fid)?.scrollIntoView()); } }));
-
-    const body = el('div', { class: 'dialog-body' });
-    body.append(
-      el('header', { class: 'detail-head' },
-        el('h1', { id: 'd-title', tabindex: '-1', text: c.name }),
-        el('p', { class: 'entry-terms' }, el('b', { text: c.terms[0] }), c.terms.length > 1 ? ` · ${c.terms.slice(1).join(' · ')}` : ''),
-        el('span', { class: 'ev', text: ready ? 'Démo live' : 'À venir : fiche et prompt prêts' })),
+    const freres = CATALOG.filter((x) => x.family === c.family), k = freres.indexOf(c);
+    const da = getCatalogDa();
+    const demande = el('button', { type: 'button', class: 'bouton', text: 'Copier la demande pour mon IA', onclick: (e) => copy(promptFor(c), e.currentTarget, 'Demande copiée. Collez-la dans votre IA.') });
+    const { stageEl, frame } = stage(c);
+    const code = codePanel(c, `${c.slug}-code`);
+    const voir = el('button', { type: 'button', class: 'puce', 'aria-expanded': 'false', 'aria-controls': `${c.slug}-code`, text: 'Voir le code', onclick: () => { const ouvre = code.hidden; code.hidden = !ouvre; voir.setAttribute('aria-expanded', String(ouvre)); voir.textContent = ouvre ? 'Masquer le code' : 'Voir le code'; if (ouvre) { code.load(); code.scrollIntoView({ block: 'nearest', behavior: calme ? 'auto' : 'smooth' }); } } });
+    const faits = el('dl', { class: 'facts' }, ...[['Ce que ça fait', c.what], ['Pour', c.use], ['À éviter', c.avoid], ['Au téléphone', c.phone], ['Au clavier', c.keyboard], ['Sans animation', c.reduced], ['Son petit plus', c.twist]].filter(([, v]) => v).map(([t, v]) => el('div', {}, el('dt', { text: t }), el('dd', { text: v }))));
+    const voisin = (x, sens) => x && el('a', { href: `#${x.slug}` }, el('small', { text: sens }), x.name);
+    dialog.replaceChildren(
+      el('button', { type: 'button', class: 'puce fermer', text: 'Fermer', onclick: () => closeDialog() }),
+      el('div', { class: 'gauche' }, stageEl, code, c.controls?.length ? faits : null),
+      el('div', { class: 'droite' },
+        el('header', {}, el('h2', { id: 'd-title', tabindex: '-1', text: c.name }), c.question ? el('p', { class: 'question', text: `« ${c.question} »` }) : null, el('p', { class: 'termes', text: `Aussi appelé : ${c.terms.join(', ')}` })),
+        el('div', { class: 'rangee' }, demande, el('button', { type: 'button', class: 'puce btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', onclick: () => toggleLot(c.slug) }), voir),
+        da ? el('p', { class: 'termes', text: `Style joint à la demande : ${da.nom}` }) : null,
+        c.controls?.length ? customizerPanel(c, frame, () => {}) : faits,
+        el('nav', { class: 'pager', 'aria-label': `Autres composants : ${c.family}` }, voisin(freres[k - 1], 'Avant'), voisin(freres[k + 1], 'Après'))),
     );
-    if (c.question || c.twist) {
-      body.append(el('div', { class: 'pitch' },
-        c.question ? el('p', { class: 'pitch-q' }, el('span', { text: 'Répond à' }), el('strong', { text: `« ${c.question} »` })) : null,
-        c.twist ? el('p', { class: 'pitch-t' }, el('span', { text: 'Pas de côté' }), document.createTextNode(c.twist)) : null));
-    }
-
-    const daAtRender = getCatalogDa();
-    const defaultPromptText = daAtRender ? `Copier le prompt (${daAtRender.nom})` : 'Copier le prompt';
-    const promptBtn = el('button', {
-      type: 'button',
-      class: 'btn btn-primary',
-      text: defaultPromptText,
-      onclick: (e) => {
-        const isCustom = customPromptLines(c).length > 0;
-        copy(promptFor(c), e.currentTarget, isCustom ? 'Prompt personnalisé copié ✓' : 'Prompt copié ✓');
-      },
-    });
-    const updatePromptLabel = (count) => {
-      const curDa = getCatalogDa();
-      if (count > 0 && curDa) promptBtn.textContent = `Copier le prompt (${curDa.nom} + perso)`;
-      else if (count > 0) promptBtn.textContent = 'Copier le prompt personnalisé';
-      else if (curDa) promptBtn.textContent = `Copier le prompt (${curDa.nom})`;
-      else promptBtn.textContent = 'Copier le prompt';
-    };
-
-    if (ready) {
-      const { stageEl, frame } = stage(c);
-      body.append(stageEl);
-      if (Array.isArray(c.controls) && c.controls.length > 0) {
-        body.append(customizerPanel(c, frame, updatePromptLabel));
-      }
-    }
-
-    body.append(el('div', { class: 'devices' },
-      el('section', {}, el('h2', { text: 'Sur ordinateur' }), el('p', { text: c.what })),
-      el('section', {}, el('h2', { text: 'Sur téléphone' }), el('p', { text: c.phone }))));
-
-    const facts = el('dl', { class: 'facts' });
-    for (const [t, v] of [['À utiliser pour', c.use], ['À éviter', c.avoid], ['Clavier & lecteur d’écran', c.keyboard], ['Mouvement réduit', c.reduced]]) {
-      facts.append(el('div', {}, el('dt', { text: t }), el('dd', { text: v })));
-    }
-    body.append(facts);
-    if (!ready && c.note) body.append(el('p', { class: 'idea-note', text: c.note }));
-
-    const actions = el('div', { class: 'entry-actions' },
-      promptBtn,
-      el('button', { type: 'button', class: 'btn btn-ghost btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', text: 'Ajouter au lot', onclick: () => toggleLot(c.slug) }));
-    if (!ready && c.issue) actions.append(el('a', { class: 'btn btn-ghost', href: `https://github.com/Karmadibsa/agent-skills-suite/issues/${c.issue}`, text: `Suivi : issue #${c.issue}` }));
-    body.append(actions);
-
-    if (ready && c.code) {
-      const panel = codePanel(c, `${c.slug}-code`);
-      const toggle = el('button', {
-        type: 'button', class: 'btn btn-ghost', 'aria-expanded': 'false', 'aria-controls': `${c.slug}-code`, text: 'Voir le code',
-        onclick: () => { const open = panel.hidden; panel.hidden = !open; toggle.setAttribute('aria-expanded', open); toggle.textContent = open ? 'Masquer le code' : 'Voir le code'; if (open) panel.load(); },
-      });
-      actions.insertBefore(toggle, actions.children[1]);
-      body.append(panel);
-    }
-
-    body.append(el('nav', { class: 'pager', 'aria-label': `Autres composants : ${c.family}` },
-      prev ? el('a', { href: `#${prev.slug}`, class: 'pager-prev' }, el('span', { text: 'Précédent' }), el('strong', { text: prev.name })) : el('span'),
-      next ? el('a', { href: `#${next.slug}`, class: 'pager-next' }, el('span', { text: 'Suivant' }), el('strong', { text: next.name })) : el('span')));
-
-    dialog.replaceChildren(el('div', { class: 'dialog-top' }, crumbs, closeBtn), body);
     saveLot();
-  }
-
-  function findSpecimenStage(slug) {
-    return document.querySelector(`.specimen[data-slug="${slug}"] .specimen-stage`);
   }
 
   function flipAnimateDialog(fromRect, opening) {
@@ -1029,12 +603,12 @@
 
       const sourceStage = (pendingTriggerStage && pendingTriggerStage.isConnected)
         ? pendingTriggerStage
-        : findSpecimenStage(c.slug);
+        : carte(c.slug);
       pendingTriggerStage = null;
       lastTriggerEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       lastTriggerStage = sourceStage;
 
-      const canVT = Boolean(document.startViewTransition) && !reducedMotion() && document.visibilityState === 'visible' && sourceStage && !dialog.open;
+      const canVT = Boolean(document.startViewTransition) && !calme && document.visibilityState === 'visible' && sourceStage && !dialog.open;
       if (canVT) {
         let modalTarget = null;
         sourceStage.style.viewTransitionName = 'comp-morph-stage';
@@ -1052,7 +626,7 @@
           if (modalTarget) modalTarget.style.viewTransitionName = '';
         }
       } else {
-        const fromRect = !reducedMotion() && sourceStage && !dialog.open ? sourceStage.getBoundingClientRect() : null;
+        const fromRect = !calme && sourceStage && !dialog.open ? sourceStage.getBoundingClientRect() : null;
         renderDetailContent(c);
         if (!dialog.open) dialog.showModal();
         if (fromRect) flipAnimateDialog(fromRect, true);
@@ -1078,9 +652,9 @@
     document.title = DEFAULT_TITLE;
     clearHashIfComponent();
 
-    const returnStage = (lastTriggerStage && lastTriggerStage.isConnected) ? lastTriggerStage : (slug ? findSpecimenStage(slug) : null);
+    const returnStage = (lastTriggerStage && lastTriggerStage.isConnected) ? lastTriggerStage : (slug ? carte(slug) : null);
     const modalTarget = dialog.querySelector('.stage') || dialog.querySelector('.dialog-body');
-    const canVT = Boolean(document.startViewTransition) && !reducedMotion() && document.visibilityState === 'visible' && !after && returnStage && modalTarget;
+    const canVT = Boolean(document.startViewTransition) && !calme && document.visibilityState === 'visible' && !after && returnStage && modalTarget;
 
     try {
       if (canVT) {
@@ -1110,7 +684,7 @@
 
   dialog.addEventListener('cancel', (e) => {
     if (busy) { e.preventDefault(); return; }
-    if (document.startViewTransition && !reducedMotion() && lastTriggerStage?.isConnected) {
+    if (document.startViewTransition && !calme && lastTriggerStage?.isConnected) {
       e.preventDefault();
       closeDialog();
     }
@@ -1124,254 +698,59 @@
     }
   });
 
-  document.addEventListener('click', (e) => {
-    const spec = e.target.closest('.specimen');
-    if (spec) {
-      pendingTriggerStage = spec.querySelector('.specimen-stage');
-    }
-  }, true);
+  document.addEventListener('click', (e) => { const s = e.target.closest('.specimen'); if (s) pendingTriggerStage = s; }, true);
 
-  /* ---------- Studio des 6 Styles & Directions Artistiques (vrai site live) ---------- */
-  let activeDaId = STYLES[0]?.id || 'liquid-glass';
-  const stylesView = el('div', { class: 'da-studio', id: 'panel-styles', role: 'tabpanel', 'aria-labelledby': 'tab-styles', hidden: '' });
-  let selectStyle = () => {};
-  let daLoaded = false;
+  /* ---------- Recherche ---------- */
+  const q = $('q'), cartes = [...document.querySelectorAll('.specimen')], familles = [...document.querySelectorAll('.famille')];
+  const mots = new Map(CATALOG.map((c) => [c.slug, norme([c.name, c.family, c.what, c.question || '', c.slug, ...c.terms].join(' '))]));
+  const slugDe = (a) => a.getAttribute('href').split('/')[0];
+  function filtrer() {
+    const cherche = norme(q.value).split(/\s+/).filter(Boolean); let n = 0;
+    cartes.forEach((a) => { const ok = cherche.every((m) => mots.get(slugDe(a))?.includes(m)); a.hidden = !ok; if (ok) n++; });
+    familles.forEach((f) => { const v = f.querySelectorAll('.specimen:not([hidden])').length; f.hidden = !v; f.querySelector('h2 span').textContent = v; });
+    $('vide').hidden = n > 0; $('lib-count').textContent = cherche.length ? `${n} composant${n > 1 ? 's' : ''} sur ${CATALOG.length}` : '';
+  }
+  q.addEventListener('input', filtrer); if (q.value) filtrer();
 
-  const tabComp = $('tab-components');
-  const tabStyles = $('tab-styles');
-
-  function renderDaDossierContent(st, includeApplyBtn = false) {
-    const refs = (st.references || []).map((r) => el('span', { class: 'da-ref-tag', text: r }));
-    return [
-      el('header', { class: 'da-analysis-head' },
-        el('div', {},
-          el('p', { class: 'da-num', text: `${st.num} · Thème ${st.mode === 'light' ? 'clair' : 'sombre'} · Réf. ${st.refShort}` }),
-          el('h2', { text: st.nom }),
-          el('p', { class: 'da-terms', text: st.termes })),
-        el('div', { class: 'da-dossier-actions' },
-          includeApplyBtn
-            ? el('button', {
-                type: 'button',
-                class: 'btn btn-primary',
-                text: `Appliquer aux ${TOTAL} composants →`,
-                onclick: () => {
-                  setCatalogDa(st.id);
-                  setMode('components');
-                  history.replaceState(null, '', location.pathname + location.search);
-                },
-              })
-            : el('button', {
-                type: 'button',
-                class: 'btn btn-primary',
-                text: `Voir le vrai site en ${st.nom} →`,
-                onclick: () => {
-                  setMode('styles', st.id);
-                  history.replaceState(null, '', `#da-${st.id}`);
-                },
-              }),
-          el('button', {
-            type: 'button',
-            class: 'btn btn-ghost',
-            text: 'Copier le brief DA',
-            onclick: (e) => copy(st.prompt, e.currentTarget, 'Brief DA copié ✓'),
-          }))),
-      refs.length
-        ? el('div', { class: 'da-refs' }, el('span', { class: 'da-comps-lbl', text: 'Références réelles :' }), ...refs)
-        : null,
-      el('div', { class: 'da-analysis-grid' },
-        el('section', {}, el('h3', { text: 'Ce qui définit vraiment cette DA' }), el('p', { text: st.anatomie || st.special })),
-        el('section', {}, el('h3', { text: 'Pourquoi ça fonctionne' }), el('p', { text: st.pourquoi })),
-        el('section', {}, el('h3', { text: "Où l'utiliser (cas réels)" }), el('p', { text: st.ouUtiliser || st.technique })),
-        el('section', {}, el('h3', { text: 'Pourquoi 3 lignes CSS ne suffisent pas' }), el('p', { text: st.piegeCss || st.limite }))),
-    ].filter(Boolean);
+  /* ---------- Styles : les vignettes visibles deviennent de vraies démos habillées ---------- */
+  const vivantes = [];
+  const retirer = (a) => { a.querySelector('iframe')?.remove(); const i = vivantes.indexOf(a); if (i >= 0) vivantes.splice(i, 1); };
+  function animer(a) {
+    if (a.querySelector('iframe')) return habiller(a.querySelector('iframe'));
+    while (vivantes.length >= 14) retirer(vivantes.find((x) => !x.visible) || vivantes[0]);
+    const f = el('iframe', { tabindex: '-1', 'aria-hidden': 'true', title: '', src: `${slugDe(a)}/demo.html?theme=${theme()}` });
+    f.addEventListener('load', () => {
+      habiller(f); const d = f.contentDocument, n = d?.querySelector('[data-snippet]'); if (!n) return; d.body.classList.add('is-preview');
+      const b = n.getBoundingClientRect(), L = a.clientWidth - 20, w = Math.min(760, Math.max(b.width + 40, 380, (b.height + 40) * 480 / 328)), k = L / w;
+      f.style.transform = `scale(${k}) translate(${-Math.max(0, Math.min(760 - w, b.x + b.width / 2 - w / 2))}px, ${-Math.max(0, b.y - Math.max(20, (w * 328 / 480 - b.height) / 2))}px)`; f.classList.add('prete');
+    });
+    a.append(f); vivantes.push(a);
+  }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { e.target.visible = e.isIntersecting; if (e.isIntersecting && styleActif) animer(e.target); }), { rootMargin: '120px' });
+  cartes.forEach((a) => io.observe(a));
+  async function style(id) {
+    if (id && !STYLES.length) { await charger('styles.js'); STYLES = window.DESIGN_STYLES || []; }
+    styleActif = STYLES.some((s) => s.id === id) ? id : ''; const st = getCatalogDa();
+    document.querySelectorAll('[data-style]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.style === styleActif)));
+    if (!st) [...vivantes].forEach(retirer); else { vivantes.forEach((a) => habiller(a.querySelector('iframe'))); cartes.filter((a) => a.visible).forEach(animer); }
+    habiller(dialog.querySelector('.stage iframe'));
+    $('dossier').hidden = !st; if (!st) return;
+    const lien = (x) => { const c = CATALOG.find((y) => y.slug === x.slug); return c && el('a', { class: 'puce', href: `#${c.slug}`, text: c.name }); };
+    $('dossier').replaceChildren(
+      el('div', {}, el('h3', { text: st.nom }), el('p', { text: `Repères : ${(st.references || []).join(' ; ')}.` }), el('div', { class: 'rangee' }, el('button', { type: 'button', class: 'bouton petit', text: 'Copier ce style pour mon IA', onclick: (e) => copy(st.prompt, e.currentTarget, 'Style copié. Collez-le dans votre IA.') }), ...(st.composants || []).map(lien))),
+      el('dl', { class: 'facts' }, ...[['Ce qui le définit', st.anatomie], ['Pourquoi ça marche', st.pourquoi], ['Où l’utiliser', st.ouUtiliser], ['Le piège', st.piegeCss]].filter(([, v]) => v).map(([t, v]) => el('div', {}, el('dt', { text: t }), el('dd', { text: v })))));
+    dire(`${st.nom} appliqué aux composants`);
   }
 
-  setCatalogDa = (daId) => {
-    const valid = daId !== 'default' && STYLES.some((s) => s.id === daId);
-    activeCatalogDa = valid ? daId : 'default';
-    daGlobalButtons.forEach((btn, key) => btn.setAttribute('aria-pressed', String(key === activeCatalogDa)));
-
-    const st = getCatalogDa();
-    daActiveHint.textContent = st ? `${st.num} · ${st.nom} (${st.refShort})` : 'Thème du site';
-
-    document.querySelectorAll('.specimen-stage').forEach((stageEl) => {
-      if (st) stageEl.dataset.activeDa = st.id;
-      else delete stageEl.dataset.activeDa;
-    });
-
-    mountedStages.forEach((stageEl) => {
-      const f = stageEl.querySelector('.specimen-frame');
-      if (f) applyDaToFrame(f, stageEl);
-    });
-    const modalFrame = $('comp-dialog')?.querySelector('.stage iframe');
-    if (modalFrame) applyDaToFrame(modalFrame);
-
-    if (st) {
-      activeDaId = st.id;
-      daDossier.hidden = false;
-      daDossier.replaceChildren(...renderDaDossierContent(st, false));
-      announce.textContent = `Direction artistique ${st.nom} appliquée aux composants`;
-    } else {
-      daDossier.hidden = true;
-      daDossier.replaceChildren();
-      announce.textContent = 'Direction artistique réinitialisée sur le thème du site';
-    }
-  };
-
-  if (STYLES.length) {
-    const picker = el('div', { class: 'da-picker', role: 'tablist', 'aria-label': 'Choisir une direction artistique' });
-    const stageEl = el('div', { class: 'stage da-live-stage', 'data-device': 'desktop' });
-    const daFrame = el('iframe', {
-      class: 'da-live-frame',
-      title: 'Site vitrine Agent Skills Suite en direction artistique live',
-    });
-    const fullLink = el('a', { class: 'stage-link', href: `../?da=${activeDaId}`, target: '_blank', rel: 'noopener', text: 'Ouvrir le site entier ↗' });
-    const copyDaBtn = el('button', {
-      type: 'button',
-      class: 'btn btn-primary',
-      text: 'Copier ce brief DA pour mon IA',
-      onclick: (e) => {
-        const cur = STYLES.find((s) => s.id === activeDaId) || STYLES[0];
-        copy(cur.prompt, e.currentTarget, 'Brief DA copié ✓');
-      },
-    });
-    const devSeg = el('div', { class: 'seg', role: 'group', 'aria-label': "Taille d'écran" });
-    for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) {
-      devSeg.append(el('button', {
-        type: 'button',
-        'aria-pressed': String(device === 'desktop'),
-        text: label,
-        onclick: (e) => {
-          stageEl.dataset.device = device;
-          devSeg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
-        },
-      }));
-    }
-    const activeBadge = el('span', { class: 'da-stage-name' });
-
-    stageEl.append(
-      el('div', { class: 'stage-bar' },
-        el('div', { class: 'stage-controls' }, devSeg, activeBadge),
-        el('div', { class: 'stage-controls' }, fullLink, copyDaBtn)),
-      el('div', { class: 'stage-view' }, daFrame),
-    );
-
-    const analysisBox = el('article', { class: 'da-analysis' });
-    const pickButtons = new Map();
-
-    STYLES.forEach((st) => {
-      const sw = el('span', { class: 'da-swatch', 'aria-hidden': 'true' });
-      if (st.swatches && st.swatches.length >= 2) {
-        sw.style.setProperty('--sw-a', st.swatches[0]);
-        sw.style.setProperty('--sw-b', st.swatches[1]);
-      }
-      const b = el('button', {
-        type: 'button',
-        role: 'tab',
-        class: 'da-pick-btn',
-        'aria-selected': String(st.id === activeDaId),
-        onclick: () => {
-          selectStyle(st.id, true);
-          history.replaceState(null, '', `#da-${st.id}`);
-        },
-      }, sw, el('span', { class: 'da-pick-num', text: st.num }), el('span', { text: st.nom }));
-      pickButtons.set(st.id, b);
-      picker.append(b);
-    });
-
-    selectStyle = (id, forceLoad = false) => {
-      const st = STYLES.find((s) => s.id === id) || STYLES[0];
-      activeDaId = st.id;
-      pickButtons.forEach((b, key) => b.setAttribute('aria-selected', String(key === st.id)));
-      activeBadge.textContent = `${st.num} · ${st.nom}`;
-      fullLink.href = `../?da=${st.id}`;
-
-      const wantSrc = `../?retours=0&nointro=1&da=${st.id}`;
-      if ((forceLoad || !stylesView.hidden) && daFrame.getAttribute('src') !== wantSrc) {
-        daFrame.src = wantSrc;
-        daLoaded = true;
-      }
-
-      const compChips = (st.composants || []).map((cp) =>
-        el('a', { class: 'da-comp-link', href: `#${cp.slug}`, text: `${cp.nom} →` })
-      );
-
-      analysisBox.replaceChildren(
-        ...renderDaDossierContent(st, true),
-        compChips.length
-          ? el('div', { class: 'da-comps' }, el('span', { class: 'da-comps-lbl', text: 'Composants signatures :' }), ...compChips)
-          : null,
-        el('details', { class: 'prompt-preview' },
-          el('summary', { text: "Voir le brief complet copié pour l'IA" }),
-          el('pre', { class: 'cust-preview-code', text: st.prompt })),
-      );
-    };
-
-    stylesView.append(
-      el('p', {
-        class: 'da-studio-lead',
-        text: "Inspectez le vrai site vitrine Agent Skills Suite dans chacune des 6 Directions Artistiques — avec références réelles, physique d'interaction et pièges à éviter.",
-      }),
-      picker,
-      stageEl,
-      analysisBox,
-    );
-    selectStyle(activeDaId, false);
-  }
-
-  function setMode(mode, daId) {
-    const isStyles = mode === 'styles' && STYLES.length > 0;
-    indexView.hidden = isStyles;
-    stylesView.hidden = !isStyles;
-    if (tabComp) tabComp.setAttribute('aria-selected', String(!isStyles));
-    if (tabStyles) tabStyles.setAttribute('aria-selected', String(isStyles));
-    if (isStyles) {
-      selectStyle(daId || activeDaId, !daLoaded || Boolean(daId));
-      document.title = '6 Styles & Directions Artistiques — Agent Skills Suite';
-    } else if (!activeSlug) {
-      document.title = DEFAULT_TITLE;
-    }
-  }
-
-  tabComp?.addEventListener('click', () => {
-    setMode('components');
-    history.replaceState(null, '', location.pathname + location.search);
-  });
-  tabStyles?.addEventListener('click', () => {
-    setMode('styles');
-    history.replaceState(null, '', `#da-${activeDaId}`);
-  });
-
-  view.replaceChildren(indexView, stylesView);
+  /* ---------- Adresses : #composant, #famille-…, #styles-da, #da-… ---------- */
   function route() {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (id === 'styles-da' || id === 'repertoire-da') {
-      if (dialog.open) dialog.close();
-      activeSlug = null;
-      setMode('styles');
-      saveLot();
-      return;
-    }
-    if (id.startsWith('da-') && STYLES.some((s) => s.id === id.slice(3))) {
-      if (dialog.open) dialog.close();
-      activeSlug = null;
-      setMode('styles', id.slice(3));
-      saveLot();
-      return;
-    }
-    const c = CATALOG.find((x) => x.slug === id);
-    if (c) {
-      setMode('components');
-      openDialog(c);
-    } else {
-      if (dialog.open) dialog.close();
-      activeSlug = null;
-      setMode('components');
-      if (id) document.getElementById(id)?.scrollIntoView();
-    }
-    saveLot();
+    const id = decodeURIComponent(location.hash.slice(1)), c = CATALOG.find((x) => x.slug === id);
+    if (c) return openDialog(c);
+    if (dialog.open) dialog.close(); activeSlug = null;
+    if (id.startsWith('da-')) style(id.slice(3)).then(() => $('styles-da').scrollIntoView());
+    else if (id === 'repertoire-da') $('styles-da').scrollIntoView();
   }
   addEventListener('hashchange', route);
-  filterAndSort();
-  route();
+  window.bibliotheque = { style };
+  saveLot(); route();
 })();

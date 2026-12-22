@@ -1,19 +1,19 @@
 /* Socle commun de variables de la bibliothèque de composants.
    Consommé par les 109 composants autonomes et enrichi par les 6 Directions Artistiques complètes. */
 :root {
-  /* Typographie studio (Atkinson Hyperlegible + Fraunces + JetBrains Mono) */
-  --ui-font-ui: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ui-font-display: 'Fraunces', Georgia, serif;
-  --ui-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Typographie du site : Gabarito pour les titres, Figtree pour le texte */
+  --ui-font-ui: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ui-font-display: 'Gabarito', system-ui, sans-serif;
+  --ui-font-mono: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
 
   /* Surfaces et texte (suivent color-scheme: light dark / data-theme) */
-  --ui-bg: light-dark(#F5F3EE, #0E161B);
-  --ui-surface: light-dark(#FFFFFF, #111B21);
-  --ui-text: light-dark(#11161A, #F7F5F0);
-  --ui-muted: light-dark(#46525A, #B9C5CC);
-  --ui-line: light-dark(rgba(17, 22, 26, 0.12), rgba(255, 255, 255, 0.13));
-  --ui-accent: light-dark(#C82323, #EAB86B);
-  --ui-accent-text: light-dark(#FFFFFF, #080D10);
+  --ui-bg: light-dark(#FFFFFF, #130D1B);
+  --ui-surface: light-dark(#FFFFFF, #221830);
+  --ui-text: light-dark(#1A1220, #FFF6E6);
+  --ui-muted: light-dark(#5C5266, #C9BFD3);
+  --ui-line: light-dark(rgba(26, 18, 32, 0.14), rgba(255, 246, 230, 0.16));
+  --ui-accent: light-dark(#D23A14, #FFC21F);
+  --ui-accent-text: light-dark(#FFFFFF, #1A1220);
   --ui-danger: light-dark(#B42318, #FCA5A5);
   --ui-success: light-dark(#1E824C, #6EE7B7);
   --ui-scrim: light-dark(rgba(8, 13, 16, 0.42), rgba(4, 7, 9, 0.68));
@@ -24,9 +24,9 @@
   --ui-shadow-3: light-dark(0 24px 60px rgba(8, 13, 16, 0.24), 0 28px 72px rgba(0, 0, 0, 0.68));
 
   /* Rayons concentriques */
-  --ui-radius-s: 6px;
-  --ui-radius-m: 12px;
-  --ui-radius-l: 18px;
+  --ui-radius-s: 8px;
+  --ui-radius-m: 14px;
+  --ui-radius-l: 22px;
 
   /* Mouvement */
   --ui-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -36,12 +36,12 @@
   --ui-dur-slow: 300ms;
 
   /* Graphiques calibrés WCAG en clair et en sombre */
-  --ui-chart-1: light-dark(#C82323, #F08A7A);
-  --ui-chart-2: light-dark(#1D4ED8, #7BA6F7);
-  --ui-chart-3: light-dark(#1E824C, #6EE7B7);
-  --ui-chart-4: light-dark(#B45309, #EAB86B);
-  --ui-chart-5: light-dark(#475569, #94A3B8);
-  --ui-chart-neutral: light-dark(#C7C3B8, #4A5861);
+  --ui-chart-1: light-dark(#E8431C, #FF8A66);
+  --ui-chart-2: light-dark(#2F6FE0, #8CC6FF);
+  --ui-chart-3: light-dark(#12895F, #7FE3BE);
+  --ui-chart-4: light-dark(#B06F00, #FFC21F);
+  --ui-chart-5: light-dark(#6D5AA8, #C3AEFF);
+  --ui-chart-neutral: light-dark(#CFC8D6, #594B6B);
 
   /* Jetons matériels DA (neutres par défaut) */
   --ui-da-bg-image: none;

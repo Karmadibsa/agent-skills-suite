@@ -37,18 +37,14 @@ def check(root: Path = ROOT) -> list[str]:
             if val != expected:
                 errors.append(f"{rel}: « {m.group(0)} » alors que la suite compte {expected} {label}")
 
-    for rel in ("README.md", "website/index.html", "website/app.js"):
+    for rel in ("README.md", "website/index.html"):
         check_pattern(rel, r"\b(\d{2}) skills\b", skills, "skills")
-    check_pattern("website/index.html", r'data-count="(\d+)">\d+</strong> skills', skills, "skills")
-    check_pattern("website/app.js", r"introCounter\.textContent = String\(Math\.round\(k \* (\d+)\)\)", skills, "skills (compteur d'ouverture)")
 
     for rel in ("website/index.html", "website/composants/index.html"):
         check_pattern(rel, r"\b(\d{2,3}) composants\b", comps, "composants")
-    check_pattern("website/composants/index.html", r'id="comp-hero-count" data-count="(\d+)"', comps, "composants")
-    check_pattern("website/index.html", r'data-count="(\d+)">\d+</strong> composants', comps, "composants")
-    check_pattern("website/app.js", r"introDemos\.textContent = String\(Math\.round\(k \* (\d+)\)\)", comps, "composants (compteur d'ouverture)")
 
-    check_pattern("website/connaissances/index.html", r"\b(\d{2}) fiches\b", fiches, "fiches connaissances")
+    for rel in ("website/index.html", "website/connaissances/index.html"):
+        check_pattern(rel, r"\b(\d{2}) (?:fiches|règles)\b", fiches, "fiches connaissances")
     return errors
 
 

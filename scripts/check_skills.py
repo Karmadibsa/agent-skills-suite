@@ -332,7 +332,7 @@ def main() -> int:
             if d.name != "orchestrateur" and f"`{d.name}`" not in choix_text:
                 errors.append(f"orchestrateur/references/choix-du-skill.md: skill « {d.name} » absent de la table")
     count_re = re.compile(r"\b(\d{2}) skills\b")
-    for rel_doc in ("README.md", "website/index.html", "website/app.js"):
+    for rel_doc in ("README.md", "website/index.html"):
         doc = ROOT / rel_doc
         if not doc.exists():
             continue

@@ -14,7 +14,7 @@
    - aucune erreur JavaScript ni erreur de console ;
    - à 375 px, aucun débordement horizontal ;
    - en mouvement réduit, aucune animation infinie en cours et aucun bloc [data-reveal] resté invisible.
-   Le serveur est local (127.0.0.1) : le module « Bug ou idée ? » est donc actif, comme pendant une recette. */
+*/
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, resolve } from 'node:path';
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)), 'website');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.txt': 'text/plain', '.xml': 'application/xml', '.avif': 'image/avif', '.jpg': 'image/jpeg' };
 
 const server = createServer(async (req, res) => {
   try {
@@ -44,8 +44,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const catalogText = await readFile(join(ROOT, 'composants', 'catalog.js'), 'utf8');
 const json = catalogText.slice(catalogText.indexOf('window.COMPONENT_CATALOG =') + 'window.COMPONENT_CATALOG ='.length).trim().replace(/;\s*$/, '');
 const demos = JSON.parse(json).filter((c) => c.status === 'ready').map((c) => `/composants/${c.slug}/demo.html`);
-// ?retours=0 : le site tel que le public le voit (module « Bug ou idée ? » coupé)
-const pages = ['/', '/?retours=0', '/connaissances/', '/connaissances/?retours=0', '/composants/', '/composants/?retours=0', '/mentions-legales.html', ...demos];
+const pages = ['/', '/connaissances/', '/composants/', '/composants/#bar-chart', '/composants/#da-neo-brutalism', '/connaissances/#loi-fitts-pouce', '/mentions-legales.html', ...demos];
 
 const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
 if (['--flows', '--charts', '--knowledge'].some((arg) => process.argv.includes(arg))) {
@@ -90,13 +89,8 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
           infinite: document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations === Infinity).length,
           hiddenReveal: [...document.querySelectorAll('[data-reveal]')].filter((e) => getComputedStyle(e).opacity !== '1').length,
         }));
-        // Navigation flottante Dynamic Island présente et visible sur les pages du site
-        if (!path.includes('/demo.html')) {
-          const island = page.locator('.island-nav');
-          if (!(await island.count()) || !(await island.first().isVisible())) {
-            failures.push(`${label} : navigation .island-nav absente ou invisible`);
-          }
-        }
+        // La navigation principale est présente et visible sur les pages du site
+        if (!path.includes('/demo.html') && !(await page.getByRole('navigation', { name: 'Navigation principale' }).isVisible())) failures.push(`${label} : navigation principale absente ou invisible`);
         if (errors.length) failures.push(`${label} : ${errors.join(' | ')}`);
         if (viewport.width === 375 && r.overflow > 1) failures.push(`${label} : débordement horizontal de ${r.overflow} px`);
         if (reducedMotion === 'reduce' && r.infinite) failures.push(`${label} : ${r.infinite} animation(s) infinie(s) en mouvement réduit`);

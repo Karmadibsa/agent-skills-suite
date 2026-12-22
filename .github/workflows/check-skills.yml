@@ -33,8 +33,8 @@ jobs:
         run: python scripts/test_check_evals.py
       - name: Cas d'évaluation (format, skill existant, prompt aligné sur les tableaux)
         run: python scripts/check_evals.py --couverture
-      - name: Syntaxe JavaScript du site
-        run: node --check website/app.js
+      - name: Listes du site à jour (composants, fiches)
+        run: python scripts/build_site.py
       - name: Détecteur de durées et de délais CSS
         run: node --test scripts/test_motion_times.mjs
       - name: Obstacles d'usage dans le balisage (K31 à K36)

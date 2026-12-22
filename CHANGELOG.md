@@ -4,6 +4,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Lot 13 : site vitrine refait de zéro** (branche `feat/vitrine-refonte`) :
+  - accueil « l'équipe de nuit » : six personnages en relief sous un projecteur (WebGL2 dans un Worker, image fixe sans carte graphique ou en économie de données) ; Composants, Connaissances et Mentions légales dans le même style ;
+  - 109 composants, 48 fiches et leurs adresses conservés ; catalogue et fiches chargés au premier geste ;
+  - `scripts/build_site.py` écrit et vérifie les listes des pages, `scripts/build_vignettes.mjs` refait les vignettes ;
+  - retirés : `website/atelier-demo/`, `website/brand/`, tri des composants, aperçu du site dans les six styles ; module « Bug ou idée ? » gardé mais non relié.
+
 - **Lot 11 : retour d'une vraie refonte** ([détail](docs/retours-skills/2026-12-22-refonte-cartes-et-caractere.md)) :
   - `slop_check.mjs` mesure les cartes imbriquées et les pages tout en cadres (S18) ;
   - `code_check.mjs` regroupe les constats par cause, cinq au plus (`--tout` pour chaque ligne) ; moins de fausses alertes sur le focus, les commentaires et les formulaires masqués ;

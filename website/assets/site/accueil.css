@@ -1,0 +1,68 @@
+/* Accueil : l'équipe de nuit. */
+/* Ouverture */
+#ouverture { position: sticky; top: min(0px, 100svh - 640px); z-index: 0; height: max(100svh, 640px); overflow: clip; background: radial-gradient(90% 46% at 50% 84%, #e8531f, #7c2216 60%, transparent), var(--nuit); }
+.affiche img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; } #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity var(--d3); } #scene.pret { opacity: 1; } .affiche { transition: opacity .18s; } .affiche.eteint { opacity: 0; }
+.annonce { grid-template-columns: minmax(0, 1fr); position: relative; z-index: 2; padding: clamp(92px, 13.5svh, 150px) var(--marge) 0; text-align: center; display: grid; justify-items: center; gap: clamp(12px, 2svh, 20px); pointer-events: none; } .annonce > * { pointer-events: auto; }
+h1 { font-size: clamp(38px, min(5.3vw, 9.6svh), 84px); line-height: 1; } h1 .ligne { display: block; white-space: nowrap; }
+.annonce p { font-size: clamp(17px, 1.4vw, 21px); line-height: 1.4; max-width: 34em; text-wrap: balance; }
+.mot { display: inline-block; position: relative; color: var(--lampe); } .mot span { display: inline-block; } .mot .part { position: absolute; left: 0; top: 0; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; align-items: center; margin-top: 6px; } .actions > * { flex: none; }
+.commande { display: inline-flex; align-items: center; gap: 16px; min-height: 56px; padding: 0 18px; border-radius: 18px; border: 0; background: rgb(19 13 27 / .82); color: var(--creme); cursor: pointer; } .commande code { font: 500 15px/1.2 var(--mono); } .commande .etat { font: 700 16px/1 var(--titre); color: var(--lampe); min-width: 52px; }
+.appels { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.appels a { position: absolute; pointer-events: auto; border-radius: 40px; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.appels a::before { content: attr(data-nom); position: absolute; left: 50%; top: -8px; translate: -50% -100%; white-space: nowrap; background: var(--creme); color: var(--encre); font: 700 17px/1 var(--titre); padding: 11px 15px; border-radius: 13px; opacity: 0; transform: translateY(12px) scale(.8); transform-origin: 50% 130%; transition: transform var(--d2) var(--ressort), opacity var(--d1); }
+.appels a::after { content: ''; position: absolute; left: calc(50% - 6px); top: -15px; width: 12px; height: 12px; background: var(--creme); rotate: 45deg; border-radius: 2px; opacity: 0; transition: opacity var(--d1); }
+.appels a:is(:hover, :focus-visible)::before, .appels a:is(:hover, :focus-visible)::after { opacity: 1; transform: none; }
+
+/* Plateau de l'équipe */
+.plateau { position: relative; z-index: 2; background: var(--fond, #ff9466); transition: background-color var(--d3) var(--sortie); padding-block: clamp(64px, 8vw, 120px) clamp(48px, 6vw, 96px); min-height: 100svh; }
+.plateau h2 { text-align: center; }
+.onglets { display: flex; justify-content: center; gap: 6px; margin: clamp(20px, 2.6vw, 36px) auto 0; }
+.onglets button { flex: 0 1 158px; display: grid; justify-items: center; gap: 10px; padding: 14px 8px 13px; border: 0; background: none; border-radius: 22px; cursor: pointer; font: 700 17px/1.1 var(--titre); }
+/* Les douze figurines tiennent dans une seule image : --n choisit le personnage, --k éveillé (0) ou endormi (100 %). */
+.onglets button::before, .aides button::before { content: ''; background: url(equipe.avif) calc(var(--n) * 20%) var(--k, 0%) / 600% 200%; }
+.onglets button::before { height: 84px; width: 84px; margin-top: -8px; transition: transform var(--d2) var(--ressort); transform-origin: 50% 100%; } .onglets [aria-selected=true] { background: var(--clair); }
+@media (hover: hover) { .onglets button:hover::before { transform: translateY(-5px) rotate(-4deg); } }
+[role=tabpanel] { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 80px); align-items: center; margin-top: clamp(20px, 3vw, 44px); } [role=tabpanel][hidden] { display: none; }
+.portrait { position: relative; height: clamp(340px, 34vw, 560px); } .portrait::before { content: ''; position: absolute; inset: auto 6% -22px; height: 74px; border-radius: 50%; background: rgb(26 18 32 / .17); } .portrait img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; }
+.fiche h3 { font-size: clamp(38px, 4.4vw, 68px); line-height: 1; } .mission { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.35; margin: 12px 0 22px; max-width: 30em; }
+/* L'écran à réparer */
+.jour, .mur, .savoir, .fin { position: relative; z-index: 2; } .jour { background: var(--clair); padding-block: clamp(72px, 8vw, 128px); } .intro { display: grid; gap: 14px; justify-items: center; text-align: center; } .intro h2 { max-width: 15em; }
+.atelier { display: grid; grid-template-columns: 1fr minmax(330px, 380px) 1fr; column-gap: clamp(20px, 4vw, 72px); margin-top: clamp(32px, 4vw, 60px); align-items: center; }
+.aides { display: contents; } .aides button { display: grid; grid-template-columns: 124px 1fr; grid-template-rows: auto auto; column-gap: 20px; align-content: center; min-height: 168px; text-align: left; border: 0; background: none; cursor: pointer; padding: 12px; border-radius: var(--rayon); }
+.aides button:nth-child(1), .aides button:nth-child(2), .aides button:nth-child(3) { grid-column: 1; } .aides button:nth-child(n+4) { grid-column: 3; } .aides button:nth-child(3n+1) { grid-row: 1; } .aides button:nth-child(3n+2) { grid-row: 2; } .aides button:nth-child(3n) { grid-row: 3; }
+.aides button[aria-pressed=false] { --k: 100%; }
+.aides button::before { grid-row: 1 / 3; height: 124px; width: 124px; transform-origin: 50% 100%; align-self: center; } .aides b { font: 700 23px/1.1 var(--titre); align-self: end; } .aides span { font-size: 16px; line-height: 1.35; color: #5f5468; align-self: start; margin-top: 4px; }
+@media (hover: hover) { .aides button:hover { background: #f5f1f7; } }
+.tel { grid-column: 2; grid-row: 1 / 4; background: var(--encre); border-radius: 46px; padding: 12px; } .ecran { height: 556px; border-radius: 35px; background: #fdf3ea; padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; position: relative; }
+.ecran .t { font: 700 32px/1 var(--titre); } .bloc { display: grid; } .bloc > * { grid-area: 1 / 1; } .bloc .ap { visibility: hidden; } .bloc.ok .ap { visibility: visible; } .bloc.ok .av { visibility: hidden; }
+.badge p { justify-self: start; font-size: 14px; font-weight: 700; padding: 6px 11px; border-radius: 9px; background: #d5dbd6; color: #4f5852; } .badge .ap { background: #ffd65c; color: var(--encre); } .ecran .bloc p { line-height: 1.35; font-size: 16px; } .ecran [data-f="5"] .av { color: #6b6171; } .ecran [data-f="5"] .ap { font: 700 21px/1.2 var(--titre); }
+.prix { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; } .prix b { font: 700 26px/1 var(--titre); text-align: right; } .prix .av { color: #6b6171; }
+.champs { display: grid; gap: 6px; } .champs li { background: var(--clair); border-radius: 10px; padding: 0 13px; height: 32px; line-height: 32px; font-size: 15px; color: #5f5468; } .champs.ok .trop { display: none; } .champs.ok li { height: 46px; line-height: 46px; }
+.valider span { display: grid; place-items: center; height: 50px; border-radius: 14px; background: #e8dfdb; color: #625956; font: 600 16px/1 var(--texte); } .valider .ap { background: var(--sol); background: #d23a14; color: #fff; font: 700 19px/1 var(--titre); } .bas { margin-top: auto; text-align: center; font-size: 14px; color: #5f5468; visibility: hidden; } .bas.ok { visibility: visible; }
+.bilan { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 28px; font: 700 20px/1.2 var(--titre); }
+
+/* Mur de composants */
+.mur { background: var(--lampe); padding-block: clamp(72px, 8vw, 128px); overflow: clip; } .deux { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 64px; align-items: end; } .deux > div { display: flex; gap: 24px; align-items: center; justify-content: space-between; } .deux .bouton { flex: none; }
+.rangs { rotate: -2.2deg; margin: clamp(48px, 5vw, 84px) -3vw 0; display: grid; gap: 20px; } .rang { display: flex; gap: 20px; width: max-content; will-change: transform; } .rang:first-child { translate: -7vw; } .rang:last-child { translate: -24vw; }
+.rang a { display: block; width: clamp(270px, 27vw, 430px); background: var(--clair); border-radius: var(--rayon); padding: 10px 10px 16px; text-decoration: none; font: 700 17px/1.2 var(--titre); text-indent: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform var(--d2) var(--ressort); }
+.rang a::before { content: ''; display: block; aspect-ratio: 608 / 416; border-radius: 18px; margin-bottom: 11px; background: #fff; } .mur.vu .rang a::before { background: url(mur.avif) calc(var(--x) * 33.3333%) calc(var(--y) * 50%) / 400% 300%; }
+@media (hover: hover) { .rang a:hover { transform: translateY(-10px) rotate(2.2deg); } }
+
+.savoir { background: #a98bff; } .savoir .cadre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(24px, 6vw, 110px); align-items: end; } .savoir img { width: min(100%, 540px); height: auto; justify-self: end; margin-top: 64px; } .savoir .cadre > div { align-self: center; display: grid; justify-items: start; gap: 18px; padding-block: 72px; } .savoir p { font-size: 20px; max-width: 28em; }
+
+/* Fin */
+.fin { background: radial-gradient(70% 34% at 50% 100%, #b3361a, transparent), var(--nuit); padding-top: clamp(72px, 9vw, 140px); } .fin .cadre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px clamp(24px, 5vw, 96px); align-items: center; } .pose { display: grid; gap: 20px; justify-items: start; }
+pre { background: #251b31; border-radius: var(--rayon); padding: 24px 26px; font: 400 15px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 380px; overflow: auto; scrollbar-color: #6b5a80 transparent; }
+.faq { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 4px clamp(24px, 5vw, 96px); align-items: start; } .faq summary { position: relative; cursor: pointer; list-style: none; font: 700 20px/1.3 var(--titre); padding: 16px 56px 16px 0; } .faq p { padding: 0 40px 18px 0; max-width: 38em; }
+
+@media (max-width: 1080px) { .atelier { grid-template-columns: 1fr 1fr 1fr; gap: 6px; } .tel { grid-column: 1 / -1; grid-row: 1; width: min(100%, 380px); justify-self: center; margin-bottom: 16px; } .aides button, .aides button:nth-child(n) { grid-column: auto; grid-row: auto; grid-template-columns: 1fr; justify-items: center; text-align: center; min-height: 0; } .aides button::before { grid-row: auto; height: 92px; width: 92px; } .deux, .deux > div { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  
+  .annonce { padding-top: 84px; gap: 12px; } h1 { font-size: clamp(27px, 8.7vw, 50px); } .actions { flex-direction: column; width: 100%; gap: 8px; } .actions > * { width: 100%; max-width: 420px; } .commande { justify-content: space-between; min-height: 50px; padding: 0 14px; gap: 8px; } .commande code { font-size: clamp(12px, 3.3vw, 14px); letter-spacing: -.02em; line-height: 1.35; }
+  .plateau { padding-top: 56px; } .onglets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; } .onglets button { font-size: 16px; padding: 10px 4px; } .onglets button::before { height: 68px; width: 68px; } [role=tabpanel] { grid-template-columns: minmax(0, 1fr); gap: 40px; } .portrait { height: 250px; } 
+  .aides button { padding: 8px 2px !important; } .aides b { font-size: 16px; } .aides span { display: none; } .aides button::before { height: 80px; width: 80px; } .atelier { grid-template-columns: repeat(3, minmax(0, 1fr)); } .bilan { flex-direction: column; gap: 14px; margin-top: 16px; }
+  .deux > div { flex-direction: column; align-items: start; } .rang a { width: 250px; } .savoir .cadre, .fin .cadre, .faq { grid-template-columns: minmax(0, 1fr); } .savoir img { order: 2; margin: 0 auto; width: 270px; } .savoir .cadre > div { padding-block: 64px 12px; } pre { font-size: 14px; padding: 20px; max-height: 320px; } 
+}
+.commande code { white-space: nowrap; }
+@media (max-width: 760px) { .commande code { text-align: left; } .commande code span { display: block; } }
