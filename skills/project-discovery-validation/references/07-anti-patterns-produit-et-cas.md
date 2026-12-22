@@ -8,9 +8,9 @@ Huit erreurs de conception fréquentes à chercher pendant le cadrage.
 
 | N° | Anti-Pattern Produit | Pourquoi c'est nocif (base scientifique / terrain) | Correction recommandée |
 | --- | --- | --- | --- |
-| 1 | Syndrome du Couteau Suisse (Feature Creep) | Paradoxe du choix (Schwartz) : la surabondance d'options augmente l'anxiété, provoque la paralysie décisionnelle et alourdit la charge cognitive. Entraîne systématiquement un retard de livraison et une dette UX dès le lancement. | Isoler les 2 à 3 fonctionnalités Must-be (modèle de Kano). Fixer le périmètre du MVP et reporter les fonctionnalités secondaires en V1.1+. |
+| 1 | Syndrome du Couteau Suisse (Feature Creep) | Chaque option ajoute de la charge cognitive, du délai et de la maintenance. Le « paradoxe du choix » (Schwartz) n'est pas un effet constant : en moyenne proche de zéro selon la méta-analyse de Scheibehenne et al. (2010), il dépend du contexte. | Isoler les 2 à 3 fonctionnalités Must-be (modèle de Kano). Fixer le périmètre du MVP et reporter les fonctionnalités secondaires en V1.1+. |
 | 2 | IA Générative partout (Shiny Object Syndrome) | Seuil de Doherty (~400ms) : la latence des LLM (souvent > 1 s) ralentit le parcours. S'y ajoutent les coûts d'infrastructures récurrents, l'imprédictibilité des réponses et le risque d'hallucination sur des tâches simples. | Employer des règles déterministes, de la logique booléenne ou des filtres codés en dur lorsque la logique métier est connue. Réserver les LLM exclusivement aux problèmes à forte ambiguïté textuelle ou contextuelle. |
-| 3 | Gamification punitive (Streaks rigides, classements) | Self-Determination Theory (Deci & Ryan) : la contrainte externe et la menace de perte détruisent la motivation intrinsèque. La rupture d'une série (streak) provoque un sentiment d'échec et entraîne l'abandon définitif du produit. | Privilégier une continuité souple (ex: objectifs hebdomadaires), des bilans bienveillants, et valoriser la progression personnelle sans comparaison sociale forcée ni culpabilisation. |
+| 3 | Gamification punitive (Streaks rigides, classements) | Self-Determination Theory (Deci & Ryan) : la contrainte externe et la menace de perte peuvent affaiblir la motivation intrinsèque. Une série rompue risque d'être vécue comme un échec et de pousser à l'abandon. | Privilégier une continuité souple (ex: objectifs hebdomadaires), des bilans bienveillants, et valoriser la progression personnelle sans comparaison sociale forcée ni culpabilisation. |
 | 4 | Compte obligatoire avant la valeur (Registration Wall) | Chute du Time-to-First-Value (NN/g) : forcer la création de compte au premier lancement crée une friction d'acquisition critique. L'utilisateur refuse de s'engager sans avoir mesuré la valeur réelle de l'outil. | Adopter une approche Local-First ou un mode invité immédiat. Différer l'inscription et la solliciter uniquement lorsqu'une action nécessite une synchronisation multi-appareils ou une sauvegarde distante. |
 | 5 | Tableau de bord passif (Vanity Metrics) | Loi de Hick & Principes de Stephen Few : accumuler des indicateurs statiques surcharge l'attention visuelle sans orienter la décision. Voir une donnée sans pouvoir agir génère de la frustration et de l'inattention. | Restreindre le tableau de bord aux seules données décisionnelles. Chaque élément affiché doit être directement couplé à une action concrète à exécuter ou à une prise de décision immédiate. |
 | 6 | Prison de données (Format propriétaire) | Anxiété de rétention et rejet technique : le verrouillage des données (lock-in) suscite une défiance immédiate chez les utilisateurs avertis et freine l'adoption (signaux récurrents sur GitHub/Reddit). | Implémenter dès le MVP des modules d'exportation et d'importation intégrés dans des formats standards ouverts (JSON, CSV, Markdown). |
@@ -81,9 +81,9 @@ Suis le protocole ci-dessous et réponds de façon structurée :
 
 ### 1. Analyse des Signaux Terrain & État de l'Art
 
-- Quels sont les retours récurrents ou frustrations identifiées sur ce type d'outil (retours types GitHub Issues, Reddit, Forums spécialisés) ?
+- Quels retours récurrents trouve-t-on sur ce type d'outil (issues GitHub, Reddit, forums) ? Un lien par signal ; sans accès web, les requêtes à lancer à la place.
 
-- Quels sont les concurrents existants et pourquoi la plupart des solutions commettent-elles des erreurs de sur-conception ?
+- Quels concurrents existent, que font-ils bien et mal ? Seulement ce qui est vérifiable.
 
 ### 2. Définition du Job-To-Be-Done (JTBD) & Priorisation
 
@@ -127,14 +127,3 @@ Découpe selon les jalons de la suite :
 
 - Jalon 4+ (Évolutions & Découverte Continue) : Fonctionnalités secondaires, intégrations et IA contextuelle.
 ```
-
-## 4. Grille de comparaison avec et sans ce skill
-
-Pour comparer des réponses avec et sans ce skill. Les colonnes décrivent des **attentes à vérifier** : aucun gain n'est mesuré ici.
-
-| Critère d'Évaluation | Risque sans ce skill | Attendu avec ce skill | Effet à vérifier |
-| --- | --- | --- | --- |
-| Complaisance & Esprit Critique | Validation immédiate des idées, enthousiasme sans nuance, encouragement à la sur-conception. | Challenging systématique, identification des biais produit, rejet des fonctionnalités superflues. | Élimination des fonctionnalités à faible valeur ajoutée dès le cadrage (réduction du périmètre MVP). |
-| Couverture des Risques & RGPD | Absence d'analyse des risques techniques, légaux ou de confidentialité des données. | Registre des risques obligatoire, évaluation de l'impact RGPD et identification des points de défaillance. | Anticipation des blocages réglementaires et architecturaux avant la phase de développement. |
-| Rigueur des Sources & UX | Conseils génériques sans fondement théorique ni métriques de validation précises. | Application rigoureuse des lois UX (Hick, Tesler, Doherty ~400ms, SDT), priorité motivée et mesure de succès. | Décisions produit appuyées sur des principes scientifiques reconnus et mesurables. |
-| Structure de la Roadmap | Plan d'action linéaire, découpage par couches (DB, API, Front) favorisant l'effet Tunnel. | Découpage strict en tranches verticales (Jalons 0 à 4+) axé sur la valeur testable. | Livraison accélérée d'un MVP opérationnel et testable en conditions réelles. |
