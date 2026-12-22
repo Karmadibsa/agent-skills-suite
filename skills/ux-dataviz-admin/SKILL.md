@@ -3,7 +3,7 @@ name: ux-dataviz-admin
 description: Créer ou revoir un dashboard, graphique, tableau de données dense ou back-office. Pour « dashboard des ventes », « comment comparer ces séries ? », choix d’échelle, indicateurs, filtrage et performance perçue des vues de données. Le stockage de ces données relève de l’API.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
   standard: "agentskills.io"
   order: "2-ux-dataviz-admin"
 ---
@@ -50,12 +50,22 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 
 # 3. Workflow
 
-1. **Formuler la question** à laquelle chaque vue répond (« le stock baisse-t-il ? », « quel client est en retard ? ») et l'action qui suit.
-2. **Classer le dashboard** : opérationnel (agir maintenant, données fraîches) ou analytique (comprendre, périodes longues). Ne pas mélanger les deux sur un même écran sans le documenter.
-3. **Choisir le graphique** avec la matrice de la fiche `09` selon l'intention : évolution, comparaison, répartition, distribution, corrélation. Pas de camembert au-delà de quelques catégories, pas de 3D.
-4. **Rendre les chiffres comparables** : chiffres tabulaires alignés à droite, unités explicites, axes qui partent de zéro pour les barres, couleurs accessibles et doublées d'un libellé.
-5. **Limiter le défilement** : l'essentiel visible sans scroll, détails en divulgation progressive, pagination ou virtualisation pour les longues listes.
-6. **Mesurer la performance perçue** (LCP, INP, CLS au p75 si des données réelles existent) ; sinon, l'indiquer comme non mesuré.
+**Retouche ou conseil** (un graphique, une colonne, une échelle) : lire la seule section utile, corriger, vérifier valeurs, unité et lecture à 375 px. S'arrêter là.
+
+**Écran ou dashboard** :
+
+1. **Partir des données** : champs disponibles, grain, période, volume, fraîcheur. Données absentes : le dire et poser un jeu fictif étiqueté comme tel.
+2. **Formuler la question** de chaque bloc et l'action qui suit (« quelle commande est en retard ? » → relancer). Demande vague : proposer trois questions au plus et avancer sur ces hypothèses.
+3. **Classer l'écran** : opérationnel (agir maintenant) ou analytique (comprendre une période). Un mélange se justifie par écrit.
+4. **Choisir la forme** avec la matrice de la fiche `12` ; les règles de lecture, tableaux et attente sont dans la fiche `09`.
+5. **Rendre les chiffres comparables** : unité, période, référence de comparaison, chiffres tabulaires alignés à droite, barres partant de zéro.
+6. **Vérifier** avec le contrôle de la fiche `09` §7. Performance (LCP, INP, CLS au p75) : données réelles seulement, sinon « non mesuré ».
+
+```text
+Faible : « Tableau de bord des ventes » avec 4 cartes (CA total, clients, commandes, +12 %) et un camembert.
+Juste  : « 3 commandes à relancer avant vendredi » (liste + action), puis « CA de la semaine : 8 420 €,
+         semaine précédente 9 100 € » (courbe sur 8 semaines, même échelle), puis le détail filtrable.
+```
 
 # 4. Règles qui ne se négocient pas
 
