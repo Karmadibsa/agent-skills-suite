@@ -10,6 +10,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
   - `ux-art-direction` : couleurs relevées sur le terrain, marque existante jamais citée de mémoire (fiche 07), comparaison qui commence par la vue la plus faible (fiche 08), six questions pour relire un dessin (fiche 11) ;
   - `docs/sources-design-externes.md` : ce qui est repris ou écarté de sept sources, avec leur licence ;
   - `docs/HANDOFF.md` réécrit autour de l'état actuel ; profil corrigé : aucune direction artistique n'est validée.
+  - supprimés : maquettes et logos non validés (`docs/da/`), formulaire de licence commerciale devenu inutile en CC BY-SA ;
 
 - **Lot 9 : skills relus à l'usage, bibliothèque à 109 composants, README** :
   - les 28 skills relus à partir de demandes réelles : voies courtes pour les petites demandes, contradictions levées, exemples « faible / juste » ;

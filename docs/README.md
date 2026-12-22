@@ -67,4 +67,4 @@
 
 ## Direction artistique : rien n'est validé
 
-Le dossier `da/` ([DESIGN.md](da/DESIGN.md), [diagnostic](da/diagnostic-refonte.md), maquettes, logos, planches, jetons) est un **travail non validé par le propriétaire**. Ne pas le présenter comme la charte du projet.
+Les maquettes et logos non validés (`docs/da/`) ont été supprimés le 22 décembre 2026 ; ils restent dans l’historique Git (`71902a5`).
