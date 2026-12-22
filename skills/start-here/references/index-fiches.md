@@ -71,7 +71,7 @@ Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.m
 
 | Fiche | Contenu | Quand la charger |
 | --- | --- | --- |
-| `references/01-grille-excellence-maison.md` | Grille des 8 principes obligatoires, 9 piliers, critères observables, contre-exemples et format du verdict | Toujours, dès l'activation |
+| `references/01-grille-excellence-maison.md` | Grille des 8 principes obligatoires, originalité, tests visuels, définition des verdicts et de la gravité, fo… | Toujours, dès l'activation |
 
 ## full-project-audit
 

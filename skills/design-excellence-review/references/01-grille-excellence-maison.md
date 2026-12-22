@@ -31,17 +31,40 @@ Décision interne obligatoire de la suite `[N5]` pour **toutes les plateformes**
 - **[POS-02] Valoriser ce qui fonctionne avant d'ajuster** [N4] : citer nommément les réussites à préserver lors d'une passe de retouche pour éviter les régressions esthétiques.
 - **[POS-03] Cadre Goals–Signals–Metrics / HEART sobre (`#76`)** [N3] : Rodden, Hutchinson & Fu (2010, CHI `doi:10.1145/1753326.1753687`, notice) — *Happiness, Engagement, Adoption, Retention, Task success* utilisés uniquement pour mesurer réussite de tâche et utilité réelle avec minimisation des données, **jamais** pour maximiser un temps passé addictif.
 
-## 3. Passe de finition visuelle & 3 tests éliminatoires (`#66`)
+## 3. Originalité et tests visuels
 
-Avant le verdict `Solide`, ouvrir les captures réelles `1440×900` et `375×812` et vérifier :
+**`ORI-01`, « est-ce original ? »** Masquer logo et nom, puis citer trois éléments du premier écran qui ne pourraient appartenir qu'à ce produit (un objet du métier, une manière de montrer ses données, une composition, des mots). Moins de deux : **Écart**, et dire à quel modèle l'écran ressemble. Une palette ou une police seules ne comptent pas. Heuristique de la suite, pas une mesure de notoriété.
 
-1. **Test du flou** : à 25 %, la silhouette échappe au squelette IA `S28` (et 3 planches DA ont 3 architectures distinctes).
-2. **Test du vrai objet (`S29`)** : le premier écran montre un artefact manipulable/vérifiable avec matière maîtrisée plutôt que des boîtes de résumé.
-3. **Test de référence réelle** : tenue face aux références du domaine sur typo d'affichage, lumière et mobile `375 px`.
-4. **Passe de finition (`#66`)** : états `hover/focus/pressed/disabled/loading/error/empty`, libellés longs, zoom `200 %`, thème clair/sombre, `forced-colors` et `prefers-reduced-motion` vérifiés ; marquer `Non fait` tout contrôle non capturé (une capture ne remplace ni tests fonctionnels ni avis humain).
+Sur les captures `1440×900` et `375×812` :
 
-## 4. Format de sortie obligatoire
+1. **Test du flou** : réduit à 25 % ou flouté, l'écran garde une hiérarchie propre et n'est pas le squelette `S28` (bandeau, rangée de cartes identiques, appel à l'action). Plusieurs planches doivent avoir des architectures différentes.
+2. **Test du vrai objet (`S29`)** : le premier écran montre une chose manipulable ou vérifiable du métier, pas des boîtes qui la résument.
+3. **Test de référence réelle** : comparer à 2 ou 3 produits réels du domaine, nommés et effectivement ouverts, sur la typographie, la hiérarchie et le mobile. Sans accès : `Non fait`.
 
-1. **Synthèse** : verdict (`Solide`, `Prometteur avec écarts`, `À reprendre`), mode de surface, périmètre inspecté.
-2. **Table `DER-01..08` + `ORI-01` + `POS-01` + 3 tests visuels + passe finition** (`Conforme` / `Écart` / `Non applicable motivé` / `Non fait`, avec preuve exacte).
-3. **Priorités ciblées** (`<= 5` actions P0–P3) et **Reste à faire / Limites** explicite.
+**Finition** : états survol, focus, appui, désactivé, chargement, erreur et vide ; libellés longs ; zoom 200 % ; clair et sombre ; `forced-colors` ; `prefers-reduced-motion`. Ce qui n'a pas été vu est `Non fait`.
+
+## 4. Verdict, gravité et format
+
+| Verdict | Condition |
+| --- | --- |
+| **Solide** | Aucun P0 ni P1, les trois tests visuels exécutés et réussis |
+| **Prometteur avec écarts** | Aucun P0 ; la tâche principale se fait ; des P1 ou un test échoué à corriger |
+| **À reprendre** | Un P0, ou la tâche principale gênée, ou le squelette générique sur l'écran principal |
+| **Non évalué** | Pas de rendu observé |
+
+**Gravité** : P0 = tâche impossible, perte de données ou exposition ; P1 = tâche ou accès sérieusement gênés, ou information trompeuse ; P2 = friction contournable, identité faible ; P3 = finition.
+
+Rendre, dans cet ordre :
+
+1. **Verdict**, mode de surface, périmètre et captures regardées.
+2. **À préserver** : deux ou trois réussites précises.
+3. **Cinq priorités au plus**, chacune avec gravité, preuve, effet et correction proposée.
+4. **Table** `DER-01..08`, `ORI-01`, `POS-01`, trois tests, finition : `Conforme`, `Écart`, `Non applicable motivé` ou `Non fait`, avec la preuve. En mode rapide, ne lister que les écarts et les `Non fait`.
+5. **Limites** (dont l'absence d'avis d'utilisateurs).
+
+```text
+Faible : « La hiérarchie pourrait être améliorée pour plus de modernité. »
+Juste  : P1 · DER-01 · accueil.png 375 px : « Ajouter une dépense » est sous quatre cartes de totaux,
+         hors du premier écran. Effet : le geste principal demande un défilement. Proposition : bouton en
+         tête, un seul total, le reste dans le détail.
+```
