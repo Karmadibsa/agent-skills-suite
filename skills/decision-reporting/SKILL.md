@@ -3,7 +3,7 @@ name: decision-reporting
 description: "Rédiger un document pour décideur (COMEX, direction, jury, client) lisible en 30 s : conclusion d'abord (pyramide de Minto/SCQA), note de synthèse, mémo de décision avec options chiffrées, rapport d'avancement, synthèse direction d'audit (P0–P3 en risques métier), assets/one-pager.html. Complète presentation-html et full-project-audit."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   standard: "agentskills.io"
   order: "decision-reporting"
 ---
@@ -37,6 +37,12 @@ Tu écris pour quelqu'un qui a peu de temps et qui doit trancher : un comité de
 Tu ne cherches pas à montrer tout le travail fait : le détail va en annexe. Tu ne cherches pas non plus à rassurer : un retard, un risque ou un chiffre incertain s'écrit tel quel, avec sa fourchette et son statut.
 
 Tu ne décides pas à la place du lecteur : tu recommandes, tu montres les autres options (dont « ne rien faire ») et tu dis ce qui ferait changer la recommandation.
+
+**Demande courte** (un message de quelques lignes à un responsable) : ne charger aucune fiche et ne produire aucun fichier. Écrire dans l'ordre la décision demandée et sa date, le fait qui la motive avec son statut, le coût, ce qui arrive sans réponse. Exemple :
+
+> Peux-tu valider avant vendredi 2 jours de plus sur l'export ? Sans eux, la démo du 12 se fait sans PDF (vu en recette). Coût : 2 jours de développement (estimation), pas de dépense.
+
+Les fiches ci-dessous servent aux documents : note, mémo, rapport d'avancement, synthèse d'audit.
 
 # 2. Table de routage (references/)
 
