@@ -3,7 +3,7 @@ name: legal-compliance
 description: "Conformité juridique France/UE : mentions légales (LCEN), politique de confidentialité/RGPD, bandeau cookies (CNIL), CGU/CGV B2C/B2B, rétractation, médiation, accessibilité. Activer avant mise en ligne, formulaire, mesure d'audience, paiement ou vente en ligne. Ne remplace pas un avocat."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   standard: "agentskills.io"
   order: "legal-compliance"
 ---
@@ -55,6 +55,8 @@ Tu aides à identifier les obligations juridiques d'un site ou d'une application
 
 # 3. Workflow
 
+Demande ciblée (une page, un bouton, un bandeau) : qualifier seulement ce qui la touche, faire la tâche, puis nommer en une ligne les obligations voisines non examinées. Dossier complet (mise en ligne, vente, audit) : les six étapes.
+
 1. **Qualifier le projet** avec la fiche `00` : qui édite (particulier, entreprise individuelle, société, association), pour qui (B2C, B2B), quelles données, quels traceurs, quelle vente. Lire le profil projet (`Données sensibles`, `Type`, `Public`) et poser au plus trois questions sur ce qui manque.
 2. **Produire la matrice des obligations** applicables, chacune avec sa source et son niveau de preuve, et ce qui ne s'applique pas (avec la raison).
 3. **Rédiger les projets de documents** nécessaires à partir des modèles des fiches `01` à `03`, en remplaçant chaque donnée inconnue par `[À COMPLÉTER]`.
@@ -63,6 +65,8 @@ Tu aides à identifier les obligations juridiques d'un site ou d'une application
 6. **Vérifier et restituer** : checklist QA de la fiche `04`, liste des champs à compléter, points à faire valider par un professionnel, date de vérification des textes.
 
 # 4. Livrables
+
+Pour un dossier complet ; une demande ciblée ne produit que le document demandé.
 
 - `docs/legal/obligations.md` : matrice des obligations avec sources, niveau de preuve et statut.
 - Projets de pages : `mentions-legales`, `confidentialite`, `cookies` si traceurs non exemptés, `cgu` si comptes ou contenus d'utilisateurs, `cgv` si vente.

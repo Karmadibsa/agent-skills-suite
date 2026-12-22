@@ -1,6 +1,6 @@
 # 01 — Mentions légales
 
-Source principale : loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), article 6 III [N1]. La loi n° 2024-449 (SREN) a modifié la LCEN : vérifier la numérotation exacte sur Légifrance avant de la citer dans la page.
+Source principale : LCEN (loi n° 2004-575), article 1-1 (issu de la loi SREN n° 2024-449 ; auparavant article 6 III) [N1]. Ce numéro repose sur des sources secondaires et sur l'intitulé d'une page Légifrance, dont le texte n'a pas été relu (décembre 2026) : le [vérifier](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164/) avant de citer un article dans la page. Beaucoup de modèles en ligne citent encore l'article 6 III ; la page peut aussi se passer de tout numéro.
 
 ## 1. Contenu selon le type d'éditeur
 
@@ -8,7 +8,7 @@ Source principale : loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'é
 | --- | --- |
 | Personne physique exerçant une activité professionnelle (entrepreneur individuel, micro-entrepreneur, profession libérale) | Nom, prénom, adresse, téléphone, adresse électronique ; numéro d'immatriculation (RCS, RNE ou répertoire des métiers) s'il existe ; numéro de TVA intracommunautaire s'il existe ; pour une profession réglementée, ordre ou organisme professionnel, titre et État d'obtention, règles professionnelles applicables |
 | Personne morale (société, association) | Dénomination ou raison sociale, forme juridique, adresse du siège, téléphone, adresse électronique ; capital social pour une société ; numéro RCS ou RNA ; numéro de TVA intracommunautaire s'il existe |
-| Particulier publiant à titre non professionnel | Peut ne pas publier son identité, à condition de publier celle de l'hébergeur et de lui avoir communiqué ses propres coordonnées (LCEN, article 6 III-2, numérotation à vérifier) |
+| Particulier publiant à titre non professionnel | Peut ne pas publier son identité, à condition de publier celle de l'hébergeur et de lui avoir communiqué ses propres coordonnées (LCEN, article 1-1, II ; à confirmer) |
 | Tous | Nom du directeur ou de la directrice de la publication (et du responsable de la rédaction le cas échéant) ; nom, dénomination ou raison sociale, adresse et téléphone de l'hébergeur |
 
 Les activités commerciales doivent aussi indiquer les informations exigées par le Code de commerce et le Code de la consommation (voir fiche `03`).
