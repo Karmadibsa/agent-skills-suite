@@ -4,7 +4,7 @@ Mise à jour du **22 décembre 2026**. À lire en premier (voir aussi [AGENTS.md
 
 ## 1. Où on en est
 
-- **Branche de travail** : `chore/lot5-skills-detecteur`, locale. Elle contient tout le travail validé, lots 1 à 10. Rien n'est poussé.
+- **Branche de travail** : `chore/lot5-skills-detecteur`, poussée sur GitHub le 22 décembre avec l’accord d’Axel. Elle contient tout le travail validé, lots 1 à 10. Ni demande de fusion, ni fusion sur `main`.
 - **Contenu** : 28 skills, 109 composants, 48 fiches de connaissances sur le site.
 - **Ordre décidé par Axel (22 décembre)** : 1. finir et nettoyer les skills et le dépôt ; 2. pousser sur GitHub, sur son accord ; 3. refaire notre site vitrine avec nos skills, ce qui servira d'essai final.
 - **Prochaine étape** : § 5.
@@ -23,7 +23,7 @@ Mise à jour du **22 décembre 2026**. À lire en premier (voir aussi [AGENTS.md
 - **Non fait** : comparaison avec et sans skills par un modèle depuis les réécritures. Aucun gain de qualité ou de tokens n'est donc démontré.
 - **Non fait** : lecteur d'écran et vrai téléphone sur les 20 composants du lot 9.
 - **À relire avant publication** : article 1-1 de la LCEN, articles L221-21 et D221-5 du code de la consommation, L122-5 du CPI. Établis sur sources secondaires, car Légifrance refuse la lecture automatique.
-- `~/.claude/skills/` n'est plus à jour depuis le lot 5 ; resynchroniser seulement sur demande.
+- `~/.claude/skills/` : resynchronisé le 22 décembre, 28 skills identiques au dépôt. À refaire sur demande après chaque changement.
 
 ## 3. Règles du propriétaire
 
@@ -44,7 +44,7 @@ Mise à jour du **22 décembre 2026**. À lire en premier (voir aussi [AGENTS.md
 
 ## 5. Reste à faire
 
-1. **Skills** : démonstrations du retour « site qui vit » (`#188`, § 17) encore absentes, notamment : autocollant décollable, mascotte déplaçable, terminal factice accessible, page de liens avec QR et vCard, texte imprimé couche par couche.
-2. **GitHub** : après accord, pousser la branche, ouvrir la demande de fusion, relire les issues à fermer.
+1. **Skills**, mis de côté par Axel le 22 décembre : démonstrations du retour « site qui vit » (`#188`, § 17) encore absentes, notamment : autocollant décollable, mascotte déplaçable, terminal factice accessible, page de liens avec QR et vCard, texte imprimé couche par couche.
+2. **GitHub** : après accord, ouvrir la demande de fusion (elle lance les contrôles en ligne) et relire les issues à fermer.
 3. **Essais** (accord requis) : `CDC-1` à `CDC-8` avant (`57bdf70`) et après, `WEB-1` à `WEB-8`, `HE-1`, `SG-3`, `PR-1`, `PR-9`, `ORC-1`. Régler `--budget-total` avec `--dry-run`.
 4. **Site** : arborescence (`#244`), outil (`#256`, `#257`), hero (`#241`). L'accueil annonce « 111 fiches sourcées » et ne relie que 24 skills : à corriger à ce moment.
