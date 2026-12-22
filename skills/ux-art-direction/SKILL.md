@@ -56,14 +56,14 @@ Pour une intervention locale ou un conseil, ouvrir la fiche utile ci-dessous et 
 Pour une demande d’idées, proposer des pistes dans le format demandé, sans écrire de fichiers d’office. Sans format demandé : trois pistes en texte (voir « Pistes en texte »), une recommandation, puis le choix à la personne. Pour un écran isolé sans charte, choisir une direction adaptée au contenu et la réaliser directement. Réserver les trois planches aux projets d’identité, aux refontes majeures ou à une demande de variantes. Respecter un choix délégué ou une consigne de livrer directement.
 
 1. **Partir du produit** : pour une nouvelle direction, lire `references/07-monde-visuel-et-planches.md` et `references/08-composition-matiere-et-critique-visuelle.md`, puis fixer public, usage, ton voulu et **préciser dans le brief le mode de surface retenu (`persuader`, `opérer`, `lire` ou `exposer`)**. Choisir un archétype dans la fiche `06` comme point de départ, pas comme modèle à copier.
-1b. **Monde visuel et signature propre** avec la fiche `07` et la section 4 : mécanisme unique, ornière de la catégorie et son contraire prévisible, sept références du public, un procédé visuel qui en découle (au besoin, lancer `scripts/tirage_direction.mjs` pour casser les réflexes).
+1b. **Monde visuel et signature propre** avec la fiche `07` et la section 5 : mécanisme unique, ornière de la catégorie et son contraire prévisible, sept références du public, un procédé visuel qui en découle (au besoin, lancer `scripts/tirage_direction.mjs` pour casser les réflexes).
 1c. **Planches d'ambiance (`docs/da/planches.html`)** [MB-01] : pour toute nouvelle identité ou refonte graphique majeure, produire 3 planches **à architectures de composition distinctes** (chaque planche déclare sa grammaire fiche `08` §1, jamais 3 recolorisations du squelette IA `S28`) avec vraie typographie d'affichage, matière maîtrisée et vrai objet manipulable, puis faire choisir ou combiner par l'utilisateur (si le choix est délégué ou en mode non interactif, choisir et motiver). Dispenser sur un petit correctif ou une charte déjà validée.
 2. **Fixer les tokens** avant les écrans : couleurs (OKLCH, neutres teintés, une couleur d'accent), échelle typographique, rayons concentriques, espacement 8 pt, élévation.
 3. **Définir un modèle de lumière unique** : une seule source, ombres calibrées à deux couches seulement pour les vrais calques, micro-grain ou arêtes lumineuses maîtrisés, bordures fines pour les séparations.
 4. **Choisir un ou deux moments forts** par page (objet interactif réel, composition asymétrique, frontispice marquant) et garder le reste calme.
 5. **Vérifier sur captures réelles (`1440×900` et `375×812`)** : passer la grille QA de la fiche `06`, les contrastes WCAG et **les tests visuels éliminatoires de la fiche `08`** : trois par écran (*flou*, *vrai objet*, *référence réelle*), plus *anti-variante cosmétique* quand plusieurs pistes sont comparées — un linter à 0 erreur ne valide jamais un rendu plat (`S29`). Montrer le rendu clair et sombre si les deux existent.
 
-## Pistes en texte
+# 4. Pistes en texte
 
 Pour chaque piste : nom tiré du domaine ; grammaire de composition (fiche `08` §1) ; palette en valeurs avec le contraste du texte ; typographies (licence vérifiée) ; le vrai objet du premier écran ; ce que la piste fait perdre. Les trois pistes diffèrent par leur structure, pas par leur couleur.
 
@@ -74,7 +74,7 @@ Juste  : « Le carnet de chantier » : liste datée pleine largeur, le devis en 
          perd la vue d'ensemble en tableau de bord.
 ```
 
-# 4. Signature propre : ne pas avoir l'air généré par une IA
+# 5. Signature propre : ne pas avoir l'air généré par une IA
 
 Une interface « propre » mais interchangeable est l'échec le plus courant des IA : elle respecte les règles et ne ressemble à rien. L'identité ne vient pas d'un effet, elle vient du produit.
 
@@ -101,7 +101,7 @@ Une interface « propre » mais interchangeable est l'échec le plus courant des
 
 **Thème sombre.** Demander dès le cadrage si un thème sombre est voulu, même pour plus tard. Dès le premier écran, faire passer **toute couleur — teintes translucides (`rgba()`, `color-mix()`) comprises — par une variable CSS nommée selon son rôle dans `:root`** (jamais de valeur écrite en dur hors `:root`), pour que changer de thème ne demande que de nouvelles valeurs. Livrer le thème sombre après la refonte de structure, jamais pendant, pour ne pas tout faire deux fois [N4].
 
-# 5. Règles qui ne se négocient pas
+# 6. Règles qui ne se négocient pas
 
 - Pas de logo inventé pour une marque réelle.
 - Pas plus de deux familles de polices.
