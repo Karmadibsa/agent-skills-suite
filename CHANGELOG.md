@@ -4,6 +4,83 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Portes : verts qui périment et blocage des mises en ligne** (`start-here` 1.13.0) :
+  - `porte.py sceller` lie chaque vert au contenu des fichiers ; s'ils changent, le point redevient « à revérifier » ;
+  - porte 6 : ML34 à ML39 se prouvent après la publication ; `check --avant-publication` ne les exige plus avant ;
+  - `hook_deploiement.py`, facultatif, bloque une mise en production dans Claude Code tant que la porte 6 n'est pas franchie ;
+  - `hook_validation.py`, facultatif, demande confirmation avant qu'une validation ou une dérogation soit notée au nom d'une personne.
+
+- **Lot 13 : site vitrine refait de zéro** (branche `feat/vitrine-refonte`) :
+  - accueil « l'équipe de nuit » : six personnages en relief sous un projecteur (WebGL2 dans un Worker, image fixe sans carte graphique ou en économie de données) ; Composants, Connaissances et Mentions légales dans le même style ;
+  - les 109 composants et 48 fiches d’origine et leurs adresses conservés ; catalogue et fiches chargés au premier geste ;
+  - `scripts/build_site.py` écrit et vérifie les listes des pages ;
+  - retirés : `website/atelier-demo/`, `website/brand/`, tri des composants, aperçu du site dans les six styles ; module « Bug ou idée ? » gardé mais non relié.
+
+- **Lot 14 : retours d'Axel sur le site** (branche `feat/vitrine-refonte`, [audit](docs/audit/2026-12-22-audit-site.md)) :
+  - Composants : chaque composant s'essaie dans la grille et s'agrandit ; filtres, croix d'effacement, réglages propres à chacun, noms français et anglais des parties ;
+  - 50 squelettes nouveaux (heros, navigations, barres latérales, barres mobiles, pieds de page) et un assistant de configuration ;
+  - six styles retravaillés, à appliquer à toute la page ou à copier ;
+  - Connaissances : entrée par situation, demande à copier pour chaque notion, trois fiches nouvelles (onboarding, assistant de configuration, nommer les parties), 39 titres réécrits en mots simples avec le nom de métier gardé dans la fiche, notes internes retirées ;
+  - logo « 04. Le Vérificateur à l'œil fort » intégré ; personnages du pied de page et des bandeaux vivants ;
+  - [Ajouter au site](docs/AJOUTER_AU_SITE.md) : guide pour un composant, un squelette, une fiche ou un style ; nombres du site calculés par `build_site.py` ;
+  - corrigé : Échap ignoré pendant l'ouverture d'une fiche, deux liens de sources morts, contrastes des démos sous chaque style.
+
+- **Lot 15 : des écrans qui répondent vraiment** (branche `feat/vitrine-refonte`) :
+  - `scripts/test_vivant.mjs` touche chaque commande des 160 démos ; 198 ne faisaient rien, toutes agissent ou ont une suite (`website/composants/suite.js`) ;
+  - vingt écrans mobiles refaits, montrés dans un téléphone au bon format ; la partie dont on parle est éclairée, et chaque nom la montre ;
+  - la page ne défile plus derrière une fenêtre ouverte ;
+  - accueil : le faux écran devient un formulaire de réservation cassé, à essayer puis à faire réparer par l'équipe ;
+  - Connaissances : la carte grandit et devient une page de lecture, puis reprend sa place ; une colonne, la règle en grand, le détail replié, fiches voisines.
+
+- **Lot 11 : retour d'une vraie refonte** ([détail](docs/retours-skills/2026-12-22-refonte-cartes-et-caractere.md)) :
+  - `slop_check.mjs` mesure les cartes imbriquées et les pages tout en cadres (S18) ;
+  - `code_check.mjs` regroupe les constats par cause, cinq au plus (`--tout` pour chaque ligne) ; moins de fausses alertes sur le focus, les commentaires et les formulaires masqués ;
+  - « Cet écran est-il mémorable, et pourquoi ? » devient obligatoire ; `ux-art-direction` traite le cas « charte existante, rendu banal » ;
+  - introduction commune des 28 skills raccourcie d'environ 40 %.
+- **Lot 12 : nettoyage** :
+  - modèle de planches d'ambiance refait : un même contenu dans trois compositions différentes (l'ancien montrait trois fois la même) ;
+  - mémo A4 (`decision-reporting`) lisible sur téléphone, impression toujours sur une page ;
+  - numéros d'issues internes retirés du texte des fiches (la trace reste dans l'en-tête `issues:`) ;
+  - tests visuels annoncés partout de la même façon, renvois du registre `00B` précisés ;
+  - `slop_check.mjs` ne prend plus une ombre très foncée pour une lueur.
+
+- **Lot 10 : sources de design et nettoyage (`#32` à `#35`)** :
+  - `code_check.mjs` repère six obstacles de plus (K31 à K36) : zoom ou collage bloqué, clic sur un élément neutre, bouton-icône sans nom, champ sans étiquette, image sans dimensions ; testés sur le défaut et sur la forme correcte ;
+  - `ux-ui-design` : inventaire de la matière avant la grille (fiche 16), réglages natifs souvent oubliés (fiche 18) ;
+  - `ux-art-direction` : couleurs relevées sur le terrain, marque existante jamais citée de mémoire (fiche 07), comparaison qui commence par la vue la plus faible (fiche 08), six questions pour relire un dessin (fiche 11) ;
+  - `docs/sources-design-externes.md` : ce qui est repris ou écarté de sept sources, avec leur licence ;
+  - `docs/HANDOFF.md` réécrit autour de l'état actuel ; profil corrigé : aucune direction artistique n'est validée.
+  - supprimés : maquettes et logos non validés (`docs/da/`), formulaire de licence commerciale devenu inutile en CC BY-SA ;
+
+- **Lot 9 : skills relus à l'usage, bibliothèque à 109 composants, README** :
+  - les 28 skills relus à partir de demandes réelles : voies courtes pour les petites demandes, contradictions levées, exemples « faible / juste » ;
+  - nouvelle fiche de sauvegarde et restauration testée ; marches à suivre pour un secret exposé, une page lente et un retour arrière par hébergeur ;
+  - fonction de rétractation en ligne (depuis le 19 juin 2026) dans `legal-compliance` et la porte juridique ;
+  - vingt composants : dix de saisie, dix écrans, états et navigation ;
+  - critère de mouvement réduit corrigé (`playState === 'running'`) ; affichage des contrôles réparé sous Windows ;
+  - README raccourci et illustré, consignes de contribution dans `CONTRIBUTING.md`.
+
+- **Lot 8 : audit de fond des skills (`#257`, `#258`)** :
+  - les sept checklists d'étape réécrites, points lisibles par `porte.py`, qui signale désormais un point illisible ;
+  - catalogue de squelettes dans `ux-ui-design` : 24 types de sites et d'applications, 91 pages, parcours et états, avec l'outil `squelettes.py` (chercher, comparer, dessiner une maquette, assembler) et ses tests ; fiche `27` « du besoin aux pages » ;
+  - douze anciennes fiches d'interface et d'audit raccourcies : chiffres sans source, formules, hauteurs imposées et notes sur 100 retirés, redites remplacées par des renvois ;
+  - skills techniques, produit et rédaction nettoyés, avec faits corrigés à la source (OWASP 2025, RGPD, licences, épinglage des actions, limites des hébergeurs) ;
+  - documentation classée dans `docs/README.md` (à jour, historique, dépassé) ; 87 cas d'essai relus ;
+  - bibliothèque alignée à 89 composants sur le site et dans l'index du skill : épreuve deux encres, pesée par fournée, plan de salle et marge de correspondance repris de `dev`, neuf graphiques ajoutés à l'index ;
+  - huit documents dépassés supprimés de `docs/` (toujours lisibles dans l'historique Git) ;
+  - `run_local_checks.py --jobs N` lance plusieurs contrôles à la fois ;
+  - cas d'essai `WEB-7` et `WEB-8` écrits, non joués ; banc d'essai corrigé : le juge lit des fichiers plus longs et sait quand ils sont coupés, une session arrêtée par un plafond est « non concluante », les questions citées ne comptent plus, le rapport est gardé après chaque cas, alerte si le budget total est trop bas.
+
+- **Lot 7 : skills du site complet (`#242` à `#247`, `#249`, `#257`)** : arborescence construite et testée (`ux-forms-navigation` fiche 14 et gabarit) ; écrans et états à prévoir (`ux-ui-design` fiche 26) ; audit d'un site par son adresse avec relevé passif `audit_url.py` (`full-project-audit` fiche 03) ; choix et lecture des outils de mesure et d'écoconception (`qa-perf-observability` fiche 05) ; recette des cookies jouée dans un navigateur, `recette-cookies.mjs` (`legal-compliance` fiche 06) ; indexable et indexé distingués (`seo-geo`), HTTPS précisé (`clean-code-security`), inventaire des transitions (`ux-motion-design`). Cas `WEB-1` à `WEB-6` écrits, non joués.
+
+- **Lot 6 : consolidation du cahier des charges (`#260`)** : cinq gabarits d'une page dans `product-spec-docs/assets/gabarits/` (brief, exigence, story, page, changement) ; fiches 01, 02 et 04 allégées, exemples marqués « fictif », seuils d'entreprise remplacés par des exigences à choisir avec protocole ; corrections (FID remplacé par INP, Tokyo UTC+9, blocs mal fermés, code Google Docs). La porte 1 devient la seule liste de contrôle, avec trois niveaux, un prototype permis avant le vert et des cas couverts selon le risque au lieu de quotas. `porte.py` : statut `differe` et option `--niveau module`. Une story est la tranche complète, découpée en lots d'un seul skill. Priorité MoSCoW motivée ; RICE seulement avec des données réelles. Questions posées une par une avec recommandation (idée d'`interview-me`, Addy Osmani, licence MIT, reformulée). Anciens noms « Skill 0 » à « Skill 5 » remplacés par les vrais noms. Huit cas `CDC-1` à `CDC-8` écrits avant la modification.
+
+- **Lot 5 — Heros, détecteur et cadrage (`#241`, `#260`)** : nouvelle fiche `25` de `ux-ui-design` (`3.15.0`) avec les seize familles de hero validées, la règle du premier écran « une idée, une preuve, une action » et le respect de la signature aimée par le propriétaire ; signatures `S34` (page interchangeable) et `S35` (premier écran surchargé) et chasse fixe `S22` mesurées par `slop_check.mjs`, sur-titres mieux repérés ; `code_check.mjs` compte les constats tus par `slop-ok` ; tests `scripts/test_slop_check.mjs` ajoutés à `--full` ; cas `HE-1`.
+- **Cadrage aligné (`#260`)** : mêmes repères partout (1 à 3 personas, 1 à 5 fichiers par lot), seules les questions bloquantes empêchent de passer, Spec Kit facultatif, seuils Lighthouse et EcoIndex choisis par projet. Les portes et l'`orchestrateur` parlent du « responsable » : `porte.py` accepte le nom de toute personne, refuse celui d'une IA et lit encore les anciens états `[Axel]`. `SG-3` accepte les formulations équivalentes du contrôle d'accès.
+- **Consolidation skills (`#259`, anti-variante cosmétique, évals de déclenchement & sync locale)** : ajout de `KPI-04` (pas de score global composite masquant un défaut critique, *avancé* / *retardé*), `KPI-05` (comparaison historique à périmètre constant et statut **Observé** / **Simulé** / **Non mesuré**) et du **Dictionnaire KPI canonique** dans `ux-dataviz-admin` (`1.7.0`, fiche `11`) ; ajout du 4ᵉ test éliminatoire *anti-variante cosmétique* dans `ux-art-direction` (`1.14.0`, fiche `08`), `brand-ui-redesign` (`1.5.0`) et `00B` (`MB-01`, propagé aux 4 copies) ; lot d'évals de déclenchement `--sans-juge` (`20261221-215633`, `2,53 USD`) → **11/11 triggers exacts**, `10/11` cas verts (`SG-3` : faux négatif lexical du regex sur « connexion côté serveur ») ; resynchronisation SHA-256 de `C:\Users\mompe\.claude\skills\` (**28/28 identiques**).
+- **Lot 2 — Consolidation des 28 skills & Token Efficiency (`#260`, `#53`, `#54`)** : résolution des contradictions du trio `start-here` / `product-spec-docs` / `orchestrateur` (règle des 3 questions harmonisée avec `REPRISE-02`, `orchestrateur` ajouté à l'aiguillage, `.portes/` autorisé dans le garde-fou `start-here`, `passation-et-changement-outil.md` référencé), distinction explicite des Portes projet 0–6 (`porte.py`) face aux jalons discovery et aux 6 portes internes `brand-ui-redesign`, alignement des 4 skills d'audit sur les 4 statuts du bloc commun ; ajout des tables de routage manquantes (`maintenance-incident`, `oss-governance`, `release-deployment`) et support des chemins entre backticks dans `build_index` (couverture `index-fiches.md` **23/27 → 27/27**) ; compactage du budget **Tier 1 (~2 691 → ~1 784 tok, −33,7 %)** et de **`index-fiches.md` (~8 416 → ~6 130 tok, −27,2 %)** avec seuil d'alerte à `600` car. dans `check_skills.py`.
+- **Lot 1 — Réconciliation `main`/`dev`, outils locaux & licence `CC BY-SA 4.0`** : rapatriement chirurgical depuis `dev` (`website/connaissances/` 48 fiches + `selection.js` + `mouvement.js` + panier, pont panier connaissances ↔ 85 composants, correctif `#237`, scripts `index_components.py`, `test_knowledge.mjs`, `test_component_flows.mjs`, `test_charts.mjs`, flags `--knowledge`/`--flows`/`--charts` dans `smoke_site.mjs` en conservant `.island-nav` et le hero rotatif de `main`) ; correctif mobile `.tm-mob-fill` (`display: block;`) dans `treemap-drill/treemap.css` ; unification de `scripts/run_local_checks.py` (23 étapes rapides hors-ligne + 7 Playwright `--full`), nouveau `scripts/check_counts.py` (alignement `24`/`27`/`73`/`76` → `28`/`85`), extension de `check_skills.py --budget` (Tier 1 + `index-fiches.md`), fiabilisation de `start.bat` (test TCP du port + repli `npx --no-install serve` hors-ligne) ; passage des contenus de `CC BY-NC-SA 4.0` à **`CC BY-SA 4.0`** (`LICENSE-DOCS`, 28 `SKILL.md`, `README.md`, `website/mentions-legales.html`, FAQ/meta/pieds de page du site, code conservé sous `MIT`, historique complété).
+- **Documentation & passation** : création de `AGENTS.md` court en racine et réécriture de `docs/HANDOFF.md` au format « Reprendre ici » ; mise en pause volontaire de la refonte DA/vitrine (`chore/lot3-prototype-da-abc`) pour finaliser d'abord les skills.
 - Portes 1 à 6 branchées comme la porte 0 : fiche `start-here/references/portes-par-etape.md`, checklists et `porte.py` livrés avec `start-here` (`assets/portes/`, copies vérifiées par `check_skills.py`), pointeur dans les 6 skills porteurs, extraction des puces et des identifiants à points dans `porte.py`, cas PT-1.
 - `scripts/porte.py` : suivi des portes (checklist par étape) : `init` extrait les points d'une checklist, `check` refuse un vert sans preuve, un point [Axel] sans validation d'Axel, une dérogation incomplète, et liste ce qui bloque encore. Tests : `scripts/test_porte.py`.
 - Skill `blind-journey-audit` 1.0.0 : prompt d'audit UX à l'aveugle d'un parcours, gabarit prêt à remplir, exploitation des retours ; entrée dans l'orchestrateur et `start-here`, cas de déclenchement AB-1. Contrôle automatique du nombre de skills et de la table de l'orchestrateur.

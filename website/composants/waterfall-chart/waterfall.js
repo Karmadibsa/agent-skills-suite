@@ -25,14 +25,22 @@
   document.querySelectorAll('[data-waterfall]').forEach((root) => {
     const svg = root.querySelector('.wf-svg');
     const readout = root.querySelector('.wf-readout');
-    const padL = 24, padR = 24, padT = 28, padB = 34;
-    const W = 600 - padL - padR, H = 260 - padT - padB;
+    let last = 0;
+    const draw = () => {
+    // Le dessin suit la largeur réelle : les textes gardent leur taille sur téléphone
+    const TW = Math.max(300, Math.round(svg.clientWidth) || 600);
+    if (TW === last) return;
+    last = TW;
+    svg.setAttribute('viewBox', `0 0 ${TW} 260`);
+    svg.replaceChildren();
+    const padL = TW < 420 ? 0 : 24, padR = padL, padT = 28, padB = 34;
+    const W = TW - padL - padR, H = 260 - padT - padB;
     const maxV = 6000;
     const y = (v) => padT + H - (v / maxV) * H;
     const stepW = W / STEPS.length;
     const barW = Math.min(54, stepW * 0.58);
 
-    svg.append(el('line', { x1: padL, y1: y(0), x2: 600 - padR, y2: y(0), class: 'wf-grid' }));
+    svg.append(el('line', { x1: padL, y1: y(0), x2: TW - padR, y2: y(0), class: 'wf-grid' }));
 
     let running = 0;
     let prevEndY = null;
@@ -69,9 +77,12 @@
 
       svg.append(
         bar,
-        el('text', { x: cx, y: yTop - 8, class: 'wf-val' }, valText),
+        el('text', { x: cx, y: yTop - 8, class: 'wf-val' }, TW < 420 ? valText.replace(/\s€$/, '') : valText),
         el('text', { x: cx, y: 260 - 10, class: 'wf-lbl' }, s.label),
       );
     });
+    };
+    draw();
+    new ResizeObserver(draw).observe(svg);
   });
 })();

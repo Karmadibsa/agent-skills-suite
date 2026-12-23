@@ -1,222 +1,133 @@
-# 03 — Privacy-by-Design, Chiffrement, Sauvegardes & Portabilité RGPD (Version 2.0)
+# 03 — Données personnelles : protection, chiffrement, sauvegardes et export
 
-Statut : Référentiel Données & Contrats API V2.0 · Skill 3 : api-data-architecture.
+À charger quand l'application stocke des données sur des personnes. Cette fiche ne remplace pas un avis juridique (`legal-compliance`).
 
-## 1. Minimisation & Isolation des Données Personnelles (RGPD Art. 5 & 25) [N1]
+## 1. Minimiser et isoler (RGPD art. 5 et 25) [N1]
 
-Le principe de Privacy-by-Design (protection des données dès la conception) et de Privacy-by-Default impose d'intégrer les exigences du Règlement Général sur la Protection des Données (UE 2016/679) au niveau du schéma de base de données, des endpoints d'API et de la politique de rétention.
+### Collecter le minimum (art. 5.1.c)
 
-### 1.1 Règle de Collecte Minimale (Art. 5.1.c)
+Chaque champ personnel doit servir une fonctionnalité réelle.
 
-Toute création de champ contenant des Données à Caractère Personnel (DCP / PII) doit être strictement justifiée par une fonctionnalité validée du cahier des charges.
+- Données courantes (nom, e-mail, téléphone, adresse IP) : avec une justification.
+- **Catégories particulières** (art. 9) : origine raciale ou ethnique, opinions politiques, convictions religieuses ou philosophiques, appartenance syndicale, données génétiques, biométriques d'identification, santé, vie ou orientation sexuelle. Traitement interdit sauf exception prévue ; protection renforcée et, souvent, analyse d'impact (AIPD) ([texte, CNIL](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre2)).
+- Les **données bancaires** ne sont pas dans l'art. 9, mais sont très sensibles : de préférence, les confier au prestataire de paiement et ne pas les stocker.
+- Pas de colonne fourre-tout « au cas où » (ex. JSON libre) où des données personnelles finiront par entrer.
 
-- Champs autorisés sous réserve de justification : Nom, prénom, adresse e-mail, numéro de téléphone, adresse IP.
+### Séparer identité et activité (pseudonymisation, art. 4.5)
 
-- Champs soumis à un régime renforcé (Art. 9) : Données de santé, biométriques, opinions politiques, données bancaires. Ces champs nécessitent un chiffrement spécifique, une isolation stricte et une analyse d'impact (AIPD / DPIA).
+Pour limiter les dégâts d'une fuite, isoler l'identité des données d'activité quand l'enjeu le justifie :
 
-- Interdiction stricte : Créer des colonnes génériques « au cas où » (ex. custom_metadata_json sans validation de schéma) susceptibles de recevoir des PII non modérées.
+- `users_pii` : identité (e-mail, nom, téléphone, chiffrés si sensibles), accès réservé à l'authentification et à la gestion du compte ;
+- `activity_records` : actions et données métier, liées par un identifiant technique non séquentiel ; le contenu libre est nettoyé de toute donnée personnelle.
 
-### 1.2 Séparation Identité / Données Métier (Pseudonymisation Art. 4.5)
+### Durées de conservation (art. 5.1.e)
 
-Pour limiter la portée d'une fuite de données (data breach), l'architecture doit isoler les tables d'identification directe des tables d'activité métier.
+Fixer une durée par catégorie et automatiser la purge ou l'anonymisation. Le RGPD ne donne pas de durée unique : elle dépend de la finalité. **Exemples de départ, à adapter et à justifier** [N5] :
 
-- Table PII d'identification (users_pii) : Contient l'identité réelle. Son accès est restreint aux services d'authentification et de gestion de compte.
+| Catégorie | Durée d'exemple | À l'échéance |
+| --- | --- | --- |
+| Journaux techniques | quelques semaines | Suppression ; pour la journalisation de sécurité, voir `qa-perf-observability` fiche `03` |
+| Sessions | expiration + 14 jours | Suppression |
+| Comptes inactifs | 24 mois, avertissement avant | Suppression ou anonymisation |
+| Factures et pièces comptables | 10 ans (obligation légale en France) | Archivage à accès restreint |
 
-- Table d'activité (activity_records) : Contient l'historique d'actions, télémétrie ou données métier. Elle ne fait référence qu'à un identifiant pseudonyme non séquentiel (user_id de type UUID v4 ou ULID).
+## 2. Chiffrement et secrets (art. 32) [N1 / N4]
 
-```
-+-------------------------------------------------------+
-|                      users_pii                        |
-|---|
-| id (UUIDv4) [PK]                                      |
-| email (VARCHAR) -- Encrypted / Hashed index           |
-| full_name (VARCHAR) -- Encrypted at rest              |
-| phone_number (VARCHAR) -- Encrypted at rest            |
-+-------------------------------------------------------+
-                           |
-                           | 1:N (Internal ID reference)
-                           v
-+-------------------------------------------------------+
-|                   activity_records                    |
-+-------------------------------------------------------+
-| id (UUIDv4) [PK]                                      |
-| user_id (UUIDv4) [FK -> users_pii.id]                 |
-| action_type (VARCHAR)                                 |
-| payload (JSONB) -- Strictement nettoyé de toute PII   |
-| created_at (TIMESTAMPTZ)                              |
-+-------------------------------------------------------+
-```
+### En transit
 
-### 1.3 Durée de Conservation & Purge Automatique (Art. 5.1.e)
+TLS 1.2 ou 1.3 sur tout échange réseau (client, services, base). HTTPS, redirection et HSTS : voir `clean-code-security` fiche `02`, qui explique pourquoi les avancer par étapes.
 
-Chaque entité de la base de données doit être associée à une politique de conservation (Data Retention Policy). Des tâches planifiées (cron jobs / worker background) doivent exécuter la purge ou l'anonymisation de manière automatisée.
+### Mots de passe
 
-| Catégorie de données | Durée maximale de conservation | Action à l'échéance | Mécanisme d'exécution |
-| --- | --- | --- | --- |
-| Journaux d'accès & Logs d'API | 30 à 90 jours | Suppression physique (DELETE) | Purge automatique quotidienne via tâche système |
-| Sessions d'authentification | Expiration + 14 jours | Suppression physique (DELETE) | Nettoyage automatique en base (TTL / Scheduled job) |
-| Comptes inactifs (sans connexion) | 24 mois (avertissement à 23m) | Anonymisation ou Suppression | Cron mensuel contrôlant last_login_at |
-| Historique de facturation | 10 ans (obligation légale C. Com.) | Archivage restreint / Anonymisation | Isolation dans un coffre d'archivage comptable |
+Jamais en clair ni chiffrés de façon réversible.
 
-## 2. Chiffrement & Protection des Secrets (RGPD Art. 32 & OWASP) [N1 / N4]
+- **Argon2id** : au minimum 19 Mio de mémoire, 2 itérations, parallélisme 1 ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)). Plus fort si le matériel le permet (ex. 64 Mio, 3 itérations, parallélisme 4).
+- **bcrypt** (système existant) : facteur de coût de 10 au minimum selon OWASP ; ce référentiel demande 12 [N5]. Attention à sa limite de 72 octets.
+- Pas de SHA-256, SHA-512 ou MD5 seuls, même salés.
 
-Conformément aux recommandations de la CNIL et de l'OWASP, les données doivent être protégées en transit et au repos au moyen d'algorithmes cryptographiques robustes et d'une gestion stricte des clés.
+Si un fournisseur d'identité gère les comptes, ne pas stocker de mots de passe.
 
-### 2.1 Chiffrement en Transit
+### Données sensibles au repos
 
-- Obligation : Tous les flux réseau (externe client-API, inter-services TLS, base de données) doivent utiliser TLS 1.2 ou TLS 1.3.
+- AES-256-GCM, qui protège confidentialité et intégrité. Ne jamais réutiliser un même nonce avec la même clé (NIST SP 800-38D) : en tirer un aléatoire de 96 bits à chaque chiffrement.
+- Base SQLite locale sensible : SQLCipher.
 
-- Configuration HTTP : Redirection obligatoire des requêtes HTTP vers HTTPS avec en-tête Strict-Transport-Security (HSTS) configuré (max-age=31536000; includeSubDomains; preload).
+### Clés et secrets
 
-- Ciphers autorisés : Utilisation exclusive de suites de chiffrement offrant la confidentialité de transmission parfaite (Forward Secrecy / ECDHE).
+Les clés ne vivent ni à côté des données chiffrées ni dans le code.
 
-### 2.2 Chiffrement au Repos (Data at Rest)
+- Application cliente : coffre du système (DPAPI / Credential Manager sous Windows, Keychain sous macOS et iOS, Secret Service sous Linux, Keystore sous Android).
+- Serveur : variables d'environnement protégées ou gestionnaire de secrets de l'hébergeur ; service dédié (Vault, KMS) si le budget et l'enjeu le justifient.
+- Navigateur : ni clé maîtresse, ni secret d'administration, ni jeton longue durée dans `localStorage`, `sessionStorage` ou une variable globale.
+- Prévoir la rotation des clés et une copie protégée hors site : sans la clé, les sauvegardes chiffrées sont perdues.
 
-#### Mots de Passe
+## 3. Droit à l'effacement (art. 17) [N1]
 
-Les mots de passe ne doivent jamais être stockés en clair ou chiffrés avec un algorithme réversible.
+L'effacement n'est pas absolu : il ne s'applique pas aux données qu'une obligation légale impose de garder (art. 17.3.b, [texte](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3)). Une facture doit par exemple garder l'identité et l'adresse du client exigées par la loi pendant sa durée légale ([mentions obligatoires](https://entreprendre.service-public.fr/vosdroits/F31808)) : on ne les écrase pas avant.
 
-- Standard obligatoire : Argon2id (recommandation forte : m=65536 (64 MiB), t=3, p=4 lorsque le matériel le permet, avec un seuil minimal OWASP de m=19456 (&ge; 19 MiB) ajusté et documenté pour les appareils mobiles plus modestes).
+À la suppression d'un compte :
 
-- Alternative acceptée : bcrypt avec un facteur de coût (work factor) $\ge 12$.
+1. **Effacer** les données d'identification, sessions et jetons qui n'ont plus de raison d'être.
+2. **Garder à accès restreint** les pièces obligatoires avec leurs mentions requises, jusqu'à la fin du délai, puis les purger.
+3. **Anonymiser ou effacer** ce qui, dans ces tables, n'est pas exigé (notes libres, métadonnées).
+4. **Tracer** l'effacement sans donnée personnelle.
 
-- Interdiction : SHA-256, SHA-512, MD5 (même salés), PBKDF2 avec un nombre d'itérations insuffisant.
+Un identifiant interne conservé reste de la pseudonymisation, pas une anonymisation : les données restent personnelles.
 
-#### Données Sensibles en Base (PII critiques, Tokens tiers, Données bancaires)
-
-- Algorithme : AES-256-GCM (Authenticated Encryption) garantissant à la fois la confidentialité et l'intégrité. En application stricte de la règle NIST SP 800-38D, il est impératif de ne jamais réutiliser un vecteur d'initialisation (IV / nonce) avec la même clé (génération aléatoire via CSPRNG de 96 bits à chaque opération de chiffrement).
-
-- Bases de données embarquées / locales : Utilisation de SQLCipher (chiffrement de la base SQLite par bloc de page via AES-256).
-
-### 2.3 Gestion des Clés de Chiffrement & Secrets
-
-Les clés de chiffrement ne doivent en aucun cas résider au même endroit que les données chiffrées ou dans le code source.
-
-- Environnements Client / Desktop / Mobile : Utilisation des coffres-forts natifs du système d'exploitation :
-
-- Windows : Windows Credential Manager (DPAPI)
-
-- macOS : macOS Keychain
-
-- Linux : Secret Service API / libsecret
-
-- iOS / Android : Keychain / Android Keystore
-
-- Environnements Serveur / Cloud : Utilisation d'un gestionnaire de secrets dédié (HashiCorp Vault, AWS KMS, GCP KMS, Azure Key Vault).
-
-- Interdictions en Front-End : Ne jamais stocker de clés de chiffrement de niveau master, de secrets d'API d'administration ou de jetons d'accès longue durée dans localStorage, sessionStorage ou dans les variables globales du navigateur.
-
-- Sauvegarde & Rotation des Clés : Les clés de chiffrement doivent faire l'objet d'une politique de rotation périodique et d'une sauvegarde sécurisée hors-site (la perte de la clé entraînant l'impossibilité irréversible de restaurer les sauvegardes chiffrées).
-
-## 3. Droit à l'Effacement & Anonymisation Comptable (RGPD Art. 17) [N1]
-
-Le droit à l'effacement (« droit à l'oubli ») doit être concilié avec les obligations légales de conservation (ex. conservation des factures pendant 10 ans selon le Code de Commerce) et l'obligation de tenue du registre des activités de traitement (RGPD Art. 30 / journaux d'audit et de sécurité exempts de PII).
-
-### 3.1 Stratégie d'Anonymisation Irréversible
-
-Lorsqu'un utilisateur demande la suppression de son compte, l'application distingue rigoureusement l'effacement physique (Hard Delete - Art. 17) sur les données d'identification directe (users_pii, sessions, jetons) et la pseudonymisation irréversible sur les pièces comptables obligatoires (conservation 10 ans). Au sens strict du RGPD et des lignes directrices du CEPD (EDPB), le maintien d'un user_id interne relève d'une pseudonymisation renforcée et non d'un anonymat statistique absolu.
+Exemple fictif (PostgreSQL), à adapter au schéma :
 
 ```
-+-----------------------------------------------------------------------------------+
-|                        Demande de suppression (Art. 17)                           |
-+-----------------------------------------------------------------------------------+
-                                          |
-                   +----------------------+----------------------+
-                   |                                             |
-                   v                                             v
-+-------------------------------------+       +-------------------------------------+
-|        Tables Données Directes      |       |      Tables Obligations Légales    |
-|   (users_pii, sessions, tokens)     |       |       (invoices, transactions)      |
-+-------------------------------------+       +-------------------------------------+
-| Action : Hard Delete (DELETE FROM)  |       | Action : Anonymisation irréversible |
-| - Nettoyage complet des fichiers    |       | - email = 'deleted-<uuid>@anon.local|
-| - Destruct. clés de chiffrement PII |       | - name = 'Utilisateur Supprimé'     |
-|                                     |       | - billing_address = 'Purged'        |
-|                                     |       | - deleted_at = CURRENT_TIMESTAMP    |
-+-------------------------------------+       +-------------------------------------+
-```
+BEGIN;
+-- commandes non facturées : rien n'oblige à garder l'identité
+UPDATE orders
+SET customer_email = NULL, customer_name = NULL, shipping_address = NULL, metadata = '{}'::jsonb
+WHERE user_id = 'target-user-uuid' AND invoiced_at IS NULL;
 
-### 3.2 Exemple de Requête d'Anonymisation (SQL Transactionnel)
-
-```
-BEGIN TRANSACTION;
--- 1. Anonymisation du profil utilisateur dans la table des factures/commandes
-UPDATE orders 
-SET 
-    customer_email = CONCAT('deleted-', gen_random_uuid(), '@anonymized.local'),
-    customer_name = 'Utilisateur supprimé',
-    shipping_address = 'PURGED_SDPR',
-    billing_address = 'PURGED_SDPR',
-    metadata = '{}'::jsonb
-WHERE user_id = 'target-user-uuid';
--- 2. Suppression des données personnelles directes
 DELETE FROM user_sessions WHERE user_id = 'target-user-uuid';
 DELETE FROM user_oauth_tokens WHERE user_id = 'target-user-uuid';
+-- les factures portent leur propre copie des mentions obligatoires
 DELETE FROM users_pii WHERE id = 'target-user-uuid';
--- 3. Inscription dans le registre de preuve de suppression (sans PII)
+
 INSERT INTO gdpr_deletion_logs (erasure_receipt_id, erased_at)
 VALUES (gen_random_uuid(), CURRENT_TIMESTAMP);
 COMMIT;
 ```
 
-## 4. Sauvegardes Automatiques, Restauration & Portabilité (RGPD Art. 20) [N1 / N4]
+## 4. Sauvegardes, restauration et portabilité [N1 / N4]
 
-### 4.1 Règle des Sauvegardes et Démonstration de Restauration
+### Sauvegardes (art. 32.1.c : pouvoir rétablir la disponibilité des données)
 
-Conformément à l'Article 32.1.c du RGPD (« moyen de rétablir la disponibilité des données »), les sauvegardes doivent répondre à la règle 3-2-1 adaptée.
+- Repère 3-2-1 : trois copies, deux supports, une hors site et chiffrée. Adapter à l'enjeu.
+- Chiffrer les exports avant de les envoyer ailleurs (AES-256, GPG).
+- Application locale : garder les dernières copies (ex. 5) et proposer un export manuel en un clic.
+- Une sauvegarde jamais restaurée n'est pas prouvée. Essayer la restauration dans un environnement séparé, à une fréquence fixée (mensuelle pour un service en production).
 
-- Règle 3-2-1 : 3 copies des données, sur 2 supports différents, dont 1 copie hors site (offsite) chiffrée.
+### Synchronisation locale et multi-appareils
 
-- Chiffrement des backups : Les fichiers d'export de base de données (dump) doivent être chiffrés avant envoi vers le stockage froid (ex. via AES-256 / GPG).
+Si l'application synchronise : file d'événements sortants (outbox) et règle de conflit écrite (horodatage logique ou version ; CRDT seulement pour de l'édition collaborative en temps réel). Voir fiche `05`.
 
-- Applications Desktop / Local-First :
+### Portabilité (art. 20)
 
-- Implémenter une sauvegarde automatique rotative (conservation des $N$ derniers snapshots locaux, ex: 5 versions).
-
-- Proposer un export manuel chiffré en 1 clic pour l'utilisateur.
-
-- Validation de Restauration (Disaster Recovery Plan) :
-
-- Une sauvegarde non testée est considérée comme inexistante.
-
-- Procédure de restauration automatisée exécutée mensuellement dans un environnement sandbox avec vérification d'intégrité des tables.
-
-#### Synchronisation Offline & Multi-Appareils (Architecture Local-First)
-
-- Gestion de la synchronisation : Si l'application Local-First prend en charge la synchronisation multi-appareils, elle doit intégrer une file d'attente d'événements sortants (Outbox Pattern) et une stratégie explicite de résolution de conflits (basée sur l'horodatage logique / versionnement, ou l'utilisation de structures CRDT uniquement si l'édition collaborative temps réel est requise).
-
-### 4.2 Droit à la Portabilité des Données (Art. 20)
-
-L'application doit permettre à tout utilisateur de récupérer l'ensemble des données qu'il a fournies, dans un format structuré, couramment utilisé et lisible par machine.
+Le droit porte sur les données **fournies par la personne**, traitées de façon automatisée sur la base de son consentement ou d'un contrat. Les rendre dans un format structuré, courant et lisible par machine. Proposer un export reste utile au-delà.
 
 ```
-Archive de Portabilité (.zip)
-├── export_metadata.json         <- Informations sur la date d'export et le schéma
-├── profile.json                 <- Données du profil et préférences
-├── activity_history.json        <- Historique complet des actions
-└── tabular_data/                <- Déclinaison au format CSV pour tableurs
-    ├── transactions.csv
-    └── user_records.csv
+export.zip
+├── export_metadata.json   (date, version du schéma)
+├── profile.json
+├── activity_history.json
+└── tabular_data/*.csv
 ```
 
-- Spécification de l'API d'export :
+Endpoint possible : `GET /api/v1/user/me/export`, ou une tâche asynchrone (`POST …/export-job`) pour les gros volumes, avec contrôle d'identité.
 
-- Endpoint : GET /api/v1/user/me/export ou POST /api/v1/user/me/export-job (si traitement asynchrone pour les volumétries importantes).
+## 5. Grille de recette
 
-- Format de sortie : Archive .zip contenant des fichiers JSON strictement typés et des répertoires CSV pour les ensembles de données tabulaires.
-
-## 5. Grille de Validation QA (7 Points de Contrôle)
-
-Ce tableau de conformité doit être validé avant tout déploiement en production ou recette majeure.
-
-#
-
-| # | Point de Contrôle | Critère d'Acceptation (Definition of Done) | Statut |
+| # | Point | Critère | Statut |
 | --- | --- | --- | --- |
-| 1 | Minimisation des données | Aucune colonne PII n'est présente en base sans justification formelle dans le registre des traitements. | $\square$ |
-| 2 | Isolation Identité / Métier | Les tables d'activité et logs utilisent exclusivement l'identifiant technique pseudonyme (user_id). | $\square$ |
-| 3 | Hachage des Mots de Passe | Mots de passe traités exclusivement via Argon2id (ou bcrypt $\ge 12$). Aucun algorithme faible détecté. | $\square$ |
-| 4 | Chiffrement au Repos & Secrets | Données sensibles chiffrées en AES-256-GCM / SQLCipher. Aucun secret ni clé stocké en clair ou dans localStorage. | $\square$ |
-| 5 | Procédure d'Anonymisation RGPD | La suppression de compte efface les PII directes et anonymise irréversiblement les entrées comptables conservées. | $\square$ |
-| 6 | Absence de PII dans les Logs | Les fichiers de logs d'application et de serveurs web sont exempts d'adresses IP non masquées, jetons et emails. | $\square$ |
-| 7 | Export Portabilité & Restauration | L'export Art. 20 génère un ZIP (JSON/CSV) valide. La procédure de restauration des backups a été testée avec succès. | $\square$ |
+| 1 | Minimisation | Aucune colonne personnelle sans justification | ☐ |
+| 2 | Isolation | Activité et journaux n'utilisent que l'identifiant technique | ☐ |
+| 3 | Mots de passe | Argon2id ou bcrypt selon la section 2 | ☐ |
+| 4 | Chiffrement et secrets | Données sensibles chiffrées ; aucun secret en clair ou dans `localStorage` | ☐ |
+| 5 | Effacement | Suppression de compte conforme à la section 3 | ☐ |
+| 6 | Journaux applicatifs | Ni jeton, ni mot de passe, ni e-mail ; IP masquée hors journal de sécurité | ☐ |
+| 7 | Export et restauration | Export valide ; restauration réellement essayée | ☐ |

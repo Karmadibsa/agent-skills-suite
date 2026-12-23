@@ -118,9 +118,10 @@
         btn.style.top = `${y.toFixed(2)}%`;
         btn.style.width = `${w.toFixed(2)}%`;
         btn.style.height = `${h.toFixed(2)}%`;
-        btn.setAttribute('aria-label', `${item.name} : ${nf.format(item.total)} € (${pct} %)${item.children ? ', Entrée pour ouvrir' : ''}`);
+        const montant = `${nf.format(item.total)} €`, valeur = w > 18 && h > 24 ? `${montant} (${pct} %)` : `${pct} %`;
+        btn.setAttribute('aria-label', `${item.name} ${valeur}${valeur.includes('€') ? '' : `, ${montant}`}${item.children ? ', Entrée pour ouvrir' : ''}`);
         btn.innerHTML = `<span class="tm-box-name">${w > 18 && h > 18 ? item.name : ''}</span>
-          <span class="tm-box-val">${w > 18 && h > 24 ? `${nf.format(item.total)} € (${pct} %)` : `${pct} %`}</span>`;
+          <span class="tm-box-val">${valeur}</span>`;
 
         btn.addEventListener('click', () => {
           if (item.children && item.children.length) {

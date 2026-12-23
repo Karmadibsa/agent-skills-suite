@@ -25,6 +25,8 @@ Choisir une grammaire dictée par l'usage et l'objet réel du produit (et sur 3 
 
 ---
 
+La grammaire règle la page entière. Pour l'ouverture seule, choisir une famille de hero et alléger le premier écran avec la fiche `25` de `ux-ui-design` : une idée, une preuve, une action.
+
 ## 2. Brique 2 — Matière, lumière, profondeur et vraie typographie (`S29`, anti-stérilisation)
 
 L'anti-slop bannit les effets gratuits (`S4` halos violets, `S6` verre flou partout, `S9` ombres boueuses uniformes) ; il n'impose **jamais** la platitude clinique (`#FFFFFF` + bordures `1 px` grises + texte brut en `system-ui` Windows/macOS). Une page sans slop mais sans matière ni voix typographique est une coquille vide (`S29`).
@@ -60,13 +62,14 @@ Sur un produit numérique ou une vitrine documentée, remplacer les encadrés de
 
 Un audit statique à zéro défaut technique (`code_check = 0`, `slop_check = 0`, zéro débordement à `1440 px` et `375 px`) est un **prérequis d'hygiène**, jamais une preuve de qualité graphique. Une interface techniquement propre peut rester visuellement plate, froide ou interchangeable.
 
-Avant de livrer ou soumettre une planche (`docs/da/planches.html`) ou une maquette (`docs/da/maquettes/`), capturer **réellement** chaque vue à **`1440×900`** et **`375×812`**, ouvrir chaque image et appliquer les **3 tests éliminatoires** :
+Avant de livrer ou soumettre une planche (`docs/da/planches.html`) ou une maquette (`docs/da/maquettes/`), capturer **réellement** chaque vue à **`1440×900`** et **`375×812`**, ouvrir chaque image et appliquer les tests éliminatoires, **les trois premiers à chaque écran, le quatrième dès que plusieurs pistes sont comparées** :
 
 1. **Test du flou (silhouette et hiérarchie)** : en plissant les yeux (ou à 25 % de taille), la composition reste-t-elle lisible et singulière ? Dans `planches.html`, les 3 directions produisent-elles **3 silhouettes nettement différentes** ? Si deux planches se ressemblent en miniature → **échec, refondre la structure**.
 2. **Test du vrai objet (matière vivante vs texte en boîte)** : au-dessus de la ligne de flottaison, le regard rencontre-t-il un objet tangible, interactif ou visuellement incarné — ou une simple boîte rectangulaire contenant 3 lignes de texte ? Si le premier écran ne montre que des phrases encadrées → **échec**.
-3. **Test de référence réelle (niveau studio)** : posée à côté des meilleures références actuelles du secteur (produits phares, studios d'édition ou sélections Mobbin analysées selon `[ORI-01]`), la maquette tient-elle la comparaison sur la typographie d'affichage, la matière, le contraste et le repli mobile `375 px` ? Si elle paraît générique, terne ou tassée → **échec, itérer sur captures avant de répondre à l'utilisateur**.
+3. **Test de référence réelle (niveau studio)** : posée à côté des meilleures références actuelles du secteur (produits phares, studios d'édition ou sélections Mobbin analysées selon `[ORI-01]`), **en commençant par la vue la plus faible**, jamais par la plus flatteuse, la maquette tient-elle la comparaison sur la typographie d'affichage, la matière, le contraste et le repli mobile `375 px` ? Si elle paraît générique, terne ou tassée → **échec, itérer sur captures avant de répondre à l'utilisateur**.
+4. **Test anti-variante cosmétique (planches multi-pistes et vitrines de design system)** : chaque piste proposée dans `planches.html` ou un prototype comparatif doit déclarer explicitement sa grammaire (§1, 1 à 6). Si plus d'une piste partage la même silhouette d'ouverture (`H1 gauche | panneau droite`, `S28`), des grilles de cartes bordées uniformes (`S18`), ou ne varie que par la position du menu, la palette et la police → **échec, reconstruire avant soumission**. Sur un projet interne ou un site vitrine de système de design, réussir `code_check = 0` et `slop_check = 0` reste un simple seuil d'hygiène : lire les fiches `07`, `08`, `10`, `11` (et `ux-ui-design` `18`, `22`) avant le premier trait HTML/CSS et rejeter tout premier jet qui ressemble à un kit UI ou comparateur sage.
 
-## 5. Processus créatif proportionné (`[PROC-01..02]`, `#75`)
+## 5. Processus créatif proportionné (`[PROC-01..02]`)
 
 Inspiré du Double Diamond (Design Council) et d'ISO 9241-210:2019 (notices publiques `[N3]`), modulé strictement selon l'ampleur (0 cérémonie sur une retouche locale) :
 

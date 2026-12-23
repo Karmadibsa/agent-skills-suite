@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Latérale à groupes</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="appli ">
+<aside class="cote"><a class="logo" href="#"><span aria-hidden="true" style="--m:#1b7544">B</span>Brique</a><nav aria-label="Principale" data-un><h3>Au quotidien</h3><a href="#" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Tâches</span></a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg><span>Dossiers</span></a><h3>De temps en temps</h3><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Résultats</span></a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Équipe</span></a></nav></aside>
+<div class="page"><h2>Résultats de la semaine</h2><p>Comparés à la semaine dernière.</p><ul class="rgs"><li><span><b>Commandes</b><small>Du lundi au dimanche</small></span><em>128</em></li><li><span><b>Paniers abandonnés</b><small>À relancer</small></span><em>17</em></li><li><span><b>Retours</b><small>Deux tailles en cause</small></span><em>4</em></li></ul></div>
+</div>
+</div>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Tâches": ["Les tâches", "Dans l’ordre où elles pressent.", [["Relire le devis Moreau", "À rendre aujourd’hui", "14 h"], ["Appeler l’imprimeur", "Demander le délai", "16 h"], ["Choisir les photos", "Douze à garder", "Demain"], ["Envoyer la facture", "Chantier rue Basse", "Jeudi"]]], "Dossiers": ["Les dossiers", "Trois dossiers ouverts.", [["Maison Orme", "Attend votre réponse", "2 jours"], ["Festival des Rives", "Maquette envoyée", "4 jours"], ["Mairie de Vauclair", "Réunion fixée", "Lundi"]]], "Résultats": ["Les retours en détail", "Deux tailles en cause.", [["Taille 38", "Trop serrée", "3"], ["Taille 42", "Trop large", "1"]]], "Équipe": ["L’équipe", "Qui fait quoi cette semaine.", [["Inès", "Plans et devis", "Ici"], ["Bilal", "Chantiers", "Dehors"], ["Lucie", "Comptes", "Ici"]]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

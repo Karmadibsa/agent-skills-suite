@@ -1,0 +1,25 @@
+/* Les adresses restent sur le papier à lettres : lignes, pas pastilles. Une adresse à corriger se voit et se reprend. */
+.tags { width: min(100%, 32rem); color: var(--ui-text, light-dark(#11161A, #F7F5F0)); }
+.tags h2 { margin: 0; font: 700 clamp(1.6rem, 6vw, 2.1rem)/1.15 var(--ui-font-display, Georgia, serif); }
+.tags p { margin: .35rem 0 0; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); font-size: .9375rem; }
+.tags label { display: block; margin: 1rem 0 .35rem; font-weight: 700; }
+.tags-box { background: var(--ui-surface, light-dark(#fff, #111B21)); border: 1px solid var(--ui-muted, light-dark(#46525A, #B9C5CC)); border-radius: var(--ui-radius-s, 6px); }
+.tags-box:focus-within { border-width: 2px; margin: -1px; }
+.tags ul { list-style: none; margin: 0; padding: 0; max-height: 14rem; overflow-y: auto; }
+.tags li { display: flex; align-items: center; border-bottom: 1px solid var(--ui-line, rgba(127,127,127,.3)); }
+.tags li button { min-height: 44px; border: 0; background: transparent; color: inherit; font: .9375rem var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
+.tags-edit { flex: 1; min-width: 0; padding: .4rem .8rem; text-align: left; overflow-wrap: anywhere; }
+.tags-remove { min-width: 48px; font-size: 1.3rem !important; }
+.tags li button:focus-visible { outline: 3px solid var(--ui-accent, light-dark(#C82323, #EAB86B)); outline-offset: -3px; }
+.tags li button:hover { background: var(--ui-line, rgba(127,127,127,.2)); }
+.tags li.is-bad { box-shadow: inset 4px 0 0 var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+.tags-why { display: block; font-size: .8125rem; font-weight: 700; color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); }
+.tags input { display: block; width: 100%; min-height: 48px; padding: 0 .8rem; border: 0; outline: none; background: transparent; color: inherit; font: 1rem var(--ui-font-ui, system-ui, sans-serif); }
+.tags input::placeholder { color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); opacity: 1; }
+.tags input:focus { box-shadow: inset 0 -3px 0 var(--ui-accent, light-dark(#C82323, #EAB86B)); }
+.tags .tags-report { min-height: 3em; margin-bottom: .6rem; }
+.tags button[type="submit"] { min-height: 48px; padding: 0 1.4rem; border: 0; border-radius: var(--ui-radius-s, 6px); background: var(--ui-text, light-dark(#11161A, #F7F5F0)); color: var(--ui-bg, light-dark(#F5F3EE, #0E161B)); font: 700 1rem var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
+.tags button[type="submit"]:focus-visible { outline: 3px solid var(--ui-accent, light-dark(#C82323, #EAB86B)); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tags li button { transition: background-color var(--ui-dur-fast, 120ms); }
+}

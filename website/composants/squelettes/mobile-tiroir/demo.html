@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Squelette : Tiroir latéral</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="ecran">
+<header class="haut"><button class="rond" type="button" aria-label="Menu" id="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1 id="titre" tabindex="-1">Commandes</h1></header>
+<div class="vue"><p class="doux" id="nombre" role="status"></p><div class="cartes" id="cartes"></div></div>
+<dialog id="tiroir" aria-label="Menu"><div class="logo">Maison Orme</div><nav aria-label="Commandes par état" id="etats"><button type="button" data-etat="" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Toutes</span><i></i></button><button type="button" data-etat="atelier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 2-2-2z"/></svg><span>En atelier</span><i></i></button><button type="button" data-etat="expedier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/></svg><span>À expédier</span><i></i></button><button type="button" data-etat="route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7zM7 19h.01M17 19h.01"/></svg><span>En route</span><i></i></button></nav><button class="fermer" type="button" id="fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Fermer</button></dialog>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

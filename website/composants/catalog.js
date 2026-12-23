@@ -6,7 +6,39 @@
    terms[0] est le nom de référence en anglais, celui qu'une IA ou un moteur de recherche reconnaît. */
 window.COMPONENT_CATALOG = [
   {
+    "slug": "setup-wizard",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Assistant de configuration",
+    "terms": [
+      "setup wizard",
+      "onboarding wizard",
+      "first-run experience",
+      "staged disclosure"
+    ],
+    "question": "Comment régler l’outil à la première ouverture, sans tout demander d’un coup ?",
+    "what": "À la première ouverture, une question par écran règle l’outil et mène à un premier résultat. Le plan reste visible, une étape n’apparaît que si une réponse la rend utile, et l’on peut remettre à plus tard.",
+    "use": "Réglages nécessaires avant de commencer : profil, usage, unités, premier rappel. Aussi pour une tâche rare comme une déclaration.",
+    "avoid": "Présenter les fonctions de l’outil, ou une saisie répétée souvent : un formulaire sur une page va plus vite.",
+    "phone": "Le plan devient une ligne « Étape 2 sur 4 ». Les choix restent assez grands pour le pouce.",
+    "reduced": "Les étapes se remplacent sans glissement.",
+    "keyboard": "Tab parcourt l’étape, les flèches changent de choix, Entrée continue. Le titre de la nouvelle étape reçoit le focus.",
+    "code": {
+      "css": "wizard.css",
+      "js": "wizard.js",
+      "note": "Chaque étape est une section avec data-etape et data-nom. data-si=\"champ=valeur\" la réserve à une réponse. Remplacez les fonctions bilan() et resultat() par les vôtres, et enregistrez les réponses pour permettre la reprise."
+    },
+    "parts": [{"fr": "Écran d’accueil", "en": "welcome screen"}, {"fr": "Question de profil", "en": "segmentation question"}, {"fr": "Étape conditionnelle", "en": "branching step"}, {"fr": "Réglage déjà rempli", "en": "smart default"}, {"fr": "Récapitulatif", "en": "review step"}, {"fr": "Premier résultat utile", "en": "activation, aha moment"}, {"fr": "Remettre à plus tard", "en": "skip, save and resume"}],
+    "controls": [
+      {"id": "plan", "label": "Plan des étapes", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "À gauche"}, {"value": "droite", "label": "À droite", "css": ".wz{grid-template-columns:minmax(0,1fr) 13.5rem !important}.wz-cote{order:2 !important}"}, {"value": "sans", "label": "Sans", "css": ".wz-cote{display:none !important}.wz{grid-template-columns:minmax(0,1fr) !important}"}]},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 40, "step": 2, "default": 22, "unit": "px", "css": ".wz{border-radius:$px !important}"},
+      {"id": "duree", "label": "Durée du passage", "type": "range", "min": 80, "max": 800, "step": 20, "default": 260, "unit": "ms", "css": ".wz section.vient > *{animation-duration:$ms !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
+  },
+  {
     "slug": "dock-magnification",
+    "carte": [1, 2, 300],
     "family": "Saisir et agir",
     "status": "ready",
     "name": "Dock avec magnification",
@@ -27,41 +59,11 @@ window.COMPONENT_CATALOG = [
       "js": "dock.js",
       "note": "Collez le HTML là où vous voulez le dock, puis chargez dock.css et dock.js. Les couleurs se règlent avec les variables --dock-* en haut du CSS ; branchez vos actions sur le clic de chaque bouton."
     },
-    "controls": [
-      {
-        "id": "max",
-        "label": "Taille max au survol",
-        "type": "range",
-        "target": "[data-dock]",
-        "attr": "data-max",
-        "default": 80,
-        "min": 56,
-        "max": 104,
-        "step": 4,
-        "unit": "px"
-      },
-      {
-        "id": "range",
-        "label": "Portée de la vague",
-        "type": "range",
-        "target": "[data-dock]",
-        "attr": "data-range",
-        "default": 140,
-        "min": 80,
-        "max": 220,
-        "step": 10,
-        "unit": "px"
-      },
-      {
-        "id": "accent",
-        "label": "Couleur de focus",
-        "type": "accent",
-        "default": "default"
-      }
-    ]
+    "parts": [{"fr": "Dock", "en": "dock", "sel": ".dock"}, {"fr": "Tuile", "en": "dock tile", "sel": ".dock-tile"}, {"fr": "Libellé au survol", "en": "tooltip"}],
+    "controls": [{"id": "max", "label": "Taille max au survol", "type": "range", "target": "[data-dock]", "attr": "data-max", "default": 80, "min": 56, "max": 104, "step": 4, "unit": "px"}, {"id": "range", "label": "Portée de la vague", "type": "range", "target": "[data-dock]", "attr": "data-range", "default": 140, "min": 80, "max": 220, "step": 10, "unit": "px"}, {"id": "rayon", "label": "Arrondi des tuiles", "type": "range", "min": 0, "max": 50, "step": 2, "default": 24, "unit": "%", "css": ".dock-tile{border-radius:$% !important}"}]
   },
   {
-    "slug": "magnetic-button",
+    "slug": "magnetic-button", "carte": [1, 2, 300],
     "family": "Saisir et agir",
     "status": "ready",
     "name": "Bouton magnétique",
@@ -200,28 +202,12 @@ window.COMPONENT_CATALOG = [
       "note": "Mettez data-spotlight sur la grille et la classe .spot sur chaque carte. La couleur de la lumière se règle avec --spot-light ; un lien dans le titre rend toute la carte cliquable."
     },
     "controls": [
-      {
-        "id": "spotSize",
-        "label": "Diamètre du faisceau",
-        "type": "range",
-        "target": ":root",
-        "cssVar": "--spot-size",
-        "unit": "px",
-        "default": 260,
-        "min": 140,
-        "max": 420,
-        "step": 20
-      },
-      {
-        "id": "accent",
-        "label": "Couleur du projecteur",
-        "type": "accent",
-        "default": "default"
-      }
+      {"id": "spotSize", "label": "Diamètre du faisceau", "type": "range", "target": ":root", "cssVar": "--spot-size", "unit": "px", "default": 260, "min": 140, "max": 420, "step": 20},
+      {"id": "accent", "label": "Couleur du projecteur", "type": "accent", "default": "default"}
     ]
   },
   {
-    "slug": "parallax-layers",
+    "slug": "parallax-layers", "carte": [2, 3, 400], "defile": true,
     "family": "Donner du caractère",
     "status": "ready",
     "name": "Parallaxe multicouche",
@@ -240,10 +226,15 @@ window.COMPONENT_CATALOG = [
       "css": "parallax.css",
       "js": "parallax.js",
       "note": "Dans la section [data-parallax], chaque couche porte data-depth : 0 suit la page, 0.9 est presque immobile. Gardez le texte sur une couche lente mais lisible ; les décors sont aria-hidden."
-    }
+    },
+    "controls": [
+      {"id": "ciel", "label": "Moment du jour", "type": "segmented", "default": "jour", "options": [{"value": "jour", "label": "Jour"}, {"value": "soir", "label": "Soir", "css": ".plx{background:linear-gradient(#5b3a7a,#ff9a6b) !important}.plx-content{color:#fff !important}"}, {"value": "nuit", "label": "Nuit", "css": ".plx{background:linear-gradient(#0d1330,#2c3a6e) !important}.plx-content{color:#fff !important}"}]},
+      {"id": "titre", "label": "Taille du titre", "type": "range", "min": 28, "max": 96, "step": 2, "default": 64, "unit": "px", "css": ".plx-content h1{font-size:$px !important}"},
+      {"id": "relief", "label": "Hauteur du relief", "type": "range", "min": 160, "max": 460, "step": 10, "default": 340, "unit": "px", "css": ".plx-layer svg{height:$px !important}"}
+    ]
   },
   {
-    "slug": "scroll-reveal",
+    "slug": "scroll-reveal", "carte": [1, 3, 460], "defile": true,
     "family": "Donner du caractère",
     "status": "ready",
     "name": "Apparition au défilement",
@@ -262,10 +253,15 @@ window.COMPONENT_CATALOG = [
       "css": "reveal.css",
       "js": "reveal.js",
       "note": "Ajoutez data-reveal sur chaque bloc ; un parent data-reveal-group crée la cascade. Sans JS, tout reste visible."
-    }
+    },
+    "controls": [
+      {"id": "duree", "label": "Durée", "type": "range", "min": 100, "max": 1500, "step": 50, "default": 500, "unit": "ms", "css": ".reveal-ready [data-reveal]{transition-duration:$ms !important}"},
+      {"id": "distance", "label": "Distance parcourue", "type": "range", "min": 0, "max": 120, "step": 4, "default": 16, "unit": "px", "css": ".reveal-ready [data-reveal]:not(.is-in){transform:translateY($px) !important}"},
+      {"id": "decalage", "label": "Écart entre les blocs", "type": "range", "min": 0, "max": 500, "step": 20, "default": 0, "unit": "ms", "css": ".reveal-ready [data-reveal]:nth-child(2){transition-delay:$ms !important}.reveal-ready [data-reveal]:nth-child(3){transition-delay:calc($ms * 2) !important}"}
+    ]
   },
   {
-    "slug": "scroll-text-reveal",
+    "slug": "scroll-text-reveal", "carte": [1, 3, 460], "defile": true,
     "family": "Donner du caractère",
     "status": "ready",
     "name": "Texte révélé mot à mot",
@@ -284,10 +280,15 @@ window.COMPONENT_CATALOG = [
       "css": "text-reveal.css",
       "js": "text-reveal.js",
       "note": "Mettez data-text-reveal sur un paragraphe court de texte simple (le balisage interne est remplacé). Le texte complet reste lu une seule fois par les lecteurs d'écran."
-    }
+    },
+    "controls": [
+      {"id": "taille", "label": "Taille du texte", "type": "range", "min": 24, "max": 80, "step": 2, "default": 48, "unit": "px", "css": ".txr{font-size:$px !important}"},
+      {"id": "attente", "label": "Force des mots à venir", "type": "range", "min": 10, "max": 70, "step": 5, "default": 35, "unit": "%", "css": ".txr-ready .txr-word:not(.is-lit){opacity:calc($ / 100) !important}"},
+      {"id": "aligne", "label": "Alignement", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "À gauche"}, {"value": "centre", "label": "Au centre", "css": ".txr{text-align:center !important}"}]}
+    ]
   },
   {
-    "slug": "pinned-horizontal-scroll",
+    "slug": "pinned-horizontal-scroll", "carte": [2, 3, 460], "defile": true,
     "family": "Donner du caractère",
     "status": "ready",
     "name": "Section épinglée qui défile à l'horizontale",
@@ -306,10 +307,16 @@ window.COMPONENT_CATALOG = [
       "css": "pinned.css",
       "js": "pinned.js",
       "note": "Structure : [data-pinned] > .pin-sticky > .pin-track > .pin-panel. La hauteur de la section est calculée par le JS. Sur téléphone et en mouvement réduit, la piste devient un carrousel natif."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Hauteur des panneaux", "type": "range", "min": 200, "max": 420, "step": 10, "default": 260, "unit": "px", "css": ".pin-panel{min-height:$px !important;height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 40, "step": 2, "default": 12, "unit": "px", "css": ".pin-panel{border-radius:$px !important}"},
+      {"id": "titre", "label": "Taille des titres", "type": "range", "min": 16, "max": 36, "step": 1, "default": 20, "unit": "px", "css": ".pin-panel h3{font-size:$px !important}"},
+      {"id": "numeros", "label": "Numéros", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichés", "offLabel": "Masqués", "css": ".pin-num{display:none !important}"}
+    ]
   },
   {
-    "slug": "reading-progress",
+    "slug": "reading-progress", "carte": [1, 3, 460], "defile": true,
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Barre de progression de lecture",
@@ -327,7 +334,12 @@ window.COMPONENT_CATALOG = [
       "css": "progress.css",
       "js": "progress.js",
       "note": "Placez la barre une fois en haut du body. Les navigateurs récents la pilotent en CSS pur ; progress.js ne sert que de repli."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Épaisseur", "type": "range", "min": 2, "max": 16, "step": 1, "default": 3, "unit": "px", "css": ".rp{height:$px !important}"},
+      {"id": "place", "label": "Place", "type": "segmented", "default": "haut", "options": [{"value": "haut", "label": "En haut"}, {"value": "bas", "label": "En bas", "css": ".rp{top:auto !important;bottom:0 !important}"}]},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "text-scramble",
@@ -348,7 +360,11 @@ window.COMPONENT_CATALOG = [
       "css": "scramble.css",
       "js": "scramble.js",
       "note": "Ajoutez data-scramble sur un titre court (data-scramble=\"load\" pour le jouer au chargement). replayScramble() le rejoue. Préférez une police à chasse fixe pour éviter que le mot change de largeur."
-    }
+    },
+    "controls": [
+      {"id": "taille", "label": "Taille du texte", "type": "range", "min": 22, "max": 80, "step": 2, "default": 60, "unit": "px", "css": ".scr{font-size:$px !important}"},
+      {"id": "police", "label": "Lettres", "type": "segmented", "default": "texte", "options": [{"value": "texte", "label": "Du texte"}, {"value": "mono", "label": "Chasse fixe", "css": ".scr{font-family:ui-monospace,Consolas,monospace !important}"}]}
+    ]
   },
   {
     "slug": "number-ticker",
@@ -370,7 +386,12 @@ window.COMPONENT_CATALOG = [
       "css": "ticker.css",
       "js": "ticker.js",
       "note": "Écrivez la valeur finale dans le HTML et répétez-la dans data-ticker (data-decimals, data-prefix, data-suffix facultatifs). N'animez que des chiffres réels et sourcés."
-    }
+    },
+    "controls": [
+      {"id": "taille", "label": "Taille des chiffres", "type": "range", "min": 24, "max": 88, "step": 2, "default": 48, "unit": "px", "css": ".tick-value{font-size:$px !important}"},
+      {"id": "aligne", "label": "Alignement", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "À gauche"}, {"value": "centre", "label": "Au centre", "css": ".tick-item{text-align:center !important;justify-items:center !important;align-items:center !important}"}]},
+      {"id": "filets", "label": "Filets", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".tick-item{border-color:transparent !important}"}
+    ]
   },
   {
     "slug": "rotating-words",
@@ -393,7 +414,13 @@ window.COMPONENT_CATALOG = [
       "css": "rotating.css",
       "js": "rotating.js",
       "note": "Entourez le mot variable d'un span data-rotate=\"mot1, mot2, mot3\" dans un titre data-rotate-sentence, avec un bouton .rot-pause juste après. data-interval règle le rythme en ms."
-    }
+    },
+    "controls": [
+      {"id": "style", "label": "Mise en valeur", "type": "segmented", "default": "origine", "options": [{"value": "origine", "label": "D’origine"}, {"value": "surligne", "label": "Surligné", "css": ".rot-word{background:#ffc21f !important;color:#1a1220 !important;padding-inline:.15em !important;border-radius:.12em !important}"}, {"value": "souligne", "label": "Souligné", "css": ".rot-word{text-decoration:underline !important;text-decoration-thickness:.08em !important;text-underline-offset:.14em !important}"}]},
+      {"id": "taille", "label": "Taille de la phrase", "type": "range", "min": 22, "max": 72, "step": 2, "default": 48, "unit": "px", "css": ".rot{font-size:$px !important}"},
+      {"id": "duree", "label": "Durée du passage", "type": "range", "min": 80, "max": 900, "step": 20, "default": 300, "unit": "ms", "css": ".rot-word{transition-duration:$ms !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "sliding-tab-indicator",
@@ -415,7 +442,9 @@ window.COMPONENT_CATALOG = [
       "css": "tabs.css",
       "js": "tabs.js",
       "note": "Motif d'onglets ARIA complet (role=tablist, tab, tabpanel, aria-controls). L'indicateur est créé par le JS ; sa couleur vient de --tabs-accent."
-    }
+    },
+    "parts": [{"fr": "Barre d’onglets", "en": "tab list", "sel": ".tabs-list"}, {"fr": "Onglet", "en": "tab", "sel": "[role=tab]"}, {"fr": "Indicateur", "en": "active indicator", "sel": "[aria-selected=true]"}, {"fr": "Panneau", "en": "tab panel", "sel": ".tabs-panel"}],
+    "controls": [{"id": "trait", "label": "Épaisseur du trait", "type": "range", "min": 1, "max": 10, "step": 1, "default": 2, "unit": "px", "css": ".tabs-indicator{height:$px !important}"}, {"id": "duree", "label": "Durée du glissement", "type": "range", "min": 60, "max": 900, "step": 20, "default": 300, "unit": "ms", "css": ".tabs-indicator{transition-duration:$ms !important}"}, {"id": "ecart", "label": "Espace entre les onglets", "type": "range", "min": 0, "max": 32, "step": 2, "default": 4, "unit": "px", "css": ".tabs-list{gap:$px !important}"}, {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}]
   },
   {
     "slug": "shared-element-transition",
@@ -437,7 +466,12 @@ window.COMPONENT_CATALOG = [
       "css": "morph.css",
       "js": "morph.js",
       "note": "Repose sur la View Transitions API (Chrome, Edge, Safari 18). Ailleurs, la vue change sans animation. Pour une navigation entre pages, utilisez @view-transition { navigation: auto } avec le même view-transition-name."
-    }
+    },
+    "controls": [
+      {"id": "duree", "label": "Durée du passage", "type": "range", "min": 100, "max": 1200, "step": 50, "default": 350, "unit": "ms", "css": "::view-transition-group(*){animation-duration:$ms !important}"},
+      {"id": "rayon", "label": "Arrondi des images", "type": "range", "min": 0, "max": 48, "step": 2, "default": 10, "unit": "px", "css": ".morph-img{border-radius:$px !important}"},
+      {"id": "colonne", "label": "Largeur des vignettes", "type": "range", "min": 110, "max": 280, "step": 10, "default": 150, "unit": "px", "css": ".morph-grid{grid-template-columns:repeat(auto-fill,minmax($px,1fr)) !important}"}
+    ]
   },
   {
     "slug": "smooth-accordion",
@@ -458,10 +492,16 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "accordion.css",
       "note": "Aucun JS : details/summary natifs et interpolate-size. L'attribut name commun n'ouvre qu'un élément à la fois ; retirez-le pour en ouvrir plusieurs. Exception assumée : la hauteur est animée par le navigateur."
-    }
+    },
+    "controls": [
+      {"id": "duree", "label": "Durée d’ouverture", "type": "range", "min": 60, "max": 900, "step": 20, "default": 250, "unit": "ms", "css": ".acc details::details-content,.acc summary::after{transition-duration:$ms !important}"},
+      {"id": "ligne", "label": "Hauteur des questions", "type": "range", "min": 44, "max": 88, "step": 2, "default": 56, "unit": "px", "css": ".acc summary{min-height:$px !important}"},
+      {"id": "texte", "label": "Taille des questions", "type": "range", "min": 15, "max": 26, "step": 1, "default": 16, "unit": "px", "css": ".acc summary{font-size:$px !important}"}
+    ]
   },
   {
     "slug": "bottom-sheet",
+    "carte": [1, 3, 460],
     "family": "Saisir et agir",
     "status": "ready",
     "name": "Feuille du bas déplaçable",
@@ -480,7 +520,12 @@ window.COMPONENT_CATALOG = [
       "css": "sheet.css",
       "js": "sheet.js",
       "note": "Un bouton data-sheet-open=\"id\" ouvre le dialog.sheet correspondant. Les arrêts (mi-hauteur, plein écran) se règlent dans STOPS en haut du JS. Au-delà de 720 px, panneau latéral."
-    }
+    },
+    "parts": [{"fr": "Feuille du bas", "en": "bottom sheet", "sel": ".sheet"}, {"fr": "Poignée", "en": "drag handle", "sel": ".sheet-handle"}, {"fr": "Voile", "en": "backdrop"}, {"fr": "Zone qui défile", "en": "sheet body", "sel": ".sheet-body"}],
+    "controls": [{"id": "rayon", "label": "Arrondi du haut", "type": "range", "min": 0, "max": 44, "step": 2, "default": 32, "unit": "px", "css": ".sheet{border-radius:$px $px 0 0 !important}"}, {"id": "poignee", "label": "Poignée", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Visible", "offLabel": "Cachée", "css": ".sheet-handle::before{visibility:hidden !important}"}, {"id": "voile", "label": "Voile derrière", "type": "segmented", "default": "normal", "options": [{"value": "normal", "label": "Normal"}, {"value": "leger", "label": "Léger", "css": ".sheet::backdrop{background:rgb(0 0 0 / .14) !important}"}, {"value": "fort", "label": "Fort", "css": ".sheet::backdrop{background:rgb(0 0 0 / .7) !important}"}]}],
+    "ecran": "telephone",
+    "vise": ".sheet",
+    "montre": "[data-sheet-open]"
   },
   {
     "slug": "swipe-deck",
@@ -501,7 +546,11 @@ window.COMPONENT_CATALOG = [
       "css": "deck.css",
       "js": "deck.js",
       "note": "Écoutez l'événement deck:choice sur [data-swipe-deck] pour enregistrer le choix. Les boutons et les flèches du clavier donnent le même résultat que le geste."
-    }
+    },
+    "controls": [{"id": "rayon", "label": "Arrondi des cartes", "type": "range", "min": 0, "max": 44, "step": 2, "default": 32, "unit": "px", "css": ".deck-card{border-radius:$px !important}"}, {"id": "largeur", "label": "Largeur de la pile", "type": "range", "min": 240, "max": 400, "step": 10, "default": 360, "unit": "px", "css": ".deck{width:min($px,100%) !important}"}, {"id": "duree", "label": "Durée du départ", "type": "range", "min": 80, "max": 900, "step": 20, "default": 300, "unit": "ms", "css": ".deck-card{transition-duration:$ms !important}"}],
+    "ecran": "telephone",
+    "vise": ".deck",
+    "parts": [{"fr": "Pile de cartes", "en": "swipe deck", "sel": ".deck-stack"}, {"fr": "Boutons équivalents", "en": "swipe actions", "sel": ".deck-actions"}]
   },
   {
     "slug": "swipe-actions",
@@ -524,10 +573,17 @@ window.COMPONENT_CATALOG = [
       "css": "swipe-actions.css",
       "js": "swipe-actions.js",
       "note": "Chaque .swa-row contient .swa-actions puis .swa-content avec son bouton .swa-toggle. Écoutez l'événement swipe-action sur la liste pour exécuter l'action ; prévoyez une annulation pour la suppression."
-    }
+    },
+    "controls": [{"id": "ligne", "label": "Hauteur des lignes", "type": "range", "min": 64, "max": 112, "step": 2, "default": 84, "unit": "px", "css": ".swa-content{min-height:$px !important}"}, {"id": "duree", "label": "Durée du retour", "type": "range", "min": 60, "max": 800, "step": 20, "default": 260, "unit": "ms", "css": ".swa-content{transition-duration:$ms !important}"}, {"id": "points", "label": "Bouton ⋯", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Marqué", "offLabel": "Discret", "css": ".swa-toggle svg{opacity:.35 !important}"}],
+    "ecran": "telephone",
+    "vise": ".swa-row:nth-child(2)",
+    "montre": ".swa-row:nth-child(2) .swa-toggle",
+    "parts": [{"fr": "Ligne glissable", "en": "swipeable row", "sel": ".swa-row:nth-child(2)"}, {"fr": "Actions révélées", "en": "revealed actions", "sel": ".swa-row:nth-child(2) .swa-actions"}, {"fr": "Bouton d’options", "en": "overflow button", "sel": ".swa-row:nth-child(2) .swa-toggle"}]
   },
   {
     "slug": "pull-to-refresh",
+    "carte": [1, 3, 460],
+    "defile": true,
     "family": "Saisir et agir",
     "status": "ready",
     "name": "Tirer pour actualiser",
@@ -546,10 +602,14 @@ window.COMPONENT_CATALOG = [
       "css": "pull.css",
       "js": "pull.js",
       "note": "Écoutez l'événement pull-refresh sur [data-pull-refresh], chargez vos données, puis appelez event.detail.done() (avec un message facultatif). Un délai de sécurité de 10 s libère le composant si rien ne répond."
-    }
+    },
+    "controls": [{"id": "ligne", "label": "Espace des lignes", "type": "range", "min": 6, "max": 28, "step": 1, "default": 10, "unit": "px", "css": ".ptr-list li{padding-block:$px !important}"}, {"id": "photos", "label": "Photos", "type": "toggle", "default": "oui", "css": ".ptr-list img{display:none !important}.ptr-list .rang{grid-template-columns:1fr !important}", "onValue": "oui", "offValue": "non", "onLabel": "Affichées", "offLabel": "Masquées"}, {"id": "rond", "label": "Taille du témoin", "type": "range", "min": 28, "max": 64, "step": 2, "default": 44, "unit": "px", "css": ".ptr-indicator{width:$px !important;height:$px !important}"}, {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}],
+    "ecran": "telephone",
+    "vise": ".ptr-refresh",
+    "parts": [{"fr": "Liste à tirer", "en": "pull to refresh", "sel": ".ptr-scroll"}, {"fr": "Bouton équivalent", "en": "refresh button", "sel": ".ptr-refresh"}, {"fr": "Message d’état", "en": "status message", "sel": "[data-ptr-status]"}]
   },
   {
-    "slug": "marquee",
+    "slug": "marquee", "carte": [2, 2, 352],
     "family": "Donner du caractère",
     "status": "ready",
     "name": "Défilement infini de logos",
@@ -568,10 +628,18 @@ window.COMPONENT_CATALOG = [
       "css": "marquee.css",
       "js": "marquee.js",
       "note": "Une seule liste dans le HTML : le JS crée la copie masquée pour la boucle. data-speed règle la vitesse en pixels par seconde. N'affichez que des références autorisées."
-    }
+    },
+    "controls": [
+      {"id": "duree", "label": "Durée d’un tour", "type": "range", "min": 6, "max": 80, "step": 2, "default": 26, "unit": "s", "css": ".mq-track{animation-duration:$s !important}"},
+      {"id": "ecart", "label": "Espace entre les noms", "type": "range", "min": 12, "max": 120, "step": 4, "default": 48, "unit": "px", "css": ".mq-list{gap:$px !important;padding-inline:calc($px / 2) !important}"},
+      {"id": "sens", "label": "Sens", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "Vers la gauche"}, {"value": "droite", "label": "Vers la droite", "css": ".mq-track{animation-direction:reverse !important}"}]},
+      {"id": "texte", "label": "Taille des noms", "type": "range", "min": 14, "max": 48, "step": 2, "default": 20, "unit": "px", "css": ".mq-list li{font-size:$px !important}"}
+    ]
   },
   {
     "slug": "bottom-tab-bar",
+    "carte": [1, 3, 460],
+    "defile": true,
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Barre d'onglets du bas",
@@ -589,10 +657,16 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "tabbar.css",
       "note": "Réglez le nombre d'onglets avec --tb-n sur le nav et ajoutez la classe has-tabbar au body pour que le contenu ne passe pas dessous. data-hide-desktop masque la barre au-delà de 900 px, quand une barre latérale prend le relais. Pensez à viewport-fit=cover dans la balise meta viewport."
-    }
+    },
+    "parts": [{"fr": "Barre d’onglets", "en": "tab bar", "sel": ".tabbar"}, {"fr": "Onglet actif", "en": "active tab", "sel": ".tabbar [aria-current]"}, {"fr": "Pastille de compteur", "en": "badge", "sel": ".tb-badge"}],
+    "controls": [{"id": "hauteur", "label": "Hauteur de la barre", "type": "range", "min": 52, "max": 88, "step": 2, "default": 68, "unit": "px", "css": ".tabbar a{min-height:$px !important;height:$px !important}"}, {"id": "repere", "label": "Repère de l’onglet actif", "type": "segmented", "default": "trait", "options": [{"value": "trait", "label": "Trait en haut"}, {"value": "fond", "label": "Fond teinté", "css": ".tabbar a[aria-current=\"page\"]::before{height:0 !important}.tabbar a[aria-current=\"page\"]{background:color-mix(in srgb,currentColor 12%,transparent) !important}"}, {"value": "couleur", "label": "Couleur seule", "css": ".tabbar a[aria-current=\"page\"]::before{height:0 !important}"}]}, {"id": "icone", "label": "Taille des icônes", "type": "range", "min": 18, "max": 32, "step": 2, "default": 24, "unit": "px", "css": ".tabbar svg{width:$px !important;height:$px !important}"}, {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}],
+    "ecran": "telephone",
+    "vise": ".tabbar"
   },
   {
     "slug": "hide-on-scroll-header",
+    "carte": [1, 3, 460],
+    "defile": true,
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "En-tête qui se cache au défilement",
@@ -611,10 +685,15 @@ window.COMPONENT_CATALOG = [
       "css": "header.css",
       "js": "header.js",
       "note": "Ajoutez data-hide-on-scroll sur l'en-tête .hd. Les seuils (12 px vers le bas pour cacher, 6 px vers le haut pour montrer) sont en haut du JS."
-    }
+    },
+    "parts": [{"fr": "En-tête qui se retire", "en": "hide-on-scroll header", "sel": ".hd"}, {"fr": "Titre de page", "en": "page title", "sel": ".hd h1"}, {"fr": "Action d’en-tête", "en": "header action", "sel": "#garder"}],
+    "controls": [{"id": "hauteur", "label": "Hauteur", "type": "range", "min": 52, "max": 88, "step": 2, "default": 64, "unit": "px", "css": ".hd{height:$px !important;min-height:$px !important}"}, {"id": "duree", "label": "Durée du retrait", "type": "range", "min": 80, "max": 700, "step": 10, "default": 250, "unit": "ms", "css": ".hd{transition-duration:$ms !important}"}, {"id": "fond", "label": "Fond", "type": "segmented", "default": "uni", "options": [{"value": "uni", "label": "Uni"}, {"value": "voile", "label": "Translucide", "css": ".hd{background:color-mix(in srgb,var(--hd-surface) 72%,transparent) !important;backdrop-filter:blur(14px) !important}"}]}],
+    "ecran": "telephone",
+    "vise": ".hd"
   },
   {
     "slug": "pwa-install-prompt",
+    "carte": [1, 3, 420],
     "family": "Informer d'un état",
     "status": "ready",
     "name": "Invitation à installer l'application",
@@ -633,10 +712,16 @@ window.COMPONENT_CATALOG = [
       "css": "install.css",
       "js": "install.js",
       "note": "Placez l'aside data-pwa-install dans la page ; data-after-visits règle le nombre de visites avant l'invitation. « Plus tard » la repousse de 30 jours. L'événement pwa:installed signale l'installation. Il faut un manifeste et un service worker pour que le navigateur propose l'installation."
-    }
+    },
+    "controls": [{"id": "icone", "label": "Taille de l’icône", "type": "range", "min": 36, "max": 84, "step": 2, "default": 60, "unit": "px", "css": ".pi-icon{width:$px !important;height:$px !important}"}, {"id": "teinte", "label": "Couleur de l’icône", "type": "segmented", "default": "bleu", "options": [{"value": "bleu", "label": "D’origine"}, {"value": "vert", "label": "Verte", "css": ".pi{--pi-icon:#1d7a4f !important}"}, {"value": "noir", "label": "Noire", "css": ".pi{--pi-icon:#1a1220 !important}"}]}, {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 36, "step": 2, "default": 28, "unit": "px", "css": ".pi{border-radius:$px !important}"}, {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}],
+    "ecran": "telephone",
+    "vise": ".pi",
+    "montre": "#ajouter",
+    "parts": [{"fr": "Invite d’installation", "en": "install prompt", "sel": ".pi"}, {"fr": "Icône de l’application", "en": "app icon", "sel": ".pi-icon"}, {"fr": "Refus sans insistance", "en": "snooze", "sel": ".pi-later"}]
   },
   {
     "slug": "offline-banner",
+    "carte": [1, 3, 400],
     "family": "Informer d'un état",
     "status": "ready",
     "name": "Bandeau hors ligne",
@@ -655,17 +740,25 @@ window.COMPONENT_CATALOG = [
       "css": "offline.css",
       "js": "offline.js",
       "note": "Placez l'élément data-offline-banner ; il suit navigator.onLine. Appelez element.queue(n) pour afficher le nombre d'actions en attente ; l'événement offline:back est émis au retour de la connexion."
-    }
+    },
+    "controls": [{"id": "place", "label": "Place", "type": "segmented", "default": "haut", "options": [{"value": "haut", "label": "En haut"}, {"value": "bas", "label": "En bas", "css": ".off{top:auto !important;bottom:0 !important}"}]}, {"id": "air", "label": "Hauteur du bandeau", "type": "range", "min": 4, "max": 24, "step": 1, "default": 12, "unit": "px", "css": ".off{padding-block:$px !important}"}, {"id": "ton", "label": "Ton", "type": "segmented", "default": "fonce", "options": [{"value": "fonce", "label": "D’origine"}, {"value": "alerte", "label": "Orange", "css": ".off:not(.is-back){background:#ffb648 !important;color:#1a1220 !important}.off:not(.is-back) button{color:#1a1220 !important;border-color:currentColor !important}"}]}],
+    "ecran": "telephone",
+    "vise": ".off",
+    "montre": "#reseau",
+    "parts": [{"fr": "Bandeau hors ligne", "en": "offline banner", "sel": ".off"}, {"fr": "Bouton réessayer", "en": "retry", "sel": ".off-retry"}, {"fr": "Saisie gardée hors ligne", "en": "queued action", "sel": "#form"}]
   },
   {
     "slug": "snackbar-undo",
+    "carte": [1, 2, 320],
     "family": "Informer d'un état",
     "status": "ready",
     "name": "Message éphémère avec annulation",
     "terms": [
       "snackbar with undo",
       "toast with action",
-      "undo pattern"
+      "undo pattern",
+      "annuler une suppression",
+      "rétablir"
     ],
     "what": "Après une action, un court message en bas de l'écran confirme ce qui s'est passé et propose « Annuler » pendant quelques secondes.",
     "use": "Suppression, archivage, déplacement : remplace la fenêtre « Êtes-vous sûr ? ».",
@@ -677,10 +770,16 @@ window.COMPONENT_CATALOG = [
       "css": "snackbar.css",
       "js": "snackbar.js",
       "note": "Placez la région data-snackbar une fois dans la page, puis appelez window.snackbar({ message, action: 'Annuler', onAction, onTimeout, duration }). Ne supprimez réellement qu'au onTimeout."
-    }
+    },
+    "controls": [{"id": "place", "label": "Place", "type": "segmented", "default": "bas", "options": [{"value": "bas", "label": "En bas"}, {"value": "haut", "label": "En haut", "css": ".sb-region{bottom:auto !important;top:16px !important}"}]}, {"id": "largeur", "label": "Largeur", "type": "range", "min": 260, "max": 560, "step": 20, "default": 560, "unit": "px", "css": ".sb{width:min($px,100%) !important}"}, {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 32, "step": 2, "default": 22, "unit": "px", "css": ".sb{border-radius:$px !important}"}],
+    "ecran": "telephone",
+    "vise": ".sb",
+    "montre": ".notes li button",
+    "parts": [{"fr": "Message d’annulation", "en": "snackbar, toast", "sel": ".sb"}, {"fr": "Bouton annuler", "en": "undo action", "sel": ".sb button"}]
   },
   {
     "slug": "indexed-list",
+    "defile": true,
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Liste avec index alphabétique",
@@ -700,10 +799,15 @@ window.COMPONENT_CATALOG = [
       "css": "indexed.css",
       "js": "indexed.js",
       "note": "Regroupez les éléments dans des section data-letter avec un h3 ; le JS construit la colonne de lettres. Réglez la hauteur avec --ix-height."
-    }
+    },
+    "parts": [{"fr": "Liste à index", "en": "indexed list", "sel": ".ix-scroll"}, {"fr": "En-tête collant", "en": "sticky section header", "sel": ".ix-tete"}, {"fr": "Index alphabétique", "en": "A–Z index", "sel": ".ix-letters"}],
+    "controls": [{"id": "ligne", "label": "Hauteur des lignes", "type": "range", "min": 6, "max": 26, "step": 1, "default": 9, "unit": "px", "css": ".ix li{padding-block:$px !important}"}, {"id": "lettres", "label": "Taille des lettres", "type": "range", "min": 11, "max": 18, "step": 1, "default": 12, "unit": "px", "css": ".ix-letters button{font-size:$px !important}"}, {"id": "role", "label": "Rôle de chaque personne", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".ix li small{display:none !important}"}],
+    "ecran": "telephone",
+    "vise": ".ix-letters"
   },
   {
     "slug": "collapsible-sidebar",
+    "carte": [2, 3, 460],
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Barre latérale repliable",
@@ -723,7 +827,9 @@ window.COMPONENT_CATALOG = [
       "css": "sidebar.css",
       "js": "sidebar.js",
       "note": "Le choix replié ou déplié est gardé dans le navigateur (clé sidebar-collapsed:<id>). Marquez la page courante avec aria-current=\"page\". Le passage en panneau se fait sous 760 px."
-    }
+    },
+    "parts": [{"fr": "Barre latérale", "en": "sidebar", "sel": ".sd"}, {"fr": "Bouton de repli", "en": "collapse toggle", "sel": ".sd-toggle"}, {"fr": "Groupe de liens", "en": "nav group", "sel": ".sd-group"}, {"fr": "Compteur", "en": "badge", "sel": ".sd-count"}, {"fr": "Rail d’icônes, une fois repliée", "en": "icon rail"}],
+    "controls": [{"id": "largeur", "label": "Largeur ouverte", "type": "range", "min": 200, "max": 340, "step": 4, "default": 248, "unit": "px", "css": ".app:not(.is-collapsed) .sd{width:$px !important}"}, {"id": "ligne", "label": "Hauteur des lignes", "type": "range", "min": 36, "max": 56, "step": 2, "default": 40, "unit": "px", "css": ".sd a{height:$px !important}"}, {"id": "repere", "label": "Repère de la page ouverte", "type": "segmented", "default": "fond", "options": [{"value": "fond", "label": "Fond"}, {"value": "barre", "label": "Barre à gauche", "css": ".sd a[aria-current=\"page\"]{background:none !important;box-shadow:inset 3px 0 0 currentColor !important;border-radius:0 !important}"}, {"value": "contour", "label": "Contour", "css": ".sd a[aria-current=\"page\"]{background:none !important;box-shadow:inset 0 0 0 1.5px currentColor !important}"}]}]
   },
   {
     "slug": "stepper",
@@ -745,10 +851,13 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "stepper.css",
       "note": "Pas de JS : marquez les étapes faites avec data-state=\"done\" et l'étape en cours avec aria-current=\"step\". Mettez à jour la ligne .st-compact côté serveur ou dans votre code."
-    }
+    },
+    "parts": [{"fr": "Indicateur d’étapes", "en": "stepper", "sel": ".st"}, {"fr": "Étape terminée", "en": "completed step", "sel": "[data-state=done]"}, {"fr": "Étape en cours", "en": "current step", "sel": "[aria-current]"}, {"fr": "Trait de liaison", "en": "connector"}],
+    "controls": [{"id": "rond", "label": "Taille des ronds", "type": "range", "min": 24, "max": 52, "step": 2, "default": 32, "unit": "px", "css": ".st-dot{width:$px !important;height:$px !important}"}, {"id": "trait", "label": "Épaisseur du trait", "type": "range", "min": 1, "max": 10, "step": 1, "default": 2, "unit": "px", "css": ".st li:not(:last-child)::after{height:$px !important}"}, {"id": "noms", "label": "Nom des étapes", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".st .st-label{visibility:hidden !important}"}, {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}]
   },
   {
     "slug": "command-palette",
+    "carte": [2, 3, 460],
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Palette de commandes",
@@ -768,7 +877,10 @@ window.COMPONENT_CATALOG = [
       "css": "palette.css",
       "js": "palette.js",
       "note": "Chaque commande est un li.cp-item avec un .cp-label, un data-group et soit data-href, soit data-action (émet palette:action). data-keywords ajoute des synonymes. Tout bouton data-open-palette ouvre la palette."
-    }
+    },
+    "parts": [{"fr": "Palette de commandes", "en": "command palette", "sel": ".cp"}, {"fr": "Champ de recherche", "en": "search input", "sel": ".cp-search"}, {"fr": "Groupe de résultats", "en": "result group", "sel": ".cp-label"}, {"fr": "Raccourci", "en": "keyboard shortcut", "sel": "kbd"}],
+    "controls": [{"id": "largeur", "label": "Largeur de la palette", "type": "range", "min": 380, "max": 760, "step": 20, "default": 600, "unit": "px", "css": ".cp{width:min($px,calc(100vw - 24px)) !important}"}, {"id": "ligne", "label": "Hauteur des résultats", "type": "range", "min": 36, "max": 60, "step": 2, "default": 44, "unit": "px", "css": ".cp-item{min-height:$px !important;height:$px !important}"}, {"id": "aide", "label": "Aide des touches", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".cp-foot{display:none !important}"}, {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 28, "step": 2, "default": 22, "unit": "px", "css": ".cp{border-radius:$px !important}"}],
+    "montre": "[data-open-palette]"
   },
   {
     "slug": "progress-rings",
@@ -834,7 +946,12 @@ window.COMPONENT_CATALOG = [
       "css": "chat.css",
       "js": "chat.js",
       "note": "Branchez l'événement chat:send (detail.text) sur votre modèle, puis element.addMessage('ai', texte) et element.setPending(nœud, false). Le texte est inséré sans HTML. La largeur de lecture se règle avec --chat-col."
-    }
+    },
+    "controls": [
+      {"id": "colonne", "label": "Largeur de lecture", "type": "range", "min": 420, "max": 1000, "step": 20, "default": 760, "unit": "px", "css": ".chat{--chat-col:$px !important}"},
+      {"id": "texte", "label": "Taille du texte", "type": "range", "min": 14, "max": 20, "step": 1, "default": 16, "unit": "px", "css": ".msg{font-size:$px !important}"},
+      {"id": "bulle", "label": "Arrondi de la bulle", "type": "range", "min": 2, "max": 28, "step": 2, "default": 18, "unit": "px", "css": ".msg-user{border-radius:$px !important}"}
+    ]
   },
   {
     "slug": "bar-chart",
@@ -941,7 +1058,12 @@ window.COMPONENT_CATALOG = [
       "css": "sankey.css",
       "js": "sankey.js",
       "note": "Données dans le script JSON .sankey-json (unit, nodes, links). Les colonnes se déduisent des liens. Un flux prend la couleur de sa source, sauf si elle est neutre (color 5). Mettez la couleur de votre fond dans --sk-bg pour le halo des libellés."
-    }
+    },
+    "controls": [
+      {"id": "opacite", "label": "Force des rubans", "type": "range", "min": 10, "max": 90, "step": 5, "default": 40, "unit": "%", "css": ".sankey-link{stroke-opacity:calc($ / 100) !important}"},
+      {"id": "rayon", "label": "Arrondi des blocs", "type": "range", "min": 0, "max": 10, "step": 1, "default": 2, "unit": "px", "css": ".sankey-node rect{rx:$px !important}"},
+      {"id": "hauteur", "label": "Hauteur", "type": "range", "min": 280, "max": 560, "step": 10, "default": 380, "unit": "px", "css": ".sankey-plot{height:$px !important}"}
+    ]
   },
   {
     "slug": "kpi-tile",
@@ -966,7 +1088,13 @@ window.COMPONENT_CATALOG = [
       "css": "kpi.css",
       "js": null,
       "note": "100 % CSS + SVG inline : gardez l'écart comparé à une période précise (.kpi-good / .kpi-bad selon le sens favorable) et la ligne de décision sous la tuile."
-    }
+    },
+    "controls": [
+      {"id": "valeur", "label": "Taille du chiffre", "type": "range", "min": 18, "max": 44, "step": 1, "default": 29, "unit": "px", "css": ".kpi-val{font-size:$px !important}"},
+      {"id": "courbe", "label": "Hauteur de la courbe", "type": "range", "min": 24, "max": 96, "step": 4, "default": 44, "unit": "px", "css": ".kpi-spark{height:$px !important}"},
+      {"id": "seuil", "label": "Seuil d’alerte", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".kpi-decision{display:none !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 28, "step": 1, "default": 14, "unit": "px", "css": ".kpi-card{border-radius:$px !important}"}
+    ]
   },
   {
     "slug": "calendar-heatmap",
@@ -991,7 +1119,13 @@ window.COMPONENT_CATALOG = [
       "css": "heatmap.css",
       "js": "heatmap.js",
       "note": "Renseignez les valeurs quotidiennes dans COUNTS (par colonnes de 7 jours du lundi au dimanche) ; la navigation par flèches gère le focus."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi des jours", "type": "range", "min": 0, "max": 14, "step": 1, "default": 4, "unit": "px", "css": ".hm-cell{border-radius:$px !important}"},
+      {"id": "ecart", "label": "Espace entre les jours", "type": "range", "min": 0, "max": 8, "step": 1, "default": 3, "unit": "px", "css": ".hm-grid{gap:$px !important}"},
+      {"id": "legende", "label": "Légende", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".hm-legend{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "range-bar",
@@ -1016,7 +1150,13 @@ window.COMPONENT_CATALOG = [
       "css": "range.css",
       "js": "range.js",
       "note": "Renseignez ROWS (min, med, max) et les bornes SCALE_MIN / SCALE_MAX pour aligner toutes les fourchettes sur une même échelle."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Épaisseur des barres", "type": "range", "min": 4, "max": 28, "step": 2, "default": 10, "unit": "px", "css": ".rb-track{height:$px !important}"},
+      {"id": "mediane", "label": "Taille du point médian", "type": "range", "min": 6, "max": 26, "step": 2, "default": 12, "unit": "px", "css": ".rb-med{width:$px !important;height:$px !important}"},
+      {"id": "bornes", "label": "Bornes chiffrées", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichées", "offLabel": "Masquées", "css": ".rb-num{visibility:hidden !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "stacked-bars",
@@ -1041,7 +1181,13 @@ window.COMPONENT_CATALOG = [
       "css": "stacked.css",
       "js": "stacked.js",
       "note": "Placez la série principale en premier dans CATS pour qu'elle reste posée sur la base commune en bas ; cliquez la légende pour isoler une catégorie."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi des blocs", "type": "range", "min": 0, "max": 14, "step": 1, "default": 3, "unit": "px", "css": ".sb-seg{border-radius:$px !important}"},
+      {"id": "hauteur", "label": "Hauteur du graphique", "type": "range", "min": 110, "max": 320, "step": 10, "default": 148, "unit": "px", "css": ".sb-stack{height:$px !important}"},
+      {"id": "totaux", "label": "Total de chaque jour", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".sb-total{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "bullet-chart",
@@ -1066,7 +1212,13 @@ window.COMPONENT_CATALOG = [
       "css": "bullet.css",
       "js": null,
       "note": "100 % CSS : réglez --low, --mid, --val (0–100) et --target sur chaque <li>. Les trois bandes neutres viennent de tokens.css."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Épaisseur des barres", "type": "range", "min": 14, "max": 44, "step": 2, "default": 26, "unit": "px", "css": ".bullet-track{height:$px !important}"},
+      {"id": "cible", "label": "Épaisseur de la cible", "type": "range", "min": 2, "max": 10, "step": 1, "default": 3, "unit": "px", "css": ".bullet-target{width:$px !important}"},
+      {"id": "zones", "label": "Zones de fond", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".bullet-band{visibility:hidden !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "funnel-chart",
@@ -1091,7 +1243,13 @@ window.COMPONENT_CATALOG = [
       "css": "funnel.css",
       "js": "funnel.js",
       "note": "Remplissez STEPS dans l'ordre du parcours : le script calcule les taux cumulés, les passages étape par étape et met en avant la plus forte perte."
-    }
+    },
+    "controls": [
+      {"id": "aligne", "label": "Alignement", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "À gauche"}, {"value": "centre", "label": "Au centre", "css": ".fn-fill{transform-origin:center !important;margin-inline:auto !important}"}]},
+      {"id": "hauteur", "label": "Épaisseur des barres", "type": "range", "min": 6, "max": 40, "step": 2, "default": 12, "unit": "px", "css": ".fn-track{height:$px !important}"},
+      {"id": "taux", "label": "Taux de passage", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".fn-meta{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "waterfall-chart",
@@ -1116,7 +1274,12 @@ window.COMPONENT_CATALOG = [
       "css": "waterfall.css",
       "js": "waterfall.js",
       "note": "Renseignez les étapes de variation (+/−) et les totaux dans STEPS ; les barres pointent le cumul à chaque point."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi des barres", "type": "range", "min": 0, "max": 14, "step": 1, "default": 4, "unit": "px", "css": ".wf-bar{rx:$px !important}"},
+      {"id": "liens", "label": "Traits de liaison", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichés", "offLabel": "Masqués", "css": ".wf-link{display:none !important}"},
+      {"id": "couleurs", "label": "Couleurs", "type": "segmented", "default": "usage", "options": [{"value": "usage", "label": "D’origine"}, {"value": "daltonien", "label": "Bleu et orange", "css": ".wf-bar.is-up{fill:#2f6fde !important}.wf-bar.is-down{fill:#c2570c !important}"}]}
+    ]
   },
   {
     "slug": "intensity-zones",
@@ -1141,7 +1304,13 @@ window.COMPONENT_CATALOG = [
       "css": "zones.css",
       "js": "zones.js",
       "note": "Renseignez ZONES (ordre croissant de seuil et durée en secondes) : les proportions, la barre et la liste interactive s'actualisent ensemble."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Hauteur de la barre", "type": "range", "min": 20, "max": 80, "step": 2, "default": 36, "unit": "px", "css": ".iz-bar{height:$px !important}"},
+      {"id": "ecart", "label": "Espace entre les zones", "type": "range", "min": 0, "max": 12, "step": 1, "default": 3, "unit": "px", "css": ".iz-bar{gap:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 16, "step": 1, "default": 3, "unit": "px", "css": ".iz-seg{border-radius:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "project-timeline",
@@ -1166,7 +1335,13 @@ window.COMPONENT_CATALOG = [
       "css": "timeline.css",
       "js": "timeline.js",
       "note": "Déclarez les tâches dans TASKS et ajustez les échelles dans SCALES ; le repère vertical indique la semaine en cours."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Hauteur des lignes", "type": "range", "min": 28, "max": 60, "step": 2, "default": 34, "unit": "px", "css": ".tl-lane{height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi des lots", "type": "range", "min": 0, "max": 30, "step": 1, "default": 5, "unit": "px", "css": ".tl-bar{border-radius:$px !important}"},
+      {"id": "jour", "label": "Repère du jour", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".tl-today{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "slope-chart",
@@ -1191,10 +1366,15 @@ window.COMPONENT_CATALOG = [
       "css": "slope.css",
       "js": "slope.js",
       "note": "Chaque série de DATA comporte deux mesures avant/après ; le survol ou le focus isole une ligne et affiche l'écart."
-    }
+    },
+    "controls": [
+      {"id": "trait", "label": "Épaisseur des lignes", "type": "range", "min": 1, "max": 7, "step": 0.5, "default": 2.5, "unit": "px", "css": ".sl-stroke{stroke-width:$px !important}"},
+      {"id": "point", "label": "Taille des points", "type": "range", "min": 2, "max": 10, "step": 0.5, "default": 4.5, "unit": "px", "css": ".sl-dot{r:$px !important}"},
+      {"id": "axes", "label": "Axes", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichés", "offLabel": "Masqués", "css": ".sl-axis{display:none !important}"}
+    ]
   },
   {
-    "slug": "live-activity-pill",
+    "slug": "live-activity-pill", "carte": [1, 2, 300],
     "family": "Informer d'un état",
     "status": "ready",
     "name": "Pastille d'activité en cours",
@@ -1216,7 +1396,13 @@ window.COMPONENT_CATALOG = [
       "css": "pill.css",
       "js": "pill.js",
       "note": "La pastille bascule son attribut aria-expanded et son panneau #lap-panel ; la région aria-live annonce les changements d'état."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 28, "step": 2, "default": 28, "unit": "px", "css": ".lap-pill{border-radius:$px !important}"},
+      {"id": "hauteur", "label": "Hauteur repliée", "type": "range", "min": 44, "max": 68, "step": 2, "default": 46, "unit": "px", "css": ".lap-trigger{min-height:$px !important}"},
+      {"id": "barre", "label": "Épaisseur de l’avancement", "type": "range", "min": 3, "max": 20, "step": 1, "default": 8, "unit": "px", "css": ".lap-track{height:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "segmented-control",
@@ -1242,23 +1428,11 @@ window.COMPONENT_CATALOG = [
       "js": "segmented.js",
       "note": "Placez 2 à 4 boutons [role='radio'] dans .seg-ctrl[data-segmented] ; écoutez l'événement 'segmented:change' (detail.value)."
     },
-    "controls": [
-      {
-        "id": "segRadius",
-        "label": "Rayon de la pilule",
-        "type": "range",
-        "target": ":root",
-        "cssVar": "--seg-radius",
-        "unit": "px",
-        "default": 10,
-        "min": 4,
-        "max": 24,
-        "step": 2
-      }
-    ]
+    "parts": [{"fr": "Contrôle segmenté", "en": "segmented control", "sel": ".seg-ctrl"}, {"fr": "Segment", "en": "segment", "sel": "[role=radio]"}, {"fr": "Curseur", "en": "thumb", "sel": ".seg-thumb"}],
+    "controls": [{"id": "segRadius", "label": "Arrondi", "type": "range", "target": ":root", "cssVar": "--seg-radius", "unit": "px", "default": 10, "min": 4, "max": 24, "step": 2}, {"id": "hauteur", "label": "Hauteur", "type": "range", "min": 36, "max": 64, "step": 2, "default": 40, "unit": "px", "css": ".seg-ctrl [role=\"radio\"]{min-height:$px !important}"}, {"id": "duree", "label": "Durée du glissement", "type": "range", "min": 60, "max": 800, "step": 20, "default": 200, "unit": "ms", "css": ".seg-thumb{transition-duration:$ms !important}"}]
   },
   {
-    "slug": "toast-stack",
+    "slug": "toast-stack", "carte": [1, 3, 420],
     "family": "Informer d'un état",
     "status": "ready",
     "name": "Pile de notifications éphémères",
@@ -1280,7 +1454,12 @@ window.COMPONENT_CATALOG = [
       "css": "toast.css",
       "js": "toast.js",
       "note": "Utilisez push(msg) pour empiler jusqu'à 3 notifications visibles ; le survol et le focus mettent automatiquement la minuterie en pause."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 28, "step": 2, "default": 14, "unit": "px", "css": ".ts-toast{border-radius:$px !important}"},
+      {"id": "decalage", "label": "Décalage de la pile", "type": "range", "min": 2, "max": 28, "step": 1, "default": 12, "unit": "px", "css": ".ts-toast[data-idx=\"1\"]{--ts-y:$px !important}.ts-toast[data-idx=\"2\"]{--ts-y:calc($px * 2) !important}"},
+      {"id": "duree", "label": "Durée du mouvement", "type": "range", "min": 60, "max": 800, "step": 20, "default": 200, "unit": "ms", "css": ".ts-toast{transition-duration:$ms !important}"}
+    ]
   },
   {
     "slug": "data-table",
@@ -1305,7 +1484,12 @@ window.COMPONENT_CATALOG = [
       "css": "table.css",
       "js": "table.js",
       "note": "Vrai <table> à en-tête et première colonne figés, tri aria-sort, bascule de densité et simulation des états vide, chargement et erreur."
-    }
+    },
+    "controls": [
+      {"id": "lignes", "label": "Repère des lignes", "type": "segmented", "default": "filets", "options": [{"value": "filets", "label": "Filets"}, {"value": "zebre", "label": "Une sur deux", "css": ".dt-table tbody tr:nth-child(even) td{background:var(--dt-bg) !important}"}, {"value": "aucun", "label": "Aucun", "css": ".dt-table td{border-color:transparent !important}"}]},
+      {"id": "hauteur", "label": "Hauteur des lignes", "type": "range", "min": 2, "max": 24, "step": 1, "default": 10, "unit": "px", "css": ".dt-table td{padding-block:$px !important}"},
+      {"id": "texte", "label": "Taille du texte", "type": "range", "min": 13, "max": 18, "step": 1, "default": 14, "unit": "px", "css": ".dt-table{font-size:$px !important}"}
+    ]
   },
   {
     "slug": "filter-chips",
@@ -1330,7 +1514,13 @@ window.COMPONENT_CATALOG = [
       "css": "filters.css",
       "js": "filters.js",
       "note": "Chaque pastille active se retire individuellement au clavier ; les vues enregistrées appliquent un jeu complet en un clic."
-    }
+    },
+    "controls": [
+      {"id": "forme", "label": "Forme des pastilles", "type": "segmented", "default": "mixte", "options": [{"value": "mixte", "label": "D’origine"}, {"value": "ronde", "label": "Rondes", "css": ".fc-chip,.fc-views button{border-radius:999px !important}"}, {"value": "carree", "label": "Carrées", "css": ".fc-chip,.fc-views button{border-radius:3px !important}"}]},
+      {"id": "hauteur", "label": "Hauteur", "type": "range", "min": 32, "max": 50, "step": 2, "default": 34, "unit": "px", "css": ".fc-chip,.fc-views button{height:$px !important;min-height:$px !important}"},
+      {"id": "vues", "label": "Vues enregistrées", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichées", "offLabel": "Masquées", "css": ".fc-views{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "date-range-picker",
@@ -1355,7 +1545,13 @@ window.COMPONENT_CATALOG = [
       "css": "daterange.css",
       "js": "daterange.js",
       "note": "Les semaines démarrent le lundi, les champs <input type=\"date\"> restent synchronisés avec la grille et les flèches déplacent le focus jour par jour."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi des jours", "type": "range", "min": 0, "max": 24, "step": 2, "default": 8, "unit": "px", "css": ".drp-day{border-radius:$px !important}"},
+      {"id": "mois", "label": "Mois visibles", "type": "segmented", "default": "deux", "options": [{"value": "deux", "label": "Deux"}, {"value": "un", "label": "Un seul", "css": ".drp-month:nth-child(2){display:none !important}.drp-months{grid-template-columns:1fr !important}"}]},
+      {"id": "raccourcis", "label": "Raccourcis", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichés", "offLabel": "Masqués", "css": ".drp-presets{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "kanban-board",
@@ -1380,7 +1576,12 @@ window.COMPONENT_CATALOG = [
       "css": "kanban.css",
       "js": "kanban.js",
       "note": "Réglez COLS (avec limite d'en-cours optionnelle) et INITIAL_CARDS : chaque carte se déplace à la souris et au clavier (Entrée, flèches, Échap)."
-    }
+    },
+    "controls": [
+      {"id": "carte", "label": "Espace dans les cartes", "type": "range", "min": 4, "max": 24, "step": 1, "default": 10, "unit": "px", "css": ".kb-card{padding:$px !important}"},
+      {"id": "colonne", "label": "Colonnes", "type": "segmented", "default": "fond", "options": [{"value": "fond", "label": "Fond teinté"}, {"value": "contour", "label": "Contour", "css": ".kb-col{background:none !important;box-shadow:inset 0 0 0 1px var(--ui-line,#8886) !important}"}, {"value": "nu", "label": "Sans fond", "css": ".kb-col{background:none !important;padding-inline:0 !important}"}]},
+      {"id": "meta", "label": "Service concerné", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".kb-card-meta{display:none !important}"}
+    ]
   },
   {
     "slug": "notification-inbox",
@@ -1405,7 +1606,12 @@ window.COMPONENT_CATALOG = [
       "css": "inbox.css",
       "js": "inbox.js",
       "note": "Raccourcis clavier R (lu/non lu) et E (archiver) sur chaque ligne focalisable ; au doigt, glisser vers la gauche au-delà de 56 px archive."
-    }
+    },
+    "controls": [
+      {"id": "ligne", "label": "Espace des lignes", "type": "range", "min": 4, "max": 26, "step": 1, "default": 10, "unit": "px", "css": ".ib-row{padding-block:$px !important}"},
+      {"id": "nonlu", "label": "Repère du non-lu", "type": "segmented", "default": "point", "options": [{"value": "point", "label": "Point"}, {"value": "fond", "label": "Fond teinté", "css": ".ib-dot{visibility:hidden !important}.ib-row{background:color-mix(in srgb,var(--ui-accent,#e8431c) 9%,transparent) !important}"}]},
+      {"id": "jours", "label": "Titres de jour", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichés", "offLabel": "Masqués", "css": ".ib-day{display:none !important}"}
+    ]
   },
   {
     "slug": "onboarding-checklist",
@@ -1430,7 +1636,9 @@ window.COMPONENT_CATALOG = [
       "css": "onboarding.css",
       "js": "onboarding.js",
       "note": "Gardez 3 à 6 étapes dans ITEMS ; la barre de progression utilise transform: scaleX(...) et chaque action valide l'étape avec annonce aria-live."
-    }
+    },
+    "parts": [{"fr": "Liste de démarrage", "en": "onboarding checklist", "sel": ".ob-card"}, {"fr": "Barre d’avancement", "en": "progress bar", "sel": ".ob-progress"}, {"fr": "Étape", "en": "checklist item", "sel": ".ob-list li"}, {"fr": "Action de l’étape", "en": "call to action", "sel": ".ob-list a, .ob-list button"}, {"fr": "Bouton pour la masquer", "en": "dismiss", "sel": "[data-dismiss]"}],
+    "controls": [{"id": "case", "label": "Taille des cases", "type": "range", "min": 18, "max": 34, "step": 2, "default": 22, "unit": "px", "css": ".ob-check{width:$px !important;height:$px !important}"}, {"id": "barre", "label": "Épaisseur de l’avancement", "type": "range", "min": 3, "max": 22, "step": 1, "default": 8, "unit": "px", "css": ".ob-progress{height:$px !important}"}, {"id": "aides", "label": "Explication de chaque étape", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".ob-desc{display:none !important}"}, {"id": "ligne", "label": "Espace des étapes", "type": "range", "min": 4, "max": 26, "step": 1, "default": 10, "unit": "px", "css": ".ob-item{padding-block:$px !important}"}]
   },
   {
     "slug": "skeleton-empty-states",
@@ -1439,11 +1647,14 @@ window.COMPONENT_CATALOG = [
     "name": "Squelettes de chargement et états vides",
     "terms": [
       "skeleton loading",
+      "shimmer",
+      "reflet commun",
       "empty state",
       "error state"
     ],
-    "question": "Ça charge, c'est vide, ou il y a une erreur ?",
-    "what": "Les trois états qui manquent toujours : chargement (squelette à la forme du contenu), vide (explication et action) et erreur (cause et réessai). Inspiration : toutes les bonnes applications : c'est ce que les IA oublient le plus (principe repris, pas l'apparence).",
+    "question": "Le chargement est-il en cours, terminé sans résultat ou en échec ?",
+    "twist": "Un seul reflet traverse les six zones du squelette. Les montants et les libellés partagent la même vitesse.",
+    "what": "La liste de factures réserve son espace pendant le chargement, puis affiche les données, une explication si elle est vide ou un bouton de reprise en cas d’erreur. Le reflet s’arrête après trois passages.",
     "use": "Toute liste, tout tableau, tout graphique alimenté par des données.",
     "avoid": "Animation de chargement plein écran, état vide sans action.",
     "phone": "Squelettes à la forme exacte du contenu mobile.",
@@ -1455,7 +1666,13 @@ window.COMPONENT_CATALOG = [
       "css": "states.css",
       "js": "states.js",
       "note": "Conservez une hauteur minimale constante sur le conteneur .st-body pour éviter tout décalage lors de la transition chargement -> données."
-    }
+    },
+    "controls": [
+      {"id": "reflet", "label": "Reflet pendant le chargement", "type": "segmented", "default": "passe", "options": [{"value": "passe", "label": "Passe trois fois"}, {"value": "fixe", "label": "Immobile", "css": ".st-skel::after{animation:none !important;opacity:0 !important}"}, {"value": "lent", "label": "Lent", "css": ".st-skel::after{animation-duration:3.2s !important}"}]},
+      {"id": "hauteur", "label": "Hauteur réservée", "type": "range", "min": 160, "max": 320, "step": 8, "default": 184, "unit": "px", "css": ".st-body{min-height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi de la fiche", "type": "range", "min": 0, "max": 32, "step": 2, "default": 14, "unit": "px", "css": ".st-wrap{border-radius:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "settings-page",
@@ -1480,7 +1697,13 @@ window.COMPONENT_CATALOG = [
       "css": "settings.css",
       "js": "settings.js",
       "note": "Chaque [data-block] suit ses modifications non enregistrées indépendamment ; la zone de danger exige la saisie exacte du nom de l'espace."
-    }
+    },
+    "controls": [
+      {"id": "menu", "label": "Place du menu", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "À gauche"}, {"value": "haut", "label": "En haut", "css": ".st-shell{grid-template-columns:1fr !important}.st-nav{flex-direction:row !important;flex-wrap:wrap !important;display:flex !important}"}]},
+      {"id": "ligne", "label": "Hauteur du menu", "type": "range", "min": 40, "max": 64, "step": 2, "default": 44, "unit": "px", "css": ".st-link{min-height:$px !important}"},
+      {"id": "bloc", "label": "Espace entre les blocs", "type": "range", "min": 8, "max": 48, "step": 2, "default": 18, "unit": "px", "css": ".st-scroll{gap:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "map-list-split",
@@ -1505,10 +1728,16 @@ window.COMPONENT_CATALOG = [
       "css": "maplist.css",
       "js": "maplist.js",
       "note": "Remplacez PLACES par vos coordonnées : la liste garde la main au clavier, les repères SVG se synchronisent et mobile bascule liste/carte."
-    }
+    },
+    "controls": [
+      {"id": "partage", "label": "Partage", "type": "segmented", "default": "egal", "options": [{"value": "egal", "label": "Moitié moitié"}, {"value": "liste", "label": "Liste large", "css": ".ml-split{grid-template-columns:minmax(0,2fr) minmax(0,1fr) !important}"}, {"value": "carte", "label": "Carte large", "css": ".ml-split{grid-template-columns:minmax(0,1fr) minmax(0,2fr) !important}"}]},
+      {"id": "ligne", "label": "Espace des lieux", "type": "range", "min": 4, "max": 24, "step": 1, "default": 10, "unit": "px", "css": ".ml-item{padding-block:$px !important}"},
+      {"id": "rayon", "label": "Arrondi de la carte", "type": "range", "min": 0, "max": 32, "step": 2, "default": 0, "unit": "px", "css": ".ml-map{border-radius:$px !important}"}
+    ]
   },
   {
     "slug": "mega-menu",
+    "carte": [2, 3, 460],
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Méga-menu",
@@ -1530,7 +1759,10 @@ window.COMPONENT_CATALOG = [
       "css": "megamenu.css",
       "js": "megamenu.js",
       "note": "Associez chaque [data-menu-btn] à son [data-menu-panel] par nom : clic, clavier, délai de tolérance au survol et repli mobile en accordéon sont gérés."
-    }
+    },
+    "parts": [{"fr": "Barre de navigation", "en": "navbar", "sel": ".mm-bar"}, {"fr": "Déclencheur", "en": "menu trigger", "sel": ".mm-trigger"}, {"fr": "Panneau déroulant", "en": "dropdown panel", "sel": ".mm-panel"}, {"fr": "Colonne de liens", "en": "link column", "sel": ".mm-col"}, {"fr": "Tiroir mobile", "en": "mobile drawer"}],
+    "controls": [{"id": "colonnes", "label": "Colonnes", "type": "segmented", "default": "trois", "options": [{"value": "trois", "label": "Trois"}, {"value": "deux", "label": "Deux", "css": ".mm-cols{grid-template-columns:repeat(2,minmax(0,1fr)) !important}"}]}, {"id": "aides", "label": "Phrase sous chaque lien", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".mm-item span{display:none !important}"}, {"id": "air", "label": "Espace du panneau", "type": "range", "min": 8, "max": 44, "step": 2, "default": 18, "unit": "px", "css": ".mm-panel{padding:$px !important}"}],
+    "montre": ".mm-trigger"
   },
   {
     "slug": "inline-sparkline",
@@ -1556,7 +1788,12 @@ window.COMPONENT_CATALOG = [
       "css": "sparkline.css",
       "js": "sparkline.js",
       "note": "Posez <button data-sparkline data-values=\"...\" data-periods=\"...\"> dans le texte : le SVG 1em, le résumé aria-label et le tableau de détail sont générés automatiquement."
-    }
+    },
+    "controls": [
+      {"id": "trait", "label": "Épaisseur du trait", "type": "range", "min": 1, "max": 6, "step": 0.5, "default": 2, "unit": "px", "css": ".sp-path{stroke-width:$px !important}"},
+      {"id": "largeur", "label": "Largeur de la courbe", "type": "range", "min": 2, "max": 9, "step": 0.5, "default": 4, "unit": "em", "css": ".sp-svg{width:$em !important}"},
+      {"id": "point", "label": "Dernier point", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".sp-dot{display:none !important}"}
+    ]
   },
   {
     "slug": "what-if-slider",
@@ -1582,7 +1819,13 @@ window.COMPONENT_CATALOG = [
       "css": "slider.css",
       "js": "slider.js",
       "note": "Réglez data-target et data-base-save sur .whatif[data-whatif] ; la trajectoire actuelle reste en pointillés pour comparer immédiatement."
-    }
+    },
+    "controls": [
+      {"id": "trait", "label": "Épaisseur des courbes", "type": "range", "min": 1, "max": 8, "step": 0.5, "default": 3, "unit": "px", "css": ".wi-sim-path{stroke-width:$px !important}"},
+      {"id": "base", "label": "Courbe actuelle", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".wi-base-path{display:none !important}"},
+      {"id": "objectif", "label": "Ligne d’objectif", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".wi-goal-line,.wi-goal{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "waffle-chart",
@@ -1608,7 +1851,12 @@ window.COMPONENT_CATALOG = [
       "css": "waffle.css",
       "js": "waffle.js",
       "note": "Renseignez RAW (1 à 4 catégories) : apportion100() garantit exactement 100 carrés par la méthode du plus fort reste et relie chaque bouton de légende à la grille."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi des cases", "type": "range", "min": 0, "max": 16, "step": 1, "default": 3, "unit": "px", "css": ".wf-cell{border-radius:$px !important}"},
+      {"id": "ecart", "label": "Espace entre les cases", "type": "range", "min": 0, "max": 10, "step": 1, "default": 4, "unit": "px", "css": ".wf-grid{gap:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "diverging-bars",
@@ -1634,7 +1882,12 @@ window.COMPONENT_CATALOG = [
       "css": "diverging.css",
       "js": "diverging.js",
       "note": "Modifiez ROWS et MAX : l'axe central, le tri par écart ou d'origine et la lecture signée (+ / −) en texte sont générés automatiquement."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Épaisseur des barres", "type": "range", "min": 6, "max": 30, "step": 2, "default": 16, "unit": "px", "css": ".dv-track{height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 14, "step": 1, "default": 3, "unit": "px", "css": ".dv-bar{border-radius:$px !important}"},
+      {"id": "couleurs", "label": "Couleurs du signe", "type": "segmented", "default": "usage", "options": [{"value": "usage", "label": "Vert et rouge"}, {"value": "daltonien", "label": "Bleu et orange", "css": ".dv-bar.is-pos{background:#2f6fde !important}.dv-bar.is-neg{background:#c2570c !important}.dv-val.is-pos{color:light-dark(#1f57bd,#8fb6ff) !important}.dv-val.is-neg{color:light-dark(#a34708,#ffb07a) !important}"}]}
+    ]
   },
   {
     "slug": "quota-forecast",
@@ -1660,7 +1913,13 @@ window.COMPONENT_CATALOG = [
       "css": "quota.css",
       "js": "quota.js",
       "note": "Passez consommation actuelle, quota et rythme journalier (fenêtre 7 ou 14 j) : l'état (dans les clous / à surveiller / dépassement) et la date estimée s'actualisent dans la phrase."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Épaisseur de la jauge", "type": "range", "min": 8, "max": 48, "step": 2, "default": 18, "unit": "px", "css": ".qf-meter{height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 24, "step": 2, "default": 24, "unit": "px", "css": ".qf-meter{border-radius:$px !important}"},
+      {"id": "echelle", "label": "Échelle chiffrée", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".qf-scale{display:none !important}"},
+      {"id": "phrase", "label": "Phrase de prévision", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".qf-sentence{display:none !important}"}
+    ]
   },
   {
     "slug": "total-breakdown",
@@ -1686,7 +1945,13 @@ window.COMPONENT_CATALOG = [
       "css": "breakdown.css",
       "js": "breakdown.js",
       "note": "Passez DISPLAYED_TOTAL et PARTS : le tableau trie les postes par montant décroissant, trace les barres et vérifie l'écart éventuel avec le total affiché."
-    }
+    },
+    "controls": [
+      {"id": "montant", "label": "Taille du montant", "type": "range", "min": 22, "max": 72, "step": 2, "default": 32, "unit": "px", "css": ".tb-amount{font-size:$px !important}"},
+      {"id": "barre", "label": "Épaisseur des parts", "type": "range", "min": 3, "max": 20, "step": 1, "default": 8, "unit": "px", "css": ".tb-bar-track{height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 32, "step": 2, "default": 14, "unit": "px", "css": ".tb-card{border-radius:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "percentile-strip",
@@ -1703,16 +1968,22 @@ window.COMPONENT_CATALOG = [
     "what": "Une bande horizontale de points (un par personne, magasin ou mois), une zone « habituelle » (du 25e au 75e centile) et le point de l'utilisateur mis en avant avec une phrase : « Plus élevé que 82 % des foyers comparables ».",
     "use": "Comparer une valeur à un groupe : consommation, prix, performance, délai.",
     "avoid": "Groupe de moins de 20 valeurs ; comparaison à un groupe non comparable (le dire).",
-    "phone": "Bande pleine largeur ; la phrase au-dessus ; toucher un point affiche sa valeur.",
+    "phone": "Bande pleine largeur ; la phrase au-dessus ; toucher ou glisser sur la bande affiche le point le plus proche.",
     "reduced": "Points placés d'emblée, sans regroupement animé.",
-    "keyboard": "Résumé textuel ; flèches pour passer de point en point si l'exploration est utile.",
+    "keyboard": "Résumé textuel ; la bande est un curseur : flèches pour passer de point en point, Début et Fin pour les extrêmes.",
     "note": "Comportement attendu : points empilés sans chevauchement (essaim simple) ; centiles calculés et écrits ; jamais de donnée personnelle d'autrui affichée.",
     "issue": 43,
     "code": {
       "css": "strip.css",
       "js": "strip.js",
       "note": "Alimentez VALUES (au moins 20 valeurs anonymisées) et YOU_INDEX : les quartiles P25/P50/P75 et l'essaim sans chevauchement sont calculés automatiquement."
-    }
+    },
+    "controls": [
+      {"id": "point", "label": "Taille des points", "type": "range", "min": 6, "max": 20, "step": 1, "default": 12, "unit": "px", "css": ".ps-dot:not(.is-you){width:$px !important;height:$px !important}"},
+      {"id": "vous", "label": "Taille de votre point", "type": "range", "min": 10, "max": 34, "step": 2, "default": 16, "unit": "px", "css": ".ps-dot.is-you{width:$px !important;height:$px !important}"},
+      {"id": "zone", "label": "Zone habituelle", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".ps-iqr{visibility:hidden !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "status-history",
@@ -1738,7 +2009,12 @@ window.COMPONENT_CATALOG = [
       "css": "status-history.css",
       "js": "status-history.js",
       "note": "Chaque barrette est un bouton role='option' navigable aux flèches, avec hauteur + hachures sur ralentissement + détail en dessous."
-    }
+    },
+    "controls": [
+      {"id": "ecart", "label": "Espace entre les jours", "type": "range", "min": 0, "max": 7, "step": 1, "default": 3, "unit": "px", "css": ".sh-bars{gap:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 10, "step": 1, "default": 3, "unit": "px", "css": ".sh-bar{border-radius:$px !important}"},
+      {"id": "couleurs", "label": "Couleurs", "type": "segmented", "default": "usage", "options": [{"value": "usage", "label": "D’origine"}, {"value": "daltonien", "label": "Bleu et orange", "css": ".sh{--sh-ok:#2f6fde !important;--sh-warn:#c2570c !important;--sh-down:#7a1f4b !important}"}]}
+    ]
   },
   {
     "slug": "overview-detail",
@@ -1764,7 +2040,13 @@ window.COMPONENT_CATALOG = [
       "css": "overview.css",
       "js": "overview.js",
       "note": "Alimentez DATA : la fenêtre du bas se glisse à la souris/doigt ou aux flèches (Maj + flèches pour redimensionner) et met la courbe principale à jour."
-    }
+    },
+    "controls": [
+      {"id": "trait", "label": "Épaisseur de la courbe", "type": "range", "min": 1, "max": 6, "step": 0.5, "default": 2.5, "unit": "px", "css": ".od-main-svg path{stroke-width:$px !important}"},
+      {"id": "mini", "label": "Hauteur de la vue d’ensemble", "type": "range", "min": 36, "max": 110, "step": 2, "default": 54, "unit": "px", "css": ".od-mini-wrap{height:$px !important}"},
+      {"id": "aide", "label": "Phrase d’aide", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".od-hint{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "small-multiples",
@@ -1790,10 +2072,16 @@ window.COMPONENT_CATALOG = [
       "css": "multiples.css",
       "js": "multiples.js",
       "note": "Renseignez PERIODS et SERIES : le tri par dernière valeur, l'échelle commune par défaut et le curseur synchronisé souris/clavier sont prêts."
-    }
+    },
+    "controls": [
+      {"id": "colonnes", "label": "Colonnes", "type": "segmented", "default": "trois", "options": [{"value": "trois", "label": "Trois"}, {"value": "deux", "label": "Deux", "css": ".sm-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}"}, {"value": "six", "label": "Six", "css": ".sm-grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important}"}]},
+      {"id": "trait", "label": "Épaisseur des courbes", "type": "range", "min": 1, "max": 6, "step": 0.5, "default": 2, "unit": "px", "css": ".sm-path{stroke-width:$px !important}"},
+      {"id": "bornes", "label": "Dates de début et de fin", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichées", "offLabel": "Masquées", "css": ".sm-tile-foot{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
-    "slug": "annotated-story",
+    "slug": "annotated-story", "defile": true,
     "family": "Comprendre une donnée",
     "status": "ready",
     "name": "Graphique raconté pas à pas",
@@ -1816,7 +2104,12 @@ window.COMPONENT_CATALOG = [
       "css": "story.css",
       "js": "story.js",
       "note": "Écrivez les étapes dans le HTML avec data-range=\"debut,fin\" et data-focus ; le script surligne la zone et laisse « Tout voir » libérer l'ensemble."
-    }
+    },
+    "controls": [
+      {"id": "place", "label": "Place du récit", "type": "segmented", "default": "droite", "options": [{"value": "droite", "label": "À droite"}, {"value": "gauche", "label": "À gauche", "css": ".as-chart-wrap{order:2 !important}"}, {"value": "dessous", "label": "Dessous", "css": ".as-layout{grid-template-columns:1fr !important}"}]},
+      {"id": "trait", "label": "Épaisseur de la courbe", "type": "range", "min": 1, "max": 6, "step": 0.5, "default": 2.5, "unit": "px", "css": ".as-svg path{stroke-width:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "treemap-drill",
@@ -1842,7 +2135,12 @@ window.COMPONENT_CATALOG = [
       "css": "treemap.css",
       "js": "treemap.js",
       "note": "Alimentez l'arbre TREE sur 2 ou 3 niveaux : la mise en page binaire sur ordinateur et la liste triée sur mobile lisent exactement les mêmes données."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Hauteur", "type": "range", "min": 200, "max": 460, "step": 10, "default": 260, "unit": "px", "css": ".tm-canvas{height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi des blocs", "type": "range", "min": 0, "max": 28, "step": 2, "default": 8, "unit": "px", "css": ".tm-box{border-radius:$px !important}"},
+      {"id": "nom", "label": "Taille des noms", "type": "range", "min": 13, "max": 24, "step": 1, "default": 15, "unit": "px", "css": ".tm-box-name{font-size:$px !important}"}
+    ]
   },
   {
     "slug": "semantic-zoom-timeline",
@@ -1868,7 +2166,12 @@ window.COMPONENT_CATALOG = [
       "css": "timeline.css",
       "js": "timeline.js",
       "note": "Renseignez EVENTS (30+ jalons datés) : le composant regroupe par année, mois ou jour selon le zoom (+ / − ou clic sur un groupe)."
-    }
+    },
+    "controls": [
+      {"id": "hauteur", "label": "Hauteur des groupes", "type": "range", "min": 64, "max": 160, "step": 4, "default": 84, "unit": "px", "css": ".szt-item{min-height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 28, "step": 2, "default": 8, "unit": "px", "css": ".szt-item{border-radius:$px !important}"},
+      {"id": "meta", "label": "Jalons", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichés", "offLabel": "Masqués", "css": ".szt-item-meta{display:none !important}"}
+    ]
   },
   {
     "slug": "version-diff",
@@ -1894,7 +2197,12 @@ window.COMPONENT_CATALOG = [
       "css": "diff.css",
       "js": "diff.js",
       "note": "Insère tout le texte en textContent avec signes + et − ; les touches N et P sautent d'un changement à l'autre avec annonce aria-live."
-    }
+    },
+    "controls": [
+      {"id": "couleurs", "label": "Couleurs", "type": "segmented", "default": "usage", "options": [{"value": "usage", "label": "Vert et rouge"}, {"value": "daltonien", "label": "Bleu et orange", "css": ".vd-card{--vd-add:#2f6fde !important;--vd-del:#c2570c !important}"}]},
+      {"id": "texte", "label": "Taille du texte", "type": "range", "min": 13, "max": 20, "step": 1, "default": 14, "unit": "px", "css": ".vd-cell{font-size:$px !important}"},
+      {"id": "ecart", "label": "Espace entre les lignes", "type": "range", "min": 0, "max": 20, "step": 2, "default": 6, "unit": "px", "css": ".vd-rows{gap:$px !important}"}
+    ]
   },
   {
     "slug": "data-freshness",
@@ -1920,10 +2228,16 @@ window.COMPONENT_CATALOG = [
       "css": "freshness.css",
       "js": "freshness.js",
       "note": "Passez l'âge en minutes dans data-age-min sur [data-freshness] ; les états À jour / À vérifier / Périmé basculent automatiquement."
-    }
+    },
+    "controls": [
+      {"id": "forme", "label": "Forme du badge", "type": "segmented", "default": "pastille", "options": [{"value": "pastille", "label": "Pastille"}, {"value": "carre", "label": "Carré", "css": ".fresh-badge{border-radius:4px !important}"}, {"value": "nu", "label": "Sans fond", "css": ".fresh-badge{background:none !important;border-color:transparent !important;padding-inline:0 !important}"}]},
+      {"id": "texte", "label": "Taille du texte", "type": "range", "min": 12, "max": 20, "step": 1, "default": 14, "unit": "px", "css": ".fresh-badge{font-size:$px !important}"},
+      {"id": "bouton", "label": "Bouton Actualiser", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".fresh-btn{display:none !important}"}
+    ]
   },
   {
     "slug": "reading-map",
+    "defile": true,
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Sommaire qui suit la lecture",
@@ -1946,10 +2260,13 @@ window.COMPONENT_CATALOG = [
       "css": "reading.css",
       "js": "reading.js",
       "note": "Le script lit les h2[id] dans [data-reader], estime la durée à 230 mots/min et met à jour aria-current=\"location\" ainsi que les barres de progression."
-    }
+    },
+    "parts": [{"fr": "Sommaire suivi", "en": "scrollspy table of contents", "sel": ".rm-aside"}, {"fr": "Section en cours", "en": "active section", "sel": ".rm-toc [aria-current]"}, {"fr": "Avancement", "en": "reading progress", "sel": ".rm-toc"}],
+    "controls": [{"id": "cote", "label": "Place du sommaire", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "À gauche"}, {"value": "droite", "label": "À droite", "css": ".rm-shell{grid-template-columns:minmax(0,1fr) 230px !important}.rm-aside{order:2 !important}"}]}, {"id": "texte", "label": "Taille du texte lu", "type": "range", "min": 14, "max": 22, "step": 1, "default": 15, "unit": "px", "css": ".rm-reader p{font-size:$px !important}"}, {"id": "barre", "label": "Épaisseur de l’avancement", "type": "range", "min": 2, "max": 12, "step": 1, "default": 3, "unit": "px", "css": ".rm-bar{height:$px !important}"}, {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}]
   },
   {
     "slug": "notch-dock",
+    "carte": [1, 3, 400],
     "family": "Se repérer et naviguer",
     "status": "ready",
     "name": "Dock latéral en encoche",
@@ -1973,89 +2290,8 @@ window.COMPONENT_CATALOG = [
       "js": "notch-dock.js",
       "note": "Réglez data-side (left|right), data-mag (facteur loupe), data-satellite (true|false) et data-surface (obsidian|surface|accent) sur [data-notch-dock], ainsi que --nd-shoulder et --nd-icon en CSS."
     },
-    "controls": [
-      {
-        "id": "side",
-        "label": "Bord d'ancrage",
-        "type": "segmented",
-        "target": "[data-notch-dock]",
-        "attr": "data-side",
-        "default": "left",
-        "options": [
-          { "value": "left", "label": "Gauche" },
-          { "value": "right", "label": "Droite" }
-        ]
-      },
-      {
-        "id": "surface",
-        "label": "Finition de l'encoche",
-        "type": "segmented",
-        "target": "[data-notch-dock]",
-        "attr": "data-surface",
-        "default": "obsidian",
-        "options": [
-          { "value": "obsidian", "label": "Obsidienne" },
-          { "value": "surface", "label": "Surface du site" },
-          { "value": "accent", "label": "Couleur accent" }
-        ]
-      },
-      {
-        "id": "mag",
-        "label": "Effet loupe",
-        "type": "segmented",
-        "target": "[data-notch-dock]",
-        "attr": "data-mag",
-        "default": "1.32",
-        "options": [
-          { "value": "1.0", "label": "Aucun" },
-          { "value": "1.22", "label": "Subtil" },
-          { "value": "1.32", "label": "Standard" },
-          { "value": "1.48", "label": "Appuyé" }
-        ]
-      },
-      {
-        "id": "shoulder",
-        "label": "Arrondis inversés",
-        "type": "range",
-        "target": ":root",
-        "cssVar": "--nd-shoulder",
-        "unit": "px",
-        "default": 18,
-        "min": 8,
-        "max": 30,
-        "step": 2
-      },
-      {
-        "id": "iconSize",
-        "label": "Taille des icônes",
-        "type": "range",
-        "target": ":root",
-        "cssVar": "--nd-icon",
-        "unit": "px",
-        "default": 42,
-        "min": 36,
-        "max": 52,
-        "step": 2
-      },
-      {
-        "id": "satellite",
-        "label": "Bulle détachée",
-        "type": "toggle",
-        "target": "[data-notch-dock]",
-        "attr": "data-satellite",
-        "default": "true",
-        "onValue": "true",
-        "offValue": "false",
-        "onLabel": "Affichée",
-        "offLabel": "Masquée"
-      },
-      {
-        "id": "accent",
-        "label": "Couleur accent de l'encoche",
-        "type": "accent",
-        "default": "default"
-      }
-    ]
+    "parts": [{"fr": "Rail latéral", "en": "side rail", "sel": ".nd-wrap"}, {"fr": "Encoche", "en": "notch", "sel": ".nd-notch"}, {"fr": "Action détachée", "en": "satellite action", "sel": ".nd-satellite"}],
+    "controls": [{"id": "side", "label": "Bord d'ancrage", "type": "segmented", "target": "[data-notch-dock]", "attr": "data-side", "default": "left", "options": [{"value": "left", "label": "Gauche"}, {"value": "right", "label": "Droite"}]}, {"id": "surface", "label": "Finition de l'encoche", "type": "segmented", "target": "[data-notch-dock]", "attr": "data-surface", "default": "obsidian", "options": [{"value": "obsidian", "label": "Obsidienne"}, {"value": "surface", "label": "Surface du site"}, {"value": "accent", "label": "Couleur accent"}]}, {"id": "mag", "label": "Effet loupe", "type": "segmented", "target": "[data-notch-dock]", "attr": "data-mag", "default": "1.32", "options": [{"value": "1.0", "label": "Aucun"}, {"value": "1.22", "label": "Subtil"}, {"value": "1.32", "label": "Standard"}, {"value": "1.48", "label": "Appuyé"}]}, {"id": "shoulder", "label": "Arrondis inversés", "type": "range", "target": ":root", "cssVar": "--nd-shoulder", "unit": "px", "default": 18, "min": 8, "max": 30, "step": 2}, {"id": "iconSize", "label": "Taille des icônes", "type": "range", "target": ":root", "cssVar": "--nd-icon", "unit": "px", "default": 42, "min": 36, "max": 52, "step": 2}, {"id": "satellite", "label": "Bulle détachée", "type": "toggle", "target": "[data-notch-dock]", "attr": "data-satellite", "default": "true", "onValue": "true", "offValue": "false", "onLabel": "Affichée", "offLabel": "Masquée"}, {"id": "accent", "label": "Couleur accent de l'encoche", "type": "accent", "default": "default"}]
   },
   {
     "slug": "corner-cutout-card",
@@ -2083,76 +2319,16 @@ window.COMPONENT_CATALOG = [
       "note": "Réglez data-action (check|close), data-corner (top-left|top-right) et data-outline (true|false) sur .cc-card[data-corner-cutout], et ajustez --cc-gap ou --cc-shoulder en CSS."
     },
     "controls": [
-      {
-        "id": "action",
-        "label": "Bouton d'angle",
-        "type": "segmented",
-        "target": "[data-corner-cutout]",
-        "attr": "data-action",
-        "default": "check",
-        "options": [
-          { "value": "check", "label": "Coche (✓)" },
-          { "value": "close", "label": "Croix fermer (×)" }
-        ]
-      },
-      {
-        "id": "corner",
-        "label": "Angle de l'encoche",
-        "type": "segmented",
-        "target": "[data-corner-cutout]",
-        "attr": "data-corner",
-        "default": "top-left",
-        "options": [
-          { "value": "top-left", "label": "Haut gauche" },
-          { "value": "top-right", "label": "Haut droite" }
-        ]
-      },
-      {
-        "id": "gap",
-        "label": "Jeu autour du bouton",
-        "type": "range",
-        "target": ":root",
-        "cssVar": "--cc-gap",
-        "unit": "px",
-        "default": 7,
-        "min": 4,
-        "max": 16,
-        "step": 1
-      },
-      {
-        "id": "shoulder",
-        "label": "Arrondi d'épaule (S)",
-        "type": "range",
-        "target": ":root",
-        "cssVar": "--cc-shoulder",
-        "unit": "px",
-        "default": 14,
-        "min": 6,
-        "max": 24,
-        "step": 2
-      },
-      {
-        "id": "outline",
-        "label": "Liseré extérieur",
-        "type": "toggle",
-        "target": "[data-corner-cutout]",
-        "attr": "data-outline",
-        "default": "true",
-        "onValue": "true",
-        "offValue": "false",
-        "onLabel": "Affiché",
-        "offLabel": "Masqué"
-      },
-      {
-        "id": "accent",
-        "label": "Couleur de sélection",
-        "type": "accent",
-        "default": "default"
-      }
+      {"id": "action", "label": "Bouton d'angle", "type": "segmented", "target": "[data-corner-cutout]", "attr": "data-action", "default": "check", "options": [{"value": "check", "label": "Coche (✓)"}, {"value": "close", "label": "Croix fermer (×)"}]},
+      {"id": "corner", "label": "Angle de l'encoche", "type": "segmented", "target": "[data-corner-cutout]", "attr": "data-corner", "default": "top-left", "options": [{"value": "top-left", "label": "Haut gauche"}, {"value": "top-right", "label": "Haut droite"}]},
+      {"id": "gap", "label": "Jeu autour du bouton", "type": "range", "target": ":root", "cssVar": "--cc-gap", "unit": "px", "default": 7, "min": 4, "max": 16, "step": 1},
+      {"id": "shoulder", "label": "Arrondi d'épaule (S)", "type": "range", "target": ":root", "cssVar": "--cc-shoulder", "unit": "px", "default": 14, "min": 6, "max": 24, "step": 2},
+      {"id": "outline", "label": "Liseré extérieur", "type": "toggle", "target": "[data-corner-cutout]", "attr": "data-outline", "default": "true", "onValue": "true", "offValue": "false", "onLabel": "Affiché", "offLabel": "Masqué"},
+      {"id": "accent", "label": "Couleur de sélection", "type": "accent", "default": "default"}
     ]
   },
   {
-    "slug": "gooey-menu",
+    "slug": "gooey-menu", "carte": [1, 3, 400],
     "family": "Donner du caractère",
     "status": "ready",
     "name": "Menu goutte (Liquid Design / Metaballs)",
@@ -2242,7 +2418,13 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "hist.css",
       "note": "Sans JS : une <rect> par tranche (hauteur proportionnelle au nombre), la classe is-focus sur la tranche mise en avant, la médiane en <line class=\"median\">. Gardez la base à zéro et des tranches de même largeur. Remplissez le tableau avec les mêmes valeurs."
-    }
+    },
+    "controls": [
+      {"id": "ecart", "label": "Espace entre les barres", "type": "range", "min": 0, "max": 10, "step": 1, "default": 0, "unit": "px", "css": ".hist rect:not(.is-focus){stroke:var(--ui-bg,#fff) !important;stroke-width:$px !important}"},
+      {"id": "mediane", "label": "Médiane", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".hist .median,.hist svg .t-strong{display:none !important}"},
+      {"id": "axe", "label": "Ligne de base", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".hist .axis{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "scatter-plot",
@@ -2263,7 +2445,13 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "scat.css",
       "note": "Sans JS : un <circle> par point (cx, cy calculés sur l'échelle), la droite en <line class=\"trend\">, is-focus sur le point à nommer. Écrivez la corrélation dans le résumé : « le loyer croît d'environ 8 € par m² ». Corrélation n'est pas causalité."
-    }
+    },
+    "controls": [
+      {"id": "point", "label": "Taille des points", "type": "range", "min": 2, "max": 12, "step": 0.5, "default": 5, "unit": "px", "css": ".scat circle{r:$px !important}"},
+      {"id": "opacite", "label": "Force des points", "type": "range", "min": 20, "max": 100, "step": 5, "default": 100, "unit": "%", "css": ".scat circle:not(.is-focus){opacity:calc($ / 100) !important}"},
+      {"id": "tendance", "label": "Droite de tendance", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichée", "offLabel": "Masquée", "css": ".scat .trend{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "donut-chart",
@@ -2284,7 +2472,12 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "ring.css",
       "note": "Sans JS : un <circle> par part avec stroke-dasharray = part × circonférence, décalé de la somme des parts précédentes. Triez de la plus grande à la plus petite, totalisez 100 %. Chaque part a son nom et sa valeur en texte."
-    }
+    },
+    "controls": [
+      {"id": "trait", "label": "Épaisseur de l’anneau", "type": "range", "min": 8, "max": 46, "step": 2, "default": 28, "unit": "px", "css": ".ring circle{stroke-width:$px !important}"},
+      {"id": "centre", "label": "Total au centre", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".ring svg .t-strong,.ring svg .t-muted{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "stacked-area-chart",
@@ -2305,7 +2498,13 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "area.css",
       "note": "Sans JS : un <polygon> par série (bord haut puis bord bas inversé), base à zéro, séries triées de la plus stable (en bas) à la plus variable. Nommez chaque bande directement, sans légende séparée."
-    }
+    },
+    "controls": [
+      {"id": "trait", "label": "Trait entre les canaux", "type": "range", "min": 0, "max": 6, "step": 0.5, "default": 1.5, "unit": "px", "css": ".area .aires polygon{stroke-width:$px !important}"},
+      {"id": "opacite", "label": "Force des couleurs", "type": "range", "min": 40, "max": 100, "step": 5, "default": 100, "unit": "%", "css": ".area .aires{opacity:calc($ / 100) !important}"},
+      {"id": "axes", "label": "Lignes de repère", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichées", "offLabel": "Masquées", "css": ".area .axis{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "gauge",
@@ -2326,7 +2525,13 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "gauge.css",
       "note": "Sans JS : deux arcs avec pathLength=\"100\", le trait plein a stroke-dasharray=\"<valeur> 100\". La cible est un trait au même angle. Écrivez toujours la valeur au centre et la cible en texte."
-    }
+    },
+    "controls": [
+      {"id": "trait", "label": "Épaisseur", "type": "range", "min": 6, "max": 34, "step": 2, "default": 18, "unit": "px", "css": ".gauge .trk,.gauge .val{stroke-width:$px !important}"},
+      {"id": "bouts", "label": "Extrémités", "type": "segmented", "default": "droit", "options": [{"value": "droit", "label": "Droites"}, {"value": "rond", "label": "Rondes", "css": ".gauge .trk,.gauge .val{stroke-linecap:round !important}"}]},
+      {"id": "objectif", "label": "Repère d’objectif", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".gauge .tgt{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "box-plot",
@@ -2347,7 +2552,13 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "box.css",
       "note": "Sans JS : une <rect class=\"bx\"> du Q1 au Q3, un trait de médiane, des moustaches min–max. Expliquez la lecture une fois (« la boîte contient la moitié des trajets ») et écrivez les médianes."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi des boîtes", "type": "range", "min": 0, "max": 14, "step": 1, "default": 3, "unit": "px", "css": ".box .bx{rx:$px !important}"},
+      {"id": "mediane", "label": "Épaisseur de la médiane", "type": "range", "min": 1, "max": 8, "step": 1, "default": 3, "unit": "px", "css": ".box .md{stroke-width:$px !important}"},
+      {"id": "axes", "label": "Lignes de repère", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".box .axis{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "tile-grid-map",
@@ -2368,7 +2579,13 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "map.css",
       "note": "Sans JS : une <g class=\"tile k1..k4\"> par région (positions en grille), 4 classes au plus, valeur écrite. Ce n'est pas une carte aux frontières réelles : dites-le dans la note."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi des régions", "type": "range", "min": 0, "max": 34, "step": 2, "default": 6, "unit": "px", "css": ".map .tile rect{rx:$px !important}"},
+      {"id": "valeurs", "label": "Taux dans les cases", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichés", "offLabel": "Masqués", "css": ".map .tile text:not(.t-strong){display:none !important}"},
+      {"id": "legende", "label": "Légende", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".map-leg{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "gantt-chart",
@@ -2389,7 +2606,13 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "gantt.css",
       "note": "Sans JS : une <rect class=\"tk\"> par tâche (x = début × largeur de semaine, largeur = durée), un <path class=\"dep\"> par dépendance, une ligne « aujourd'hui ». Écrivez les dépendances aussi dans le tableau."
-    }
+    },
+    "controls": [
+      {"id": "rayon", "label": "Arrondi des tâches", "type": "range", "min": 0, "max": 14, "step": 1, "default": 4, "unit": "px", "css": ".gantt .tk{rx:$px !important}"},
+      {"id": "liens", "label": "Dépendances", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichées", "offLabel": "Masquées", "css": ".gantt .dep{display:none !important}"},
+      {"id": "durees", "label": "Durées dans les barres", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichées", "offLabel": "Masquées", "css": ".gantt .in{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
   },
   {
     "slug": "network-graph",
@@ -2410,6 +2633,769 @@ window.COMPONENT_CATALOG = [
     "code": {
       "css": "net.css",
       "note": "Sans JS : un <circle> par nœud (position fixée à la main ou par un calcul hors ligne), une <line> par lien. Placez les nœuds pour limiter les croisements, écrivez chaque nom et listez tous les liens dans le tableau."
-    }
+    },
+    "controls": [
+      {"id": "noeuds", "label": "Taille des nœuds", "type": "range", "min": 60, "max": 170, "step": 5, "default": 100, "unit": "%", "css": ".net .nd{transform-box:fill-box !important;transform-origin:center !important;transform:scale(calc($ / 100)) !important}"},
+      {"id": "liens", "label": "Épaisseur des liens", "type": "range", "min": 1, "max": 8, "step": 0.5, "default": 2, "unit": "px", "css": ".net .ed{stroke-width:$px !important}"},
+      {"id": "trait", "label": "Dessin des liens", "type": "segmented", "default": "plein", "options": [{"value": "plein", "label": "Pleins"}, {"value": "tirets", "label": "Tirets", "css": ".net .ed{stroke-dasharray:6 5 !important}"}]},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
+  },
+  {
+    "slug": "ink-proof",
+    "family": "Donner du caractère",
+    "status": "ready",
+    "name": "Épreuve deux encres",
+    "terms": [
+      "overprint preview",
+      "sérigraphie",
+      "superposition",
+      "impression",
+      "affiche",
+      "risographie"
+    ],
+    "question": "Que produit la superposition de deux encres ?",
+    "twist": "Les deux calques du tirage se séparent à la demande. Leur rencontre produit un troisième ton.",
+    "what": "Retirer ou rétablir chaque passe sur une même affiche, du papier nu au tirage complet.",
+    "use": "Expliquer une technique d’impression ou explorer les couches d’une illustration.",
+    "avoid": "Bon à tirer colorimétrique ou page sans visuel à décomposer.",
+    "phone": "Le tirage précède les commandes, chacune sur une ligne.",
+    "reduced": "Les couches changent instantanément.",
+    "keyboard": "Tab puis Espace ou Entrée. Les boutons exposent leur état et une phrase décrit le résultat.",
+    "code": {
+      "css": "ink-proof.css",
+      "js": "ink-proof.js",
+      "note": "Remplacer les tracés SVG en conservant les couples data-ink et data-pass. Le papier reste clair dans les deux thèmes."
+    },
+    "controls": [
+      {"id": "calage", "label": "Décalage du rouge", "type": "range", "min": -14, "max": 14, "step": 1, "default": 0, "unit": "px", "css": ".proof [data-pass=\"red\"]{transform:translate($px,calc($px * .6)) !important}"},
+      {"id": "melange", "label": "Superposition", "type": "segmented", "default": "encre", "options": [{"value": "encre", "label": "Encres mêlées"}, {"value": "opaque", "label": "Opaque", "css": ".proof [data-pass]{mix-blend-mode:normal !important}"}]},
+      {"id": "papier", "label": "Papier", "type": "segmented", "default": "creme", "options": [{"value": "creme", "label": "D’origine"}, {"value": "gris", "label": "Recyclé", "css": ".proof-print{background:#d9d3c3 !important}"}, {"value": "jaune", "label": "Jaune", "css": ".proof-print{background:#ffe27a !important}"}]}
+    ]
+  },
+  {
+    "slug": "batch-scale",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Pesée par fournée",
+    "terms": [
+      "recipe scaler",
+      "recette",
+      "pain",
+      "portions",
+      "ingrédients",
+      "quantités",
+      "boulangerie"
+    ],
+    "question": "Que faut-il peser pour toute la fournée ?",
+    "twist": "La liste de pesée et la masse totale changent ensemble, sans perdre les unités.",
+    "what": "Ajouter ou retirer un pain entre 1 et 24. Les quatre pesées sont calculées depuis la recette unitaire.",
+    "use": "Adapter des quantités proportionnelles, portions ou fournitures par lot.",
+    "avoid": "Températures, temps de cuisson et quantités non linéaires.",
+    "phone": "Deux commandes entourent le nombre de pains. Les masses restent alignées à droite.",
+    "reduced": "Le retour de pression est supprimé.",
+    "keyboard": "Tab puis Entrée ou Espace. Les bornes sont annoncées et le bilan est lu après chaque modification.",
+    "code": {
+      "css": "batch-scale.css",
+      "js": "batch-scale.js",
+      "note": "Renseigner data-grams par pain et data-count pour la fournée initiale. Les valeurs sont fictives."
+    },
+    "controls": [
+      {"id": "bouton", "label": "Taille des boutons − et +", "type": "range", "min": 44, "max": 72, "step": 4, "default": 48, "unit": "px", "css": ".batch button{width:$px !important;height:$px !important}"},
+      {"id": "poids", "label": "Taille des poids", "type": "range", "min": 14, "max": 26, "step": 1, "default": 18, "unit": "px", "css": ".batch dd{font-size:$px !important}"},
+      {"id": "conduite", "label": "Points de conduite", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".batch dl div::before{display:none !important}"}
+    ]
+  },
+  {
+    "slug": "seat-map",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Plan de salle",
+    "terms": [
+      "seat picker",
+      "cinéma",
+      "places",
+      "fauteuils",
+      "billet",
+      "réservation",
+      "sièges"
+    ],
+    "question": "Quelles places voisines restent libres ?",
+    "twist": "Le vide dessine l’allée et les numéros retenus suivent le prix du billet.",
+    "what": "Choisir ou retirer une place parmi trois rangées de cinq. Les places occupées sont barrées et le total est recalculé.",
+    "use": "Petite salle numérotée ou choix de postes proches.",
+    "avoid": "Très grandes salles sans recherche par rangée ou confirmation de réservation sans serveur.",
+    "phone": "Les cinq sièges de chaque rangée restent dans le même ordre de part et d’autre de l’allée.",
+    "reduced": "Aucun déplacement à la pression.",
+    "keyboard": "Tab passe les places occupées. Entrée ou Espace change la sélection. Le récapitulatif annonce numéros et total.",
+    "code": {
+      "css": "seat-map.css",
+      "js": "seat-map.js",
+      "note": "Renseigner data-rows et data-taken, séparés par des espaces. Tarif fictif unique de 8 €. Aucune place bloquée."
+    },
+    "controls": [
+      {"id": "siege", "label": "Hauteur des sièges", "type": "range", "min": 44, "max": 68, "step": 2, "default": 46, "unit": "px", "css": ".seats-map button{height:$px !important}"},
+      {"id": "dossier", "label": "Arrondi du dossier", "type": "range", "min": 0, "max": 28, "step": 2, "default": 14, "unit": "px", "css": ".seats-map button{border-radius:$px $px 4px 4px !important}"},
+      {"id": "ecran", "label": "Repère de l’écran", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".seats-screen{display:none !important}"}
+    ]
+  },
+  {
+    "slug": "transfer-margin",
+    "family": "Comprendre une donnée",
+    "status": "ready",
+    "name": "Marge de correspondance",
+    "terms": [
+      "transfer buffer",
+      "train",
+      "horaire",
+      "retard",
+      "correspondance",
+      "trajet",
+      "marge"
+    ],
+    "question": "Avec ce retard, reste-t-il du temps pour changer de quai ?",
+    "twist": "Le temps de marche occupe six minutes réelles sur le même axe que les deux trains.",
+    "what": "Simuler un retard de 0 à 20 minutes. Comparer l’arrivée à pied au départ fixe de 18 h 16. Distinguer marge positive, nulle et départ manqué.",
+    "use": "Expliquer un délai incompressible et un seuil de bascule.",
+    "avoid": "Prédiction en direct ou promesse de correspondance garantie.",
+    "phone": "Les trois horaires restent lisibles au-dessus du curseur tactile.",
+    "reduced": "Les repères suivent la valeur sans animation.",
+    "keyboard": "Flèches par minute, Début et Fin aux bornes. Le bilan est annoncé à chaque changement.",
+    "code": {
+      "css": "transfer-margin.css",
+      "js": "transfer-margin.js",
+      "note": "Exemple local de 18 h 00 à 18 h 26. Conserver un axe commun pour les trois repères et adapter les horaires ensemble."
+    },
+    "controls": [
+      {"id": "rail", "label": "Épaisseur des voies", "type": "range", "target": ":root", "cssVar": "--rail", "unit": "px", "default": 5, "min": 2, "max": 10, "step": 1},
+      {"id": "train", "label": "Taille des repères", "type": "range", "min": 10, "max": 30, "step": 2, "default": 14, "unit": "px", "css": ".transfer-track span::after{width:$px !important;height:$px !important}"},
+      {"id": "heure", "label": "Taille des heures", "type": "range", "min": 14, "max": 34, "step": 1, "default": 18, "unit": "px", "css": ".transfer-track time{font-size:$px !important}"}
+    ]
+  },
+  {
+    "slug": "combobox-autocomplete",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Saisie avec suggestions",
+    "terms": [
+      "combobox autocomplete",
+      "autosuggest",
+      "typeahead",
+      "liste de suggestions",
+      "recherche d’arrêt"
+    ],
+    "question": "Quel est le nom exact de l’arrêt, et quelles lignes y passent ?",
+    "twist": "Chaque suggestion montre les lignes qui desservent l’arrêt, et les accents ne sont pas exigés.",
+    "what": "Trois départs récents en raccourci. La liste s’ouvre à la frappe, filtre sans tenir compte des accents ni des traits d’union et souligne le passage trouvé. Le choix annonce le prochain passage.",
+    "use": "Choisir dans une liste longue et connue dont on se rappelle un morceau du nom.",
+    "avoid": "Moins de dix options, mieux servies par une liste native ou des boutons radio ; recherche libre sans liste fermée.",
+    "phone": "Lignes de 52 px et liste qui défile sur elle-même. La suggestion passe à la ligne si le nom est long.",
+    "reduced": "La surbrillance change sans transition.",
+    "keyboard": "Flèches haut et bas parcourent les suggestions, Alt + Flèche bas ouvre la liste, Entrée choisit, Échap ferme puis efface. Le nombre de résultats est annoncé. Le focus reste dans le champ.",
+    "code": {
+      "css": "combobox.css",
+      "js": "combobox.js",
+      "note": "Remplacer le JSON de la balise .cbx-data (nom, lignes, minutes) ou le brancher sur votre service. data-recent liste les raccourcis. Écouter l’événement combobox:choose pour récupérer la valeur."
+    },
+    "controls": [
+      {"id": "champ", "label": "Hauteur du champ", "type": "range", "min": 44, "max": 72, "step": 2, "default": 56, "unit": "px", "css": ".cbx input{height:$px !important}"},
+      {"id": "ligne", "label": "Hauteur des réponses", "type": "range", "min": 44, "max": 72, "step": 2, "default": 50, "unit": "px", "css": ".cbx-recent button,.cbx [role=\"option\"]{min-height:$px !important}"},
+      {"id": "lignes", "label": "Numéros de ligne", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichés", "offLabel": "Masqués", "css": ".cbx-lines{display:none !important}"}
+    ]
+  },
+  {
+    "slug": "code-verification",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Code à 6 chiffres",
+    "terms": [
+      "one-time code input",
+      "OTP input",
+      "verification code",
+      "code SMS",
+      "saisie de code"
+    ],
+    "question": "Mon code est-il bon, et quel casier s’ouvre ?",
+    "twist": "Le message entier peut être collé, et le casier à ouvrir est désigné sur le mur avant et après la saisie.",
+    "what": "Un seul champ natif est posé sur six cases groupées par trois. Le collage garde les six chiffres utiles. La porte du casier s’entrouvre quand le code est accepté.",
+    "use": "Retrait de colis, confirmation d’adresse ou connexion avec un code reçu.",
+    "avoid": "Mot de passe, référence longue ou code contenant des lettres sans adapter le champ.",
+    "phone": "Clavier numérique et remplissage proposé depuis le SMS (autocomplete one-time-code). Le mur passe au-dessus du champ.",
+    "reduced": "La porte s’ouvre sans mouvement de rotation.",
+    "keyboard": "Saisie, collage et effacement natifs dans un seul champ. Entrée envoie. Les erreurs sont écrites, annoncées et le focus reste dans le champ.",
+    "code": {
+      "css": "code.css",
+      "js": "code.js",
+      "note": "data-code ne sert qu’à la démonstration : vérifiez le code côté serveur et limitez les essais. data-locker choisit la porte. Événement otp:success."
+    },
+    "controls": [
+      {"id": "cases", "label": "Dessin des cases", "type": "segmented", "default": "cadre", "options": [{"value": "cadre", "label": "Cadre"}, {"value": "trait", "label": "Trait du bas", "css": ".otp-slots i{border-width:0 0 3px !important;background:none !important}"}, {"value": "plein", "label": "Pleine", "css": ".otp-slots i{border-color:transparent !important;background:color-mix(in srgb,currentColor 12%,transparent) !important}"}]},
+      {"id": "hauteur", "label": "Hauteur des cases", "type": "range", "min": 46, "max": 84, "step": 2, "default": 58, "unit": "px", "css": ".otp-slots i{height:$px !important}"},
+      {"id": "mur", "label": "Mur de casiers", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".otp-wall{display:none !important}"}
+    ]
+  },
+  {
+    "slug": "file-dropzone",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Dépôt de fichiers",
+    "terms": [
+      "file dropzone",
+      "drag and drop upload",
+      "file upload",
+      "téléversement",
+      "justificatifs"
+    ],
+    "question": "Quels justificatifs sont prêts, et que faut-il remplacer ?",
+    "twist": "Un fichier refusé reste dans la liste avec sa raison et la correction à faire.",
+    "what": "Dépôt par glisser ou par le sélecteur natif, contrôle du format et du poids, progression simulée par fichier, retrait, total des pièces prêtes.",
+    "use": "Note de frais, dossier d’inscription ou pièces d’une demande.",
+    "avoid": "Une seule photo de profil, ou un envoi sans possibilité de reprise sur de très gros fichiers.",
+    "phone": "Le bouton ouvre le sélecteur du téléphone (fichiers ou appareil photo selon le système). Le glisser n’est pas nécessaire.",
+    "reduced": "La barre de progression avance par paliers sans transition.",
+    "keyboard": "Tab atteint « Choisir des fichiers » puis chaque « Retirer ». Après un retrait le focus passe au fichier voisin. Refus, fin d’envoi et total sont annoncés.",
+    "code": {
+      "css": "dropzone.css",
+      "js": "dropzone.js",
+      "note": "data-max-mb et data-types règlent les limites. L’envoi est simulé : remplacez la temporisation par votre requête et revérifiez format et poids côté serveur."
+    },
+    "controls": [
+      {"id": "bord", "label": "Bord de la zone", "type": "segmented", "default": "pointille", "options": [{"value": "pointille", "label": "Tirets"}, {"value": "plein", "label": "Plein", "css": ".drop{border-style:solid !important}"}, {"value": "double", "label": "Double", "css": ".drop{border-style:double !important;border-width:5px !important}"}]},
+      {"id": "air", "label": "Espace intérieur", "type": "range", "min": 12, "max": 56, "step": 1, "default": 26, "unit": "px", "css": ".drop{padding:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 32, "step": 2, "default": 0, "unit": "px", "css": ".drop{border-radius:$px !important}"}
+    ]
+  },
+  {
+    "slug": "dual-range",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Plage à deux curseurs",
+    "terms": [
+      "dual range slider",
+      "range slider",
+      "min max slider",
+      "double curseur",
+      "fourchette de prix"
+    ],
+    "question": "Combien de résultats restent dans ma fourchette, et qu’est-ce qu’elle écarte ?",
+    "twist": "La répartition des annonces montre ce que la plage garde en plein et ce qu’elle écarte en hachures.",
+    "what": "Deux curseurs natifs superposés et deux champs chiffrés restent synchronisés par pas de 50 €. Le titre donne le nombre de logements dans la fourchette.",
+    "use": "Filtrer par prix, surface ou durée quand la répartition des résultats aide à choisir.",
+    "avoid": "Valeur unique, ou bornes exactes à saisir sans intérêt pour la répartition.",
+    "phone": "Poignées de 44 px, appui sur le rail pour déplacer la plus proche, champs numériques sous la piste.",
+    "reduced": "Les barres changent d’état sans transition.",
+    "keyboard": "Tab atteint le minimum puis le maximum. Flèches, Page, Début et Fin natifs. La valeur est lue en euros, le résultat annoncé. Les champs s’appliquent à la sortie ou à Entrée.",
+    "code": {
+      "css": "range.css",
+      "js": "range.js",
+      "note": "data-min, data-max, data-step et le tableau .rng-data (une valeur par annonce). La hauteur de la répartition se règle avec --rng-chart."
+    },
+    "controls": [
+      {"id": "chart", "label": "Hauteur du graphique", "type": "range", "min": 40, "max": 180, "step": 4, "default": 96, "unit": "px", "css": ".rng-chart{height:$px !important}"},
+      {"id": "barre", "label": "Arrondi des barres", "type": "range", "min": 0, "max": 12, "step": 1, "default": 0, "unit": "px", "css": ".rng-chart span{border-radius:$px $px 0 0 !important}"},
+      {"id": "rail", "label": "Épaisseur du rail", "type": "range", "min": 2, "max": 16, "step": 1, "default": 5, "unit": "px", "css": ".rng-rail::before,.rng-fill{height:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
+  },
+  {
+    "slug": "quantity-stepper",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Quantité par unité de vente",
+    "terms": [
+      "quantity stepper",
+      "number stepper",
+      "spinbutton",
+      "quantité",
+      "panier"
+    ],
+    "question": "Combien puis-je commander, et pour quel total ?",
+    "twist": "Le pas suit l’unité de vente : une saisie libre est arrondie à la boîte ou au demi-kilo, et la raison est écrite.",
+    "what": "Boutons plus et moins, saisie au clavier, pas et stock propres à chaque produit, total recalculé. Distinct de la pesée par fournée, qui met à l’échelle une recette entière.",
+    "use": "Petite commande avec lots, poids ou stock limité.",
+    "avoid": "Grandes quantités saisies en série, ou choix parmi deux ou trois valeurs fixes.",
+    "phone": "Boutons de 48 px, clavier numérique ou décimal. Le contrôle passe sous le nom si la place manque.",
+    "reduced": "Aucun rétrécissement à la pression.",
+    "keyboard": "Flèches haut et bas ajoutent ou retirent un pas, Début met à zéro, Fin au stock. Les boutons à la limite restent focalisables et annoncés indisponibles.",
+    "code": {
+      "css": "stepper.css",
+      "js": "stepper.js",
+      "note": "Chaque ligne porte data-step, data-max, data-price, data-value, data-unit et data-rule. Revérifiez stock et prix côté serveur."
+    },
+    "controls": [
+      {"id": "bouton", "label": "Taille des boutons", "type": "range", "min": 44, "max": 68, "step": 2, "default": 48, "unit": "px", "css": ".qty-control button{width:$px !important;height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 34, "step": 2, "default": 8, "unit": "px", "css": ".qty-control{border-radius:$px !important;overflow:hidden !important}"},
+      {"id": "regle", "label": "Prix et conditionnement", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".qty-rule{display:none !important}"}
+    ]
+  },
+  {
+    "slug": "password-criteria",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Mot de passe avec critères",
+    "terms": [
+      "password strength criteria",
+      "password requirements",
+      "show password",
+      "mot de passe",
+      "création de compte"
+    ],
+    "question": "Mon mot de passe sera-t-il accepté ?",
+    "twist": "La longueur se lit sur une règle graduée et aucun symbole n’est imposé.",
+    "what": "Trois critères écrits avec leur état (longueur, mot trop courant, nom), règle de douze crans, bouton Afficher, alerte majuscules.",
+    "use": "Création ou changement de mot de passe.",
+    "avoid": "Écran de connexion, où les critères n’aident pas et renseignent un attaquant.",
+    "phone": "Champ et bouton Afficher sur une ligne, correcteur et majuscule automatique coupés.",
+    "reduced": "La règle se remplit sans transition.",
+    "keyboard": "Tab : champ, Afficher (état pressé annoncé), Créer. Une annonce seulement quand un critère change d’état. À l’envoi, ce qui manque est écrit et le focus revient au champ.",
+    "code": {
+      "css": "password.css",
+      "js": "password.js",
+      "note": "data-min règle la longueur. La liste de mots courants est une démonstration : contrôlez côté serveur contre les mots de passe divulgués."
+    },
+    "controls": [
+      {"id": "champ", "label": "Hauteur du champ", "type": "range", "min": 44, "max": 70, "step": 2, "default": 50, "unit": "px", "css": ".pwd-field input{height:$px !important}"},
+      {"id": "regle", "label": "Hauteur de la règle", "type": "range", "min": 4, "max": 34, "step": 2, "default": 14, "unit": "px", "css": ".pwd-ruler{height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 26, "step": 2, "default": 8, "unit": "px", "css": ".pwd-field,.pwd button{border-radius:$px !important}"},
+      {"id": "conseil", "label": "Conseil", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".pwd-tip{display:none !important}"}
+    ]
+  },
+  {
+    "slug": "tag-input",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Liste d’adresses à étiquettes",
+    "terms": [
+      "tag input",
+      "token field",
+      "multi-value input",
+      "chips input",
+      "destinataires"
+    ],
+    "question": "Qui recevra le message, et quelle adresse faut-il corriger ?",
+    "twist": "Une liste entière se colle d’un coup : doublons écartés, adresses incomplètes marquées et reprises dans le champ.",
+    "what": "Entrée, virgule, point-virgule ou collage ajoutent les adresses en lignes retirables et modifiables. Les noms entre chevrons sont compris.",
+    "use": "Inviter un petit groupe à partir d’une liste copiée d’un message ou d’un tableur.",
+    "avoid": "Mots-clés issus d’une liste fermée (préférer des cases), ou des centaines d’adresses (préférer un import).",
+    "phone": "Une adresse par ligne, lisible en entier, retrait de 48 px. La liste défile au-delà de six lignes.",
+    "reduced": "La surbrillance change sans transition.",
+    "keyboard": "Entrée ou virgule ajoute. Retour arrière dans le champ vide vise le retrait de la dernière adresse sans la supprimer. Après un retrait, le focus passe à la voisine. Ajouts et doublons annoncés.",
+    "code": {
+      "css": "tags.css",
+      "js": "tags.js",
+      "note": "Les li initiaux fixent les valeurs de départ. La vérification d’adresse est volontairement simple : confirmez côté serveur."
+    },
+    "controls": [
+      {"id": "forme", "label": "Présentation", "type": "segmented", "default": "liste", "options": [{"value": "liste", "label": "En lignes"}, {"value": "pastilles", "label": "En pastilles", "css": ".tags ul{display:flex !important;flex-wrap:wrap !important;gap:6px !important;padding:8px !important}.tags li{border:1px solid currentColor !important;border-radius:22px !important}"}]},
+      {"id": "champ", "label": "Hauteur du champ", "type": "range", "min": 44, "max": 68, "step": 2, "default": 48, "unit": "px", "css": ".tags input{height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 28, "step": 2, "default": 8, "unit": "px", "css": ".tags-box{border-radius:$px !important}"}
+    ]
+  },
+  {
+    "slug": "inline-edit",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Modifier sur place",
+    "terms": [
+      "inline edit",
+      "edit in place",
+      "click to edit",
+      "édition en ligne",
+      "cartel"
+    ],
+    "question": "Comment corriger une ligne sans quitter ce que je lis, et revenir en arrière ?",
+    "twist": "Le champ reprend la typographie du texte au même endroit, puis la dernière correction reste annulable.",
+    "what": "Chaque ligne d’un cartel a son bouton Modifier. Enregistrer, Abandonner, valeur vide refusée, annulation de la dernière correction.",
+    "use": "Corriger quelques valeurs courtes dans une fiche lue bien plus souvent qu’elle n’est modifiée.",
+    "avoid": "Saisie de plusieurs champs liés : préférer un formulaire avec un seul envoi.",
+    "phone": "Boutons toujours visibles, sans survol. Les actions passent sous le champ si la largeur manque.",
+    "reduced": "Aucun rétrécissement à la pression.",
+    "keyboard": "Tab jusqu’à Modifier, Entrée ouvre et sélectionne le texte, Entrée enregistre, Échap abandonne et rend le focus au bouton. Quitter le champ n’enregistre rien.",
+    "code": {
+      "css": "inline.css",
+      "js": "inline.js",
+      "note": "Un élément .ied-value par ligne avec data-field sur la ligne. Enregistrez côté serveur dans commit et affichez l’échec s’il y en a un."
+    },
+    "controls": [
+      {"id": "texte", "label": "Taille des valeurs", "type": "range", "min": 14, "max": 28, "step": 1, "default": 32, "unit": "px", "css": ".ied-value{font-size:$px !important}"},
+      {"id": "ligne", "label": "Hauteur des lignes", "type": "range", "min": 48, "max": 96, "step": 2, "default": 58, "unit": "px", "css": ".ied-row{min-height:$px !important}"},
+      {"id": "filets", "label": "Filets entre les lignes", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".ied-row + .ied-row{border-color:transparent !important}"}
+    ]
+  },
+  {
+    "slug": "confirm-destructive",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Confirmation de suppression",
+    "terms": [
+      "destructive action confirmation",
+      "confirm dialog",
+      "delete modal",
+      "confirmer la suppression",
+      "supprimer définitivement",
+      "type to confirm"
+    ],
+    "question": "Qu’est-ce que je perds exactement si je confirme ?",
+    "twist": "La fenêtre oppose ce qui disparaît à ce qui reste, avec les quantités.",
+    "what": "Dialogue natif avec conséquence écrite, nom à recopier, bouton actif qui dit ce qui manque, focus rendu au déclencheur ou au titre après suppression.",
+    "use": "Suppression définitive d’un ensemble que l’on ne peut pas reconstituer.",
+    "avoid": "Toute action réversible : agir puis proposer d’annuler.",
+    "phone": "Fenêtre ajustée à l’écran, boutons empilés pleine largeur, contenu défilant si le clavier est ouvert.",
+    "reduced": "Aucun rétrécissement à la pression.",
+    "keyboard": "Focus d’abord sur « Garder le dossier », Échap ferme sans rien supprimer, focus piégé par le dialogue natif puis rendu. Erreur et résultat annoncés.",
+    "code": {
+      "css": "confirm.css",
+      "js": "confirm.js",
+      "note": "data-name est le nom à recopier. Écoutez confirm:delete pour supprimer côté serveur, et n’annoncez la réussite qu’après sa réponse."
+    },
+    "controls": [
+      {"id": "ordre", "label": "Ordre des boutons", "type": "segmented", "default": "garder", "options": [{"value": "garder", "label": "Garder d’abord"}, {"value": "supprimer", "label": "Supprimer d’abord", "css": ".cfm-actions{flex-direction:row-reverse !important}"}]},
+      {"id": "danger", "label": "Bouton Supprimer", "type": "segmented", "default": "plein", "options": [{"value": "plein", "label": "Plein"}, {"value": "contour", "label": "Contour", "css": ".cfm .cfm-delete{background:transparent !important;color:var(--ui-danger,#b42318) !important;border-color:currentColor !important}"}]},
+      {"id": "largeur", "label": "Largeur de la fenêtre", "type": "range", "min": 320, "max": 620, "step": 4, "default": 464, "unit": "px", "css": ".cfm dialog{width:min($px,calc(100vw - 24px)) !important}"}
+    ]
+  },
+  {
+    "slug": "context-actions",
+    "family": "Saisir et agir",
+    "status": "ready",
+    "name": "Menu d’actions d’une ligne",
+    "terms": [
+      "context menu",
+      "action menu",
+      "overflow menu",
+      "menu contextuel",
+      "menu d’actions"
+    ],
+    "question": "Que puis-je faire sur cette ligne, et pourquoi pas le reste ?",
+    "twist": "Une action indisponible reste dans le menu avec sa raison, et le résultat s’écrit sur la ligne concernée.",
+    "what": "Bouton « Actions » ou clic droit ouvrent un menu ARIA propre à la ligne : prolonger, signaler, référence, retour.",
+    "use": "Liste d’objets avec trois à six actions secondaires.",
+    "avoid": "Une ou deux actions fréquentes, à laisser visibles en boutons.",
+    "phone": "Le bouton Actions ouvre le menu ; l’appui long peut aussi le faire selon le navigateur, sans être nécessaire. Cibles de 44 px.",
+    "reduced": "Le menu apparaît sans agrandissement.",
+    "keyboard": "Entrée, Espace ou flèches ouvrent. Flèches, Début, Fin et première lettre parcourent, Échap et Tab ferment et rendent le focus. Touche Menu ou Maj + F10 ouvrent aussi.",
+    "code": {
+      "css": "actions.css",
+      "js": "actions.js",
+      "note": "Adaptez le tableau actions dans le JS : libellé, blocked() qui renvoie la raison, run() qui renvoie le message."
+    },
+    "parts": [{"fr": "Menu d’actions", "en": "context menu", "sel": ".act-list"}, {"fr": "Bouton d’ouverture", "en": "menu trigger", "sel": ".act button"}, {"fr": "Action", "en": "menu item", "sel": ".act-item"}],
+    "controls": [{"id": "bouton", "label": "Bouton Actions", "type": "segmented", "default": "contour", "options": [{"value": "contour", "label": "Contour"}, {"value": "nu", "label": "Sans contour", "css": ".act-trigger{border-color:transparent !important}"}, {"value": "plein", "label": "Plein", "css": ".act-trigger{background:var(--ui-text,#11161a) !important;color:var(--ui-bg,#fff) !important}"}]}, {"id": "ligne", "label": "Espace des lignes", "type": "range", "min": 4, "max": 26, "step": 1, "default": 11, "unit": "px", "css": ".act-list li{padding-block:$px !important}"}, {"id": "filets", "label": "Filets entre les lignes", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".act-list li{border-color:transparent !important}"}],
+    "montre": ".act button"
+  },
+  {
+    "slug": "sign-in-screen",
+    "family": "Écrans complets",
+    "status": "ready",
+    "name": "Écran de connexion qui garde la demande",
+    "terms": [
+      "sign in screen",
+      "login page",
+      "connexion",
+      "mot de passe oublié",
+      "identification"
+    ],
+    "question": "Pourquoi me demande-t-on de me connecter, et que se passe-t-il après ?",
+    "twist": "La demande en attente reste affichée à côté du formulaire, comme une fiche de réservation.",
+    "what": "Adresse et mot de passe, erreurs sous le champ concerné, échec qui conserve l'adresse sans dire lequel des deux est faux, affichage du mot de passe, puis oubli avec la même réponse que le compte existe ou non. Aucun envoi réel.",
+    "use": "Connexion demandée au milieu d'une action : réserver, commander, publier.",
+    "avoid": "Page publique qui n'a pas besoin de compte. La démo n'authentifie personne : le contrôle se fait sur votre serveur.",
+    "phone": "La demande passe au-dessus du formulaire, en plus compact, avec les mêmes informations.",
+    "reduced": "Aucune réduction de taille à l'appui ; les vues changent sans transition.",
+    "keyboard": "Formulaire natif : Entrée valide. Le focus va au premier champ en erreur, au mot de passe après un refus, au titre quand la vue change. L'échec est lu par role=\"alert\".",
+    "code": {
+      "css": "sign-in.css",
+      "js": "sign-in.js",
+      "note": "Définissez element.check(mail, motDePasse), qui renvoie vrai ou faux, avant le premier envoi. Sans elle, la démo accepte « maree-haute ». Le texte de la demande en attente est à remplacer."
+    },
+    "controls": [
+      {"id": "rappel", "label": "Rappel de la demande", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "À gauche"}, {"value": "droite", "label": "À droite", "css": ".sgn-slip{order:2 !important}"}, {"value": "sans", "label": "Sans", "css": ".sgn-slip{display:none !important}.sgn{grid-template-columns:1fr !important;max-width:26rem !important}"}]},
+      {"id": "champ", "label": "Hauteur des champs", "type": "range", "min": 44, "max": 66, "step": 2, "default": 48, "unit": "px", "css": ".sgn-field input{height:$px !important;min-height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi de la fiche", "type": "range", "min": 0, "max": 40, "step": 2, "default": 22, "unit": "px", "css": ".sgn{border-radius:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
+  },
+  {
+    "slug": "order-summary",
+    "family": "Écrans complets",
+    "status": "ready",
+    "name": "Récapitulatif avant paiement",
+    "terms": [
+      "order summary",
+      "checkout review",
+      "récapitulatif de commande",
+      "panier",
+      "total détaillé",
+      "frais"
+    ],
+    "question": "Combien vais-je payer, et pour quoi exactement ?",
+    "twist": "L'objet commandé est dessiné et change avec les options, à côté d'un ticket où chaque frais est nommé.",
+    "what": "Choix du verre, de la remise et d'un emballage facultatif non coché. Le ticket détaille chaque ligne, les frais fixes, le total et la TVA comprise ; l'écart est annoncé à chaque choix. Aucun champ bancaire.",
+    "use": "Dernière étape avant le paiement d'un produit configuré.",
+    "avoid": "Panier de dizaines d'articles sans regroupement ; saisie de carte sur le même écran.",
+    "phone": "Objet, options puis ticket, dans l'ordre de lecture ; rien n'est retiré.",
+    "reduced": "Aucune réduction de taille à l'appui.",
+    "keyboard": "Boutons radio aux flèches, case à Espace, bouton à Entrée. Le nouveau total et l'écart sont lus par une zone d'état.",
+    "code": {
+      "css": "order.css",
+      "js": "order.js",
+      "note": "Montants en centimes dans les attributs value et la constante FIXED. L'événement order:pay donne le total ; recalculez-le toujours côté serveur."
+    },
+    "controls": [
+      {"id": "cadre", "label": "Taille de l’aperçu", "type": "range", "min": 96, "max": 240, "step": 4, "default": 152, "unit": "px", "css": ".ord-frame{width:$px !important}"},
+      {"id": "marge", "label": "Passe-partout", "type": "segmented", "default": "ecru", "options": [{"value": "ecru", "label": "D’origine"}, {"value": "noir", "label": "Noir", "css": ".ord-mat{background:#1a1a1a !important}"}, {"value": "bleu", "label": "Bleu", "css": ".ord-mat{background:#234a7c !important}"}]},
+      {"id": "total", "label": "Taille du total", "type": "range", "min": 20, "max": 56, "step": 2, "default": 34, "unit": "px", "css": ".ord-total strong{font-size:$px !important}"}
+    ]
+  },
+  {
+    "slug": "search-results",
+    "family": "Écrans complets",
+    "status": "ready",
+    "name": "Résultats de recherche avec sortie de zéro",
+    "terms": [
+      "search results page",
+      "faceted search",
+      "zero results state",
+      "résultats de recherche",
+      "filtres actifs",
+      "aucun résultat"
+    ],
+    "question": "Qu'est-ce qui répond à mes critères, et lequel lâcher s'il n'y a rien ?",
+    "twist": "Quand rien ne correspond, chaque critère dit combien de résultats son retrait rendrait.",
+    "what": "Recherche par nom et cinq filtres cumulés, filtres actifs retirables, nombre annoncé, profils d'altitude dessinés à la même échelle. À zéro résultat, les critères à retirer sont classés par gain.",
+    "use": "Catalogue à filtres : balades, annonces, stock, créneaux.",
+    "avoid": "Des milliers de résultats sans tri ni pagination.",
+    "phone": "Les filtres se replient sous un bouton qui porte leur nombre ; le profil passe sous le texte.",
+    "reduced": "Aucun déplacement à l'appui.",
+    "keyboard": "Champ et cases natifs, filtres repliés à Entrée. Après un retrait, le focus va au filtre restant ou au champ. Le nombre de résultats est annoncé.",
+    "code": {
+      "css": "search.css",
+      "js": "search.js",
+      "note": "Remplacez TRAILS et FILTERS. Avec un serveur, demandez-lui le nombre obtenu sans chaque critère."
+    },
+    "controls": [
+      {"id": "filtres", "label": "Place des filtres", "type": "segmented", "default": "gauche", "options": [{"value": "gauche", "label": "À gauche"}, {"value": "droite", "label": "À droite", "css": ".srch{direction:rtl !important}.srch > *{direction:ltr !important}"}]},
+      {"id": "titre", "label": "Taille des titres", "type": "range", "min": 16, "max": 30, "step": 1, "default": 18, "unit": "px", "css": ".srch-list h2{font-size:$px !important}"},
+      {"id": "profil", "label": "Dessin du dénivelé", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affiché", "offLabel": "Masqué", "css": ".srch-list svg{display:none !important}"}
+    ]
+  },
+  {
+    "slug": "pricing-comparison",
+    "family": "Écrans complets",
+    "status": "ready",
+    "name": "Comparaison de formules selon l'usage",
+    "terms": [
+      "pricing comparison",
+      "pricing table",
+      "plan calculator",
+      "tarifs",
+      "abonnement",
+      "comparatif des offres"
+    ],
+    "question": "Quelle formule me coûte le moins, avec mon usage à moi ?",
+    "twist": "La colonne mise en avant n'est pas choisie par le vendeur : elle suit le calcul, même quand c'est « pas d'abonnement ».",
+    "what": "Trajets par mois, mois roulés et vélo électrique. Le coût sur un an des trois formules se recalcule, une phrase dit laquelle gagne et de combien, et les conditions d'arrêt et de caution restent dans le tableau.",
+    "use": "Deux à trois formules dont le coût dépend de l'usage.",
+    "avoid": "Offres qui ne se chiffrent pas, ou plus de quatre colonnes.",
+    "phone": "Le critère passe au-dessus et les trois colonnes restent côte à côte.",
+    "reduced": "Les barres changent de longueur sans transition.",
+    "keyboard": "Curseurs aux flèches, case à Espace, un bouton par formule au nom explicite. La phrase de conclusion est annoncée.",
+    "code": {
+      "css": "pricing.css",
+      "js": "pricing.js",
+      "note": "Adaptez les prix du tableau et le calcul costs, en centimes. L'événement pricing:choice donne la formule choisie."
+    },
+    "controls": [
+      {"id": "choix", "label": "Formule conseillée", "type": "segmented", "default": "fond", "options": [{"value": "fond", "label": "Fond teinté"}, {"value": "contour", "label": "Contour", "css": ".prc [data-col].is-best{background:none !important;border-inline:3px solid currentColor !important}"}]},
+      {"id": "barre", "label": "Épaisseur des barres", "type": "range", "min": 3, "max": 24, "step": 1, "default": 8, "unit": "px", "css": ".prc-bar{height:$px !important}"},
+      {"id": "ligne", "label": "Hauteur des lignes", "type": "range", "min": 4, "max": 22, "step": 1, "default": 9, "unit": "px", "css": ".prc th,.prc td{padding-block:$px !important}"}
+    ]
+  },
+  {
+    "slug": "not-found-page",
+    "family": "Écrans complets",
+    "status": "ready",
+    "name": "Page introuvable qui montre où le lien casse",
+    "terms": [
+      "404 page",
+      "not found page",
+      "page introuvable",
+      "erreur 404",
+      "lien cassé"
+    ],
+    "question": "Jusqu'où mon adresse était-elle bonne, et où aller maintenant ?",
+    "twist": "L'adresse demandée devient un fil découpé par niveaux, rompu au premier qui n'existe pas.",
+    "what": "Chaque niveau de l'adresse est marqué existe ou introuvable. Les pages les plus proches par leurs mots sont proposées, avec une recherche et le retour à l'accueil.",
+    "use": "Site à adresses hiérarchiques : musée, documentation, boutique.",
+    "avoid": "Adresses opaques à identifiants, ou contenu dont l'existence doit rester secrète.",
+    "phone": "Le fil devient vertical ; les deux colonnes s'empilent.",
+    "reduced": "Aucune réduction de taille à l'appui.",
+    "keyboard": "Liens et champ natifs ; Entrée dans la recherche va au premier résultat. Le nombre de pages trouvées est annoncé.",
+    "code": {
+      "css": "not-found.css",
+      "js": "not-found.js",
+      "note": "Remplacez PAGES par votre plan de site, retirez data-path pour lire l'adresse réelle, et renvoyez bien le statut HTTP 404."
+    },
+    "controls": [
+      {"id": "titre", "label": "Taille du titre", "type": "range", "min": 24, "max": 64, "step": 2, "default": 40, "unit": "px", "css": ".nf h1{font-size:$px !important}"},
+      {"id": "point", "label": "Taille des nœuds", "type": "range", "min": 7, "max": 20, "step": 1, "default": 11, "unit": "px", "css": ".nf-thread li::after{width:$px !important;height:$px !important}"},
+      {"id": "recherche", "label": "Recherche et suggestions", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Affichées", "offLabel": "Masquées", "css": ".nf-cols{display:none !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
+  },
+  {
+    "slug": "save-status",
+    "family": "Informer d'un état",
+    "status": "ready",
+    "name": "État d'enregistrement avec reprise",
+    "terms": [
+      "autosave indicator",
+      "save status",
+      "saving saved failed",
+      "enregistrement automatique",
+      "brouillon",
+      "réessayer"
+    ],
+    "question": "Ce que je viens d'écrire est-il bien parti ?",
+    "twist": "En cas d'échec, il nomme les champs qui ne sont pas partis et garde une copie sur l'appareil.",
+    "what": "Enregistrement 1,2 s après la dernière frappe : à enregistrer, en cours, enregistré avec l'heure, échec. Reprise au bouton ou au retour du réseau, brouillon local, alerte à la fermeture tant qu'il reste du non envoyé.",
+    "use": "Saisie longue sans bouton Enregistrer : notes de terrain, éditeur, fiche.",
+    "avoid": "Paiement, publication ou toute action qui doit être décidée ; données sensibles gardées en local.",
+    "phone": "Les champs s'empilent, l'état passe sous le titre.",
+    "reduced": "L'icône d'envoi ne tourne pas ; le mot « Enregistrement » suffit.",
+    "keyboard": "Champs natifs. Seuls l'échec, le nouvel essai et le rétablissement sont annoncés. Si le bouton disparaît, le focus revient dans le texte.",
+    "code": {
+      "css": "save.css",
+      "js": "save.js",
+      "note": "Définissez element.send(valeurs), qui renvoie une promesse. data-draft-key distingue les brouillons ; retirez le stockage local pour des données sensibles."
+    },
+    "controls": [
+      {"id": "etat", "label": "État affiché", "type": "segmented", "default": "deux", "options": [{"value": "deux", "label": "Icône et texte"}, {"value": "texte", "label": "Texte seul", "css": ".sv-state svg{display:none !important}"}]},
+      {"id": "taille", "label": "Taille de l’état", "type": "range", "min": 13, "max": 22, "step": 1, "default": 15, "unit": "px", "css": ".sv-state{font-size:$px !important}"},
+      {"id": "rayon", "label": "Arrondi de la fiche", "type": "range", "min": 0, "max": 36, "step": 2, "default": 14, "unit": "px", "css": ".sv{border-radius:$px !important}"}
+    ]
+  },
+  {
+    "slug": "session-timeout",
+    "family": "Informer d'un état",
+    "status": "ready",
+    "name": "Fin de session annoncée sans perdre la saisie",
+    "terms": [
+      "session timeout warning",
+      "session expired dialog",
+      "expiration de session",
+      "déconnexion automatique",
+      "rester connecté"
+    ],
+    "question": "Vais-je perdre ce que je suis en train d'écrire ?",
+    "twist": "La fenêtre compte les champs remplis qui restent, et la reconnexion se fait sans quitter la page.",
+    "what": "Deux minutes avant la fin, une fenêtre propose de rester connecté, avec un compte à rebours. Chaque saisie prolonge la session. Après expiration, reconnexion sur place ou relecture de la saisie.",
+    "use": "Formulaire long derrière une session à durée limitée.",
+    "avoid": "Pages publiques ; postes partagés où la saisie ne doit pas rester visible.",
+    "phone": "Fenêtre centrée sur la largeur, boutons pleine largeur empilés.",
+    "reduced": "La fenêtre apparaît sans glissement.",
+    "keyboard": "Dialog natif : le focus va sur « Rester connecté », Échap prolonge, puis revient au champ quitté. Annonces au début puis à 60, 30 et 10 secondes.",
+    "code": {
+      "css": "session.css",
+      "js": "session.js",
+      "note": "data-duration et data-warn en secondes. Définissez element.extend et element.login ; la durée qui fait foi reste celle du serveur."
+    },
+    "controls": [
+      {"id": "jauge", "label": "Épaisseur de la jauge", "type": "range", "min": 2, "max": 24, "step": 2, "default": 6, "unit": "px", "css": ".ses-gauge{height:$px !important}"},
+      {"id": "champ", "label": "Hauteur des champs", "type": "range", "min": 44, "max": 66, "step": 2, "default": 46, "unit": "px", "css": ".ses input{min-height:$px !important;height:$px !important}"},
+      {"id": "rayon", "label": "Arrondi", "type": "range", "min": 0, "max": 26, "step": 2, "default": 8, "unit": "px", "css": ".ses input,.ses textarea,.ses button{border-radius:$px !important}"},
+      {"id": "accent", "label": "Couleur", "type": "accent", "default": "default"}
+    ]
+  },
+  {
+    "slug": "inline-alert",
+    "family": "Informer d'un état",
+    "status": "ready",
+    "name": "Messages dans la page à quatre niveaux",
+    "terms": [
+      "inline alert",
+      "callout",
+      "banner message",
+      "message d'erreur dans la page",
+      "avertissement",
+      "information"
+    ],
+    "question": "Qu'est-ce qui bloque, et qu'est-ce qui peut attendre ?",
+    "twist": "Chaque niveau a sa silhouette, son mot et son trait, et le message bloquant se transforme sur place une fois réglé.",
+    "what": "Bloquant, À prévoir, À savoir et Fait. Un compte dit ce qui bloque, les deux derniers niveaux se masquent et se réaffichent, joindre la fiche change le message bloquant en confirmation.",
+    "use": "État d'un dossier, d'une inscription ou d'un compte, là où il se traite.",
+    "avoid": "Confirmation passagère (pile de notifications) ou coupure réseau (bandeau hors ligne).",
+    "phone": "Même ordre et mêmes textes sur une colonne.",
+    "reduced": "Le message résolu change sans glissement.",
+    "keyboard": "Boutons natifs. Après masquage le focus va à « Réafficher » ; après résolution, au message confirmé. Les changements sont annoncés par une zone d'état.",
+    "code": {
+      "css": "alert.css",
+      "js": "alert.js",
+      "note": "data-level vaut danger, warning, info ou success. element.resolveBlocking(nom) marque le blocage comme réglé ; la démo n'envoie aucun fichier."
+    },
+    "controls": [
+      {"id": "style", "label": "Dessin", "type": "segmented", "default": "teinte", "options": [{"value": "teinte", "label": "D’origine"}, {"value": "barre", "label": "Barre à gauche", "css": ".ia-item{background:none !important;border-width:0 0 0 5px !important;border-radius:0 !important;border-color:var(--tone) !important}"}, {"value": "contour", "label": "Contour", "css": ".ia-item{background:none !important;border:1.5px solid var(--tone) !important}"}]},
+      {"id": "icone", "label": "Taille des icônes", "type": "range", "min": 20, "max": 44, "step": 2, "default": 32, "unit": "px", "css": ".ia-item svg{width:$px !important;height:$px !important}"},
+      {"id": "air", "label": "Espace intérieur", "type": "range", "min": 6, "max": 30, "step": 1, "default": 14, "unit": "px", "css": ".ia-item{padding-block:$px !important}"}
+    ]
+  },
+  {
+    "slug": "breadcrumb-trail",
+    "family": "Se repérer et naviguer",
+    "status": "ready",
+    "name": "Fil d'Ariane repliable",
+    "terms": [
+      "breadcrumb trail",
+      "collapsing breadcrumbs",
+      "fil d'Ariane",
+      "arborescence",
+      "chemin de navigation"
+    ],
+    "question": "Où suis-je, et comment remonter ?",
+    "twist": "Les niveaux repliés s'ouvrent en escalier, chacun avec sa nature : fonds, commune, registre.",
+    "what": "Le chemin complet tant qu'il tient sur une ligne. Sinon le milieu se replie derrière un bouton qui dit combien de niveaux ; sur écran étroit, le parent reste en clair comme retour.",
+    "use": "Arborescence profonde : archives, documentation, catalogue.",
+    "avoid": "Site à un ou deux niveaux, ou parcours par étapes (indicateur d'étapes).",
+    "phone": "Bouton des niveaux, retour au parent, page courante sur sa propre ligne.",
+    "reduced": "La liste repliée s'ouvre sans glissement.",
+    "keyboard": "Liens natifs et aria-current=\"page\". Entrée ouvre les niveaux, Tab les parcourt, Échap ferme et rend le focus au bouton.",
+    "code": {
+      "css": "breadcrumb.css",
+      "js": "breadcrumb.js",
+      "note": "Écrivez la liste complète en HTML avec data-kind sur chaque niveau ; le repli suit la largeur disponible."
+    },
+    "parts": [{"fr": "Fil d’Ariane", "en": "breadcrumb", "sel": ".bc-nav"}, {"fr": "Niveau parent", "en": "parent item", "sel": ".bc-nav a"}, {"fr": "Séparateur", "en": "separator"}, {"fr": "Page courante", "en": "current page", "sel": "[aria-current]"}],
+    "controls": [{"id": "sep", "label": "Séparateur", "type": "segmented", "default": "chevron", "options": [{"value": "chevron", "label": "Chevron"}, {"value": "barre", "label": "Barre", "css": ".bc-nav > ol:first-child > li + li::before{width:0 !important;height:1rem !important;border-width:0 2px 0 0 !important;transform:rotate(18deg) !important}"}, {"value": "point", "label": "Point", "css": ".bc-nav > ol:first-child > li + li::before{width:4px !important;height:4px !important;border-width:0 !important;border-radius:50% !important;background:currentColor !important;transform:none !important}"}]}, {"id": "texte", "label": "Taille du texte", "type": "range", "min": 14, "max": 20, "step": 1, "default": 16, "unit": "px", "css": ".bc-nav a,.bc-nav button{font-size:$px !important}"}, {"id": "souligne", "label": "Liens soulignés", "type": "toggle", "default": "oui", "onValue": "oui", "offValue": "non", "onLabel": "Oui", "offLabel": "Non", "css": ".bc-nav a{text-decoration:none !important}"}]
+  },
+  {
+    "slug": "pagination-load-more",
+    "family": "Se repérer et naviguer",
+    "status": "ready",
+    "name": "Afficher plus sans perdre sa place",
+    "terms": [
+      "load more button",
+      "pagination",
+      "infinite scroll alternative",
+      "charger plus",
+      "liste paginée"
+    ],
+    "question": "Combien en ai-je vu, combien reste-t-il, et où commence la suite ?",
+    "twist": "Chaque lot laisse un repère dans la liste et la lecture reprend à son premier élément.",
+    "what": "Dix observations de plus à la demande. La page ne bouge pas, un repère numérote le lot, le focus va au premier ajout, le nombre est annoncé et un rechargement retrouve la même quantité.",
+    "use": "Fil, carnet ou résultats qu'on parcourt dans l'ordre, avec un pied de page à garder accessible.",
+    "avoid": "Recherche d'un élément précis : préférer des pages numérotées et une recherche.",
+    "phone": "Mêmes colonnes, resserrées ; bouton pleine largeur.",
+    "reduced": "La barre de progression change sans transition.",
+    "keyboard": "Un bouton natif ; après chargement, le focus est sur le premier élément ajouté et le nombre est lu. En cas d'échec, le bouton propose de réessayer.",
+    "code": {
+      "css": "load-more.css",
+      "js": "load-more.js",
+      "note": "Définissez element.load(depuis, combien) avec data-total. La démo restaure ses données locales ; avec un serveur, gardez aussi les éléments déjà reçus."
+    },
+    "controls": [
+      {"id": "ligne", "label": "Hauteur des lignes", "type": "range", "min": 44, "max": 92, "step": 2, "default": 58, "unit": "px", "css": ".lm-list li{min-height:$px !important}"},
+      {"id": "barre", "label": "Épaisseur de l’avancement", "type": "range", "min": 2, "max": 18, "step": 1, "default": 6, "unit": "px", "css": ".lm-track{height:$px !important}"},
+      {"id": "bouton", "label": "Bouton", "type": "segmented", "default": "contour", "options": [{"value": "contour", "label": "Contour"}, {"value": "plein", "label": "Plein", "css": ".lm button{background:var(--ui-text,#11161a) !important;color:var(--ui-bg,#fff) !important}"}]}
+    ]
   }
 ];

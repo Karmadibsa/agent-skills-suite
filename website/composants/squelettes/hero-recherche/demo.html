@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero avec recherche</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero recherche">
+<h1>Réparez-le, ne le jetez pas</h1>
+<form class="rech" role="search"><label for="q1">Quel objet est en panne ?</label><input class="champ" id="q1" type="search"><button class="btn">Trouver un réparateur</button></form>
+<p class="aides">Souvent demandé : <a href="#">machine à café</a>, <a href="#">vélo</a>, <a href="#">téléphone</a></p>
+</div>
+</section>
+
+<script type="application/json" id="suite">{"recherche": [["Machine à café", "Atelier du Four, 12 rue du Four"], ["Vélo", "Vélo Plaine, quai Nord"], ["Téléphone", "Bobine et Puce, place des Tanneurs"], ["Grille-pain", "Atelier du Four, 12 rue du Four"], ["Lampe", "Repair café, samedi 14 h"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

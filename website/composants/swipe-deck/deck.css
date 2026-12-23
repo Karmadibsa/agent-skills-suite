@@ -3,8 +3,7 @@
   --deck-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
   --deck-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
   --deck-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
-  --deck-no: var(--ui-danger, light-dark(#b42318, #f08a7a));
-  --deck-yes: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --deck-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
   --deck-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
 .deck { display: grid; gap: 16px; justify-items: center; width: min(340px, 100%); }
@@ -17,7 +16,7 @@
   gap: 6px;
   padding: 22px;
   border: 0;
-  border-radius: 18px;
+  border-radius: 32px;
   background: var(--deck-surface);
   box-shadow: var(--ui-shadow-2, 0 6px 18px rgba(0, 0, 0, 0.08));
   transform: translate3d(var(--deck-dx, 0), var(--deck-dy, 0), 0) rotate(var(--deck-rot, 0deg)) scale(var(--deck-scale, 1));
@@ -29,14 +28,14 @@
 .deck-card:nth-last-child(n+3) { --deck-scale: 0.92; --deck-dy: 20px; opacity: 0.7; }
 .deck-card.is-dragging { transition: none; cursor: grabbing; }
 .deck-card.is-gone { opacity: 0; pointer-events: none; }
-.deck-card h3 { margin: 0; font-size: 1.375rem; }
+.deck-card :is(h2, h3) { margin: 0; font-size: 1.75rem; }
 .deck-card p { margin: 0; color: var(--deck-muted); }
-.deck-art { position: absolute; inset: 0 0 45% 0; border-radius: 17px 17px 0 0; background: var(--deck-art); }
-.deck-actions { display: flex; gap: 12px; }
-.deck-actions button { min-width: 120px; min-height: 48px; border: 1px solid var(--deck-line); border-radius: 999px; background: var(--deck-surface); color: inherit; font: 600 1rem/1 system-ui, sans-serif; cursor: pointer; }
+.deck-art { position: absolute; inset: 0 0 118px 0; border-radius: inherit; border-end-start-radius: 0; border-end-end-radius: 0; background: var(--deck-art); }
+.deck-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; margin-top: 14px; }
+.deck-actions button { min-height: 64px; border: 2px solid var(--deck-text); border-radius: 22px; background: var(--deck-surface); color: var(--deck-text); font: 700 1.125rem/1 var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
 .deck-actions button:active { scale: 0.96; }
-.deck-actions [data-deck="no"] { color: var(--deck-no); }
-.deck-actions [data-deck="yes"] { color: var(--deck-yes); }
+.deck-actions [data-deck="yes"] { border-color: transparent; background: var(--deck-focus); color: var(--ui-accent-text, #fff); }
+.deck-actions button:disabled { opacity: 0.4; cursor: default; }
 .deck-actions button:focus-visible, .deck-stack:focus-visible { outline: 2px solid var(--deck-focus); outline-offset: 3px; }
 .deck-stack:focus-visible { border-radius: 18px; }
 .deck-end { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; text-align: center; color: var(--deck-muted); }

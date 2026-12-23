@@ -13,16 +13,11 @@ Cette approche en « tunnel » présente un risque majeur : le produit ne livre 
 S'inspirant des travaux d'Eric Ries (The Lean Startup) et de Marty Cagan (Inspired), la construction par tranches verticales (Vertical Slicing) préconise la livraison rapide d'un parcours utilisateur complet de bout en bout sur la fonctionnalité principale.
 
 ```
-[Approche Horizontale - À ÉVITER]      [Approche Verticale - RECOMMANDÉE]
-+---------------------------------+   +---------------------------------+
-| UI / Design (Étape 4)           |   |       Parcours Complet 1        |
-|---|---|---|
-| Backend / API (Étape 3)         |   |  en bout sur le cas critique)   |
-+---------------------------------+   +---------------------------------+
-| Logique Métier (Étape 2)        |   |       Parcours Complet 2        |
-+---------------------------------+   +---------------------------------+
-| Base de Données (Étape 1)       |   | Évolutions & Extensions         |
-+---------------------------------+   +---------------------------------+
+Approche horizontale (à éviter)        Approche verticale (recommandée)
+4. Interface                           Parcours 1 : interface, API, logique, base
+3. API                                 Parcours 2 : interface, API, logique, base
+2. Logique métier                      Puis les extensions
+1. Base de données
 ```
 
 Chaque tranche traverse toutes les couches techniques (BDD, logique, API, UI) mais sur un périmètre fonctionnel extrêmement étroit. Cette méthode permet de :
@@ -33,7 +28,9 @@ Chaque tranche traverse toutes les couches techniques (BDD, logique, API, UI) ma
 
 - Limiter le coût du changement en ajustant le tir à chaque itération.
 
-## 2. Les 5 Jalons Standards d'une Roadmap Logicielle
+## 2. Les 5 jalons d'une roadmap
+
+Les rôles cités sous « Gouvernance » sont ceux d'une équipe complète : en solo, le responsable les tient tous. Les seuils chiffrés sous « Métriques » sont des **exemples** à choisir par projet, pas des obligations.
 
 ### Jalon 0 — Cadrage, Validation & Architecture Minimale (Avant de coder)
 
@@ -44,9 +41,10 @@ Chaque tranche traverse toutes les couches techniques (BDD, logique, API, UI) ma
 - Spécifications fonctionnelles et modèle conceptuel de données de base.
 
 - Choix des technologies, des services tiers et définition de l'architecture cible.
-*Maquettes basse fidélité (wireframes) des parcours utilisateur critiques.
 
-- Ce qui est interdit : Écrire du code d'interface finale, mettre en place du style visuel avancé ou optimiser des détails graphiques secondaires.
+- Maquettes basse fidélité (*wireframes*) des parcours utilisateur critiques.
+
+- À ne pas faire : écrire le code d'interface destiné à être livré, mettre en place du style visuel avancé ou optimiser des détails graphiques secondaires.
 
 - Critère de passage (Gate 0) : Périmètre MVP verrouillé, risques/RGPD identifiés, stack validée.
 
@@ -66,13 +64,13 @@ Chaque tranche traverse toutes les couches techniques (BDD, logique, API, UI) ma
 
 - Interface simplifiée (formulaires nus, boutons standards) ou suites de tests automatisés validant le comportement.
 
-- Ce qui est interdit : Travailler sur le polissage UX/UI, la gestion des micro-interactions ou l'optimisation des performances non critiques.
+- À ne pas faire : travailler sur le polissage UX/UI, la gestion des micro-interactions ou l'optimisation des performances non critiques.
 
-- Critère de passage (Gate 1) : Logique métier centrale et stockage fonctionnels de bout en bout sur données réelles.
+- Critère de passage (Gate 1) : Logique métier centrale et stockage fonctionnels de bout en bout sur des données représentatives (fictives si elles sont personnelles).
 
 - Gouvernance & Validation : Validé par l'équipe d'ingénierie (Tech Lead & Lead Dev).
 
-- Métriques & Lean Business Case : Couverture de tests unitaires/intégration > 80% sur le cœur métier et respect de l'enveloppe de complexité.
+- Métriques & Lean Business Case : Exemple : couverture de tests > 80 % sur le cœur métier.
 
 ### Jalon 2 — MVP Testable & Prototype Terrain
 
@@ -82,17 +80,17 @@ Chaque tranche traverse toutes les couches techniques (BDD, logique, API, UI) ma
 
 - Application du design system de base (ux-ui-design : états vides, gestion des erreurs, feedbacks visuels, accessibilité essentielle).
 
-- Exclusivité des fonctionnalités classées Must-be (Modèle de Kano).
+- Uniquement les fonctionnalités classées *Must Have* (MoSCoW, §3).
 
 - Module d'aide ou de collecte de retours directement dans l'interface.
 
-- Ce qui est interdit : Ajouter des fonctionnalités secondaires (Nice-to-have), des options d'automatisation avancées ou de la personnalisation d'interface.
+- À ne pas faire : ajouter des fonctionnalités secondaires (Nice-to-have), des options d'automatisation avancées ou de la personnalisation d'interface.
 
-- Critère de passage (Gate 2) : Validation sur prototype HTML interactif (avec module « Bug ou idée ? ») et parcours principal réussi sans blocage sur les fonctions Must-be.
+- Critère de passage (Gate 2) : Validation sur prototype HTML interactif (avec module « Bug ou idée ? ») et parcours principal réussi sans blocage sur les fonctions *Must Have*.
 
 - Gouvernance & Validation : Validé par l'UX/UI Designer, le Product Owner et le Panel d'utilisateurs bêta.
 
-- Métriques & Lean Business Case : Taux de complétion du parcours principal > 90% et coût d'acquisition/activation initial conforme.
+- Métriques & Lean Business Case : Exemple : parcours principal terminé par plus de 90 % des testeurs.
 
 ### Jalon 3 — Recette Terrain, Retours Utilisateurs & Stabilisation (V1.0)
 
@@ -108,17 +106,17 @@ Chaque tranche traverse toutes les couches techniques (BDD, logique, API, UI) ma
 
 - Finalisation de la documentation utilisateur et de l'infrastructure de production.
 
-- Ce qui est interdit : Modifier le périmètre fonctionnel principal ou intégrer de nouvelles requêtes non validées.
+- À ne pas faire : modifier le périmètre fonctionnel principal ou intégrer de nouvelles requêtes non validées.
 
 - Critère de passage (Gate 3) : Zéro bug bloquant, sauvegarde/export vérifiés, métriques de succès instrumentées.
 
 - Gouvernance & Validation : Validé par la QA, le Tech Lead, le PM et le Legal/Compliance Officer.
 
-- Métriques & Lean Business Case : Temps de réponse < 200ms, disponibilité 99.9%, NPS/CSAT initial mesurable.
+- Métriques & Lean Business Case : Exemples : temps de réponse cible, disponibilité attendue selon l'hébergement choisi, satisfaction mesurée.
 
 ### Jalon 4+ — Évolutions & Découverte Continue (V1.1, V2…)
 
-- Objectif : Développer par cycles courts et incrémentaux les fonctionnalités à forte valeur ajoutée (One-dimensional et Attractive selon le modèle de Kano) confirmées par les retours terrain.
+- Objectif : Développer par cycles courts et incrémentaux les fonctionnalités à forte valeur ajoutée (*Should* et *Could*) confirmées par les retours terrain.
 
 - Règle d'or : Toute proposition d'évolution doit être documentée et évaluée via la fiche de validation formelle avant d'être inscrite au backlog de développement.
 
@@ -128,61 +126,25 @@ Chaque tranche traverse toutes les couches techniques (BDD, logique, API, UI) ma
 
 - Optimisations visuelles et enrichissement de l'expérience utilisateur.
 
-- Critère de passage (Gate 4) : Itérations pilotées par les retours terrain continus et le scoring RICE / Kano.
+- Critère de passage (Gate 4) : Itérations pilotées par les retours terrain continus et les mesures d'usage.
 
-- Gouvernance & Validation : Validé par le Comité Produit / Steering Committee sur base du scoring RICE et des retours utilisateurs.
+- Gouvernance & Validation : Validé par le Comité Produit / Steering Committee sur base des mesures d'usage et des retours utilisateurs.
 
-- Métriques & Lean Business Case : ROI par fonctionnalité, rétention utilisateur (LTV/CAC) et évolution de la North Star Metric.
+- Métriques & Lean Business Case : Exemples : usage de chaque fonctionnalité, rétention et évolution de la métrique principale (North Star Metric).
 
 ### Découverte Continue (Continuous Discovery) & Gouvernance
 
 S'appuyant sur la méthodologie de Teresa Torres (Continuous Discovery Habits), la roadmap n'est jamais figée après le lancement de la V1.0. Un cycle régulier d'observation et d'expérimentation est instauré pour alimenter en continu les décisions de produit :
 
-- Entretiens Utilisateurs Hebdomadaires : Mener au moins 2 à 3 échanges directs avec des utilisateurs chaque semaine pour identifier les points de friction et les opportunités non captées.
+- Échanges réguliers avec des utilisateurs : Torres recommande au minimum un contact par semaine, quand le produit a des utilisateurs accessibles.
 
 - Analyse des Analytics et Métriques Réelles : Suivre l'utilisation effective des fonctionnalités déployées et confronter les usages observés aux hypothèses initiales.
 
 - Ré-évaluation Systématique du Backlog : Réajuster les priorités à chaque sprint en fonction de la valeur mesurée et des apprentissages terrain.
 
-## 3. Synthèse des Jalons et Gates de Passage
+## 3. Priorisation du Backlog : MoSCoW
 
-| Jalon | Intitulé | Objectif Principal | Périmètre Inclus | Livrable & Gate de Passage |
-| --- | --- | --- | --- | --- |
-| Jalon 0 | Cadrage & Architecture | Structurer et valider les choix fondamentaux | Spécifications, modèle de données, Wireframes, Stack technique | Gate 0 : Périmètre MVP verrouillé, risques/RGPD identifiés, stack validée. |
-| Jalon 1 | Noyau Métier (Core Engine) | Valider la faisabilité de la logique centrale | Algorithmes, BDD, API internes, UI brute ou tests | Gate 1 : Logique métier centrale et stockage fonctionnels de bout en bout sur données réelles. |
-| Jalon 2 | MVP Testable & Prototype Terrain | Valider l'usage principal en conditions réelles | Exigences Must-Have, UI ergonomique, gestion des erreurs | Gate 2 : Validation sur prototype HTML interactif (avec module « Bug ou idée ? ») et parcours principal réussi sans blocage sur les fonctions Must-be. |
-| Jalon 3 | Stabilisation & V1.0 | Assurer la fiabilité et polir l'expérience | Corrections de bugs, optimisations UX, documentation | Gate 3 : Zéro bug bloquant, sauvegarde/export vérifiés, métriques de succès instrumentées. |
-| Jalon 4+ | Évolutions & Découverte Continue (V1.1, V2…) | Maximiser la valeur et la différenciation | Features Should/Could-Have, automatisations | Gate 4 : Itérations pilotées par les retours terrain continus et le scoring RICE / Kano. |
-
-## 4. Priorisation du Backlog : Articulation Kano + RICE + MoSCoW
-
-Pour éviter le surgonflement du périmètre (Scope Creep), l'attribution de chaque fonctionnalité suit un processus d'arbitrage en trois étapes articulant le Modèle de Kano, le score RICE et la qualification MoSCoW :
-
-- 1. Modèle de Kano (Nature de la Valeur) : Classifier la fonctionnalité selon le type d'attente utilisateur (Must-be, One-dimensional, Attractive).
-
-- 2. Score RICE (Score d'Arbitrage Quantitatif) : Calculer la formule RICE = (Reach × Impact × Confidence) / Effort pour obtenir une valeur objective d'arbitrage.
-
-- 3. Classification MoSCoW (Affectation aux Jalons) : Déduire la catégorie MoSCoW finale pour positionner l'élément dans le jalon approprié de la roadmap.
-
-       IMPACT UTILISATEUR
-
-             ^
-
-             |
-
-        HIGH |  [ MUST HAVE ]         [ SHOULD HAVE ]
-
-             |  Jalon 2 (MVP)          Jalon 3 (V1.0)
-
-             |
-
-         LOW |  [ WON'T HAVE ]        [ COULD HAVE ]
-
-             |  Écarté / Exclu         Jalon 4+ (V1.1+)
-
-             +---------------------------------------->
-
-                LOW                    HIGH      EFFORT TECHNIQUE
+Pour éviter que le périmètre gonfle, chaque fonctionnalité reçoit une catégorie MoSCoW et une raison. Kano et RICE sont des aides facultatives, seulement avec de vraies réponses ou mesures (fiche 02). Ne jamais présenter un score comme objectif.
 
 ### Définitions des Catégories MoSCoW
 
@@ -210,7 +172,7 @@ Pour éviter le surgonflement du périmètre (Scope Creep), l'attribution de cha
 
 - Règle : Explicitement documenté comme exclu pour éviter toute ambiguïté au sein de l'équipe.
 
-## 5. Grille de Validation QA d'une Roadmap (8 Points de Contrôle)
+## 4. Grille de Validation QA d'une Roadmap (8 Points de Contrôle)
 
 Avant de lancer le développement, la roadmap doit être auditée en s'assurant du respect des 8 critères fondamentaux suivants :
 
@@ -228,4 +190,4 @@ Avant de lancer le développement, la roadmap doit être auditée en s'assurant 
 
 - 7. Gestion des Erreurs et Éligibilité UX : L'effort d'intégration ergonomique (états vides, retours visuels) est-il bien budgété au Jalon 2 ?
 
-- 8. Procédure d'Évolution Rigoest : La règle imposant le passage de toute nouvelle idée par une fiche de validation avant intégration est-elle formalisée ?
+- 8. Procédure d'Évolution : La règle imposant le passage de toute nouvelle idée par une fiche de validation avant intégration est-elle formalisée ?

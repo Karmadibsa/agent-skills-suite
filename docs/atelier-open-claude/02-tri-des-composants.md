@@ -1,6 +1,6 @@
 # Tri des composants : « match ou non »
 
-Statut : page en service. But : décider vite quels composants entrent dans la bibliothèque, qu'ils viennent de shadcn, de la suite de skills (80 fiches actuelles) ou d'ailleurs.
+Statut : page en service. But : décider vite quels composants entrent dans la bibliothèque, qu'ils viennent de shadcn, de la suite de skills (80 fiches au moment de ce tri) ou d'ailleurs.
 
 ## Le principe
 

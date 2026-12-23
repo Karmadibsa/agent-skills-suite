@@ -55,6 +55,8 @@ SYNC_FILES = {
         "01-cadrage-cahier-des-charges", "02-direction-artistique-landing", "03-accessibilite",
         "04-performance-eco-conception", "05-juridique", "06-qualite-mise-en-ligne", "07-reprise-projet")},
     "scripts/porte.py": "skills/start-here/assets/portes/porte.py",
+    "scripts/hook_deploiement.py": "skills/start-here/assets/portes/hook_deploiement.py",
+    "scripts/hook_validation.py": "skills/start-here/assets/portes/hook_validation.py",
 }
 
 
@@ -120,27 +122,26 @@ def build_index(skill_dirs: list[Path]) -> str:
         "",
         "<!-- Généré par scripts/check_skills.py --fix à partir des tables de routage des SKILL.md. Ne pas modifier à la main. -->",
         "",
-        "Utilisation : repérer la ligne qui correspond à la tâche, charger le SKILL.md du skill indiqué, puis seulement la fiche citée. "
-        "Les chemins sont relatifs au dossier où les skills sont installés. Si le skill n'est pas installé, le signaler à l'utilisateur.",
+        "Utilisation : repérer la ligne qui correspond à la tâche, charger le `SKILL.md` du skill indiqué, puis seulement la fiche citée. "
+        "Chemins relatifs au dossier du skill (`<skill>/references/...`). Si le skill n'est pas installé, le signaler à l'utilisateur.",
         "",
     ]
     for d in skill_dirs:
         if d.name == "start-here":
             continue
         text = read(d / "SKILL.md")
-        fm = frontmatter(text) or {}
         rows = []
         for line in text.split(chr(10)):
-            if not line.startswith("| references/"):
+            if not (line.startswith("| references/") or line.startswith("| `references/")):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
-            ref = cells[0]
+            ref = cells[0].strip("`")
             if ref.endswith("00B-registre-central-regles.md") and d.name in copies:
                 continue
             desc = cells[1] if len(cells) > 1 else ""
             when = cells[-1] if len(cells) > 2 else ""
-            rows.append(f"| `{d.name}/{ref}` | {short(desc)} | {short(when, 120)} |")
-        out += [f"## {d.name}", "", short(fm.get("description", ""), 260), ""]
+            rows.append(f"| `{ref}` | {short(desc, 110)} | {short(when, 70)} |")
+        out += [f"## {d.name}", ""]
         if rows:
             out += ["| Fiche | Contenu | Quand la charger |", "| --- | --- | --- |", *rows, ""]
         else:
@@ -195,6 +196,34 @@ def estimate_tokens(text: str) -> int:
     return round(len(text.split()) * 1.3)
 
 
+def tier1_budget(skill_dirs: list[Path]) -> tuple[list[tuple[str, int, int, int]], tuple[int, int, int]]:
+    """Calcule le coût fixe Tier 1 cumulé (name + description de chaque SKILL.md)."""
+    rows: list[tuple[str, int, int, int]] = []
+    tot_chars = tot_words = tot_tok = 0
+    for d in skill_dirs:
+        skill_md = d / "SKILL.md"
+        if not skill_md.exists():
+            continue
+        fm = frontmatter(read(skill_md)) or {}
+        if "__error__" in fm:
+            continue
+        chunk = f"{fm.get('name', '')}: {fm.get('description', '')}".strip()
+        chars = len(chunk)
+        words = len(chunk.split())
+        tok = estimate_tokens(chunk)
+        rows.append((d.name, chars, words, tok))
+        tot_chars += chars
+        tot_words += words
+        tot_tok += tok
+    return rows, (tot_chars, tot_words, tot_tok)
+
+
+def file_budget(path: Path) -> tuple[int, int, int, int]:
+    """Retourne (lignes, caractères, mots, tokens estimés) pour un fichier Markdown."""
+    text = read(path)
+    return text.count("\n") + 1, len(text), len(text.split()), estimate_tokens(text)
+
+
 def duplicate_registry_ids(text: str) -> list[str]:
     """Détecte les identifiants en double dans la colonne ID du registre central 00B."""
     seen: set[str] = set()
@@ -211,6 +240,7 @@ def duplicate_registry_ids(text: str) -> list[str]:
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     fix = "--fix" in sys.argv
     budget = "--budget" in sys.argv
     budget_rows: list[tuple[str, int, int, int]] = []
@@ -254,6 +284,8 @@ def main() -> int:
                 errors.append(f"{rel}: description vide")
             elif len(desc) > 1024:
                 errors.append(f"{rel}: description de {len(desc)} caractères (> 1024)")
+            elif len(desc) > 600:
+                warnings.append(f"{rel}: description de {len(desc)} caractères (> 600), condenser pour le budget Tier 1")
         n_lines = text.count("\n") + 1
         n_words = len(text.split())
         est_tok = estimate_tokens(text)
@@ -302,7 +334,7 @@ def main() -> int:
             if d.name != "orchestrateur" and f"`{d.name}`" not in choix_text:
                 errors.append(f"orchestrateur/references/choix-du-skill.md: skill « {d.name} » absent de la table")
     count_re = re.compile(r"\b(\d{2}) skills\b")
-    for rel_doc in ("README.md", "website/index.html", "website/app.js"):
+    for rel_doc in ("README.md", "website/index.html"):
         doc = ROOT / rel_doc
         if not doc.exists():
             continue
@@ -329,9 +361,23 @@ def main() -> int:
     for e in errors:
         print(f"ERREUR : {e}")
     if budget:
+        t1_rows, (t1_chars, t1_words, t1_tok) = tier1_budget(skill_dirs)
+        print(f"\nBudget fixe Tier 1 cumulé (name + description des {len(t1_rows)} skills, tokens ≈ mots × 1,3) :")
+        print(f"  TOTAL Tier 1 : {t1_chars:6d} car.  {t1_words:5d} mots  ~{t1_tok:5d} tok")
+        print("  Top 5 descriptions les plus longues :")
+        for name, chars, words, tok in sorted(t1_rows, key=lambda r: -r[1])[:5]:
+            print(f"    {name:30s} {chars:4d} car.  {words:4d} mots  ~{tok:4d} tok")
+        if INDEX_PATH.exists():
+            idx_l, idx_c, idx_w, idx_t = file_budget(INDEX_PATH)
+            print(f"\nTaille de {INDEX_PATH.relative_to(ROOT).as_posix()} :")
+            print(f"  {idx_l:4d} l.  {idx_c:6d} car.  {idx_w:5d} mots  ~{idx_t:5d} tok")
+        tot_l = sum(r[1] for r in budget_rows)
+        tot_w = sum(r[2] for r in budget_rows)
+        tot_t = sum(r[3] for r in budget_rows)
         print("\nBudget d'activation estimé (SKILL.md seul, tokens ≈ mots × 1,3) :")
         for name, lines, words, tok in sorted(budget_rows, key=lambda r: -r[3]):
             print(f"  {name:30s} {lines:4d} l.  {words:5d} mots  ~{tok:5d} tok")
+        print(f"  {'TOTAL SKILL.md':30s} {tot_l:4d} l.  {tot_w:5d} mots  ~{tot_t:5d} tok")
     print(f"{len(skill_dirs)} skills vérifiés, {len(errors)} erreur(s), {len(warnings)} avertissement(s).")
     return 1 if errors else 0
 

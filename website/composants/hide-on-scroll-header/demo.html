@@ -8,24 +8,32 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="header.css">
+<style>
+.plat { height: 330px; } main { padding-top: 24px !important; } main h2 { font-size: 38px; } main h3 { margin: 30px 0 8px; font-size: 24px; } main p, main li { font-size: 18px; line-height: 1.5; } .ingr { margin: 0; padding: 0; list-style: none; } .ingr label { display: flex; align-items: center; gap: 14px; min-height: 54px; cursor: pointer; } .ingr input { width: 26px; height: 26px; accent-color: var(--ui-accent); } .ingr label:has(:checked) { color: var(--ui-muted); text-decoration: line-through; } ol { margin: 0; padding-left: 1.3em; display: grid; gap: 16px; } ol li::marker { font: 700 20px/1 var(--ui-font-display); } .hd [aria-pressed=true] { color: var(--ui-accent); } .hd [aria-pressed=true] svg { fill: currentColor; }
+</style>
 </head>
-<body>
-  <header class="hd" data-hide-on-scroll data-snippet>
-    <button type="button" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-    <h1>Recette de saison</h1>
-    <button type="button" aria-label="Partager"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 13v6h14v-6"/></svg></button>
-  </header>
-  <main class="demo-prose">
-    <p>Faites défiler vers le bas : l'en-tête sort pour laisser la place au contenu. Remontez un peu : il revient tout de suite.</p>
-    <p>Courge rôtie, sauge et noisettes. Préchauffer le four à 200 °C. Couper la courge en quartiers, l'huiler légèrement.</p>
-    <p>Enfourner 35 minutes en retournant à mi-cuisson. Pendant ce temps, torréfier les noisettes à sec dans une poêle.</p>
-    <p>Faire revenir les feuilles de sauge dans un peu de beurre jusqu'à ce qu'elles soient croustillantes.</p>
-    <p>Dresser la courge, parsemer de noisettes concassées et de sauge, servir avec du pain grillé.</p>
-    <p>Se conserve deux jours au réfrigérateur, se réchauffe au four plutôt qu'au micro-ondes.</p>
-    <p>Variante : remplacer les noisettes par des graines de courge pour une version sans fruits à coque.</p>
-  </main>
-  <div class="demo-spacer">Fin de la démo</div>
-  <script src="header.js"></script>
+<body class="ec">
+<header class="hd" data-hide-on-scroll data-snippet>
+<button type="button" id="haut" aria-label="Revenir en haut"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<h1>Œuf au plat du soir</h1>
+<button type="button" id="garder" aria-label="Garder la recette" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg></button>
+</header>
+<img class="plat" src="../squelettes/images/plat.svg" alt="Un œuf au plat, des tomates et du basilic" width="900" height="600">
+<main>
+<h2>Un œuf, trois tomates</h2><p class="doux">Dix minutes, une seule poêle.</p>
+<h3>Il vous faut</h3>
+<ul class="ingr"><li><label><input type="checkbox">Un œuf</label></li><li><label><input type="checkbox">Trois petites tomates</label></li><li><label><input type="checkbox">Quelques feuilles de basilic</label></li><li><label><input type="checkbox">Une noix de beurre</label></li><li><label><input type="checkbox">Du pain grillé</label></li></ul>
+<h3>Et maintenant</h3>
+<ol><li>Coupez les tomates en deux et faites-les fondre cinq minutes dans le beurre, à feu doux.</li><li>Poussez-les au bord, cassez l’œuf au milieu, couvrez.</li><li>Quand le blanc est pris et le jaune encore souple, retirez du feu.</li><li>Déchirez le basilic par-dessus, salez, servez dans la poêle avec le pain.</li></ol>
+<h3>S’il en reste</h3><p>Les tomates fondues se gardent deux jours au frais et finissent très bien dans des pâtes.</p>
+</main>
+<script src="header.js"></script>
+<script>
+const haut = document.getElementById('haut'), garder = document.getElementById('garder');
+haut.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
+garder.addEventListener('click', () => garder.setAttribute('aria-pressed', garder.getAttribute('aria-pressed') !== 'true'));
+</script>
 </body>
 </html>

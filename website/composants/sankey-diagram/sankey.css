@@ -10,15 +10,15 @@
   --sk-5: var(--ui-chart-5, light-dark(#7a776f, #9a978f));
   --sk-bg: var(--ui-bg, Canvas); /* fond derrière les libellés posés sur les flux : mettez la couleur de votre page */
 }
-.sankey { min-width: 0; max-width: 100%; margin: 0; color: var(--sk-text); font: 400 0.9375rem/1.4 system-ui, sans-serif; }
-.sankey-title { margin: 0 0 4px; font: 650 1.0625rem/1.35 system-ui, sans-serif; text-wrap: balance; }
+.sankey { min-width: 0; max-width: 100%; margin: 0; color: var(--sk-text); font: 400 0.9375rem/1.4 var(--ui-font-ui, system-ui, sans-serif); }
+.sankey-title { margin: 0 0 4px; font: 650 1.125rem/1.3 var(--ui-font-display, system-ui, sans-serif); text-wrap: balance; }
 .sankey-sub { margin: 0 0 12px; color: var(--sk-muted); font-size: 0.875rem; }
 /* Sous 560 px, le diagramme garde une largeur lisible et défile horizontalement */
 .sankey-plot { height: var(--sankey-height, 380px); overflow-x: auto; overscroll-behavior-x: contain; }
 .sankey-plot svg { display: block; min-width: 560px; width: 100%; height: 100%; }
 .sankey-link { fill: none; stroke-opacity: 0.32; transition: stroke-opacity 150ms ease; }
 .sankey-node rect { shape-rendering: crispEdges; }
-.sankey-label { fill: var(--sk-text); font: 600 12.5px/1 system-ui, sans-serif; paint-order: stroke; stroke: var(--sk-bg); stroke-width: 4px; stroke-linejoin: round; }
+.sankey-label { fill: var(--sk-text); font: 600 12.5px/1 var(--ui-font-ui, system-ui, sans-serif); paint-order: stroke; stroke: var(--sk-bg); stroke-width: 4px; stroke-linejoin: round; }
 .sankey-label tspan { fill: var(--sk-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 /* Survol ou focus d'un nœud : ses flux ressortent, les autres s'effacent */
 .sankey-plot.is-dim .sankey-link { stroke-opacity: 0.08; }

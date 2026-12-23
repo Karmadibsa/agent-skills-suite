@@ -6,43 +6,16 @@ Statut : Référentiel Cahier des Charges & Documentation Dev V1.0 · Skill : pr
 
 ### Principe [N4]
 
-Ne jamais demander à une IA de développer l'intégralité d'un cahier des charges en une seule instruction. L'accumulation de contexte entraîne une saturation cognitive de l'agent, le phénomène de Lost in the Middle (oubli des contraintes intermédiaires) et l'apparition de régressions silencieuses sur la base de code existante.
+Ne pas demander à une IA tout un cahier des charges en une seule instruction : dans un contexte long, un modèle exploite moins bien ce qui est au milieu (*Lost in the Middle*, Liu et al., 2023), et des régressions passent inaperçues.
 
-### Règle de découpage d'un Lot Atomique (LOT-01, LOT-02…)
+### De la story au lot
 
-Chaque lot correspond strictement à 1 tranche verticale complète et testable (UI, logique d'application, persistance et tests) exécutable au cours d'une seule micro-session IA (1 à 4 fichiers modifiés maximum).
+- La **story** est la tranche complète : écran, logique, données et tests. Elle livre un résultat visible.
+- Elle se découpe en **lots d'un seul skill**, de 1 à 5 fichiers écrits, exécutables en une session courte.
+- Le **dernier lot vérifie la story entière**, de bout en bout, sur ses critères `US-NN.ACn`. Tant qu'il n'est pas vert, la story n'est pas terminée, même si chaque lot l'est.
+- Une petite story tient en un lot. Ne pas couper pour couper.
 
-#### Fiche Standard d'un Lot Atomique
-
-Chaque lot doit impérativement respecter la structure suivante :
-
-- ID & Titre : Ex. LOT-03 — Import CSV bancaire et détection des doublons
-
-- Dépendances : Ex. Requiert LOT-01 (Schéma DB transactions) et LOT-02 (Service de parsing)
-
-- Périmètre exact :
-
-- Fichiers à créer/modifier : src/services/csv_importer.py, src/models/transaction.py, tests/test_csv_importer.py.
-
-- Hors périmètre : Rapprochement bancaire automatique, catégorisation par IA, interface graphique de revue.
-
-- Critères d'acceptation BDD (Gherkin) :
-
-```
-Scénario: Import réussi d'un fichier CSV valide avec détection de doublon
-  Étant donné un compte bancaire existant avec l'ID "ACC-123"
-  Et une transaction existante enregistrée le "2023-10-01" d'un montant de 45.00 EUR
-  Lorsqu'un utilisateur téléverse un fichier CSV contenant une ligne identique
-  Alors le système doit importer les nouvelles transactions
-  Et marquer la ligne en doublon avec le statut "DUPLICATE_SKIPPED"
-  Et générer un rapport d'exécution indiquant "1 importée, 1 ignorée"
-```
-
-- Tests obligatoires à exécuter avant clôture du lot :
-
-- pytest tests/test_csv_importer.py::test_parse_valid_csv
-
-- pytest tests/test_csv_importer.py::test_duplicate_detection_logic
+Format d'un lot, dépendances, parallélisme et contrôle par script : `orchestrateur` (`references/format-lot.md`, `check_lots.py`). S'il n'est pas installé, écrire pour chaque lot : objectif, skill, dépendances, fichiers écrits, contexte utile, critères, commande de test, hors périmètre.
 
 ### 1.2 Definition of Ready (DoR), Definition of Done (DoD) & Matrice de Traçabilité [P1]
 
@@ -50,25 +23,25 @@ Scénario: Import réussi d'un fichier CSV valide avec détection de doublon
 
 Un lot ou un ticket ne peut être pris en charge par l'IA ou un développeur que si l'ensemble des conditions suivantes est rempli :
 
-- User Story validée : L'exigence métier est formalisée selon le modèle JTBD (En tant que... Je souhaite... Afin de...).
+- User Story validée : ses critères se tranchent par oui ou non (`assets/gabarits/story.md`).
 
-- Règles métier spéciﬁées [VERROUILLÉ] : Les règles d'entreprise associées sont explicites et validées par le Product Owner.
+- Règles métier spécifiées [VERROUILLÉ] : Les règles d'entreprise associées sont explicites et validées par le décideur du projet.
 
-- Cas limites identiﬁés : Les scénarios d'erreur, limites de charge et comportements aux bornes sont spécifiés.
+- Cas limites identifiés : Les scénarios d'erreur, limites de charge et comportements aux bornes sont spécifiés.
 
-- Absence de points bloquants [OUVERT] : Aucune dépendance technique ou décision produit non tranchée ne fait obstacle.
+- Aucune question bloquante : une incertitude réversible est notée [N6] et n'arrête pas le lot.
 
 #### Definition of Done (DoD)
 
 Un lot est considéré comme totalement achevé et prêt pour le merge uniquement si :
 
-- Critères Gherkin passants : Tous les scénarios BDD associés au lot s'exécutent avec succès.
+- Critères passants : tous les critères d'acceptation du lot (scénarios Gherkin ou liste) sont vérifiés.
 
 - Tests automatisés verts : La suite de tests unitaires et d'intégration passe à 100% sans régression.
 
 - Code propre & sans scories : Zéro fichier temporaire (*_old, *_backup), zéro code commenté ou secret en dur.
 
-- Documentation à jour : Mise à jour synchronisée des fichiers README.md, CHANGELOG.md et HANDOFF.md.
+- Documentation à jour : README.md, CHANGELOG.md et HANDOFF.md reflètent ce que le lot change.
 
 #### Matrice de Traçabilité Bidirectionnelle
 
@@ -76,11 +49,11 @@ Le tableau ci-dessous assure la couverture de bout en bout entre l'exigence mét
 
 | Exigence / User Story | Règle Métier | Scénario BDD (Gherkin) | Lot Atomique | Fichier de Test |
 | --- | --- | --- | --- | --- |
-| US-01 — Import CSV | RM-03 (Détection Doublons) | Import réussi avec détection de doublon | LOT-03 | tests/test_csv_importer.py |
+| US-01 Emprunter un outil (exemple fictif) | RM-01, 2 outils au plus | US-01.AC2 limite atteinte | LOT-01, LOT-03 | tests/pret.test.js |
 
 ## 2. Standard d'un README.md Projet Propre et Pérenne
 
-Tout dépôt logiciel doit intégrer à sa racine un fichier README.md exhaustif, à jour et structuré en 7 blocs standards :
+Un `README.md` à la racine, à jour. Pour un dépôt destiné à des développeurs, 7 blocs :
 
 - Nom & Promesse en 2 lignes : Définition claire et concise de la valeur ajoutée du logiciel et de sa cible principale.
 
@@ -98,9 +71,9 @@ Tout dépôt logiciel doit intégrer à sa racine un fichier README.md exhaustif
 
 ### 2.2 — Architecture Documentaire Duale (Documentation Utilisateur Simple vs Documentation Technique IA)
 
-Principe [N3] : Ne jamais mélanger dans un seul fichier la documentation destinée à l'utilisateur final (qui veut savoir comment installer et utiliser l'outil en 2 minutes sans jargon) et la documentation technique destinée aux agents IA et développeurs (qui ont besoin des règles verrouillées, schémas, ADR et contrats).
+Principe [N3] : quand l'utilisateur final n'est pas développeur, ne pas mélanger sa documentation (installer et utiliser sans jargon) avec celle des développeurs et des agents IA (règles verrouillées, schémas, ADR, contrats). Le README sert alors l'utilisateur, et les blocs techniques du §2 (architecture, variables, tests, contribution) passent dans la documentation technique.
 
-Séparation obligatoire en deux niveaux lisibles :
+Deux niveaux :
 
 - Documentation Utilisateur (README.md à la racine + docs/guide-utilisateur.md si besoin) :
 
@@ -118,220 +91,36 @@ Séparation obligatoire en deux niveaux lisibles :
 
 ### A. Taxonomie Standardisée des Tags / Labels GitHub
 
-| Catégorie | Tag / Label | Code Couleur | Description |
-| --- | --- | --- | --- |
-| Type | feat | #A2EEEF | Nouvelle fonctionnalité applicative ou technique. |
-|  | bug | #D73A4A | Dysfonctionnement avéré ou comportement non conforme. |
-|  | ux | #7057FF | Amélioration ergonomique, visuelle ou d'accessibilité. |
-|  | security | #B60205 | Correction de vulnérabilité ou renforcement sécuritaire. |
-|  | perf | #D4C5F9 | Optimisation des temps de réponse ou de la mémoire. |
-|  | tech-debt | #008672 | Refactoring, nettoyage de code ou mise à jour de dépendances. |
-|  | docs | #0075CA | Modification ou ajout de documentation explicite. |
-| Priorité | prio:critique | #B60205 | Bloquant total en production ou sur le flux principal. |
-|  | prio:haute | #D93F0B | Requis pour le MVP ou jalon imminent. |
-|  | prio:normale | #FBCA04 | Traitement standard dans le backlog opérationnel. |
-|  | prio:basse | #0E8A16 | Amélioration secondaire à traiter à opportunité. |
-| Statut | mvp | #0052CC | Inclus dans le périmètre du Produit Minimum Viable. |
-|  | v1 | #1D76DB | Programmé pour la version 1.0 post-MVP. |
-|  | needs-repro | #E99695 | Manque d'éléments pour reproduire l'anomalie. |
-|  | wontfix | #FFFFFF | Ticket classé sans suite après arbitrage produit. |
+Jeu de labels à adapter (couleurs libres) :
 
-#A2EEEF
+- Type : `feat`, `bug`, `ux` (ergonomie, accessibilité), `security`, `perf`, `tech-debt`, `docs`.
+- Priorité : `prio:critique` (bloque le flux principal), `prio:haute` (jalon proche), `prio:normale`, `prio:basse`.
+- Statut : `mvp`, `v1`, `needs-repro`, `wontfix`.
 
-Nouvelle fonctionnalité applicative ou technique.
+On peut les décrire dans `.github/labels.yml`, mais GitHub ne lit pas ce fichier seul : il faut un outil ou une action qui synchronise les labels.
 
-bug
+### B. Modèles d'issues et de PR (.github/)
 
-#D73A4A
+En-tête d'un modèle d'issue (`.github/ISSUE_TEMPLATE/bug_report.md`, puis `feature_request.md`) :
 
-Dysfonctionnement avéré ou comportement non conforme.
-
-ux
-
-#7057FF
-
-Amélioration ergonomique, visuelle ou d'accessibilité.
-
-security
-
-#B60205
-
-Correction de vulnérabilité ou renforcement sécuritaire.
-
-perf
-
-#D4C5F9
-
-Optimisation des temps de réponse ou de la mémoire.
-
-tech-debt
-
-#008672
-
-Refactoring, nettoyage de code ou mise à jour de dépendances.
-
-docs
-
-#0075CA
-
-Modification ou ajout de documentation explicite.
-
-Priorité
-
-prio:critique
-
-#B60205
-
-Bloquant total en production ou sur le flux principal.
-
-prio:haute
-
-#D93F0B
-
-Requis pour le MVP ou jalon imminent.
-
-prio:normale
-
-#FBCA04
-
-Traitement standard dans le backlog opérationnel.
-
-prio:basse
-
-#0E8A16
-
-Amélioration secondaire à traiter à opportunité.
-
-Statut
-
-mvp
-
-#0052CC
-
-Inclus dans le périmètre du Produit Minimum Viable.
-
-v1
-
-#1D76DB
-
-Programmé pour la version 1.0 post-MVP.
-
-needs-repro
-
-#E99695
-
-Manque d'éléments pour reproduire l'anomalie.
-
-wontfix
-
-#FFFFFF
-
-Ticket classé sans suite après arbitrage produit.
-
-Note : La taxonomie des labels GitHub ci-dessus peut être automatiquement provisionnée et synchronisée sur le dépôt à l'aide du fichier de configuration .github/labels.yml.
-
-### B. Templates d'Issues GitHub (.github/ISSUE_TEMPLATE/)
-
-#### 1. Bug Report (.github/ISSUE_TEMPLATE/bug_report.md)
-
-```
+```markdown
 ---
-name: Bug Report
-about: Signaler un dysfonctionnement ou un comportement inattendu.
-title: 'bug: [Description synthétique du problème]'
+name: Signaler un bug
+about: Dysfonctionnement ou comportement inattendu.
+title: 'bug: '
 labels: 'bug, prio:normale'
-assignees: ''
 ---
-## Contexte & Environnement
-- **Version du logiciel / Commit** : [ex. v1.2.0 ou hash commit]
-- **Environnement** : [ex. Production, Staging, Local (OS, Navigateur)]
-- **Rôle utilisateur** : [ex. Administrateur, Client standard]
-## Étapes de reproduction
-1. Aller sur '...'
-2. Cliquer sur '...'
-3. Saisir la valeur '...'
-4. Observer l'erreur.
-## Comportement observé vs Attendu
-- **Comportement observé** : [Description précise de l'anomalie ou message d'erreur]
-- **Comportement attendu** : [Ce qui aurait dû se produire conformément aux spécifications]
-## Diagnostic & Captures d'écran
-- **Traces de logs / Console** :
-```text
-[Insérer les logs ou l'exception stack trace ici]
-```
 ```
 
-- Captures / Vidéo : [Ajouter un fichier ou lien visualisable]
+| Fichier | Rubriques à demander |
+| --- | --- |
+| `bug_report.md` | Version ou commit ; environnement et rôle ; étapes de reproduction ; observé et attendu ; journaux et captures **sans secret ni donnée personnelle** ; gravité (bloquant, contournable, cosmétique) |
+| `feature_request.md` | Story « En tant que…, je veux…, afin de… » ; solution proposée ; alternative plus simple ; critères d'acceptation ; données, API et écrans touchés |
+| `.github/pull_request_template.md` | Pourquoi et quel lot ou issue (`Closes #`) ; règles métier et ADR touchés ; cases : critères validés, tests lancés (commande), pas de fichier mort ni de secret, accessibilité et sécurité vues, documentation à jour |
 
-## Gravité estimée
+## 4. Contrôle
 
-- Bloquant (Empêche l'utilisation d'une fonctionnalité clé sans contournement)
-
-- Majeur (Fonctionnalité altérée mais un contournement existe)
-
-- Mineur (Problème d'affichage, de libellé ou cosmétique)
-
-```
----
-name: Feature Request
-about: Proposer une nouvelle fonctionnalité ou une amélioration.
-title: 'feat: [Nom explicite de la fonctionnalité]'
-labels: 'feat, prio:normale'
-assignees: ''
----
-## Problème utilisateur (Job-To-Be-Done)
-En tant que **[type d'utilisateur]**,
-Je souhaite **[action / objectif à accomplir]**,
-Afin de **[bénéfice métier ou gain de temps]**.
-## Solution proposée
-[Description détaillée de la fonctionnalité demandée et du comportement souhaité]
-## Alternatives envisagées
-[Description des solutions de contournement ou alternatives plus simples étudiées]
-## Critères d'acceptation (Gherkin)
-```gherkin
-Scénario: [Titre du scénario principal]
-  Étant donné [contexte initial]
-  Quand [action effectuée]
-  Alors [résultat attendu]
-```
-```
-
-## Impact technique pressenti
-
-- Nouveaux champs en base de données
-
-- Modifications d'API / Contrats de service
-
-- Impact sur l'interface utilisateur (UI/UX)
-
-```
-## Résumé des changements
-- [Pourquoi cette PR existe et quel lot / issue elle résout : Closes #XX]
-- [Description concrète des modifications apportées dans le code]
-## Décisions & Impacts
-- [Règles métier impactées ou décisions d'architecture (ADR)]
-- [Mentionner si `CHANGELOG.md`, `README.md` ou la documentation API a été mise à jour]
-## Checklist de vérification avant fusion (Merge)
-- [ ] Les critères d'acceptation (Gherkin) du ticket sont tous validés (Validation DoD)
-- [ ] Aucun fichier mort (`*_old`, `*_backup`, code commenté) ni secret en dur n'a été ajouté
-- [ ] Les tests automatisés passent localement (`npm test` / `pytest` / `cargo test`)
-- [ ] Exigences non fonctionnelles validées (accessibilité UI, sécurité des données, performances)
-- [ ] Documentation (`README.md`, `CHANGELOG.md`, `HANDOFF.md`) à jour
-```
-
-## 4. Grille de Validation QA (8 points de contrôle)
-
-| N° | Point de contrôle | Critère d'évaluation |
-| --- | --- | --- |
-| 1 | Granularité des Lots | Chaque lot décrit une tranche verticale exécutable en 1 micro-session (1 à 4 fichiers max). |
-| 2 | Format BDD / Gherkin | Les lots et feature requests incluent des critères d'acceptation formalisés en Gherkin. |
-| 3 | Compréhension README | Le README.md contient les 7 blocs obligatoires et permet un démarrage rapide en 1 commande. |
-| 4 | Sécurité & Variables | Absence totale de clés d'API ou secrets en dur ; présence d'un template .env.example. |
-| 5 | Taxonomie des Labels | Le jeu de labels GitHub (Types, Priorités, Statuts) est documenté avec des couleurs sémantiques. |
-| 6 | Qualité Bug Report | Le modèle d'issue Bug Report force la saisie des étapes de reproduction et des logs. |
-| 7 | Cadrage Feature Request | Le modèle Feature Request inclut le rôle utilisateur (JTBD) et les alternatives analysées. |
-| 8 | Rigueur des Fusion PR | La checklist de PR impose la validation des tests, la propreté du code et l'actualisation de la doc. |
-| 9 | Architecture Documentaire Duale | Le README.md reste accessible à un utilisateur non-technicien tandis que les détails techniques d'exécution IA sont isolés dans AGENTS.md/CLAUDE.md et docs/. |
+Découpage : partie « Découpage en lots » (points 2.x) de la checklist `01-cadrage-cahier-des-charges.md` de `start-here`, et `check_lots.py`. Dépôt : README lançable en une commande, aucun secret, `.env.example` présent, documentation utilisateur séparée de la documentation technique.
 
 ## Compléments (Retour terrain LunAndRun, novembre 2026)
 

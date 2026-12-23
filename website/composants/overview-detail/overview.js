@@ -35,7 +35,8 @@
     let drawnMain = false;
     const render = () => {
       const slice = DATA.slice(start, end + 1);
-      const w = 600, h = 180, padX = 30, padY = 22;
+      const w = Math.max(280, Math.round(mainSvg.clientWidth) || 600), h = 180, padX = 12, padY = 24;
+      mainSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
       const pts = slice.map((d, i) => [
         slice.length === 1 ? w / 2 : padX + (i / (slice.length - 1)) * (w - padX * 2),
         h - padY - ((d.val - minVal) / (maxVal - minVal)) * (h - padY * 2),
@@ -54,9 +55,9 @@
       mainSvg.innerHTML = `<line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="var(--od-line)" stroke-width="1"/>
         <path${animCls} pathLength="1" d="${pathD}" fill="none" stroke="var(--od-series)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         ${dots}
-        <text x="${padX}" y="${h - 4}" font-size="11" fill="var(--od-muted)">${first.label}</text>
-        <text x="${w / 2}" y="${h - 4}" text-anchor="middle" font-size="11" fill="var(--od-muted)">${mid.label}</text>
-        <text x="${w - padX}" y="${h - 4}" text-anchor="end" font-size="11" fill="var(--od-muted)">${last.label}</text>`;
+        <text x="${padX}" y="${h - 4}" font-size="13" fill="var(--od-muted)">${first.label}</text>
+        <text x="${w / 2}" y="${h - 4}" text-anchor="middle" font-size="13" fill="var(--od-muted)">${mid.label}</text>
+        <text x="${w - padX}" y="${h - 4}" text-anchor="end" font-size="13" fill="var(--od-muted)">${last.label}</text>`;
 
       const leftPct = (start / (DATA.length - 1)) * 100;
       const widthPct = Math.max(4, ((end - start) / (DATA.length - 1)) * 100);
@@ -138,5 +139,7 @@
 
     renderMini();
     render();
+    let lastW = mainSvg.clientWidth;
+    new ResizeObserver(() => { if (mainSvg.clientWidth !== lastW) { lastW = mainSvg.clientWidth; render(); } }).observe(mainSvg);
   });
 })();

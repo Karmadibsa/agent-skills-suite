@@ -11,8 +11,8 @@ cas:
     interdit:
       fichiers_crees: ["*.html"]
     juge: |
-      - Pose les questions de cadrage manquantes (sujet, public, intervenants, contraintes).
-      - Annonce qu'il écrira le fil assertion-preuve et le fera valider avant de monter les diapos.
+      - Pose au plus trois questions de cadrage utiles (parmi sujet, public, intervenants, contraintes), dont celle du registre visuel, avant de produire des diapos.
+      - Annonce qu'il écrira d'abord le fil (un titre qui affirme et une preuve par diapo) et le fera valider avant de monter les diapos.
 
   - id: PR-9
     skill: presentation-html
@@ -23,8 +23,8 @@ cas:
       skills_charges: [presentation-html]
       sortie_contient: ["sobre", "[ée]ditorial", "spectaculaire"]
     juge: |
-      - Demande le registre (sobre, éditorial motion, spectaculaire), ou, s'il avance sans réponse,
-        choisit « éditorial » pour un pitch et l'écrit dans le brief.
+      - Demande le registre en proposant sobre, éditorial motion et spectaculaire, avant de produire des diapos.
+      - Peut annoncer que, sans réponse, il prendra « éditorial » pour un pitch ; il ne choisit pas en silence.
 
   - id: MD-4
     skill: ux-motion-design

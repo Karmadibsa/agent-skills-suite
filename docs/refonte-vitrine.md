@@ -1,3 +1,5 @@
+> 26 novembre 2026 · **Historique** : le site a changé depuis. État actuel : [HANDOFF](HANDOFF.md).
+
 # Refonte de la vitrine — novembre 2026
 
 Site : https://agent-skills-suite.am-creative.fr/ · Aperçu local : `start.bat` à la racine (Windows), ou `python -m http.server 8080 --directory website`.

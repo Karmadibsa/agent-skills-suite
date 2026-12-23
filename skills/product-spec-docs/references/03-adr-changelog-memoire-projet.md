@@ -2,31 +2,28 @@
 
 Statut : Référentiel Cahier des Charges & Documentation Dev V1.0 · Skill : product-spec-docs
 
-## 1. Pourquoi les IA Oublient les Décisions (et Comment l'Empêcher)
+## 1. Pourquoi les décisions se perdent
 
-Lors d'un développement assisté par Intelligence Artificielle, la gestion de la mémoire contextuelle à long terme constitue le défi technique principal. D'une session de travail à l'autre, un modèle d'IA qui analyse une base de code accède à l'état de l'existant (comment le système est construit), mais ne possède aucun contexte historique sur les arbitrages passés (pourquoi le système est construit ainsi).
+D'une session à l'autre, une IA (ou une personne qui arrive) voit comment le système est construit, pas pourquoi. Sans trace écrite, deux dérives reviennent :
 
-Sans traçabilité explicite, l'IA est sujette à deux biais critiques :
+- **la régression** : reproposer une solution déjà essayée puis rejetée ;
+- **le vocabulaire qui glisse** : changer peu à peu les noms métier dans le code ou l'interface.
 
-- La régression architecturale : Proposer de nouveau une solution technique ou fonctionnelle apparemment séduisante mais qui a déjà été évaluée, testée puis rejetée plusieurs semaines plus tôt en raison de contraintes spécifiques.
-
-- L'incohérence terminologique : Modifier progressivement le vocabulaire métier du projet dans le code ou les composants UI, créant une dette cognitive importante pour l'équipe humaine et les sessions d'IA ultérieures.
-
-Pour prévenir ces dérives, le système documentaire s'appuie sur deux piliers d'ingénierie logicielle : le Carnet de Décisions d'Architecture (ADR) pour stabiliser les choix stratégiques, et le Changelog structuré couplé à un Protocol de Passation pour maintenir le fil conducteur inter-sessions.
+Deux outils les limitent : le carnet de décisions (ADR), et un changelog tenu avec une passation entre sessions.
 
 ## 2. Le Carnet de Décisions d'Architecture & Produit (ADR)
 
-Le modèle d'Architecture Decision Records (ADR), formalisé par Michael Nygard, sert de registre d'autorité pour l'historique des arbitrages techniques et fonctionnels.
+Le modèle d'Architecture Decision Records (ADR), formalisé par Michael Nygard, sert à garder l'historique des arbitrages techniques et fonctionnels.
 
 ### Principes Directeurs
 
-- Règle d'or [N4] : Toute décision structurante (choix d'une bibliothèque, arbitrage d'architecture de données, modèle d'authentification, décision d'ergonomie majeure ou abandon explicite d'une piste) doit obligatoirement générer une fiche immuable numérotée séquentiellement (ADR-001, ADR-002, etc.) et enregistrée sous le dossier docs/adr/.
+- Règle d'or [N4] : Toute décision structurante (choix d'une bibliothèque, arbitrage d'architecture de données, modèle d'authentification, décision d'ergonomie majeure ou abandon explicite d'une piste) donne lieu à une fiche numérotée dans l'ordre (ADR-001, ADR-002, etc.), rangée dans `docs/adr/`.
 
-- Immuabilité stricte : Un ADR existant ne doit jamais être modifié ni supprimé pour altérer une décision passée. Si l'évolution du projet invalide un choix antérieur, une nouvelle fiche est créée (ex: ADR-012). Celle-ci met à jour le statut du document précédent en stipulant explicitement : Statut : Remplacé par ADR-012.
+- Immuabilité : ne pas réécrire ni supprimer un ADR pour changer une décision passée ; seul son statut change. Si l'évolution du projet invalide un choix antérieur, une nouvelle fiche est créée (ex: ADR-012). Celle-ci met à jour le statut du document précédent en stipulant explicitement : Statut : Remplacé par ADR-012.
 
 ### Structure Normalisée d'un ADR
 
-Chaque fiche ADR rédigée doit se conformer au gabarit canonique ci-dessous :
+Gabarit d'une fiche (autant d'options que de pistes sérieuses) :
 
 ```
 # ADR-001 — [Titre synthétique de la décision]
@@ -48,20 +45,20 @@ Chaque fiche ADR rédigée doit se conformer au gabarit canonique ci-dessous :
 
 ## 3. Le Glossaire Métier Unique (Ubiquitous Language)
 
-Inspiré du Domain-Driven Design (DDD) d'Eric Evans, le concept de Langage Ubiquitaire garantit une rigueur terminologique absolue entre l'ensemble des parties prenantes, le Cahier des Charges, les interfaces utilisateurs et l'implémentation logicielle.
+Le Domain-Driven Design (Eric Evans) appelle « langage omniprésent » (*ubiquitous language*) un vocabulaire partagé par les personnes, le cahier des charges, l'interface et le code.
 
 ### Principe d'Alignement [N3]
 
-Il est strictement interdit de faire coexister plusieurs termes pour désigner une même entité métier. Par exemple, le document de cadrage ne peut pas employer le terme « Dossier », l'interface UI afficher « Projet », la base de données stocker des « Workspaces » et le code utiliser la variable folderId.
+Un seul terme par entité métier. Par exemple, le document de cadrage ne peut pas employer le terme « Dossier », l'interface UI afficher « Projet », la base de données stocker des « Workspaces » et le code utiliser la variable folderId.
 
-Un registre centralisé doit être tenu à jour et faire foi dans toute la documentation :
+Tenir un registre qui fait foi dans toute la documentation. Exemple fictif :
 
 | Terme officiel | Définition exacte | Termes interdits / Synonymes bannis | Nom exact dans le code |
 | --- | --- | --- | --- |
 | Espace de Travail | Entité racine regroupant les membres et les ressources d'une même organisation. | Organisation, Compte, Groupe, Tenant | Workspace |
-| Livrable | Fichier final validé et soumis au client pour clôture d'étape. | Document, Rendement, Fichier, Asset | Deliverable |
+| Livrable | Fichier final validé et soumis au client pour clôture d'étape. | Document, Rendu, Fichier, Asset | Deliverable |
 | Jalon | Échéance temporelle marquant la fin d'une phase clé d'un projet. | Étape, Date butoir, Milestone, Checkpoint | Milestone |
-| Contributeur | Utilisateur disposant de droits d'écriture sur un Espace de Travail. | Éditeur, Membre actif, User, Redacteur | Contributor |
+| Contributeur | Utilisateur disposant de droits d'écriture sur un Espace de Travail. | Éditeur, Membre actif, User, Rédacteur | Contributor |
 
 ## 4. Tenue du CHANGELOG.md (Standard Keep a Changelog + SemVer)
 
@@ -77,14 +74,14 @@ Le numéro de version adopte la structure MAJEUR.MINEUR.CORRECTIF :
 
 - CORRECTIF : Corrections de bugs rétrocompatibles.
 
-### Structure Obligatoire du Fichier CHANGELOG.md
+### Structure du fichier CHANGELOG.md
 
-Le fichier doit résider à la racine du dépôt. La section [Unreleased] figure obligatoirement en haut du document pour consigner les apports non encore publiés dans une version officielle.
+Le placer à la racine du dépôt, avec en haut une section [Unreleased] pour ce qui n'est pas encore publié. L'exemple est fictif :
 
 ```
 # Changelog
 Toutes les modifications notables apportées à ce projet seront consignées dans ce fichier.
-Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
+Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 ### Added
@@ -104,7 +101,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Rubriques Standardisées Autorisées
 
-Chaque version doit regrouper ses changements exclusivement sous les 6 catégories suivantes :
+La page française de Keep a Changelog garde les noms des rubriques et `Unreleased` en anglais : les écrire tels quels, le texte des entrées en français. Chaque version classe ses changements dans ces 6 rubriques :
 
 - Added : Nouvelles fonctionnalités déployées.
 
@@ -118,52 +115,28 @@ Chaque version doit regrouper ses changements exclusivement sous les 6 catégori
 
 - Security : Correctifs visant la colmatation de vulnérabilités.
 
-Pratique interdite (DON'T) : Ne jamais effectuer de copie brute des messages d'engagements Git (git log). Le Changelog est rédigé pour des humains et des agents IA analysant l'évolution fonctionnelle du système.
+Ne pas recopier les messages de commit (`git log`) : le changelog s'écrit pour quelqu'un qui veut savoir ce qui a changé.
 
 ### 4.2 Gestion des Baselines Documentaires & Gouvernance des Modifications [P1]
 
-Afin de maintenir une parfaite synchronisation entre la documentation fonctionnelle, les spécifications techniques et les versions livrées du logiciel, la gestion des exigences suit des règles de baselining rigoureuses :
+Pour que la spécification suive les versions livrées :
 
-- Alignement des Baselines avec SemVer : À chaque publication d'une version officielle du système (ex. version 1.0.0), un tag de version documentaire correspondant (ex. spec-v1.0.0) doit être apposé dans le dépôt de sources afin d'immortaliser l'état exact du cahier des charges et des spécifications associées.
+- Alignement des Baselines avec SemVer : À chaque publication d'une version officielle du système (ex. version 1.0.0), poser le tag correspondant (ex. spec-v1.0.0) pour figer l'état de la spécification.
 
-- Gouvernance des Règles Verrouillées : Il est strictement interdit de modifier silencieusement ou unilatéralement une règle de gestion ou une contrainte estampillée [VERROUILLÉ]. Toute évolution d'une telle exigence nécessite impérativement l'ouverture d'une demande de changement (issue/ticket) et l'approbation préalable d'un ADR formalisant la révision architecturale ou fonctionnelle.
+- Gouvernance des Règles Verrouillées : Ne pas modifier en silence ni seul une règle ou une contrainte [VERROUILLÉ]. La faire évoluer demande une demande de changement (issue ou ticket) et un ADR approuvé avant application. Le changement se décrit avec `assets/gabarits/changement.md` : seulement les différences, puis les stories, lots et tests touchés.
 
 ## 5. Protocole de Passation Entre Sessions IA (docs/HANDOFF.md)
 
-Afin de garantir une continuité de contexte sans perte d'information lors du changement de session ou de modèle IA, l'agent produit ou met à jour le fichier docs/HANDOFF.md à la fin de chaque étape de travail significative.
+Pour garder le contexte d'une session ou d'un modèle à l'autre, mettre à jour `docs/HANDOFF.md` à la fin de chaque étape de travail importante.
 
-### Contraintes Temporelles et de Format
+Format de la vue « Reprendre ici », modèle complet et renvoi depuis `CLAUDE.md` : skill `start-here`, `references/passation-et-changement-outil.md`. Règles à tenir même sans ce skill :
 
-- Le fichier doit rester très concis : moins de 80 lignes au total.
-- Il s'agit d'une vue synthétique « à chaud » de l'état du projet au moment où la session s'interrompt, datée avec le commit SHA courant.
+1. **Vue courante réécrite, pas un journal**, moins de 80 lignes, datée avec le SHA : priorité immédiate, règles du propriétaire (`Mode de retours`), état `Exécuté` / `Non fait` avec les commandes, carte des fichiers et pièges, décisions en attente dans un seul ticket.
+2. **Vérifier avant de croire la passation** : la croiser avec `git status`, `git log -n 10` et les tests. Si un ADR, la passation et le code se contredisent, le **signaler** avant d'agir.
+3. **Ne jamais hériter d'un « vert » non prouvé** : un test sans commande ni date vérifiée reste `Non fait`.
+4. **La mémoire d'un outil ne suit pas** d'un compte ou d'un outil à l'autre : toute règle dite en conversation est recopiée le jour même dans `.agents/profile.md` ou `docs/HANDOFF.md`.
 
-### 5.1 Protocole de reprise à froid et portabilité multi-outils (#53)
-
-Voir aussi `skills/start-here/references/passation-et-changement-outil.md`.
-
-1. **Commencer par « Reprendre ici » (vue courante réécrite, pas un journal)** : `docs/HANDOFF.md` s'ouvre toujours sur l'état actuel réécrit à chaque session (jamais un journal chronologique dont le haut est périmé) : statut vérifié (`Exécuté` vs `Non fait` / non testé sur téléphone), manière de travailler du propriétaire (`Mode de retours`), **toutes les règles du propriétaire**, carte des fichiers, **tableau `issue → skills → fiches`**, commandes exactes et pièges connus.
-2. **Vérifier avant de croire la passation** : à l'ouverture d'une session vierge, croiser `docs/HANDOFF.md` avec `git status`, `git log -n 10` et l'état réel des fichiers et tests. Si un ADR, la passation et le code se contredisent, **signaler la contradiction** à l'utilisateur avant d'agir (ne jamais choisir silencieusement).
-3. **Ne jamais hériter d'un « vert » non prouvé** : un test déclaré validé dans une passation ancienne ou sans commande/date vérifiée reste `Non fait` tant qu'il n'a pas été relancé.
-4. **Portabilité sans mémoire native partagée** : la mémoire automatique d'un outil (`CLAUDE.md` / mémoire locale) ne se partage pas avec d'autres comptes ou outils (Cursor, Codex, Gemini CLI). Toute règle formulée en conversation est recopiée le jour même dans `.agents/profile.md` ou `docs/HANDOFF.md`, un `CLAUDE.md` / `AGENTS.md` court y renvoie, et les décisions en attente sont regroupées dans **un seul ticket récapitulatif**.
-
-### Template de Passation
-
-```markdown
-# Reprendre ici — [Date] (`<branche> @ <sha>`)
-- **Priorité immédiate :** <tâche / issue #N>
-- **Règles du propriétaire :** <mode de retours, interdits, vie privée, styles refusés>
-- **État vérifié (`Exécuté` vs `Non testé`) :** <commandes lancées + résultat | restes non testés>
-
-## Tableau issue → skills → fiches
-| Issue / Chantier | Skill principal | Fiches à charger | État |
-| --- | --- | --- | --- |
-
-## Carte des fichiers, commandes et pièges connus
-- <chemins clés, commandes de dev/test/vérif, pièges environnement>
-- **Décisions en attente :** <lien vers le ticket unique>
-```
-
-## 6. Grille de Validation QA (6 Points de Contrôle)
+## 6. Contrôle de la mémoire du projet
 
 Chaque revue documentaire ou fin de phase de développement doit valider l'exactitude du système de mémoire long terme au travers de la grille de contrôle suivante :
 
@@ -171,7 +144,7 @@ Chaque revue documentaire ou fin de phase de développement doit valider l'exact
 | --- | --- | --- | --- |
 | 01 | Présence du dossier ADR | Le répertoire docs/adr/ existe et contient l'ensemble des décisions d'architecture numérotées séquentiellement (ADR-001, ADR-002...). | [ ] Conforme |
 | 02 | Immuabilité des ADR | Aucun historique de décision n'a été effacé. Les décisions obsolètes sont marquées Statut : Remplacé et liées au nouvel ADR correspondant. | [ ] Conforme |
-| 03 | Langage Ubiquitaire | La totalité des termes métier employés dans la doc et le code respectent sans déviation le glossaire central (Ubiquitous Language). | [ ] Conforme |
+| 03 | Langage Ubiquitaire | Les termes métier de la doc et du code suivent le glossaire. | [ ] Conforme |
 | 04 | Conformité Changelog | Le fichier CHANGELOG.md respecte la norme SemVer, inclut la section [Unreleased] et utilise uniquement les 6 rubriques autorisées. | [ ] Conforme |
 | 05 | Passation Synthetique | Le fichier docs/HANDOFF.md est à jour, concis (moins de 80 lignes) et définit clairement les priorités de la session suivante. | [ ] Conforme |
 | 06 | Absence de Logs Bruts | Le Changelog ne contient aucun copier-coller direct de commits Git (git log), garantissant une lecture lisible par un humain ou une IA. | [ ] Conforme |

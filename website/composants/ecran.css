@@ -1,0 +1,12 @@
+/* Décor des démos « écran de téléphone » : la page autour du composant. Ne fait pas partie des composants. */
+.ec { background: var(--ui-surface); min-height: 100vh; min-height: 100dvh; }
+.ec main { width: min(100%, 460px); margin-inline: auto; padding: calc(28px + env(safe-area-inset-top)) 20px 28px; }
+:where(.ec) :where(h1, h2, h3) { margin: 0; font-family: var(--ui-font-display); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.ec h1 { font-size: 34px; } :where(.ec) :where(p) { margin: 0; } .ec h1 + p { margin-top: 6px; } .ec .doux, .ec small { color: var(--ui-muted); } .ec [hidden] { display: none !important; }
+.ec img { display: block; width: 100%; object-fit: cover; } .ec h1:focus { outline: 0; }
+.ec :is(input:not([type]), input[type=search], input[type=text]) { width: 100%; min-height: 54px; padding: 0 18px; border: 2px solid var(--ui-text); border-radius: 18px; background: var(--ui-surface); color: inherit; font: 500 17px/1 var(--ui-font-ui); } .ec input::placeholder { color: var(--ui-muted); opacity: 1; }
+.ec .grand { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px; border: 0; border-radius: 18px; background: var(--ui-accent); color: var(--ui-accent-text); font: 700 17px/1.2 var(--ui-font-ui); cursor: pointer; }
+.ec :focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 2px; } .ec .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ec .rangs { display: grid; margin: 18px 0 0; padding: 0; list-style: none; } .ec .rang { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 0; } .ec .rang img { height: 76px; border-radius: 20px; } .ec .rang b { display: block; font: 700 18px/1.2 var(--ui-font-display); } .ec .rang small { display: block; margin-top: 3px; font-size: 15px; }
+.ec .tete { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 18px; background: var(--c, #ffc2d6); color: #1a1220; font: 700 20px/1 var(--ui-font-display); }
+.ec .vide { padding: 60px 20px; text-align: center; font-size: 19px; color: var(--ui-muted); }

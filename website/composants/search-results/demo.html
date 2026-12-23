@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Résultats de recherche</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="search.css">
+</head>
+<body>
+<main class="demo-center">
+  <section class="srch" data-search data-snippet aria-labelledby="srch-title">
+    <header class="srch-head">
+      <h1 id="srch-title">Balades autour du lac des Aulnes</h1>
+      <form role="search" method="dialog" class="srch-form">
+        <label for="srch-q">Nom ou lieu</label>
+        <input id="srch-q" type="search" autocomplete="off" placeholder="moulin, tourbière…">
+      </form>
+    </header>
+
+    <details class="srch-filters" open>
+      <summary>Filtres <span data-badge></span></summary>
+      <fieldset>
+        <legend class="srch-sr">Critères</legend>
+        <label><input type="checkbox" value="short"> Moins de 10 km</label>
+        <label><input type="checkbox" value="flat"> Moins de 250 m de montée</label>
+        <label><input type="checkbox" value="bus"> Départ desservi par le car</label>
+        <label><input type="checkbox" value="dog"> Chiens admis</label>
+        <label><input type="checkbox" value="loop"> En boucle</label>
+      </fieldset>
+    </details>
+
+    <div class="srch-main">
+      <div class="srch-active" data-active role="group" aria-label="Filtres actifs" hidden></div>
+      <p class="srch-count" role="status" data-count></p>
+      <ul class="srch-list" data-list></ul>
+      <div class="srch-empty" data-empty hidden>
+        <h2>Aucune balade ne réunit tout cela</h2>
+        <p data-empty-lead></p>
+        <ul data-relax></ul>
+        <button type="button" class="srch-reset" data-reset>Tout effacer</button>
+      </div>
+      <p class="srch-note">Profils dessinés à la même échelle. Itinéraires et relevés fictifs.</p>
+    </div>
+  </section>
+</main>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,333 +1,120 @@
-# Document 09 — Interfaces Admin, Data Visualisation, Performance & Limitation du Scroll
+# 09 — Tableaux de bord, graphiques, tableaux et fluidité
 
-Ce document de référence définit les standards d'ingénierie d'interface, d'ergonomie décisionnelle et de performance technique pour les tableaux de bord et espaces d'administration métier.
+Le cadre général. Une question précise → graphique : fiche 12. Définition d'un indicateur : fiche 11. Graphiques de décision : fiche 10. Cause ou coïncidence : fiche 13.
 
-## 1. Grammaire Scientifique de la Data Visualisation & Interfaces Admin
+## 1. Commencer par la décision
 
-### Source scientifique / Norme
+Pour chaque bloc, compléter la phrase : « Quand cette valeur fait ceci, **telle personne** fait cela. » Pas de suite possible ? Le bloc n'a rien à faire sur l'accueil.
 
-- Cleveland & McGill (1984) — Graphical Perception: Theory, Tasks, and Environmental Findings: Établissement de la hiérarchie de perception visuelle. L'œil humain décode avec une précision maximale la position sur un axe commun et la longueur, tandis qu'il compare moins précisément les angles, les aires et les volumes.
-
-- Edward Tufte (1983) — The Visual Display of Quantitative Information: Principe de maximisation du Data-Ink Ratio (quantité d'encre consacrée à la donnée vs. encre totale) et élimination du « chartjunk ».
-
-- Stephen Few (2006) — Information Dashboard Design: Principes de densité d'information, organisation visuelle par priorité décisionnelle et conception axée sur le rôle cognitif de l'utilisateur métier.
-
-### 1.1 Règle sur les Camemberts (Pie / Donut Charts)
-
-#### Règle opérationnelle (DO)
-
-- Réserver l'usage des Pie/Donut Charts exclusivement aux relations de part d'un tout (100 %) comportant idéalement 3 à 4 catégories maximum [N3] (repère de lisibilité adaptable au contexte), présentant des écarts de proportions significatifs.
-
-- Placer la catégorie la plus importante à 12 heures, puis ordonner les segments restants dans le sens des aiguilles d'une montre ou par valeur décroissante.
-
-- Insérer directement les étiquettes de données et les pourcentages à proximité ou à l'intérieur des segments pour éviter les allers-retours visuels avec une légende déportée.
-
-- Pour l'affichage de sous-ensembles hiérarchiques ou de détails multi-niveaux, utiliser un Treemap ou un Diagramme Sunburst / Barres empilées avec drill-down.
-
-#### Interdit (DON'T)
-
-- Recommandation de limiter les Pie/Donut Charts à 4 catégories max [N3] afin de préserver la lisibilité visuelle.
-
-- Éviter de juxtaposer deux Pie Charts pour comparer des séries temporelles ou périmètres, la comparaison d'angles entre deux cercles distincts étant moins précise.
-
-- Ne jamais utiliser d'effets 3D, d'extrusion, d'effets d'ombre portées complexes ou de segments détachés (« exploded pie »).
-
-- Ne jamais utiliser de Pie Chart lorsque la somme des catégories n'est pas égale à exactement 100 %.
-
-#### Critères de Validation QA
-
-- La somme des valeurs affichées dans le graphique fait exactement 100 %.
-
-- Le nombre de segments respecte les repères de lisibilité [N3] (idéalement $\le 4$).
-
-- Aucun composant 3D n'est présent dans le DOM du graphique.
-
-- Le tri des catégories suit un ordre logique strict (valeur décroissante).
-
-### 1.2 Choix du Graphique selon l'Intention Analytique
-
-| Intention Analytique | Type de Graphique Recommandé | Règles d'Implantation Impératives |
+| Type | Question | Place en premier |
 | --- | --- | --- |
-| Évolution temporelle / Tendance | Graphique en courbes (Line Chart) | Repères discrets sur les points de donnée, axe X continu, infobulle contextuelle (tooltip) au survol affichant la date et la valeur exacte. |
-| Comparaison / Classement | Graphique en barres horizontales ou verticales (Bar Chart) | L'axe Y (ou X) doit impérativement démarrer à zéro (0). Tri systématique par valeur (sauf pour les séries ordinales). |
-| Flux / Transfert / Tunnel | Diagramme de Sankey / Entonnoir (Funnel) | Libellés explicites de volume direct sur les flux. Conservation de la proportion des largeurs de liens. |
-| Distribution / Corrélation | Nuage de points (Scatter Plot) / Heatmap | Utilisation d'échelles de couleurs perceptuellement uniformes (ex. Viridis, Plasma) et gestion du chevauchement (alpha opacity). |
-| Distribution continue | Histogramme (Histogram) | Distribution statistique d'une variable continue par tranches (ex. temps de réponse, montants). Barres contiguës sans espace inter-barres. |
-| Composition multi-catégories | Barres empilées (Stacked Bar Chart — absolu ou 100 %) | Comparaison de la composition interne de plusieurs catégories/périodes. Maximum 4 à 5 segments par barre. |
-| Hiérarchie complexe / Volumes | Treemap (Carte proportionnelle) | Hiérarchie à 2 niveaux ou plus avec de nombreuses catégories. Remplace avantageusement les camemberts imbriqués. |
-| Profil multi-critères | Graphique Radar / Araignée (Radar Chart) | 5 à 7 axes maximum (ex. compétences, scores d'audit). Interdit pour plus de 2 entités superposées. |
-| Tendance contextuelle inline | Sparklines (Edward Tufte) | Micro-courbes sans axes intégrées directement dans un tableau ou une carte KPI pour visualisater la tendance en 1 seconde. |
-| Decomposition financière / Flux | Graphique en Cascade (Waterfall Chart) | Explication du passage d'une valeur initiale à une valeur finale via des ajouts et retraits successifs. |
-| Objectif & Performance | Bullet Graph (Stephen Few) | Remplace les jauges compteur géantes par une barre horizontale compacte montrant la valeur actuelle, la cible et les seuils qualitatifs. |
-
-#### Règle opérationnelle (DO)
-
-- Adapter le composant visuel au besoin cognitif : courbe pour déceler un signal temporel, barres horizontales pour lire des libellés longs sans rotation de la tête.
-
-- Garantir l'accessibilité chromatique des séries de données (contraste minimal de 3:1 entre les séries adjacentes et compatibilité daltonisme).
-
-#### Interdit (DON'T)
-
-- Ne jamais tronquer l'axe de base d'un graphique en barres (ex. faire démarrer l'axe Y à 90 au lieu de 0), ce qui exagère artificiellement les variations visuelles.
-
-- Éviter de dépasser 4 à 5 lignes distinctes sur un même graphique en courbes (utiliser de petits graphiques multiples / small multiples en cas de saturation) [N3].
-
-#### Critères de Validation QA
-
-- La valeur 0 est présente et vérifiée sur l'axe d'origine de tout graphique en barres.
-
-- Les infobulles (tooltips) apparaissent au survol sans délai perçu (< 50 ms) et affichent des valeurs formatées (ex. 1 250 € et non 1250.0000).
-
-- En mode sombre ou accessible, les couleurs des séries conservent un contraste conforme aux WCAG AA.
-
-### 1.3 Ratio Données / Encre (Data-Ink Ratio)
-
-#### Règle opérationnelle (DO)
-
-- Réduire au strict minimum les éléments visuels non porteurs d'information analytique.
-
-- Utiliser des grilles de fond ultra-subtiles (#F1F5F9 ou #262626) avec des lignes pointillées légères (1px), ou supprimer les lignes verticales si l'axe X est explicite.
-
-- Étiqueter directement les courbes en bout de ligne lorsque la place le permet pour éliminer la légende contextuelle distant.
-
-#### Interdit (DON'T)
-
-- Supprimer les fondés de graphiques ombrés, les dégradés d'arrière-plan opaques non fonctionnels et les bordures de conteneurs superflues.
-
-- Ne jamais afficher de grilles 3D, d'axes dupliqués ou d'icônes décoratives à l'intérieur de la zone de traçage.
-
-#### Critères de Validation QA
-
-- Aucun élément décoratif CSS sans classe sémantique de donnée n'est injecté dans le SVG/Canvas.
-
-- Le rapport entre la surface d'encre utile (données) et la surface totale du canvas du graphique est maximisé.
-
-### 1.4 Architecture d'un Écran Admin / Back-Office
-
-#### Règle opérationnelle (DO)
-
-Organiser la page selon une structure hiérarchique verticale standardisée en 3 étages :
-
-- Étage supérieur (Filtres & KPI Synthétiques) : Bandeau de filtres globaux compacts (période, périmètre organisationnel, statut) suivi de 3 à 4 cartes de KPI majeures. Chaque KPI doit intégrer le chiffre en typographie tabulaire, l'intitulé court, la variation relative (+12 % vs mois dernier) avec indicateur sémantique (couleur + icône).
-
-- Étage intermédiaire (Analytique / Graphiques) : 1 à 2 graphiques principaux complémentaires (ex. Évolution temporelle à gauche + Répartition par catégorie à droite).
-
-- Étage inférieur (Table de données détaillée) : Tableau exhaustif, actionnable, supportant la recherche contextuelle, le tri multi-colonnes, la sélection de masse et l'export.
-
-#### Interdit (DON'T)
-
-- Ne pas disperser les filtres globaux à différents endroits de la page.
-
-- Ne pas placer la table de données avant les graphiques de synthèse sauf sur les vues purement transactionnelles d'exécution.
-
-#### Critères de Validation QA
-
-- Les filtres appliqués en haut de page mettent à jour simultanément l'ensemble des KPI, graphiques et tableaux sous-jacents.
-
-- Les chiffres des KPI utilisent la propriété CSS font-variant-numeric: tabular-nums pour éviter le saut visuel lors des mises à jour en direct.
-
-```
-+-----------------------------------------------------------------------------------+
-| ÉSTAGE 1 : FILTRES GLOBAUX & KPI SYNTHÉTIQUES                                     |
-| [Période: 30j  v] [Périmètre: Global v]  [ KPI 1 ]  [ KPI 2 ]  [ KPI 3 ]  [ KPI 4 ] |
-+-----------------------------------------------------------------------------------+
-| ÉSTAGE 2 : GRAPHIQUES PRINCIPAUX COMPLÉMENTAIRES                                  |
-| +-------------------------------------------+ +---------------------------------+ |
-| | Graphique 1 : Évolution Temporelle (Line) | | Graphique 2 : Répartition (Bar) | |
-| +-------------------------------------------+ +---------------------------------+ |
-+-----------------------------------------------------------------------------------+
-| ÉSTAGE 3 : TABLE DE DONNÉES DÉTAILLÉE ACTIONNABLE                                 |
-| [Recherche...] [Filtres col v] [Export CSV]                                       |
-| | ID | Date | Client | Statut | Montant | Actions |                              |
-+-----------------------------------------------------------------------------------+
-```
-
-## 2. Maîtrise du Scroll & Densité d'Information
-
-### Source scientifique / Norme
-
-- Nielsen Norman Group (NN/g) — Scrolling and Attention: Études d'oculométrie (eye-tracking) démontrant que 57 % du temps de consultation visuelle est concentré au-dessus de la ligne de flottaison (above-the-fold), et que 74 % du temps est passé sur les deux premières hauteurs d'écran.
-
-- Principe de Densité d'Information en UI Métier : Minimiser la charge de travail de la mémoire de travail (Cowan, 2001) en évitant la fragmentation de l'information sur de longues pages déroulantes.
-
-### 2.1 Règles de Limitation du Scroll
-
-#### Règle opérationnelle (DO)
-
-- Sur les applications métriques et outils de gestion applicatifs, il est recommandé [N4] d'ajuster l'interface à la hauteur de la fenêtre d'affichage (100vh ou 100dvh). Un scroll vertical naturel reste toutefois autorisé sur les vues de rapportation ou documents longs.
-
-- Découper l'espace en zones de défilement internes indépendantes (panes/drawers) : par exemple, un panneau latéral de navigation fixe, une liste défilante au centre, et une fiche de détail fixe ou défilante à droite.
-
-- Regrouper les paramètres et informations secondaires à l'aide d'onglets, de panneaux latéraux coulissants (slide-over / drawers) ou de sections repliables (accordions).
-
-#### Interdit (DON'T)
-
-- Éviter les pièges de défilement (scroll traps) [N4] : veiller à ce que l'imbrication de conteneurs défilants n'interfère pas avec la navigation globale.
-
-- Éviter le scroll horizontal involontaire (overflow-x: hidden sur la racine du document, contrôle strict des largeurs de tableaux).
-
-#### Critères de Validation QA
-
-- Sur les applications web pleine page [N4], la racine de la page ne génère pas de défilement inutile sur une résolution cible (1920x1080 ou 1440x900).
-
-- La molette de la souris défile uniquement dans le conteneur actuellement survolé sans impacter l'arbre parent.
-
-### 2.2 Pagination vs Virtualisation de Liste
-
-#### Règle opérationnelle (DO)
-
-- Pour la gestion des ensembles de données dans un composant unique [N4] :
-
-- Utiliser la Virtualisation de Liste / DOM Windowing (ex. react-window, tanstack-virtual) dès que le nombre d'éléments dégrade la fluidité mesurée à l'écran.
-
-- Utiliser la Pagination explicite (10, 25, 50, 100 lignes) pour les tableaux de données complexes nécessitant des actions de sélection multiple et de tri.
-
-#### Interdit (DON'T)
-
-- Éviter de rendre un trop grand nombre de nœuds complexes dans le DOM sans virtualisation si une perte de fluidité est constatée [N4].
-
-- Ne jamais utiliser d'« Infinite Scroll » sur des interfaces d'administration métier où l'utilisateur doit pouvoir accéder à un pied de page ou conserver un repère fixe.
-
-#### Critères de Validation QA
-
-- Une liste de 10 000 éléments ne génère pas plus de ~20 à 30 éléments <div> ou <tr> dans l'inspecteur DOM lors du défilement.
-
-- L'empreinte mémoire du navigateur reste stable lors d'un défilement prolongé [N4].
-
-## 3. Critères de Performance & Fluidité Perçue
-
-### Source scientifique / Norme
-
-- Google Core Web Vitals (2024) : Standards de performance UX web centrés sur le chargement, l'interactivité et la stabilité visuelle. Les seuils officiels Google sont mesurés au 75e percentile des visites, évalués séparément sur mobile et desktop.
-
-- Modèle RAIL (Response, Animation, Idle, Load) : Modèle de performance de Google définissant des budgets temps maximaux pour chaque phase d'interaction.
-
-- Seuil de Doherty (1982 - IBM) : La productivité de l'utilisateur augmente de manière disproportionnée lorsque le temps de réponse de l'ordinateur est inférieur à 400 ms (idéalement < 100 ms).
-
-### 3.1 Seuils Core Web Vitals Cibles
-
-| Métrique | Signification | Seuil Bon (Cible) | Seuil À Améliorer | Seuil Critique |
-| --- | --- | --- | --- | --- |
-| LCP (Largest Contentful Paint) | Temps d'affichage du contenu principal | < 2,5 s | 2,5 s - 4,0 s | > 4,0 s |
-| INP (Interaction to Next Paint) | Réactivité globale aux clics / frappes (mesurée au p75) | < 200 ms (Objectif interne ambitieux [N4]: < 100 ms) | 200 ms - 500 ms | > 500 ms |
-| CLS (Cumulative Layout Shift) | Stabilité visuelle (mesurée au p75) | < 0,1 (Objectif interne ambitieux [N4]: 0,0) | 0,1 - 0,25 | > 0,25 |
-
-#### Règle opérationnelle (DO)
-
-- Réservation systématique des espaces (Anti-CLS) : Définir des dimensions explicitement dimensionnées (aspect-ratio, min-height) ou insérer des structures d'attente visuelles (Skeletons) de taille identique pour tous les graphiques, cartes et tableaux en cours de chargement.
-
-- Optimiser les chemins de rendu pour atteindre un INP < 100 ms sur les composants de saisie et de filtrage.
-
-#### Interdit (DON'T)
-
-- Ne pas afficher de zones blanches vierges se redimensionnant brusquement après la réception du payload API.
-
-- Ne jamais bloquer le thread principal JS avec des calculs de transformation de tableaux massifs pendant la frappe dans un champ de recherche (utiliser useDeferredValue ou du débogage/throttling).
-
-#### Critères de Validation QA
-
-- Le score CLS mesuré via Lighthouse ou Chrome DevTools lors de l'arrivée et du chargement des données est égal à 0.
-
-- Le rapport d'audit Chrome Performance montre une valeur INP inférieure à 100 ms lors du clic sur un onglet de filtre.
-
-### 3.2 Fluidité d'Animation (Modèle RAIL — 60 fps)
-
-#### Règle opérationnelle (DO)
-
-- Viser une fluidité d'animation de 60 images par seconde (budget de 16,6 ms par image) pour les transitions clés [N4].
-
-- Limiter les propriétés CSS animées exclusivement aux propriétés gérées directement par le compositeur GPU : transform et opacity.
-
-- Utiliser la directive will-change de manière ciblée et temporaire sur les éléments complexes en cours d'animation.
-
-#### Interdit (DON'T)
-
-- Recommandation [N4] : Éviter d'animer les propriétés déclenchant un recalcul de mise en page (Reflow/Layout) : width, height, margin, padding, top, left, right, bottom.
-
-#### Critères de Validation QA
-
-- Dans le panneau Performance de Chrome DevTools, aucune barre rouge "Long Task" (> 50 ms) n'apparaît pendant une animation de transition.
-
-- L'inspecteur d'affichage montre 0 frame drop (chute de frame) lors de l'ouverture/fermeture du volet latéral.
-
-### 3.3 Optimisation Perçue (Optimistic UI)
-
-#### Règle opérationnelle (DO)
-
-- Pour les actions locales à faible risque (ex. cocher une tâche, modifier un commutateur ou une étiquette) : mettre à jour l'interface utilisateur immédiatement avant confirmation du serveur.
-
-- Gérer les promesses réseau en arrière-plan avec prise en compte des risques : anticiper les conflits de synchronisation, prévoir l'annulation des requêtes obsolètes et gérer la perte de connexion. En cas d'erreur API, appliquer un rollback visuel et afficher un notification d'erreur (Toast).
-
-#### Interdit (DON'T)
-
-- Ne pas afficher de spinner de chargement bloquant au centre de l'écran pour des actions simples d'édition directe (in-place editing).
-
-#### Critères de Validation QA
-
-- En simulant un réseau lent (Slow 3G via DevTools), le basculement d'un commutateur d'état s'anime instantanément sans attente.
-
-- En simulant une erreur réseau 500 sur la requête de modification, l'interface revient à son état d'origine sous 2 secondes avec l'affichage d'un Toast d'erreur.
-
-## 4. Grille Complète de Critères de Validation QA
-
-Le tableau suivant regroupe l'ensemble des points de contrôle obligatoires à valider lors de la phase de recette (QA) avant toute mise en production d'un composant DataViz ou d'une interface d'administration.
-
-#
-
-| # | Domaine | Libellé du Test / Point de Contrôle | Condition d'Acceptation (PASS) | Méthode de Vérification |
-| --- | --- | --- | --- | --- |
-| 01 | DataViz | Démarrage à zéro de l'axe | L'axe des valeurs Y (ou X) de tous les Bar Charts commence exactement à 0. | Inspection visuelle / DevTools SVG |
-| 02 | DataViz | Limitation des Donut/Pie Charts | Les Pie/Donut Charts comportent $\le 4$ segments et totalisent exactement 100 %. | Inspection code & données |
-| 03 | DataViz | Ratio Data-Ink & Lignes de grille | Absence de 3D, dégradés d'arrière-plan opaques ou bordures lourdes sur les canvas visualisations. | Inspection visuelle |
-| 04 | DataViz | Formatage des nombres et infobulles | Nombres affichés en font tabulaire (tabular-nums) avec séparateurs de milliers. Survol < 50ms. | Test utilisateur & CSS |
-| 05 | Admin UI | Structure en 3 étages | Alignement vertical strict : (1) Filtres/KPI $\rightarrow$ (2) Graphiques $\rightarrow$ (3) Table détaillée. | Audit visuel d'interface |
-| 06 | Scroll | Hauteur de fenêtre 100vh / No Global Scroll | Absence de scroll global injustifié sur la racine de l'application métier (recommandation [N4]). | Check CSS Layout / Resizing |
-| 07 | Scroll | Interdiction du Double Scroll | Les zones de défilement imbriquées sont évitées pour prévenir les pièges de défilement [N4]. | Test de défilement molette |
-| 08 | Performance | Virtualisation des listes longues | Une liste ou table $> 50$ éléments génère uniquement les nœuds du viewport dans le DOM. | Inspection de l'arbre DOM |
-| 09 | Performance | Largest Contentful Paint (LCP) | Chargement du composant visuel principal effectué en moins de 2,5 secondes. | Audit Google Lighthouse |
-| 10 | Performance | Interaction to Next Paint (INP) | Latence à l'interaction (clic, recherche, filtre) inférieure à 100 ms. | Chrome Performance Profiler |
-| 11 | Performance | Cumulative Layout Shift (CLS) | Score de saut d'interface égal à 0.0 lors du chargement ou du switch de filtres. | Audit Web Vitals |
-| 12 | Performance | Mesurer le rendu et les déplacements pendant l’attente | Une seule animation de balayage par groupe, sans décalage entre les lignes | Inspecter les animations actives et les variations de géométrie |
-
-### 3.4 Chargement avec reflet commun (skeleton shimmer)
-
-- Réserver la place des résultats. Utiliser un squelette si leur structure est connue. Garder les anciennes données lisibles lors d’un rafraîchissement si elles restent utiles, en indiquant l’actualisation.
-- Un seul reflet traverse toutes les formes d’un même bloc. Poser un masque sur le groupe et déplacer un unique pseudo-élément avec transform. Deux barres alignées doivent recevoir la lumière au même instant, quelle que soit leur longueur. Exemple local dans le dépôt, `website/composants/skeleton-empty-states/states.css`.
-- Une alternative pour des barres séparées utilise un repère de la largeur de la fenêtre et un fond fixe. Vérifier les conteneurs transformés et le défilement mobile. Le masque local facilite les aperçus embarqués.
-- Garder le texte d’état hors du masque, les formes décoratives masquées aux technologies d’assistance et la région occupée pendant la requête. À la fin, retirer le squelette même en cas d’erreur. Ne pas allonger l’attente pour terminer le reflet.
-- Désactiver le mouvement en mode réduit. Limiter les passages si l’attente se prolonge. Tester succès, absence de résultat, erreur, nouvelle tentative et réponse obsolète. Vérifier la stabilité du rendu sur l’appareil cible.
-
-
-### 3.5 Animation d’entrée des graphiques narratifs
-
-Pour illustrer une évolution, le graphique peut se construire une fois à son apparition (450–850 ms, `ease-out`, sans boucle) pour guider la lecture sans retarder les données :
-
-| Famille de graphique | Geste de construction | Technique recommandée (GPU / SVG) |
-| --- | --- | --- |
-| Courbes, sparklines, pentes, anneaux | Tracé progressif de gauche à droite | `pathLength="1"` sur `<path>`, `stroke-dasharray: 1`, `@keyframes` `stroke-dashoffset: 1 → 0` + léger décalage entre séries |
-| Barres, cascade, bullet, entonnoir, jauge, divergences | Pousse depuis l'origine / axe zéro | `transform: scaleX(0 → val)` ou `scaleY(0 → 1)` depuis le bord d'origine, stagger 35–55 ms (`≤ 350 ms` au total) |
-| Calendrier de chaleur, gaufre, treemap, status-history | Balayage progressif colonne par colonne ou tuile par tuile | `opacity: 0 → 1` + `transform: scale(0.55 → 1)` avec variable `--col` ou `--i` × `25–35 ms` |
-| Diagramme de Sankey | Déploiement gauche → droite par profondeur | Nœuds échelonnés par colonne (`scaleY`) puis flux tracés via `pathLength="1"` et `stroke-dashoffset` |
-
-**Garde-fou obligatoire** : tout `@keyframes` ou transition de construction reste strictement contenu dans `@media (prefers-reduced-motion: no-preference)`. Sous `prefers-reduced-motion: reduce`, le graphique s'affiche directement à l'état final complet [N1 WCAG 2.3.3]. Un redimensionnement (`ResizeObserver`) ne doit pas rejouer l'animation en boucle.
-
-## Compléments (Retour terrain LunAndRun, novembre 2026)
+| **Opérationnel** | Que dois-je traiter maintenant ? | Écarts et actions, les plus urgents d'abord |
+| **Analytique** | Que s'est-il passé et pourquoi ? | Question, période, comparaison |
+| **Suivi d'objectif** | Va-t-on y arriver ? | Reste à faire, échéance, projection avec sa marge |
+
+Séparer ces usages, ou les hiérarchiser clairement sur la même page. L'ordre « indicateurs, puis graphiques, puis tableau » n'est **pas** obligatoire : dans un outil de traitement, la liste passe avant.
 
 ### Accueil d'un petit back-office
 
-Un tableau de bord opérationnel, dans cet ordre :
+Retour terrain LunAndRun, novembre 2026 [N3] : trois actions à faire au plus, l'état de la semaine, puis quelques tâches de l'équipe avec la personne et l'échéance.
 
-1. **À faire maintenant** : 3 actions au plus ;
-2. **Cette semaine** : l'état de la semaine ;
-3. **Tâches de l'équipe** en version compacte : 3 à 5 tâches avec la personne et l'échéance, et « Voir tout ».
+## 2. Un indicateur lisible
 
-### Statistiques d'audience
+- Nom compréhensible, valeur, unité, période, comparaison, fraîcheur.
+- La comparaison dit à quoi : semaine précédente, même mois l'an dernier, objectif.
+- Une hausse n'est pas toujours bonne. La couleur suit le sens métier et s'accompagne d'un mot.
+- Un chiffre ouvre son détail avec **les mêmes filtres**.
+- Valeur absente, nulle et zéro sont trois choses différentes.
+- Donnée simulée ou estimée : le dire à côté du chiffre.
+- Audience d'un site : ajouter la moyenne par jour sur la période, et les pages dans un tableau.
 
-- Chiffres clés avec la **moyenne par jour** sur la période.
-- Une ligne de moyenne sur l'histogramme.
-- Les pages les plus vues en tableau (chiffres alignés à droite).
+## 3. Lire sans se tromper
 
-| Critère de recette | Méthode |
+La forme se choisit avec la matrice de la fiche `12`. L'œil compare mieux des positions et des longueurs que des angles ou des surfaces (Cleveland et McGill, 1984) [N2].
+
+- Les barres partent de zéro. Une courbe peut commencer ailleurs : montrer l'échelle clairement.
+- Trou dans les données : couper la ligne.
+- Beaucoup de séries : petits graphiques à la même échelle, ou une série en avant et les autres en retrait.
+- Radar, 3D et double axe trompent facilement. En choisir un demande une raison écrite.
+- Nommer les séries sur le graphique quand la place le permet ; 4 à 6 graduations suffisent le plus souvent ; grille discrète.
+
+### Couleur des séries
+
+- Par défaut : **une couleur d'accent sur ce qui répond à la question, le reste en gris**.
+- Catégories : 6 teintes au plus ; au-delà, regrouper en « Autres » ou séparer en petits graphiques.
+- Une entité garde sa couleur d'un bloc et d'un filtre à l'autre.
+- Ordre (faible → fort) : une seule teinte, clarté croissante. Écart autour d'une valeur qui a un sens (zéro, objectif) : deux teintes et un neutre au milieu.
+- Vert et rouge seulement pour bon et mauvais, avec un signe ou un mot.
+- Thème sombre : ses propres valeurs, contrôlées, pas une inversion.
+
+### Écrire les nombres
+
+`Intl.NumberFormat` avec la langue de l'interface ; précision limitée à ce qui change la décision (8,4 k€ sur un axe, 8 420 € dans le détail) ; même précision dans une colonne.
+
+### Lisible par tous
+
+- Un titre qui dit ce qu'on voit, et un résumé en une phrase.
+- Les mêmes données dans un tableau accessible.
+- Séries reconnaissables sans la couleur : étiquette, trait, forme.
+- Contraste de 3:1 pour les éléments graphiques nécessaires à la compréhension ([WCAG 2.2, 1.4.11](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)) [N1].
+- Ce qu'une infobulle montre s'obtient aussi au clavier et au doigt.
+
+## 4. Tableau de données
+
+- Texte à gauche, nombres à droite, chiffres de même largeur, unité dans l'en-tête.
+- Première colonne : ce qui identifie la ligne. En-têtes visibles pendant le défilement.
+- Tri et filtres visibles, conservés au retour, partageables par l'adresse si rien n'est privé.
+- Sélection en lot : dire combien d'éléments, y compris hors de la page affichée.
+- Sur téléphone : choisir les colonnes vitales et ouvrir le détail, ou permettre le défilement **dans** le tableau. Ne pas empiler vingt étiquettes par ligne.
+
+| Volume et usage | Solution |
 | --- | --- |
-| L'accueil commence par des actions, pas par des chiffres | Inspection |
-| Moyenne par jour affichée avec la période | Inspection |
+| Quelques dizaines de lignes | Tout afficher |
+| Travail, position à retrouver, sélection | Pagination |
+| Flux que l'on parcourt | Chargement à la demande, avec bouton et position gardée |
+| Très longue liste mesurée lente | N'afficher que les lignes visibles, en vérifiant recherche, clavier et lecteur d'écran |
+
+## 5. Défilement
+
+Un défilement de page est normal. Le problème est de devoir défiler pour **comparer** ou pour agir.
+
+- Garder ensemble ce qui se compare.
+- Une seule zone principale qui défile. Un panneau séparé se justifie s'il reste utile pendant le travail.
+- Ne jamais cacher un débordement sur toute la page avec `overflow-x: hidden` : trouver l'élément trop large.
+- Hauteur plein écran : réservée aux espaces de travail, à tester à 200 % de zoom et clavier ouvert.
+
+## 6. Fluidité et attente
+
+Repères publics, au 75e percentile des visites réelles : LCP 2,5 s, INP 200 ms, CLS 0,1 ([web.dev](https://web.dev/articles/vitals)). Les outils de laboratoire ne mesurent pas l'INP réel : `qa-perf-observability`, fiche 05.
+
+- Réserver la place des graphiques avant leur arrivée.
+- Actualisation : garder les anciennes valeurs, dire qu'elles se mettent à jour et de quand elles datent.
+- Filtre rapide : annuler la requête précédente ; une réponse en retard ne remplace pas la bonne.
+- Un bloc en erreur ne vide pas les autres.
+- Geste simple et réversible : afficher le résultat tout de suite, puis revenir en arrière avec un message si l'enregistrement échoue. **Pas** pour un paiement, un droit ou une suppression définitive.
+
+### Reflet de chargement
+
+Un seul reflet traverse tout le bloc : un masque sur le groupe et un seul élément déplacé par `transform`. Texte d'état hors du masque, formes cachées aux lecteurs d'écran, arrêt dès la réponse, même en erreur. Mouvement réduit : gris fixe.
+
+### Construction animée d'un graphique
+
+Seulement pour **raconter** une évolution, une fois, en 450 à 850 ms. Jamais sur un suivi opérationnel, un filtrage ou une actualisation.
+
+| Forme | Geste |
+| --- | --- |
+| Courbe, pente, anneau | Tracé par `stroke-dashoffset`, avec `pathLength="1"` |
+| Barres, cascade, jauge | Croissance depuis zéro par `transform` |
+| Cases, gaufre, calendrier | Apparition par colonne |
+| Sankey | Colonnes, puis liens |
+
+Les chiffres sont lisibles dès le début. Mouvement réduit : état final direct. Un changement de taille ne relance rien.
+
+## 7. Contrôle
+
+1. Chaque bloc a une décision, une période et une source.
+2. Les filtres changent tous les blocs concernés, et ceux qui restent fixes le disent.
+3. Zéro, vide, erreur, donnée ancienne et valeur extrême essayés.
+4. Les barres partent de zéro ; les totaux correspondent aux lignes.
+5. Lecture sans couleur, au clavier, à 375 px et à 200 %.
+6. Fluidité mesurée avec un volume réaliste, sinon « Non fait ».

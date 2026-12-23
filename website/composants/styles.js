@@ -1,0 +1,28 @@
+/* Les six styles proposés sur la page Composants. Pour en ajouter un : une entrée ici, un bloc dans habillages.css.
+   mode : clair ou sombre imposé aux démos. a, b, c : couleurs de l'échantillon (fond, surface, accent). */
+window.DESIGN_STYLES = [
+  { id: 'pate', nom: 'Pâte à modeler', mode: 'light', a: '#FFC2D6', b: '#FFF6EC', c: '#1A4FC9',
+    phrase: 'Tout est gonflé, épais, et s’écrase sous le doigt.',
+    pour: 'Jeux, enfants, apprentissage, bien-être, marques joyeuses.', eviter: 'Les tableaux serrés : chaque volume prend de la place.',
+    prompt: "Style « pâte à modeler ». Fond rose franc #FFC2D6, surfaces crème #FFF6EC, texte prune #35122B, bouton principal bleu #1A4FC9, boutons secondaires jaunes #FFD84A.\nChaque surface est un volume éclairé d'en haut : ombre intérieure sombre en bas (inset 0 -10px 16px), reflet blanc en haut (inset 0 7px 9px), ombre portée douce et colorée, jamais grise. Rayons de 34 px pour les surfaces, 999 px pour les boutons.\nLes champs sont creusés : ombre intérieure en haut. À l'appui, le bouton descend de 3 px et s'aplatit (scale 1.03, .95).\nTitres ronds et gras. Aucun trait fin, aucune bordure : seul le relief sépare." },
+  { id: 'verre', nom: 'Verre', mode: 'dark', a: '#F0386B', b: '#2B4BE0', c: '#FFFFFF',
+    phrase: 'Des plaques transparentes posées sur une scène de couleurs.',
+    pour: 'Lecteurs audio et vidéo, météo, maison connectée, commandes posées sur une image.', eviter: 'Les longs textes, et le verre sur un fond uni : il devient gris.',
+    prompt: "Style « verre ». Derrière, une scène très colorée : quatre halos orange #FF8A3D, rose #F0386B, turquoise #0FA3B8 et bleu #2B4BE0.\nLes surfaces sont des plaques sombres translucides rgb(16 18 44 / .5) avec backdrop-filter: blur(22px) saturate(1.5), une arête de lumière de 1,5 px en haut, un liseré plus faible à gauche et en bas, une ombre profonde. Jamais deux plaques floutées l'une sur l'autre : l'intérieure est un simple voile blanc à 10 %.\nTexte blanc, bouton principal blanc à texte sombre, boutons en pilule. Mesure le contraste du texte sur la zone la plus claire (4,5:1 minimum) et rends les plaques opaques avec prefers-reduced-transparency." },
+  { id: 'riso', nom: 'Impression riso', mode: 'light', a: '#FF5C8D', b: '#FFFBF0', c: '#23238F',
+    phrase: 'Deux encres, une trame de points, un léger décalage.',
+    pour: 'Festivals, associations, fanzines, cafés, portfolios.', eviter: 'Les écrans qui demandent plusieurs couleurs d’état.',
+    prompt: "Style « impression riso ». Deux encres seulement : bleu #23238F et rose fluo #FF5C8D, sur papier #F5EFDF, plus un jaune #FFE14D réservé aux boutons.\nLe fond est une trame de points roses de 9 px. Les surfaces ont un trait bleu de 2 px, aucun arrondi, et une ombre rose pleine décalée de 9 px, sans flou, comme un mauvais calage. Les titres bleus ont le même décalage rose de 2 px.\nTout le texte est bleu, jamais noir. À l'appui, le bouton rejoint son ombre (translate 4px, 4px)." },
+  { id: 'plan', nom: 'Plan d’architecte', mode: 'dark', a: '#0F3FA6', b: '#0B3389', c: '#FFE45C',
+    phrase: 'Des traits blancs sur papier bleu, au millimètre.',
+    pour: 'Outils techniques, bâtiment, ingénierie, documentation.', eviter: 'Les écrans remplis de photos.',
+    prompt: "Style « plan d'architecte ». Fond bleu #0F3FA6 avec un quadrillage blanc double : 80 px à 16 % et 16 px à 8 %. Les surfaces sont vides, dessinées d'un trait blanc de 1,5 px et doublées d'un trait pointillé à 6 px. Aucune ombre, aucun arrondi.\nPolice à chasse fixe partout, 14,5 px, titres gras et serrés. Boutons secondaires en pointillé, une seule couleur vive : jaune #FFE45C pour l'action principale et la donnée clé." },
+  { id: 'lcd', nom: 'Cristaux liquides', mode: 'light', a: '#B9C79A', b: '#C4D1A6', c: '#17210F',
+    phrase: 'Une seule encre, comme sur une vieille console.',
+    pour: 'Minuteurs, compteurs, objets connectés, petits jeux.', eviter: 'Les graphiques à plus de trois séries.',
+    prompt: "Style « écran à cristaux liquides ». Une seule encre vert-noir #17210F sur un vert de dalle #B9C79A, surfaces #C4D1A6. Une trame de pixels de 3 px à 7 % couvre le fond.\nTout ce qui est allumé projette une ombre courte et dure à 20 % (2px 3px pour le texte, 5px 6px pour les surfaces) : c'est elle qui fait l'écran. Police à chasse fixe, traits de 2 px, angles presque droits.\nSans couleur, les états se disent par un mot, un signe ou une inversion de l'encre et du fond." },
+  { id: 'journal', nom: 'Journal', mode: 'light', a: '#F1ECDF', b: '#141210', c: '#A3121F',
+    phrase: 'De l’encre, de très gros titres et des filets.',
+    pour: 'Médias, essais, restaurants, documentation à lire.', eviter: 'Les outils où l’on clique toute la journée.',
+    prompt: "Style « journal ». Papier #F1ECDF, encre #141210, un seul rouge #A3121F. Aucune carte, aucune ombre, aucun arrondi : un filet double de 7 px ouvre chaque bloc, un filet de 1 px le ferme.\nPolice à empattements partout ; titres énormes, très gras (850), serrés (-0,035 em), interligne 1,02. Le texte se lit en colonnes de 60 à 70 caractères.\nLes boutons sont de simples cadres de 1 px ; le rouge sert une seule fois par écran." },
+];

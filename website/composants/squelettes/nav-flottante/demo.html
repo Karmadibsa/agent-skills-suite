@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre flottante</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="fond"><div class="barre pilule"><a class="logo" href="#"><span aria-hidden="true" style="--m:#3b1d6e">N</span>Nocturne</a><nav class="liens grand fin" aria-label="Principale" data-un><a href="#" aria-current="page">Programme</a><a href="#">Artistes</a><a href="#">Venir</a><a href="#">Billets</a></nav><button class="rond petit fin" type="button" data-ouvre="m7" aria-expanded="false" aria-controls="m7" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<nav class="volet petit" id="m7" aria-label="Menu" hidden><a href="#" aria-current="page">Programme</a><a href="#">Artistes</a><a href="#">Venir</a><a href="#">Billets</a><a href="#">Contact</a></nav>
+<h2>Trois nuits de musique au bord de l’eau</h2></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Artistes": ["Neuf groupes, dont quatre d’ici", ""], "Venir": ["Dix minutes à pied de la gare", ""], "Billets": ["Vingt euros la soirée", ""], "Contact": ["Écrivez-nous, on répond le soir même", ""]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

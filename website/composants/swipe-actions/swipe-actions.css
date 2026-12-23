@@ -4,23 +4,22 @@
   --swa-surface: var(--ui-surface, light-dark(#ffffff, #1f1f1d));
   --swa-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
   --swa-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
-  --swa-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
   --swa-archive: var(--ui-text, light-dark(#3b5b85, #4f6f99));
   --swa-delete: var(--ui-danger, light-dark(#b42318, #c0392b));
   --swa-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
-.swa-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--swa-line); }
-.swa-row { position: relative; overflow: hidden; border-bottom: 1px solid var(--swa-line); }
+.swa-list { margin: 0; padding: 0; list-style: none; }
+.swa-row { position: relative; overflow: hidden; }
 .swa-actions { position: absolute; inset: 0 0 0 auto; display: flex; visibility: hidden; transition: visibility 0s 260ms; } /* cachées une fois la ligne refermée : pas de liseré coloré au bord */
 .swa-row.is-open .swa-actions, .swa-row.is-dragging .swa-actions { visibility: visible; transition: none; }
 .swa-actions button {
-  width: 88px;
+  width: 96px;
   border: 0;
   color: var(--ui-accent-text, #fff);
-  font: 600 0.875rem/1.2 system-ui, sans-serif;
+  font: 600 0.875rem/1.2 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
-.swa-actions [data-action="archive"] { background: var(--swa-archive); }
+.swa-actions [data-action="archive"] { background: var(--swa-archive); color: var(--ui-on-text, #fff); }
 .swa-actions [data-action="delete"] { background: var(--swa-delete); }
 .swa-actions button:focus-visible { outline: 2px solid var(--ui-accent-text, #fff); outline-offset: -4px; }
 .swa-content {
@@ -28,8 +27,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 64px;
-  padding: 10px 8px 10px 16px;
+  min-height: 84px;
+  padding: 10px 8px 10px 20px;
   background: var(--swa-surface);
   color: var(--swa-text);
   transform: translateX(var(--swa-x, 0px));
@@ -39,7 +38,7 @@
 }
 .swa-row.is-dragging .swa-content { transition: none; }
 .swa-text { flex: 1; min-width: 0; }
-.swa-text strong { display: block; font-weight: 600; }
+.swa-text strong { display: block; font: 700 1.125rem/1.25 var(--ui-font-display, inherit); }
 .swa-text span { display: block; color: var(--swa-muted); font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .swa-toggle {
   flex: none;

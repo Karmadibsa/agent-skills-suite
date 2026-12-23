@@ -1,3 +1,5 @@
+> 13 décembre 2026 · **Historique** : audit à 24 skills. État actuel : [HANDOFF](../HANDOFF.md).
+
 # Audit des skills d’interface · 12 et 13 décembre 2026
 
 **Décision principale.** Choisir le skill selon la décision que la personne veut prendre. Pour une page sans caractère, travailler la composition et la preuve du produit avant de changer de palette. Pour une correction locale, conserver les choix validés.

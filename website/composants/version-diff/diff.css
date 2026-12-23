@@ -6,7 +6,7 @@
   --vd-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
   --vd-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
   --vd-accent: var(--ui-accent, light-dark(#a8441a, #f07a2e));
-  --vd-add: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
+  --vd-add: color-mix(in srgb, var(--ui-success, light-dark(#1e6b45, #7ccb9a)) 82%, var(--ui-text, light-dark(#1c1b19, #ecebe7)));
   --vd-del: var(--ui-danger, light-dark(#b42318, #f08a7a));
 }
 
@@ -18,7 +18,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--vd-surface);
   color: var(--vd-text);
-  font: 400 0.9375rem/1.5 system-ui, sans-serif;
+  font: 400 0.9375rem/1.5 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 12px;
 }
@@ -41,7 +41,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: inherit;
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .vd-btn:hover { background: var(--vd-bg); }

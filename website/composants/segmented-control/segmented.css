@@ -1,7 +1,7 @@
 /* Contrôle segmenté — 2 à 4 options exclusives côte à côte, indicateur glissant en transform. */
 :root {
-  --seg-bg: var(--ui-bg, light-dark(#e9e7e0, #242320));
-  --seg-surface: var(--ui-surface, light-dark(#ffffff, #32312d));
+  --seg-bg: color-mix(in srgb, var(--ui-text, light-dark(#1c1b19, #ecebe7)) 10%, var(--ui-bg, light-dark(#ffffff, #1f1f1d)));
+  --seg-surface: light-dark(var(--ui-surface, #ffffff), color-mix(in srgb, var(--ui-text, #ecebe7) 26%, var(--ui-surface, #32312d)));
   --seg-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
   --seg-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
   --seg-accent: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
@@ -15,7 +15,7 @@
   border-radius: var(--seg-radius, var(--ui-radius-m, 10px));
   background: var(--seg-bg);
   color: var(--seg-text);
-  font: 600 0.9375rem/1.2 system-ui, sans-serif;
+  font: 600 0.9375rem/1.2 var(--ui-font-ui, system-ui, sans-serif);
 }
 .seg-thumb {
   position: absolute;
@@ -45,7 +45,7 @@
 }
 .seg-ctrl [role="radio"][aria-checked="true"] { color: var(--seg-text); }
 .seg-ctrl [role="radio"]:focus-visible { outline: 2px solid var(--seg-accent); outline-offset: -2px; }
-.seg-out { margin: 0; color: var(--seg-muted); font: 400 0.875rem/1.4 system-ui, sans-serif; }
+.seg-out { margin: 0; color: var(--seg-muted); font: 400 0.875rem/1.4 var(--ui-font-ui, system-ui, sans-serif); }
 .seg-out strong { color: var(--seg-text); }
 
 @media (prefers-reduced-motion: reduce) {

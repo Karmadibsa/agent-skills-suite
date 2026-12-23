@@ -1,7 +1,6 @@
 /* En-tête qui se masque au défilement — il sort quand on descend (place pour lire), revient dès qu'on remonte. */
 :root {
   --hd-surface: var(--ui-surface, light-dark(rgba(255, 255, 255, 0.92), rgba(28, 28, 27, 0.92)));
-  --hd-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
   --hd-text: var(--ui-text, light-dark(#1c1b19, #ecebe7));
   --hd-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
 }
@@ -13,11 +12,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 56px;
+  min-height: 64px;
   padding: 0 16px;
   padding-top: env(safe-area-inset-top);
   background: var(--hd-surface);
-  border-bottom: 1px solid var(--hd-line);
   color: var(--hd-text);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   backdrop-filter: saturate(1.4) blur(12px);
@@ -25,8 +23,8 @@
 }
 .hd.is-hidden { transform: translateY(-100%); }
 .hd:focus-within { transform: none; } /* jamais caché quand le clavier est dedans */
-.hd h1 { margin: 0; font: 650 1.0625rem/1.2 system-ui, sans-serif; }
-.hd button { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
+.hd h1 { margin: 0; font: 700 1.25rem/1.2 var(--ui-font-display, system-ui, sans-serif); }
+.hd button { display: grid; place-items: center; min-width: 48px; min-height: 48px; border: 0; border-radius: 16px; background: none; color: inherit; cursor: pointer; }
 .hd button:focus-visible { outline: 2px solid var(--hd-focus); outline-offset: -2px; }
 .hd svg { width: 22px; height: 22px; }
 

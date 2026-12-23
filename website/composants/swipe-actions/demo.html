@@ -8,45 +8,39 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="swipe-actions.css">
+<style>
+main { padding-inline: 0 !important; } main > :is(h1, p) { padding-inline: 20px; } .swa-list { margin-top: 18px; } .retour { display: flex; justify-content: space-between; align-items: center; min-height: 60px; } .retour button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--ui-text); color: var(--ui-on-text); font: 700 16px/1 var(--ui-font-ui); cursor: pointer; }
+</style>
 </head>
-<body>
-  <main class="demo-prose" style="max-width:520px">
-    <h2>Messages</h2>
-    <ul class="swa-list" data-swipe-actions aria-label="Messages" data-snippet>
-      <li class="swa-row">
-        <div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div>
-        <div class="swa-content">
-          <div class="swa-text"><strong>Atelier poterie</strong><span>Il reste deux places samedi matin.</span></div>
-          <button type="button" class="swa-toggle" aria-label="Actions pour Atelier poterie" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-        </div>
-      </li>
-      <li class="swa-row">
-        <div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div>
-        <div class="swa-content">
-          <div class="swa-text"><strong>Mairie</strong><span>Votre dossier de salle est validé.</span></div>
-          <button type="button" class="swa-toggle" aria-label="Actions pour Mairie" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-        </div>
-      </li>
-      <li class="swa-row">
-        <div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div>
-        <div class="swa-content">
-          <div class="swa-text"><strong>Club de lecture</strong><span>Prochaine rencontre le 14, chez Lucie.</span></div>
-          <button type="button" class="swa-toggle" aria-label="Actions pour Club de lecture" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-        </div>
-      </li>
-    </ul>
-    <p class="demo-hint" id="status" role="status" style="margin-top:16px">Glissez une ligne vers la gauche, ou utilisez le bouton « … ».</p>
-  </main>
-  <script src="swipe-actions.js"></script>
-  <script>
-    // Démo uniquement : l'action retire la ligne
-    document.querySelector('[data-swipe-actions]').addEventListener('swipe-action', (e) => {
-      const { row, action } = e.detail;
-      document.getElementById('status').textContent = `${row.querySelector('strong').textContent} : ${action === 'delete' ? 'supprimé' : 'archivé'}.`;
-      row.classList.add('is-removing');
-      setTimeout(() => row.remove(), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200);
-    });
-  </script>
+<body class="ec">
+<main>
+<h1>Messages</h1><p class="doux">Glissez une ligne vers la gauche.</p>
+<ul class="swa-list" data-swipe-actions aria-label="Messages" data-snippet>
+<li class="swa-row"><div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div><div class="swa-content"><span class="tete" style="--c:#ffc2d6" aria-hidden="true">I</span><div class="swa-text"><strong>Ina</strong><span>Il reste deux places samedi</span></div><button type="button" class="swa-toggle" aria-label="Actions pour Ina" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></li>
+<li class="swa-row"><div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div><div class="swa-content"><span class="tete" style="--c:#cfe3ff" aria-hidden="true">M</span><div class="swa-text"><strong>Mairie</strong><span>Votre salle est réservée</span></div><button type="button" class="swa-toggle" aria-label="Actions pour Mairie" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></li>
+<li class="swa-row"><div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div><div class="swa-content"><span class="tete" style="--c:#ffe08a" aria-hidden="true">C</span><div class="swa-text"><strong>Club de lecture</strong><span>On se voit le 14 chez Lucie</span></div><button type="button" class="swa-toggle" aria-label="Actions pour Club de lecture" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></li>
+<li class="swa-row"><div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div><div class="swa-content"><span class="tete" style="--c:#cdebc5" aria-hidden="true">B</span><div class="swa-text"><strong>Bilal</strong><span>J’apporte le pain</span></div><button type="button" class="swa-toggle" aria-label="Actions pour Bilal" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></li>
+<li class="swa-row"><div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div><div class="swa-content"><span class="tete" style="--c:#ffd0a8" aria-hidden="true">A</span><div class="swa-text"><strong>Atelier vélo</strong><span>Votre vélo est prêt</span></div><button type="button" class="swa-toggle" aria-label="Actions pour Atelier vélo" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></li>
+<li class="swa-row"><div class="swa-actions"><button type="button" data-action="archive">Archiver</button><button type="button" data-action="delete">Supprimer</button></div><div class="swa-content"><span class="tete" style="--c:#ddd0ff" aria-hidden="true">L</span><div class="swa-text"><strong>Lucie</strong><span>Merci pour hier soir</span></div><button type="button" class="swa-toggle" aria-label="Actions pour Lucie" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div></li>
+</ul>
+<p class="vide" id="vide" hidden>Tout est rangé.</p>
+<p class="retour" id="retour" role="status"></p>
+</main>
+<script src="swipe-actions.js"></script>
+<script>
+// Démo : l'action retire la ligne pour de vrai ; « Annuler » la remet à sa place.
+const $ = (s) => document.querySelector(s), cree = (b, p = {}, ...e) => { const n = Object.assign(document.createElement(b), p); n.append(...e); return n; };
+const liste = $('.swa-list'), retour = $('#retour');
+liste.addEventListener('swipe-action', ({ detail: { row, action } }) => {
+  const suivante = row.nextElementSibling, nom = row.querySelector('strong').textContent; row.classList.add('is-removing');
+  setTimeout(() => {
+    row.remove(); $('#vide').hidden = liste.children.length > 0;
+    const annuler = cree('button', { type: 'button', textContent: 'Annuler', onclick: () => { row.classList.remove('is-removing'); liste.insertBefore(row, suivante?.isConnected ? suivante : null); row.querySelector('.swa-toggle').click(); row.querySelector('.swa-toggle').click(); row.querySelector('.swa-toggle').focus(); $('#vide').hidden = true; retour.replaceChildren(); } });
+    retour.replaceChildren(cree('span', { textContent: `${nom} : ${action === 'delete' ? 'supprimé' : 'archivé'}` }), annuler); annuler.focus({ preventScroll: true });
+  }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200);
+});
+</script>
 </body>
 </html>

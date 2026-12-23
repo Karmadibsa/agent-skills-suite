@@ -5,7 +5,7 @@ issues: "#101"
 
 # 21 — Sémiotique, affordances, modèles mentaux et divulgation progressive
 
-Ce qui n'a pas de signe clair demande un mode d'emploi ; ce qui affiche tout à la fois paralyse la lecture. Ce guide réunit la grammaire des signes (sémiotique), les modèles mentaux et signifiants (`#101`) et la hiérarchie d'exposition (divulgation progressive).
+Ce qui n'a pas de signe clair demande un mode d'emploi ; ce qui affiche tout à la fois paralyse la lecture. Ce guide réunit la grammaire des signes (sémiotique), les modèles mentaux et signifiants et la hiérarchie d'exposition (divulgation progressive).
 
 ## 1. Triade sémiotique appliquée à l'interface
 
@@ -17,7 +17,7 @@ Tout élément visuel transmet un sens selon trois registres (transposés de Pei
 | **Indice** *(lien direct d'état)* | Signale une conséquence ou un état réel | Point coloré + texte = en ligne ; barre remplie = 64 % ; flèche = tri actif | Puce décorative sans état réel ni mise à jour dynamique |
 | **Symbole** *(convention apprise)* | Repose sur un usage culturel stable | Trois traits = menu ; engrenage = réglages ; croix = fermer | Détourner une croix `×` pour « ajouter », ou le vert vif pour « supprimer » |
 
-## 2. Modèles mentaux, signifiants & gouffres d'interaction (`[MOD-01..03]`, `#101`)
+## 2. Modèles mentaux, signifiants & gouffres d'interaction (`[MOD-01..03]`)
 
 D'après Don Norman (*The Design of Everyday Things*, notice `[N2]/[N3]`) : l'utilisateur se construit un **modèle mental** uniquement depuis l'**image du système** affichée à l'écran, jamais depuis l'architecture interne du code.
 

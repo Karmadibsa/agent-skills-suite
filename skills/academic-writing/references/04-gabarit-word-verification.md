@@ -57,18 +57,20 @@ Ne jamais sauter un niveau (Titre 1 puis Titre 3) : la structure devient incohé
 
 Le script lit le `.docx` (sans le modifier) et rend un tableau de contrôles. Bibliothèque standard Python 3.10+ ; `pypdf` est utilisé s'il est installé, pour compter les pages du PDF.
 
+Les commandes se lancent depuis le dossier du skill `academic-writing` (sinon, adapter le chemin du script).
+
 ```bash
 # contrôle de base
-python skills/academic-writing/assets/verifier_livrable.py livrable.docx
+python assets/verifier_livrable.py livrable.docx
 
 # avec les consignes du sujet et le PDF exporté
-python skills/academic-writing/assets/verifier_livrable.py livrable.docx --config consignes.json --pdf livrable.pdf
+python assets/verifier_livrable.py livrable.docx --config consignes.json --pdf livrable.pdf
 
 # résoudre les DOI (doi.org) et ouvrir les liens externes : nécessite le réseau
-python skills/academic-writing/assets/verifier_livrable.py livrable.docx --en-ligne
+python assets/verifier_livrable.py livrable.docx --en-ligne
 
 # découper le corps (hors bibliographie) en blocs pour un détecteur de similarité gratuit
-python skills/academic-writing/assets/verifier_livrable.py livrable.docx --blocs blocs/ --taille-bloc 9500
+python assets/verifier_livrable.py livrable.docx --blocs blocs/ --taille-bloc 9500
 ```
 
 Fichier `consignes.json` (toutes les clés sont facultatives ; le remplir à partir de la matrice d'exigences de la fiche `01`) :

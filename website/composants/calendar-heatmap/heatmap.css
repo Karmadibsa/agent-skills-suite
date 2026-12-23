@@ -16,7 +16,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--hm-surface);
   color: var(--hm-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 14px;
 }
@@ -26,14 +26,15 @@
 .hm-total { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .hm-scroll { overflow-x: auto; padding-bottom: 4px; }
-.hm-wrap { display: inline-grid; grid-template-columns: auto 1fr; gap: 8px; align-items: end; }
-.hm-days { display: grid; grid-template-rows: repeat(3, 1fr); gap: 14px; padding-bottom: 16px; color: var(--hm-muted); font-size: 0.875rem; line-height: 1; }
-.hm-months { display: grid; grid-template-columns: repeat(13, 20px); gap: 4px; margin-bottom: 4px; color: var(--hm-muted); font-size: 0.875rem; }
-.hm-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 20px); grid-auto-columns: 20px; gap: 4px; }
+.hm-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: end; }
+.hm-days span { display: flex; align-items: center; height: 26px; }
+.hm-days { display: grid; grid-template-rows: repeat(3, 1fr); gap: 0; height: 199px; padding-bottom: 29px; color: var(--hm-muted); font-size: 0.875rem; line-height: 1; }
+.hm-months { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; margin-bottom: 4px; color: var(--hm-muted); font-size: 0.875rem; }
+.hm-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 26px); grid-auto-columns: minmax(0, 1fr); gap: 3px; }
 
 .hm-cell {
-  width: 20px;
-  height: 20px;
+  width: 100%;
+  height: 100%;
   padding: 0;
   border: 1px solid var(--hm-line);
   border-radius: 4px;

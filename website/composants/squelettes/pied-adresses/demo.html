@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Pied à plusieurs adresses</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<footer class="sq" data-snippet>
+<div class="pied ">
+<h2>Nos adresses</h2><div class="adr"><address><h3>Vauclair</h3>12 rue du Four<br>Ouvert de 9 h à 19 h<br><a href="#" aria-label="Itinéraire vers Vauclair">Itinéraire</a></address><address><h3>Montferrand-le-Haut</h3>12 rue du Four<br>Ouvert de 9 h à 19 h<br><a href="#" aria-label="Itinéraire vers Montferrand-le-Haut">Itinéraire</a></address><address><h3>Les Rives</h3>12 rue du Four<br>Ouvert de 9 h à 19 h<br><a href="#" aria-label="Itinéraire vers Les Rives">Itinéraire</a></address><img class="vis" src="../images/plan.svg" alt="Plan avec les trois boutiques" width="900" height="600"></div>
+<div class="fine"><span>© Levain</span><a href="#">Mentions légales</a><a href="#">Confidentialité</a></div>
+</div>
+</footer>
+
+<script type="application/json" id="suite">{"Itinéraire vers Vauclair": ["Vauclair", "Dix minutes à pied depuis la gare, par le quai Nord."], "Itinéraire vers Montferrand-le-Haut": ["Montferrand-le-Haut", "Bus 4, arrêt Église, puis la première à gauche."], "Itinéraire vers Les Rives": ["Les Rives", "Au bout du pont, face au marché."]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

@@ -17,7 +17,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--sl-surface);
   color: var(--sl-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
 }
 
 .sl-head { display: grid; gap: 2px; margin-bottom: 12px; }
@@ -25,7 +25,7 @@
 
 .sl-svg { width: 100%; height: auto; overflow: visible; }
 .sl-axis { stroke: var(--sl-line); stroke-width: 1; }
-.sl-col { fill: var(--sl-muted); font: 600 0.875rem/1.2 system-ui, sans-serif; text-anchor: middle; }
+.sl-col { fill: var(--sl-muted); font: 600 0.875rem/1.2 var(--ui-font-ui, system-ui, sans-serif); text-anchor: middle; }
 
 .sl-row { cursor: pointer; transition: opacity var(--ui-dur-fast, 120ms); }
 .sl-row:focus-visible { outline: 2px solid var(--sl-accent); outline-offset: 3px; }
@@ -38,7 +38,7 @@
 .sl-row.is-dim { opacity: 0.25; }
 .sl-row.is-active .sl-stroke { stroke-width: 3.5; }
 
-.sl-txt { fill: var(--sl-text); font: 500 0.875rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.sl-txt { fill: var(--sl-text); font: 500 0.875rem/1.2 var(--ui-font-ui, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
 .sl-readout { margin: 12px 0 0; color: var(--sl-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .sl-readout strong { color: var(--sl-text); }
 

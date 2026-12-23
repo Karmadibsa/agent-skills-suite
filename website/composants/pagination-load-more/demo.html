@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Afficher plus sans perdre sa place</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="load-more.css">
+</head>
+<body>
+<main class="demo-center">
+  <section class="lm" data-load-more data-step="10" data-snippet aria-labelledby="lm-title">
+    <header>
+      <h1 id="lm-title">Carnet du marais des Trois-Saules</h1>
+      <p>Observations d'oiseaux, de la plus récente à la plus ancienne. Données fictives.</p>
+    </header>
+    <ol class="lm-list" data-list></ol>
+    <div class="lm-foot">
+      <p class="lm-count" data-count></p>
+      <div class="lm-track" aria-hidden="true"><span data-bar></span></div>
+      <button type="button" data-more></button>
+    </div>
+    <p class="lm-sr" role="status" data-live></p>
+  </section>
+</main>
+<script src="load-more.js"></script>
+</body>
+</html>

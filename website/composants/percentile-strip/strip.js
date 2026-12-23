@@ -43,7 +43,7 @@
     iqrEl.style.width = `${(rightPct - leftPct).toFixed(1)}%`;
 
     const placed = [];
-    const dotButtons = [];
+    const points = [];
 
     VALUES.forEach((v, i) => {
       const xPct = (v / MAX_VAL) * 100;
@@ -55,33 +55,39 @@
       }
       placed.push({ x: xPct, y: yOffset });
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      const isYou = i === YOU_INDEX;
-      btn.className = 'ps-dot' + (isYou ? ' is-you' : '');
-      btn.style.left = `${xPct.toFixed(1)}%`;
-      btn.style.top = `calc(50% + ${yOffset}px)`;
-      btn.setAttribute('aria-label', isYou ? `Votre dossier : ${v} heures` : `Dossier comparable : ${v} heures`);
+      const point = document.createElement('span');
+      point.className = 'ps-dot' + (i === YOU_INDEX ? ' is-you' : '');
+      point.style.left = `${xPct.toFixed(1)}%`;
+      point.style.top = `calc(50% + ${yOffset}px)`;
+      dotsEl.append(point);
+      points.push(point);
+    });
 
-      const show = () => {
-        if (isYou) {
-          readout.innerHTML = `<strong>Votre dossier : ${v} h</strong> (plus rapide que ${fasterPct} % du groupe ; médiane ${med} h).`;
-        } else {
-          readout.innerHTML = `<strong>Dossier comparable : ${v} h</strong> (zone habituelle entre ${p25} h et ${p75} h).`;
-        }
-      };
-
-      btn.addEventListener('click', show);
-      btn.addEventListener('focus', show);
-      btn.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        e.preventDefault();
-        const nextIdx = (i + (e.key === 'ArrowRight' ? 1 : -1) + dotButtons.length) % dotButtons.length;
-        dotButtons[nextIdx].focus();
-      });
-
-      dotsEl.append(btn);
-      dotButtons.push(btn);
+    // Des points de 12 px sont trop petits pour le doigt : la bande entière est un seul curseur,
+    // qui choisit le point le plus proche du geste.
+    let choisi = YOU_INDEX;
+    const montrer = (i) => {
+      choisi = Math.max(0, Math.min(VALUES.length - 1, i));
+      const v = VALUES[choisi], toi = choisi === YOU_INDEX;
+      points.forEach((p, k) => p.classList.toggle('is-on', k === choisi));
+      dotsEl.setAttribute('aria-valuenow', String(v));
+      dotsEl.setAttribute('aria-valuetext', `${toi ? 'Votre dossier' : 'Dossier comparable'} : ${v} heures`);
+      readout.innerHTML = toi
+        ? `<strong>Votre dossier : ${v} h</strong> (plus rapide que ${fasterPct} % du groupe ; médiane ${med} h).`
+        : `<strong>Dossier comparable : ${v} h</strong> (zone habituelle entre ${p25} h et ${p75} h).`;
+    };
+    const proche = (e) => {
+      const d = points.map((p) => { const r = p.getBoundingClientRect(); return Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); });
+      montrer(d.indexOf(Math.min(...d)));
+    };
+    dotsEl.addEventListener('pointerdown', proche);
+    dotsEl.addEventListener('pointermove', proche);
+    dotsEl.addEventListener('focus', () => montrer(choisi));
+    dotsEl.addEventListener('keydown', (e) => {
+      const i = { ArrowRight: choisi + 1, ArrowUp: choisi + 1, ArrowLeft: choisi - 1, ArrowDown: choisi - 1, Home: 0, End: VALUES.length - 1 }[e.key];
+      if (i == null) return;
+      e.preventDefault();
+      montrer(i);
     });
   });
 })();

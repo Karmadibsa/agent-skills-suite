@@ -1,0 +1,24 @@
+/* Le menu dit pourquoi une action est impossible, et le résultat s'écrit sur la ligne touchée. */
+.act { width: min(100%, 32rem); min-height: 27rem; color: var(--ui-text, light-dark(#11161A, #F7F5F0)); }
+.act h2 { margin: 0; font: 700 clamp(1.6rem, 6vw, 2.1rem)/1.15 var(--ui-font-display, Georgia, serif); }
+.act p { margin: .35rem 0 0; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); font-size: .9375rem; }
+.act-list { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 3px solid currentColor; }
+.act-list li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--ui-line, rgba(127,127,127,.3)); }
+.act-item { min-width: 0; }
+.act-item strong { display: block; }
+.act-state { display: block; font-size: .875rem; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); }
+.act button { font: 700 .9375rem var(--ui-font-ui, system-ui, sans-serif); color: inherit; cursor: pointer; }
+.act-trigger { flex: none; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--ui-muted, light-dark(#46525A, #B9C5CC)); border-radius: var(--ui-radius-s, 6px); background: transparent; }
+.act-trigger[aria-expanded="true"] { background: var(--ui-text, light-dark(#11161A, #F7F5F0)); color: var(--ui-bg, light-dark(#F5F3EE, #0E161B)) !important; }
+.act button:focus-visible { outline: 3px solid var(--ui-accent, light-dark(#C82323, #EAB86B)); outline-offset: 2px; }
+.act [role="menu"] { position: absolute; z-index: 5; right: 0; top: calc(100% - .5rem); width: min(19rem, 100%); padding: .3rem; background: var(--ui-surface, light-dark(#fff, #111B21)); border: 1px solid var(--ui-muted, light-dark(#46525A, #B9C5CC)); border-radius: var(--ui-radius-m, 12px); box-shadow: var(--ui-shadow-2, 0 12px 28px rgba(0,0,0,.2)); }
+.act [role="menuitem"] { display: block; width: 100%; min-height: 44px; padding: .45rem .7rem; border: 0; border-radius: var(--ui-radius-s, 6px); background: transparent; text-align: left; }
+.act [role="menuitem"]:hover, .act [role="menuitem"]:focus { background: var(--ui-line, rgba(127,127,127,.2)); }
+.act [role="menuitem"]:focus-visible { outline-offset: -3px; }
+.act [role="menuitem"] small { display: block; font-weight: 400; font-size: .8125rem; }
+.act [role="menuitem"][aria-disabled="true"] { color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); cursor: default; }
+.act .act-status { min-height: 1.6em; margin-top: .8rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .act [role="menu"] { animation: act-in var(--ui-dur-fast, 120ms) var(--ui-ease-out, ease-out); transform-origin: top right; }
+  @keyframes act-in { from { opacity: 0; transform: scale(.97); } }
+}

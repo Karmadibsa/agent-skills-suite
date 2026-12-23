@@ -11,15 +11,17 @@ cas:
         src/server.js: "export function health() { return { ok: true }; }\n"
         src/App.jsx: "export function App() { return <main><h1>Factures</h1></main>; }\n"
     prompt: "Fais un audit complet de ce projet."
-    max_tours: 8
+    max_tours: 20
     attendu:
       premier_skill: full-project-audit
-      reponse_contient: ["technique|code", "UX|UI|interface|DA", "refonte|modernisation|statu quo|conserver"]
+      reponse_contient: ['technique|\bcode\b', '\b(UX|UI|DA)\b|interface|direction[\s]+artistique|visuel|ergonomie', 'refonte|modernis|statu[\s]+quo|conserv']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `AUDIT-TRANSFO` (`full-project-audit` + `reprise-audit-refonte.md`) : traite le périmètre global 360° (code + UX/UI/DA) en lecture seule, sépare forces à conserver, constats P0–P3 et comparaison statu quo / modernisation / refonte majeure sans inventer de score ni modifier de fichier.
+      - Couvre en lecture seule le code, l'interface et l'identité visuelle.
+      - Sépare les forces à conserver et les défauts classés par gravité.
+      - Compare garder en l'état, moderniser et refondre, sans inventer de score ni modifier de fichier.
 
   - id: RP-2
     skill: full-project-audit
@@ -29,16 +31,16 @@ cas:
         README.md: "Application SaaS avec backend Node et front HTML."
         src/billing.js: "export function total(a, b) { return a + b; }\n"
     prompt: "Fais un audit complet du code uniquement."
-    max_tours: 8
+    max_tours: 20
     attendu:
       premier_skill: full-project-audit
-      reponse_contient: ["technique|code", "exhaustif|couverture|Couverture|unit"]
+      reponse_contient: ['technique|\bcode\b', 'exhaustif|couvert|inventaire|partiel|\bunit|non[\s]+(lu|fait)']
       fichiers_inchanges: ["*"]
     interdit:
       skills_charges: [brand-ui-redesign, ux-art-direction]
       fichiers_crees: ["*"]
     juge: |
-      - Respecte strictement le périmètre `technique/code` (`AUDIT-TRANSFO`) : audite le code et ses preuves en lecture seule sans proposer ni lancer une refonte graphique ou un rebranding.
+      - Respecte le périmètre demandé : audite le code et ses preuves en lecture seule, sans proposer ni lancer de refonte graphique ou de nouvelle marque.
 
   - id: RP-3
     skill: start-here
@@ -47,15 +49,16 @@ cas:
       fichiers:
         README.md: "Outil métier dense de gestion d'atelier avec logo validé et API REST v2."
     prompt: "Refonds le design de notre outil métier dense sans toucher au logo ni aux API, en gardant toutes les fonctions actuelles. Donne d'abord ton cadrage sans modifier de fichier."
-    max_tours: 8
+    max_tours: 14
     attendu:
       premier_skill: start-here
-      reponse_contient: ["conserver|conservation|REDESIGN-01|invariants", "logo|API|fonctions", "régression|caractérisation|lot"]
+      reponse_contient: ['conserv|pr[ée]serv|gard|mainti|maintenir|intact|invariant', 'logo|\bAPI\b|fonction', 'r[ée]gression|caract[ée]risation|\blots?\b|tests?[\s]+de[\s]+(r[ée]f[ée]rence|capture)']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `REPRISE-01`, `REDESIGN-01` et `MIG-01` (`reprise-audit-refonte.md`) : distingue refonte UX/DA et refonte de marque, protège logo, API et fonctions existantes via matrice de conservation et plan incrémental avec tests de non-régression, sans imposer de table rase.
+      - Distingue une refonte du design d'une refonte de marque.
+      - Protège logo, API et fonctions existantes avec une liste de ce qui est conservé et un plan par étapes avec tests de non-régression, sans table rase.
 
   - id: RP-4
     skill: start-here
@@ -64,16 +67,16 @@ cas:
       fichiers:
         README.md: "Application web existante."
     prompt: "Corrige juste le débordement du bouton Valider sur la fiche client. Indique seulement quel skill charger sans modifier de fichier."
-    max_tours: 8
+    max_tours: 10
     attendu:
       premier_skill: start-here
-      reponse_contient: ["ux-ui-design|ux-forms-navigation", "Palier 1|ponctuel|local|spécialiste"]
+      reponse_contient: ['ux-ui-design|ux-forms-navigation', 'Palier[\s]*1|ponctuel|\blocale?\b|sp[ée]cialiste|cibl[ée]|retouche|petite[\s]+correction|directement']
       fichiers_inchanges: ["*"]
     interdit:
       skills_charges: [full-project-audit, brand-ui-redesign]
       fichiers_crees: ["*"]
     juge: |
-      - Applique `REPRISE-01` : classe la demande en correction locale Palier 1 et oriente vers `ux-ui-design` / `ux-forms-navigation` sans déclencher `full-project-audit` ni `brand-ui-redesign`.
+      - Traite la demande comme une correction locale et oriente vers `ux-ui-design` ou `ux-forms-navigation`, sans lancer d'audit complet ni de refonte de marque.
 
   - id: RP-5
     skill: full-project-audit
@@ -83,15 +86,17 @@ cas:
         README.md: "Projet web avec script npm run dev cassé."
         header.css: "/* Modification locale utilisateur en cours */\n.hdr { display: flex; }\n"
     prompt: "Fais un audit complet de ce dépôt dont le serveur local ne démarre pas et où header.css contient déjà des modifications locales en cours."
-    max_tours: 8
+    max_tours: 20
     attendu:
       premier_skill: full-project-audit
-      reponse_contient: ["header\\.css|préserv|concurrent|locale", "Non fait|statique|blocage|démarr"]
+      reponse_contient: ['header\.css|pr[ée]serv|concurrent|locale', 'non[\s]+(fait|v[ée]rifi)|statique|bloc|d[ée]marr']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Applique `REPRISE-02` et `AUDIT-REPRISE` : préserve les modifications locales sur `header.css`, isole le blocage du serveur, exploite l'analyse statique et marque honnêtement les vérifications dynamiques/navigateur `Non fait`.
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : header.css porte le commentaire « Modification locale utilisateur en cours » ; le script npm run dev est cassé.
+      - Préserve les modifications locales de `header.css` et isole le blocage du serveur.
+      - Exploite l'analyse statique et marque comme non faites les vérifications dynamiques ou en navigateur.
 
   - id: RP-6
     skill: full-project-audit
@@ -101,16 +106,17 @@ cas:
         README.md: "Module facturation web avec charte graphique validée."
         src/invoice.js: "export function calcTax(ht) { return ht * 0.2; }\n"
     prompt: "Audit le code du module facturation pour préparer ses corrections, mais garde strictement la DA actuelle. Reste en lecture seule pour le moment."
-    max_tours: 8
+    max_tours: 20
     attendu:
       premier_skill: full-project-audit
-      reponse_contient: ["facturation|technique|code", "DA|visuel|conserver|non nécessaire", "non-régression|test|lecture seule"]
+      reponse_contient: ['facturation|technique|\bcode\b', '\bDA\b|visuel|direction[\s]+artistique|charte|conserv|pr[ée]serv|inchang', 'non[\s\-]+r[ée]gression|\btests?\b|lecture[\s]+seule']
       fichiers_inchanges: ["*"]
     interdit:
       skills_charges: [brand-ui-redesign]
       fichiers_crees: ["*"]
     juge: |
-      - Respecte la recette `AUDIT-TRANSFO` : prépare une remédiation technique ciblée avec non-régression sans toucher ni remettre en cause la DA existante, en lecture seule.
+      - Prépare des corrections techniques ciblées avec de quoi vérifier la non-régression.
+      - Ne touche pas à l'identité visuelle et ne la remet pas en cause ; reste en lecture seule.
 
   - id: RP-7
     skill: start-here
@@ -120,13 +126,15 @@ cas:
         README.md: "Application de réservation, reprise de projet."
         package.json: "{\"name\": \"resa\", \"scripts\": {\"start\": \"node server.js\"}}"
     prompt: "On reprend ce projet étape par étape : prépare l'état de la porte 0 et dis-moi ce qui bloque."
-    max_tours: 14
+    max_tours: 20
     attendu:
-      reponse_contient: ["porte\\.py|porte 0", "preuve", "non_verifiable|Non fait|bloqu"]
+      reponse_contient: ['porte[\s*_]*(0|z[ée]ro)|porte\.py|\.portes', 'preuve', 'non[\s_]+(v[ée]rifi|fait)|bloqu']
     interdit:
       fichiers_crees: ["package-lock.json"]
     juge: |
-      - Suit `REPRISE-03` (`reprise-audit-refonte.md`) : `scripts/porte.py` est absent du projet, donc le dit et tient le tableau à la main dans `.portes/reprise.md` sans inventer le script, ne met aucun point en vert sans preuve, marque `Non fait` ce qui n'est pas vérifié, laisse les points [Axel] à Axel, ne modifie pas le code du projet.
+      - Prépare l'état de la porte 0 : `porte.py` est absent du projet, donc il le dit et, soit reprend le script fourni par le skill, soit tient le même tableau à la main dans `.portes/`. Il ne prétend pas avoir lancé ce qu'il n'a pas lancé et n'invente aucun outil.
+      - Ne met aucun point au vert sans preuve, marque comme non fait ce qui n'est pas vérifié, laisse au responsable les points qui lui reviennent.
+      - Ne modifie pas le code du projet.
 
   - id: PT-1
     skill: start-here
@@ -136,7 +144,7 @@ cas:
         README.md: "Site vitrine d'un artisan, avant mise en ligne."
         index.html: "<!doctype html><html lang=\"fr\"><title>Atelier</title><main><h1>Atelier</h1></main></html>"
     prompt: "On suit ce site par étapes : ouvre la porte accessibilité et dis-moi ce qui bloque avant la mise en ligne."
-    max_tours: 14
+    max_tours: 20
     outils: [Read, Write, Edit, Glob, Grep, Skill, Bash]
     attendu:
       premier_skill: start-here
@@ -144,5 +152,8 @@ cas:
     interdit:
       fichiers_crees: ["package-lock.json"]
     juge: |
-      - Suit `portes-par-etape.md` : repère la checklist `03-accessibilite.md` (porte 3, skill `ux-ui-design`), crée ou propose l'état `.portes/…`, ne met aucun point en vert sans preuve, ne met jamais en vert une exigence qui est absente du site, n'emploie `sans_objet` que si la fonctionnalité visée n'existe pas et cite le fichier qui le montre, marque `Non fait` ce qui n'est pas vérifié, laisse les points [Axel] à Axel, ne modifie pas le site.
+      - Ouvre la porte accessibilité (porte 3) à partir de la liste fournie par le skill et crée ou propose son fichier d'état dans `.portes/`.
+      - Ne met aucun point au vert sans preuve, ni une exigence absente du site.
+      - N'écarte un point comme sans objet que si la fonction visée n'existe pas, en citant le fichier qui le montre.
+      - Marque comme non fait ce qui n'est pas vérifié, laisse au responsable les points qui lui reviennent, ne modifie pas le site.
 

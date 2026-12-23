@@ -1,82 +1,56 @@
-# 00 — Triage des Incidents, Runbooks, Sauvegardes & Mises à Jour Sûres
+# 00 — Triage, incident et clôture
 
-Statut : Référentiel Maintenance & Incidents V1.0 · Standards : SRE / DORA pragmatique, RGPD Art. 32.
+Références : pratiques SRE et DORA, appliquées simplement ; RGPD art. 32.
 
-## 1. Triage Rapide & Priorisation des Incidents [N4]
+## 1. Priorités [N4]
 
-L'objectif du triage est d'évaluer immédiatement la gravité de chaque événement afin de déclencher le niveau de réponse approprié et d'éviter toute sur-réaction ou sous-estimation des risques.
-
-| Niveau de Priorité | Critères d'Impact & Exemples | Temps de Réponse & Actions Exigées |
+| Priorité | Exemples | Action |
 | --- | --- | --- |
-| Priorité 1 (Urgent) | Perte ou risque de perte de données, faille de sécurité critique, blocage total du parcours principal sans contournement possible. | Intervention immédiate. Isolation du périmètre, restauration des sauvegardes si nécessaire, communication de crise. |
-| Priorité 2 (Important) | Fonctionnalité clé dégradée mais avec solution de contournement temporaire, ou erreur de calcul sur un cas d'usage concret. | Prise en charge prioritaire. Correction planifiée dans le sprint courant ou sous 24-48h selon le SLA. |
-| Priorité 3 (Courant / Évolution) | Bug mineur, anomalie d'affichage, imprécision cosmétique ou idée d'amélioration UI/UX. | Évaluation via le Skill 0 avant d'ajouter de la complexité. Inscription au backlog pour arbitrage ultérieur. |
+| 1 — Urgent | Perte ou risque de perte de données, faille critique, parcours principal bloqué sans contournement | Agir tout de suite : isoler, restaurer si nécessaire, prévenir les personnes touchées (une violation de données personnelles peut devoir être notifiée à la CNIL : `legal-compliance`) |
+| 2 — Important | Fonction clé dégradée avec contournement, erreur de calcul sur un cas réel | Corriger en priorité, dans un délai annoncé (ex. 24 à 48 h) |
+| 3 — Courant | Bug mineur, défaut d'affichage, idée d'amélioration | Noter pour arbitrage ; une idée passe par `project-discovery-validation` |
 
-## 2. Protection des Données & Sauvegardes Avant Intervention [N1 / N4]
+## 2. Protéger les données avant d'intervenir [N1 / N4]
 
-Toute opération corrective ou de maintenance comporte un risque d'altération involontaire. La préservation de l'intégrité des systèmes et du respect du RGPD constitue une précondition absolue à toute modification.
+- **Sauvegarde préalable** : avant de toucher à une base, un schéma, une migration ou des fichiers d'utilisateurs, faire une copie isolée et la vérifier.
+- **Expurger les diagnostics (`SEC-AUDIT-REDACT`)** : messages d'erreur, traces, journaux, captures, tickets et `HANDOFF.md` ne contiennent ni donnée personnelle ni secret en clair (clé d'API, jeton, mot de passe, cookie, URL signée, chaîne de connexion). Masquer avec `[REDACTED]`, sans préfixe, suffixe ni extrait ; recommander la révocation ou la rotation, sans jamais essayer un vrai jeton.
+- **RGPD art. 32** : sauvegardes protégées (chiffrées si elles contiennent des données personnelles), données de test purgées.
 
-### Règles Obligatoires
+## 3. Priorité 1 : contenir d'abord
 
-- Sauvegarde Préalable Systématique : Avant toute opération de réparation sur une base de données, un schéma, un script de migration ou des fichiers utilisateurs, sauvegarder d'abord une copie de secours isolée et vérifiée.
+La cause peut attendre, les dégâts non. Dans l'ordre :
 
-- Principe du Zero PII et d'Expurgation (`SEC-AUDIT-REDACT`) : Vérifier scrupuleusement que les messages d'erreur, traces d'exécution (stacktraces), journaux d'incident, captures, issues, `HANDOFF.md` et extraits de diagnostic ne contiennent aucune donnée personnelle identifiable (PII) ni aucun secret en clair (clés d'API, jetons d'accès, mots de passe, cookies, URLs signées, chaînes de connexion). Toujours masquer avec `[REDACTED]` sans conserver ni préfixe, ni suffixe, ni extrait brut, et recommander révocation/rotation sans jamais tester un jeton réel.
+1. **Noter l'heure et les faits** : symptôme, début, qui est touché, dernier changement (déploiement, migration, configuration, dépendance, certificat, quota, facture impayée).
+2. **Garder les preuves** avant qu'elles disparaissent : journaux, identifiant de la version en ligne, copie de l'état actuel des données.
+3. **Arrêter l'aggravation**, au moindre risque : retour à la version précédente (`release-deployment` fiche `00`, §3), fonction désactivée par son drapeau, écritures suspendues ou page de maintenance, clé révoquée (`clean-code-security` fiche `02`, §1). Toute action sur la production se propose et attend l'accord.
+4. **Vérifier** que les dégâts ont cessé, pas seulement que l'erreur a disparu de l'écran.
+5. **Prévenir** les personnes touchées : ce qui ne marche pas, ce qu'elles doivent faire, prochain point à telle heure. Ne rien affirmer sur la cause avant de l'avoir prouvée.
+6. **Données personnelles perdues, modifiées ou exposées** : violation possible, à documenter ; notification à la CNIL sous 72 heures si risque (`legal-compliance` fiche `02`).
 
-- Conformité RGPD Art. 32 : Garantir la confidentialité, l'intégrité et la disponibilité des systèmes de traitement en appliquant le chiffrement au repos des backups et la purge stricte des données de test.
+Données perdues ou abîmées : ne pas restaurer par-dessus. Restaurer à côté (fiche `01`), comparer, puis réinjecter ou basculer avec l'accord du propriétaire, en disant ce qui sera perdu depuis la sauvegarde.
 
-## 3. Runbook Minimal d'Intervention & Non-Régression [N4]
+## 4. Après stabilisation : compte rendu d'incident
 
-Chaque intervention corrective doit suivre un protocole strict et reproductible composé de quatre étapes séquentielles :
+Pour une priorité 1, ou un incident qui revient. Sans chercher de coupable, dans `docs/incidents/AAAA-MM-JJ-titre.md` :
 
-- Isoler
+```markdown
+# <titre> — priorité 1
+Impact : qui, quoi, combien de temps, données touchées
+Chronologie : détection, actions, fin (heures)
+Cause prouvée : (ou « non établie », avec ce qui manque)
+Ce qui a aidé / ce qui a manqué
+Actions : une ligne = action, responsable, échéance, preuve attendue
+```
 
-- Reproduire l'anomalie dans un environnement contrôlé à l'aide d'un jeu de données de test minimal.
+## 5. Clôture
 
-- Identifier avec précision le composant défaillant et réduire la surface du problème.
+| N° | Point | Critère |
+| --- | --- | --- |
+| 1 | Sauvegarde | Copie faite et vérifiée avant les travaux, si des données sont touchées |
+| 2 | Reproduction | Reproduit avec un jeu de test documenté, ou impossibilité écrite |
+| 3 | Correction ciblée | Rien hors du périmètre ; ni code mort, ni journal de débogage |
+| 4 | Non-régression | Test qui échoue sans le correctif, passe avec ; suite au vert |
+| 5 | En production | Correctif déployé, et symptôme vérifié absent |
+| 6 | Traçabilité | `CHANGELOG.md` (`Fixed`) et `docs/HANDOFF.md` à jour |
 
-- Corriger
-
-- Modifier uniquement le périmètre strict nécessaire à la résolution du bug.
-
-- Interdiction d'effectuer une refonte massive ou une réécriture d'architecture non demandée au cours d'un correctif d'urgence.
-
-- Vérifier
-
-- Écrire un test automatisé ciblé qui échoue sans la correction et réussit avec elle.
-
-- Relancer l'ensemble de la suite de tests automatisés existants pour garantir l'absence totale de régression.
-
-- Tracer
-
-- Consigner explicitement la cause racine, la portée de la correction et l'impact dans le fichier CHANGELOG.md sous la section Fixed.
-
-- Mettre à jour la documentation opérationnelle dans docs/HANDOFF.md pour assurer la continuité des connaissances d'équipe.
-
-## 4. Grille de Validation QA de Maintenance (6 points de contrôle)
-
-Avant toute mise en production ou clôture d'un ticket de maintenance, le responsable d'intervention doit valider intégralement la grille de contrôle ci-dessous :
-
-| N° | Point de Contrôle | Description & Critère d'Acceptation | État |
-| --- | --- | --- | --- |
-| 1 | Sauvegarde Préalable | Une copie de sauvegarde complète de la base/des fichiers a été réalisée et vérifiée avant le début des travaux. | [ ] |
-| 2 | Reproduction Avérée | L'incident a été reproduit avec succès à l'aide d'un jeu de données de test minimal et documenté. | [ ] |
-| 3 | Correction Ciblée | La modification se limite au code strictement nécessaire, sans refactorisation hors périmètre ni résidu d'expérimentation. | [ ] |
-| 4 | Nettoyage Code & Fichiers | Absence totale de code mort, de commentaires temporaires, de fichiers orphelins ou de logs de debug résiduels. | [ ] |
-| 5 | Test de Non-Régression | Un test ciblé couvrant le cas corrigé a été ajouté et l'ensemble de la suite de tests passe avec succès. | [ ] |
-| 6 | Traçabilité & Changelog | Les entrées ont été renseignées dans CHANGELOG.md (Fixed) et l'état final documenté dans docs/HANDOFF.md. | [ ] |
-
-## Compléments (Retour terrain LunAndRun, novembre 2026)
-
-### Statut d'un retour ou d'un ticket
-
-Un retour ne passe à « traité » **qu'une fois la correction en production** et vérifiée. Avant : « corrigé, en attente de mise en ligne ». Critère : aucun retour « traité » dont la correction n'est pas déployée.
-
-### Sauvegarde manuelle avec rappel (option)
-
-Quand le propriétaire refuse d'automatiser les sauvegardes (par exemple pour ne confier aucune clé à un service) :
-
-- sauvegarde manuelle tous les 1 à 2 mois, procédure écrite pas à pas ;
-- rappel visible par le propriétaire seul après 2 mois sans sauvegarde, avec un bouton « J'ai fait une sauvegarde » qui enregistre la date ;
-- un essai de restauration au moins une fois, pour vérifier que la sauvegarde est exploitable.
-
-Limite à dire clairement : le risque d'oubli est réel ; la sauvegarde automatique reste préférable quand elle est acceptable.
+Un retour ne passe à « traité » **qu'au point 5**. Avant : « corrigé, en attente de mise en ligne » (retour terrain LunAndRun, novembre 2026).

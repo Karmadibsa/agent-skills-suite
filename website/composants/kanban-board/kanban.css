@@ -17,7 +17,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--kb-surface);
   color: var(--kb-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 14px;
   min-width: 0;
@@ -80,7 +80,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: inherit;
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   justify-self: start;
   cursor: pointer;
 }

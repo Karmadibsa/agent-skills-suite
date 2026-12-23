@@ -27,6 +27,7 @@
 - Case d'acceptation des CGV, décochée, avec lien vers la version en vigueur.
 - Bouton final explicite (« Commander avec obligation de paiement » ou équivalent).
 - E-mail de confirmation reprenant les informations précontractuelles et les CGV (ou un lien durable vers la version acceptée), avec le formulaire de rétractation.
+- Fonctionnalité « renoncer au contrat ici » accessible pendant le délai, y compris à un achat sans compte, avec accusé de réception (fiche `03`).
 
 ## 5. Accessibilité
 
@@ -38,14 +39,15 @@ Si le service entre dans le champ de l'acte européen sur l'accessibilité ou de
 | --- | --- | --- |
 | 1 | Mentions légales complètes, aucun `[À COMPLÉTER]` restant | Recherche du texte dans le build |
 | 2 | Lien vers chaque page juridique présent sur toutes les pages | Parcours des gabarits ou test E2E |
-| 3 | Aucun cookie non exempté avant consentement | Navigation privée, outils de développement, onglet Application et Réseau |
+| 3 | Aucun cookie non exempté avant consentement | Fiche 06 : navigateur neuf par situation, `recette-cookies.mjs` ou onglets Application et Réseau |
 | 4 | « Tout refuser » aussi accessible que « Tout accepter » | Inspection visuelle et clavier |
 | 5 | Choix modifiable à tout moment | Lien « Gérer les cookies » testé |
 | 6 | Politique de confidentialité cohérente avec l'inventaire technique | Comparaison inventaire / document |
 | 7 | Durées de conservation appliquées dans le code | Lecture des tâches de purge (voir `api-data-architecture`) |
 | 8 | Tunnel de commande : récapitulatif, case CGV décochée, bouton explicite, e-mail de confirmation | Test de bout en bout |
-| 9 | Pages juridiques accessibles (titres, contraste, lisibles à 200 %) | Contrôle WCAG 2.2 AA |
-| 10 | Date de vérification des textes indiquée et points à faire valider listés | Relecture du livrable |
+| 9 | Fonctionnalité de rétractation : parcours joué de bout en bout, accusé reçu | Test de bout en bout ; sans objet sans droit de rétractation |
+| 10 | Pages juridiques accessibles (titres, contraste, lisibles à 200 %) | Contrôle WCAG 2.2 AA |
+| 11 | Date de vérification des textes indiquée et points à faire valider listés | Relecture du livrable |
 
 ## 7. Ce qui demande un professionnel du droit
 

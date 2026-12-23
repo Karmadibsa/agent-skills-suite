@@ -84,6 +84,12 @@ La première se prête mieux à une étude chiffrée, la seconde à des entretie
       };
       setTimeout(step, reduced ? 0 : 400);
     });
+    // Démo : chaque conversation de l'historique s'ouvre, une nouvelle commence vide.
+    const FILS = { '#c2': [['user', 'Relis ce mail : je demande au bailleur de réparer le chauffe-eau.'], ['ai', 'Le ton est juste. Ajoutez la date de la panne et un délai de réponse souhaité.']], '#c3': [['user', 'Une requête pour les ventes par semaine ?'], ['ai', 'Regroupez par semaine ISO, puis triez par année et par semaine.']], '#c4': [['user', 'Cinq dîners rapides sans viande ?'], ['ai', 'Dahl de lentilles, gratin de courge, omelette aux herbes, pâtes au chou, soupe de pois cassés.']], '#c5': [['user', 'Mon tableau dépasse sur téléphone.'], ['ai', 'Laissez-le défiler dans son propre cadre et gardez la première colonne fixe.']], '#c6': [['user', 'Deux offres de box : laquelle ?'], ['ai', 'Comparez le prix après la première année, pas celui de la vitrine.']], '#c7': [['user', 'Résume la réunion.'], ['ai', 'Trois décisions : livrer mardi, reporter la refonte, recruter en mars.']] };
+    const col = chat.querySelector('.chat-col'), titre = chat.querySelector('.chat-title'), histoire = chat.querySelector('.chat-history'), premiere = [...col.childNodes], saisie = chat.querySelector('.chat-input');
+    const ouvrir = (nom, fil) => { titre.textContent = nom; col.replaceChildren(); if (fil) fil.forEach(([r, t]) => chat.addMessage(r, t)); else col.append(...premiere); };
+    histoire.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); histoire.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page'); ouvrir(a.textContent, FILS[a.getAttribute('href')]); });
+    chat.querySelector('.chat-new').addEventListener('click', () => { histoire.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current')); ouvrir('Nouvelle conversation', []); saisie.focus(); });
   </script>
 </body>
 </html>

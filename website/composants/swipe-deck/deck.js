@@ -20,7 +20,7 @@
       }
       card.classList.add('is-gone');
       card.setAttribute('aria-hidden', 'true');
-      const name = card.querySelector('h3')?.textContent || '';
+      const name = card.querySelector('h2, h3')?.textContent || '';
       if (status) status.textContent = `${name} : ${choice === 'yes' ? 'gardé' : 'passé'}.`;
       root.dispatchEvent(new CustomEvent('deck:choice', { detail: { card, choice } }));
       setTimeout(() => { card.remove(); if (!top()) end(); }, REDUCED.matches ? 150 : 350);

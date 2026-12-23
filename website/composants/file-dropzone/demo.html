@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Dépôt de justificatifs</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="dropzone.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="drop" data-dropzone data-max-mb="5" data-types="pdf jpg jpeg png" data-snippet aria-label="Justificatifs d’une note de frais">
+      <h2>Déplacement à Nantes</h2>
+      <p id="drop-regle">Glissez vos justificatifs ici. PDF, JPG ou PNG, 5 Mo au plus par fichier.</p>
+      <button type="button" class="drop-pick" aria-describedby="drop-regle">Choisir des fichiers</button>
+      <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" tabindex="-1" aria-hidden="true">
+      <ul class="drop-list" aria-label="Fichiers ajoutés">
+        <li data-name="billet-train-aller.pdf" data-size="214000"></li>
+        <li data-name="photo-ticket-taxi.heic" data-size="2900000"></li>
+      </ul>
+      <p class="drop-total" role="status"></p>
+    </section>
+  </main>
+  <script src="dropzone.js"></script>
+</body>
+</html>

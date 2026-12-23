@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre de chapitres</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="barre"><a class="logo" href="#"><span aria-hidden="true" style="--m:#c93510">R</span>Les Rives</a><a class="btn fin" href="#">Réserver</a></div>
+<nav class="liens defile" aria-label="Dans cette page" data-un><a href="#" aria-current="page">Le programme</a><a href="#">Les dates</a><a href="#">Le lieu</a><a href="#">Les prix</a><a href="#">Questions</a></nav>
+<div class="page"><div><h2>Le programme, soir par soir</h2><p>Vendredi à 19 h, samedi à 18 h, dimanche à 16 h.</p></div><img class="vis" src="../images/concert.svg" alt="" width="900" height="600"></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Les dates": ["Trois soirs de juin", "Du vendredi 12 au dimanche 14, quoi qu’il pleuve.", "montagne"], "Le lieu": ["Sur le quai Nord", "Dix minutes à pied de la gare, parking à vélos gardé.", "plan"], "Les prix": ["Vingt euros la soirée", "Quarante-cinq les trois. Gratuit avant douze ans.", "table"], "Questions": ["S’il pleut ?", "La scène est couverte, les gradins aussi. Prenez quand même une veste.", "poterie"], "Réserver": ["Quel soir ?", "20 € la place.", {"choix": ["Vendredi", "Samedi", "Dimanche"], "bouton": "Réserver", "titre": "Place réservée", "fin": "{}. Votre billet arrive par e-mail."}]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

@@ -1,8 +1,8 @@
 # 06 — États métier fiables et précision numérique
 
-À charger dès qu'un module gère un cycle de vie critique (commande, paiement, dossier, synchronisation) ou des montants, quantités, unités et dates (issues #150 et #152).
+À charger dès qu'un module gère un cycle de vie critique (commande, paiement, dossier, synchronisation) ou des montants, quantités, unités et dates.
 
-## 1. Automates et machines à états métier (#150)
+## 1. Automates et machines à états métier
 
 | ID | Niveau | Règle | Contre-exemple | Critère de recette |
 | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 | STATE-03 | [N4] | Rendre idempotentes les transitions exposées au réseau (paiement, webhook, file) via clé d'idempotence ou verrou optimiste | Rejouer un webhook débite ou expédie deux fois | Test de double soumission produisant un seul changement |
 | STATE-04 | [N4] | Enregistrer l'horodatage, l'acteur et le motif sur les transitions sensibles ; isoler les effets externes (e-mail, appel tiers) hors transaction | Envoyer un reçu avant la validation de la base de données | Audit trail vérifiable ; aucun e-mail envoyé si rollback |
 
-## 2. Précision numérique, monnaie, unités et dates (#152)
+## 2. Précision numérique, monnaie, unités et dates
 
 | ID | Niveau | Règle | Contre-exemple | Critère de recette |
 | --- | --- | --- | --- | --- |

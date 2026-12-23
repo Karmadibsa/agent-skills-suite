@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero par la preuve</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero preuve">
+<blockquote>« La phrase exacte d’un vrai client, avec son accord. »<footer>Prénom, métier, ville</footer></blockquote>
+<div><h1>Vos dents soignées sans appréhension</h1>
+<p class="chapo">On explique chaque geste avant de commencer. Vous levez la main, on s’arrête.</p>
+<a class="btn" href="#">Prendre rendez-vous</a></div>
+<dl><div><dt>Ce que vous mesurez</dt><dd>Chiffre vérifié</dd></div><div><dt>Depuis quand</dt><dd>Année</dd></div><div><dt>Où</dt><dd>Zone couverte</dd></div></dl>
+</div>
+</section>
+
+<script type="application/json" id="suite">{"Prendre rendez-vous": ["Quand vous arrange-t-on ?", "Le premier rendez-vous dure trente minutes.", {"choix": ["Mardi matin", "Mercredi midi", "Vendredi soir"], "bouton": "Choisir", "titre": "Rendez-vous noté", "fin": "{}. Un rappel arrive la veille."}]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

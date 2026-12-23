@@ -17,7 +17,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--drp-surface);
   color: var(--drp-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 16px;
 }
@@ -41,7 +41,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: var(--drp-bg);
   color: inherit;
-  font: 600 0.875rem/1 system-ui, sans-serif;
+  font: 600 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .drp-sheet-btn:focus-visible { outline: 2px solid var(--drp-accent); outline-offset: 2px; }
@@ -62,7 +62,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: inherit;
-  font: 500 0.875rem/1.2 system-ui, sans-serif;
+  font: 500 0.875rem/1.2 var(--ui-font-ui, system-ui, sans-serif);
   text-align: left;
   cursor: pointer;
 }
@@ -84,7 +84,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: var(--drp-bg);
   color: var(--drp-text);
-  font: 400 0.875rem/1 system-ui, sans-serif;
+  font: 400 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   font-variant-numeric: tabular-nums;
 }
 .drp-inputs input:focus-visible { outline: 2px solid var(--drp-accent); outline-offset: 2px; }
@@ -111,7 +111,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: inherit;
-  font: 600 1.125rem/1 system-ui, sans-serif;
+  font: 600 1.125rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .drp-nav:hover { background: var(--drp-bg); }
@@ -141,7 +141,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: inherit;
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }

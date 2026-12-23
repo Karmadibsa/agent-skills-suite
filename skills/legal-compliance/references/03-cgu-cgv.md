@@ -1,6 +1,6 @@
 # 03 — CGU et CGV
 
-Sources : Code de la consommation [N1] ; Code civil [N1] ; Code de commerce [N1] ; règlement (UE) 2022/2065 sur les services numériques (DSA) pour les services qui hébergent des contenus d'utilisateurs [N1]. Textes consultés en novembre 2026 : vérifier la version en vigueur.
+Sources : Code de la consommation [N1] ; Code civil [N1] ; Code de commerce [N1] ; règlement (UE) 2022/2065 sur les services numériques (DSA) pour les services qui hébergent des contenus d'utilisateurs [N1]. Textes consultés en novembre et décembre 2026 : vérifier la version en vigueur.
 
 ## 1. CGU (conditions générales d'utilisation)
 
@@ -31,12 +31,22 @@ Si des utilisateurs publient du contenu : prévoir un mécanisme de signalement 
 | --- | --- | --- |
 | Information précontractuelle claire : caractéristiques essentielles, prix TTC et frais, délais de livraison, identité et coordonnées du vendeur, modalités de paiement | Code de la consommation, articles L111-1 et L221-5 | [N1] |
 | Droit de rétractation de 14 jours pour la vente à distance, avec formulaire type et information sur ses conditions | Articles L221-18 et suivants ; formulaire en annexe de l'article R221-1 | [N1] |
+| Vente par une interface en ligne : fonctionnalité de rétractation (voir ci-dessous) | Articles L221-21 et D221-5 | [N1] |
 | Exceptions au droit de rétractation (biens personnalisés, contenus numériques fournis avec accord exprès, etc.) à annoncer clairement | Article L221-28 | [N1] |
 | Garantie légale de conformité (2 ans pour un bien) et garantie des vices cachés, mentionnées dans les CGV | Articles L217-3 et suivants ; Code civil, articles 1641 et suivants | [N1] |
 | Désigner un médiateur de la consommation et en communiquer les coordonnées | Articles L612-1 et L616-1 | [N1] |
 | Bouton de validation de commande explicite (« commande avec obligation de paiement » ou formule équivalente) | Article L221-14 | [N1] |
 | Confirmation de la commande sur un support durable (e-mail) | Article L221-13 | [N1] |
-| Abonnements : possibilité de résilier en ligne en quelques clics (« résiliation en trois clics ») | Code de la consommation, article L215-1-1 (à vérifier) | [N1] |
+| Contrats pouvant être conclus en ligne : fonctionnalité de résiliation en ligne (« résiliation en trois clics ») | Articles L215-1-1 et D215-1 à D215-3 | [N1] |
+
+### Fonctionnalité de rétractation en ligne (depuis le 19 juin 2026)
+
+Créée par l'ordonnance n° 2026-2 et le décret n° 2026-3 du 5 janvier 2026, malgré leur intitulé sur les services financiers : elle vise les contrats à distance conclus par une interface en ligne quand le droit de rétractation existe (les services financiers ont leur propre régime) [N1 ; lu le 22 décembre 2026 dans un [commentaire d'avocat](https://www.village-justice.com/articles/fonction-retractation-ligne-entre-vigueur-juin-2026-que-change-ordonnance-2026,57910.html), articles à relire sur Légifrance].
+
+- Mention lisible « renoncer au contrat ici » ou formule analogue sans ambiguïté, visible et facile d'accès pendant tout le délai.
+- La personne indique son identité, le contrat concerné et le moyen de recevoir la confirmation, puis valide par « confirmer la rétractation ».
+- Accusé de réception sur support durable, avec le contenu de la déclaration, sa date et son heure.
+- Les CGV annoncent son existence et son emplacement. Elle ne remplace ni le formulaire type ni les autres moyens de se rétracter.
 
 Note : le lien obligatoire vers la plateforme européenne de règlement en ligne des litiges a été supprimé avec la fermeture de cette plateforme en 2025 (règlement (UE) 2024/3228) — vérifier et retirer le lien s'il figure encore dans d'anciennes CGV.
 

@@ -5,7 +5,7 @@ issues: "#78, #79, #82, #83"
 
 # Atlas des référentiels design & sélection contextuelle
 
-Répertoire consultable par domaine et spécialité (`#78`, `#79`, `#82`, `#83`). Règle d'or : **taille d'entreprise ≠ preuve scientifique**. On extrait principes structurants et bonnes pratiques sans jamais cloner la charte visuelle ni la marque d'un tiers (`[ORI-01]`).
+Répertoire consultable par domaine et spécialité. Règle d'or : **taille d'entreprise ≠ preuve scientifique**. On extrait principes structurants et bonnes pratiques sans jamais cloner la charte visuelle ni la marque d'un tiers (`[ORI-01]`).
 
 ## 1. Atlas par domaine et spécialité (`[ATLAS-01]`)
 
@@ -18,7 +18,7 @@ Répertoire consultable par domaine et spécialité (`#78`, `#79`, `#82`, `#83`)
 | **Média, sport & terrain** | Spotify Design (`medium.com/spotify-design/introducing-spotifys-new-design-principles-c99c58ed7558`), BBC GEL (`bbc.github.io/gel/components/video-controls/`), Garmin Connect IQ UX (`developer.garmin.com/connect-iq/user-experience-guidelines/`), NHS Service Standard (`service-manual.nhs.uk`) | Relevancy/Human/Unified, contrôles média sans autoplay, écrans d'effort à faible interaction, culture clinique | Adapter au secteur français/européen ; exclure tout mécanisme d'engagement addictif |
 | **IA & collaboration** | Microsoft HAX (`microsoft.com/en-us/haxtoolkit/ai-guidelines/` — Amershi CHI 2019), Google PAIR (`pair.withgoogle.com/guidebook-v2/`), HEART (`research.google/pubs/...` — Rodden et al. 2010) | Expliciter limites IA, contrôle humain, récupération facile, métriques HEART sans dark patterns | HEART = cadre d'évaluation `[N3]` ; Amershi CHI 2019 = étude/recommandations `[N2]/[N3]` |
 
-## 2. Sélection contextuelle en 4 couches (`[ATLAS-02]`, `#83`)
+## 2. Sélection contextuelle en 4 couches (`[ATLAS-02]`)
 
 Combiner explicitement au cadrage (`start-here` + `ux-ui-design/references/19`) sans jamais choisir un seul label figé :
 1. **Socle maison** (`ACC-01..06` `[N1]` + `EXC-01` `[N5]` + `SLOP-02`) ;
@@ -28,7 +28,7 @@ Combiner explicitement au cadrage (`start-here` + `ux-ui-design/references/19`) 
 
 *En cas de retouche locale (Palier 1)* : ne pas recharger cet atlas ni les 4 couches ; conserver les choix déjà posés dans `.agents/profile.md`.
 
-## 3. Protocole d'ajout au corpus (`[ATLAS-03]`, `#83`)
+## 3. Protocole d'ajout au corpus (`[ATLAS-03]`)
 
 Toute nouvelle référence ou fiche issue d'un guide externe suit 4 verrous obligatoires :
 1. **Lire la source primaire accessible** (URL/version/date, jamais un titre ou résumé LLM seul).

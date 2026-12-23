@@ -12,6 +12,7 @@
   if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a);
 </script>
 <link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
 <link rel="stylesheet" href="notch-dock.css">
 <style>
   body {
@@ -52,7 +53,7 @@
     margin: 0;
     padding-top: 12px;
     border-top: 1px solid var(--ui-line, light-dark(rgba(17, 22, 26, 0.12), rgba(255, 255, 255, 0.13)));
-    font-family: var(--ui-font-mono, ui-monospace, monospace);
+    font-family: inherit;
     font-size: 0.875rem;
     color: var(--ui-text, light-dark(#11161A, #F7F5F0));
   }

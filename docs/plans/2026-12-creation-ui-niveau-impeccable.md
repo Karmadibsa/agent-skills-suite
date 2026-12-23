@@ -1,3 +1,5 @@
+> 7 décembre 2026 · **Historique** : suite du travail dans [HANDOFF](../HANDOFF.md).
+
 # Plan : des pages créées au niveau d'Impeccable
 
 Statut : **lots 1 à 6 implémentés dans les skills le 7 décembre 2026 ; en attente du passage du banc de comparaison (`scripts/compare_skills.py`) avec Claude Code.**

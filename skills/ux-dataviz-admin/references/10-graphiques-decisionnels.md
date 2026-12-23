@@ -4,6 +4,12 @@ Statut : référentiel Dataviz · Skill : ux-dataviz-admin. Pour une présentati
 
 Principe commun : **le SVG est généré depuis les données**, par une seule fonction, jamais dessiné à la main. Ainsi le titre, le graphique, le simulateur et le plan B affichent les mêmes nombres (une seule source de vérité). Chaque chiffre porte son statut : observé, simulé ou supposé.
 
+**Largeur** : passer la largeur réelle du conteneur (en pixels CSS) et regénérer au redimensionnement. Un `viewBox` fixe de 1 200 px affiché à 375 px réduit le texte à moins du tiers. Fixer la taille du texte en CSS (`.lab, .val { font-size: 13px }`). Les libellés venant de données passent par `esc` avant d'entrer dans le SVG injecté :
+
+```js
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+```
+
 ## 1. Cascade (waterfall) : d'où vient un écart
 
 Usage : expliquer un résultat net par ses composantes (« +8 766 € de manque évité, −2 550 € de surplus en plus, = +6 216 € »).
@@ -13,25 +19,26 @@ Règles :
 - Barres posées sur la valeur cumulée précédente ; la barre finale (le total) part de zéro et porte une couleur différente.
 - Gains et pertes de deux teintes, **plus** un signe écrit (+ / −) : la couleur seule ne suffit pas [N1 WCAG 1.4.1].
 - Étiquette de chaque barre au-dessus ou à côté, avec l'unité ; le total en gras.
+- Sous 600 px avec plus de quatre barres, les libellés se chevauchent : rendre la cascade en liste ou en tableau.
 
 ```js
 // steps : [{ label: 'Manque évité', value: 8766 }, { label: 'Surplus en plus', value: -2550 }]
-function cascade(steps, { width = 1200, height = 420, unit = '€' } = {}) {
+function cascade(steps, { width = 720, height = 320, unit = '€' } = {}) {
   const total = steps.reduce((s, x) => s + x.value, 0);
   const bars = [...steps.map((s, i) => ({ ...s, start: steps.slice(0, i).reduce((a, x) => a + x.value, 0) })), { label: 'Total', value: total, start: 0, total: true }];
   const max = Math.max(0, ...bars.map((b) => Math.max(b.start, b.start + b.value)));
   const min = Math.min(0, ...bars.map((b) => Math.min(b.start, b.start + b.value)));
-  const y = (v) => 40 + (max - v) / (max - min) * (height - 100);
+  const y = (v) => 40 + (max - v) / (max - min || 1) * (height - 100);
   const bw = width / bars.length * 0.6, gap = width / bars.length;
   const fmt = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('fr-FR') + ' ' + unit;
-  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${bars.map((b) => b.label + ' ' + fmt(b.value)).join(', ')}">
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(bars.map((b) => b.label + ' ' + fmt(b.value)).join(', '))}">
     <line x1="0" x2="${width}" y1="${y(0)}" y2="${y(0)}" class="axis"/>
     ${bars.map((b, i) => {
       const top = y(Math.max(b.start, b.start + b.value)), h = Math.abs(y(b.start) - y(b.start + b.value));
       const cls = b.total ? 'bar-total' : b.value >= 0 ? 'bar-gain' : 'bar-loss';
       return `<rect class="${cls}" x="${i * gap + (gap - bw) / 2}" y="${top}" width="${bw}" height="${Math.max(h, 2)}"/>
         <text class="val" x="${i * gap + gap / 2}" y="${top - 12}" text-anchor="middle">${fmt(b.value)}</text>
-        <text class="lab" x="${i * gap + gap / 2}" y="${height - 16}" text-anchor="middle">${b.label}</text>`;
+        <text class="lab" x="${i * gap + gap / 2}" y="${height - 16}" text-anchor="middle">${esc(b.label)}</text>`;
     }).join('')}
   </svg>`;
 }
@@ -49,15 +56,17 @@ Règles :
 
 ```js
 // rows : [{ label: 'Statu quo', low: 74000, mid: 96956, high: 128000 }, …]
-function ranges(rows, { width = 1400, rowH = 72, max = Math.max(...rows.map((r) => r.high)) } = {}) {
-  const x = (v) => 320 + v / max * (width - 420);
-  return `<svg viewBox="0 0 ${width} ${rows.length * rowH + 40}" role="img" aria-label="${rows.map((r) => `${r.label} : de ${r.low} à ${r.high}, central ${r.mid}`).join(' ; ')}">
+function ranges(rows, { width = 720, rowH = 64, max = Math.max(...rows.map((r) => r.high)) } = {}) {
+  const narrow = width < 600, left = narrow ? 8 : 180, right = 72; // étroit : libellé au-dessus du segment
+  const x = (v) => left + v / (max || 1) * (width - left - right);
+  const n = (v) => v.toLocaleString('fr-FR');
+  return `<svg viewBox="0 0 ${width} ${rows.length * rowH + 8}" role="img" aria-label="${esc(rows.map((r) => `${r.label} : de ${n(r.low)} à ${n(r.high)}, central ${n(r.mid)}`).join(' ; '))}">
     <line class="axis" x1="${x(0)}" x2="${x(0)}" y1="0" y2="${rows.length * rowH}"/>
-    ${rows.map((r, i) => { const cy = i * rowH + rowH / 2; return `
-      <text class="lab" x="0" y="${cy + 10}">${r.label}</text>
+    ${rows.map((r, i) => { const cy = i * rowH + (narrow ? rowH * 0.65 : rowH / 2); return `
+      <text class="lab" x="${narrow ? left : 0}" y="${narrow ? cy - 20 : cy + 5}">${esc(r.label)}</text>
       <line class="range" x1="${x(r.low)}" x2="${x(r.high)}" y1="${cy}" y2="${cy}"/>
-      <rect class="mid" x="${x(r.mid) - 4}" y="${cy - 18}" width="8" height="36"/>
-      <text class="val" x="${x(r.high) + 16}" y="${cy + 10}">${r.mid.toLocaleString('fr-FR')}</text>`; }).join('')}
+      <rect class="mid" x="${x(r.mid) - 3}" y="${cy - 12}" width="6" height="24"/>
+      <text class="val" x="${x(r.high) + 8}" y="${cy + 5}">${n(r.mid)}</text>`; }).join('')}
   </svg>`;
 }
 ```

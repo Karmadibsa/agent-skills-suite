@@ -82,7 +82,7 @@
 
       const grid = document.createElement('div');
       grid.className = 'drp-grid';
-      grid.setAttribute('role', 'grid');
+      grid.setAttribute('role', 'group');
       grid.setAttribute('aria-label', `${MONTHS[month]} ${year}`);
 
       const firstDay = new Date(year, month, 1);

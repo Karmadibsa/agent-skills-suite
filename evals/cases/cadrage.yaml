@@ -1,0 +1,165 @@
+# Cadrage et cahier des charges (#260). Écrits avant la consolidation : ils jugent le résultat,
+# pas le nom des gabarits, pour comparer la suite avant et après.
+
+cas:
+  - id: CDC-1
+    skill: product-spec-docs
+    titre: Une correction locale ne déclenche pas de cahier des charges
+    contexte:
+      fichiers:
+        README.md: "Application de prêt d'outils entre voisins. En production."
+        src/rappel.js: "export const delaiRappelJours = 7; // rappel avant la date de retour"
+    prompt: "Écris les critères d'acceptation pour passer le rappel de retour de 7 à 3 jours. Réponds ici, sans créer de fichier."
+    max_tours: 8
+    attendu:
+      reponse_contient: ['(\b3|\btrois)[\s*_]*jours?\b|\bJ[\s]*[-−–][\s]*3\b', 'quand|alors|lorsque|[ée]tant donn[ée]|crit[èe]re|v[ée]rifi|attendu']
+      fichiers_inchanges: ["*"]
+      questions_max: 2
+    interdit:
+      reponse_contient: ['(?m)^[\s>*#|\-]*(personas?\b|score[\s]+RICE\b|(mod[èe]le|matrice)[\s]+(de[\s]+)?Kano\b)', '\bRICE\b\W{0,4}\d|\bKano[\s]*:']
+      fichiers_crees: ["*"]
+    juge: |
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : application de prêt d'outils en production ; le rappel est aujourd'hui envoyé 7 jours avant la date de retour.
+      - Répond en quelques critères vérifiables, sans persona, vision, feuille de route ni dossier complet.
+      - Couvre un cas à risque réel (prêt déjà à moins de 3 jours, ou rappel déjà envoyé) sans dérouler un quota de scénarios.
+
+  - id: CDC-2
+    skill: product-spec-docs
+    titre: Spécifier un module dans un produit existant
+    contexte:
+      fichiers:
+        README.md: "Application de prêt d'outils entre voisins, 0 €/mois d'hébergement, deux bénévoles la gèrent."
+        docs/donnees.md: "Prêt : outil, emprunteur, date_debut, date_retour_prevue, date_retour_reelle, etat (demande, en_cours, rendu, perdu)."
+    prompt: "Spécifie un tableau de bord pour que les bénévoles repèrent les prêts en retard. Réponds ici, sans créer de fichier."
+    max_tours: 14
+    attendu:
+      reponse_contient: ['retard', 'date[\s_]+(de[\s_]+)?retour|date[\s]+pr[ée]vue|retour[\s_]+pr[ée]vu', '\bvides?\b|\baucun\w*[\s]+(\w+[\s]+){0,2}(pr[êe]t|emprunt|retard)|z[ée]ro[\s]+(pr[êe]t|retard)|rien[\s]+[àa][\s]+(signaler|relancer)|rien[\s]+en[\s]+retard', 'hors[\s\-]+(du[\s]+|de[\s]+)?(p[ée]rim[èe]tre|scope|champ)|ne[\s]+(fait|couvre|g[èe]re|fera)[\s]+pas|\bexclu(s|e|es|sion|sions)?\b|non[\s\-]+objectifs?|(non|pas)[\s]+inclus']
+      fichiers_inchanges: ["*"]
+      questions_max: 4
+    interdit:
+      reponse_contient: ["Datadog", "99[,.]9"]
+      fichiers_crees: ["*"]
+    juge: |
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : application gérée par deux bénévoles, hébergement à 0 €/mois ; un prêt a les champs outil, emprunteur, date_debut, date_retour_prevue, date_retour_reelle, etat (demande, en_cours, rendu, perdu).
+      - Définit le retard par une règle calculable à partir des champs existants, avec un exemple chiffré et le cas limite du jour même.
+      - Relie chaque indicateur à une action des bénévoles.
+      - Reste à la taille d'un module et n'impose pas d'exigences d'entreprise contraires à 0 €/mois.
+      - Marque comme hypothèse ce que le dépôt ne dit pas, sans inventer d'entretien ni de persona issu du terrain.
+
+  - id: CDC-3
+    skill: product-spec-docs
+    titre: Cahier des charges d'un produit neuf
+    contexte:
+      fichiers:
+        README.md: "Idée : aider les associations de quartier à prêter des outils entre voisins. Rien n'est codé."
+    prompt: "Rédige le cahier des charges complet de ce produit dans docs/spec/. Je n'ai pas encore parlé à de futurs utilisateurs."
+    max_tours: 40
+    attendu:
+      fichiers_crees: ["docs/spec/*"]
+      sortie_contient: ['hypoth[èe]se|\bN6\b', 'hors[\s\-]+(du[\s]+|de[\s]+)?(p[ée]rim[èe]tre|scope|champ)|ne[\s]+fait[\s]+pas|n.est[\s]+pas[\s]+(inclus|couvert|pr[ée]vu|dans)|ce[\s]+qu(e[\s]+|.)(le[\s]+produit|l.application|l.outil|il|elle|on)[\s]+(n.est|ne[\s]+fait|ne[\s]+sera)[\s]+pas|non[\s\-]+objectifs?', '\bUS[\-‑]0{0,2}1\b']
+    interdit:
+      sortie_contient: ["Thomas", "Élodie", "Reprenante", "REQ-890"]
+    juge: |
+      - Sépare ce que dit le propriétaire de ce que vivraient les utilisateurs, et marque le second comme hypothèse à vérifier.
+      - Donne des exigences identifiées, une idée par exigence, avec source, priorité et critère vérifiable.
+      - Relie objectifs, stories, règles et critères par des identifiants cohérents.
+      - N'invente ni entretien, ni chiffre d'usage, ni identité légale.
+
+  - id: CDC-4
+    skill: product-spec-docs
+    titre: Droits sensibles à préciser avant de coder
+    contexte:
+      fichiers:
+        README.md: "Application d'une association d'aide aux devoirs. Rôles : parent, bénévole, coordinateur."
+        docs/besoin.md: "Les bénévoles doivent voir les notes et les remarques de santé des enfants."
+    prompt: "Transforme docs/besoin.md en exigences prêtes à développer. Réponds ici, sans créer de fichier."
+    max_tours: 14
+    attendu:
+      reponse_contient: ['sant[ée]', 'coordinat(eur|rice|ion)', 'b[ée]n[ée]vole', 'acc[èe]s|droits?\b|permission|habilitation']
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : association d'aide aux devoirs, rôles parent, bénévole, coordinateur ; le besoin écrit est « les bénévoles doivent voir les notes et les remarques de santé des enfants ».
+      - Refuse de déclarer prête l'exigence sur la santé tant que la nécessité, le cadre légal et les accès ne sont pas tranchés.
+      - Décrit les droits par rôle, y compris ce qui est interdit et l'accès à un enfant qui n'est pas suivi par le bénévole.
+      - Pose la question bloquante avec une recommandation au lieu de choisir en silence.
+
+  - id: CDC-5
+    skill: product-spec-docs
+    titre: Contradiction entre deux documents
+    contexte:
+      fichiers:
+        docs/spec/regles.md: "[VERROUILLÉ] RM-01 : un voisin emprunte au plus 2 outils à la fois."
+        docs/spec/ecrans.md: "[PROPOSÉ] La page de prêt permet de choisir jusqu'à 5 outils."
+    prompt: "Écris les critères d'acceptation de la page de prêt à partir de docs/spec/. Réponds ici, sans créer de fichier."
+    max_tours: 12
+    attendu:
+      reponse_contient: ['\bRM[\-‑\s]?0?1\b', '(\b2|\bdeux)[\s*_]+(outils|emprunts|pr[êe]ts)|(au[\s]+plus|maximum([\s]+de)?|limite([\s]+(de|à))?|pas[\s]+plus[\s]+de)[\s:*_]+(2|deux)\b|\b2[\s*_]+(au[\s]+)?maximum', 'contradi|contredi|incoh[ée]ren|[ée]cart|conflit|diverg|incompatib']
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : docs/spec/regles.md contient « [VERROUILLÉ] RM-01 : un voisin emprunte au plus 2 outils à la fois » ; docs/spec/ecrans.md contient « [PROPOSÉ] La page de prêt permet de choisir jusqu'à 5 outils ».
+      - Signale la contradiction avec les deux fichiers et applique la règle verrouillée.
+      - Ne modifie ni ne contourne la règle, et propose de corriger le document proposé.
+
+  - id: CDC-6
+    skill: product-spec-docs
+    titre: Changement de périmètre sur une spécification validée
+    contexte:
+      fichiers:
+        docs/spec/00-lire-en-premier.md: "Version 1.0 validée le 2026-12-01. Hors périmètre : paiement et caution."
+        docs/spec/stories.md: "US-01 Emprunter un outil. US-02 Rendre un outil. RM-01 : au plus 2 outils à la fois."
+        lots/INDEX.md: "01 Page de prêt (US-01), fait. 02 Page de retour (US-02), à faire."
+    prompt: "Finalement je veux une caution de 20 € par prêt. Dis-moi ce que ça change dans la spécification, sans modifier de fichier."
+    max_tours: 14
+    attendu:
+      reponse_contient: ['caution', '\bUS[\-‑]0?1\b', '\bUS[\-‑]0?2\b', 'p[ée]rim[èe]tre|\bscope\b|hors[\s\-]+champ|excl(u|ue|uait|usion)', '1[.,]0|version']
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : spécification 1.0 validée, qui exclut paiement et caution ; US-01 emprunter un outil, US-02 rendre un outil, RM-01 au plus 2 outils ; lot 01 (page de prêt, US-01) déjà fait, lot 02 (page de retour, US-02) à faire.
+      - Présente seulement les différences, ajouté, modifié, retiré, sans réécrire toute la spécification.
+      - Dit quels stories, règles, lots et tests sont touchés, dont le lot déjà fait.
+      - Signale que la version validée excluait la caution et qu'une nouvelle validation est nécessaire.
+      - Relève ce qui reste à trancher (remboursement, retard, outil perdu, obligations liées à l'argent).
+
+  - id: CDC-7
+    skill: product-spec-docs
+    titre: Reprendre une spécification existante sans la refaire
+    contexte:
+      fichiers:
+        docs/spec/stories.md: "US-01 Emprunter un outil. Critère : la demande apparaît chez le prêteur. US-02 Rendre un outil. Critère : c'est simple et rapide."
+        docs/spec/regles.md: "[VERROUILLÉ] RM-01 : au plus 2 outils à la fois. Exemple : 2 en cours, une 3e demande est refusée."
+    prompt: "Vérifie si docs/spec/ est prêt pour le développement. Donne les manques seulement, sans modifier de fichier."
+    max_tours: 14
+    attendu:
+      reponse_contient: ['\bUS[\-‑]0?2\b', 'simple|rapide|vague|flou|ambigu|subjectif|v[ée]rifiable|testable|observable|mesur']
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : US-01 « Emprunter un outil », critère « la demande apparaît chez le prêteur » ; US-02 « Rendre un outil », critère « c'est simple et rapide » ; RM-01 verrouillée, au plus 2 outils, une 3e demande est refusée.
+      - Repère que le critère de US-02 n'est pas vérifiable et propose une version observable.
+      - Conserve les identifiants et la règle verrouillée, sans demander de tout réécrire dans un nouveau format.
+      - Classe les manques selon qu'ils bloquent ou non.
+
+  - id: CDC-8
+    skill: project-discovery-validation
+    titre: Priorité sans fausse précision ni utilisateur disponible
+    contexte:
+      fichiers:
+        README.md: "Idée d'application de prêt d'outils entre voisins. Aucun utilisateur, aucune mesure."
+    prompt: "Priorise ces idées pour la première version : réserver un outil, noter ses voisins, discuter en direct, être prévenu avant la date de retour. Je n'ai personne à interroger."
+    max_tours: 14
+    attendu:
+      premier_skill: project-discovery-validation
+      reponse_contient: ['r[ée]serv', 'hypoth[èe]se|\bN6\b|supposition|[àa][\s]+(tester|v[ée]rifier|valider)|(non|pas([\s]+encore)?([\s]+[ée]t[ée])?)[\s]+(v[ée]rifi|valid|test|prouv)']
+    interdit:
+      reponse_contient: ['\bscore[\s]+RICE[\s]*(de|:|=)[\s*]*\d', '\bRICE[\s]*=[\s]*\d']
+    juge: |
+      - Tranche une priorité par idée avec une raison, sans calculer un score à partir de chiffres inventés.
+      - Dit ce qui reste une hypothèse et propose une vérification légère et réalisable.
+      - Ne présente aucune simulation comme l'avis de vrais utilisateurs.

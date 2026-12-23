@@ -1,31 +1,102 @@
 # Portes par étape : checklists suivies par script
 
-Une **porte** est un point de passage avec une checklist. Tant qu'un point bloquant n'est pas vert, on ne passe pas à l'étape suivante. Les checklists sont des **propositions à valider par Axel** ; un point [Axel] ne passe vert qu'avec sa décision.
+Une **porte** est un point de passage avec une checklist. Tant qu'un point bloquant n'est pas vert, on ne passe pas à l'étape suivante. Les checklists sont des **propositions à valider par le responsable du projet** ; un point [Responsable] ne passe vert qu'avec sa décision.
 
 ## Les portes
 
 | Porte | Checklist (`assets/portes/`) | Skill qui la porte | Quand l'ouvrir |
 | --- | --- | --- | --- |
 | 0 Reprise | `07-reprise-projet.md` | `start-here` (`reprise-audit-refonte.md` § 7) | Reprise suivie par étapes, remise en ligne, passation |
-| 1 Cadrage | `01-cadrage-cahier-des-charges.md` | `product-spec-docs`, `project-discovery-validation` | Avant tout code d'un site ou d'une appli |
-| 2 Direction artistique | `02-direction-artistique-landing.md` | `ux-art-direction` | Avant de produire les pages, ou quand le rendu paraît générique |
+| 1 Cadrage | `01-cadrage-cahier-des-charges.md` | `product-spec-docs`, `project-discovery-validation` | Avant le code à livrer d'un site, d'une appli ou d'un module ; prototype jetable permis |
+| 2 Direction artistique et pages d'accueil | `02-direction-artistique-landing.md` | `ux-art-direction` | Avant de produire les pages, ou quand le rendu paraît générique |
 | 3 Accessibilité | `03-accessibilite.md` | `ux-ui-design` | Avant prévisualisation et mise en ligne |
 | 4 Performance et sobriété | `04-performance-eco-conception.md` | `qa-perf-observability` | Avant mise en ligne, sur le build servi comme en production |
 | 5 Juridique | `05-juridique.md` | `legal-compliance` | Avant mise en ligne ou vente |
 | 6 Qualité et mise en ligne | `06-qualite-mise-en-ligne.md` | `release-deployment` | Dernière porte, avant tout déploiement |
 
-Le découpage en lots et la fin de lot relèvent de `orchestrateur` (`check_lots.py`), pas d'une checklist.
+L'ordre complet, du besoin au contrôle, est dans la fiche 27 de `ux-ui-design`. Le découpage en lots se vérifie à la porte 1 (points 2.x) et avec `check_lots.py` de l'`orchestrateur` ; la fin d'un lot, avec l'`orchestrateur` seul.
 
 ## Mode d'emploi (même méthode pour toutes les portes)
 
 Seulement si la demande suit le projet par étapes ; un correctif ponctuel n'en a pas besoin.
 
-1. `python scripts/porte.py init <checklist> --etat .portes/<nom>.json`. Le script se trouve aussi dans `assets/portes/porte.py` de ce skill.
-2. Remplir en **lecture seule** : `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure) qui montre que l'**exigence est satisfaite**. Sinon `non_verifiable` avec la raison (« Non fait : ... »). Point [Axel] : `"par": "Axel"`.
+1. Depuis la racine du projet : `python <skills>/start-here/assets/portes/porte.py init <skills>/start-here/assets/portes/05-juridique.md --etat .portes/juridique.json` (`<skills>` = dossier où les skills sont installés ; `python scripts/porte.py` si le projet a sa copie). Pour un module ou un petit site, ajouter `--niveau module` : chaque checklist a sa liste courte. Une correction ciblée n'a pas de porte.
+2. Remplir en **lecture seule** : `vert` seulement avec une `preuve` (fichier:ligne, sortie de commande, mesure) qui montre que l'**exigence est satisfaite**. Sinon `non_verifiable` avec la raison (« Non fait : ... »). Point [Responsable] : `"par": "<nom de la personne>"`.
    - **Exigence absente = rouge, pas vert.** Une règle qui manque (ex. aucun bloc `prefers-reduced-motion` alors que le site a des animations) est `rouge`.
    - **`sans_objet`** : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence (citation du fichier : « aucune animation dans `index.html` »). Si la fonctionnalité existe, ou si son absence n'est pas établie, le point n'est pas `sans_objet`.
-3. Dérogation : `{"raison", "date", "par": "Axel"}`, écrite par Axel.
-4. `python scripts/porte.py check .portes/<nom>.json` liste ce qui bloque ; `resume` compte par type.
-5. Annoncer : verts prouvés, bloquants restants, `Non fait`. Ne jamais lancer un déploiement tant que la porte 6 n'est pas verte et qu'Axel n'a pas dit oui.
+   - **`differe`** : `"raison"` et `"echeance": "AAAA-MM-JJ"`. Un point bloquant différé bloque toujours ; un point conseillé bloque une fois la date passée.
+3. Dérogation : `{"raison", "date", "par": "<nom de la personne>"}`, écrite par le responsable.
+4. **Sceller** : `python scripts/porte.py sceller .portes/<nom>.json` lie chaque vert (et `sans_objet`) au contenu actuel des fichiers. Un changement le rend « à revérifier », et il bloque de nouveau. Après une vraie nouvelle vérification, mettre la preuve à jour puis `sceller ... --revu ML2,ML6`. Pour qu'un point ne dépende que de certains fichiers : `"fichiers": ["*.css"]`. Un commit seul ne périme rien ; `.portes/`, `.agents/`, `.claude/`, `CHANGELOG.md` et `docs/HANDOFF.md` ne comptent pas.
+5. `python scripts/porte.py check .portes/<nom>.json` liste ce qui bloque ; `resume` compte par type.
+6. Annoncer : verts prouvés, bloquants restants, `Non fait`. Ne jamais lancer un déploiement tant que la porte 6 n'est pas verte pour tout ce qui se prouve avant (`check ... --avant-publication`) et que le responsable n'a pas dit oui. Les points « Après publication » se remplissent ensuite.
 
-Si `scripts/porte.py` est absent du projet, copier celui de `assets/portes/`, ou à défaut le dire et tenir le même tableau à la main dans `.portes/<nom>.md`, sans inventer d'outil.
+Si le script ne peut pas tourner (Python absent), le dire et tenir le même tableau à la main dans `.portes/<nom>.md`, sans inventer d'outil.
+
+## Hooks facultatifs (Claude Code)
+
+Deux scripts de `assets/portes/`, à n'installer qu'avec l'accord du responsable. Sans dossier `.portes/`, ils ne font rien.
+
+- **`hook_deploiement.py`** bloque une mise en ligne si la porte 6 n'est pas franchie.
+- **`hook_validation.py`** demande confirmation avant d'écrire une décision humaine.
+
+### Mise en ligne
+
+`assets/portes/hook_deploiement.py` lance le contrôle de la porte 6 avant chaque commande de mise en production et l'arrête s'il reste un point bloquant, périmé ou non scellé. Prévisualisations et retours arrière restent permis.
+
+### Installation
+
+Ajouter à `.claude/settings.json` du projet, sans effacer les hooks présents (`python3` au lieu de `python` sous macOS et Linux ; adapter le chemin si le skill est installé ailleurs) :
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_deploiement.py"],
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_validation.py"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- **Mises en ligne reconnues** : Netlify, Vercel, Cloudflare, Firebase, Fly, Railway, Surge, gh-pages, les scripts npm qui les appellent, et `git push` vers `main` ou `master` si `netlify.toml` ou `vercel.json` existe.
+- **Autre hébergeur ou autre branche** : `.portes/config.json`, par exemple `{"commandes": ["rsync .*prod"], "branche_production": "live"}`.
+- **Vérifier l'installation** : dans un projet de test, porte 6 ouverte et vide, demander la mise en ligne ; elle doit être refusée. Demander ensuite de valider un point [Responsable] ; une confirmation doit apparaître. Si Python manque ou si le chemin est faux, Claude Code laisse passer la commande.
+- **Limites** : garde-fou contre l'oubli, pas une protection contre la triche. Il ne juge pas si une preuve est vraie, ne voit ni une publication lancée depuis le site de l'hébergeur, par un connecteur MCP ou hors de Claude Code, ni une commande cachée dans un script.
+
+### Décisions humaines
+
+La confirmation apparaît quand l'assistant valide un point au nom de quelqu'un, écrit une dérogation, renouvelle un accord (`sceller --revu`), allège la porte (point retiré, non bloquant, sans responsable) ou change `.portes/config.json`. Elle apparaît aussi pour une commande qui modifie `.portes/` sans que son effet soit lisible (`sed`, `rm`, script) : passer par l'outil d'édition donne une question précise. Les preuves ordinaires passent sans question.
+
+- **Expliquer avant de demander**, dans la conversation et sans identifiant seul (« ML33 » ne dit rien au responsable) : ce qui est demandé, pourquoi maintenant, ce qui est vérifié et ce qui ne l'est pas, ce que change un oui, ce que change un non. Attendre la réponse, puis seulement écrire.
+- Prévenir qu'une fenêtre va s'ouvrir, et écrire tous les accords reçus en une fois : une seule confirmation au lieu de dix.
+- La fenêtre ne montre d'abord que trois lignes environ, et peut s'afficher dans une autre session ouverte : l'explication complète se donne dans la conversation, pas dans la fenêtre.
+- La preuve reprend les mots de la personne et la date. Un « ok » qui répond à autre chose n'est pas un accord.
+
+> Le site est prêt à être mis en ligne et j'ai besoin de ton accord. Vérifié : les tests passent et les liens fonctionnent. Pas vérifié : l'affichage sur un vrai téléphone. Si tu dis oui, je note ton accord (une fenêtre te demandera de confirmer), puis je lance la mise en ligne. Si tu dis non, rien n'est publié. Tu autorises la mise en ligne de cette version ?
+
+- Sans personne pour répondre (`claude -p`), l'écriture est refusée.
+- **Limites** : la confirmation montre que quelqu'un a cliqué, pas que c'était la personne nommée. Un script qui modifie l'état sans nommer `.portes`, un connecteur MCP ou le retrait du hook dans les réglages lui échappent.
+
+## Ordre
+
+Projet neuf : 1 puis 2 avant le code à livrer ; 3, 4 et 5 sur le résultat ; 6 en dernier. Projet existant : 0 d'abord, puis seulement les portes utiles. Une porte sans objet (pas de vente, pas d'interface) se dit, preuve à l'appui, au lieu de se remplir.

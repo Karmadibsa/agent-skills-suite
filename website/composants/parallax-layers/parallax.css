@@ -1,9 +1,9 @@
 /* Parallaxe multicouche — chaque couche [data-depth] se décale selon sa profondeur pendant le défilement. */
 :root {
-  --plx-sky: light-dark(#dfe7ef, #16202b);
-  --plx-far: light-dark(#b7c6d6, #263545);
-  --plx-mid: light-dark(#8fa6bd, #34495e);
-  --plx-near: light-dark(#5f7a94, #45607a);
+  --plx-sky: light-dark(#ffc21f, #130d1b);
+  --plx-far: light-dark(#ff8a5c, #33214a);
+  --plx-mid: light-dark(#e8431c, #4a2f68);
+  --plx-near: light-dark(#1a1220, #6b4794);
   --plx-text: var(--ui-text, light-dark(#14212e, #eef3f8));
 }
 .plx {
@@ -19,7 +19,8 @@
   will-change: transform;
   pointer-events: none;
 }
-.plx-layer svg { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.plx-layer svg { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(200px, 48%, 340px); }
+.plx-layer:last-child svg { bottom: 9.6%; } /* premier plan : fixe, posé sur le bord visible */
 .plx-content {
   position: relative;
   z-index: 1;

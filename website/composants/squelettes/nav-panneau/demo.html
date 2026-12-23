@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre à grand panneau</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="barre"><a class="logo" href="#"><span aria-hidden="true" style="--m:#1b7544">B</span>Brique</a><nav class="liens fin" aria-label="Principale"><button class="deplie" type="button" data-ouvre="g1" aria-expanded="false" aria-controls="g1">Produits</button><a class="grand" href="#">Tarifs</a><a href="#">Aide</a></nav></div>
+<div class="panneau" id="g1" hidden><div><h3>Par pièce</h3><a href="#">Salon</a><a href="#">Chambre</a><a href="#">Cuisine</a></div><div><h3>Par envie</h3><a href="#">Gagner de la place</a><a href="#">Travailler chez soi</a><a href="#">Recevoir</a></div><a class="nouv" href="#"><img class="vis" src="../images/chaise.svg" alt="" width="900" height="600">La chaise 04 arrive</a></div>
+<div class="page"><div><h2>Meubler petit, vivre grand</h2><p>Des meubles pensés pour moins de trente mètres carrés.</p></div><img class="vis" src="../images/chaise.svg" alt="" width="900" height="600"></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Tarifs": ["Livraison comprise", "Assises dès 95 €, tables dès 320 €.", "table"], "Aide": ["Mesurer avant de commander", "Largeur de porte, de couloir et d’ascenseur.", "plan"], "Salon": ["Un salon de douze mètres carrés", "Une banquette, deux tabourets, zéro table basse.", "chaise"], "Chambre": ["Une chambre qui se range", "Le lit se relève, le bureau descend.", "montagne"], "Cuisine": ["Cuisiner dans un couloir", "Tout sur un mur, rien au sol.", "cuisine-apres"], "Gagner de la place": ["Trois meubles qui en font six", "Ils se plient, s’empilent ou s’emboîtent.", "chaise"], "Travailler chez soi": ["Un bureau de quarante centimètres", "Il se referme à dix-huit heures.", "budget"], "Recevoir": ["Douze à table, chez vous", "La table fait trente centimètres une fois pliée.", "table"], "La chaise 04 arrive": ["La chaise 04 arrive", "Chêne massif et tissu remplaçable, 190 €.", "chaise"]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

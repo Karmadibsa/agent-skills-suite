@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Pied de boutique</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<footer class="sq" data-snippet>
+<div class="pied ">
+<ul class="gar"><li><b>Livraison</b>Offerte dès 80 €, sous trois jours</li><li><b>Retour</b>30 jours, étiquette fournie</li><li><b>Paiement</b>Carte ou virement</li><li><b>Aide</b>Du mardi au samedi</li></ul>
+<div class="cols"><div><h3>Commander</h3><ul><li><a href="#">Suivre un colis</a></li><li><a href="#">Retourner un article</a></li><li><a href="#">Réparer un meuble</a></li></ul></div><div><h3>La boutique</h3><ul><li><a href="#">Notre histoire</a></li><li><a href="#">Nos adresses</a></li><li><a href="#">Écrire</a></li></ul></div></div>
+<div class="fine"><span>© Maison Orme</span><a href="#">Conditions de vente</a><a href="#">Mentions légales</a><a href="#">Confidentialité</a></div>
+</div>
+</footer>
+
+<script type="application/json" id="suite">{"Suivre un colis": ["Votre colis est à Lyon", "Il arrive demain avant 13 h."], "Retourner un article": ["Trente jours pour changer d’avis", "L’étiquette est dans le carton."], "Réparer un meuble": ["On répare pendant dix ans", "Pieds, tissu, visserie : dites-nous ce qui a lâché."], "Notre histoire": ["Une chaise, puis une table", "L’atelier a commencé dans un garage."], "Nos adresses": ["Deux boutiques", "", ["Vauclair : 12 rue du Four", "Les Rives : place du marché"]], "Écrire": ["Écrire à la boutique", "Réponse sous deux jours, par une vraie personne."], "Conditions de vente": ["Conditions de vente", "Prix, livraison, retours et garanties, en deux pages."]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

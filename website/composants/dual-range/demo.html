@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Plage de loyer</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="range.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="rng" data-range data-min="400" data-max="1200" data-step="50" data-snippet aria-label="Filtrer des logements par loyer">
+      <h2 role="status"></h2>
+      <p class="rng-note">40 annonces fictives. Chaque barre compte les logements d’une tranche de 50 €.</p>
+      <div class="rng-chart" aria-hidden="true"></div>
+      <div class="rng-rail">
+        <span class="rng-fill" aria-hidden="true"></span>
+        <input type="range" data-bound="low" aria-label="Loyer minimum, curseur" value="600">
+        <input type="range" data-bound="high" aria-label="Loyer maximum, curseur" value="900">
+      </div>
+      <div class="rng-scale" aria-hidden="true"><span>400 €</span><span>800 €</span><span>1 200 €</span></div>
+      <div class="rng-fields">
+        <label>Minimum, en € <input type="text" inputmode="numeric" data-field="low"></label>
+        <label>Maximum, en € <input type="text" inputmode="numeric" data-field="high"></label>
+      </div>
+      <p class="rng-hint"></p>
+      <script type="application/json" class="rng-data">[430,470,510,530,560,580,590,610,620,640,650,660,670,680,690,710,720,730,740,760,770,780,790,810,820,830,850,860,880,890,920,940,960,990,1010,1040,1080,1110,1150,1180]</script>
+    </section>
+  </main>
+  <script src="range.js"></script>
+</body>
+</html>

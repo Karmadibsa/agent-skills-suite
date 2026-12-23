@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero avec formulaire</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero formu">
+<div><h1>Votre salle de bains refaite, sans mauvaise surprise</h1>
+<p class="chapo">On passe voir la pièce, vous recevez un devis ligne par ligne.</p>
+<ul class="points"><li>La visite est gratuite</li><li>Un seul interlocuteur jusqu’à la fin</li><li>Le chantier est rangé chaque soir</li></ul></div>
+<form class="boite"><h2>Demander un rappel</h2><label for="n1">Votre nom</label><input class="champ" id="n1" autocomplete="name"><label for="t1">Votre téléphone</label><input class="champ" id="t1" type="tel" autocomplete="tel"><button class="btn">Être rappelé</button><p>Votre numéro sert à ce rappel, et à rien d’autre.</p></form>
+</div>
+</section>
+
+<script type="application/json" id="suite">{"envoi": ["On vous rappelle", "{}, ce sera demain dans la matinée."]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

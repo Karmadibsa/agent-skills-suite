@@ -28,7 +28,7 @@ Une ligne par contrôle du profil appliqué (noyau compris), même sans constat.
 | Contrôle | Statut | Preuve ou raison | Constats liés |
 | :--- | :--- | :--- | :--- |
 | `CHK-GOV-01` | Exécuté | `npm start` : serveur lancé sur le port 3000 | — |
-| `CHK-SEC-01` | Lu dans le code | `git grep -l -E "api[_-]?key|secret"` (chemins seuls, ou scanner local `--redact` sans extrait brut) : 0 résultat ; `.env` absent de l'historique ; si secret trouvé, consigner type + `fichier:ligne` + `[REDACTED]` | — |
+| `CHK-SEC-01` | Lu dans le code | `git grep -l -iE "api[_-]?key\|secret"` (chemins seuls, ou scanner local `--redact` sans extrait brut) : 0 résultat ; `git log --all --oneline -- .env` vide ; si secret trouvé, consigner type + `fichier:ligne` + `[REDACTED]` | — |
 | `CHK-SEC-03` | Lu dans le code | `src/api/auth.ts:42` | `AUD-01` |
 | `CHK-QA-01` | Non fait | Aucune suite de tests dans le dépôt | `AUD-05` |
 | `CHK-UX-04` | Non fait | Pas de navigateur disponible ; à jouer à 375 px | — |

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Pied de contact</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<footer class="sq" data-snippet>
+<div class="pied ">
+<h2>Le pain vous attend</h2><div class="trois"><address><h3>Venir</h3>12 rue du Four<br>Vauclair<br><a href="#">Voir le plan</a></address><div><h3>Appeler</h3><a class="gros" href="#">Appeler la boutique</a><p>Du mardi au samedi, 9 h à 18 h</p></div><div><h3>Écrire</h3><a class="gros" href="#">Écrire à l’équipe</a><p>Réponse sous deux jours</p></div></div>
+<div class="fine"><span>© Levain</span><a href="#">Mentions légales</a><a href="#">Confidentialité</a></div>
+</div>
+</footer>
+
+<script type="application/json" id="suite">{"Voir le plan": ["12 rue du Four", "Dix minutes à pied depuis la gare, par le quai Nord."], "Appeler la boutique": ["La boutique répond", "Du mardi au samedi, 9 h à 18 h. Les commandes se prennent avant midi."], "Écrire à l’équipe": ["À propos de quoi ?", "", {"choix": ["Une commande", "Un atelier", "Autre chose"], "bouton": "Envoyer", "titre": "Bien reçu", "fin": "{} : on vous répond sous deux jours."}]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

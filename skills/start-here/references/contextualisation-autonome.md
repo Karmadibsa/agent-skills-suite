@@ -18,7 +18,7 @@ Ne jamais charger toutes les fiches : repérer 2 à 5 signaux ci-dessous et lire
 
 | Signal dans le projet | Disciplines à croiser | Fiches cibles |
 | --- | --- | --- |
-| Interface neuve, parcours, lisibilité, excellence | Socle UX, cognition, Apple HIG `#70`, sémiotique, divulgation | `ux-ui-design` (`00B`, `18`, `20`, `21`) |
+| Interface neuve, parcours, lisibilité, excellence | Socle UX, cognition, Apple HIG, sémiotique, divulgation | `ux-ui-design` (`00B`, `18`, `20`, `21`) |
 | Identité visuelle, ton, refus du slop | Monde visuel hors cliché, zéro gabarit imposé | `ux-art-direction` (`07`) ou `brand-ui-redesign` (`01`, `02`) |
 | Saisie, filtres, navigation, mobile | Formulaires, navigation, états vides, 4 entrées | `ux-forms-navigation` (`12`) |
 | Graphiques, indicateurs, graphes de flux, séries | Choix de représentation, qualité des données, séries/incertitude | `ux-dataviz-admin` (`11`, `12`, `13`) |
@@ -40,7 +40,7 @@ Ne jamais charger toutes les fiches : repérer 2 à 5 signaux ci-dessous et lire
 
 1. **Problème réel & décisions critiques** (enjeu, acteurs, fréquence, coût d'une erreur).
 2. **Invariants métier & angles morts** (règles terrain vérifiées `[N1–N4]` vs hypothèses `[N6]` à faire confirmer).
-3. **Principes design, cognition & excellence (`#70`)** (les 8 axes maison appliqués au cas concret + divulgation progressive + sémiotique).
+3. **Principes design, cognition & excellence** (les 8 axes maison appliqués au cas concret + divulgation progressive + sémiotique).
 4. **Exigences données, statistiques & systèmes** (qualité des sources, états/transitions, tolérance aux pannes, confidentialité/traçabilité).
 5. **Cap direction artistique & interaction** (monde visuel propre au métier, liberté créative totale, zéro gabarit imposé, anti-slop).
 6. **Critères d'évaluation mesurables** (ce que `design-excellence-review` et la recette terrain vérifieront en conditions réelles).

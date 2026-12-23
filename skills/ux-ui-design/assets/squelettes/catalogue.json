@@ -1,0 +1,1702 @@
+{
+ "version": 1,
+ "provenance": "Écrit pour Agent Skills Suite, sans reprise d'un kit tiers. Version 1, décembre 2026.",
+ "licence": "Voir LICENSE-DOCS du dépôt.",
+ "neutralite": "Aucune couleur, police, animation ni style. La direction artistique vient après.",
+ "etats": {
+  "premiere-visite": "Première visite, rien encore",
+  "aucun-resultat": "Aucun résultat",
+  "chargement": "Chargement",
+  "donnees-partielles": "Données partielles ou anciennes",
+  "erreur-saisie": "Erreur de saisie",
+  "erreur-service": "Erreur du service",
+  "hors-ligne": "Hors ligne",
+  "acces-refuse": "Accès refusé",
+  "session-expiree": "Session expirée",
+  "introuvable": "Page absente ou objet supprimé",
+  "destruction": "Action destructive",
+  "succes": "Succès",
+  "reprise": "Reprise",
+  "contenu-extreme": "Contenu extrême"
+ },
+ "coquilles": {
+  "site-public": {
+   "nom": "Site public",
+   "zones": ["entête", "contenu", "pied de page"],
+   "quand": "Visiteur de passage, contenu ouvert.",
+   "telephone": "Menu replié sous un bouton nommé ; action principale visible.",
+   "accessibilite": "Lien d'évitement, repères de page, page courante signalée.",
+   "cadre": {
+    "ordinateur": {"haut": "Nom, menu, action", "cote": "", "bas": "Pied de page"},
+    "telephone": {"haut": "Nom, bouton Menu, action", "bas": "Pied de page"}
+   }
+  },
+  "menu-lateral": {
+   "nom": "Application à menu latéral",
+   "zones": ["menu", "titre et actions", "contenu"],
+   "quand": "Plus de cinq espaces, usage long sur ordinateur.",
+   "telephone": "Le menu devient un panneau, ou quatre espaces en bas et le reste dans « Plus ».",
+   "accessibilite": "Le menu replié garde ses noms ; le focus revient au bouton.",
+   "cadre": {
+    "ordinateur": {"haut": "Titre et actions", "cote": "Menu des espaces", "bas": ""},
+    "telephone": {"haut": "Bouton Menu, titre, action", "bas": ""}
+   }
+  },
+  "menu-haut": {
+   "nom": "Application à menu haut",
+   "zones": ["entête et espaces", "contenu"],
+   "quand": "Deux à cinq espaces, besoin de toute la largeur.",
+   "telephone": "Espaces en bas de l'écran ou menu replié.",
+   "accessibilite": "Page courante signalée autrement que par la couleur.",
+   "cadre": {
+    "ordinateur": {"haut": "Nom, espaces, compte", "cote": "", "bas": ""},
+    "telephone": {"haut": "Titre, action", "bas": "Espaces"}
+   }
+  },
+  "onglets-bas": {
+   "nom": "Application mobile à onglets",
+   "zones": ["titre", "contenu", "onglets"],
+   "quand": "Usage quotidien au téléphone, trois à cinq espaces.",
+   "telephone": "Forme de départ. Sur ordinateur : onglets en haut ou menu latéral.",
+   "accessibilite": "Onglets nommés, zone sûre du bas respectée, contenu jamais caché.",
+   "cadre": {
+    "ordinateur": {"haut": "Titre et onglets", "cote": "", "bas": ""},
+    "telephone": {"haut": "Titre", "bas": "Onglets"}
+   }
+  },
+  "espace-de-travail": {
+   "nom": "Espace de travail plein écran",
+   "zones": ["barre d'outils", "travail", "panneau"],
+   "quand": "Création, carte, calendrier : l'objet a besoin de la place.",
+   "telephone": "Outils essentiels seulement ; le panneau monte du bas.",
+   "accessibilite": "Raccourcis documentés, sortie au clavier, alternative à tout glisser.",
+   "cadre": {
+    "ordinateur": {"haut": "Retour, nom, outils", "cote": "", "bas": ""},
+    "telephone": {"haut": "Retour, nom, outils essentiels", "bas": ""}
+   }
+  },
+  "tunnel": {
+   "nom": "Parcours guidé sans menu",
+   "zones": ["retour et étape", "contenu", "action"],
+   "quand": "Une tâche à finir : payer, réserver, s'inscrire.",
+   "telephone": "Une question principale par écran, action accessible clavier ouvert.",
+   "accessibilite": "Étape annoncée ; quitter reste possible.",
+   "cadre": {
+    "ordinateur": {"haut": "Retour et étape", "cote": "", "bas": ""},
+    "telephone": {"haut": "Retour et étape", "bas": "Action"}
+   }
+  }
+ },
+ "gabarits": {
+  "recit": {
+   "nom": "Récit",
+   "zones": ["ouverture", "preuve", "développement", "suite"],
+   "bureau": [
+    ["ouverture", "ouverture", "preuve"],
+    ["développement", "développement", "développement"],
+    ["suite", "suite", "suite"]
+   ],
+   "etats": [],
+   "attention": "Chaque section répond à une question différente ; pas une pile de blocs jumeaux."
+  },
+  "liste": {
+   "nom": "Liste",
+   "zones": ["outils", "liste", "suite"],
+   "bureau": [
+    ["outils"],
+    ["liste"],
+    ["suite"]
+   ],
+   "etats": ["premiere-visite", "aucun-resultat", "chargement", "erreur-service", "contenu-extreme"],
+   "attention": "Au retour d'une fiche : même filtre, même position."
+  },
+  "liste-detail": {
+   "nom": "Liste et détail",
+   "zones": ["outils", "liste", "détail"],
+   "bureau": [
+    ["outils", "outils", "outils"],
+    ["liste", "détail", "détail"]
+   ],
+   "etats": ["premiere-visite", "aucun-resultat", "chargement", "erreur-service", "introuvable", "contenu-extreme"],
+   "attention": "Sur téléphone : deux écrans, pas deux colonnes serrées."
+  },
+  "fiche": {
+   "nom": "Fiche",
+   "zones": ["identité", "contenu", "action", "voisins"],
+   "bureau": [
+    ["identité", "identité", "action"],
+    ["contenu", "contenu", "action"],
+    ["voisins", "voisins", "voisins"]
+   ],
+   "etats": ["chargement", "erreur-service", "introuvable", "contenu-extreme"],
+   "attention": "L'action reste proche de ce qu'elle modifie."
+  },
+  "formulaire": {
+   "nom": "Formulaire",
+   "zones": ["contexte", "champs", "récapitulatif", "action"],
+   "bureau": [
+    ["contexte", "contexte", "récapitulatif"],
+    ["champs", "champs", "récapitulatif"],
+    ["action", "action", "récapitulatif"]
+   ],
+   "etats": ["erreur-saisie", "erreur-service", "succes", "reprise"],
+   "attention": "Une colonne de champs. Récapitulatif seulement s'il aide."
+  },
+  "lecture": {
+   "nom": "Lecture",
+   "zones": ["sommaire", "texte", "suite"],
+   "bureau": [
+    ["sommaire", "texte", "texte"],
+    ["sommaire", "suite", "suite"]
+   ],
+   "etats": ["introuvable", "contenu-extreme"],
+   "attention": "Ligne de 45 à 75 caractères ; sommaire inutile si le texte est court."
+  },
+  "pilotage": {
+   "nom": "Pilotage",
+   "zones": ["à traiter", "indicateurs", "tendance", "détail"],
+   "bureau": [
+    ["à traiter", "à traiter", "indicateurs"],
+    ["tendance", "tendance", "indicateurs"],
+    ["détail", "détail", "détail"]
+   ],
+   "etats": ["premiere-visite", "chargement", "donnees-partielles", "erreur-service"],
+   "attention": "Ce qui demande une action d'abord. Chaque chiffre a une période et une source."
+  },
+  "espace": {
+   "nom": "Espace de création",
+   "zones": ["outils", "travail", "propriétés"],
+   "bureau": [
+    ["outils", "outils", "outils", "outils"],
+    ["travail", "travail", "travail", "propriétés"]
+   ],
+   "etats": ["premiere-visite", "chargement", "erreur-service", "hors-ligne", "reprise"],
+   "attention": "État enregistré visible, annulation toujours possible."
+  },
+  "plan": {
+   "nom": "Plan, calendrier ou colonnes",
+   "zones": ["commandes", "vue", "sélection"],
+   "bureau": [
+    ["commandes", "commandes", "commandes"],
+    ["vue", "vue", "sélection"]
+   ],
+   "etats": ["premiere-visite", "aucun-resultat", "chargement", "erreur-service", "contenu-extreme"],
+   "attention": "Une vue en liste donne la même information sans glisser ni viser."
+  },
+  "conversation": {
+   "nom": "Conversation",
+   "zones": ["fils", "messages", "saisie"],
+   "bureau": [
+    ["fils", "messages", "messages"],
+    ["fils", "saisie", "saisie"]
+   ],
+   "etats": ["premiere-visite", "chargement", "erreur-service", "hors-ligne", "contenu-extreme"],
+   "attention": "La position de lecture ne saute pas quand un message arrive."
+  },
+  "reglages": {
+   "nom": "Réglages",
+   "zones": ["sections", "réglages", "zone sensible"],
+   "bureau": [
+    ["sections", "réglages", "réglages"],
+    ["sections", "zone sensible", "zone sensible"]
+   ],
+   "etats": ["erreur-saisie", "erreur-service", "succes"],
+   "attention": "Dire si le changement est immédiat ou à enregistrer."
+  },
+  "message": {
+   "nom": "Message unique",
+   "zones": ["message", "action", "aide"],
+   "bureau": [
+    ["message"],
+    ["action"],
+    ["aide"]
+   ],
+   "etats": [],
+   "attention": "Une cause, une sortie utile. Pas de cul-de-sac."
+  }
+ },
+ "parcours": {
+  "connexion": {
+   "nom": "Connexion",
+   "etapes": ["Identifier", "Vérifier", "Revenir à l'endroit demandé"],
+   "echecs": ["Mauvais identifiants sans dire lequel", "Compte bloqué", "Second facteur perdu"],
+   "reussite": "Retour à la page demandée, adresse interne seulement"
+  },
+  "inscription": {
+   "nom": "Inscription",
+   "etapes": ["Comprendre l'intérêt", "Saisir le minimum", "Confirmer", "Faire la première action"],
+   "echecs": ["Adresse déjà utilisée", "Message non reçu", "Abandon"],
+   "reussite": "La première action utile est faite"
+  },
+  "recuperation": {
+   "nom": "Récupération de compte",
+   "etapes": ["Demander un lien", "Ouvrir le lien", "Choisir un nouveau secret", "Se connecter"],
+   "echecs": ["Compte inconnu, même réponse", "Lien expiré", "Lien déjà utilisé"],
+   "reussite": "Anciennes sessions traitées, personne prévenue"
+  },
+  "premiere-utilisation": {
+   "nom": "Première utilisation",
+   "etapes": ["Voir un exemple ou un état vide utile", "Faire une action réelle", "Voir le résultat"],
+   "echecs": ["Étape passée", "Données absentes", "Retour plus tard"],
+   "reussite": "Résultat réel obtenu, sans visite forcée"
+  },
+  "gestion-element": {
+   "nom": "Créer, modifier, supprimer",
+   "etapes": ["Ouvrir", "Modifier", "Enregistrer", "Voir le changement", "Annuler ou supprimer"],
+   "echecs": ["Conflit avec une autre personne", "Saisie refusée", "Double envoi"],
+   "reussite": "Élément retrouvé dans sa liste à jour"
+  },
+  "recherche": {
+   "nom": "Rechercher",
+   "etapes": ["Saisir ou filtrer", "Lire les résultats", "Ouvrir", "Revenir"],
+   "echecs": ["Aucun résultat", "Faute de frappe", "Trop de résultats"],
+   "reussite": "Filtre et position conservés"
+  },
+  "reservation": {
+   "nom": "Réserver",
+   "etapes": ["Choisir", "Voir les disponibilités", "Donner ses informations", "Vérifier", "Confirmer"],
+   "echecs": ["Place prise entre-temps", "Fuseau horaire", "Modification ou annulation"],
+   "reussite": "Confirmation reçue, annulation accessible"
+  },
+  "paiement": {
+   "nom": "Payer",
+   "etapes": ["Vérifier la commande", "Choisir un moyen", "S'authentifier", "Recevoir la confirmation"],
+   "echecs": ["Refus", "Coupure pendant le paiement", "Double clic"],
+   "reussite": "Une seule commande, état connu même après coupure"
+  },
+  "invitation": {
+   "nom": "Inviter et donner un droit",
+   "etapes": ["Choisir une personne", "Choisir un droit", "Envoyer", "Accepter"],
+   "echecs": ["Adresse erronée", "Invitation expirée", "Droit insuffisant"],
+   "reussite": "Le nouveau membre voit seulement ce qu'il doit voir"
+  },
+  "contact": {
+   "nom": "Prendre contact",
+   "etapes": ["Trouver le bon moyen", "Écrire", "Envoyer", "Savoir quand attendre une réponse"],
+   "echecs": ["Champ refusé", "Envoi impossible", "Message non arrivé"],
+   "reussite": "Message réellement reçu par quelqu'un"
+  },
+  "synchronisation": {
+   "nom": "Travailler sans réseau",
+   "etapes": ["Continuer hors ligne", "Garder localement", "Renvoyer au retour", "Résoudre un conflit"],
+   "echecs": ["Appareil plein", "Deux versions", "Session expirée"],
+   "reussite": "Une seule version finale, rien de perdu en silence"
+  }
+ },
+ "squelettes": [
+  {
+   "id": "vitrine",
+   "famille": "public",
+   "nom": "Site vitrine",
+   "termes": ["artisan", "entreprise", "commerce", "restaurant", "cabinet", "coiffeur", "présenter une activité", "site d'entreprise"],
+   "usage": "Faire comprendre une activité et donner envie de prendre contact.",
+   "eviter": "Vente en ligne, espace client.",
+   "coquille": "site-public",
+   "parcours": ["contact"],
+   "composants": ["reading-map", "smooth-accordion"],
+   "contraintes": "Une seule page peut suffire : ne pas créer de pages vides.",
+   "limites": "Avis, chiffres et logos seulement avec une source.",
+   "pages": [
+    {
+     "id": "accueil",
+     "nom": "Accueil",
+     "route": "/",
+     "parent": null,
+     "gabarit": "recit",
+     "menu": "global",
+     "requise": true,
+     "but": "Comprendre l'activité et choisir la suite",
+     "contenu": {"ouverture": "Activité, public et action", "preuve": "Réalisation réelle", "développement": "Offre et façon de travailler", "suite": "Contact"}
+    },
+    {
+     "id": "offre",
+     "nom": "Offre",
+     "route": "/offre",
+     "parent": "accueil",
+     "gabarit": "recit",
+     "menu": "global",
+     "requise": true,
+     "but": "Savoir si l'offre convient",
+     "contenu": {"ouverture": "Pour qui, pour quoi", "preuve": "Exemple concret", "développement": "Contenu, prix ou fourchette, limites", "suite": "Demander"}
+    },
+    {
+     "id": "realisations",
+     "nom": "Réalisations",
+     "route": "/realisations",
+     "parent": "accueil",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": false,
+     "but": "Juger sur pièces",
+     "contenu": {"outils": "Choix par type", "liste": "Réalisations", "suite": "Contact"}
+    },
+    {
+     "id": "a-propos",
+     "nom": "À propos",
+     "route": "/a-propos",
+     "parent": "accueil",
+     "gabarit": "recit",
+     "menu": "global",
+     "requise": false,
+     "but": "Savoir à qui on a affaire",
+     "contenu": {"ouverture": "Personnes", "preuve": "Parcours vérifiable", "développement": "Méthode", "suite": "Contact"}
+    },
+    {
+     "id": "contact",
+     "nom": "Contact",
+     "route": "/contact",
+     "parent": "accueil",
+     "gabarit": "formulaire",
+     "menu": "global",
+     "requise": true,
+     "but": "Joindre la bonne personne",
+     "contenu": {"contexte": "Moyens et délai de réponse", "champs": "Demande", "récapitulatif": "Adresse et horaires", "action": "Envoyer"}
+    }
+   ]
+  },
+  {
+   "id": "page-produit",
+   "famille": "public",
+   "nom": "Page de présentation d'un produit",
+   "termes": ["landing", "lancement", "promotion", "logiciel", "abonnement", "liste d'attente", "inscription"],
+   "usage": "Expliquer un produit et conduire à une action.",
+   "eviter": "Plusieurs offres très différentes : prendre vitrine.",
+   "coquille": "site-public",
+   "parcours": ["inscription"],
+   "composants": ["version-diff", "smooth-accordion", "inline-sparkline"],
+   "contraintes": "Une action principale. Les objections viennent de vrais échanges.",
+   "limites": "Ne prouve pas que l'offre intéresse : cela se teste.",
+   "pages": [
+    {
+     "id": "presentation",
+     "nom": "Présentation",
+     "route": "/",
+     "parent": null,
+     "gabarit": "recit",
+     "menu": "logo",
+     "requise": true,
+     "but": "Décider d'essayer ou non",
+     "contenu": {"ouverture": "Promesse et action", "preuve": "Produit réel en marche", "développement": "Usage, limites, réponses aux objections", "suite": "Action"}
+    },
+    {
+     "id": "tarifs",
+     "nom": "Tarifs",
+     "route": "/tarifs",
+     "parent": "presentation",
+     "gabarit": "recit",
+     "menu": "global",
+     "requise": false,
+     "but": "Connaître le coût complet",
+     "contenu": {"ouverture": "Prix et période", "preuve": "Ce qui est compris", "développement": "Différences entre offres et conditions", "suite": "Choisir"}
+    },
+    {
+     "id": "merci",
+     "nom": "Merci",
+     "route": "/merci",
+     "parent": "presentation",
+     "gabarit": "message",
+     "menu": "non",
+     "requise": true,
+     "but": "Savoir ce qui va se passer",
+     "contenu": {"message": "Action enregistrée", "action": "Étape suivante", "aide": "Contact"},
+     "etats": ["succes"]
+    }
+   ]
+  },
+  {
+   "id": "portfolio",
+   "famille": "public",
+   "nom": "Portfolio",
+   "termes": ["photographe", "graphiste", "développeur", "artiste", "cv", "réalisations", "travaux", "architecte"],
+   "usage": "Montrer un travail et la façon de l'avoir fait.",
+   "eviter": "Entreprise à plusieurs offres : prendre vitrine.",
+   "coquille": "site-public",
+   "parcours": ["contact"],
+   "composants": ["shared-element-transition", "overview-detail"],
+   "contraintes": "Peu de projets bien racontés valent mieux qu'un grand mur.",
+   "limites": "Vérifier le droit de montrer chaque projet.",
+   "pages": [
+    {
+     "id": "travaux",
+     "nom": "Travaux",
+     "route": "/",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "logo",
+     "requise": true,
+     "but": "Choisir un projet à regarder",
+     "contenu": {"outils": "Présentation courte et choix", "liste": "Projets", "suite": "Contact"}
+    },
+    {
+     "id": "projet",
+     "nom": "Projet",
+     "route": "/travaux/:projet",
+     "parent": "travaux",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Comprendre le rôle et le résultat",
+     "contenu": {"identité": "Titre, date, rôle", "contenu": "Problème, démarche, résultat", "action": "Voir en vrai", "voisins": "Projet suivant"}
+    },
+    {
+     "id": "a-propos",
+     "nom": "À propos",
+     "route": "/a-propos",
+     "parent": "travaux",
+     "gabarit": "recit",
+     "menu": "global",
+     "requise": true,
+     "but": "Savoir qui travaille",
+     "contenu": {"ouverture": "Personne et sujets", "preuve": "Parcours daté", "développement": "Méthode", "suite": "Contact"}
+    }
+   ]
+  },
+  {
+   "id": "association",
+   "famille": "public",
+   "nom": "Site d'association",
+   "termes": ["don", "bénévole", "adhésion", "cause", "club", "ong", "voisins", "collecte"],
+   "usage": "Expliquer une cause, informer et permettre de participer.",
+   "eviter": "Gestion complète des adhérents : ajouter gestion.",
+   "coquille": "site-public",
+   "parcours": ["contact", "paiement"],
+   "composants": ["date-range-picker", "progress-rings", "data-freshness"],
+   "contraintes": "Dire comment l'argent est utilisé. Actualités datées ou retirées.",
+   "limites": "Dons et reçus fiscaux : règles à vérifier avec legal-compliance.",
+   "pages": [
+    {
+     "id": "accueil",
+     "nom": "Accueil",
+     "route": "/",
+     "parent": null,
+     "gabarit": "recit",
+     "menu": "global",
+     "requise": true,
+     "but": "Comprendre la cause et comment aider",
+     "contenu": {"ouverture": "Cause et action", "preuve": "Action menée, datée", "développement": "Ce que fait l'association", "suite": "Participer"}
+    },
+    {
+     "id": "actions",
+     "nom": "Actions",
+     "route": "/actions",
+     "parent": "accueil",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Voir ce qui est fait vraiment",
+     "contenu": {"outils": "Lieu et thème", "liste": "Actions datées", "suite": "Participer"}
+    },
+    {
+     "id": "participer",
+     "nom": "Participer",
+     "route": "/participer",
+     "parent": "accueil",
+     "gabarit": "recit",
+     "menu": "global",
+     "requise": true,
+     "but": "Choisir entre donner, adhérer, aider",
+     "contenu": {"ouverture": "Façons d'aider", "preuve": "Effet concret", "développement": "Conditions", "suite": "Choisir"}
+    },
+    {
+     "id": "don-ou-adhesion",
+     "nom": "Don ou adhésion",
+     "route": "/participer/formulaire",
+     "parent": "participer",
+     "gabarit": "formulaire",
+     "menu": "local",
+     "requise": false,
+     "but": "Finir sans se tromper",
+     "contenu": {"contexte": "Montant et usage", "champs": "Informations nécessaires", "récapitulatif": "Total", "action": "Valider"}
+    },
+    {
+     "id": "agenda",
+     "nom": "Agenda",
+     "route": "/agenda",
+     "parent": "accueil",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": false,
+     "but": "Savoir quand et où venir",
+     "contenu": {"outils": "Période", "liste": "Rendez-vous", "suite": "Ajouter à son calendrier"}
+    },
+    {
+     "id": "contact",
+     "nom": "Contact",
+     "route": "/contact",
+     "parent": "accueil",
+     "gabarit": "formulaire",
+     "menu": "global",
+     "requise": true,
+     "but": "Joindre l'association",
+     "contenu": {"contexte": "Sujet et délai", "champs": "Message", "récapitulatif": "Adresse", "action": "Envoyer"}
+    }
+   ]
+  },
+  {
+   "id": "evenement",
+   "famille": "public",
+   "nom": "Site d'événement",
+   "termes": ["festival", "conférence", "mariage", "billet", "programme", "concert", "salon", "inscription"],
+   "usage": "Donner envie de venir et tout ce qu'il faut pour venir.",
+   "eviter": "Plusieurs événements permanents : prendre reservation.",
+   "coquille": "site-public",
+   "parcours": ["reservation", "paiement"],
+   "composants": ["project-timeline", "map-list-split", "filter-chips"],
+   "contraintes": "Date, lieu et prix visibles tout de suite. Prévoir l'après-événement.",
+   "limites": "Un compte à rebours n'est utile que s'il est vrai.",
+   "pages": [
+    {
+     "id": "accueil",
+     "nom": "Accueil",
+     "route": "/",
+     "parent": null,
+     "gabarit": "recit",
+     "menu": "logo",
+     "requise": true,
+     "but": "Savoir quoi, quand, où, combien",
+     "contenu": {"ouverture": "Nom, date, lieu, action", "preuve": "Moment ou invité réel", "développement": "Temps forts", "suite": "S'inscrire"}
+    },
+    {
+     "id": "programme",
+     "nom": "Programme",
+     "route": "/programme",
+     "parent": "accueil",
+     "gabarit": "plan",
+     "menu": "global",
+     "requise": true,
+     "but": "Choisir ses moments",
+     "contenu": {"commandes": "Jour, thème, salle", "vue": "Horaires", "sélection": "Détail et choix gardés"},
+     "etats": ["hors-ligne"]
+    },
+    {
+     "id": "venir",
+     "nom": "Venir",
+     "route": "/venir",
+     "parent": "accueil",
+     "gabarit": "lecture",
+     "menu": "global",
+     "requise": true,
+     "but": "Arriver sans mauvaise surprise",
+     "contenu": {"sommaire": "Transport, accès, hébergement", "texte": "Consignes et accessibilité", "suite": "Contact"}
+    },
+    {
+     "id": "inscription",
+     "nom": "Inscription",
+     "route": "/inscription",
+     "parent": "accueil",
+     "gabarit": "formulaire",
+     "menu": "global",
+     "requise": true,
+     "but": "Obtenir sa place",
+     "contenu": {"contexte": "Billets restants", "champs": "Participants", "récapitulatif": "Total", "action": "Valider"}
+    },
+    {
+     "id": "confirmation",
+     "nom": "Confirmation",
+     "route": "/inscription/confirmation",
+     "parent": "inscription",
+     "gabarit": "message",
+     "menu": "non",
+     "requise": true,
+     "but": "Avoir son billet et savoir quoi faire",
+     "contenu": {"message": "Place confirmée", "action": "Billet et calendrier", "aide": "Modifier ou annuler"},
+     "etats": ["succes"]
+    }
+   ]
+  },
+  {
+   "id": "documentation",
+   "famille": "public",
+   "nom": "Documentation",
+   "termes": ["aide", "guide", "manuel", "mode d'emploi", "api", "tutoriel", "wiki", "base de connaissances"],
+   "usage": "Trouver une réponse et l'appliquer.",
+   "eviter": "Récit de marque ou actualité : prendre blog.",
+   "coquille": "site-public",
+   "parcours": ["recherche"],
+   "composants": ["reading-map", "command-palette", "collapsible-sidebar", "version-diff"],
+   "contraintes": "Séparer apprendre, faire, comprendre et consulter. Exemples testés.",
+   "limites": "La recherche demande un index tenu à jour.",
+   "pages": [
+    {
+     "id": "accueil",
+     "nom": "Accueil",
+     "route": "/",
+     "parent": null,
+     "gabarit": "recit",
+     "menu": "logo",
+     "requise": true,
+     "but": "Démarrer ou aller droit au sujet",
+     "contenu": {"ouverture": "Recherche et départ rapide", "preuve": "Premier résultat", "développement": "Grands sujets", "suite": "Aide"}
+    },
+    {
+     "id": "guide",
+     "nom": "Guide",
+     "route": "/guides/:sujet",
+     "parent": "accueil",
+     "gabarit": "lecture",
+     "menu": "local",
+     "requise": true,
+     "but": "Faire une tâche jusqu'au bout",
+     "contenu": {"sommaire": "Étapes", "texte": "Instructions et résultat attendu", "suite": "Étape suivante"}
+    },
+    {
+     "id": "reference",
+     "nom": "Référence",
+     "route": "/reference/:element",
+     "parent": "accueil",
+     "gabarit": "lecture",
+     "menu": "local",
+     "requise": true,
+     "but": "Vérifier un détail exact",
+     "contenu": {"sommaire": "Éléments", "texte": "Définition, valeurs, exemple", "suite": "Voisins"}
+    },
+    {
+     "id": "recherche",
+     "nom": "Recherche",
+     "route": "/recherche",
+     "parent": "accueil",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Trouver avec ses propres mots",
+     "contenu": {"outils": "Requête et version", "liste": "Résultats avec extrait", "suite": "Demander de l'aide"}
+    }
+   ]
+  },
+  {
+   "id": "blog",
+   "famille": "public",
+   "nom": "Blog ou magazine",
+   "termes": ["magazine", "article", "journal", "actualité", "recette", "écrire", "publier"],
+   "usage": "Lire, puis trouver autre chose à lire.",
+   "eviter": "Mode d'emploi : prendre documentation.",
+   "coquille": "site-public",
+   "parcours": ["recherche", "contact"],
+   "composants": ["reading-progress", "reading-map", "filter-chips"],
+   "contraintes": "Auteur, date et mise à jour visibles.",
+   "limites": "Sans rythme de publication tenu, préférer quelques pages durables.",
+   "pages": [
+    {
+     "id": "une",
+     "nom": "Une",
+     "route": "/",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "logo",
+     "requise": true,
+     "but": "Choisir une lecture",
+     "contenu": {"outils": "Sujets", "liste": "Articles, le principal mis en avant", "suite": "Plus anciens"}
+    },
+    {
+     "id": "article",
+     "nom": "Article",
+     "route": "/articles/:titre",
+     "parent": "une",
+     "gabarit": "lecture",
+     "menu": "local",
+     "requise": true,
+     "but": "Lire et vérifier les sources",
+     "contenu": {"sommaire": "Plan si long", "texte": "Texte, auteur, dates, sources", "suite": "Suite liée au sujet"}
+    },
+    {
+     "id": "sujet",
+     "nom": "Sujet",
+     "route": "/sujets/:sujet",
+     "parent": "une",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": false,
+     "but": "Suivre un thème",
+     "contenu": {"outils": "Présentation", "liste": "Articles", "suite": "Sujets voisins"}
+    },
+    {
+     "id": "auteur",
+     "nom": "Auteur",
+     "route": "/auteurs/:nom",
+     "parent": "une",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": false,
+     "but": "Savoir qui écrit",
+     "contenu": {"identité": "Nom et domaine", "contenu": "Présentation et liens", "action": "Contacter", "voisins": "Ses articles"}
+    }
+   ]
+  },
+  {
+   "id": "telechargement",
+   "famille": "public",
+   "nom": "Site de téléchargement",
+   "termes": ["logiciel", "télécharger", "installer", "version", "jeu", "extension"],
+   "usage": "Donner la bonne version d'un logiciel, en confiance.",
+   "eviter": "Service entièrement en ligne : prendre page-produit.",
+   "coquille": "site-public",
+   "parcours": ["contact"],
+   "composants": ["version-diff", "smooth-accordion", "data-freshness"],
+   "contraintes": "Détecter le système, sans cacher les autres. Taille, version et empreinte.",
+   "limites": "Une alerte du système à l'installation doit être expliquée, jamais contournée en silence.",
+   "pages": [
+    {
+     "id": "accueil",
+     "nom": "Accueil",
+     "route": "/",
+     "parent": null,
+     "gabarit": "recit",
+     "menu": "logo",
+     "requise": true,
+     "but": "Savoir ce que fait le logiciel",
+     "contenu": {"ouverture": "Usage et téléchargement", "preuve": "Logiciel réel", "développement": "Fonctions et limites", "suite": "Télécharger"}
+    },
+    {
+     "id": "telecharger",
+     "nom": "Télécharger",
+     "route": "/telecharger",
+     "parent": "accueil",
+     "gabarit": "fiche",
+     "menu": "global",
+     "requise": true,
+     "but": "Prendre la bonne version",
+     "contenu": {"identité": "Version et date", "contenu": "Systèmes, taille, empreinte", "action": "Télécharger", "voisins": "Anciennes versions"}
+    },
+    {
+     "id": "installer",
+     "nom": "Installer",
+     "route": "/installer",
+     "parent": "accueil",
+     "gabarit": "lecture",
+     "menu": "global",
+     "requise": true,
+     "but": "Finir l'installation",
+     "contenu": {"sommaire": "Système", "texte": "Étapes et alertes possibles", "suite": "Premier lancement"}
+    },
+    {
+     "id": "nouveautes",
+     "nom": "Nouveautés",
+     "route": "/nouveautes",
+     "parent": "accueil",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Savoir s'il faut mettre à jour",
+     "contenu": {"outils": "Version", "liste": "Changements", "suite": "Signaler un problème"}
+    }
+   ]
+  },
+  {
+   "id": "boutique",
+   "famille": "public",
+   "nom": "Boutique en ligne",
+   "termes": ["vendre", "vente", "achat", "panier", "commande", "e-commerce", "magasin", "produit", "livraison"],
+   "usage": "Choisir, acheter et suivre une commande.",
+   "eviter": "Un seul produit : page-produit et paiement hébergé.",
+   "coquille": "site-public",
+   "parcours": ["recherche", "paiement", "connexion", "recuperation"],
+   "composants": ["filter-chips", "stepper", "data-table", "snackbar-undo"],
+   "contraintes": "Prix total, délai et stock avant le paiement. Achat sans compte si possible.",
+   "limites": "Paiement par un prestataire. CGV relues par un professionnel.",
+   "pages": [
+    {
+     "id": "catalogue",
+     "nom": "Catalogue",
+     "route": "/",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "logo",
+     "requise": true,
+     "but": "Trouver un article",
+     "contenu": {"outils": "Recherche et filtres", "liste": "Articles et prix", "suite": "Suite des résultats"}
+    },
+    {
+     "id": "article",
+     "nom": "Article",
+     "route": "/articles/:article",
+     "parent": "catalogue",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Savoir si l'article convient",
+     "contenu": {"identité": "Nom, photos, prix", "contenu": "Description, tailles, livraison", "action": "Ajouter", "voisins": "Proches"}
+    },
+    {
+     "id": "panier",
+     "nom": "Panier",
+     "route": "/panier",
+     "parent": "catalogue",
+     "gabarit": "fiche",
+     "menu": "global",
+     "requise": true,
+     "but": "Vérifier avant de payer",
+     "contenu": {"identité": "Nombre d'articles", "contenu": "Lignes modifiables", "action": "Total et paiement", "voisins": "Revenir au catalogue"},
+     "etats": ["premiere-visite", "reprise"]
+    },
+    {
+     "id": "commande",
+     "nom": "Commande",
+     "route": "/commande",
+     "parent": "panier",
+     "gabarit": "formulaire",
+     "menu": "non",
+     "requise": true,
+     "but": "Payer sans doute sur le total",
+     "contenu": {"contexte": "Livraison", "champs": "Adresse et moyen de paiement", "récapitulatif": "Total complet", "action": "Commander et payer"}
+    },
+    {
+     "id": "confirmation",
+     "nom": "Confirmation",
+     "route": "/commande/:numero",
+     "parent": "commande",
+     "gabarit": "message",
+     "menu": "non",
+     "requise": true,
+     "but": "Savoir si l'achat est fait",
+     "contenu": {"message": "Commande enregistrée", "action": "Suivre", "aide": "Aide et rétractation"},
+     "etats": ["succes", "donnees-partielles"]
+    },
+    {
+     "id": "mes-commandes",
+     "nom": "Mes commandes",
+     "route": "/compte/commandes",
+     "parent": "catalogue",
+     "gabarit": "liste-detail",
+     "menu": "compte",
+     "requise": false,
+     "but": "Suivre, retourner, retrouver une facture",
+     "contenu": {"outils": "Période", "liste": "Commandes", "détail": "État, facture, retour"},
+     "etats": ["acces-refuse", "session-expiree"]
+    }
+   ]
+  },
+  {
+   "id": "gestion",
+   "famille": "administration",
+   "nom": "Gestion d'éléments",
+   "termes": ["stock", "inventaire", "client", "dossier", "produit", "crud", "gérer", "back-office", "base de données", "contact", "matériel"],
+   "usage": "Créer, retrouver, modifier et retirer des éléments.",
+   "eviter": "Moins de dix éléments jamais modifiés.",
+   "coquille": "menu-lateral",
+   "parcours": ["connexion", "recuperation", "gestion-element", "recherche"],
+   "composants": ["data-table", "filter-chips", "snackbar-undo", "command-palette"],
+   "contraintes": "Droits contrôlés par le serveur. Annuler plutôt que confirmer quand c'est possible.",
+   "limites": "Tableau dense : prévoir une autre lecture sur téléphone.",
+   "pages": [
+    {
+     "id": "elements",
+     "nom": "Éléments",
+     "route": "/elements",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Retrouver et agir en lot",
+     "contenu": {"outils": "Recherche, filtres, créer", "liste": "Éléments sélectionnables", "suite": "Pagination et total"},
+     "etats": ["acces-refuse", "session-expiree", "destruction"]
+    },
+    {
+     "id": "element",
+     "nom": "Élément",
+     "route": "/elements/:id",
+     "parent": "elements",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Voir l'état et l'historique",
+     "contenu": {"identité": "Nom et état", "contenu": "Informations", "action": "Modifier, archiver", "voisins": "Historique"},
+     "etats": ["acces-refuse", "session-expiree", "destruction"]
+    },
+    {
+     "id": "creer-ou-modifier",
+     "nom": "Créer ou modifier",
+     "route": "/elements/:id/modifier",
+     "parent": "element",
+     "gabarit": "formulaire",
+     "menu": "non",
+     "requise": true,
+     "but": "Enregistrer sans perte",
+     "contenu": {"contexte": "Élément concerné", "champs": "Champs", "récapitulatif": "Changements", "action": "Enregistrer"},
+     "etats": ["acces-refuse", "session-expiree"]
+    },
+    {
+     "id": "importer",
+     "nom": "Importer",
+     "route": "/elements/importer",
+     "parent": "elements",
+     "gabarit": "formulaire",
+     "menu": "local",
+     "requise": false,
+     "but": "Ajouter beaucoup sans casser l'existant",
+     "contenu": {"contexte": "Format attendu", "champs": "Fichier et correspondances", "récapitulatif": "Aperçu et erreurs", "action": "Importer"},
+     "etats": ["acces-refuse", "session-expiree"]
+    }
+   ]
+  },
+  {
+   "id": "tableau-de-bord",
+   "famille": "administration",
+   "nom": "Tableau de bord",
+   "termes": ["dashboard", "indicateur", "vente", "statistique", "suivi", "chiffre", "kpi", "pilotage"],
+   "usage": "Voir ce qui va, ce qui ne va pas et quoi faire.",
+   "eviter": "Aucune décision à prendre à partir des chiffres.",
+   "coquille": "menu-haut",
+   "parcours": ["connexion", "recuperation", "recherche"],
+   "composants": ["kpi-tile", "line-chart", "bullet-chart", "data-freshness", "date-range-picker"],
+   "contraintes": "Chaque indicateur : question, source, période, action.",
+   "limites": "Pas de graphique tant que la question n'est pas écrite.",
+   "pages": [
+    {
+     "id": "aujourd-hui",
+     "nom": "Aujourd'hui",
+     "route": "/",
+     "parent": null,
+     "gabarit": "pilotage",
+     "menu": "global",
+     "requise": true,
+     "but": "Décider quoi traiter",
+     "contenu": {"à traiter": "Écarts et actions", "indicateurs": "Quelques chiffres utiles", "tendance": "Évolution comparée", "détail": "Éléments concernés"},
+     "etats": ["acces-refuse", "session-expiree"]
+    },
+    {
+     "id": "analyse",
+     "nom": "Analyse",
+     "route": "/analyses/:sujet",
+     "parent": "aujourd-hui",
+     "gabarit": "pilotage",
+     "menu": "global",
+     "requise": true,
+     "but": "Comprendre un écart",
+     "contenu": {"à traiter": "Question et filtres", "indicateurs": "Repères", "tendance": "Comparaison", "détail": "Lignes et export"},
+     "etats": ["aucun-resultat", "acces-refuse", "session-expiree"]
+    },
+    {
+     "id": "source",
+     "nom": "Source",
+     "route": "/sources/:indicateur",
+     "parent": "analyse",
+     "gabarit": "lecture",
+     "menu": "local",
+     "requise": false,
+     "but": "Savoir d'où vient un chiffre",
+     "contenu": {"sommaire": "Indicateur", "texte": "Définition, calcul, limites", "suite": "Contact"},
+     "etats": ["donnees-partielles", "acces-refuse"]
+    }
+   ]
+  },
+  {
+   "id": "utilisateurs-droits",
+   "famille": "administration",
+   "nom": "Personnes et droits",
+   "termes": ["rôle", "permission", "accès", "équipe", "membre", "administrateur", "inviter", "compte"],
+   "usage": "Savoir qui peut faire quoi et le changer sans risque.",
+   "eviter": "Application à une seule personne.",
+   "coquille": "menu-lateral",
+   "parcours": ["connexion", "recuperation", "invitation", "gestion-element"],
+   "composants": ["data-table", "settings-page", "version-diff"],
+   "contraintes": "Montrer l'effet d'un droit. Impossible de retirer le dernier administrateur.",
+   "limites": "Le masquage à l'écran n'est pas une sécurité.",
+   "pages": [
+    {
+     "id": "membres",
+     "nom": "Membres",
+     "route": "/reglages/membres",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Voir les accès actuels",
+     "contenu": {"outils": "Recherche, rôle, inviter", "liste": "Membres et rôles", "suite": "Invitations"},
+     "etats": ["acces-refuse", "session-expiree", "destruction"]
+    },
+    {
+     "id": "membre",
+     "nom": "Membre",
+     "route": "/reglages/membres/:id",
+     "parent": "membres",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Changer ou retirer un accès",
+     "contenu": {"identité": "Personne et rôle", "contenu": "Accès réels", "action": "Modifier, suspendre", "voisins": "Activité"},
+     "etats": ["acces-refuse", "session-expiree", "destruction"]
+    },
+    {
+     "id": "roles",
+     "nom": "Rôles",
+     "route": "/reglages/roles",
+     "parent": "membres",
+     "gabarit": "liste-detail",
+     "menu": "global",
+     "requise": true,
+     "but": "Comprendre les différences entre rôles",
+     "contenu": {"outils": "Créer", "liste": "Rôles", "détail": "Droits et personnes concernées"},
+     "etats": ["acces-refuse", "session-expiree", "destruction"]
+    },
+    {
+     "id": "inviter",
+     "nom": "Inviter",
+     "route": "/reglages/membres/inviter",
+     "parent": "membres",
+     "gabarit": "formulaire",
+     "menu": "local",
+     "requise": true,
+     "but": "Donner le bon droit à la bonne personne",
+     "contenu": {"contexte": "Équipe", "champs": "Personne et rôle", "récapitulatif": "Accès donnés", "action": "Inviter"},
+     "etats": ["acces-refuse", "session-expiree"]
+    }
+   ]
+  },
+  {
+   "id": "parametres",
+   "famille": "administration",
+   "nom": "Paramètres",
+   "termes": ["réglage", "préférence", "configuration", "option", "profil"],
+   "usage": "Régler le produit et comprendre l'effet.",
+   "eviter": "Deux réglages : les mettre près de ce qu'ils changent.",
+   "coquille": "menu-haut",
+   "parcours": ["connexion", "gestion-element"],
+   "composants": ["settings-page", "segmented-control", "snackbar-undo"],
+   "contraintes": "Rangement par besoin, recherche si la liste est longue.",
+   "limites": "Actions graves à part, avec leur conséquence.",
+   "pages": [
+    {
+     "id": "reglages",
+     "nom": "Réglages",
+     "route": "/reglages",
+     "parent": null,
+     "gabarit": "reglages",
+     "menu": "global",
+     "requise": true,
+     "but": "Trouver et changer un réglage",
+     "contenu": {"sections": "Thèmes", "réglages": "Réglages et effet", "zone sensible": "Supprimer le compte ou les données"},
+     "etats": ["acces-refuse", "session-expiree", "destruction"]
+    },
+    {
+     "id": "notifications",
+     "nom": "Notifications",
+     "route": "/reglages/notifications",
+     "parent": "reglages",
+     "gabarit": "reglages",
+     "menu": "local",
+     "requise": false,
+     "but": "Recevoir seulement l'utile",
+     "contenu": {"sections": "Moyens", "réglages": "Événements et fréquence", "zone sensible": "Tout arrêter"},
+     "etats": ["session-expiree"]
+    },
+    {
+     "id": "mes-donnees",
+     "nom": "Mes données",
+     "route": "/reglages/donnees",
+     "parent": "reglages",
+     "gabarit": "reglages",
+     "menu": "local",
+     "requise": true,
+     "but": "Exporter ou effacer",
+     "contenu": {"sections": "Export, effacement", "réglages": "Contenu et délai", "zone sensible": "Suppression"},
+     "etats": ["session-expiree", "destruction"]
+    }
+   ]
+  },
+  {
+   "id": "journaux",
+   "famille": "administration",
+   "nom": "Journaux d'activité",
+   "termes": ["historique", "audit", "log", "trace", "activité", "erreur"],
+   "usage": "Retrouver ce qui s'est passé, quand et par qui.",
+   "eviter": "Surveillance des personnes sans raison ni information.",
+   "coquille": "menu-lateral",
+   "parcours": ["connexion", "recherche"],
+   "composants": ["data-table", "date-range-picker", "status-history", "semantic-zoom-timeline"],
+   "contraintes": "Lecture seule. Heure et fuseau écrits. Données sensibles masquées.",
+   "limites": "Durée de conservation à définir avec legal-compliance.",
+   "pages": [
+    {
+     "id": "journal",
+     "nom": "Journal",
+     "route": "/journal",
+     "parent": null,
+     "gabarit": "liste-detail",
+     "menu": "global",
+     "requise": true,
+     "but": "Retrouver un événement",
+     "contenu": {"outils": "Période, personne, type", "liste": "Événements", "détail": "Détail et éléments liés"},
+     "etats": ["acces-refuse", "session-expiree"]
+    },
+    {
+     "id": "export",
+     "nom": "Export",
+     "route": "/journal/export",
+     "parent": "journal",
+     "gabarit": "formulaire",
+     "menu": "local",
+     "requise": false,
+     "but": "Transmettre une période précise",
+     "contenu": {"contexte": "Raison", "champs": "Période et format", "récapitulatif": "Volume et données masquées", "action": "Exporter"},
+     "etats": ["acces-refuse", "session-expiree"]
+    }
+   ]
+  },
+  {
+   "id": "projet-kanban",
+   "famille": "application",
+   "nom": "Suivi de projet",
+   "termes": ["tâche", "projet", "équipe", "colonne", "todo", "trello", "avancement", "ticket"],
+   "usage": "Voir le travail, s'en saisir et le faire avancer.",
+   "eviter": "Liste personnelle courte : prendre notes.",
+   "coquille": "menu-lateral",
+   "parcours": ["connexion", "recuperation", "gestion-element", "invitation", "premiere-utilisation"],
+   "composants": ["kanban-board", "project-timeline", "onboarding-checklist", "notification-inbox"],
+   "contraintes": "Déplacement possible au clavier et par menu.",
+   "limites": "Les colonnes viennent du vrai travail de l'équipe.",
+   "pages": [
+    {
+     "id": "mon-travail",
+     "nom": "Mon travail",
+     "route": "/",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Savoir quoi faire maintenant",
+     "contenu": {"outils": "Échéance et projet", "liste": "Tâches", "suite": "Tâches terminées"},
+     "etats": ["session-expiree"]
+    },
+    {
+     "id": "projets",
+     "nom": "Projets",
+     "route": "/projets",
+     "parent": "mon-travail",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Ouvrir le bon projet",
+     "contenu": {"outils": "Recherche, créer", "liste": "Projets et état", "suite": "Archives"},
+     "etats": ["acces-refuse", "session-expiree"]
+    },
+    {
+     "id": "projet",
+     "nom": "Projet",
+     "route": "/projets/:projet",
+     "parent": "projets",
+     "gabarit": "plan",
+     "menu": "local",
+     "requise": true,
+     "but": "Voir et déplacer le travail",
+     "contenu": {"commandes": "Vue, filtres, ajouter", "vue": "Colonnes ou liste", "sélection": "Tâche choisie"},
+     "etats": ["acces-refuse", "session-expiree", "hors-ligne"]
+    },
+    {
+     "id": "tache",
+     "nom": "Tâche",
+     "route": "/projets/:projet/taches/:id",
+     "parent": "projet",
+     "gabarit": "fiche",
+     "menu": "non",
+     "requise": true,
+     "but": "Comprendre, discuter, finir",
+     "contenu": {"identité": "Titre, état, responsable", "contenu": "Description et échanges", "action": "Changer l'état", "voisins": "Tâches liées"},
+     "etats": ["acces-refuse", "session-expiree", "destruction"]
+    }
+   ]
+  },
+  {
+   "id": "calendrier",
+   "famille": "application",
+   "nom": "Calendrier",
+   "termes": ["agenda", "rendez-vous", "planning", "emploi du temps", "horaire", "garde"],
+   "usage": "Placer, déplacer et comprendre des rendez-vous.",
+   "eviter": "Quelques dates fixes : une liste suffit.",
+   "coquille": "espace-de-travail",
+   "parcours": ["connexion", "recuperation", "gestion-element", "recherche"],
+   "composants": ["date-range-picker", "segmented-control", "bottom-sheet"],
+   "contraintes": "Fuseau, journée entière, répétition et conflits.",
+   "limites": "Sur téléphone, la vue jour ou liste vient d'abord.",
+   "pages": [
+    {
+     "id": "calendrier",
+     "nom": "Calendrier",
+     "route": "/",
+     "parent": null,
+     "gabarit": "plan",
+     "menu": "global",
+     "requise": true,
+     "but": "Voir son temps et ses trous",
+     "contenu": {"commandes": "Période, vue, agenda, créer", "vue": "Jours ou liste", "sélection": "Rendez-vous choisi"},
+     "etats": ["hors-ligne", "session-expiree"]
+    },
+    {
+     "id": "rendez-vous",
+     "nom": "Rendez-vous",
+     "route": "/rendez-vous/:id",
+     "parent": "calendrier",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Savoir quand, où, avec qui",
+     "contenu": {"identité": "Titre, date, fuseau", "contenu": "Lieu, personnes, notes", "action": "Répondre, modifier", "voisins": "Répétitions"},
+     "etats": ["acces-refuse", "destruction"]
+    },
+    {
+     "id": "creer-ou-modifier",
+     "nom": "Créer ou modifier",
+     "route": "/rendez-vous/:id/modifier",
+     "parent": "rendez-vous",
+     "gabarit": "formulaire",
+     "menu": "non",
+     "requise": true,
+     "but": "Choisir une date sans conflit",
+     "contenu": {"contexte": "Agenda", "champs": "Date, durée, personnes", "récapitulatif": "Disponibilités", "action": "Enregistrer"},
+     "etats": ["session-expiree"]
+    }
+   ]
+  },
+  {
+   "id": "messagerie",
+   "famille": "application",
+   "nom": "Messagerie",
+   "termes": ["chat", "discussion", "message", "conversation", "discuter", "échange"],
+   "usage": "Échanger et retrouver un message.",
+   "eviter": "Demandes suivies dans le temps : prendre gestion.",
+   "coquille": "menu-lateral",
+   "parcours": ["connexion", "recuperation", "recherche", "synchronisation", "invitation"],
+   "composants": ["chat-layout", "notification-inbox", "offline-banner", "swipe-actions"],
+   "contraintes": "États envoyé, échoué, lu. Brouillon gardé. Blocage et signalement.",
+   "limites": "Notifications choisies, jamais imposées.",
+   "pages": [
+    {
+     "id": "conversations",
+     "nom": "Conversations",
+     "route": "/",
+     "parent": null,
+     "gabarit": "conversation",
+     "menu": "global",
+     "requise": true,
+     "but": "Lire et répondre",
+     "contenu": {"fils": "Conversations et non lus", "messages": "Échange", "saisie": "Message et pièce jointe"},
+     "etats": ["session-expiree"]
+    },
+    {
+     "id": "nouvelle-conversation",
+     "nom": "Nouvelle conversation",
+     "route": "/nouvelle",
+     "parent": "conversations",
+     "gabarit": "formulaire",
+     "menu": "local",
+     "requise": true,
+     "but": "Joindre la bonne personne",
+     "contenu": {"contexte": "Contacts", "champs": "Personnes et premier message", "récapitulatif": "Participants", "action": "Envoyer"},
+     "etats": ["acces-refuse"]
+    },
+    {
+     "id": "informations",
+     "nom": "Informations",
+     "route": "/conversations/:id/infos",
+     "parent": "conversations",
+     "gabarit": "reglages",
+     "menu": "local",
+     "requise": true,
+     "but": "Gérer membres et notifications",
+     "contenu": {"sections": "Membres, fichiers, alertes", "réglages": "Réglages", "zone sensible": "Quitter, bloquer, signaler"},
+     "etats": ["acces-refuse", "destruction"]
+    }
+   ]
+  },
+  {
+   "id": "fichiers",
+   "famille": "application",
+   "nom": "Gestion de fichiers",
+   "termes": ["document", "dossier", "partage", "drive", "stockage", "corbeille", "photo"],
+   "usage": "Ranger, retrouver, partager et récupérer des fichiers.",
+   "eviter": "Quelques pièces jointes dans un autre écran.",
+   "coquille": "menu-lateral",
+   "parcours": ["connexion", "recuperation", "recherche", "gestion-element", "invitation"],
+   "composants": ["data-table", "overview-detail", "snackbar-undo", "command-palette"],
+   "contraintes": "Envoi long : progression, pause, reprise. Corbeille avant suppression.",
+   "limites": "Dire clairement qui voit un lien partagé.",
+   "pages": [
+    {
+     "id": "dossier",
+     "nom": "Dossier",
+     "route": "/dossiers/:id",
+     "parent": null,
+     "gabarit": "liste-detail",
+     "menu": "global",
+     "requise": true,
+     "but": "Trouver un fichier",
+     "contenu": {"outils": "Chemin, recherche, ajouter", "liste": "Fichiers", "détail": "Aperçu et actions"},
+     "etats": ["acces-refuse", "session-expiree", "hors-ligne"]
+    },
+    {
+     "id": "fichier",
+     "nom": "Fichier",
+     "route": "/fichiers/:id",
+     "parent": "dossier",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Lire et connaître les versions",
+     "contenu": {"identité": "Nom et chemin", "contenu": "Aperçu", "action": "Télécharger, partager", "voisins": "Versions"},
+     "etats": ["acces-refuse", "destruction"]
+    },
+    {
+     "id": "partager",
+     "nom": "Partager",
+     "route": "/fichiers/:id/partage",
+     "parent": "fichier",
+     "gabarit": "formulaire",
+     "menu": "local",
+     "requise": true,
+     "but": "Donner le bon accès",
+     "contenu": {"contexte": "Accès actuels", "champs": "Personne ou lien, droit, durée", "récapitulatif": "Qui verra quoi", "action": "Partager"},
+     "etats": ["acces-refuse"]
+    },
+    {
+     "id": "corbeille",
+     "nom": "Corbeille",
+     "route": "/corbeille",
+     "parent": "dossier",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Récupérer une erreur",
+     "contenu": {"outils": "Période", "liste": "Éléments et date de suppression", "suite": "Vider"},
+     "etats": ["destruction"]
+    }
+   ]
+  },
+  {
+   "id": "finances",
+   "famille": "application",
+   "nom": "Suivi d'argent",
+   "termes": ["budget", "dépense", "argent", "compte", "banque", "épargne", "facture", "revenu"],
+   "usage": "Savoir où va l'argent et ce qui reste.",
+   "eviter": "Conseil en placement ou tenue comptable légale.",
+   "coquille": "menu-haut",
+   "parcours": ["connexion", "recuperation", "gestion-element", "premiere-utilisation"],
+   "composants": ["total-breakdown", "waterfall-chart", "quota-forecast", "data-freshness"],
+   "contraintes": "Montants exacts, date et source. Prévu et réel séparés.",
+   "limites": "Une prévision est une hypothèse et se présente comme telle.",
+   "pages": [
+    {
+     "id": "situation",
+     "nom": "Situation",
+     "route": "/",
+     "parent": null,
+     "gabarit": "pilotage",
+     "menu": "global",
+     "requise": true,
+     "but": "Savoir ce qui reste et ce qui arrive",
+     "contenu": {"à traiter": "Échéances et écarts", "indicateurs": "Disponible et date", "tendance": "Évolution", "détail": "Dernières opérations"},
+     "etats": ["session-expiree"]
+    },
+    {
+     "id": "operations",
+     "nom": "Opérations",
+     "route": "/operations",
+     "parent": "situation",
+     "gabarit": "liste-detail",
+     "menu": "global",
+     "requise": true,
+     "but": "Retrouver et classer",
+     "contenu": {"outils": "Période, compte, recherche", "liste": "Opérations", "détail": "Détail et catégorie"},
+     "etats": ["session-expiree", "donnees-partielles"]
+    },
+    {
+     "id": "budget",
+     "nom": "Budget",
+     "route": "/budget",
+     "parent": "situation",
+     "gabarit": "pilotage",
+     "menu": "global",
+     "requise": false,
+     "but": "Comparer prévu et réel",
+     "contenu": {"à traiter": "Dépassements", "indicateurs": "Reste par poste", "tendance": "Mois par mois", "détail": "Postes modifiables"},
+     "etats": ["session-expiree"]
+    },
+    {
+     "id": "ajouter-une-operation",
+     "nom": "Ajouter une opération",
+     "route": "/operations/ajouter",
+     "parent": "operations",
+     "gabarit": "formulaire",
+     "menu": "non",
+     "requise": true,
+     "but": "Saisir vite et juste",
+     "contenu": {"contexte": "Compte", "champs": "Montant, date, poste", "récapitulatif": "Nouveau solde", "action": "Enregistrer"},
+     "etats": ["session-expiree", "hors-ligne"]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "famille": "application",
+   "nom": "Notes et listes",
+   "termes": ["note", "liste", "courses", "idée", "carnet", "mémo", "écrire"],
+   "usage": "Capturer vite, retrouver plus tard.",
+   "eviter": "Rédaction à plusieurs avec validation : prendre fichiers.",
+   "coquille": "menu-lateral",
+   "parcours": ["recherche", "gestion-element", "synchronisation"],
+   "composants": ["command-palette", "swipe-actions", "snackbar-undo", "version-diff"],
+   "contraintes": "Écrire d'abord, ranger ensuite. Export ouvert.",
+   "limites": "Deux appareils modifient la même note : prévoir le conflit.",
+   "pages": [
+    {
+     "id": "notes",
+     "nom": "Notes",
+     "route": "/",
+     "parent": null,
+     "gabarit": "liste-detail",
+     "menu": "global",
+     "requise": true,
+     "but": "Retrouver ou commencer une note",
+     "contenu": {"outils": "Recherche, étiquette, nouvelle", "liste": "Notes", "détail": "Note ouverte"},
+     "etats": ["hors-ligne", "destruction"]
+    },
+    {
+     "id": "note",
+     "nom": "Note",
+     "route": "/notes/:id",
+     "parent": "notes",
+     "gabarit": "espace",
+     "menu": "local",
+     "requise": true,
+     "but": "Écrire sans rien perdre",
+     "contenu": {"outils": "Mise en forme et état enregistré", "travail": "Texte", "propriétés": "Étiquettes et historique"},
+     "etats": ["introuvable", "destruction"]
+    }
+   ]
+  },
+  {
+   "id": "reservation",
+   "famille": "application",
+   "nom": "Réservation",
+   "termes": ["réserver", "rendez-vous", "créneau", "chambre", "table", "location", "prise de rendez-vous", "coiffeur", "disponibilité"],
+   "usage": "Trouver un créneau et le tenir.",
+   "eviter": "Une seule date : prendre evenement.",
+   "coquille": "site-public",
+   "parcours": ["recherche", "reservation", "paiement", "contact"],
+   "composants": ["date-range-picker", "stepper", "map-list-split", "live-activity-pill"],
+   "contraintes": "Disponibilité vérifiée à la confirmation. Règles d'annulation avant l'engagement.",
+   "limites": "Côté professionnel : ajouter calendrier ou gestion.",
+   "pages": [
+    {
+     "id": "choisir",
+     "nom": "Choisir",
+     "route": "/",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "logo",
+     "requise": true,
+     "but": "Trouver ce qui convient",
+     "contenu": {"outils": "Lieu, date, personnes", "liste": "Offres disponibles", "suite": "Autres dates"}
+    },
+    {
+     "id": "offre",
+     "nom": "Offre",
+     "route": "/offres/:id",
+     "parent": "choisir",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Vérifier avant de réserver",
+     "contenu": {"identité": "Nom, lieu, prix", "contenu": "Description, règles, accès", "action": "Créneau et réserver", "voisins": "Proches"}
+    },
+    {
+     "id": "reserver",
+     "nom": "Réserver",
+     "route": "/reserver/:id",
+     "parent": "offre",
+     "gabarit": "formulaire",
+     "menu": "non",
+     "requise": true,
+     "but": "Confirmer sans erreur",
+     "contenu": {"contexte": "Créneau gardé et durée", "champs": "Informations utiles", "récapitulatif": "Total et règles", "action": "Confirmer"}
+    },
+    {
+     "id": "ma-reservation",
+     "nom": "Ma réservation",
+     "route": "/reservations/:code",
+     "parent": "reserver",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Retrouver, modifier, annuler",
+     "contenu": {"identité": "État, date, lieu", "contenu": "Consignes", "action": "Modifier, annuler", "voisins": "Contact"},
+     "etats": ["acces-refuse", "destruction", "succes"]
+    }
+   ]
+  },
+  {
+   "id": "cartographie",
+   "famille": "application",
+   "nom": "Carte de lieux",
+   "termes": ["carte", "lieu", "proximité", "adresse", "itinéraire", "magasin proche", "autour de moi", "plan"],
+   "usage": "Trouver un lieu selon où l'on est.",
+   "eviter": "La position n'aide pas à choisir : prendre une liste.",
+   "coquille": "espace-de-travail",
+   "parcours": ["recherche"],
+   "composants": ["map-list-split", "bottom-sheet", "filter-chips"],
+   "contraintes": "La liste donne tout ce que donne la carte. Position demandée au moment utile.",
+   "limites": "Fond de carte et services : coût, licence et vie privée à vérifier.",
+   "pages": [
+    {
+     "id": "carte",
+     "nom": "Carte",
+     "route": "/",
+     "parent": null,
+     "gabarit": "plan",
+     "menu": "global",
+     "requise": true,
+     "but": "Voir ce qui est proche",
+     "contenu": {"commandes": "Recherche, filtres, ma position", "vue": "Carte ou liste", "sélection": "Lieu choisi"},
+     "etats": ["hors-ligne", "acces-refuse"]
+    },
+    {
+     "id": "lieu",
+     "nom": "Lieu",
+     "route": "/lieux/:id",
+     "parent": "carte",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Décider d'y aller",
+     "contenu": {"identité": "Nom, distance, ouvert ou non", "contenu": "Horaires, accès, services", "action": "Itinéraire", "voisins": "Autour"},
+     "etats": ["donnees-partielles"]
+    },
+    {
+     "id": "signaler",
+     "nom": "Signaler",
+     "route": "/lieux/:id/signaler",
+     "parent": "lieu",
+     "gabarit": "formulaire",
+     "menu": "local",
+     "requise": false,
+     "but": "Corriger une information fausse",
+     "contenu": {"contexte": "Lieu", "champs": "Erreur constatée", "récapitulatif": "Avant et après", "action": "Envoyer"}
+    }
+   ]
+  },
+  {
+   "id": "suivi-mobile",
+   "famille": "mobile",
+   "nom": "Suivi quotidien au téléphone",
+   "termes": ["habitude", "sport", "sommeil", "santé", "quotidien", "mobile", "téléphone", "humeur", "entraînement"],
+   "usage": "Noter en quelques secondes et voir ses progrès.",
+   "eviter": "Saisie longue ou travail à plusieurs.",
+   "coquille": "onglets-bas",
+   "parcours": ["premiere-utilisation", "gestion-element", "synchronisation"],
+   "composants": ["bottom-tab-bar", "bottom-sheet", "calendar-heatmap", "range-bar"],
+   "contraintes": "Une saisie courante sans clavier. Un jour manqué ne punit pas.",
+   "limites": "Santé : pas de diagnostic, voir legal-compliance.",
+   "pages": [
+    {
+     "id": "aujourd-hui",
+     "nom": "Aujourd'hui",
+     "route": "/",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Noter ce qui vient d'arriver",
+     "contenu": {"outils": "Date", "liste": "À faire et noté", "suite": "Ajouter"},
+     "etats": ["hors-ligne", "succes"]
+    },
+    {
+     "id": "ajouter",
+     "nom": "Ajouter",
+     "route": "/ajouter",
+     "parent": "aujourd-hui",
+     "gabarit": "formulaire",
+     "menu": "global",
+     "requise": true,
+     "but": "Enregistrer en un geste",
+     "contenu": {"contexte": "Heure", "champs": "Valeur", "récapitulatif": "Dernière valeur", "action": "Enregistrer"},
+     "etats": ["hors-ligne"]
+    },
+    {
+     "id": "historique",
+     "nom": "Historique",
+     "route": "/historique",
+     "parent": "aujourd-hui",
+     "gabarit": "pilotage",
+     "menu": "global",
+     "requise": true,
+     "but": "Voir une évolution",
+     "contenu": {"à traiter": "Fait marquant", "indicateurs": "Repères", "tendance": "Évolution", "détail": "Saisies modifiables"},
+     "etats": ["hors-ligne"]
+    },
+    {
+     "id": "reglages",
+     "nom": "Réglages",
+     "route": "/reglages",
+     "parent": "aujourd-hui",
+     "gabarit": "reglages",
+     "menu": "global",
+     "requise": true,
+     "but": "Choisir rappels et données",
+     "contenu": {"sections": "Rappels, export", "réglages": "Réglages", "zone sensible": "Effacer"},
+     "etats": ["destruction"]
+    }
+   ]
+  },
+  {
+   "id": "terrain-hors-ligne",
+   "famille": "mobile",
+   "nom": "Travail de terrain sans réseau",
+   "termes": ["terrain", "technicien", "tournée", "intervention", "chantier", "hors ligne", "sans réseau", "inspection", "pwa", "livraison"],
+   "usage": "Faire une tournée et envoyer plus tard.",
+   "eviter": "Réseau toujours disponible et poste fixe.",
+   "coquille": "onglets-bas",
+   "parcours": ["connexion", "recuperation", "gestion-element", "synchronisation"],
+   "composants": ["offline-banner", "bottom-sheet", "stepper", "live-activity-pill"],
+   "contraintes": "Gros boutons, une main, plein soleil. État d'envoi par élément.",
+   "limites": "Stockage local chiffré ou limité si les données sont sensibles.",
+   "pages": [
+    {
+     "id": "tournee",
+     "nom": "Tournée",
+     "route": "/",
+     "parent": null,
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Savoir où aller ensuite",
+     "contenu": {"outils": "Jour et réseau", "liste": "Interventions", "suite": "Envoyer"},
+     "etats": ["hors-ligne", "session-expiree"]
+    },
+    {
+     "id": "intervention",
+     "nom": "Intervention",
+     "route": "/interventions/:id",
+     "parent": "tournee",
+     "gabarit": "fiche",
+     "menu": "local",
+     "requise": true,
+     "but": "Préparer et démarrer",
+     "contenu": {"identité": "Lieu, contact, état", "contenu": "Consignes et historique", "action": "Commencer", "voisins": "Suivante"},
+     "etats": ["hors-ligne"]
+    },
+    {
+     "id": "compte-rendu",
+     "nom": "Compte rendu",
+     "route": "/interventions/:id/rapport",
+     "parent": "intervention",
+     "gabarit": "formulaire",
+     "menu": "non",
+     "requise": true,
+     "but": "Finir sans réseau",
+     "contenu": {"contexte": "Intervention", "champs": "Constats, photos, signature", "récapitulatif": "Points manquants", "action": "Terminer"},
+     "etats": ["hors-ligne"]
+    },
+    {
+     "id": "a-envoyer",
+     "nom": "À envoyer",
+     "route": "/envois",
+     "parent": "tournee",
+     "gabarit": "liste",
+     "menu": "global",
+     "requise": true,
+     "but": "Vérifier que tout est parti",
+     "contenu": {"outils": "État général", "liste": "Envois en attente ou refusés", "suite": "Réessayer"},
+     "etats": ["hors-ligne", "reprise"]
+    }
+   ]
+  }
+ ]
+}

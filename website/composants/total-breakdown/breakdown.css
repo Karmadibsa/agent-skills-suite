@@ -17,7 +17,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--tb-surface);
   color: var(--tb-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 14px;
 }
@@ -71,7 +71,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: var(--tb-surface);
   color: inherit;
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .tb-close:focus-visible { outline: 2px solid var(--tb-accent); outline-offset: 2px; }
@@ -81,6 +81,7 @@
 .tb-table th:first-child, .tb-table td:first-child { text-align: left; }
 
 .tb-bar-cell { width: 96px; }
+.tb-table td:not(:first-child) { white-space: nowrap; }
 .tb-bar-track { height: 8px; border-radius: 999px; background: var(--tb-surface); overflow: hidden; }
 .tb-bar-fill { width: 100%; height: 100%; background: var(--tb-accent); transform-origin: left center; }
 

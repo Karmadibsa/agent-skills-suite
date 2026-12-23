@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Squelette : Onglets du bas</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="ecran">
+<div class="vues">
+<section class="vue" data-vue="semaine"><h1>Cette semaine</h1><div class="une" id="une"></div><div class="lignes" id="suite"></div></section>
+<section class="vue" data-vue="chercher" hidden><h1>Chercher</h1><label class="cache" for="q">Chercher une sortie</label><input class="champ" id="q" type="search" placeholder="Concert, poterie, samedi"><div class="lignes" id="trouve"></div><p class="doux" id="rien" hidden>Rien cette semaine. Essayez « samedi ».</p></section>
+<section class="vue" data-vue="favoris" hidden><h1>Mes favoris</h1><div class="lignes" id="gardes"></div><div class="vide" id="aucun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg><p>Touchez un cœur : la sortie vous attendra ici.</p></div></section>
+<section class="vue" data-vue="compte" hidden><h1 id="salut">Bonjour</h1><label for="prenom">Votre prénom</label><input class="champ" id="prenom" autocomplete="off"><label class="choix">Me le rappeler la veille<input type="checkbox" id="rappel"></label><p class="doux" id="etat" role="status">Aucun rappel prévu.</p></section>
+</div>
+<nav class="bas" aria-label="Principale"><button type="button" data-vers="semaine" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Semaine</button><button type="button" data-vers="chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 16l4 4"/></svg>Chercher</button><button type="button" data-vers="favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>Favoris</button><button type="button" data-vers="compte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Compte</button></nav>
+</div>
+<template id="m-ligne"><div class="ligne"><img alt="" width="900" height="600"><span><b></b><small></small></span><button class="rond coeur" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></button></div></template>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

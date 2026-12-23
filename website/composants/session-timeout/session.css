@@ -1,0 +1,38 @@
+.ses-page { width: min(100%, 32rem); }
+.ses {
+  --ses-muted: var(--ui-muted, light-dark(#46525A, #B9C5CC));
+  --ses-accent: var(--ui-accent, light-dark(#C82323, #EAB86B));
+  --ses-danger: var(--ui-danger, light-dark(#B42318, #FCA5A5));
+  --ses-surface: var(--ui-surface, light-dark(#fff, #111B21));
+}
+.ses [hidden] { display: none !important; }
+.ses h2 { font: 650 1.75rem/1.15 var(--ui-font-display, Georgia, serif); margin: 0; }
+.ses-clock { margin: .3rem 0 .5rem; color: var(--ses-muted); }
+/* Temps restant ; le repère marque le moment où la question sera posée. */
+.ses-gauge { position: relative; height: 6px; margin-bottom: 1.25rem; background: var(--ui-line, rgba(127,127,127,.3)); }
+.ses-gauge span { display: block; height: 100%; background: currentColor; transform-origin: left; }
+.ses-gauge i { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--ses-accent); }
+.ses label { display: grid; gap: .25rem; font-weight: 700; margin-bottom: .8rem; }
+.ses input, .ses textarea { width: 100%; min-width: 0; min-height: 46px; font: inherit; font-weight: 400; color: inherit; background: var(--ses-surface); border: 1px solid var(--ses-muted); border-radius: var(--ui-radius-s, 6px); padding: .5rem .7rem; }
+.ses button { min-height: 48px; padding: 0 1.1rem; font: 700 1rem var(--ui-font-ui, system-ui); border-radius: var(--ui-radius-s, 6px); cursor: pointer; color: inherit; background: transparent; border: 1px solid currentColor; }
+.ses .ses-primary { background: var(--ses-accent); border-color: var(--ses-accent); color: var(--ui-accent-text, light-dark(#fff, #080D10)); }
+.ses :is(button, input, textarea):focus-visible { outline: 3px solid var(--ses-accent); outline-offset: 2px; }
+.ses-gone { border: 2px solid var(--ses-danger); border-radius: var(--ui-radius-s, 6px); padding: .8rem 1rem; margin-bottom: 1rem; }
+.ses-gone p { margin: 0 0 .6rem; }
+.ses-msg { font-weight: 700; }
+.ses-msg:empty { display: none; }
+.ses-dialog { width: min(26rem, calc(100vw - 2rem)); border: 0; padding: 1.5rem; border-radius: var(--ui-radius-l, 18px); background: var(--ses-surface); color: var(--ui-text, CanvasText); box-shadow: var(--ui-shadow-3, 0 24px 60px rgba(0,0,0,.4)); }
+.ses-dialog::backdrop { background: var(--ui-scrim, rgba(8,13,16,.55)); }
+.ses-dialog h3 { margin: 0 0 .5rem; font: 650 1.4rem/1.2 var(--ui-font-display, Georgia, serif); }
+.ses-dialog p { margin: 0 0 .75rem; }
+.ses-count { font: 700 3.25rem/1 var(--ui-font-display, Georgia, serif); font-variant-numeric: tabular-nums; }
+.ses-count:empty { display: none; }
+.ses-dialog [data-warning], .ses-dialog [data-login] { display: flex; flex-direction: column; gap: .5rem; }
+.ses-dialog label { margin: 0; }
+.ses-err { color: var(--ses-danger); font-weight: 700; }
+.ses-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ses-demo { margin: 1.25rem 0 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ses-dialog[open] { animation: ses-in var(--ui-dur, 200ms) var(--ui-ease-out, ease-out); }
+}
+@keyframes ses-in { from { opacity: 0; transform: translateY(8px); } }

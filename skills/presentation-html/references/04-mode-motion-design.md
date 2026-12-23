@@ -38,7 +38,7 @@ Tous ces effets se déclenchent à l'arrivée sur la diapo, ou à leur étape si
 Storyboarder clic par clic la scène phare (fiche `00` §2.3), puis écrire la partition de chaque diapo dans le fil (colonne « Mouvement ») : ce qui bouge, dans quel ordre, pourquoi.
 
 ```html
-<!-- Couverture éditoriale : le visuel arrive de loin, puis le titre mot à mot, puis la date -->
+<!-- Exemple fictif. Couverture éditoriale : le visuel arrive de loin, puis le titre mot à mot, puis la date -->
 <section class="slide" data-block="Pitch" data-speaker="Julie" data-title="Couverture">
   <div class="split">
     <div>

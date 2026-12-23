@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Plan de salle</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="seat-map.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="seats" data-seats data-snippet aria-label="Choisir ses places">
+      <h2>Salle des arcades</h2>
+      <p>Exemple à 8 € la place</p>
+      <div class="seats-screen">Écran</div>
+      <div class="seats-map" data-rows="A B C" data-taken="A2 A3 B4 C1"></div>
+      <p>Les places barrées sont occupées.</p>
+      <p role="status">Aucune place choisie</p>
+    </section>
+  </main>
+  <script src="seat-map.js"></script>
+</body>
+</html>

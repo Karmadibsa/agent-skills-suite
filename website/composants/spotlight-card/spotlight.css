@@ -47,7 +47,7 @@
 .spot:focus-within { --spot-x: 50%; --spot-y: 0%; --spot-on: 1; } /* clavier : la carte focalisée reçoit l'éclairage complet */
 .spot h3 { margin: 0 0 6px; font-size: 1.0625rem; }
 .spot p { margin: 0; color: var(--spot-muted); font-size: 0.9375rem; }
-.spot a { color: inherit; text-decoration: none; }
+.spot a { display: inline-block; min-height: 24px; color: inherit; text-decoration: none; }
 .spot a::after { content: ""; position: absolute; inset: 0; } /* toute la carte est cliquable */
 .spot a:focus-visible { outline: none; }
 .spot:has(a:focus-visible) { outline: 2px solid var(--spot-focus); outline-offset: 3px; }

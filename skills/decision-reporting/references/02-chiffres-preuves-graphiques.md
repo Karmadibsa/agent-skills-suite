@@ -6,6 +6,8 @@ Un décideur engage de l'argent ou sa responsabilité sur vos nombres. Il doit s
 
 ## 1. Le statut de chaque chiffre
 
+Les chiffres cités en exemple dans cette fiche sont **fictifs**.
+
 Même grille que `presentation-html` (fiche `00` §5.1), pour qu'un rapport et sa présentation parlent la même langue [N3] :
 
 | Statut | Sens | Libellé dans le texte | Abréviation (tableaux) |

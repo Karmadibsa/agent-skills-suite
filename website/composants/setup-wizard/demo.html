@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Assistant de configuration</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="wizard.css">
+</head>
+<body>
+  <main class="demo-center">
+    <form class="wz" data-wizard data-snippet aria-label="Réglage du carnet de vélo" novalidate>
+      <div class="wz-cote">
+        <strong class="wz-nom">Carnet de vélo</strong>
+        <p class="wz-ou" data-ou>Première ouverture</p>
+        <ol class="wz-etapes" data-etapes></ol>
+      </div>
+      <div class="wz-scene">
+        <section data-etape="accueil" data-phase="Écran d’accueil (welcome screen)">
+          <h2 tabindex="-1">Un vélo qui roule, sans y penser</h2>
+          <p>Répondez à deux ou trois questions. Vous repartez avec votre premier rappel d’entretien.</p>
+          <svg class="wz-image" viewBox="0 0 320 130" aria-hidden="true"><path class="wz-sol" d="M0 122h320"/><circle cx="86" cy="86" r="36"/><circle cx="234" cy="86" r="36"/><path d="m86 86 30-50h72l46 50M118 36l36 50H86M154 86l36-50-5-22h-26M104 24h28"/><circle class="wz-plein" cx="154" cy="86" r="8"/></svg>
+        </section>
+
+        <section data-etape="velo" data-nom="Votre vélo" data-phase="Question de profil (segmentation)" hidden>
+          <h2 tabindex="-1" id="wz-velo">Quel vélo entretenez-vous ?</h2>
+          <div class="wz-choix" role="radiogroup" aria-labelledby="wz-velo">
+            <label><input type="radio" name="velo" value="Vélo de ville" checked><svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="14" cy="27" r="10"/><circle cx="50" cy="27" r="10"/><path d="M14 27 22 13h20l8 14M22 13l9 14H14M31 27 42 13l-1-6h-7M19 9h7"/></svg><span>De ville</span></label>
+            <label><input type="radio" name="velo" value="Vélo de route"><svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="14" cy="27" r="11"/><circle cx="50" cy="27" r="11"/><path d="m14 27 9-15h19l8 15M23 12l9 15H14M32 27l10-15-1-4h7c4 0 4 6 0 6M20 8h7"/></svg><span>De route</span></label>
+            <label><input type="radio" name="velo" value="Vélo électrique"><svg viewBox="0 0 64 40" aria-hidden="true"><circle cx="14" cy="27" r="10"/><circle cx="50" cy="27" r="10"/><path d="M14 27 22 13h20l8 14M22 13l9 14H14M31 27 42 13l-1-6h-7M19 9h7"/><path class="wz-plein" d="m34 14-7 9h5l-2 7 8-10h-5z"/></svg><span>Électrique</span></label>
+          </div>
+        </section>
+
+        <section data-etape="batterie" data-nom="Batterie" data-si="velo=Vélo électrique" data-phase="Étape conditionnelle (branching)" hidden>
+          <h2 tabindex="-1" id="wz-batterie">Où dort la batterie en hiver ?</h2>
+          <p>Cette question n’apparaît que pour un vélo électrique.</p>
+          <div class="wz-lignes" role="radiogroup" aria-labelledby="wz-batterie">
+            <label><input type="radio" name="batterie" value="Au chaud" checked><span>Au chaud, à la maison</span></label>
+            <label><input type="radio" name="batterie" value="Au garage"><span>Au garage ou à la cave</span></label>
+          </div>
+        </section>
+
+        <section data-etape="trajets" data-nom="Vos trajets" data-phase="Réglage essentiel, déjà rempli (smart default)" hidden>
+          <h2 tabindex="-1" id="wz-trajets">Vous roulez combien par semaine ?</h2>
+          <div class="wz-lignes" role="radiogroup" aria-labelledby="wz-trajets">
+            <label><input type="radio" name="km" value="20"><span>Un peu <small>autour de 20 km</small></span></label>
+            <label><input type="radio" name="km" value="60" checked><span>Souvent <small>autour de 60 km</small></span></label>
+            <label><input type="radio" name="km" value="120"><span>Tous les jours <small>autour de 120 km</small></span></label>
+          </div>
+          <details class="wz-plus"><summary>Plus de réglages</summary>
+            <label class="wz-case"><input type="checkbox" name="pluie"><span>Je roule aussi sous la pluie</span></label>
+          </details>
+        </section>
+
+        <section data-etape="bilan" data-nom="Vérifier" data-phase="Récapitulatif (review step)" hidden>
+          <h2 tabindex="-1">Tout est juste ?</h2>
+          <dl class="wz-bilan" data-bilan></dl>
+        </section>
+
+        <section data-etape="fin" data-phase="Premier résultat utile (activation)" hidden>
+          <h2 tabindex="-1">Votre premier rappel est prêt</h2>
+          <div class="wz-rappel"><strong data-quoi></strong><span data-quand></span></div>
+          <p>Tout se change plus tard dans Réglages.</p>
+        </section>
+
+        <section data-etape="pause" data-phase="Reprise possible (save and resume)" hidden>
+          <h2 tabindex="-1">Mis de côté</h2>
+          <p>Vos réponses sont gardées. Le carnet marche déjà avec des réglages courants.</p>
+        </section>
+
+        <div class="wz-pied">
+          <button type="button" class="wz-retour" data-retour hidden>Retour</button>
+          <button type="button" class="wz-tard" data-tard>Plus tard</button>
+          <button type="submit" class="wz-suite" data-suite>Commencer</button>
+        </div>
+      </div>
+    </form>
+    <p class="demo-hint" data-phase-nom></p>
+  </main>
+  <script src="wizard.js"></script>
+</body>
+</html>

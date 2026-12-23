@@ -2,8 +2,8 @@
    Soudé au bord gauche ou droit de l'écran avec arrondis inversés en S,
    bulle détachée en dessous et effet loupe au survol. */
 :root {
-  --nd-obsidian-surface: #0D1317;
-  --nd-obsidian-fg: #F5F3EE;
+  --nd-obsidian-surface: #1A1220;
+  --nd-obsidian-fg: #FFF6E6;
   --nd-obsidian-dim: rgba(245, 243, 238, 0.72);
   --nd-obsidian-hover: rgba(255, 255, 255, 0.14);
 

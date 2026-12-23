@@ -68,6 +68,43 @@ def test_doublon_id_registre_detecte() -> None:
     assert c.duplicate_registry_ids(sample) == ["ACC-01"]
 
 
+def test_tier1_et_file_budget() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        s1 = root / "alpha"
+        s1.mkdir()
+        (s1 / "SKILL.md").write_text("---\nname: alpha\ndescription: Un skill de test.\n---\n# Contenu\n", encoding="utf-8")
+        s2 = root / "beta"
+        s2.mkdir()
+        (s2 / "SKILL.md").write_text("---\nname: beta\ndescription: Deuxième description courte.\n---\n# Suite\n", encoding="utf-8")
+        rows, (tc, tw, tt) = c.tier1_budget([s1, s2])
+        assert len(rows) == 2
+        assert tc == sum(r[1] for r in rows)
+        assert tw == sum(r[2] for r in rows)
+        assert tt == sum(r[3] for r in rows)
+        l, ch, w, tok = c.file_budget(s1 / "SKILL.md")
+        assert l >= 5 and ch > 0 and w > 0 and tok > 0
+
+
+def test_build_index_compact_et_backticks() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        s = root / "brand-demo"
+        s.mkdir()
+        desc = "DESCRIPTION_UNIQUE_TIER1_NE_PAS_RECOPIER"
+        (s / "SKILL.md").write_text(
+            f"---\nname: brand-demo\ndescription: {desc}\n---\n"
+            "| Fiche | Contenu | Quand |\n"
+            "| --- | --- | --- |\n"
+            "| `references/01-guide.md` | Guide compact | Toujours |\n",
+            encoding="utf-8",
+        )
+        idx = c.build_index([s])
+        assert "## brand-demo" in idx
+        assert "| `references/01-guide.md` |" in idx
+        assert desc not in idx
+
+
 if __name__ == "__main__":
     if c.yaml is None:
         print("PyYAML requis : pip install pyyaml")

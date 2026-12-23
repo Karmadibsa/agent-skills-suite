@@ -8,8 +8,8 @@
     const retry = bar.querySelector('.off-retry');
     let pending = 0, timer = 0;
     const text = () => {
-      if (navigator.onLine) return 'De nouveau en ligne' + (pending ? ' : envoi de ' + pending + ' action' + (pending > 1 ? 's' : '') + ' en attente.' : '.');
-      return 'Hors connexion. Vous pouvez continuer : ' + (pending ? pending + ' action' + (pending > 1 ? 's' : '') + ' partira' + (pending > 1 ? 'nt' : '') + ' au retour du réseau.' : 'vos changements seront envoyés au retour du réseau.');
+      if (navigator.onLine) return 'De nouveau en ligne' + (pending ? ' : ' + pending + ' envoi' + (pending > 1 ? 's' : '') + ' en cours.' : '.');
+      return 'Hors connexion. ' + (pending ? pending + ' envoi' + (pending > 1 ? 's' : '') + ' en attente.' : 'Continuez, tout partira au retour.');
     };
     function render(fromEvent) {
       clearTimeout(timer);

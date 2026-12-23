@@ -105,7 +105,8 @@ try {
   const rmPage = await rmCtx.newPage();
   await rmPage.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 });
   await rmPage.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
-  const animCount = await rmPage.evaluate(() => document.documentElement.getAnimations({ subtree: true }).length);
+  await rmPage.waitForTimeout(200); // une animation terminée avec fill reste listée : ne compter que celles en cours
+  const animCount = await rmPage.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
   console.log(`REDUCED_MOTION_ANIMATIONS=${animCount}`);
   if (animCount > 0) failures.push(`prefers-reduced-motion: reduce laisse ${animCount} animation(s) active(s)`);
   await rmCtx.close();

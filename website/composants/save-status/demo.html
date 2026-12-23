@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — État d'enregistrement</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="save.css">
+</head>
+<body>
+<main class="demo-center">
+  <div class="sv-page">
+    <section class="sv" data-save-status data-snippet aria-labelledby="sv-title">
+      <header class="sv-head">
+        <h2 id="sv-title">Visite de la ruche 4</h2>
+        <p class="sv-state" data-state="saved">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path class="sv-i-saved" d="m4 10.5 4 4 8-9"/><path class="sv-i-dirty" d="M4 16l1-4 8-8 3 3-8 8z"/><path class="sv-i-saving" d="M16 10a6 6 0 1 1-6-6"/><path class="sv-i-failed" d="m5 5 10 10M15 5 5 15"/></svg>
+          <span data-label>Enregistré</span>
+        </p>
+      </header>
+      <p class="sv-where">Rucher des Combes · 22 décembre · brouillon enregistré tout seul</p>
+
+      <div class="sv-fail" data-fail hidden>
+        <p><strong>L'enregistrement a échoué.</strong> <span data-fail-what></span></p>
+        <p>Une copie reste sur cet appareil.</p>
+        <button type="button" data-retry>Réessayer maintenant</button>
+      </div>
+
+      <label class="sv-field"><span>Reine</span>
+        <select name="Reine">
+          <option>Vue, elle pond</option>
+          <option>Non vue, œufs frais présents</option>
+          <option>Non vue, aucun œuf</option>
+        </select>
+      </label>
+      <label class="sv-field"><span>Cadres de couvain</span>
+        <input name="Couvain" type="number" inputmode="numeric" min="0" max="10" value="6">
+      </label>
+      <label class="sv-field sv-notes"><span>Observations</span>
+        <textarea name="Observations" rows="4">Colonie calme. Réserves de miel suffisantes sur les cadres de rive. Penser à poser la hausse à la prochaine visite.</textarea>
+      </label>
+      <span class="sv-sr" aria-live="polite" data-live></span>
+    </section>
+    <p class="sv-demo"><label><input type="checkbox" id="sv-cut"> Démo : couper l'envoi, puis modifier le texte</label></p>
+  </div>
+</main>
+<script src="save.js"></script>
+</body>
+</html>

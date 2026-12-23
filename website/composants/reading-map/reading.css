@@ -15,7 +15,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--rm-surface);
   color: var(--rm-text);
-  font: 400 0.9375rem/1.6 system-ui, sans-serif;
+  font: 400 0.9375rem/1.6 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
   overflow: hidden;
@@ -38,7 +38,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: var(--rm-surface);
   color: inherit;
-  font: 600 0.875rem/1 system-ui, sans-serif;
+  font: 600 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .rm-toc-btn:focus-visible { outline: 2px solid var(--rm-accent); outline-offset: 2px; }

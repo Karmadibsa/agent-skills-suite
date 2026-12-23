@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Pesée par fournée</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="batch-scale.css">
+</head>
+<body>
+  <main class="demo-center">
+    <section class="batch" data-batch data-snippet aria-label="Fiche de pesée">
+      <h2>Pain de campagne</h2>
+      <p>Fiche de pesée d’exemple</p>
+      <div class="batch-step">
+        <button type="button" aria-label="Retirer un pain" data-step="-1">−</button>
+        <strong data-count="4">4 pains</strong>
+        <button type="button" aria-label="Ajouter un pain" data-step="1">+</button>
+      </div>
+      <dl>
+        <div><dt>Farine</dt><dd data-grams="300">1 200 g</dd></div>
+        <div><dt>Eau</dt><dd data-grams="210">840 g</dd></div>
+        <div><dt>Levain</dt><dd data-grams="60">240 g</dd></div>
+        <div><dt>Sel</dt><dd data-grams="6">24 g</dd></div>
+      </dl>
+      <p role="status">4 pains pour 2 304 g de pâte</p>
+    </section>
+  </main>
+  <script src="batch-scale.js"></script>
+</body>
+</html>

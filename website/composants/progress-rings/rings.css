@@ -14,7 +14,7 @@
 .rings-arc { fill: none; stroke-linecap: round; }
 /* Au-delà de 100 % : le deuxième tour passe par-dessus avec une ombre pour rester lisible */
 .rings-lap { fill: none; stroke-linecap: round; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.45)); }
-.rings-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font: 500 0.9375rem/1.3 system-ui, sans-serif; }
+.rings-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; font: 500 0.9375rem/1.3 var(--ui-font-ui, system-ui, sans-serif); }
 .rings-legend li { display: grid; grid-template-columns: 12px auto; column-gap: 10px; align-items: baseline; }
 .rings-legend li::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ring); transform: translateY(1px); }
 .rings-name { font-weight: 650; }

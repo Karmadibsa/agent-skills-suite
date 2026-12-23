@@ -14,7 +14,7 @@
   display: grid;
   align-content: space-between;
   gap: 16px;
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   color: var(--ts-text);
 }
 
@@ -26,7 +26,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: var(--ts-surface);
   color: var(--ts-text);
-  font: 600 0.875rem/1 system-ui, sans-serif;
+  font: 600 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .ts-hint { margin: 0; text-align: center; color: var(--ts-muted); font-size: 0.875rem; }
@@ -65,7 +65,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: var(--ts-text);
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .ts-act { border-color: var(--ts-accent); color: var(--ts-accent); }

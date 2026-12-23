@@ -13,4 +13,4 @@ Principe : tout est en fichiers Markdown et un script Python. Aucun appel propre
 - Plan B sans OpenCode : sous-agents Claude Code sur un modèle plus léger. La méthode ne change pas.
 - Relais automatique (`claude -p`) : manuel d'abord, automatique seulement si le pilote le justifie.
 - Pilote : dépôt fictif et public uniquement. Aucun code privé, secret ou donnée de l'hôpital dans un test externe.
-- Ne rien installer, migrer ni résilier sans gain mesuré et sans accord d'Axel.
+- Ne rien installer, migrer ni résilier sans gain mesuré et sans accord du responsable.

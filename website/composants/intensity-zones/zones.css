@@ -6,11 +6,12 @@
   --iz-muted: var(--ui-muted, light-dark(#5f5c56, #a3a09a));
   --iz-line: var(--ui-line, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.12)));
   --iz-accent: var(--ui-accent, light-dark(#a8441a, #f07a2e));
-  --iz-z1: var(--ui-chart-3, light-dark(#1e6b45, #7ccb9a));
-  --iz-z2: var(--ui-chart-1, light-dark(#2f6fde, #6d9cf0));
-  --iz-z3: var(--ui-chart-2, light-dark(#c2620e, #f0a25c));
-  --iz-z4: var(--ui-accent, light-dark(#a8441a, #f07a2e));
-  --iz-z5: var(--ui-danger, light-dark(#b42318, #f08a7a));
+  --iz-z1: color-mix(in srgb, var(--iz-hue) 24%, var(--iz-bg));
+  --iz-z2: color-mix(in srgb, var(--iz-hue) 44%, var(--iz-bg));
+  --iz-z3: color-mix(in srgb, var(--iz-hue) 66%, var(--iz-bg));
+  --iz-z4: var(--iz-hue);
+  --iz-z5: color-mix(in srgb, var(--iz-hue) 68%, var(--iz-text));
+  --iz-hue: var(--ui-chart-1, light-dark(#c2620e, #f0a25c)); /* une seule teinte, de plus en plus dense : l'ordre se lit */
 }
 
 .iz-card {
@@ -21,7 +22,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--iz-surface);
   color: var(--iz-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 14px;
 }
@@ -32,14 +33,14 @@
 .iz-bar {
   display: flex;
   gap: 3px;
-  height: 22px;
-  padding: 3px;
+  height: 36px;
+  padding: 4px;
   border-radius: var(--ui-radius-s, 6px);
   background: var(--iz-bg);
 }
 
 .iz-seg {
-  min-width: 10px;
+  min-width: 24px;
   border: 0;
   border-radius: 3px;
   padding: 0;

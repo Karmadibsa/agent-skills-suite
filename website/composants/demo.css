@@ -1,5 +1,8 @@
 /* Styles communs aux pages de démo (ne font pas partie des composants).
-   Porte 6 Lot 1 : aligné sur la direction Galerie d'Épreuve — Édition Startup. */
+   Gabarito et Figtree habillent le rendu par défaut ; les autres polices servent aux six styles. */
+
+@font-face { font-family: 'Gabarito'; src: url('../assets/fonts/gabarito.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('../assets/fonts/figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
 
 @font-face {
   font-family: 'Atkinson Hyperlegible';
@@ -34,13 +37,13 @@
 }
 
 :root {
-  --demo-bg: var(--ui-bg, light-dark(#F5F3EE, #0D1418));
-  --demo-surface: var(--ui-surface, light-dark(#FFFFFF, #131C22));
-  --demo-text: var(--ui-text, light-dark(#11161A, #F2F5F7));
-  --demo-muted: var(--ui-muted, light-dark(#46525A, #B2BFC6));
-  --demo-line: var(--ui-line, light-dark(rgba(17, 22, 26, 0.12), rgba(255, 255, 255, 0.13)));
-  --demo-accent: var(--ui-accent, light-dark(#C82323, #EAB86B));
-  --demo-accent-text: var(--ui-accent-text, light-dark(#FFFFFF, #080D10));
+  --demo-bg: var(--ui-bg, light-dark(#FBF4E6, #130D1B));
+  --demo-surface: var(--ui-surface, light-dark(#FFFFFF, #221830));
+  --demo-text: var(--ui-text, light-dark(#1A1220, #FFF6E6));
+  --demo-muted: var(--ui-muted, light-dark(#5C5266, #C9BFD3));
+  --demo-line: var(--ui-line, light-dark(rgba(26, 18, 32, 0.14), rgba(255, 246, 230, 0.16)));
+  --demo-accent: var(--ui-accent, light-dark(#C93510, #FFC21F));
+  --demo-accent-text: var(--ui-accent-text, light-dark(#FFFFFF, #1A1220));
 }
 
 * { box-sizing: border-box; }
@@ -49,7 +52,7 @@ body {
   margin: 0;
   background: var(--demo-bg);
   color: var(--demo-text);
-  font-family: var(--ui-font-ui, 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif);
+  font-family: var(--ui-font-ui, 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif);
   font-size: 16px;
   line-height: 1.55;
   font-variant-numeric: tabular-nums;
@@ -58,7 +61,7 @@ body {
 }
 
 code, kbd, pre {
-  font-family: var(--ui-font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-family: var(--ui-font-mono, ui-monospace, monospace);
 }
 
 .demo-center {
@@ -149,7 +152,8 @@ body.is-preview .demo-center {
 body.is-preview .demo-hint {
   display: none;
 }
-body.is-preview .demo-spacer {
+body.is-preview.defile { overflow: auto; scrollbar-width: thin; }
+body.is-preview:not(.defile) .demo-spacer {
   min-height: 24px;
   padding: 8px;
 }
@@ -159,7 +163,7 @@ body.is-preview .demo-prose {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    transition-duration: 0.01ms !important;
+    transition: none !important;
     animation-duration: 0.01ms !important;
   }
 }

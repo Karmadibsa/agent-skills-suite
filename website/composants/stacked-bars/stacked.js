@@ -76,7 +76,7 @@
       btn.type = 'button';
       btn.className = 'sb-col';
       btn.setAttribute('aria-pressed', String(idx === activeDayIdx));
-      btn.setAttribute('aria-label', `${d.full}, total ${fmt(total)} heures`);
+      btn.setAttribute('aria-label', `${fmt(total)} ${d.day}. ${d.full} : ${fmt(total)} heures au total`);
 
       const segsHtml = CATS.map((c) => {
         const h = (d[c.id] / MAX_TOTAL) * 100;

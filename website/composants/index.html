@@ -1,144 +1,302 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>85 composants vivants — Agent Skills Suite</title>
-  <meta name="description" content="Quatre-vingt-cinq composants d'interface autonomes (HTML, CSS, JS sans dépendance) avec réglages propres en direct et injection dans le prompt IA.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://agent-skills-suite.am-creative.fr/composants/">
-  <meta property="og:title" content="85 composants vivants — Agent Skills Suite">
-  <meta property="og:description" content="Quatre-vingt-cinq composants d'interface autonomes (HTML, CSS, JS sans dépendance) avec réglages propres en direct et injection dans le prompt IA.">
-  <link rel="canonical" href="https://agent-skills-suite.am-creative.fr/composants/">
-  <meta name="color-scheme" content="dark light">
-  <script>
-    (function () {
-      var d = document.documentElement, t = null;
-      try { t = localStorage.getItem('ass-theme'); } catch (e) {}
-      d.setAttribute('data-theme', (t === 'light' || t === 'dark') ? t : 'dark');
-    })();
-  </script>
-  <link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="composants.css">
-  <link rel="stylesheet" href="../feedback/feedback.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>110 composants et 50 squelettes à essayer | Agent Skills Suite</title>
+<meta name="description" content="Graphiques, formulaires, menus, heros et pieds de page : essayez 110 composants et 50 squelettes, réglez-les, puis copiez le code ou la demande pour votre IA.">
+<link rel="canonical" href="https://agent-skills-suite.am-creative.fr/composants/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agent-skills-suite.am-creative.fr/composants/">
+<meta property="og:title" content="110 composants et 50 squelettes à essayer | Agent Skills Suite">
+<meta property="og:description" content="Graphiques, formulaires, menus, heros et pieds de page : essayez 110 composants et 50 squelettes, réglez-les, puis copiez le code ou la demande pour votre IA.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://agent-skills-suite.am-creative.fr/assets/site/partage.jpg">
+<meta name="theme-color" content="#ffc21f">
+<link rel="icon" href="../assets/site/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/site/icone-180.png">
+<link rel="preload" href="../assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site/site.css">
+<link rel="stylesheet" href="composants.css">
+<noscript><style>.cherche,#ouvrir-styles,.suite{display:none!important}.apercu .grille>*{display:block!important}</style></noscript>
 </head>
 <body>
-  <a href="#contenu" class="skip-link">Aller au contenu</a>
-
-  <svg class="gal-grain" width="100%" height="100%" aria-hidden="true">
-    <filter id="gal-noise">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
-    </filter>
-    <rect width="100%" height="100%" filter="url(#gal-noise)"/>
-  </svg>
-
-  <header class="topbar">
-    <div class="shell topbar-inner">
-      <a href="../" class="wordmark" translate="no" aria-label="Agent Skills Suite, accueil">
-        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-          <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
-          <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
-        </svg>
-        <span>agent-skills<span class="wordmark-dim">/suite</span></span>
-      </a>
-      <div class="topbar-actions"></div>
-    </div>
-  </header>
-
-  <main id="contenu" class="shell lib">
-    <header class="lib-head">
-      <div class="lib-hero-frame">
-        <h1><span class="mono-mark">[<span id="comp-hero-count" data-count="85">85</span>]</span> composants vivants.</h1>
-        <p class="lib-lead">Chaque composant s'affiche en direct et en entier ci-dessous. Appliquez l'une des <strong>6 Directions Artistiques</strong> directement à tous les composants ou inspectez le vrai site vitrine dans cette esthétique.</p>
-      </div>
-      <div class="lib-view-tabs" role="tablist" aria-label="Mode d'exploration">
-        <button type="button" role="tab" class="lib-tab" id="tab-components" aria-controls="panel-components" aria-selected="true">85 composants</button>
-        <button type="button" role="tab" class="lib-tab" id="tab-styles" aria-controls="panel-styles" aria-selected="false">6 Styles &amp; DA (site live)</button>
-      </div>
-    </header>
-
-    <div id="view"></div>
-  </main>
-
-  <footer class="footer">
-    <div class="shell footer-inner">
-      <div class="footer-brand">
-        <span class="wordmark" translate="no">
-          <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
-            <line x1="10" y1="22" x2="22" y2="10" stroke="var(--logo-accent)" stroke-width="3.2" stroke-linecap="square"/>
-            <circle cx="22" cy="10" r="2.5" fill="var(--logo-accent)"/>
-          </svg>
-          <span>agent-skills<span class="wordmark-dim">/suite</span></span>
-        </span>
-        <p>Contenus sous <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr">CC BY-NC-SA 4.0</a> · Code des composants sous MIT</p>
-      </div>
-      <nav class="footer-links" aria-label="Liens du pied de page">
-        <a href="../">Accueil</a>
-        <a href="../connaissances/">Connaissances</a>
-        <a href="../mentions-legales.html">Mentions légales</a>
-        <a class="footer-gh" href="https://github.com/Karmadibsa/agent-skills-suite">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.4 9.4 0 0 1 12 6.8c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
-          GitHub
-        </a>
-      </nav>
-    </div>
-  </footer>
-
-  <!-- Dock architectural en encoche soudée au bord bas + bulle satellite Thème -->
-  <nav class="site-dock island-nav" data-site-dock aria-label="Navigation du site">
-    <div class="dock-notch">
-      <svg class="dock-goo-defs" width="0" height="0" aria-hidden="true"><defs><filter id="site-dock-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5.5" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" result="goo"/></filter></defs></svg>
-      <svg class="dock-notch-bg" aria-hidden="true"><path class="dock-notch-path" d=""/></svg>
-      <span class="dock-liquid" aria-hidden="true"><span class="dock-blob-home"></span><span class="dock-blob"></span></span>
-      <a class="dock-item" href="../">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 32 32"><path d="M5 12V5h7M20 5h7v7M27 20v7h-7M12 27H5v-7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/><line x1="10" y1="22" x2="22" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="square"/></svg>
-        </span>
-        <span class="dock-lbl">Accueil</span>
-      </a>
-      <a class="dock-item" href="./" aria-current="page">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        </span>
-        <span class="dock-lbl">Composants</span>
-      </a>
-      <a class="dock-item" href="../connaissances/">
-        <span class="dock-tile" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        </span>
-        <span class="dock-lbl">Connaissances</span>
-      </a>
-    </div>
-    <button type="button" class="dock-satellite theme-dock" id="theme-toggle" role="switch" aria-checked="true" aria-label="Passer en thème clair" hidden>
-      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg>
-    </button>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="tete">
+  <a class="nom" href="../" translate="no"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M19 54h26c8 0 12-5 12-14V27c0-10-6-16-16-16-9 0-14 6-22 8-8 2-12 7-12 16v5c0 9 4 14 12 14ZM13.8 37a5.8 5.8 0 1 0 11.6 0 5.8 5.8 0 1 0-11.6 0ZM29.4 32.5a10.8 10.8 0 1 0 21.6 0 10.8 10.8 0 1 0-21.6 0ZM18.2 35.4a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM37.7 29.8a5.3 5.3 0 1 0 10.6 0 5.3 5.3 0 1 0-10.6 0Z"/></svg>Agent Skills Suite</a>
+  <nav aria-label="Navigation principale">
+    <a class="eq" href="../#equipe">L’équipe</a>
+    <a href="./" aria-current="page">Composants</a>
+    <a href="../connaissances/">Connaissances</a>
+    <a class="gh" href="https://github.com/Karmadibsa/agent-skills-suite">GitHub</a>
   </nav>
-
-  <div class="lot-bar" id="lot-bar" hidden>
-    <div class="shell lot-inner">
-      <p class="lot-text"><strong id="lot-count"></strong> <span id="lot-names" class="lot-names"></span></p>
-      <div class="lot-actions">
-        <button type="button" class="btn btn-ghost" id="lot-clear">Vider</button>
-        <button type="button" class="btn btn-primary" id="lot-copy">Copier le prompt du lot</button>
-      </div>
-    </div>
-  </div>
-  <dialog id="comp-dialog" class="comp-dialog" closedby="any" aria-labelledby="d-title"></dialog>
-  <p class="visually-hidden" id="announce" aria-live="polite"></p>
-
-  <script src="../site-shell.js"></script>
-  <script src="../styles-da.js"></script>
-  <script src="catalog.js"></script>
-  <script src="library.js"></script>
-  <!-- « Bug ou idée ? » : actif en local ou avec ?retours=1 seulement -->
-  <script src="../feedback/feedback.js"></script>
+</header>
+<main id="contenu" class="apercu">
+<div class="bandeau" style="--fond:#ffc21f"><div class="cadre">
+<div class="propos"><h1>110 composants et 50 squelettes, tout de suite sous la main.</h1>
+<p>Tout fonctionne sur cette page. Essayez, agrandissez, réglez, puis copiez le code ou la demande à donner à votre IA.</p></div>
+<div class="perso" data-perso="2"><img src="../assets/site/portrait-2.avif" width="548" height="631" alt="" fetchpriority="high"></div>
+</div></div>
+<div class="outils" id="tout"><div class="cadre">
+<div class="cherche"><label for="q">Chercher</label><input type="search" id="q" placeholder="calendrier, menu, hero, kanban" autocomplete="off" enterkeyhint="search"><button type="button" class="croix" hidden aria-label="Effacer la recherche"></button></div>
+<button type="button" class="puce" id="ouvrir-styles" aria-haspopup="dialog">Styles</button>
+<nav aria-label="Filtrer par famille">
+<!-- filtres : écrits par scripts/build_site.py -->
+<a class="puce" href="#tout" data-n="160" aria-current="true">Tout</a>
+<a class="puce" href="#famille-comprendre-une-donnee" data-n="40">Données</a>
+<a class="puce" href="#famille-saisir-et-agir" data-n="23">Saisie</a>
+<a class="puce" href="#famille-se-reperer-et-naviguer" data-n="16">Repères</a>
+<a class="puce" href="#famille-informer-d-un-etat" data-n="12">États</a>
+<a class="puce" href="#famille-donner-du-caractere" data-n="11">Caractère</a>
+<a class="puce" href="#famille-ecrans-complets" data-n="8">Écrans</a>
+<b>Squelettes</b>
+<a class="puce" href="#famille-hero" data-n="10">Hero</a>
+<a class="puce" href="#famille-barre-de-navigation" data-n="10">Navigation</a>
+<a class="puce" href="#famille-barre-laterale" data-n="10">Latérales</a>
+<a class="puce" href="#famille-navigation-mobile" data-n="10">Mobile</a>
+<a class="puce" href="#famille-pied-de-page" data-n="10">Pieds de page</a>
+<!-- fin filtres -->
+</nav></div></div>
+<p class="cadre cache" id="lib-count" role="status"></p>
+<p class="cadre" id="vide" hidden>Rien ne correspond. Essayez un mot plus court, par exemple « menu » ou « date ».</p>
+<!-- liste : écrite par scripts/build_site.py -->
+<section class="famille tard" id="famille-comprendre-une-donnee" aria-labelledby="h-comprendre-une-donnee" style="--fond:#8cc6ff;--r:59">
+<h2 id="h-comprendre-une-donnee">Comprendre une donnée <span>40</span></h2>
+<p>Écarts, cibles, parts, évolutions : le bon dessin pour chaque question.</p>
+<div class="grille">
+<a class="piece" href="small-multiples/demo.html" style="--l:2;--h:4;--m:620px" data-q="Comment ces séries se comparent, sans les empiler dans un seul graphique illisible ?">Petits multiples synchronisés</a>
+<a class="piece" href="stacked-area-chart/demo.html" style="--l:1;--h:4;--m:569px" data-q="Plusieurs séries empilées dans le temps : la hauteur totale dit le volume global, l&#x27;épaisseur de chaque bande dit sa part. Chaque bande est nommée à sa droite avec sa dernière valeur.">Aire empilée</a>
+<a class="piece" href="kpi-tile/demo.html" style="--l:2;--h:3;--m:620px" data-q="Ce chiffre est-il bon, par rapport à avant ?">Tuile d&#x27;indicateur avec mini-courbe et écart</a>
+<a class="piece" href="donut-chart/demo.html" style="--l:1;--h:4;--m:479px" data-q="Un anneau divisé en 2 à 5 parts, avec le total au centre et chaque part nommée avec son pourcentage et son montant à côté.">Anneau de répartition</a>
+<a class="piece" href="annotated-story/demo.html" style="--l:2;--h:4;--m:620px" data-defile data-q="Que faut-il retenir de ce graphique ?">Graphique raconté pas à pas</a>
+<a class="piece" href="transfer-margin/demo.html" style="--l:1;--h:4;--m:545px" data-q="Avec ce retard, reste-t-il du temps pour changer de quai ?">Marge de correspondance</a>
+<a class="piece" href="total-breakdown/demo.html" style="--l:1;--h:5;--m:620px" data-q="D&#x27;où vient ce total ?">Total décomposable</a>
+<a class="piece" href="range-bar/demo.html" style="--l:1;--h:4;--m:598px" data-q="Entre quoi et quoi ça varie, et où suis-je dans cet intervalle ?">Barre de fourchette mini–maxi</a>
+<a class="piece" href="treemap-drill/demo.html" style="--l:1;--h:4;--m:587px" data-q="Qu&#x27;est-ce qui pèse le plus, et à l&#x27;intérieur de quoi ?">Carte proportionnelle navigable</a>
+<a class="piece" href="quota-forecast/demo.html" style="--l:1;--h:4;--m:597px" data-q="Est-ce que je vais dépasser, et quand ?">Jauge avec projection</a>
+<a class="piece" href="slope-chart/demo.html" style="--l:1;--h:4;--m:572px" data-q="Qui a monté, qui a baissé, entre ces deux moments ?">Avant / après (slope chart)</a>
+<a class="piece" href="inline-sparkline/demo.html" style="--l:1;--h:4;--m:620px" data-q="Ce chiffre monte ou descend, et depuis quand ?">Mini-courbe dans la phrase</a>
+<a class="piece" href="waterfall-chart/demo.html" style="--l:1;--h:4;--m:557px" data-q="Qu&#x27;est-ce qui fait passer du chiffre de départ au chiffre d&#x27;arrivée ?">Cascade</a>
+<a class="piece" href="data-table/demo.html" style="--l:1;--h:4;--m:620px" data-q="Quelles lignes comptent, et comment les comparer ?">Tableau de données dense</a>
+<a class="piece" href="bar-chart/demo.html" style="--l:1;--h:4;--m:620px" data-q="Des barres horizontales triées, chaque libellé et chaque valeur écrits, une seule barre mise en avant et un titre qui dit ce qu&#x27;il faut retenir.">Diagramme en barres</a>
+<a class="piece" href="diverging-bars/demo.html" style="--l:1;--h:5;--m:620px" data-q="Qui est au-dessus ou en dessous de la référence, et de combien ?">Barres divergentes</a>
+<a class="piece" href="tile-grid-map/demo.html" style="--l:1;--h:5;--m:620px" data-q="Chaque région est une tuile de même taille placée comme sur la carte. La teinte dit la classe, le taux est écrit dans la tuile : aucune région n&#x27;est écrasée par sa surface.">Carte en tuiles par région</a>
+<a class="piece" href="status-history/demo.html" style="--l:1;--h:3;--m:460px" data-q="Est-ce que ça marche, et est-ce que ça a bien marché ces derniers temps ?">Historique d&#x27;état en barrettes</a>
+<a class="piece" href="scatter-plot/demo.html" style="--l:1;--h:4;--m:595px" data-q="Chaque cas est un point placé selon deux mesures. La droite de tendance résume la relation et un point mis en avant porte son étiquette.">Nuage de points</a>
+<a class="piece" href="number-ticker/demo.html" style="--l:1;--h:3;--m:420px" data-q="Les chiffres roulent jusqu&#x27;à leur valeur quand ils arrivent à l&#x27;écran.">Compteur animé</a>
+<a class="piece" href="bullet-chart/demo.html" style="--l:1;--h:3;--m:466px" data-q="Suis-je au-dessus ou en dessous de l&#x27;objectif ?">Barre-objectif (bullet chart)</a>
+<a class="piece" href="waffle-chart/demo.html" style="--l:1;--h:5;--m:620px" data-q="Quelle part du tout, concrètement ?">Gaufre de proportions</a>
+<a class="piece" href="project-timeline/demo.html" style="--l:1;--h:5;--m:620px" data-q="Qu&#x27;est-ce qui se passe quand, et qu&#x27;est-ce qui est en retard ?">Frise de projet</a>
+<a class="piece" href="sankey-diagram/demo.html" style="--l:1;--h:4;--m:620px" data-q="D&#x27;où vient un flux et où il va : des bandes dont l&#x27;épaisseur suit la quantité relient les sources aux destinations, par étapes.">Diagramme de Sankey</a>
+<a class="piece" href="histogram/demo.html" style="--l:1;--h:4;--m:579px" data-q="Une mesure découpée en tranches égales : la hauteur de chaque barre dit combien de cas tombent dans la tranche. Le nombre est écrit au-dessus de chaque barre et la médiane est tracée.">Histogramme</a>
+<a class="piece" href="network-graph/demo.html" style="--l:1;--h:4;--m:575px" data-q="Des nœuds nommés reliés par des liens : la taille du nœud dit son importance, la position centrale dit le pivot. Chaque lien est aussi listé dans un tableau.">Graphe de relations</a>
+<a class="piece" href="gauge/demo.html" style="--l:1;--h:3;--m:456px" data-q="Un demi-cercle qui se remplit jusqu&#x27;à la valeur, avec la valeur écrite au centre et un repère pour la cible.">Jauge</a>
+<a class="piece" href="overview-detail/demo.html" style="--l:1;--h:4;--m:619px" data-q="À quoi ressemble cette période, replacée dans le temps long ?">Vue d&#x27;ensemble et détail</a>
+<a class="piece" href="line-chart/demo.html" style="--l:1;--h:4;--m:566px" data-q="L&#x27;évolution d&#x27;une à trois séries dans le temps, libellées au bout des lignes ; on lit chaque point au survol, au doigt ou au clavier, et le tableau des données est sous le graphique.">Courbe</a>
+<a class="piece" href="semantic-zoom-timeline/demo.html" style="--l:2;--h:3;--m:620px" data-q="Que s&#x27;est-il passé, à l&#x27;échelle des années comme à celle des jours ?">Frise à zoom sémantique</a>
+<a class="piece" href="gantt-chart/demo.html" style="--l:1;--h:4;--m:609px" data-q="Une ligne par tâche, une barre par durée sur l&#x27;échelle des semaines, des flèches pour les dépendances et un repère « aujourd&#x27;hui ». Le nom et la durée sont écrits.">Diagramme de Gantt</a>
+<a class="piece" href="percentile-strip/demo.html" style="--l:1;--h:3;--m:470px" data-q="Est-ce normal, par rapport aux autres ?">Où je me situe</a>
+<a class="piece" href="intensity-zones/demo.html" style="--l:1;--h:4;--m:620px" data-q="Combien de temps ai-je passé dans chaque zone d&#x27;effort ?">Zones d&#x27;intensité</a>
+<a class="piece" href="box-plot/demo.html" style="--l:1;--h:4;--m:599px" data-q="Pour chaque groupe, une boîte (du premier au troisième quartile), un trait pour la médiane et des moustaches jusqu&#x27;aux extrêmes. La médiane est écrite à droite.">Boîte à moustaches</a>
+<a class="piece" href="stacked-bars/demo.html" style="--l:1;--h:5;--m:620px" data-q="Comment se répartit chaque période, et qu&#x27;est-ce qui grossit ?">Barres empilées par période et catégorie</a>
+<a class="piece" href="calendar-heatmap/demo.html" style="--l:1;--h:4;--m:594px" data-q="Quels jours ai-je été régulier, et quand ai-je décroché ?">Calendrier de chaleur</a>
+<a class="piece" href="version-diff/demo.html" style="--l:1;--h:5;--m:620px" data-q="Qu&#x27;est-ce qui a changé entre les deux versions ?">Comparateur de versions</a>
+<a class="piece" href="funnel-chart/demo.html" style="--l:1;--h:5;--m:620px" data-q="À quelle étape perd-on le plus de monde ?">Entonnoir de conversion</a>
+<a class="piece" href="progress-rings/demo.html" style="--l:1;--h:4;--m:501px" data-q="Deux à quatre anneaux emboîtés montrent l&#x27;avancement de plusieurs objectifs du jour d&#x27;un seul coup d&#x27;œil ; au-delà de l&#x27;objectif, l&#x27;anneau fait un deuxième tour. Les chiffres restent écrits à côté.">Anneaux de progression concentriques</a>
+<a class="piece" href="what-if-slider/demo.html" style="--l:1;--h:4;--m:620px" data-q="Que se passe-t-il si je change ce paramètre ?">Simulateur à curseur</a>
+</div>
+<a class="bouton suite" href="#famille-comprendre-une-donnee">Voir les 40</a>
+</section>
+<section class="famille tard" id="famille-saisir-et-agir" aria-labelledby="h-saisir-et-agir" style="--fond:#ffc933;--r:30">
+<h2 id="h-saisir-et-agir">Saisir et agir <span>23</span></h2>
+<p>Choisir, filtrer, trier, valider, au doigt comme au clavier.</p>
+<div class="grille">
+<a class="piece" href="quantity-stepper/demo.html" style="--l:1;--h:4;--m:620px" data-q="Combien puis-je commander, et pour quel total ?">Quantité par unité de vente</a>
+<a class="piece" href="file-dropzone/demo.html" style="--l:1;--h:4;--m:574px" data-q="Quels justificatifs sont prêts, et que faut-il remplacer ?">Dépôt de fichiers</a>
+<a class="piece" href="combobox-autocomplete/demo.html" style="--l:1;--h:4;--m:547px" data-q="Quel est le nom exact de l’arrêt, et quelles lignes y passent ?">Saisie avec suggestions</a>
+<a class="piece" href="date-range-picker/demo.html" style="--l:1;--h:5;--m:620px" data-q="Sur quelle période est-ce que je regarde ?">Sélecteur de période avec raccourcis</a>
+<a class="piece" href="inline-edit/demo.html" style="--l:1;--h:4;--m:497px" data-q="Comment corriger une ligne sans quitter ce que je lis, et revenir en arrière ?">Modifier sur place</a>
+<a class="piece" href="pull-to-refresh/demo.html" style="--l:1;--h:3;--m:460px" data-defile data-tel data-vise=".ptr-refresh" data-q="Tout en haut d&#x27;une liste qui défile, on tire vers le bas : la liste descend avec de la résistance, une flèche tourne, et au-delà de 70 px la liste se recharge.">Tirer pour actualiser</a>
+<a class="piece" href="swipe-deck/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".deck" data-q="On jette la carte du dessus d&#x27;un geste vers la gauche ou la droite pour passer à la suivante.">Pile de cartes à balayer</a>
+<a class="piece" href="kanban-board/demo.html" style="--l:1;--h:4;--m:620px" data-q="Où en est chaque tâche, et où ça bloque ?">Kanban à glisser-déposer</a>
+<a class="piece" href="magnetic-button/demo.html" style="--l:1;--h:2;--m:300px" data-q="Le bouton se déplace légèrement vers le curseur quand celui-ci s&#x27;approche, puis revient en place avec un ressort.">Bouton magnétique</a>
+<a class="piece" href="tag-input/demo.html" style="--l:1;--h:4;--m:555px" data-q="Qui recevra le message, et quelle adresse faut-il corriger ?">Liste d’adresses à étiquettes</a>
+<a class="piece" href="context-actions/demo.html" style="--l:1;--h:4;--m:564px" data-q="Que puis-je faire sur cette ligne, et pourquoi pas le reste ?">Menu d’actions d’une ligne</a>
+<a class="piece" href="seat-map/demo.html" style="--l:1;--h:4;--m:560px" data-q="Quelles places voisines restent libres ?">Plan de salle</a>
+<a class="piece" href="batch-scale/demo.html" style="--l:1;--h:4;--m:541px" data-q="Que faut-il peser pour toute la fournée ?">Pesée par fournée</a>
+<a class="piece" href="dock-magnification/demo.html" style="--l:1;--h:2;--m:300px" data-q="Une barre d&#x27;icônes flottante en bas de l&#x27;écran. L&#x27;icône sous le pointeur grossit et se soulève, ses voisines un peu moins, selon une courbe en cloche : les icônes forment une vague qui suit le pointeur.">Dock avec magnification</a>
+<a class="piece" href="code-verification/demo.html" style="--l:2;--h:3;--m:620px" data-q="Mon code est-il bon, et quel casier s’ouvre ?">Code à 6 chiffres</a>
+<a class="piece" href="filter-chips/demo.html" style="--l:1;--h:4;--m:620px" data-q="Qu&#x27;est-ce que je suis en train de filtrer, et combien de résultats restent ?">Filtres en pastilles et vues enregistrées</a>
+<a class="piece" href="setup-wizard/demo.html" style="--l:1;--h:4;--m:597px" data-q="Comment régler l’outil à la première ouverture, sans tout demander d’un coup ?">Assistant de configuration</a>
+<a class="piece" href="bottom-sheet/demo.html" style="--l:1;--h:3;--m:460px" data-tel data-vise=".sheet" data-q="Un panneau monte du bas de l&#x27;écran ; on le tire par sa poignée et il s&#x27;arrête à mi-hauteur ou en plein écran.">Feuille du bas déplaçable</a>
+<a class="piece" href="dual-range/demo.html" style="--l:1;--h:4;--m:505px" data-q="Combien de résultats restent dans ma fourchette, et qu’est-ce qu’elle écarte ?">Plage à deux curseurs</a>
+<a class="piece" href="swipe-actions/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".swa-row:nth-child(2)" data-q="On glisse une ligne de liste vers la gauche pour révéler ses actions (archiver, supprimer). Relâchée après la moitié, elle reste ouverte ; une seule ligne ouverte à la fois.">Actions au glissement</a>
+<a class="piece" href="password-criteria/demo.html" style="--l:1;--h:4;--m:620px" data-q="Mon mot de passe sera-t-il accepté ?">Mot de passe avec critères</a>
+<a class="piece" href="confirm-destructive/demo.html" style="--l:1;--h:3;--m:419px" data-q="Qu’est-ce que je perds exactement si je confirme ?">Confirmation de suppression</a>
+<a class="piece" href="corner-cutout-card/demo.html" style="--l:1;--h:2;--m:324px" data-q="Comment loger une validation ou une croix de fermeture dans le coin d&#x27;une carte sans casser sa silhouette ?">Carte à encoche d&#x27;angle</a>
+</div>
+<a class="bouton suite" href="#famille-saisir-et-agir">Voir les 23</a>
+</section>
+<section class="famille tard" id="famille-se-reperer-et-naviguer" aria-labelledby="h-se-reperer-et-naviguer" style="--fond:#7fe3be;--r:21">
+<h2 id="h-se-reperer-et-naviguer">Se repérer et naviguer <span>16</span></h2>
+<p>Savoir où l’on est, revenir, retrouver une action.</p>
+<div class="grille">
+<a class="piece" href="pagination-load-more/demo.html" style="--l:1;--h:5;--m:620px" data-q="Combien en ai-je vu, combien reste-t-il, et où commence la suite ?">Afficher plus sans perdre sa place</a>
+<a class="piece" href="indexed-list/demo.html" style="--l:1;--h:5;--m:760px" data-defile data-tel data-vise=".ix-letters" data-q="Une longue liste triée avec des en-têtes de lettre collants et une colonne A–Z sur le côté : on glisse le pouce dessus pour sauter à la lettre voulue.">Liste avec index alphabétique</a>
+<a class="piece" href="smooth-accordion/demo.html" style="--l:1;--h:2;--m:324px" data-q="Le contenu se déplie avec une hauteur animée par le navigateur, sans saut, et le chevron pivote. Un seul élément ouvert à la fois (attribut name).">Accordéon fluide</a>
+<a class="piece" href="stepper/demo.html" style="--l:1;--h:2;--m:230px" data-q="Une rangée de pastilles numérotées montre où l&#x27;on en est dans un parcours : étapes faites (cochées), étape en cours, étapes à venir.">Indicateur d&#x27;étapes</a>
+<a class="piece" href="collapsible-sidebar/demo.html" style="--l:2;--h:3;--m:460px" data-q="La navigation d&#x27;un outil sur le côté, en sections nommées, avec la page courante visible ; repliée, elle ne garde que les icônes. Sur téléphone, elle s&#x27;ouvre par-dessus le contenu.">Barre latérale repliable</a>
+<a class="piece" href="notch-dock/demo.html" style="--l:1;--h:3;--m:400px" data-q="Comment garder une navigation latérale expressive et soudée au bord sans manger la largeur utile ?">Dock latéral en encoche</a>
+<a class="piece" href="hide-on-scroll-header/demo.html" style="--l:1;--h:3;--m:460px" data-defile data-tel data-vise=".hd" data-q="L&#x27;en-tête disparaît quand on descend pour laisser la place au contenu, et revient dès qu&#x27;on remonte un peu.">En-tête qui se cache au défilement</a>
+<a class="piece" href="shared-element-transition/demo.html" style="--l:1;--h:3;--m:620px" data-q="Une vignette se transforme en page détaillée au lieu de disparaître : l&#x27;image s&#x27;agrandit jusqu&#x27;à sa nouvelle place.">Transition d&#x27;élément partagé</a>
+<a class="piece" href="bottom-tab-bar/demo.html" style="--l:1;--h:3;--m:460px" data-defile data-tel data-vise=".tabbar" data-q="La navigation principale d&#x27;une application mobile : trois à cinq destinations en bas de l&#x27;écran, à portée de pouce, avec l&#x27;onglet courant marqué et un badge de compteur.">Barre d&#x27;onglets du bas</a>
+<a class="piece" href="breadcrumb-trail/demo.html" style="--l:2;--h:3;--m:620px" data-q="Où suis-je, et comment remonter ?">Fil d&#x27;Ariane repliable</a>
+<a class="piece" href="segmented-control/demo.html" style="--l:1;--h:2;--m:232px" data-q="Quelle vue est affichée, et quelles sont les autres ?">Contrôle segmenté</a>
+<a class="piece" href="mega-menu/demo.html" style="--l:2;--h:3;--m:460px" data-q="Où se trouve ce que je cherche dans un grand site ?">Méga-menu</a>
+<a class="piece" href="sliding-tab-indicator/demo.html" style="--l:1;--h:2;--m:242px" data-q="Le soulignement de l&#x27;onglet actif glisse et s&#x27;étire jusqu&#x27;au nouvel onglet.">Indicateur d&#x27;onglet qui glisse</a>
+<a class="piece" href="reading-progress/demo.html" style="--l:1;--h:3;--m:460px" data-defile data-q="Une fine barre en haut de la page indique où on en est dans l&#x27;article.">Barre de progression de lecture</a>
+<a class="piece" href="reading-map/demo.html" style="--l:1;--h:4;--m:519px" data-defile data-q="Où suis-je dans ce long document, et que reste-t-il ?">Sommaire qui suit la lecture</a>
+<a class="piece" href="command-palette/demo.html" style="--l:2;--h:3;--m:460px" data-q="Ctrl + K ouvre une boîte de recherche qui liste pages et actions ; on tape quelques lettres, on choisit aux flèches et Entrée lance.">Palette de commandes</a>
+</div>
+<a class="bouton suite" href="#famille-se-reperer-et-naviguer">Voir les 16</a>
+</section>
+<section class="famille tard" id="famille-informer-d-un-etat" aria-labelledby="h-informer-d-un-etat" style="--fond:#ff9466;--r:17">
+<h2 id="h-informer-d-un-etat">Informer d’un état <span>12</span></h2>
+<p>Hors ligne, enregistré, en retard, annulable : dire ce qui se passe.</p>
+<div class="grille">
+<a class="piece" href="session-timeout/demo.html" style="--l:1;--h:4;--m:620px" data-q="Vais-je perdre ce que je suis en train d&#x27;écrire ?">Fin de session annoncée sans perdre la saisie</a>
+<a class="piece" href="pwa-install-prompt/demo.html" style="--l:1;--h:3;--m:420px" data-tel data-vise=".pi" data-q="Un encart discret propose d&#x27;installer l&#x27;application sur l&#x27;écran d&#x27;accueil, au bon moment (après quelques visites), avec les instructions adaptées sur iPhone.">Invitation à installer l&#x27;application</a>
+<a class="piece" href="toast-stack/demo.html" style="--l:1;--h:3;--m:420px" data-q="Qu&#x27;est-ce qui vient de se passer, et puis-je revenir en arrière ?">Pile de notifications éphémères</a>
+<a class="piece" href="inline-alert/demo.html" style="--l:1;--h:5;--m:620px" data-q="Qu&#x27;est-ce qui bloque, et qu&#x27;est-ce qui peut attendre ?">Messages dans la page à quatre niveaux</a>
+<a class="piece" href="snackbar-undo/demo.html" style="--l:1;--h:2;--m:320px" data-tel data-vise=".sb" data-q="Après une action, un court message en bas de l&#x27;écran confirme ce qui s&#x27;est passé et propose « Annuler » pendant quelques secondes.">Message éphémère avec annulation</a>
+<a class="piece" href="notification-inbox/demo.html" style="--l:2;--h:4;--m:620px" data-q="Qu&#x27;est-ce qui demande mon attention, et qu&#x27;ai-je déjà vu ?">Boîte de réception de notifications</a>
+<a class="piece" href="save-status/demo.html" style="--l:1;--h:4;--m:620px" data-q="Ce que je viens d&#x27;écrire est-il bien parti ?">État d&#x27;enregistrement avec reprise</a>
+<a class="piece" href="skeleton-empty-states/demo.html" style="--l:1;--h:4;--m:569px" data-q="Le chargement est-il en cours, terminé sans résultat ou en échec ?">Squelettes de chargement et états vides</a>
+<a class="piece" href="data-freshness/demo.html" style="--l:1;--h:2;--m:234px" data-q="Est-ce que je peux me fier à ce chiffre en ce moment ?">Badge de fraîcheur des données</a>
+<a class="piece" href="live-activity-pill/demo.html" style="--l:1;--h:2;--m:300px" data-q="Où en est ce qui se passe en ce moment, sans ouvrir l&#x27;application ?">Pastille d&#x27;activité en cours</a>
+<a class="piece" href="onboarding-checklist/demo.html" style="--l:2;--h:4;--m:620px" data-q="Que me reste-t-il à faire pour bien démarrer ?">Liste de démarrage</a>
+<a class="piece" href="offline-banner/demo.html" style="--l:1;--h:3;--m:400px" data-tel data-vise=".off" data-q="Un bandeau dit clairement que la connexion est perdue, combien d&#x27;actions attendent d&#x27;être envoyées, puis confirme le retour en ligne.">Bandeau hors ligne</a>
+</div>
+<a class="bouton suite" href="#famille-informer-d-un-etat">Voir les 12</a>
+</section>
+<section class="famille tard" id="famille-donner-du-caractere" aria-labelledby="h-donner-du-caractere" style="--fond:#ffa6cf;--r:14">
+<h2 id="h-donner-du-caractere">Donner du caractère <span>11</span></h2>
+<p>Du mouvement qui sert le contenu, et qui sait s’arrêter.</p>
+<div class="grille">
+<a class="piece" href="tilt-card/demo.html" style="--l:1;--h:3;--m:311px" data-q="La carte pivote de quelques degrés pour suivre le curseur, avec un reflet lumineux qui glisse à sa surface.">Carte inclinée en 3D</a>
+<a class="piece" href="marquee/demo.html" style="--l:2;--h:2;--m:352px" data-q="Une bande de logos ou de mots défile en boucle, sans couture visible.">Défilement infini de logos</a>
+<a class="piece" href="scroll-text-reveal/demo.html" style="--l:1;--h:3;--m:460px" data-defile data-q="Un paragraphe s&#x27;éclaire mot après mot au rythme du défilement, du gris vers la couleur du texte.">Texte révélé mot à mot</a>
+<a class="piece" href="text-scramble/demo.html" style="--l:1;--h:2;--m:230px" data-q="Les lettres défilent au hasard puis se figent une à une sur le bon mot.">Texte qui se décode</a>
+<a class="piece" href="parallax-layers/demo.html" style="--l:2;--h:3;--m:400px" data-defile data-q="Plusieurs plans d&#x27;une même scène avancent à des vitesses différentes pendant le défilement et créent de la profondeur.">Parallaxe multicouche</a>
+<a class="piece" href="rotating-words/demo.html" style="--l:1;--h:2;--m:267px" data-q="Dans une phrase fixe, un mot glisse vers le haut et laisse la place au suivant, en boucle toutes les 2,2 s. La largeur réservée est celle du mot le plus long : la phrase ne saute pas.">Mot qui change dans une phrase</a>
+<a class="piece" href="ink-proof/demo.html" style="--l:1;--h:5;--m:620px" data-q="Que produit la superposition de deux encres ?">Épreuve deux encres</a>
+<a class="piece" href="gooey-menu/demo.html" style="--l:1;--h:3;--m:400px" data-q="Comment donner à une action phare une sensation liquide organique (tension de surface) sans dégrader la lisibilité ?">Menu goutte (Liquid Design / Metaballs)</a>
+<a class="piece" href="pinned-horizontal-scroll/demo.html" style="--l:2;--h:3;--m:460px" data-defile data-q="La section reste en place pendant que son contenu glisse de côté au fil du défilement vertical.">Section épinglée qui défile à l&#x27;horizontale</a>
+<a class="piece" href="scroll-reveal/demo.html" style="--l:1;--h:3;--m:460px" data-defile data-q="Les blocs apparaissent en fondu et remontent de quelques pixels quand ils entrent à l&#x27;écran.">Apparition au défilement</a>
+<a class="piece" href="spotlight-card/demo.html" style="--l:2;--h:2;--m:525px" data-q="Une lumière douce suit le curseur et éclaire la bordure des cartes voisines, comme une lampe qu&#x27;on promène sur une grille.">Projecteur sur cartes</a>
+</div>
+<a class="bouton suite" href="#famille-donner-du-caractere">Voir les 11</a>
+</section>
+<section class="famille tard" id="famille-ecrans-complets" aria-labelledby="h-ecrans-complets" style="--fond:#ffdf70;--r:20">
+<h2 id="h-ecrans-complets">Écrans complets <span>8</span></h2>
+<p>Des pages entières à brancher sur vos couleurs.</p>
+<div class="grille large">
+<a class="piece" href="chat-layout/demo.html" style="--l:1;--h:4;--m:620px" data-q="La mise en page d&#x27;un assistant conversationnel : historique des conversations à gauche, fil au centre sur une colonne de lecture, champ de saisie collé en bas et aligné sur le fil.">Interface de conversation</a>
+<a class="piece" href="settings-page/demo.html" style="--l:1;--h:4;--m:567px" data-q="Où se règle ceci, et qu&#x27;est-ce qui a changé ?">Page de réglages</a>
+<a class="piece" href="map-list-split/demo.html" style="--l:1;--h:5;--m:620px" data-q="Qu&#x27;est-ce qui est près de moi, et lequel choisir ?">Carte et liste côte à côte</a>
+<a class="piece" href="sign-in-screen/demo.html" style="--l:1;--h:5;--m:620px" data-q="Pourquoi me demande-t-on de me connecter, et que se passe-t-il après ?">Écran de connexion qui garde la demande</a>
+<a class="piece" href="order-summary/demo.html" style="--l:1;--h:5;--m:620px" data-q="Combien vais-je payer, et pour quoi exactement ?">Récapitulatif avant paiement</a>
+<a class="piece" href="search-results/demo.html" style="--l:1;--h:5;--m:620px" data-q="Qu&#x27;est-ce qui répond à mes critères, et lequel lâcher s&#x27;il n&#x27;y a rien ?">Résultats de recherche avec sortie de zéro</a>
+<a class="piece" href="pricing-comparison/demo.html" style="--l:1;--h:5;--m:620px" data-q="Quelle formule me coûte le moins, avec mon usage à moi ?">Comparaison de formules selon l&#x27;usage</a>
+<a class="piece" href="not-found-page/demo.html" style="--l:1;--h:5;--m:620px" data-q="Jusqu&#x27;où mon adresse était-elle bonne, et où aller maintenant ?">Page introuvable qui montre où le lien casse</a>
+</div>
+</section>
+<section class="famille tard" id="famille-hero" aria-labelledby="h-hero" style="--fond:#bfe3c8;--r:23">
+<h2 id="h-hero">Premiers écrans (hero) <span>10</span></h2>
+<p>Le premier écran d’un site : une idée, une preuve, une action.</p>
+<div class="grille large">
+<a class="piece" href="squelettes/hero-centre/demo.html" style="--l:1;--h:5;--m:609px" data-q="Le titre et l’action au milieu, le produit en grand dessous.">Hero centré</a>
+<a class="piece" href="squelettes/hero-scinde/demo.html" style="--l:1;--h:5;--m:620px" data-q="Le texte d’un côté, l’image de l’autre, jamais l’un sur l’autre.">Hero en deux colonnes</a>
+<a class="piece" href="squelettes/hero-plein-cadre/demo.html" style="--l:1;--h:4;--m:620px" data-q="Une photo occupe tout l’écran, le texte se pose en bas à gauche.">Hero plein cadre</a>
+<a class="piece" href="squelettes/hero-produit/demo.html" style="--l:1;--h:4;--m:580px" data-q="La capture du produit monte depuis le bas et donne envie de défiler.">Hero avec produit qui dépasse</a>
+<a class="piece" href="squelettes/hero-recherche/demo.html" style="--l:1;--h:3;--m:486px" data-q="Le champ de recherche est l’action principale, avec trois exemples.">Hero avec recherche</a>
+<a class="piece" href="squelettes/hero-formulaire/demo.html" style="--l:1;--h:5;--m:620px" data-q="La demande se fait dès le premier écran, sans page de plus.">Hero avec formulaire</a>
+<a class="piece" href="squelettes/hero-typographique/demo.html" style="--l:1;--h:4;--m:410px" data-q="Aucune image : le titre remplit la largeur et porte tout.">Hero tout en lettres</a>
+<a class="piece" href="squelettes/hero-preuve/demo.html" style="--l:1;--h:5;--m:620px" data-q="Une citation réelle ouvre la page, les faits vérifiables la ferment.">Hero par la preuve</a>
+<a class="piece" href="squelettes/hero-mosaique/demo.html" style="--l:1;--h:5;--m:620px" data-q="Le texte occupe une case parmi des images de tailles différentes.">Hero en mosaïque</a>
+<a class="piece" href="squelettes/hero-avant-apres/demo.html" style="--l:1;--h:5;--m:585px" data-q="Un curseur sépare les deux états : la personne vérifie elle-même.">Hero avant / après</a>
+</div>
+</section>
+<section class="famille tard" id="famille-barre-de-navigation" aria-labelledby="h-barre-de-navigation" style="--fond:#c9c2ff;--r:21">
+<h2 id="h-barre-de-navigation">Barres de navigation <span>10</span></h2>
+<p>En haut de la page, du site vitrine à la boutique.</p>
+<div class="grille large">
+<a class="piece" href="squelettes/nav-classique/demo.html" style="--l:1;--h:4;--m:559px" data-vise=".barre" data-q="Le nom à gauche, les liens à droite. Tout le monde la comprend.">Barre classique</a>
+<a class="piece" href="squelettes/nav-centree/demo.html" style="--l:1;--h:4;--m:535px" data-vise=".barre" data-q="Le nom trône au milieu, les liens et les outils l’entourent.">Barre à logo central</a>
+<a class="piece" href="squelettes/nav-action/demo.html" style="--l:1;--h:4;--m:559px" data-vise=".barre" data-q="Une seule action pleine au bout de la barre, la connexion en simple lien.">Barre avec action</a>
+<a class="piece" href="squelettes/nav-panneau/demo.html" style="--l:1;--h:4;--m:559px" data-vise=".barre" data-q="Un clic ouvre un panneau large, rangé en colonnes titrées.">Barre à grand panneau</a>
+<a class="piece" href="squelettes/nav-recherche/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".barre" data-q="La recherche tient le centre, les rayons défilent dessous.">Barre de recherche centrale</a>
+<a class="piece" href="squelettes/nav-deux-etages/demo.html" style="--l:1;--h:4;--m:582px" data-vise=".barre" data-q="Une ligne fine pour les infos pratiques, une barre pour naviguer.">Barre à deux étages</a>
+<a class="piece" href="squelettes/nav-flottante/demo.html" style="--l:1;--h:4;--m:524px" data-vise=".barre" data-q="La barre se détache et flotte au-dessus d’un fond fort.">Barre flottante</a>
+<a class="piece" href="squelettes/nav-ancres/demo.html" style="--l:1;--h:4;--m:610px" data-vise=".barre" data-q="Une seconde ligne liste les parties de la page et marque celle qu’on lit.">Barre de chapitres</a>
+<a class="piece" href="squelettes/nav-onglets/demo.html" style="--l:1;--h:4;--m:576px" data-vise=".barre" data-q="Où je suis en haut, ce que je peux y faire en onglets dessous.">Barre d’application</a>
+<a class="piece" href="squelettes/nav-plein-ecran/demo.html" style="--l:1;--h:4;--m:535px" data-vise=".barre" data-q="Le menu recouvre tout et devient un moment à part.">Menu plein écran</a>
+</div>
+</section>
+<section class="famille tard" id="famille-barre-laterale" aria-labelledby="h-barre-laterale" style="--fond:#ffd0a8;--r:21">
+<h2 id="h-barre-laterale">Barres latérales <span>10</span></h2>
+<p>Pour les outils : beaucoup de sections, toujours visibles.</p>
+<div class="grille large">
+<a class="piece" href="squelettes/laterale-simple/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="Une icône et un mot par ligne, la page courante en plein.">Latérale simple</a>
+<a class="piece" href="squelettes/laterale-icones/demo.html" style="--l:1;--h:4;--m:534px" data-vise=".cote" data-q="Une colonne étroite, l’icône au-dessus de son mot.">Rail d’icônes</a>
+<a class="piece" href="squelettes/laterale-repliable/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="La personne choisit : des mots pour apprendre, des icônes pour gagner de la place.">Latérale repliable</a>
+<a class="piece" href="squelettes/laterale-groupes/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="Les sections se rangent par fréquence ou par métier, sous un petit titre.">Latérale à groupes</a>
+<a class="piece" href="squelettes/laterale-arbre/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="Des dossiers dans des dossiers, dépliés à la demande.">Latérale en arbre</a>
+<a class="piece" href="squelettes/laterale-double/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="Une première colonne choisit l’espace, la seconde ses pages.">Double latérale</a>
+<a class="piece" href="squelettes/laterale-espaces/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="En haut, l’espace de travail ; en bas, le compte.">Latérale avec choix d’espace</a>
+<a class="piece" href="squelettes/laterale-filtres/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="Les critères à gauche, les résultats à droite, le tri immédiat.">Latérale de filtres</a>
+<a class="piece" href="squelettes/laterale-sommaire/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="Les titres de l’article, avec un repère sur la partie lue.">Sommaire de lecture</a>
+<a class="piece" href="squelettes/laterale-inspecteur/demo.html" style="--l:1;--h:4;--m:620px" data-vise=".cote" data-q="À gauche ce que l’on fait, à droite les réglages de ce qui est choisi.">Inspecteur à droite</a>
+</div>
+</section>
+<section class="famille tard" id="famille-navigation-mobile" aria-labelledby="h-navigation-mobile" style="--fond:#a9e4f2;--r:17">
+<h2 id="h-navigation-mobile">Navigations mobiles <span>10</span></h2>
+<p>Tout sous le pouce. Essayez-les ici, elles réagissent.</p>
+<div class="grille">
+<a class="piece" href="squelettes/mobile-action-centrale/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".plus" data-q="L’action la plus fréquente sort du rang, au centre. Ici, elle ajoute vraiment un plat.">Onglets avec action centrale</a>
+<a class="piece" href="squelettes/mobile-plein-ecran/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise="dialog" data-q="De grands mots, puis les infos pratiques. Chaque mot change la page.">Menu plein écran</a>
+<a class="piece" href="squelettes/mobile-niveaux/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".niveaux" data-q="Un niveau par écran, un retour clair, jamais de menu dans le menu.">Liste à niveaux</a>
+<a class="piece" href="squelettes/mobile-onglets-haut/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".rubriques" data-q="Des rubriques du même rang : on touche le mot ou on fait glisser la page.">Onglets qui défilent</a>
+<a class="piece" href="squelettes/mobile-tiroir/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise="dialog" data-q="Un bouton Menu fait glisser la liste depuis le bord ; on la repousse du doigt.">Tiroir latéral</a>
+<a class="piece" href="squelettes/mobile-onglets/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".bas" data-q="Quatre destinations toujours sous le pouce, et chacune ouvre son écran.">Onglets du bas</a>
+<a class="piece" href="squelettes/mobile-recherche/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".barre form" data-q="Un champ, des raccourcis : la personne sait déjà ce qu’elle veut. La carte suit son choix.">Recherche en premier</a>
+<a class="piece" href="squelettes/mobile-detail/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".collee" data-q="Retour en haut, action et prix en bas : la barre d’onglets disparaît, on ne pense plus qu’à ce choix.">Écran de détail</a>
+<a class="piece" href="squelettes/mobile-bouton-flottant/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise=".flot" data-q="Une action unique flotte au-dessus du contenu et en ouvre trois. Chacune ajoute un souvenir.">Bouton flottant</a>
+<a class="piece" href="squelettes/mobile-feuille/demo.html" style="--l:1;--h:5;--m:760px" data-tel data-vise="dialog" data-q="Le menu monte du bas, là où le pouce se trouve déjà. On la tire pour la fermer.">Feuille du bas</a>
+</div>
+</section>
+<section class="famille tard" id="famille-pied-de-page" aria-labelledby="h-pied-de-page" style="--fond:#f5c4dc;--r:18">
+<h2 id="h-pied-de-page">Pieds de page <span>10</span></h2>
+<p>La fin de la page répond aux dernières questions.</p>
+<div class="grille large">
+<a class="piece" href="squelettes/pied-minimal/demo.html" style="--l:1;--h:2;--m:230px" data-q="Une ligne : qui, comment écrire, le cadre légal.">Pied minimal</a>
+<a class="piece" href="squelettes/pied-colonnes/demo.html" style="--l:1;--h:5;--m:620px" data-q="Les pages rangées par thème, pour qui n’a pas trouvé plus haut.">Pied en colonnes</a>
+<a class="piece" href="squelettes/pied-appel/demo.html" style="--l:1;--h:3;--m:521px" data-q="La page se termine par une invitation, pas par une liste de liens.">Pied avec dernier appel</a>
+<a class="piece" href="squelettes/pied-lettre/demo.html" style="--l:1;--h:3;--m:584px" data-q="Dit la fréquence et le contenu avant de demander l’adresse.">Pied avec infolettre</a>
+<a class="piece" href="squelettes/pied-contact/demo.html" style="--l:1;--h:4;--m:620px" data-q="Trois façons de joindre une vraie personne, avec les horaires.">Pied de contact</a>
+<a class="piece" href="squelettes/pied-grand-nom/demo.html" style="--l:1;--h:3;--m:501px" data-q="Le nom remplit toute la largeur et signe la page.">Pied en grand nom</a>
+<a class="piece" href="squelettes/pied-application/demo.html" style="--l:1;--h:2;--m:242px" data-q="Une ligne discrète : l’état du service et l’aide.">Pied d’application</a>
+<a class="piece" href="squelettes/pied-boutique/demo.html" style="--l:1;--h:4;--m:620px" data-q="Répond d’abord aux quatre craintes de l’acheteur.">Pied de boutique</a>
+<a class="piece" href="squelettes/pied-adresses/demo.html" style="--l:1;--h:4;--m:620px" data-q="Chaque lieu a son horaire et son itinéraire.">Pied à plusieurs adresses</a>
+<a class="piece" href="squelettes/pied-accordeon/demo.html" style="--l:1;--h:4;--m:589px" data-q="Chaque thème se déplie : le pied reste court sur téléphone.">Pied à déplier</a>
+</div>
+</section>
+<!-- fin liste -->
+</main>
+<footer class="nuit"><div class="dodo"></div>
+  <div class="pied"><span class="marque" translate="no"><img src="../assets/site/logo.svg" width="22" height="22" alt="">Agent Skills Suite</span><nav aria-label="Pied de page"><a href="https://github.com/Karmadibsa/agent-skills-suite">GitHub</a><a href="../composants/">Composants</a><a href="../connaissances/">Connaissances</a><a href="../mentions-legales.html">Mentions légales</a></nav></div></footer>
+<p id="annonce" class="toast" role="status"></p>
+<script src="../assets/site/site.js" defer></script>
+<script src="page.js" defer></script>
 </body>
 </html>

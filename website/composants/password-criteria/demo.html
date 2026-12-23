@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Démo — Mot de passe et critères</title>
+  <script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="password.css">
+</head>
+<body>
+  <main class="demo-center">
+    <form class="pwd" data-password data-min="12" data-snippet novalidate aria-label="Créer un mot de passe">
+      <h2>Espace adhérents</h2>
+      <p>Compte fictif : camille.roux@example.org</p>
+      <input type="email" name="email" value="camille.roux@example.org" autocomplete="username" hidden>
+      <label for="pwd-champ">Nouveau mot de passe</label>
+      <div class="pwd-field">
+        <input id="pwd-champ" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" aria-describedby="pwd-regles">
+        <button type="button" class="pwd-show" aria-pressed="false" aria-controls="pwd-champ">Afficher</button>
+      </div>
+      <div class="pwd-ruler" aria-hidden="true"></div>
+      <p class="pwd-count"></p>
+      <ul id="pwd-regles">
+        <li data-rule="length"></li>
+        <li data-rule="common"></li>
+        <li data-rule="name"></li>
+      </ul>
+      <p class="pwd-tip">Aucun symbole imposé. Quatre mots sans rapport entre eux font un bon mot de passe.</p>
+      <button type="submit">Créer le compte</button>
+      <p class="pwd-message" role="status"></p>
+    </form>
+  </main>
+  <script src="password.js"></script>
+</body>
+</html>

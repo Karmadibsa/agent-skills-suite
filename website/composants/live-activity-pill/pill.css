@@ -9,7 +9,7 @@
   --lap-good: var(--ui-success, light-dark(#1e6b45, #7ccb9a));
 }
 
-.lap-shell { width: min(440px, 100%); display: grid; justify-items: center; gap: 14px; font: 400 0.9375rem/1.45 system-ui, sans-serif; color: var(--lap-text); }
+.lap-shell { width: min(440px, 100%); display: grid; justify-items: center; gap: 14px; font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif); color: var(--lap-text); }
 
 .lap-pill {
   width: 100%;
@@ -73,7 +73,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: var(--lap-text);
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .lap-btn-primary { border-color: var(--lap-accent); background: var(--lap-accent); color: var(--lap-accent-text); }

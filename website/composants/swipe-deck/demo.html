@@ -8,23 +8,40 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="deck.css">
+<style>
+.ec { background: var(--ui-bg); } main { display: grid; gap: 22px; justify-items: center; } .entete { display: flex; justify-content: space-between; align-items: center; width: 100%; } .garde { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 22px; background: var(--ui-text); color: var(--ui-on-text); font-weight: 700; } .garde svg { fill: currentColor; } .deck { width: min(100%, 360px); } .bilan { padding: 0 20px; } .bilan h2 { font-size: 28px; color: var(--ui-text); } .bilan ul { margin: 14px 0 20px; padding: 0; list-style: none; font-size: 18px; font-weight: 600; color: var(--ui-text); display: grid; gap: 8px; }
+</style>
 </head>
-<body>
-  <main class="demo-center">
-    <div class="deck" data-swipe-deck data-snippet>
-      <div class="deck-stack" tabindex="0" role="group" aria-label="Activités proposées. Flèche gauche pour passer, flèche droite pour garder.">
-        <article class="deck-card"><span class="deck-art" style="--deck-art: linear-gradient(135deg, #4a4e9c, #a29bfe)"></span><h3>Atelier poterie</h3><p>Samedi 10 h, 2 heures, 6 places.</p></article>
-        <article class="deck-card"><span class="deck-art" style="--deck-art: linear-gradient(135deg, #3c9d5d, #b5e48c)"></span><h3>Balade botanique</h3><p>Dimanche 9 h, 3 kilomètres, débutants.</p></article>
-        <article class="deck-card"><span class="deck-art" style="--deck-art: linear-gradient(135deg, #d9534f, #f0ad4e)"></span><h3>Cours de cuisine</h3><p>Jeudi 18 h 30, cuisine de saison.</p></article>
-      </div>
-      <div class="deck-actions">
-        <button type="button" data-deck="no">Passer</button>
-        <button type="button" data-deck="yes">Garder</button>
-      </div>
-      <p class="demo-hint" data-deck-status role="status">Glissez la carte, ou utilisez les boutons.</p>
-    </div>
-  </main>
-  <script src="deck.js"></script>
+<body class="ec">
+<main>
+<div class="entete"><h1>Ce week-end</h1><span class="garde" id="garde" aria-label="0 sortie gardée"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg><b>0</b></span></div>
+<div class="deck" data-swipe-deck data-snippet>
+<div class="deck-stack" tabindex="0" role="group" aria-label="Sorties proposées. Flèche gauche pour passer, flèche droite pour garder.">
+<article class="deck-card"><span class="deck-art" style="--deck-art: url('../squelettes/images/montagne.svg') center / cover"></span><h2>Nuit au refuge</h2><p>Dimanche, 3 heures de marche</p></article>
+<article class="deck-card"><span class="deck-art" style="--deck-art: url('../squelettes/images/concert.svg') center / cover"></span><h2>Nuit au bord de l’eau</h2><p>Vendredi 19 h, trois groupes</p></article>
+<article class="deck-card"><span class="deck-art" style="--deck-art: url('balade.svg') center / cover"></span><h2>Balade botanique</h2><p>Dimanche 9 h, 3 kilomètres</p></article>
+<article class="deck-card"><span class="deck-art" style="--deck-art: url('cuisine.svg') center / cover"></span><h2>Cours de cuisine</h2><p>Samedi 18 h, 6 places</p></article>
+<article class="deck-card"><span class="deck-art" style="--deck-art: url('poterie.svg') center / cover"></span><h2>Atelier poterie</h2><p>Samedi 10 h, 2 heures</p></article>
+</div>
+<div class="deck-actions"><button type="button" data-deck="no">Passer</button><button type="button" data-deck="yes">Garder</button></div>
+<p class="cache" data-deck-status role="status"></p>
+</div>
+</main>
+<script src="deck.js"></script>
+<script>
+// Démo : on compte les sorties gardées, puis on les récapitule et l'on peut recommencer.
+const $ = (s) => document.querySelector(s), cree = (b, p = {}, ...e) => { const n = Object.assign(document.createElement(b), p); n.append(...e); return n; };
+const pile = $('.deck-stack'), modeles = [...pile.children].map((c) => c.cloneNode(true)), gardees = [];
+$('.deck').addEventListener('deck:choice', (e) => {
+  if (e.detail.choice === 'yes') gardees.push(e.detail.card.querySelector('h2').textContent);
+  $('#garde b').textContent = gardees.length; $('#garde').setAttribute('aria-label', `${gardees.length} sorties gardées`);
+});
+new MutationObserver(() => {
+  const fin = pile.querySelector('.deck-end:not(.bilan)'); if (!fin) return; fin.classList.add('bilan');
+  fin.replaceChildren(cree('h2', { textContent: gardees.length ? 'Votre week-end' : 'Rien cette fois' }), cree('ul', {}, ...gardees.map((n) => cree('li', { textContent: n }))), cree('button', { type: 'button', className: 'grand', textContent: 'Recommencer', onclick: () => { gardees.length = 0; $('#garde b').textContent = 0; pile.replaceChildren(...modeles.map((m) => m.cloneNode(true))); document.querySelectorAll('[data-deck]').forEach((b) => { b.disabled = false; }); pile.focus(); } }));
+}).observe(pile, { childList: true });
+</script>
 </body>
 </html>

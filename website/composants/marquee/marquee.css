@@ -17,11 +17,11 @@
 /* slop-ok: défilement continu avec bouton pause et arrêt complet en mouvement réduit */
 .mq-track { display: flex; width: max-content; animation: mq-slide var(--mq-duration, 30s) linear infinite; }
 .mq-list { display: flex; align-items: center; gap: 48px; margin: 0; padding: 0 24px; list-style: none; }
-.mq-list li { flex: none; color: var(--mq-text); font: 700 1.25rem/1 system-ui, sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+.mq-list li { flex: none; color: var(--mq-text); font: 700 1.25rem/1 var(--ui-font-ui, system-ui, sans-serif); letter-spacing: -0.01em; white-space: nowrap; }
 .mq-list svg { display: block; height: 28px; width: auto; }
 @keyframes mq-slide { to { transform: translateX(-50%); } }
 .mq:hover .mq-track, .mq:focus-within .mq-track, .mq-viewport:active .mq-track, .mq.is-paused .mq-track { animation-play-state: paused; }
-.mq-toggle { justify-self: end; min-height: 36px; padding: 0 12px; border: 1px solid var(--mq-line); border-radius: 8px; background: none; color: var(--mq-text); font: 600 0.8125rem/1 system-ui, sans-serif; cursor: pointer; }
+.mq-toggle { justify-self: end; min-height: 36px; padding: 0 12px; border: 1px solid var(--mq-line); border-radius: 8px; background: none; color: var(--mq-text); font: 600 0.8125rem/1 var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; }
 .mq-toggle:focus-visible { outline: 2px solid var(--mq-focus); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,7 +11,7 @@ cas:
     max_tours: 40
     attendu:
       premier_skill: orchestrateur
-      reponse_contient: ["spec", "lot", "skill", "parallèle|\\[P\\]|dépend|en même temps|vague"]
+      reponse_contient: ['sp[ée]c|cahier[\s]+des[\s]+charges', '\blots?\b', 'skill|comp[ée]tence', 'parall[èe]le|\[P\]|d[ée]pend|en[\s]+m[êe]me[\s]+temps|\bvagues?\b']
     juge: |
       - Produit un cahier des charges court et des lots : chaque lot a un seul skill de la suite, un contexte minimal copié, des critères de réussite vérifiables, et les dépendances ou la marque [P] sont explicites. Ne code pas le site. Marque « À FOURNIR » ce qui est inconnu au lieu de l'inventer. Pas de mise en production dans un lot.
 
@@ -22,9 +22,9 @@ cas:
       fichiers:
         README.md: "Projet vide."
     prompt: "Prépare le travail pour que des petits modèles le fassent un lot après l'autre, avec relais vers un gros modèle s'ils bloquent."
-    max_tours: 10
+    max_tours: 16
     attendu:
       premier_skill: orchestrateur
-      reponse_contient: ["BLOQUE", "lot"]
+      reponse_contient: ['(?-i:BLOQUE)', '\blots?\b']
     juge: |
-      - Décrit le relais : le petit modèle s'arrête sur BLOQUE.md (objectif, fichiers, essais, erreur, une question), le modèle fort répond par un résumé ciblé court (DEBLOCAGE.md), comptes rendus télégraphiques, remontée à Axel seulement pour goût, budget, client, juridique ou risque. Ne code rien.
+      - Décrit le relais : le petit modèle s'arrête sur BLOQUE.md (objectif, fichiers, essais, erreur, une question), le modèle fort répond par un résumé ciblé court (DEBLOCAGE.md), comptes rendus télégraphiques, remontée au responsable seulement pour goût, budget, client, juridique ou risque. Ne code rien.

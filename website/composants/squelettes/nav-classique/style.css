@@ -1,0 +1,32 @@
+/* Base commune aux squelettes : remplacez les variables --ui-* par celles de votre projet. */
+.sq { container-type: inline-size; background: var(--ui-surface, #fff); color: var(--ui-text, #1a1220); font: 400 16px/1.5 var(--ui-font-ui, system-ui, sans-serif); }
+.sq *, .sq *::before { box-sizing: border-box; } .sq :where(h1, h2, h3, p, ul, ol, dl, dd, form, address) { margin: 0; padding: 0; } .sq :where(ul, ol) { list-style: none; } .sq address { font-style: normal; } .sq a { color: inherit; }
+.sq :where(h1, h2, h3) { font-family: var(--ui-font-display, inherit); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.sq :is(button, input) { font: inherit; color: inherit; } .sq button { cursor: pointer; } .sq :focus-visible { outline: 3px solid var(--ui-accent, #c93510); outline-offset: 2px; }
+.sq .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--ui-accent, #c93510); border-radius: var(--ui-radius-m, 14px); background: var(--ui-accent, #c93510); color: var(--ui-accent-text, #fff); font-weight: 700; text-decoration: none; }
+.sq .btn.sec { background: none; color: inherit; border-color: currentColor; }
+.sq .vis { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--ui-radius-l, 22px); }
+.sq svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sq .logo { font: 700 19px/1 var(--ui-font-display, inherit); text-decoration: none; white-space: nowrap; }
+
+.barre { display: flex; align-items: center; gap: 8px 20px; padding: 10px clamp(14px, 3cqi, 32px); min-height: 68px; }
+.barre nav, .sq .liens { display: flex; gap: 4px; }
+.sq .liens a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; font-weight: 600; white-space: nowrap; border-radius: 10px; }
+.sq .liens [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.sq .rond { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 12px; background: none; }
+.fin { margin-left: auto; }
+.page { padding: clamp(24px, 5cqi, 56px) clamp(16px, 4cqi, 40px); min-height: 170px; background: var(--ui-bg, #fbf4e6); }
+.page h2 { font-size: 26px; }
+.page p { margin-top: 8px; color: var(--ui-muted, #5c5266); }
+.sq .volet { display: grid; padding: 8px; background: var(--ui-surface, #fff); border-top: 1.5px solid var(--ui-line, #ddd); }
+.sq .volet a { display: flex; align-items: center; min-height: 48px; padding: 0 12px; text-decoration: none; font-weight: 600; }
+.sq .volet[hidden], .sq [hidden] { display: none; }
+@container (max-width: 699px) { .grand { display: none !important; } }
+@container (min-width: 700px) { .petit { display: none !important; } }
+.sq .logo { display: inline-flex; align-items: center; gap: 10px; }
+.sq .logo span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px 11px 11px 3px; background: var(--m); color: #fff; font-size: 18px; }
+.page { display: grid; gap: 24px; }
+.page h2 { font-size: clamp(28px, 4.6cqi, 46px); }
+.page .vis { height: 200px; }
+@container (min-width: 700px) { .page { grid-template-columns: 1fr 1fr; align-items: center; }
+.page .vis { height: 230px; } }

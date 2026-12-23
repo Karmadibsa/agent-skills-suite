@@ -18,7 +18,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--dv-surface);
   color: var(--dv-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 12px;
 }
@@ -41,7 +41,7 @@
   border-radius: var(--ui-radius-s, 6px);
   background: transparent;
   color: inherit;
-  font: 500 0.875rem/1 system-ui, sans-serif;
+  font: 500 0.875rem/1 var(--ui-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 .dv-sort-btn:hover { background: var(--dv-bg); }
@@ -126,7 +126,7 @@
 @media (max-width: 520px) {
   .dv-axis-head { display: none; }
   .dv-row { grid-template-columns: minmax(0, 1fr) 64px; gap: 6px; }
-  .dv-track { grid-column: 1 / -1; }
+  .dv-track { grid-column: 1 / -1; order: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

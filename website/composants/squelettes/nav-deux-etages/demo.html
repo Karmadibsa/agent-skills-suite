@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre à deux étages</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="utile"><span>Ouvert aujourd’hui jusqu’à 18 h</span><span class="fin"><a href="#">Appeler</a> <a class="grand" href="#">Mon espace</a></span></div>
+<div class="barre"><a class="logo" href="#"><span aria-hidden="true" style="--m:#2f4bd8">V</span>Vauclair</a><nav class="liens grand fin" aria-label="Principale" data-un><a href="#" aria-current="page">Démarches</a><a href="#">Sorties</a><a href="#">Quartiers</a><a href="#">La mairie</a><a href="#">Contact</a></nav><button class="rond petit fin" type="button" data-ouvre="m6" aria-expanded="false" aria-controls="m6" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<nav class="volet petit" id="m6" aria-label="Menu" hidden><a href="#" aria-current="page">Démarches</a><a href="#">Sorties</a><a href="#">Quartiers</a><a href="#">La mairie</a><a href="#">Contact</a></nav>
+<div class="page"><div><h2>La place du marché devient piétonne</h2><p>Le plan et les dates des travaux.</p></div><img class="vis" src="../images/plan.svg" alt="" width="900" height="600"></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Sorties": ["Trois nuits de musique", "Sur le quai Nord, du vendredi au dimanche.", "concert"], "Quartiers": ["Le quai Nord fait peau neuve", "Des arbres, des bancs et une piste cyclable.", "legumes"], "La mairie": ["Le conseil se réunit jeudi", "La séance est ouverte à tous, à 19 h.", "table"], "Contact": ["Une question sur la ville ?", "L’accueil répond de 9 h à 18 h.", "poterie"], "Appeler": ["L’accueil de la mairie", "Ouvert aujourd’hui jusqu’à 18 h."], "Mon espace": ["Mon espace", "Vos démarches en cours.", ["Carte de bibliothèque : prête", "Inscription au marché : reçue"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

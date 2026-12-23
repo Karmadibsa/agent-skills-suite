@@ -1,0 +1,22 @@
+/* La feuille entière reçoit le dépôt ; un fichier refusé reste dans la liste avec sa raison. */
+.drop { width: min(100%, 32rem); padding: clamp(1rem, 4vw, 1.6rem); background: var(--ui-surface, light-dark(#fff, #111B21)); color: var(--ui-text, light-dark(#11161A, #F7F5F0)); outline: 2px dashed var(--ui-muted, light-dark(#46525A, #B9C5CC)); outline-offset: -2px; }
+.drop.is-over { outline: 4px solid var(--ui-accent, light-dark(#C82323, #EAB86B)); outline-offset: -4px; }
+.drop h2 { margin: 0; font: 700 clamp(1.5rem, 6vw, 2rem)/1.15 var(--ui-font-display, Georgia, serif); }
+.drop p { margin: .5rem 0 .9rem; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); }
+.drop input[type="file"] { display: none; }
+.drop button { min-height: 44px; border-radius: var(--ui-radius-s, 6px); font: 700 .9375rem var(--ui-font-ui, system-ui, sans-serif); cursor: pointer; color: inherit; background: transparent; }
+.drop-pick { border: 2px solid currentColor; padding: 0 1.1rem; }
+.drop button:focus-visible { outline: 3px solid var(--ui-accent, light-dark(#C82323, #EAB86B)); outline-offset: 2px; }
+.drop-list { list-style: none; margin: 1.1rem 0 0; padding: 0; }
+.drop-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .8rem; align-items: center; padding: .55rem 0; border-top: 1px solid var(--ui-line, rgba(127,127,127,.25)); }
+.drop-name { font-weight: 700; overflow-wrap: anywhere; }
+.drop-state { grid-column: 1; font-size: .875rem; color: var(--ui-muted, light-dark(#46525A, #B9C5CC)); }
+.drop-list .drop-remove { grid-column: 2; grid-row: 1 / span 2; border: 0; padding: 0 .4rem; min-width: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.drop-bar { grid-column: 1 / -1; height: 4px; margin-top: .4rem; background: var(--ui-line, rgba(127,127,127,.25)); overflow: hidden; }
+.drop-bar span { display: block; height: 100%; background: currentColor; transform-origin: left; transform: scaleX(0); }
+.drop-list .is-error { border-left: 4px solid var(--ui-danger, light-dark(#B42318, #FCA5A5)); padding-left: .8rem; }
+.drop-list .is-error .drop-state { color: var(--ui-danger, light-dark(#B42318, #FCA5A5)); font-weight: 700; }
+.drop .drop-total { margin: .6rem 0 0; padding-top: .8rem; border-top: 3px solid currentColor; color: inherit; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .drop-bar span { transition: transform 180ms linear; }
+}

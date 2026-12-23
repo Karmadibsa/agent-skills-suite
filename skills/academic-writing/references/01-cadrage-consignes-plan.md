@@ -22,6 +22,8 @@ Les poser en une seule liste de questions, pas au fil de l'eau. Lire chaque docu
 
 Chaque phrase prescriptive du sujet et chaque critère de la grille devient une ligne. La matrice vit dans le dépôt (ou un tableur partagé), pas dans la tête de l'auteur.
 
+Lignes d'exemple **fictives** :
+
 | ID | Exigence (citée mot pour mot) | Source | Poids | Section qui y répond | Preuve dans le texte | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
 | EX-01 | « Rappeler la problématique et la continuité avec le livrable précédent » | Sujet §2 | — | 1. Introduction | p. 1–2 | couvert |

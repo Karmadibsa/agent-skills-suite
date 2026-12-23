@@ -2,7 +2,7 @@
 
 ## Cadre Méthodologique & Objectifs
 
-L'analyse de l'existant constitue le pilier fondamental de la phase d'exploration (Discovery). Elle vise à ancrer la conception du produit dans des preuves empiriques issues du terrain plutôt que dans des suppositions théoriques.
+L'analyse de l'existant ouvre la phase d'exploration (*discovery*) : partir de ce qu'on observe plutôt que de ce qu'on suppose.
 
 ### Sources Méthodologiques
 
@@ -14,13 +14,13 @@ L'analyse de l'existant constitue le pilier fondamental de la phase d'exploratio
 
 - DO 01 : Extraire des citations textuelles (verbatim) ou des patterns d'utilisateurs issus de canaux d'écoute spontanés (Reddit, GitHub Issues, Forums spécialisés).
 
-- DO 02 : Identifier systématiquement les solutions de contournement artisanales (tableurs Excel complexes, scripts Bash/Python, carnets physiques) comme preuves irréfutables d'un besoin non satisfait.
+- DO 02 : Identifier systématiquement les solutions de contournement artisanales (tableurs Excel complexes, scripts Bash/Python, carnets physiques) comme indices forts d'un besoin non satisfait.
 
 - DO 03 : Évaluer scrupuleusement la maturité des dépendances et briques Open Source existantes avant de décider de réinventer un composant logiciel.
 
 - DO 04 : Documenter l'écart exact entre ce que le marché propose actuellement et l'angle mort stratégique qu'exploite le produit.
 
-### Interdits Strictement Proscrits (DON'T)
+### À ne pas faire (DON'T)
 
 - DON'T 01 : Ne jamais inventer de données d'étude, de métriques d'engagement, de verbatims d'utilisateurs ou de noms de dépôts GitHub.
 
@@ -57,7 +57,7 @@ L'écosystème Open Source offre un miroir fidèle de la viabilité technique et
 
 - Indicateurs d'activité : Volume d'étoiles (stars), fréquence des commits, réactivité sur les pull requests, date de la dernière release.
 
-- Analyse de caducité : Identifier les projets "Orphelins" (pas de commit depuis > 12 mois avec de nombreuses issues ouvertes). Analyser les motifs d'abandon (complexité de maintenance, obsolélisme de la pile technique, modèle d'hébergement intenable).
+- Analyse de caducité : Identifier les projets "Orphelins" (pas de commit depuis > 12 mois avec de nombreuses issues ouvertes). Analyser les motifs d'abandon (complexité de maintenance, obsolescence de la pile technique, modèle d'hébergement intenable).
 
 #### Exploration des Issues & Discussions
 
@@ -69,7 +69,7 @@ L'écosystème Open Source offre un miroir fidèle de la viabilité technique et
 
 ```
 # Exemple de requêtes de recherche GitHub (À adapter au domaine)
-topic:domain-name stars:>100 pushed:>2023-01-01
+topic:domain-name stars:>100 pushed:>AAAA-MM-JJ   # date d'il y a 12 mois
 is:issue is:open label:"feature request" "pain point"
 is:issue is:closed label:"wontfix"
 ```
@@ -92,7 +92,7 @@ La recherche doit s'articuler autour d'expressions clés de frustration structur
 
 #### Détection des Bricolages Manuels (Workarounds)
 
-La preuve ultime d'un besoin de marché non satisfait réside dans l'existence de systèmes de substitution complexes créés par les utilisateurs :
+Un système de substitution bricolé par les utilisateurs est un des indices les plus forts d'un besoin non satisfait :
 
 - Fichiers Excel ou Google Sheets comportant de multiples macros VBA / AppScripts.
 
@@ -100,9 +100,9 @@ La preuve ultime d'un besoin de marché non satisfait réside dans l'existence d
 
 - Carnets papier, processus manuels papier-crayon ou checklists dispersées.
 
-### 2.3 Matrice d'Analyse Concurrencie & Angles Morts
+### 2.3 Matrice d'analyse concurrentielle et angles morts
 
-L'évaluation de 3 à 5 concurrents (directs ou indirects) doit permettre de dégager l'angle mort exploitable.
+Comparer 3 à 5 concurrents (directs ou indirects) pour trouver l'angle mort exploitable. Le tableau suivant est un **exemple fictif** : le remplacer par les vrais concurrents, avec leurs sources.
 
 | Concurrent | Points Forts | Frustrations Majeures Utilisateurs | Angle Mort Exploitable |
 | --- | --- | --- | --- |
@@ -113,22 +113,20 @@ L'évaluation de 3 à 5 concurrents (directs ou indirects) doit permettre de dé
 
 ## 3. Traçabilité des Sources et Rigueur d'Analyse [N3]
 
-En présence d'outils d'assistance ou d'agents d'IA dans l'élaboration de cette analyse, les règles d'intégrité de la donnée suivantes doivent être appliquées à la lettre :
+Pour une analyse faite avec un assistant IA :
 
-- Absence de Simulation de Données : Il est strictement interdit de générer de faux verbatims, d'inventer des dépôts GitHub inexistants ou de simuler des volumes de recherche non vérifiés.
-
-- Mentions d'Accès Web & Limites : Si l'outil d'analyse ne dispose pas d'un accès web direct au moment de l'exécution, cela doit être explicitement documenté, et les requêtes précises doivent être fournies pour exécution et vérification manuelle par l'équipe.
-
-- Formalisation des Requêtes : Les recherches sur Reddit, GitHub ou Google doivent être documentées sous forme de chaînes de recherche exactes (strings de requête) afin de permettre la reproductibilité des audits.
+- **Rien de simulé** : aucun verbatim, dépôt ou volume de recherche inventé (DON'T 01).
+- **Sans accès web** : l'écrire, et donner les requêtes exactes à exécuter à la main.
+- **Requêtes notées** : garder les chaînes de recherche Reddit, GitHub ou web pour pouvoir rejouer l'analyse.
 
 ## 4. Grille de Validation QA (Quality Assurance)
 
-Avant de valider l'étape de recherche et d'initier la phase de conception fonctionnelle (Document 02), l'analyse doit satisfaire aux 6 points de contrôle suivants :
+Avant de passer à l'évaluation des fonctionnalités (fiche 02), vérifier les 6 points suivants. Une absence constatée et écrite vaut réponse : ne rien fabriquer pour cocher une case.
 
 ```
 [ ] QA-01 : Au moins 3 projets Open Source similaires ou connexes ont été audités (ou l'absence avérée d'alternatives Open Source a été documentée).
-[ ] QA-02 : Les 3 frustrations majeures récurrentes des utilisateurs de solutions existantes ont été clairement identifiées et documentées avec des preuves terrains.
-[ ] QA-03 : Au moins un bricolage manuel (Excel, script, workflow d'outils) a été identifié comme preuve de la valeur d'usage.
+[ ] QA-02 : Les frustrations récurrentes des solutions existantes (viser 3) sont identifiées, avec leurs preuves.
+[ ] QA-03 : Les bricolages manuels (tableur, script, enchaînement d'outils) ont été cherchés ; en citer un, ou noter qu'aucun n'a été trouvé.
 [ ] QA-04 : L'angle mort stratégique (Local-First, Simplicité radicale, Spécialisation métier, etc.) est clairement qualifié et différencié de l'offre actuelle.
 [ ] QA-05 : L'ensemble des verbatims et données techniques provient de sources réelles et vérifiables (aucun fait inventé).
 [ ] QA-06 : Les requêtes d'extraction utilisées sur GitHub/Reddit/Forums sont enregistrées pour re-verification périodique.

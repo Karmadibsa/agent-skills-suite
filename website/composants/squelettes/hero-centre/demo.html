@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero centré</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero centre">
+<h1>Toutes vos plantes arrosées à l’heure</h1>
+<p class="chapo">Un rappel par plante, réglé sur la saison et la pièce où elle vit.</p>
+<div class="actions"><a class="btn" href="#">Ajouter une plante</a><a class="btn sec" href="#">Voir un exemple</a></div>
+<img class="vis large" src="../images/plantes.svg" alt="L’application affiche trois plantes à arroser aujourd’hui" width="900" height="600">
+</div>
+</section>
+
+<script type="application/json" id="suite">{"Ajouter une plante": ["Quelle plante ?", "On règle le rappel pour vous.", {"choix": ["Monstera", "Calathea", "Cactus"], "bouton": "Ajouter", "titre": "Plante ajoutée", "fin": "{} : premier rappel jeudi matin."}], "Voir un exemple": ["Dans un salon plein sud", "Trois plantes, trois rythmes.", ["Monstera : tous les 8 jours", "Calathea : tous les 4 jours", "Cactus : une fois par mois"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

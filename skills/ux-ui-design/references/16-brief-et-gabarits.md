@@ -24,7 +24,7 @@ Cinq lignes, écrites dans la réponse ou dans `docs/spec/`, avant la première 
 2. Matière du sujet : <ce qui est propre à ce produit : photos réelles, données, vocabulaire du métier, objet physique> → la signature visuelle vient de là.
 3. Grille à 1440 px : <ex. 12 colonnes, conteneur 1680 px, hero 7/5 | nav 240 + liste 380 + détail fluide> ; part de largeur visée <≥ 75 % | ≥ 90 %>.
 4. Typo et couleur : titres <famille>, texte <famille>, accent <une couleur, son rôle>, neutres teintés, clair + sombre.
-5. Interdits et preuves : <signatures S1–S33 à éviter en priorité> ; preuves disponibles <réelles et sourcées, ou aucune> ; recette : slop_check 0 « fort » à 1280/1440/1920 + contrôles manuels S13, S15–S17.
+5. Interdits et preuves : <signatures S1–S35 à éviter en priorité> ; preuves disponibles <réelles et sourcées, ou aucune> ; recette : slop_check 0 « fort » à 1280/1440/1920 + contrôles manuels S13, S15–S17.
 ```
 
 Exemple rempli :
@@ -37,13 +37,24 @@ Exemple rempli :
 5. Éviter S3, S8, S9, S18 ; aucune donnée inventée (étiquette « données d'exemple ») ; recette slop_check + clavier.
 ```
 
+### 1.0 Compter la matière avant de dessiner [N5]
+
+Trois listes courtes, avant la grille. La forme de la page en découle, jamais l'inverse :
+
+- **Réel** : ce que la demande et le projet fournissent (nom, prix, lieux, dates, chiffres sourcés, photos).
+- **À montrer** : chaque image et son origine (photo du client, capture du produit qui tourne, composant réel). Une page riche en images ouvre par elles ; une page de mots s'appuie sur la typographie et les faits.
+- **Absent** : les preuves qu'on n'a pas (avis, logos, résultats). Elles n'apparaissent nulle part, et aucune section vide ne les attend.
+
+Nommer ensuite ce que le visiteur vient faire (réserver, comparer, s'inscrire, venir sur place) : les sections répondent à ce geste. La suite « ouverture, trois cartes, étapes, bandeau e-mail » n'est pas un plan.
+
 ### 1.1 Relire le brief avant de coder : le test du choix par défaut
 
 Une comparaison menée en décembre 2026 (même demande, avec et sans skill de design) a montré qu'un brief rempli trop vite donne une page propre mais interchangeable. Avant de coder, relire chaque ligne du brief et se demander : « aurais-je écrit la même chose pour n'importe quel produit du même type ? » Si oui, la remplacer par un choix tiré de la ligne 2 (matière du sujet), et dire dans la réponse ce qui a changé.
 
-Trois règles pour que la page ait un caractère :
+Règles pour que la page ait un caractère :
 
 - **Ouvrir par la chose la plus parlante du sujet.** Le haut de la page montre ce qui n'appartient qu'à ce produit : un petit simulateur, une donnée réelle, un objet du métier. Exemples : pour un service de vélos en libre-service, la disponibilité des stations les plus proches ; pour un outil de devis, un devis qui se calcule pendant qu'on tape. Plutôt qu'un gros chiffre et une grille de cartes de fonctionnalités.
+- **Un premier écran léger.** Une idée, une preuve, une action ; le reste descend. Choisir la famille d'ouverture en fiche 25 et garder la signature que le propriétaire aime déjà.
 - **Une seule audace.** Un seul élément mémorable (typographie, couleur franche, interaction) ; tout le reste discret.
 - **Verrouiller les mots du propriétaire.** Les textes d'identité fournis par le propriétaire (accroche, bio, citations, appels à l'action personnels) restent verrouillés : ne jamais les reformuler silencieusement pour les « rendre plus marketing » (ex. transformer une accroche personnelle en tournure freelance). Toute suggestion doit être marquée **`proposée`** et montrée en **avant / après** pour validation explicite `[N3]`.
 - **Se méfier des styles « IA à la mode ».** En plus des signatures de la fiche 15, les rendus générés se regroupent aujourd'hui autour de quelques looks : fond crème + titre à empattements + accent terre cuite ; fond presque noir + un seul accent vert acide ou vermillon ; mise en page façon journal à filets fins ; kit de cartes SaaS identiques à ombre grise ; étiquette en capitales espacées au-dessus de chaque titre. Chacun peut convenir à un brief qui le demande ; il ne doit jamais être un choix par défaut.
@@ -59,6 +70,7 @@ HTML et CSS sans dépendance, un fichier par gabarit, thème clair et sombre (pr
 | `dashboard.html` | dashboard | Résumé sur une ligne d'en-tête, « à traiter » 4 + tendance 8, répartition, tableau pleine largeur ; 3 zones sur une rangée dès 1680 px | 96 % / 96 % / 97 % |
 | `page-produit.html` | produit | Galerie 7 colonnes qui déborde à gauche + panneau d'achat collant 5 colonnes, caractéristiques sur 2 colonnes, avis en état vide, produits liés | 90 % / 88 % / 73 % |
 | `article-lecture.html` | lecture | Sommaire collant 220 + texte 68 caractères + notes en marge 260, figures qui débordent sur les notes | 66 % / 68 % / 56 % (légitime : type lecture) |
+| `page-liens-rencontre.html` | mobile | Colonne unique de liens : deux actions principales en tuiles, QR code plein écran (fiche 21 §5) | pensée pour 375 px, non mesurée |
 
 Résultat du détecteur sur ces gabarits (Exécuté, décembre 2026) : 0 signal « fort », 0 « à vérifier », en clair et en sombre, avec passe mobile à 390 px.
 

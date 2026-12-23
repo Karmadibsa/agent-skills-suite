@@ -8,30 +8,33 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="indexed.css">
+<style>
+.cadre { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; max-width: 460px; margin-inline: auto; } .cadre h1 { padding: 28px 20px 14px; } .ix { height: 100%; border: 0; border-radius: 0; } .ix li { display: flex; align-items: center; gap: 14px; border: 0; }
+</style>
 </head>
-<body>
-  <main class="demo-center">
-    <div style="width:min(420px,100%)">
-      <div class="ix" data-indexed-list style="--ix-height: 70vh" data-snippet>
-        <div class="ix-scroll" tabindex="0" aria-label="Contacts (noms fictifs)">
-          <section data-letter="A"><h3>A</h3><ul><li>Amandine Robert<small>Bénévole · accueil</small></li><li>Antoine Garnier<small>Trésorier</small></li></ul></section>
-          <section data-letter="B"><h3>B</h3><ul><li>Bastien Morel<small>Logistique</small></li><li>Bérénice Faure<small>Communication</small></li></ul></section>
-          <section data-letter="C"><h3>C</h3><ul><li>Camille Lefèvre<small>Présidente</small></li><li>Chloé André<small>Bénévole · cuisine</small></li><li>Clément Roux<small>Bénévole · montage</small></li></ul></section>
-          <section data-letter="E"><h3>E</h3><ul><li>Élodie Mercier<small>Bénévole · accueil</small></li></ul></section>
-          <section data-letter="F"><h3>F</h3><ul><li>Fanny Blanc<small>Secrétaire</small></li></ul></section>
-          <section data-letter="J"><h3>J</h3><ul><li>Julien Chevalier<small>Bénévole · buvette</small></li><li>Justine Girard<small>Bénévole · billetterie</small></li></ul></section>
-          <section data-letter="L"><h3>L</h3><ul><li>Léa Fontaine<small>Bénévole · accueil</small></li><li>Louis Bonnet<small>Logistique</small></li></ul></section>
-          <section data-letter="M"><h3>M</h3><ul><li>Manon Perrin<small>Communication</small></li><li>Maxime Dupuis<small>Bénévole · montage</small></li></ul></section>
-          <section data-letter="N"><h3>N</h3><ul><li>Nathan Lambert<small>Bénévole · buvette</small></li></ul></section>
-          <section data-letter="P"><h3>P</h3><ul><li>Pauline Henry<small>Bénévole · cuisine</small></li></ul></section>
-          <section data-letter="S"><h3>S</h3><ul><li>Sarah Gauthier<small>Vice-présidente</small></li><li>Simon Rey<small>Bénévole · montage</small></li></ul></section>
-          <section data-letter="T"><h3>T</h3><ul><li>Thomas Caron<small>Bénévole · accueil</small></li></ul></section>
-          <section data-letter="Y"><h3>Y</h3><ul><li>Yanis Collet<small>Bénévole · billetterie</small></li></ul></section>
-        </div>
-      </div>
-    </div>
-  </main>
-  <script src="indexed.js"></script>
+<body class="ec">
+<div class="cadre">
+<h1>L’équipe du festival</h1>
+<div class="ix" data-indexed-list data-snippet>
+<div class="ix-scroll" tabindex="0" role="region" aria-label="Contacts, noms fictifs">
+<section data-letter="A"><h2 class="ix-tete">A</h2><ul><li><span class="tete" style="--c:#ffc2d6" aria-hidden="true">A</span><span>Amandine Robert<small>Accueil</small></span></li><li><span class="tete" style="--c:#cfe3ff" aria-hidden="true">A</span><span>Antoine Garnier<small>Trésorier</small></span></li></ul></section>
+<section data-letter="B"><h2 class="ix-tete">B</h2><ul><li><span class="tete" style="--c:#ffe08a" aria-hidden="true">B</span><span>Bastien Morel<small>Logistique</small></span></li><li><span class="tete" style="--c:#cdebc5" aria-hidden="true">B</span><span>Bérénice Faure<small>Affiches</small></span></li></ul></section>
+<section data-letter="C"><h2 class="ix-tete">C</h2><ul><li><span class="tete" style="--c:#ffd0a8" aria-hidden="true">C</span><span>Camille Lefèvre<small>Présidente</small></span></li><li><span class="tete" style="--c:#ddd0ff" aria-hidden="true">C</span><span>Chloé André<small>Cuisine</small></span></li><li><span class="tete" style="--c:#ffc2d6" aria-hidden="true">C</span><span>Clément Roux<small>Montage</small></span></li></ul></section>
+<section data-letter="E"><h2 class="ix-tete">E</h2><ul><li><span class="tete" style="--c:#cfe3ff" aria-hidden="true">É</span><span>Élodie Mercier<small>Accueil</small></span></li></ul></section>
+<section data-letter="F"><h2 class="ix-tete">F</h2><ul><li><span class="tete" style="--c:#ffe08a" aria-hidden="true">F</span><span>Fanny Blanc<small>Secrétaire</small></span></li></ul></section>
+<section data-letter="J"><h2 class="ix-tete">J</h2><ul><li><span class="tete" style="--c:#cdebc5" aria-hidden="true">J</span><span>Julien Chevalier<small>Buvette</small></span></li><li><span class="tete" style="--c:#ffd0a8" aria-hidden="true">J</span><span>Justine Girard<small>Billetterie</small></span></li></ul></section>
+<section data-letter="L"><h2 class="ix-tete">L</h2><ul><li><span class="tete" style="--c:#ddd0ff" aria-hidden="true">L</span><span>Léa Fontaine<small>Accueil</small></span></li><li><span class="tete" style="--c:#ffc2d6" aria-hidden="true">L</span><span>Louis Bonnet<small>Logistique</small></span></li></ul></section>
+<section data-letter="M"><h2 class="ix-tete">M</h2><ul><li><span class="tete" style="--c:#cfe3ff" aria-hidden="true">M</span><span>Manon Perrin<small>Affiches</small></span></li><li><span class="tete" style="--c:#ffe08a" aria-hidden="true">M</span><span>Maxime Dupuis<small>Montage</small></span></li></ul></section>
+<section data-letter="N"><h2 class="ix-tete">N</h2><ul><li><span class="tete" style="--c:#cdebc5" aria-hidden="true">N</span><span>Nathan Lambert<small>Buvette</small></span></li></ul></section>
+<section data-letter="P"><h2 class="ix-tete">P</h2><ul><li><span class="tete" style="--c:#ffd0a8" aria-hidden="true">P</span><span>Pauline Henry<small>Cuisine</small></span></li></ul></section>
+<section data-letter="S"><h2 class="ix-tete">S</h2><ul><li><span class="tete" style="--c:#ddd0ff" aria-hidden="true">S</span><span>Sarah Gauthier<small>Cuisine</small></span></li><li><span class="tete" style="--c:#ffc2d6" aria-hidden="true">S</span><span>Simon Rey<small>Montage</small></span></li></ul></section>
+<section data-letter="T"><h2 class="ix-tete">T</h2><ul><li><span class="tete" style="--c:#cfe3ff" aria-hidden="true">T</span><span>Thomas Caron<small>Accueil</small></span></li></ul></section>
+<section data-letter="Y"><h2 class="ix-tete">Y</h2><ul><li><span class="tete" style="--c:#ffe08a" aria-hidden="true">Y</span><span>Yanis Collet<small>Billetterie</small></span></li></ul></section>
+</div>
+</div>
+</div>
+<script src="indexed.js"></script>
 </body>
 </html>

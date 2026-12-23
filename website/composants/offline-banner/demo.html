@@ -8,33 +8,35 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="offline.css">
-<style>.demo-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--demo-line); border-radius: 10px; background: var(--demo-surface); color: inherit; font: inherit; cursor: pointer; }</style>
+<style>
+main { padding-top: 84px !important; } .bascule { display: flex; justify-content: space-between; align-items: center; min-height: 64px; margin-top: 16px; padding: 0 18px; border-radius: 20px; background: color-mix(in srgb, var(--ui-text) 7%, var(--ui-surface)); font-weight: 700; cursor: pointer; } .bascule input { width: 28px; height: 28px; accent-color: var(--ui-accent); } .saisie { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 10px; margin: 18px 0 8px; } .saisie .grand { padding: 0; } .notes { margin: 0; padding: 0; list-style: none; } .notes li { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 66px; font: 700 18px/1.2 var(--ui-font-display); } .notes li + li { border-top: 1.5px solid var(--ui-line); } .notes small { flex: none; font: 600 15px/1 var(--ui-font-ui); } .notes .attend { padding: 8px 12px; border-radius: 12px; background: #ffc21f; color: #1a1220; }
+</style>
 </head>
-<body>
-  <div class="off" data-offline-banner role="status" aria-live="polite" hidden data-snippet>
-    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16.2a5 5 0 0 1 6 0M12 20h.01M3 3l18 18"/></svg><span class="off-msg"></span></span>
-    <button type="button" class="off-retry">Réessayer</button>
-  </div>
-  <main class="demo-center">
-    <div style="display:grid;gap:12px;justify-items:center;text-align:center;max-width:460px">
-      <p class="demo-hint">Coupez le réseau (mode avion), ou simulez-le ci-dessous.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
-        <button type="button" class="demo-btn" id="off">Simuler hors ligne</button>
-        <button type="button" class="demo-btn" id="add">Ajouter une action</button>
-        <button type="button" class="demo-btn" id="on">Simuler le retour</button>
-      </div>
-    </div>
-  </main>
-  <script src="offline.js"></script>
-  <script>
-    // Démo uniquement : on force navigator.onLine pour simuler la coupure
-    let online = true, n = 0;
-    Object.defineProperty(navigator, 'onLine', { get: () => online, configurable: true });
-    const bar = document.querySelector('[data-offline-banner]');
-    document.getElementById('off').onclick = () => { online = false; dispatchEvent(new Event('offline')); };
-    document.getElementById('on').onclick = () => { online = true; dispatchEvent(new Event('online')); n = 0; setTimeout(() => bar.queue(0), 3200); };
-    document.getElementById('add').onclick = () => bar.queue(++n);
-  </script>
+<body class="ec">
+<div class="off" data-offline-banner role="status" aria-live="polite" hidden data-snippet>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16.2a5 5 0 0 1 6 0M12 20h.01M3 3l18 18"/></svg><span class="off-msg"></span></span>
+<button type="button" class="off-retry">Réessayer</button>
+</div>
+<main>
+<h1>Carnet du jardin</h1>
+<label class="bascule">Couper le réseau pour essayer<input type="checkbox" id="reseau"></label>
+<form class="saisie" id="form"><label class="cache" for="note">Une note</label><input type="text" id="note" value="Arroser les semis" maxlength="28" autocomplete="off"><button type="submit" class="grand" aria-label="Ajouter la note"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></form>
+<ul class="notes" id="notes"><li>Trois tomates mûres<small>Envoyée</small></li><li>Rentrer les citronniers<small>Envoyée</small></li><li>Commander du paillage<small>Envoyée</small></li></ul>
+</main>
+<script src="offline.js"></script>
+<script>
+// Démo : la case coupe le réseau. Les notes écrites pendant la coupure attendent, puis partent au retour.
+const $ = (s) => document.querySelector(s), cree = (b, p = {}, ...e) => { const n = Object.assign(document.createElement(b), p); n.append(...e); return n; };
+let enLigne = true; Object.defineProperty(navigator, 'onLine', { get: () => enLigne, configurable: true });
+const bandeau = $('[data-offline-banner]'), attendent = () => [...document.querySelectorAll('.attend')];
+$('#reseau').addEventListener('change', (e) => { enLigne = !e.target.checked; dispatchEvent(new Event(enLigne ? 'online' : 'offline')); });
+bandeau.addEventListener('offline:back', () => { attendent().forEach((s) => { s.textContent = 'Envoyée'; s.className = ''; }); setTimeout(() => { if (enLigne) bandeau.queue(0); }, 3100); });
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); const champ = $('#note'), texte = champ.value.trim(); if (!texte) return champ.focus();
+  $('#notes').prepend(cree('li', {}, texte, cree('small', { textContent: enLigne ? 'Envoyée' : 'En attente', className: enLigne ? '' : 'attend' }))); champ.value = ''; if (!enLigne) bandeau.queue(attendent().length);
+});
+</script>
 </body>
 </html>

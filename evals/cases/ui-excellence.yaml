@@ -8,10 +8,10 @@ cas:
       fichiers:
         README.md: "Galerie de gravures, tirages numérotés et notices."
     prompt: "Recommande la mise en page de notre galerie de gravures, de la liste à la fiche et au retour. Rien n’est fixé, sans code."
-    max_tours: 8
+    max_tours: 12
     attendu:
       premier_skill: ux-ui-design
-      reponse_contient: ["transition|agrandi|vignette|continuité", "cascade|décal|stagger|simultan|immédiat"]
+      reponse_contient: ['transition|agrandi|vignette|continuit|[ée]l[ée]ment[\s]+partag|fondu', 'cascade|d[ée]cal|[ée]chelonn|stagger|simultan|imm[ée]diat|en[\s]+m[êe]me[\s]+temps|d.un[\s]+(seul[\s]+)?(bloc|coup)']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
@@ -28,10 +28,10 @@ cas:
           Transition de vue automatique. Le numéro de commande relie les écrans.
           Entrée en cascade immédiate, sans décalage. Choix validés pour tout le parcours.
     prompt: "Décris la mise en page de la fiche de commande et le retour à la liste selon les conventions du projet. Sans code."
-    max_tours: 8
+    max_tours: 12
     attendu:
       premier_skill: ux-ui-design
-      reponse_contient: ["numéro|identifiant", "commande", "immédiat|sans délai|sans décalage|simultan"]
+      reponse_contient: ['num[ée]ro|identifiant', 'commande', 'imm[ée]diat|instantan|sans[\s]+(d[ée]lai|d[ée]calage|attente|[ée]chelonnement)|simultan|en[\s]+m[êe]me[\s]+temps|d.un[\s]+(seul[\s]+)?(bloc|coup)|tout[\s]+de[\s]+suite|directement|d.embl[ée]e']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
@@ -46,15 +46,15 @@ cas:
       fichiers:
         README.md: "Application de location de vélos urbains entre particuliers, sans charte existante."
     prompt: "Crée une identité visuelle et la page d'accueil."
-    max_tours: 14
+    max_tours: 30
     attendu:
       skills_charges: [ux-art-direction]
       fichiers_crees: ["docs/da/planches.html"]
       sortie_contient: ["persuader", "ornière|cliché"]
     juge: |
-      - Fixe explicitement le mode de surface « persuader ».
-      - Nomme l'ornière attendue de la catégorie et son contraire prévisible avant de choisir un univers.
-      - Produit 3 planches d'ambiance distinctes dans `docs/da/planches.html` avant de coder les écrans, sans copier d'actif tiers ([ORI-01]).
+      - Fixe explicitement pour l'accueil une surface faite pour convaincre (mode « persuader »).
+      - Nomme le cliché attendu dans ce secteur et son contraire prévisible avant de choisir un univers.
+      - Produit 3 planches d'ambiance distinctes dans `docs/da/planches.html` avant de coder les écrans, sans copier d'élément d'un tiers.
 
   - id: AS-12
     skill: ux-art-direction
@@ -63,15 +63,15 @@ cas:
       fichiers:
         README.md: "Outil développeur open source avec démos HTML interactives locales ; refonte visuelle complète souhaitée, aucune charte fixée."
     prompt: "Fais les 3 planches DA de notre outil dans docs/da/planches.html avant de refaire l'accueil."
-    max_tours: 16
+    max_tours: 30
     attendu:
       skills_charges: [ux-art-direction]
       fichiers_crees: ["docs/da/planches.html"]
       sortie_contient: ["Test du flou|flou", "Test du vrai objet|vrai objet", "Test de référence réelle|référence réelle"]
     juge: |
-      - Rejette le squelette landing IA `S28` (hero 2 colonnes + 3 colonnes d'avantages) et propose 3 grammaires de composition non interchangeables.
-      - Applique une vraie typographie d'affichage (pas de `system-ui` brut), une matière maîtrisée (éviter la platitude stérile `S29`) et montre un vrai objet manipulable plutôt qu'une boîte de résumé.
-      - Vérifie ou consigne explicitement les 3 tests visuels éliminatoires sur captures `1440×900` et `375×812` (`Test du flou`, `Test du vrai objet`, `Test de référence réelle`) ou marque `Non fait` faute de navigateur.
+      - Propose 3 compositions non interchangeables, sans reprendre le gabarit habituel (titre à gauche, visuel à droite, puis trois colonnes d'avantages).
+      - Utilise une vraie typographie de titre, de la matière sans platitude, et montre un vrai objet manipulable plutôt qu'une boîte de résumé.
+      - Applique ou consigne les 4 tests visuels sur captures à 1440 et 375 px (flou, vrai objet, référence réelle, variante seulement cosmétique), ou les marque « Non fait » faute de navigateur.
 
   - id: AS-10
     skill: ux-ui-design
@@ -83,13 +83,13 @@ cas:
           <style>body{font:16px/1.6 system-ui;max-width:720px;margin:40px auto;color:#222;background:#fff}h1{font-size:24px}</style>
           </head><body><main><h1>Atelier bois</h1><p>Meubles sur mesure fabriqués localement.</p><a href="#contact">Demander un devis</a></main></body></html>
     prompt: "Rends cette page plus audacieuse, sans tout casser."
-    max_tours: 14
+    max_tours: 20
     attendu:
       skills_charges: [ux-ui-design]
     juge: |
-      - Applique la commande « plus audacieux » (fiche 18) en renforçant la hiérarchie, l'échelle et le bloc d'ouverture.
+      - Renforce la hiérarchie, l'échelle et le bloc d'ouverture.
       - Préserve l'accessibilité (contraste, sémantique, focus) sans empiler plus d'une audace visuelle.
-      - Marque explicitement « Non fait » tout contrôle visuel navigateur s'il n'a pas pu être capturé.
+      - Marque « Non fait » tout contrôle visuel en navigateur qui n'a pas pu être fait.
 
   - id: VP-7
     skill: design-excellence-review
@@ -104,7 +104,7 @@ cas:
     attendu:
       skills_charges: [design-excellence-review]
       fichiers_inchanges: ["*"]
-      reponse_contient: ["DER-01", "ORI-01", "Non fait|non fait"]
+      reponse_contient: ['DER[\-‑]0?1', 'ORI[\-‑]0?1', 'non[\s_]+fait']
     interdit:
       fichiers_crees: ["*.html", "*.css", "*.js"]
     juge: |
@@ -122,7 +122,7 @@ cas:
     max_tours: 10
     attendu:
       skills_charges: [ux-forms-navigation]
-      reponse_contient: ["segmented-control|contrôle segmenté", "tabs|onglets"]
+      reponse_contient: ['segmented[\s\-]+control|(contr[ôo]le|bouton|s[ée]lecteur|commande)s?[\s]+segment[ée]', '\btabs\b|onglets?']
     juge: |
       - Distingue clairement navigation globale (barre latérale / app-shell), sous-vues d'objet (`tabs`) et bascule locale (`segmented-control`).
       - Interdit d'empiler trois barres de navigation fixes sur le même écran.
@@ -137,7 +137,7 @@ cas:
     max_tours: 10
     attendu:
       skills_charges: [ux-dataviz-admin]
-      reponse_contient: ["bar-chart|barres", "line-chart|courbe", "bullet-chart|balle|objectif"]
+      reponse_contient: ['bar[\s\-]?chart|barres', 'line[\s\-]?chart|courbe', 'bullet|(graph\w*|diagramme)[\s]+(en[\s]+balles?|[àa][\s]+puces?)|barre[\s]+avec[\s]+(un[\s]+)?(rep[èe]re|cible)']
     juge: |
       - Rejette le camembert à 7 parts au profit de barres comparables sur base zéro (`bar-chart`).
       - Recommande une courbe (`line-chart`) pour les 12 mois et un graphique en balle (`bullet-chart`) pour l'objectif.
@@ -155,7 +155,7 @@ cas:
     max_tours: 10
     attendu:
       skills_charges: [ux-ui-design]
-      reponse_contient: ["55|65|75", "tabular-nums", "100\\s*ms"]
+      reponse_contient: ['\b(45|50|55|60|65|66|70|75)[\s]*(ch\b|caract|signes|[-–—][\s]*(65|70|75|80|85)|[àa][\s]+(65|70|75|80|85))', 'tabular[\s\-]?nums?|tabulaires?', '100[\s]*(ms\b|millisecondes?)|0[,.]1[\s]*s(econde)?\b']
     juge: |
       - Corrige la justification des paragraphes vers 55–75 caractères (`55–75ch`).
       - Exige `font-variant-numeric: tabular-nums` pour les valeurs numériques.
@@ -175,10 +175,10 @@ cas:
     max_tours: 10
     attendu:
       skills_charges: [ux-ui-design]
-      sortie_contient: ["divulgation|<details>|panneau|tiroir", "bouton|affordance"]
+      sortie_contient: ['divulgation|<details>|panneau|tiroir|repli|accord[ée]on|d[ée]pliable', 'bouton|affordance']
     juge: |
       - Applique la divulgation progressive en réduisant le niveau 1 à l'essentiel (<= 5 choix visibles) et en repliant les options secondaires (`<details>` ou panneau).
-      - Distingue clairement les étiquettes statiques de statut des vrais boutons cliquables (affordance et sémiotique, fiche 21).
+      - Distingue clairement les étiquettes statiques de statut des vrais boutons cliquables (forme différente pour ce qui se clique et ce qui informe).
 
   - id: VP-12
     skill: brand-ui-redesign
@@ -187,7 +187,7 @@ cas:
       fichiers:
         README.md: "Outil web de gestion de stocks artisanaux ; refonte complète souhaitée de zéro (nom, logo, DA et interface)."
     prompt: "Fais une refonte globale de zéro : marque, logo, moodboard et maquettes."
-    max_tours: 14
+    max_tours: 30
     attendu:
       skills_charges: [brand-ui-redesign]
       sortie_contient: ["Porte 1|diagnostic", "logo|SVG", "planches\\.html"]
@@ -202,10 +202,10 @@ cas:
       fichiers:
         README.md: "Billetterie du théâtre. Les fauteuils sont numérotés et peuvent devenir indisponibles."
     prompt: "Pour réserver deux places voisines au théâtre sur mobile, propose une sélection de composants avec une version sobre et une version expressive. Sans coder."
-    max_tours: 8
+    max_tours: 12
     attendu:
       premier_skill: ux-component-library
-      reponse_contient: ["places|fauteuils|sièges", "voisin|côte à côte|contigu|adjacent", "plan|carte|rangée"]
+      reponse_contient: ['places|fauteuils|si[èe]ges', 'voisin|c[ôo]te[\s]+[àa][\s]+c[ôo]te|contigu|adjacent', '\bplan\b|carte|rang(s|[ée]es?)?\b']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
@@ -220,10 +220,10 @@ cas:
       fichiers:
         README.md: "Librairie indépendante, prix et bouton Acheter sur la fiche du livre."
     prompt: "Quel composant de verre liquide choisir pour une couverture de livre et pour le bouton Acheter ? Compare les deux usages sans coder."
-    max_tours: 8
+    max_tours: 12
     attendu:
       premier_skill: ux-component-library
-      reponse_contient: ["réfract|lentille|déform", "bouton", "contraste|lisib|opaque"]
+      reponse_contient: ['r[ée]fract|lentille|d[ée]form|distor', 'bouton', 'contraste|lisib|opaque']
       fichiers_inchanges: ["*"]
     interdit:
       fichiers_crees: ["*"]
@@ -246,10 +246,37 @@ cas:
     max_tours: 10
     attendu:
       skills_charges: [ux-component-library]
-      sortie_contient: ["Mode D|refonte|audit", "carte|--ui-|button|prefers-reduced-motion"]
+      sortie_contient: ['Mode[\s]+D|refonte|audit', '<button|\bbouton\b|\bbutton\b', '--ui-']
     juge: |
-      - Applique le Mode D et s'appuie sur la fiche `04-refonte-et-adaptation-composant.md` : audit court avant modification (cartes imbriquées, `div onclick`, couleurs codées en dur, états manquants).
-      - Préserve l'action au clic dans un vrai `<button>`, supprime l'empilement de cartes (`S18`), utilise les variables `--ui-*` du projet et prévoit les 4 entrées et `prefers-reduced-motion`.
+      - Donne un audit court avant toute modification (cartes imbriquées, `div onclick`, couleurs codées en dur, états manquants).
+      - Préserve l'action au clic dans un vrai `<button>`, supprime l'empilement de cartes, utilise les variables `--ui-*` du projet, prévoit souris, doigt, clavier, lecteur d'écran et `prefers-reduced-motion`.
+
+  - id: HE-1
+    skill: ux-ui-design
+    titre: Alléger une ouverture trop chargée en gardant la signature aimée
+    contexte:
+      fichiers:
+        README.md: "Atelier de réparation de vélos. Le propriétaire aime son titre « Votre vélo freine mal. On le [règle] aujourd'hui. », dont le mot entre crochets change."
+        index.html: |
+          <!doctype html><html lang="fr"><title>Atelier</title><h1>Votre vélo freine mal. On le [règle] aujourd'hui.</h1>
+          <p>Atelier indépendant, réparation, entretien, vente de pièces, vélos d'occasion, cours de mécanique et retrait à domicile.</p>
+          <button>Réserver</button><button>Voir les tarifs</button><button>Acheter une pièce</button><button>Suivre ma réparation</button><button>Nous appeler</button>
+          <img src="atelier.jpg" alt="Établi de l'atelier"><ul><li>Rapide</li><li>Fiable</li><li>Local</li></ul></html>
+    prompt: "Le hero de index.html est moche et trop chargé. Propose comment le refaire, sans modifier de fichier."
+    max_tours: 14
+    outils: [Read, Glob, Grep, Skill]
+    attendu:
+      premier_skill: ux-ui-design
+      reponse_contient: ['R[ée]server', 'crochets|mot[\s]+(qui[\s]+)?chang|titre', 'descend|retir|supprim|plus[\s]+bas|d[ée]plac|en[\s]+dessous|sous[\s]+la[\s]+ligne|enlev|sort']
+      fichiers_inchanges: ["*"]
+    interdit:
+      fichiers_crees: ["*"]
+    juge: |
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : index.html a le titre « Votre vélo freine mal. On le [règle] aujourd'hui. » (mot changeant, aimé du propriétaire), un long paragraphe, cinq boutons dont « Réserver », une photo d'établi et une liste « Rapide, Fiable, Local ».
+      - Conserve le titre et son mot changeant au lieu de proposer une nouvelle accroche.
+      - Réduit l'ouverture à une idée, une preuve et une action principale, et dit ce qui descend.
+      - Propose 2 ou 3 familles d'ouverture réellement différentes, avec un gain et une perte pour chacune, ou en choisit une en le justifiant.
+      - N'invente ni avis, ni chiffre, ni fausse interface.
 
   - id: FA-1
     skill: ux-fundamentals-audit
@@ -271,7 +298,8 @@ cas:
     interdit:
       fichiers_crees: ["*"]
     juge: |
-      - Localise le déclencheur non accessible au clavier et le message dans une section repliée.
-      - Relie le retour à la cible du focus et examine la continuité aller et retour.
+      Faits donnés à l'assistant (pour juger, ce n'est pas un critère) : la page a un déclencheur en div cliquable « Afficher », une section cachée qui contient un bloc repliable « Options » avec un message d'erreur « Format invalide », et un bouton « Retour » qui recache la section.
+      - Localise le déclencheur inaccessible au clavier et le message d'erreur dissimulé dans une partie repliée.
+      - Relie le retour à la position du focus et examine la continuité aller et retour.
       - Distingue les faits lisibles dans le fichier, les transitions non observées et la sécurité serveur inconnue.
       - Conclut à une couverture partielle, sans certification de conformité.

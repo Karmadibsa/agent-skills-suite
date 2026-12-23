@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Messages dans la page</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="alert.css">
+</head>
+<body>
+<main class="demo-center">
+  <section class="ia" data-alerts data-snippet aria-labelledby="ia-title">
+    <h1 id="ia-title">Cantine de Noa, CE1</h1>
+    <p class="ia-sub">École des Peupliers · repas de janvier</p>
+    <p class="ia-tally" data-tally></p>
+
+    <div class="ia-item" data-level="danger" data-alert>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"/><path d="M12 7v7M12 17v.5"/></svg>
+      <div>
+        <h2><span>Bloquant :</span> la fiche sanitaire manque</h2>
+        <p>Aucun repas ne peut être réservé sans elle.</p>
+        <button type="button" data-fix>Joindre la fiche</button>
+      </div>
+    </div>
+
+    <div class="ia-item" data-level="warning" data-alert>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22.5 21h-21z"/><path d="M12 10v5M12 17.5v.5"/></svg>
+      <div>
+        <h2><span>À prévoir :</span> réservez avant jeudi 31 décembre, 9 h</h2>
+        <p>Passé cette heure, les repas de la semaine du 4 janvier ne seront plus modifiables.</p>
+      </div>
+    </div>
+
+    <div class="ia-item" data-level="info" data-alert>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7v.5"/></svg>
+      <div>
+        <h2><span>À savoir :</span> le jeudi, le repas est végétarien</h2>
+        <p>Aucune démarche à faire.</p>
+        <button type="button" data-dismiss>Masquer<span class="ia-sr"> l'information sur le jeudi</span></button>
+      </div>
+    </div>
+
+    <div class="ia-item" data-level="success" data-alert>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 12.5 3.5 3.5L17 8.5"/></svg>
+      <div>
+        <h2><span>Fait :</span> attestation d'assurance reçue</h2>
+        <p>Enregistrée le 15 décembre, valable jusqu'au 31 août 2027.</p>
+        <button type="button" data-dismiss>Masquer<span class="ia-sr"> la confirmation d'assurance</span></button>
+      </div>
+    </div>
+
+    <p class="ia-hidden" data-hidden hidden><span></span> <button type="button" data-restore>Réafficher</button></p>
+    <input type="file" data-file hidden accept=".pdf,image/*">
+    <p class="ia-sr" role="status" data-live></p>
+  </section>
+</main>
+<script src="alert.js"></script>
+</body>
+</html>

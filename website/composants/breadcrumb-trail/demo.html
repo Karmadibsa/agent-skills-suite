@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — Fil d'Ariane repliable</title>
+<script>(() => { const sp = new URLSearchParams(location.search); const t = sp.get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = sp.get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="breadcrumb.css">
+<style>.bc-liste { display: grid; gap: 0; margin: 16px 0; padding: 0; list-style: none; } .bc-liste li { padding: 12px 0; border-top: 1px solid var(--ui-line); font-weight: 700; } .bc-leaf button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--ui-accent); color: var(--ui-accent-text); font: 700 16px/1 var(--ui-font-ui); cursor: pointer; }</style>
+</head>
+<body>
+<main class="demo-center">
+  <div class="bc" data-breadcrumb data-snippet>
+    <nav class="bc-nav" aria-label="Fil d'Ariane">
+      <ol>
+        <li data-kind="Accueil"><a href="#archives">Archives</a></li>
+        <li data-kind="Fonds"><a href="#etat-civil">État civil</a></li>
+        <li data-kind="Arrondissement"><a href="#brissac">Brissac</a></li>
+        <li data-kind="Commune"><a href="#saint-orme">Saint-Orme-les-Étangs</a></li>
+        <li data-kind="Série"><a href="#naissances">Naissances</a></li>
+        <li data-kind="Registre"><a href="#registre">1893 – 1902</a></li>
+        <li data-kind="Vue"><a href="#vue-48" aria-current="page">Vue 48 sur 212</a></li>
+      </ol>
+    </nav>
+    <div class="bc-leaf">
+      <h1>Acte de naissance n° 17, avril 1895</h1>
+      <p>Registre tenu à la mairie de Saint-Orme-les-Étangs. Exemple fictif.</p>
+      <div class="bc-act">
+        <p class="bc-margin"><b>N° 17</b> Aubert Louise, Marie<small>Mention en marge : mariée le 3 juin 1919</small></p>
+        <div class="bc-lines">
+          <p>L'an mil huit cent quatre-vingt-quinze, le neuf avril,</p>
+          <p>à dix heures du matin, devant nous, maire,</p>
+          <p>a comparu Jules Aubert, tonnelier, âgé de trente ans,</p>
+          <p>lequel nous a présenté un enfant de sexe féminin…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="breadcrumb.js"></script>
+<script>
+// Démo : chaque niveau montre ce qu'il contient, puis ramène à l'acte.
+(() => {
+  const NIVEAUX = { Archives: ['Les fonds', ['État civil', 'Cadastre', 'Presse ancienne']], 'État civil': ['Les arrondissements', ['Brissac', 'Montferrand', 'Vauclair']], Brissac: ['Les communes', ['Saint-Orme-les-Étangs', 'La Croix-Basse', 'Aubrac-le-Vieux']], 'Saint-Orme-les-Étangs': ['Les séries', ['Naissances', 'Mariages', 'Décès']], Naissances: ['Les registres', ['1883 – 1892', '1893 – 1902', '1903 – 1912']], '1893 – 1902': ['Les vues du registre', ['Vue 47 : mars 1895', 'Vue 48 : avril 1895', 'Vue 49 : mai 1895']] };
+  const feuille = document.querySelector('.bc-leaf'), acte = [...feuille.childNodes], cree = (b, p) => Object.assign(document.createElement(b), p), nav = document.querySelector('.bc-nav');
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.bc a'); if (!a) return; e.preventDefault(); const n = NIVEAUX[a.textContent.trim()];
+    nav.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page');
+    if (!n) return feuille.replaceChildren(...acte);
+    const liste = cree('ul', { className: 'bc-liste' }), retour = cree('button', { type: 'button', textContent: 'Revenir à l’acte', onclick: () => { const der = [...nav.querySelectorAll('a')].pop(); der.click(); der.focus(); } }); liste.append(...n[1].map((x) => cree('li', { textContent: x })));
+    feuille.replaceChildren(cree('h1', { textContent: n[0] }), liste, retour);
+  });
+})();
+</script>
+</body>
+</html>

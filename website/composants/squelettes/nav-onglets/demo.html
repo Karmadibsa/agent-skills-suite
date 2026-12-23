@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre d’application</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="barre"><a class="logo" href="#"><span aria-hidden="true" style="--m:#2f4bd8">A</span>Atelier Nord</a><span class="fil grand">/ Refonte de la boutique</span><div class="fin outils"><a class="rond" href="#" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></a><a class="rond" href="#" aria-label="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a></div></div>
+<nav class="onglets liens" aria-label="Projet" data-un><a href="#" aria-current="page">Aperçu</a><a href="#">Tâches</a><a href="#">Fichiers</a><a href="#">Équipe</a><a href="#">Réglages</a></nav>
+<div class="page"><div><h2>Refonte de la boutique</h2><p>Prochaine étape : valider les photos avant vendredi.</p></div><img class="vis" src="../images/budget.svg" alt="" width="900" height="600"></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Tâches": ["Quatre tâches restantes", "Valider les photos, relire les textes, tester le paiement, prévenir les clients.", "legumes"], "Fichiers": ["Douze photos et trois textes", "Le dernier ajout date de ce matin.", "chaise"], "Équipe": ["Inès, Bilal et Lucie", "Bilal est absent jusqu’à mercredi.", "concert"], "Réglages": ["Le projet est privé", "Seules les trois personnes de l’équipe le voient.", "plan"], "Notifications": ["Deux nouvelles", "", ["Inès a validé la page d’accueil", "Lucie a ajouté trois photos"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

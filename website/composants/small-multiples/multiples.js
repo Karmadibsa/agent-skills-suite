@@ -18,6 +18,8 @@
 
     let scaleMode = 'shared';
     let cursorIdx = PERIODS.length - 1;
+    // Aux extrémités, la période est déjà écrite sous la courbe
+    const midLabel = () => (cursorIdx > 0 && cursorIdx < PERIODS.length - 1 ? PERIODS[cursorIdx] : '');
     const globalMax = 180;
 
     const render = () => {
@@ -48,12 +50,12 @@
             <span class="sm-tile-name">${s.name}</span>
             <span class="sm-tile-val" data-val>${s.values[cursorIdx]}</span>
           </div>
-          <svg class="sm-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
-            <path class="sm-path" pathLength="1" d="${pathD}" fill="none" stroke="var(--sm-series)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg class="sm-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+            <path class="sm-path" d="${pathD}" fill="none" stroke="var(--sm-series)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>
             <line data-line x1="${curPt[0].toFixed(1)}" y1="4" x2="${curPt[0].toFixed(1)}" y2="${h - 4}" stroke="var(--sm-muted)" stroke-width="1" stroke-dasharray="3 3"/>
-            <circle data-dot cx="${curPt[0].toFixed(1)}" cy="${curPt[1].toFixed(1)}" r="3.5" fill="var(--sm-accent)"/>
+            <path data-dot d="M${curPt[0].toFixed(1)} ${curPt[1].toFixed(1)}h.01" stroke="var(--sm-accent)" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
           </svg>
-          <div class="sm-tile-foot"><span>${PERIODS[0]}</span><span data-period>${PERIODS[cursorIdx]}</span><span>${PERIODS[PERIODS.length - 1]}</span></div>`;
+          <div class="sm-tile-foot"><span>${PERIODS[0]}</span><span data-period>${midLabel()}</span><span>${PERIODS[PERIODS.length - 1]}</span></div>`;
 
         const setCursorFromClientX = (clientX) => {
           const svg = tile.querySelector('.sm-svg');
@@ -88,13 +90,12 @@
         const y = h - pad - (s.values[cursorIdx] / localMax) * (h - pad * 2);
 
         tile.querySelector('[data-val]').textContent = String(s.values[cursorIdx]);
-        tile.querySelector('[data-period]').textContent = PERIODS[cursorIdx];
+        tile.querySelector('[data-period]').textContent = midLabel();
         const line = tile.querySelector('[data-line]');
         line.setAttribute('x1', x.toFixed(1));
         line.setAttribute('x2', x.toFixed(1));
         const dot = tile.querySelector('[data-dot]');
-        dot.setAttribute('cx', x.toFixed(1));
-        dot.setAttribute('cy', y.toFixed(1));
+        dot.setAttribute('d', `M${x.toFixed(1)} ${y.toFixed(1)}h.01`);
         tile.setAttribute('aria-label', `${s.name}, ${PERIODS[cursorIdx]} : ${s.values[cursorIdx]} commandes`);
       });
 

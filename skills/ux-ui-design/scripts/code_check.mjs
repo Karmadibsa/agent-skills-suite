@@ -18,7 +18,9 @@
  * Une exception voulue se déclare dans le code, avec sa raison, sur la ligne ou celle du dessus :
  *   transition: stroke-dashoffset 1100ms …; /* slop-ok: le remplissage raconte la progression *\/
  *
- * Usage : node code_check.mjs <fichier|dossier> [autre…] [--json] [--only K4,K5]
+ * Le texte affiché regroupe les constats « à vérifier » par règle et montre les cinq plus utiles ; --tout liste chaque ligne.
+ *
+ * Usage : node code_check.mjs <fichier|dossier> [autre…] [--json] [--tout] [--only K4,K5]
  * Code de sortie : 0 sans constat « fort », 1 sinon, 2 erreur d'usage.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -26,30 +28,32 @@ import { join, extname, relative } from 'node:path';
 
 const args = process.argv.slice(2);
 if (!args.length || args.includes('--help')) {
-  console.log('Usage : node code_check.mjs <fichier|dossier> [autre…] [--json] [--only K4,K5]');
+  console.log('Usage : node code_check.mjs <fichier|dossier> [autre…] [--json] [--tout] [--only K4,K5]');
   process.exit(args.length ? 0 : 2);
 }
 const JSON_OUT = args.includes('--json');
+const ALL = args.includes('--tout');
 const onlyIdx = args.indexOf('--only');
 const ONLY = onlyIdx >= 0 ? new Set(args[onlyIdx + 1].split(',')) : null;
 const targets = args.filter((a, i) => !a.startsWith('--') && !(onlyIdx >= 0 && i === onlyIdx + 1));
 
 const EXT = new Set(['.css', '.scss', '.html', '.htm', '.jsx', '.tsx', '.vue', '.svelte']);
-const SKIP = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'out', 'coverage', 'vendor']);
+const SKIP = new Set(['node_modules', '.git', 'dist', 'build', '.next', 'out', 'coverage', 'vendor', 'playwright-report', 'test-results']);
 const files = [];
 const walk = (p) => {
   const st = statSync(p);
-  if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f)) walk(join(p, f)); }
+  if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f) && !f.startsWith('.')) walk(join(p, f)); }
   else if (EXT.has(extname(p).toLowerCase())) files.push(p);
 };
 targets.forEach(walk);
 
 const findings = [];
+const exempted = []; // constats tus par « slop-ok » : comptés, jamais cachés
 const add = (id, sev, file, line, excerpt, msg, raw) => {
   if (ONLY && !ONLY.has(id)) return;
   const lines = raw.split('\n');
-  if (/slop-ok/i.test(lines[line - 1] || '') || /slop-ok/i.test(lines[line - 2] || '')) return;
-  findings.push({ id, severity: sev, file: relative(process.cwd(), file), line, excerpt: excerpt.trim().slice(0, 110), message: msg });
+  if (/slop-ok/i.test(lines[line - 1] || '') || /slop-ok/i.test(lines[line - 2] || '')) { exempted.push({ id, severity: sev, file: relative(process.cwd(), file), line }); return; }
+  findings.push({ id, severity: sev, file: relative(process.cwd(), file), line, excerpt: excerpt.trim().replace(/\s+/g, ' ').slice(0, 110), message: msg });
 };
 
 const ms = (v) => (/ms$/.test(v) ? parseFloat(v) : parseFloat(v) * 1000);
@@ -72,6 +76,18 @@ function motionTimes(prop, value) {
 }
 const px = (v) => { const n = parseFloat(v); if (/rem$|em$/.test(v)) return n * 16; if (/px$/.test(v)) return n; return NaN; };
 const TEXT_SEL = /(^|[\s,>+~])(body|p|li|dd|td|th|blockquote|figcaption|label)(?![\w-])(?![^,]*::?(before|after|marker))/;
+// K10 se juge à la fin : un titre qui reçoit le focus par programme (tabindex="-1") n'est pas une commande,
+// et un anneau :focus-visible peut être défini pour tout le projet dans un autre fichier.
+const focusRemoved = [];
+const programmatic = new Set();
+let globalFocusRing = false;
+const lastPart = (sel) => sel.trim().split(/[\s>+~]+/).pop().replace(/:focus(-visible|-within)?\b/g, '');
+const isProgrammatic = (sel) => sel.split(',').every((s) => {
+  const part = lastPart(s);
+  if (/tabindex=["']?-1/i.test(part)) return true;
+  const names = part.match(/^[a-z][\w-]*|[.#][\w-]+|\[[\w-]+/gi) || [];
+  return names.some((n) => programmatic.has(n.replace('[', '@')));
+});
 let motionSeen = null, reducedSeen = false, pseudoAnimSeen = null, reducedCoversPseudo = false;
 
 /** Parcourt un CSS : appelle visit(selector, prop, value, line, atRules, blockDecls) pour chaque déclaration. */
@@ -103,6 +119,7 @@ function checkCss(css, file, raw, lineOffset = 0) {
   const hasFocusVisible = /:focus-visible/.test(css);
   if (/prefers-reduced-motion/.test(css)) reducedSeen = true;
   walkCss(css, lineOffset, (sel, prop, value, line, at) => {
+    if (/^outline/.test(prop) && !/^(none|0(px)?)$/.test(value) && sel.split(',').some((s) => /^\s*(\*|:root|:where\(.*\)|:is\(.*\))?\s*:focus-visible\s*$/.test(s))) globalFocusRing = true;
     const ex = `${prop}: ${value}`;
     const isDef = prop.startsWith('--');
     // K1 : couleur littérale dans un fichier qui a déjà des variables (les définitions de variables sont la source)
@@ -146,7 +163,7 @@ function checkCss(css, file, raw, lineOffset = 0) {
     if (/scale\(\s*0(\.0+)?\s*\)/.test(value)) add('K8', 'à vérifier', file, line, ex, "Rien n'apparaît de nulle part : partir de scale(0.9 à 0.97) avec un fondu.", raw);
     // K10 : focus retiré
     if (prop === 'outline' && /^(none|0)\b/.test(value) && !hasFocusVisible) {
-      add('K10', 'fort', file, line, `${sel} { ${ex} }`, 'Focus retiré sans :focus-visible de remplacement dans ce fichier : le clavier perd sa position.', raw);
+      focusRemoved.push([sel, ex, file, line, raw]);
     }
     // K11 : texte trop petit
     if (prop === 'font-size') { const v = px(value); if (v && v < 14 && !/kbd|badge|axis|axe|tick|legend|caption|small|label|tag|count/i.test(sel)) add('K11', 'à vérifier', file, line, `${sel} { ${ex} }`, `Texte à ${v} px : 14 px minimum pour du texte qu'on lit (12–13 px seulement pour étiquettes et axes).`, raw); }
@@ -180,12 +197,34 @@ function checkCss(css, file, raw, lineOffset = 0) {
 }
 
 const EMOJI = /\p{Extended_Pictographic}/u;
+// Balises ouvrantes, guillemets et accolades JSX compris : « onClick={() => x} » contient un « > » qui ne ferme rien.
+function openTags(text) {
+  const tags = [];
+  for (const m of text.matchAll(/<([a-zA-Z][\w.-]*)(?=[\s/>])/g)) {
+    let i = m.index + m[0].length, quote = '', depth = 0;
+    for (; i < text.length; i++) {
+      const c = text[i];
+      if (quote) { if (c === quote) quote = ''; } else if (c === '"' || c === "'" || c === '`') quote = c;
+      else if (c === '{') depth++; else if (c === '}') depth--;
+      else if (c === '>' && depth <= 0) break;
+    }
+    tags.push({ name: m[1], attrs: text.slice(m.index + m[0].length, i), start: m.index, end: i + 1 });
+  }
+  return tags;
+}
+const NAMED = /(^|\s)(aria-label|aria-labelledby|title)\s*=\s*(\{|"\s*[^"\s]|'\s*[^'\s])/;
+const SPREAD = /\{\s*\.\.\./;
 function checkMarkup(src, file) {
   const lineAt = (idx) => src.slice(0, idx).split('\n').length;
   // CSS embarqué
   for (const m of src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) checkCss(m[1], file, src, lineAt(m.index) - 1);
   for (const m of src.matchAll(/\sstyle="([^"]*)"/g)) checkCss(`x{${m[1]}}`, file, src, lineAt(m.index) - 1);
-  const text = src.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, (s) => s.replace(/[^\n]/g, ' '));
+  const blank = (s) => s.replace(/[^\n]/g, ' ');
+  let text = src.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, blank).replace(/<!--[\s\S]*?-->/g, blank);
+  // un commentaire de composant qui cite « <img> » n'est pas une image
+  if (/\.(jsx|tsx)$/i.test(file)) text = text.replace(/(?<=^|[\s{;])\/\*[\s\S]*?\*\//g, blank).replace(/^[ \t]*\/\/.*$/gm, blank);
+  // formulaire masqué (déclaration pour l'hébergeur) : personne ne le remplit
+  const hiddenForms = [...text.matchAll(/<form\b[^>]*\shidden(?=[\s=>])[^>]*>[\s\S]*?<\/form>/gi)].map((m) => [m.index, m.index + m[0].length]);
   // K20 : saut de niveau de titre
   let prev = 0;
   for (const m of text.matchAll(/<h([1-6])\b/gi)) {
@@ -196,7 +235,7 @@ function checkMarkup(src, file) {
   const rules = [
     ['K23', 'fort', /\b(images\.unsplash\.com|picsum\.photos|placehold\.(co|it)|via\.placeholder\.com|dummyimage\.com|placekitten\.com|loremflickr\.com)/gi, 'Image de banque ou factice chargée depuis un service tiers : utiliser une vraie image du projet, hébergée avec lui.'],
     ['K25', 'à vérifier', /\b(plus que \d+|offre limitée|dernière chance|ne ratez pas|expire dans|derniers? exemplaires?|only \d+ left|limited time)\b/gi, "Urgence fabriquée : ne l'écrire que si elle est vraie et vérifiable."],
-    ['K26', 'à vérifier', />[^<]*\b(\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?|\d{10,13})\b[^<]*</g, 'Format machine affiché tel quel : écrire la date pour un humain (« 5 déc. 2026 », « il y a 2 h »).'],
+    ['K26', 'à vérifier', />[^<{}]*\b(\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?|\d{10,13})\b[^<{}]*</g, 'Format machine affiché tel quel : écrire la date pour un humain (« 5 déc. 2026 », « il y a 2 h »).'],
   ];
   for (const [id, sev, re, msg] of rules) for (const m of text.matchAll(re)) add(id, sev, file, lineAt(m.index), m[0], msg, src);
   // K21 : texte de remplissage, cherché seulement dans le texte visible (pas dans les classes ni les attributs)
@@ -206,6 +245,42 @@ function checkMarkup(src, file) {
   }
   // K22 : image sans alt
   for (const m of text.matchAll(/<img\b(?![^>]*\balt=)[^>]*>/gi)) add('K22', 'fort', file, lineAt(m.index), m[0], 'Image sans attribut alt : alt="" si décorative, sinon ce que montre l\'image.', src);
+  // K31 à K36 : obstacles à l'usage que le balisage montre sans navigateur
+  const tags = openTags(text);
+  const labelled = new Set([...text.matchAll(/\b(?:for|htmlFor)=["']([^"']+)["']/g)].map((m) => m[1]));
+  const dynamicLabels = /\bhtmlFor=\{/.test(text);
+  for (const t of tags) {
+    if (/^(h[1-6]|main|section|article|div|p|header|form|legend|span)$/i.test(t.name) && /\stabindex\s*=\s*[{"']*\s*-1/i.test(t.attrs) && !/\srole\s*=/.test(t.attrs)) {
+      if (!/^(div|span|section)$/i.test(t.name)) programmatic.add(t.name.toLowerCase());
+      for (const m of t.attrs.matchAll(/\s(data-[\w-]+)/g)) programmatic.add('@' + m[1]);
+      const cls = t.attrs.match(/\sclass(?:Name)?\s*=\s*\{?["'`]([^"'`]+)/); if (cls) for (const c of cls[1].split(/\s+/)) programmatic.add('.' + c);
+      const id = t.attrs.match(/\sid\s*=\s*["']([^"']+)/); if (id) programmatic.add('#' + id[1]);
+    }
+    const a = t.attrs, line = lineAt(t.start), ex = `<${t.name}${a}`.replace(/\s+/g, ' ').slice(0, 90);
+    if (t.name === 'meta' && /viewport/i.test(a) && /user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0*)?(?![\d.])/i.test(a))
+      add('K31', 'fort', file, line, ex, 'Zoom bloqué : retirer user-scalable et maximum-scale (WCAG 1.4.4).', src);
+    if (/^(div|span|li|td|tr|p)$/.test(t.name) && /\son(click|Click)\s*=/.test(a) && !/\srole\s*=/.test(a) && !SPREAD.test(a))
+      add('K32', 'à vérifier', file, line, ex, 'Clic posé sur un élément neutre : <button> pour une action, <a href> pour aller ailleurs. Sans objet si un vrai bouton à l’intérieur fait la même chose.', src);
+    if (/\sonPaste\s*=[\s\S]*preventDefault|\sonpaste\s*=\s*["']\s*return false/.test(a))
+      add('K34', 'fort', file, line, ex, 'Collage bloqué : il sert aux gestionnaires de mots de passe et aux codes reçus (WCAG 3.3.8).', src);
+    if (t.name === 'button' && !NAMED.test(a) && !SPREAD.test(a)) {
+      const end = text.indexOf('</button>', t.end);
+      const inner = end < 0 || /\/\s*$/.test(a) ? '' : text.slice(t.end, end);
+      const image = /<svg\b/i.test(inner) || /<img\b/i.test(inner);
+      const words = inner.replace(/<title\b[^>]*>([^<]+)<\/title>/gi, '$1').replace(/<[^>]*>/g, ' ').trim();
+      const alt = /\balt=(\{|"[^"]*[^"\s][^"]*"|'[^']*[^'\s][^']*')/.test(inner);
+      if (image && !words && !alt && !/aria-label/.test(inner)) add('K33', 'fort', file, line, ex, 'Bouton réduit à une icône sans nom : ajouter aria-label (« Fermer », « Supprimer la ligne »).', src);
+    }
+    if (/^(input|select|textarea)$/.test(t.name) && !hiddenForms.some(([x, y]) => t.start > x && t.start < y) && !/\stype\s*=\s*["'](hidden|submit|button|reset|image)["']/i.test(a) && !NAMED.test(a) && !SPREAD.test(a) && !/\shidden(?=[\s=/]|$)|\saria-hidden\s*=\s*["']true/.test(a)) {
+      const id = a.match(/\sid\s*=\s*["']([^"']+)["']/);
+      const before = text.slice(0, t.start);
+      const wrapped = before.lastIndexOf('<label') > before.lastIndexOf('</label>');
+      const dynamic = /\sid\s*=\s*\{/.test(a) && dynamicLabels;
+      if (!wrapped && !dynamic && !(id && labelled.has(id[1]))) add('K35', 'à vérifier', file, line, ex, 'Champ sans étiquette trouvée dans ce fichier : <label for> visible ; un placeholder disparaît à la frappe.', src);
+    }
+    if (t.name === 'img' && !SPREAD.test(a) && !(/\swidth\s*=/.test(a) && /\sheight\s*=/.test(a)) && !/aspect-ratio|\ssrc\s*=\s*["']data:/.test(a))
+      add('K36', 'à vérifier', file, line, ex, 'Image sans width et height : la page saute au chargement, sauf si le CSS réserve déjà la place (aspect-ratio).', src);
+  }
   // K24 : emoji en icône dans un bouton, un lien, un titre ou un début d'élément de liste
   for (const m of text.matchAll(/<(button|a|h[1-6]|li)\b[^>]*>\s*([^<]{0,6})/gi)) {
     if (EMOJI.test(m[2])) add('K24', 'à vérifier', file, lineAt(m.index), m[0], "Emoji utilisé comme icône d'interface : rendu variable selon le système ; prendre une icône du jeu choisi (signature S10).", src);
@@ -229,16 +304,45 @@ for (const f of files) {
 if (motionSeen && !reducedSeen) add('K9', 'fort', motionSeen.file, motionSeen.line, 'transition / animation', 'Le projet anime mais ne gère prefers-reduced-motion nulle part.', '');
 if (pseudoAnimSeen && !reducedCoversPseudo) add('K9', 'à vérifier', pseudoAnimSeen.file, pseudoAnimSeen.line, pseudoAnimSeen.ex, 'Animation ou transition sur pseudo-élément (::before / ::after) sans règle explicitant *::before / *::after dans prefers-reduced-motion: reduce (* seul ne les coupe pas).', '');
 
+for (const [sel, ex, file, line, raw] of focusRemoved) {
+  if (isProgrammatic(sel)) continue;
+  if (globalFocusRing) add('K10', 'à vérifier', file, line, `${sel} { ${ex} }`, 'Focus retiré ici, alors qu’un anneau :focus-visible existe pour tout le projet : vérifier au clavier lequel gagne.', raw);
+  else add('K10', 'fort', file, line, `${sel} { ${ex} }`, 'Focus retiré sans :focus-visible de remplacement : le clavier perd sa position.', raw);
+}
+
+// Du plus gênant pour la personne au plus cosmétique ; les règles absentes de la liste passent ensuite, par nombre.
+const USE_FIRST = ['K10', 'K32', 'K35', 'K9', 'K20', 'K26', 'K25', 'K36', 'K12', 'K11', 'K7', 'K30', 'K27', 'K24'];
+const rank = (id) => (USE_FIRST.includes(id) ? USE_FIRST.indexOf(id) : USE_FIRST.length);
+function printGrouped(list) {
+  const groups = new Map();
+  for (const x of list) { if (!groups.has(x.id)) groups.set(x.id, []); groups.get(x.id).push(x); }
+  const sorted = [...groups].sort(([a, x], [b, y]) => rank(a) - rank(b) || y.length - x.length);
+  const top = sorted.slice(0, 5);
+  if (top.length) console.log('\nÀ VÉRIFIER, regroupé par cause (une cause se corrige souvent en un seul endroit)');
+  for (const [id, xs] of top) {
+    const per = new Map(); for (const x of xs) per.set(x.file, (per.get(x.file) || 0) + 1);
+    const heavy = [...per].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([f, n]) => `${f} (${n})`).join(', ');
+    console.log(`  ${id.padEnd(3)} × ${xs.length} dans ${per.size} fichier(s), surtout ${heavy}\n      ex. l.${xs[0].line} ${xs[0].excerpt}\n      → ${xs[0].message}`);
+  }
+  if (sorted.length > top.length) console.log(`  Moins prioritaires : ${sorted.slice(5).map(([id, xs]) => `${id} × ${xs.length}`).join(', ')}. Détail : --tout, ou --only ${sorted[5][0]}.`);
+}
+
 const order = { fort: 0, 'à vérifier': 1 };
 findings.sort((a, b) => order[a.severity] - order[b.severity] || a.file.localeCompare(b.file) || a.line - b.line);
-if (JSON_OUT) console.log(JSON.stringify({ files: files.length, findings }, null, 1));
+if (JSON_OUT) console.log(JSON.stringify({ files: files.length, findings, exempted }, null, 1));
 else {
   let cur = '';
   for (const x of findings) {
+    if (!ALL && x.severity !== 'fort') continue;
     if (x.file !== cur) { cur = x.file; console.log('\n■ ' + cur); }
     console.log(`  ${x.severity === 'fort' ? 'FORT      ' : 'À VÉRIFIER'} ${x.id.padEnd(3)} l.${String(x.line).padEnd(4)} ${x.excerpt}\n             → ${x.message}`);
   }
+  if (!ALL) printGrouped(findings.filter((x) => x.severity !== 'fort'));
   const strong = findings.filter((x) => x.severity === 'fort').length;
   console.log(`\n${files.length} fichier(s) lus · ${strong} fort · ${findings.length - strong} à vérifier. Fiche 17 pour le détail et le format des plans de correction.`);
+  if (exempted.length) {
+    const ids = [...new Set(exempted.map((x) => x.id))].join(', ');
+    console.log(`${exempted.length} constat(s) tus par « slop-ok » (${ids}), à annoncer dans le compte rendu.${exempted.length >= 8 ? ' À ce nombre, ce ne sont plus des exceptions : relire la règle ou le design.' : ''}`);
+  }
 }
 process.exit(findings.some((x) => x.severity === 'fort') ? 1 : 0);

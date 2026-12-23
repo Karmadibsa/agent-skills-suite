@@ -1,142 +1,179 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Planches d'ambiance — Comparaison de directions artistiques</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #f4f2ee;
-      color: #171717;
-      line-height: 1.5;
-      padding: 24px;
-    }
-    header { max-width: 1440px; margin: 0 auto 24px; border-bottom: 1px solid #d4d0c8; padding-bottom: 16px; }
-    header h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.4vw, 2rem); }
-    header p { margin: 0; color: #52504a; max-width: 72ch; }
-    .boards {
-      max-width: 1440px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    @media (max-width: 980px) { .boards { grid-template-columns: 1fr; } }
-    .board {
-      background: var(--b-bg, #ffffff);
-      color: var(--b-ink, #171717);
-      border: 1px solid var(--b-line, #d4d0c8);
-      border-radius: var(--b-radius, 8px);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--b-line); padding-bottom: 12px; }
-    .board-tag { font-size: 0.875rem; font-weight: 600; color: var(--b-muted); }
-    .board-words { margin: 0; font-size: 0.9375rem; color: var(--b-muted); }
-    .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-    .swatch { height: 40px; border-radius: 6px; border: 1px solid rgba(128,128,128,0.28); }
-    .specimen-title { margin: 0; font-family: var(--b-display); font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; }
-    .specimen-body { margin: 0; font-family: var(--b-body); font-size: 0.95rem; color: var(--b-muted); }
-    .specimen-card {
-      background: var(--b-surface);
-      border: 1px solid var(--b-line);
-      border-radius: var(--b-radius, 8px);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .specimen-btn {
-      align-self: flex-start;
-      border: 0;
-      border-radius: var(--b-radius-btn, 6px);
-      padding: 10px 16px;
-      font: 600 0.9375rem/1.2 var(--b-body);
-      background: var(--b-accent);
-      color: var(--b-accent-ink);
-      cursor: pointer;
-    }
-    .specimen-btn:focus-visible { outline: 2px solid var(--b-accent); outline-offset: 3px; }
-    .board-meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--b-line); font-size: 0.875rem; color: var(--b-muted); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="slop-check:type" content="vitrine">
+<title>Planches d'ambiance : trois directions pour un même produit</title>
+<!--
+  GABARIT des planches d'ambiance [MB-01].
+  L'exemple (atelier de réparation de vélos, données fictives) montre LA MÉTHODE, pas un style à reprendre :
+  même contenu, même objet manipulable, trois grammaires de la fiche 08 §1.
+  À faire : remplacer le contenu par celui du projet, choisir trois grammaires selon la tâche,
+  changer palettes et polices (auto-hébergées : celles d'ici sont les polices du système, en attente).
+  Les silhouettes doivent rester différentes à 25 % de la taille.
+-->
+<style>
+  :root { --papier: #efece3; --encre: #191d1a; --encre-2: #555a52; --filet: #b9b6a8; --signal: #b3361b;
+    --tole: #1d2b2f; --tole-2: #29393d; --craie: #eef3ee; --craie-2: #a9b9b8; --jaune: #f2c230;
+    --ciel: #bcd0d3; --nuit: #14323a; --blanc: #fbfcf9; --vert: #1f5a43;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --etroit: Bahnschrift, "DIN Alternate", "Arial Narrow", sans-serif;
+    --large: Rockwell, "Roboto Slab", "Courier Prime", Georgia, serif;
+    --texte: Verdana, "DejaVu Sans", Geneva, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--encre); background: var(--papier); font: 1rem/1.5 var(--texte); }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  .intro, .note { padding: 24px clamp(16px, 4vw, 64px); display: flex; flex-wrap: wrap; gap: 8px 48px; align-items: baseline; }
+  .intro h1 { font: 700 1.125rem/1.3 var(--texte); }
+  .intro nav { display: flex; }
+  .intro nav { flex-wrap: wrap; gap: 0 24px; }
+  .intro a { white-space: nowrap; color: inherit; padding: 10px 0; }
+  .note { font-size: .875rem; border-top: 1px solid currentColor; }
+  .note p { max-width: 44ch; }
+  .teintes { display: flex; width: 200px; height: 26px; border: 1px solid currentColor; }
+  .teintes li { flex: 1; }
+  .etapes label { display: flex; gap: 14px; align-items: center; min-height: 48px; cursor: pointer; }
+  .etapes input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); }
+  .etapes b { margin-left: auto; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .etapes li:has(input:not(:checked)) :is(span, b) { text-decoration: line-through; opacity: .72; }
+  button { min-height: 48px; padding: 0 22px; border: 0; font: inherit; font-weight: 700; color: var(--sur-accent); background: var(--accent); cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--anneau, currentColor); outline-offset: 3px; }
+
+  /* A. Grammaire 5 : index typographique. Tout tient par la lettre et le filet. */
+  #a { --accent: var(--signal); --sur-accent: var(--blanc); border-top: 6px solid var(--encre); }
+  #a .corps { display: grid; grid-template-columns: 5fr 7fr; column-gap: 5vw; padding: 32px clamp(16px, 4vw, 64px) 56px; }
+  #a h2 { grid-column: 1 / -1; font: 400 clamp(3rem, 11.5vw, 11rem)/.88 var(--serif); letter-spacing: -.03em; margin-bottom: 48px; }
+  #a .dit { font: 1.375rem/1.4 var(--serif); max-width: 26ch; }
+  #a .dit + p { margin: 20px 0 28px; color: var(--encre-2); }
+  #a .etapes li { border-top: 1px solid var(--filet); }
+  #a .etapes label { min-height: 64px; font: 1.375rem/1.2 var(--serif); }
+  #a .total { border-top: 3px solid var(--encre); padding-top: 14px; display: flex; justify-content: space-between; font: 1.375rem/1.2 var(--serif); }
+
+  /* B. Grammaire 1 : établi plein cadre. Rail, plan de travail, total à droite. */
+  #b { --accent: var(--jaune); --sur-accent: var(--encre); --anneau: var(--jaune); background: var(--tole); color: var(--craie); font-family: var(--etroit); font-size: 1.125rem; }
+  #b .corps { display: grid; grid-template-columns: 200px minmax(0, 1fr) 280px; min-height: 620px; }
+  #b .file { padding: 28px 0; border-right: 1px solid var(--tole-2); }
+  #b .file li { padding: 12px 24px; color: var(--craie-2); }
+  #b .file [aria-current] { color: var(--encre); background: var(--jaune); font-weight: 700; }
+  #b .plan { padding: 28px 40px; display: flex; flex-direction: column; }
+  #b h2 { font: 700 2rem/1.15 var(--etroit); }
+  #b svg { flex: 1; width: 100%; max-height: 300px; margin: 20px 0; color: var(--craie-2); }
+  #b .total { padding: 28px 24px; background: var(--tole-2); display: flex; flex-direction: column; }
+  #b .total output { font: 700 5.5rem/1 var(--etroit); font-variant-numeric: tabular-nums; }
+  #b .total button { margin-top: auto; }
+
+  /* C. Grammaire 3 : frontispice et scène posée. Un seul geste, au centre du regard. */
+  #c { --accent: var(--vert); --sur-accent: var(--blanc); background: var(--ciel); color: var(--nuit); overflow: hidden; }
+  #c .corps { position: relative; padding: 64px clamp(16px, 4vw, 64px) 0; }
+  #c h2 { font: 700 clamp(2.5rem, 6.4vw, 6rem)/1 var(--large); letter-spacing: -.03em; max-width: 13ch; }
+  #c .dit { max-width: 34ch; margin-top: 24px; font-size: 1.125rem; }
+  #c .sol { height: 210px; margin: 40px calc(-1 * clamp(16px, 4vw, 64px)) 0; background: var(--nuit); }
+  #c .fiche { position: absolute; right: clamp(16px, 7vw, 112px); bottom: 56px; width: min(440px, calc(100% - 32px)); padding: 28px 32px 32px; background: var(--blanc); transform: rotate(-1.6deg);
+    box-shadow: 0 2px 3px rgb(20 50 58 / .22), 0 28px 48px rgb(20 50 58 / .26); }
+  #c .fiche h3 { font: 700 1.25rem/1.3 var(--large); padding-bottom: 12px; border-bottom: 2px dashed var(--ciel); margin-bottom: 8px; }
+  #c .total { display: flex; justify-content: space-between; margin: 8px 0 20px; font-weight: 700; }
+  #c .fiche button { width: 100%; }
+
+  @media (max-width: 860px) {
+    #a .corps { grid-template-columns: 1fr; }
+    #a h2 { margin-bottom: 28px; }
+    #a .etapes { margin-top: 32px; }
+    #b .corps { grid-template-columns: 1fr; min-height: 0; }
+    #b .file { padding: 0; border: 0; }
+    #b .file li:not([aria-current]) { display: none; }
+    #b .plan { padding: 24px 16px; }
+    #b .total { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 12px 16px; }
+    #b .total p { flex-basis: 100%; }
+    #b .total output { font-size: 2.5rem; }
+    #b .total button { margin: 0 0 0 auto; }
+    #c .fiche { position: relative; right: auto; bottom: auto; width: 100%; padding: 24px 20px; margin-top: 32px; }
+    #c .sol { height: 120px; margin-top: -72px; }
+  }
+</style>
 </head>
 <body>
-  <header>
-    <h1>Planches d'ambiance — [Nom du projet]</h1>
-    <p>Trois directions distinctes tirées de la matière du produit. Choisir une planche, ou combiner des éléments précis (couleurs de A, typographie de B…) avant de coder les écrans.</p>
-  </header>
+<header class="intro">
+  <h1>Trois directions pour l'atelier Guidon (exemple fictif)</h1>
+  <nav aria-label="Planches"><a href="#a">A. Le registre</a><a href="#b">B. L'établi</a><a href="#c">C. La fiche au guidon</a></nav>
+</header>
 
-  <main class="boards">
-    <!-- Planche A : exemple papier éditorial (remplacer par les 3 univers du projet) -->
-    <section class="board" style="--b-bg:#F6F2EA; --b-surface:#FCFBF7; --b-ink:#171614; --b-muted:#57524A; --b-line:#DCD5C7; --b-accent:#9E3E16; --b-accent-ink:#FCFBF7; --b-display:Georgia,serif; --b-body:system-ui,sans-serif; --b-radius:4px; --b-radius-btn:4px;">
-      <div class="board-head">
-        <strong>Planche A — [Nom de l'univers A]</strong>
-        <span class="board-tag">Claire / éditoriale</span>
-      </div>
-      <p class="board-words">[Mot 1] · [Mot 2] · [Mot 3]</p>
-      <div class="swatches" aria-label="Palette">
-        <div class="swatch" style="background:#F6F2EA" title="Fond"></div>
-        <div class="swatch" style="background:#FCFBF7" title="Surface"></div>
-        <div class="swatch" style="background:#171614" title="Encre"></div>
-        <div class="swatch" style="background:#DCD5C7" title="Filet"></div>
-        <div class="swatch" style="background:#9E3E16" title="Accent"></div>
-      </div>
-      <div class="specimen-card">
-        <h2 class="specimen-title">Titre réel du produit dans cet univers</h2>
-        <p class="specimen-body">Courte phrase concrète dans le vocabulaire du métier pour juger le couple typographique et le contraste.</p>
-        <button type="button" class="specimen-btn">Action principale</button>
-      </div>
-      <p class="board-meta"><strong>Références du public :</strong> [3 objets, lieux ou supports réels]. <strong>Évite :</strong> [ornière de la catégorie].</p>
-    </section>
+<main>
+<section id="a" aria-labelledby="ta">
+  <div class="corps">
+    <h2 id="ta">Réparé jeudi</h2>
+    <div>
+      <p class="dit">Cochez ce que vous acceptez. Le reste attendra la prochaine visite.</p>
+      <p>Vélo de ville, déposé mardi à 9 h 20.</p>
+      <button type="button">Accepter le devis</button>
+    </div>
+    <div>
+      <ol class="etapes" data-etapes></ol>
+      <p class="total"><span>À payer</span><output data-total></output></p>
+    </div>
+  </div>
+  <footer class="note">
+    <p><strong>A. Le registre</strong>, grammaire 5, index typographique. Net, posé, écrit.</p>
+    <ul class="teintes" aria-label="Palette : papier, encre, filet, rouge signal"><li style="background:var(--papier)"></li><li style="background:var(--encre)"></li><li style="background:var(--filet)"></li><li style="background:var(--signal)"></li></ul>
+    <p>Vient du cahier d'atelier et de l'horaire de gare. On y perd l'image du vélo.</p>
+  </footer>
+</section>
 
-    <!-- Planche B : exemple technique froid haute précision -->
-    <section class="board" style="--b-bg:#EEF2F6; --b-surface:#FFFFFF; --b-ink:#101828; --b-muted:#475467; --b-line:#CBD5E1; --b-accent:#1D4ED8; --b-accent-ink:#FFFFFF; --b-display:system-ui,sans-serif; --b-body:system-ui,sans-serif; --b-radius:8px; --b-radius-btn:6px;">
-      <div class="board-head">
-        <strong>Planche B — [Nom de l'univers B]</strong>
-        <span class="board-tag">Instrumentale</span>
-      </div>
-      <p class="board-words">[Mot 1] · [Mot 2] · [Mot 3]</p>
-      <div class="swatches" aria-label="Palette">
-        <div class="swatch" style="background:#EEF2F6" title="Fond"></div>
-        <div class="swatch" style="background:#FFFFFF" title="Surface"></div>
-        <div class="swatch" style="background:#101828" title="Encre"></div>
-        <div class="swatch" style="background:#CBD5E1" title="Filet"></div>
-        <div class="swatch" style="background:#1D4ED8" title="Accent"></div>
-      </div>
-      <div class="specimen-card">
-        <h2 class="specimen-title">Titre réel du produit dans cet univers</h2>
-        <p class="specimen-body">Courte phrase concrète dans le vocabulaire du métier pour juger le couple typographique et le contraste.</p>
-        <button type="button" class="specimen-btn">Action principale</button>
-      </div>
-      <p class="board-meta"><strong>Références du public :</strong> [3 objets, lieux ou supports réels]. <strong>Évite :</strong> [ornière de la catégorie].</p>
-    </section>
+<section id="b" aria-labelledby="tb">
+  <div class="corps">
+    <ul class="file" aria-label="Vélos du jour"><li>08:40 Cargo</li><li aria-current="true">09:20 Ville</li><li>10:15 Pliant</li><li>11:00 Route</li><li>14:30 Enfant</li></ul>
+    <div class="plan">
+      <h2 id="tb">Vélo de ville, roue arrière à reprendre</h2>
+      <svg viewBox="0 0 520 240" fill="none" stroke="currentColor" stroke-width="5" role="img" aria-label="Schéma du vélo, roue arrière repérée">
+        <circle cx="400" cy="160" r="70"/><circle cx="120" cy="160" r="70" stroke="#f2c230" stroke-width="9"/>
+        <path d="M120 160 200 70h160l-120 90H120m80-90 40 90M360 70l40 90M350 40l10 30M350 40h34M186 54h34"/>
+      </svg>
+      <ol class="etapes" data-etapes></ol>
+    </div>
+    <div class="total"><p>À payer</p><output data-total></output><button type="button">Lancer la réparation</button></div>
+  </div>
+  <footer class="note">
+    <p><strong>B. L'établi</strong>, grammaire 1, plein cadre. Dense, direct, outillé.</p>
+    <ul class="teintes" aria-label="Palette : tôle, tôle claire, craie, jaune"><li style="background:var(--tole)"></li><li style="background:var(--tole-2)"></li><li style="background:var(--craie)"></li><li style="background:var(--jaune)"></li></ul>
+    <p>Vient du panneau à outils et du marquage au sol. On y perd la chaleur de l'accueil.</p>
+  </footer>
+</section>
 
-    <!-- Planche C : exemple sombre haute densité -->
-    <section class="board" style="--b-bg:#141619; --b-surface:#1E2228; --b-ink:#F3F4F6; --b-muted:#A8B0BD; --b-line:#2E3440; --b-accent:#E07A38; --b-accent-ink:#141619; --b-display:Georgia,serif; --b-body:system-ui,sans-serif; --b-radius:10px; --b-radius-btn:999px;">
-      <div class="board-head">
-        <strong>Planche C — [Nom de l'univers C]</strong>
-        <span class="board-tag">Sombre / contrastée</span>
-      </div>
-      <p class="board-words">[Mot 1] · [Mot 2] · [Mot 3]</p>
-      <div class="swatches" aria-label="Palette">
-        <div class="swatch" style="background:#141619" title="Fond"></div>
-        <div class="swatch" style="background:#1E2228" title="Surface"></div>
-        <div class="swatch" style="background:#F3F4F6" title="Encre"></div>
-        <div class="swatch" style="background:#2E3440" title="Filet"></div>
-        <div class="swatch" style="background:#E07A38" title="Accent"></div>
-      </div>
-      <div class="specimen-card">
-        <h2 class="specimen-title">Titre réel du produit dans cet univers</h2>
-        <p class="specimen-body">Courte phrase concrète dans le vocabulaire du métier pour juger le couple typographique et le contraste.</p>
-        <button type="button" class="specimen-btn">Action principale</button>
-      </div>
-      <p class="board-meta"><strong>Références du public :</strong> [3 objets, lieux ou supports réels]. <strong>Évite :</strong> [ornière de la catégorie].</p>
-    </section>
-  </main>
+<section id="c" aria-labelledby="tc">
+  <div class="corps">
+    <h2 id="tc">Votre vélo repart jeudi.</h2>
+    <p class="dit">La fiche accrochée au guidon vous suit&nbsp;: décochez une ligne, le prix baisse.</p>
+    <div class="fiche">
+      <h3>Vélo de ville, ticket 214</h3>
+      <ol class="etapes" data-etapes></ol>
+      <p class="total"><span>À payer</span><output data-total></output></p>
+      <button type="button">Accepter le devis</button>
+    </div>
+    <div class="sol"></div>
+  </div>
+  <footer class="note">
+    <p><strong>C. La fiche au guidon</strong>, grammaire 3, frontispice et scène posée. Simple, clair, accueillant.</p>
+    <ul class="teintes" aria-label="Palette : ciel, nuit, blanc, vert"><li style="background:var(--ciel)"></li><li style="background:var(--nuit)"></li><li style="background:var(--blanc)"></li><li style="background:var(--vert)"></li></ul>
+    <p>Vient de l'étiquette en carton nouée au vélo. On y perd la vue sur plusieurs réparations.</p>
+  </footer>
+</section>
+</main>
+
+<script>
+  // Un seul contenu pour les trois planches : on compare les directions, pas les textes.
+  const lignes = [['Dévoiler la roue arrière', 18], ['Changer les patins', 14], ['Régler le dérailleur', 12], ['Remplacer la chaîne', 26]];
+  for (const planche of document.querySelectorAll('main > section')) {
+    const liste = planche.querySelector('[data-etapes]'), total = planche.querySelector('[data-total]');
+    for (const [nom, prix] of lignes) {
+      const li = document.createElement('li'), label = document.createElement('label'), case_ = document.createElement('input');
+      const texte = document.createElement('span'), montant = document.createElement('b');
+      case_.type = 'checkbox'; case_.checked = true; case_.value = prix; texte.textContent = nom; montant.textContent = `${prix} €`;
+      label.append(case_, texte, montant); li.append(label); liste.append(li);
+    }
+    const compter = () => { total.textContent = `${[...liste.querySelectorAll(':checked')].reduce((s, c) => s + Number(c.value), 0)} €`; };
+    liste.addEventListener('change', compter); compter();
+  }
+</script>
 </body>
 </html>

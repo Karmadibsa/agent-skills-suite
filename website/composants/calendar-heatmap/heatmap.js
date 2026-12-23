@@ -43,7 +43,9 @@
       btn.addEventListener('mouseenter', inspect);
       btn.addEventListener('focus', inspect);
       btn.addEventListener('click', inspect);
-      gridEl.append(btn);
+      // Une rangée par semaine pour les lecteurs d'écran ; « contents » laisse la grille visuelle intacte.
+      if (idx % 7 === 0) { const sem = document.createElement('div'); sem.setAttribute('role', 'row'); sem.style.display = 'contents'; gridEl.append(sem); }
+      gridEl.lastElementChild.append(btn);
       return btn;
     });
 

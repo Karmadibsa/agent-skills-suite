@@ -45,8 +45,11 @@ Avant de déclarer un écran ou un composant fini, jouer ces 5 vérifications da
 4. **Revoir chaque animation** : ordre `CSS → Web Animations API → JS`, interruptibilité immédiate, jamais `transition: all`, tracé progressif des graphiques (450–850 ms), et arrêt net sous `prefers-reduced-motion: reduce`.
 5. **Corriger la géométrie fine** : rayons concentriques (`R_externe = R_interne + padding`), étendue des focus rings (`outline-offset: 2px`), zéro interface Potemkine (`S31`).
 
+**Réglages natifs souvent oubliés** [N4] : `scroll-margin-top` sur les titres visés par une ancre quand l'en-tête reste collé ; `spellcheck="false"` sur e-mail, code et identifiant ; `translate="no"` sur la marque et le code, sinon la traduction du navigateur les abîme ; `<meta name="theme-color">` accordé au fond, une valeur par thème ; avertissement avant de quitter une saisie non enregistrée, retiré dès l'enregistrement ; dates et nombres par `Intl`, pas à la main.
+
 ## 5. Sources et crédits
 
 - Principes Apple HIG / WWDC26 (Purpose, Agency, Responsibility, Familiarity, Flexibility, Simplicity, Craft, Delight) — adoption interne [N5].
 - ISO 9241-210:2019 — Ergonomie de l'interaction homme-système, conception centrée sur l'opérateur humain (https://www.iso.org/standard/77520.html) [N3, norme volontaire].
+- Réglages natifs : repérés dans Web Interface Guidelines de Vercel (https://github.com/vercel-labs/web-interface-guidelines, MIT, lu le 22 décembre 2026), reformulés.
 - Commandes d'action inspirées d'Impeccable (Paul Bakaus, Apache 2.0), boucle de finition inspirée d'aiforui.dev/polish & make-interfaces-feel-better (références d'ingénierie UI, protocoles rédigés pour la suite).

@@ -4,8 +4,8 @@
  *
  * Ouvre une page à 1280, 1440 et 1920 px (plus une passe en thème sombre à 1440 px) et signale :
  * largeur utilisée trop faible hors page de lecture, colonne centrée étroite, longueur de ligne,
- * grilles de cartes identiques (icône en pastille), hero centré + 3 cartes, dégradés, halos, lueurs,
- * verre dépoli, titres en dégradé, emoji en icônes, police système par défaut, contrastes faibles
+ * cartes imbriquées ou partout, grilles de cartes identiques (icône en pastille), hero centré + 3 cartes, dégradés, halos, lueurs,
+ * page interchangeable, premier écran surchargé, chasse fixe hors code, verre dépoli, titres en dégradé, emoji en icônes, police système par défaut, contrastes faibles
  * (dont gris sur gris), kickers au-dessus des titres, pilules et ombres partout, débordement horizontal.
  *
  * Prérequis : Node 18+ et Playwright (`npm i -D playwright`). Utilise Chrome installé (channel « chrome »)
@@ -282,7 +282,7 @@ function measure() {
         const col = colorsIn(p)[0]; const nums = p.replace(/(rgba?|oklch|oklab|hsla?|lab|lch|color)\([^()]*\)/g, '').match(/-?\d+(\.\d+)?px/g) || [];
         const bl = nums[2] ? parseFloat(nums[2]) : 0;
         if (bl >= 6) soft = true;
-        if (col && bl >= 24 && hsl(col)[1] >= 0.35 && col[3] >= 0.2 && !p.includes('inset')) deco.glows.push(desc(el));
+        if (col && bl >= 24 && hsl(col)[1] >= 0.35 && hsl(col)[2] >= 0.25 && col[3] >= 0.2 && !p.includes('inset')) deco.glows.push(desc(el));
       }
       if (soft && !['fixed', 'sticky'].includes(s.position) && !el.matches('dialog,[role=dialog],[role=menu],[popover]')) deco.shadows++;
     }
@@ -290,6 +290,32 @@ function measure() {
     if ((hasBg || hasBorder) && r.width >= 120 && r.height >= 60 && r.width < vw * 0.98) deco.surfaces++;
   }
   out.deco = deco;
+
+  /* --- blocs encadrés (S18) : combien, l'un dans l'autre, et quelle part du texte ils enferment --- */
+  const cards = [];
+  for (const el of document.body.querySelectorAll('*')) {
+    if (el.closest('[draggable=true],svg,table,pre,dialog,[role=dialog],[role=menu],[popover]') || el.matches('html,main,button,input,select,textarea,img,video,canvas,iframe,picture,fieldset,summary')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 160 || r.height < 72 || (r.left < 4 && r.right > vw - 4) || r.height > vh * 2.5) continue; // bord à bord : une bande, pas une carte
+    if (!visible(el) || isChrome(el) || (el.textContent || '').trim().length < 12) continue;
+    const s = cs(el);
+    const border = ['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(s[`border${k}Width`]) > 0 && s[`border${k}Style`] !== 'none' && rgba(s[`border${k}Color`])[3] > 0.05);
+    const shadow = s.boxShadow !== 'none' && !/inset/.test(s.boxShadow) && colorsIn(s.boxShadow).some(c => c[3] > 0.02);
+    let filled = false;
+    if (rgba(s.backgroundColor)[3] > 0.03 && el.parentElement) {
+      const [own, under] = [effectiveBg(el), effectiveBg(el.parentElement)];
+      filled = !!own && !!under && ratio(own, under) >= 1.03;
+    }
+    if (!border && !shadow && !filled) continue;
+    const outer = cards.find(c => c.el.contains(el) && Math.abs(c.r.width - r.width) < 12 && Math.abs(c.r.height - r.height) < 12);
+    if (!outer) cards.push({ el, r }); // deux calques superposés forment une seule carte
+  }
+  const cardSet = new Set(cards.map(c => c.el));
+  const parentCard = el => { for (let e = el.parentElement; e; e = e.parentElement) if (cardSet.has(e)) return e; return null; };
+  const nested = cards.filter(c => parentCard(c.el));
+  let textAll = 0, textIn = 0;
+  for (const [el, n] of textParents) { if (isChrome(el)) continue; textAll += n; if (cardSet.has(el) || parentCard(el)) textIn += n; }
+  out.cards = { n: cards.length, nested: nested.length, share: textAll ? textIn / textAll : 0, ex: cards.slice(0, 2).map(c => desc(c.el)), nestedEx: nested.slice(0, 2).map(c => `${desc(c.el)} dans ${desc(parentCard(c.el))}`) };
 
   /* --- grilles de cartes identiques, hero centré + 3 cartes --- */
   const grids = [];
@@ -334,6 +360,47 @@ function measure() {
   out.heroCentered = !!h1 && cs(h1).textAlign === 'center' && h1.getBoundingClientRect().top + sy < vh * 1.2;
   out.firstGridTop = out.grids.length ? Math.min(...out.grids.map(g => g.top)) : null;
 
+  /* --- chasse fixe hors code (S22), titres en deux tons, trame de fond, fond sombre par défaut (S34) --- */
+  const monoCache = new Map();
+  const isMono = stack => {
+    if (!monoCache.has(stack)) { fc.font = `72px ${stack}`; monoCache.set(stack, Math.abs(fc.measureText('iiiiii').width - fc.measureText('MMMMMM').width) < 1); }
+    return monoCache.get(stack);
+  };
+  const monoLabels = [];
+  for (const [el] of textParents) {
+    if (el.closest('code,pre,kbd,samp,textarea,input') || !/\p{L}{2}/u.test(el.textContent)) continue;
+    if (isMono(cs(el).fontFamily)) monoLabels.push(desc(el));
+  }
+  out.monoLabels = monoLabels;
+  const titles = [...document.querySelectorAll('h1,h2')].filter(visible);
+  const twoTone = titles.filter(h => {
+    const tones = new Set([...textParents.keys()].filter(e => h.contains(e) && !e.closest('a')).map(e => rgba(cs(e).color).slice(0, 3).join()));
+    return tones.size > 1;
+  });
+  out.twoTone = { n: twoTone.length, heads: titles.length, ex: twoTone.slice(0, 2).map(desc) };
+  out.gridBackdrop = [...document.body.querySelectorAll('*')].filter(e => {
+    const s = cs(e); const r = e.getBoundingClientRect();
+    const tile = (s.backgroundSize || '').match(/^(\d+(?:\.\d+)?)px/);
+    return visible(e) && (s.backgroundImage.match(/linear-gradient/g) || []).length >= 2 && tile && +tile[1] >= 12 && +tile[1] <= 120 && r.width * r.height > 0.25 * vw * vh;
+  }).map(desc);
+  const rootBg = [document.body, document.documentElement].map(e => rgba(cs(e).backgroundColor)).find(c => c[3] > 0.5);
+  out.darkPage = !!rootBg && lum(rootBg) < 0.03;
+
+  /* --- charge du premier écran (S35) : ce qui se dispute le regard avant tout défilement --- */
+  const inFirst = r => r.top + sy < vh && r.bottom + sy > 0 && r.left < vw && r.right > 0;
+  let words = 0;
+  for (const [el] of textParents) {
+    if (isChrome(el)) continue;
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+      range.selectNodeContents(n); const r = range.getBoundingClientRect();
+      if (r.width > 1 && r.top + sy < vh * 0.97 && inFirst(r)) words += (n.nodeValue.match(/[\p{L}\p{N}]+/gu) || []).length;
+    }
+  }
+  const controls = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab]')]
+    .filter(e => visible(e) && !isChrome(e) && !e.closest('nav,[inert]') && inFirst(e.getBoundingClientRect()));
+  out.firstScreen = { words, controls: controls.length };
+
   /* --- kickers, pilules, sections identiques --- */
   let kickers = 0; const kickerEx = [];
   const heads = [...document.querySelectorAll('h1,h2')].filter(visible);
@@ -342,9 +409,12 @@ function measure() {
     if (!prev && h.parentElement) prev = h.parentElement.previousElementSibling;
     if (!prev || !visible(prev)) continue;
     const t = (prev.textContent || '').trim();
-    if (!t || t.length > 40 || prev.querySelector('h1,h2,h3,img,svg,button,input')) continue;
+    if (!t || t.length > 70 || prev.querySelector('h1,h2,h3,img,svg,button,input')) continue;
     const s = cs(prev); const upper = s.textTransform === 'uppercase' || (t === t.toUpperCase() && /[A-ZÀ-Ý]{3}/.test(t));
-    if (upper && (parseFloat(s.letterSpacing) > 0.4 || parseFloat(s.fontSize) <= 14)) { kickers++; if (kickerEx.length < 3) kickerEx.push(t); }
+    const small = parseFloat(s.fontSize) <= 17 && parseFloat(s.fontSize) <= 0.6 * parseFloat(cs(h).fontSize);
+    // sans capitales, un sur-titre se reconnaît à sa chasse fixe, à son numéro ([01], 02 /) ou à sa couleur propre
+    const marked = small && (isMono(s.fontFamily) || /^\W?\d{1,2}\b\W/.test(t) || (+s.fontWeight >= 600 && s.color !== cs(h).color));
+    if ((t.length <= 40 && upper && (parseFloat(s.letterSpacing) > 0.4 || parseFloat(s.fontSize) <= 14)) || marked) { kickers++; if (kickerEx.length < 3) kickerEx.push(t); }
   }
   out.kickers = { n: kickers, heads: heads.length, ex: kickerEx };
   let pills = 0;
@@ -399,6 +469,13 @@ function guessType(h) {
   return ['vitrine', 'deviné (par défaut)'];
 }
 
+// Une carte se défend ; une page où presque tout le texte est encadré n'a plus de hiérarchie (S18).
+function cardSignals(m, add) {
+  const c = m.cards;
+  if (c.nested) add(c.nested >= 3 ? 'fort' : 'à vérifier', 'cartes-imbriquees', `${c.nested} carte(s) dans une autre carte : ${c.nestedEx.join(' ; ')}. Garder un seul cadre, séparer l'intérieur par l'espace ou un filet.`, '15 S18');
+  if (c.n >= 5 && c.share >= 0.6) add(c.n >= 8 && c.share >= 0.75 ? 'fort' : 'à vérifier', 'cartes', `${c.n} blocs encadrés, qui enferment ${pct(c.share)} du texte (ex. ${c.ex.join(' ; ')}). Pour chacun : que perd-on sans le cadre ? Rien : l'enlever (fiche 07 §6).`, '15 S18');
+}
+
 function analyse(type, w, m, pass) {
   const F = [];
   const add = (sev, id, msg, fiche) => F.push({ sev, id, w, pass, msg, fiche });
@@ -411,6 +488,7 @@ function analyse(type, w, m, pass) {
   const ncShare = contentBands.length ? narrowCentered / contentBands.length : 0;
   const layout = { span, ml: Math.round(ml), mr: Math.round(mr), maxCols, ncShare };
   if (pass === 'mobile') {
+    cardSignals(m, add);
     if (m.overflow.sw > m.overflow.cw + 1) add('fort', 'debordement', `Défilement horizontal : page de ${m.overflow.sw} px pour ${m.overflow.cw} px. ${m.overflow.offenders.join(' ; ')}`, '14 §6');
     if (m.brokenHeadingWords?.length) add('fort', 'mot-coupe-titre', `Mot coupé en plein mot dans un titre : ${m.brokenHeadingWords.slice(0, 2).map(x => `« ${x.word} » (${x.el})`).join(' ; ')}.`, '15 S30');
     return { F, layout };
@@ -434,7 +512,23 @@ function analyse(type, w, m, pass) {
       for (const g of m.grids.filter(g => g.kind === 'icônes')) add('fort', 'grille-icones', `Grille de ${g.n} cartes identiques avec icône en pastille : ${g.el}.`, '15 S3');
       for (const g of m.grids.filter(g => g.kind === 'texte' && g.n <= 6)) add('à vérifier', 'grille-uniforme', `Grille de ${g.n} blocs identiques (titre + texte) : ${g.el}. Hiérarchiser ou passer en liste.`, '15 S3');
       if (m.heroCentered && m.firstGridTop != null && m.firstGridTop < m.vh * 2.2 && m.grids.some(g => g.n === 3 && g.kind !== 'médias')) add('fort', 'hero-3-cartes', 'Gabarit « hero centré + 3 cartes » dès le premier écran.', '15 S2');
-      if (m.kickers.n >= 2) add(m.kickers.n >= 3 ? 'fort' : 'à vérifier', 'kicker', `${m.kickers.n} titre(s) sur ${m.kickers.heads} surmonté(s) d'un sur-titre en capitales (ex. « ${m.kickers.ex.join(' », « ')} ») ; acceptable seulement si c'est un style défini par la charte.`, '15 S11');
+      if (m.kickers.n >= 2) add(m.kickers.n >= 3 ? 'fort' : 'à vérifier', 'kicker', `${m.kickers.n} titre(s) sur ${m.kickers.heads} surmonté(s) d'un sur-titre (ex. « ${m.kickers.ex.join(' », « ')} ») ; acceptable seulement si c'est un style défini par la charte.`, '15 S11');
+      const mono = m.monoLabels.length;
+      if (mono >= 4) add(mono >= 10 ? 'fort' : 'à vérifier', 'chasse-fixe', `${mono} textes en chasse fixe hors code : ${m.monoLabels.slice(0, 3).join(' ; ')}. La réserver au code et aux commandes.`, '15 S22');
+      if (['vitrine', 'produit'].includes(type)) {
+        const signs = [
+          m.darkPage && 'fond sombre par défaut', mono >= 4 && 'chasse fixe décorative', m.twoTone.n >= 2 && `${m.twoTone.n} titres en deux tons`,
+          m.kickers.n >= 2 && 'sur-titres répétés', m.heroCentered && 'ouverture centrée', m.gridBackdrop.length && 'trame quadrillée en fond',
+          (m.deco.halos.length || m.deco.violet) && 'halo ou dégradé violet', m.grids.some(g => g.kind !== 'médias' && g.kind !== 'tarifs') && 'grille de blocs identiques',
+        ].filter(Boolean);
+        if (signs.length >= 3) add(signs.length >= 4 ? 'fort' : 'à vérifier', 'interchangeable', `${signs.length} signes d'une page interchangeable réunis : ${signs.join(', ')}. Chacun se défend seul ; ensemble, ils refont la page par défaut.`, '15 S34');
+      }
+      if (type === 'vitrine') { // une fiche produit a besoin de ses options dès l'ouverture
+        const { words, controls } = m.firstScreen;
+        const over = [words > 70 && `${words} mots (repère ≤ 70)`, controls > 4 && `${controls} commandes (repère ≤ 4)`].filter(Boolean);
+        if (over.length) add('à vérifier', 'premier-ecran', `Premier écran chargé à ${w} px : ${over.join(', ')}. Regarder la capture : une idée, une preuve, une action ; le reste descend (fiche 25).`, '15 S35');
+      }
+      cardSignals(m, add);
       if (m.pills >= 10) add('à vérifier', 'pilules', `${m.pills} pilules ou badges arrondis sur la page.`, '15 S8');
       if (m.deco.shadows >= 6 && m.deco.surfaces && m.deco.shadows / m.deco.surfaces >= 0.5) add('à vérifier', 'ombres', `${m.deco.shadows} surfaces avec ombre floue sur ${m.deco.surfaces} : une ombre signale un calque, pas une carte posée.`, '15 S9');
       if (m.deco.glass >= 3) add(m.deco.glass >= 6 ? 'fort' : 'à vérifier', 'verre', `Verre dépoli (backdrop-filter) sur ${m.deco.glass} éléments.`, '15 S6');
@@ -490,7 +584,7 @@ for (const t of targets) {
   // fusion des signaux identiques sur plusieurs largeurs
   const merged = new Map();
   for (const f of findings) {
-    const key = f.sev + f.id + (['largeur', 'colonne-etroite', 'colonnes', 'ligne-longue', 'debordement', 'marges-vides'].includes(f.id) ? '' : f.msg);
+    const key = f.sev + f.id + (['largeur', 'colonne-etroite', 'colonnes', 'ligne-longue', 'debordement', 'marges-vides', 'cartes', 'cartes-imbriquees'].includes(f.id) ? '' : f.msg);
     if (!merged.has(key)) merged.set(key, { ...f, ws: [] });
     merged.get(key).ws.push(f.pass === 'dark' ? `${f.w} sombre` : `${f.w}`);
   }
@@ -501,6 +595,7 @@ for (const t of targets) {
   console.log('  Largeur utilisée : ' + Object.entries(layouts).map(([w, l]) => `${w} px → ${pct(l.span)} (marges ${l.ml}/${l.mr} px, ${l.maxCols} col. max)`).join(' | '));
   for (const f of list) console.log(`  ${f.sev === 'fort' ? 'FORT       ' : 'À VÉRIFIER '} [${f.id}] (${f.ws.join(', ')}) ${f.msg} → fiche ${f.fiche}`);
   console.log(`  Bilan : ${strong} fort, ${list.length - strong} à vérifier.`);
+  console.log('  Ce bilan ne juge pas le caractère. Ouvrir la capture et répondre : « Cet écran est-il mémorable, et pourquoi ? » (fiche 15, contrôle manuel).');
   report.push({ target: t, type, typeWhy, layouts, findings: list });
 }
 await browser.close();

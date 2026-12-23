@@ -68,7 +68,7 @@ Ce que le script ne couvre pas : la lecture humaine (R1, R3, R5), le rendu de l'
 Document : [titre] · Format : [mémo / note / rapport d'avancement / version direction] · Sortie : [HTML, PDF, Word]
 Lecteur : [fiche lecteur en une ligne] · Liste noire : [mots]
 Recette : R1 [statut, preuve] … R11 [statut, preuve]
-Fiches lues : 00, 01, 02, 03, 04
+Fiches lues : [seulement celles réellement lues]
 Reste à faire : [lignes Non fait ou Simulé, avec ce qu'il faut pour les faire]
 ```
 

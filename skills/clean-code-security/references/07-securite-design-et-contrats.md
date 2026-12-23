@@ -5,12 +5,12 @@ issues: "#135, #142"
 
 # Sécurité dès la conception et programmation défensive
 
-Corriger une faille ou un crash après coup coûte dix fois plus cher que poser les frontières avant de coder.
+Poser les frontières avant de coder coûte moins cher que corriger une faille ou un plantage après coup.
 
 ## 1. Sécurité dès la conception (`[SEC-DES-01..03]`)
 
 - **[SEC-DES-01] Modèle de menaces léger avant le code** [N4] : sur toute fonctionnalité manipulant comptes, paiements, fichiers ou API exposée, nommer en 5 lignes : **actifs sensibles**, **surfaces d'entrée**, **acteurs possibles** et **contre-mesure appliquée** (ex. validation serveur, limite de débit, contrôle d'appartenance BOLA).
-- **[SEC-DES-02] Moindre privilège & échec fermé (*fail-closed*)** [N1/N4] : toute vérification d'accès, de session ou de quota refuse par défaut en cas d'absence, d'expiration ou d'erreur d'analyse. Jamais `if (role !== 'banned') allow()`.
+- **[SEC-DES-02] Moindre privilège & échec fermé (*fail-closed*)** [N2/N4] : toute vérification d'accès, de session ou de quota refuse par défaut en cas d'absence, d'expiration ou d'erreur d'analyse. Jamais `if (role !== 'banned') allow()`.
 - **[SEC-DES-03] Chaîne de dépendances propre** [N3] : lockfile commité (`package-lock.json`, `uv.lock`, `poetry.lock`), audit avant ajout d'un paquet (maintenance active, licences compatibles, zéro dépendance superflue pour 10 lignes de code) et interdiction absolue d'installer via `curl | bash`.
 
 ## 2. Programmation défensive et contrats (`[DEF-01..03]`)

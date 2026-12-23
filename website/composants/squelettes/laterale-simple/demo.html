@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Latérale simple</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="appli ">
+<aside class="cote"><a class="logo" href="#"><span aria-hidden="true" style="--m:#2f4bd8">C</span>Cadence</a><nav aria-label="Principale" data-un><a href="#" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Accueil</span></a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Tâches</span></a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg><span>Dossiers</span></a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Résultats</span></a><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4"/></svg><span>Réglages</span></a></nav></aside>
+<div class="page"><h2>Bonjour, quatre choses à faire</h2><p>La plus urgente en premier.</p><ul class="rgs"><li><span><b>Relire le devis Moreau</b><small>À rendre aujourd’hui</small></span><em>14 h</em></li><li><span><b>Appeler l’imprimeur</b><small>Demander le délai</small></span><em>16 h</em></li><li><span><b>Choisir les photos</b><small>Douze à garder</small></span><em>Demain</em></li><li><span><b>Envoyer la facture</b><small>Chantier rue Basse</small></span><em>Jeudi</em></li></ul></div>
+</div>
+</div>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Tâches": ["Les tâches", "Dans l’ordre où elles pressent.", [["Relire le devis Moreau", "À rendre aujourd’hui", "14 h"], ["Appeler l’imprimeur", "Demander le délai", "16 h"], ["Choisir les photos", "Douze à garder", "Demain"], ["Envoyer la facture", "Chantier rue Basse", "Jeudi"]]], "Dossiers": ["Les dossiers", "Trois dossiers ouverts.", [["Maison Orme", "Attend votre réponse", "2 jours"], ["Festival des Rives", "Maquette envoyée", "4 jours"], ["Mairie de Vauclair", "Réunion fixée", "Lundi"]]], "Résultats": ["Les résultats", "Cette semaine, comparée à la précédente.", [["Devis signés", "Un de plus", "3"], ["Heures passées", "Comme prévu", "31 h"], ["Retards", "Un seul, prévenu", "1"]]], "Réglages": ["Les réglages", "Ils s’appliquent tout de suite.", [["Langue", "Français", "Oui"], ["Rappels", "La veille à 18 h", "Oui"], ["Sauvegarde", "Chaque nuit", "Oui"]]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

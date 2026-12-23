@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero plein cadre</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero plein">
+<img class="vis" src="../images/montagne.svg" alt="Un refuge éclairé la nuit, sous un sommet enneigé" width="900" height="600">
+<div class="bas"><h1>Dormir à 1 800 mètres, venir en train</h1>
+<p class="chapo">Le refuge est à trois heures de marche de la gare. La soupe est chaude.</p>
+<div class="actions"><a class="btn" href="#">Réserver une nuit</a><a class="btn sec" href="#">Voir le chemin</a></div></div>
+</div>
+</section>
+
+<script type="application/json" id="suite">{"Réserver une nuit": ["Quelle nuit ?", "La demi-pension est comprise.", {"choix": ["Vendredi", "Samedi", "Dimanche"], "bouton": "Réserver", "titre": "Lit réservé", "fin": "{} soir. Le repas est servi à 19 h."}], "Voir le chemin": ["Trois heures de marche", "Depuis la gare, balisage jaune.", ["Gare : 640 mètres", "Cabane du lac : 1 200 mètres", "Refuge : 1 800 mètres"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

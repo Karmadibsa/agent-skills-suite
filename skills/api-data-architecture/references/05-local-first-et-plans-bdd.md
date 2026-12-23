@@ -8,7 +8,7 @@ issues: "#138, #140"
 ## 1. Indexation et plans d'exécution (`[DB-01..03]`)
 
 - **[DB-01] Mesurer avec `EXPLAIN` avant d'optimiser** [N4] : sur toute requête lente ou critique (> 10 000 lignes estimées), lire `EXPLAIN QUERY PLAN` (SQLite) ou `EXPLAIN ANALYZE` (PostgreSQL) pour repérer les parcours séquentiels (*full table scan*) non voulus.
-- **[DB-02] Index composites ordonnés (égalité → plage → tri)** [N4] : placer d'abord les colonnes filtrées par `=`, puis les plages (`>`, `<`, `BETWEEN`), puis le `ORDER BY`. Éviter de multiplier les index sur des tables à forte fréquence d'écriture sans mesure.
+- **[DB-02] Index composites ordonnés (égalité → tri → plage)** [N4] : d'abord les colonnes filtrées par `=`, puis celles du `ORDER BY`, puis les plages (`>`, `<`, `BETWEEN`). Une plage placée avant le tri oblige la base à trier ensuite ; si la plage est très sélective, comparer les deux ordres avec `EXPLAIN`. Éviter de multiplier les index sur des tables à forte fréquence d'écriture sans mesure.
 - **[DB-03] Intégrité portée par le moteur & zéro N+1** [N4] : poser `NOT NULL`, `CHECK`, `UNIQUE` et `FOREIGN KEY` en base (même quand l'ORM valide déjà), et charger les relations par jointure ou requête groupée (`IN`) plutôt qu'en boucle.
 
 ## 2. Local-First et synchronisation hors ligne (`[LF-01..03]`)

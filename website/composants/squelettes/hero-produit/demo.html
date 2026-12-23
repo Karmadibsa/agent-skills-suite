@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero avec produit qui dépasse</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero produit">
+<div class="ligne"><h1>Votre budget du mois, sur une seule page</h1>
+<p class="chapo">Ce qui reste, ce qui arrive, ce qui dépasse. Rien d’autre.</p>
+<div class="actions"><a class="btn" href="#">Essayer</a><a class="btn sec" href="#">Voir la démo</a></div></div>
+<img class="vis capture" src="../images/budget.svg" alt="Le budget de décembre : il reste 412 euros" width="900" height="600">
+</div>
+</section>
+
+<script type="application/json" id="suite">{"Essayer": ["Par quoi commencer ?", "Une seule réponse suffit pour voir votre page.", {"choix": ["Mes dépenses fixes", "Mes courses", "Mes vacances"], "bouton": "Continuer", "titre": "Votre page est prête", "fin": "{} : la première ligne vous attend."}], "Voir la démo": ["Un mois de budget", "Le foyer d’exemple gagne 2 400 € et garde 310 €.", ["Loyer : 820 €", "Courses : 410 €", "Transport : 95 €"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

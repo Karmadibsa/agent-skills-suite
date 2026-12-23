@@ -1,18 +1,16 @@
 # 01 — Tests Automatisés E2E Accessibles, Non-Régression & Recette QA
 
-Statut : Référentiel QA, Performance & Sobriété V2.0 · Skill : qa-perf-observability
-
 ## 1. Principe Fondamental : Tester Comme un Utilisateur (Testing Library & WAI-ARIA) [N3]
 
 Règle d'or : « Plus vos tests ressemblent à la façon dont votre logiciel est utilisé, plus ils vous donnent confiance. » — Kent C. Dodds
 
-L'objectif premier d'une suite de tests End-to-End (E2E) est de valider le comportement de l'application du point de vue de l'utilisateur final. Les tests ne doivent jamais s'appuyer sur les détails d'implémentation interne (noms de fonctions, structures DOM internes, styles CSS).
+Un test de bout en bout (E2E) vérifie ce que voit l'utilisateur, pas les détails internes (noms de fonctions, structure du DOM, styles).
 
-### Hiérarchie stricte des sélecteurs E2E (Playwright / Testing Library)
+### Ordre de préférence des sélecteurs (Playwright / Testing Library)
 
-Pour garantir des tests résilients au refactoring et alignés sur l'accessibilité web, l'adoption de la hiérarchie de sélecteurs suivante est obligatoire :
+Il rend les tests robustes au refactoring et vérifie l'accessibilité au passage.
 
-- Priorité 1 — Rôles accessibles & libellés visibles (Obligatoire par défaut)
+- Priorité 1 — Rôles accessibles & libellés visibles (par défaut)
 
 - Utilisation prioritaire des requêtes basées sur l'arbre d'accessibilité.
 
@@ -28,43 +26,51 @@ Pour garantir des tests résilients au refactoring et alignés sur l'accessibili
 
 - Priorité 3 — Identifiant de test explicite (data-testid)
 
-- Usage d'exception : À réserver uniquement en dernier recours, lorsqu'un élément ne possède aucun rôle accessible, texte visible ou libellé exploitable (ex. une zone de dessin canvas, un composant graphique complexe ou une cellule spécifique de tableau dynamique).
+- En dernier recours, quand un élément ne possède aucun rôle accessible, texte visible ou libellé exploitable (ex. une zone de dessin canvas, un composant graphique complexe ou une cellule spécifique de tableau dynamique).
 
 - Exemple : getByTestId('budget-chart-canvas').
 
-### Interdictions Absolues (DON'T)
+### À éviter
 
-- Sélecteurs CSS fragiles : Interdiction de cibler par classes CSS (ex. locator('.btn-primary-v2') ou locator('.active-tab')). Ces classes évoluent lors des refactorings graphiques et provoquent des échecs de tests injustifiés.
+- Sélecteurs CSS fragiles : ne pas cibler par classes CSS (ex. locator('.btn-primary-v2') ou locator('.active-tab')). Ces classes évoluent lors des refactorings graphiques et provoquent des échecs de tests injustifiés.
 
-- Structures DOM rigides : Interdiction des requêtes dépendant de la hiérarchie HTML (ex. locator('div > div:nth-child(3) > span')).
+- Structures DOM rigides : pas de requêtes dépendant de la hiérarchie HTML (ex. locator('div > div:nth-child(3) > span')).
 
-- XPath absolus : Interdiction totale des sélecteurs XPath basés sur la structure du document (ex. /html/body/div[2]/form/button).
+- XPath absolus : pas de sélecteurs XPath basés sur la structure du document (ex. /html/body/div[2]/form/button).
 
 ## 2. Intégration de l'Audit d'Accessibilité Automatisé (axe-core) [N1 / N3]
 
-L'accessibilité numérique (a11y) fait partie intégrante de la qualité logicielle. Tout parcours utilisateur E2E doit inclure une vérification automatisée des règles fondamentales d'accessibilité WAI-ARIA.
+Ajouter à chaque parcours E2E un contrôle automatique d'accessibilité.
 
 ### Mise en œuvre automatisée
 
-- Intégrer le package @axe-core/playwright au sein de la suite E2E.
+Avec `@playwright/test` et `@axe-core/playwright`. Analyser les pages et les états critiques (dialogue ouvert, formulaire envoyé, erreurs affichées), pas seulement la page au chargement. Exemple à adapter :
 
-- Assurer une exécution systématique de l'analyseur sur l'ensemble des pages et états critiques du parcours utilisateur (ex. ouverture d'un dialogue, soumission d'un formulaire, affichage des messages d'erreur).
+```js
+// tests/inscription.spec.js
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
-- L'audit automatisé doit lever une erreur et faire échouer le build en cas de violation des critères fondamentaux :
+async function graves(page) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  return violations.filter((v) => ['critical', 'serious'].includes(v.impact)).map((v) => v.id);
+}
 
-- Contrastes de couleurs insuffisants.
+test('inscription : erreur annoncée, sans violation grave', async ({ page }) => {
+  await page.goto('/inscription');
+  expect(await graves(page)).toEqual([]);
 
-- Libellés et labels manquants sur les champs de saisie.
-
-- Rôles et attributs ARIA invalides ou mal imbriqués.
-
-- Absence d'attribut lang sur le document HTML.
+  await page.getByRole('button', { name: 'Créer le compte' }).click();
+  await expect(page.getByRole('alert')).toHaveText(/adresse e-mail/i);
+  expect(await graves(page)).toEqual([]);
+});
+```
 
 ### Nuance Opérationnelle Obligatoire [N1]
 
-Les outils de détection automatisés basés sur axe-core permettent d'identifier environ ~50–57 % des problèmes courants d'accessibilité (étude Deque Systems). Cependant, un rapport axe-core sans erreur critique/sérieuse (impact: critical | serious) ne garantit pas la conformité complète WCAG 2.2 AA.
+Deque annonce qu'axe-core trouve en moyenne 57 % des problèmes WCAG ([dépôt](https://github.com/dequelabs/axe-core), chiffre de l'éditeur). Un rapport sans violation grave ne prouve donc pas la conformité WCAG 2.2 AA.
 
-Obligation complémentaire : Les audits automatisés doivent obligatoirement être complétés par une vérification clavier (Tab, Shift+Tab, Enter, Space, Esc) et un lecteur d'écran (NVDA / VoiceOver) afin de valider :
+Compléter par une vérification au clavier (Tab, Shift+Tab, Enter, Space, Esc) et un lecteur d'écran (NVDA / VoiceOver) afin de valider :
 
 - La visibilité permanente de l'indicateur de focus (focus-visible).
 
@@ -74,27 +80,27 @@ Obligation complémentaire : Les audits automatisés doivent obligatoirement êt
 
 ## 3. Prévention des Tests Instables (Flaky Tests) [N4]
 
-Les tests instables sapent la confiance dans la suite de recette et ralentissent le cycle de livraison. Leur éradication constitue une priorité absolue de l'équipe QA.
+Un test instable fait perdre confiance dans toute la suite : le corriger en priorité.
 
 ### Anti-patterns à proscrire (DON'T)
 
-- Attentes temporelles arbitraires : Utilisation stricte interdite de page.waitForTimeout(3000), sleep(2) ou équivalents. Ces attentes arbitraires ralentissent inutilement l'exécution en CI et échouent inévitablement lorsque l'agent d'exécution est sous forte charge.
+- Attentes à durée fixe : pas de `page.waitForTimeout(3000)`, `sleep(2)` ou équivalent. Ces attentes arbitraires ralentissent inutilement l'exécution en CI et échouent inévitablement lorsque l'agent d'exécution est sous forte charge.
 
 ### Règles d'or opérationnelles (DO)
 
 - Assertions auto-attendantes (Auto-waiting) :
-Utiliser exclusivement les assertions natives de Playwright qui réessayent automatiquement jusqu'à ce que la condition soit remplie ou que le timeout global soit atteint.
+Utiliser les assertions natives de Playwright qui réessayent automatiquement jusqu'à ce que la condition soit remplie ou que le timeout global soit atteint.
 
 - Exemple 1 : await expect(page.getByRole('button', { name: 'Valider' })).toBeVisible();
 
 - Exemple 2 : await expect(page.getByRole('alert')).toHaveText('Enregistrement réussi');
 
 - Isolation totale des données de test :
-Chaque scénario E2E doit être rigoureusement indépendant et autonome.
+Chaque scénario E2E est indépendant.
 
 - Aucun test ne doit dépendre du résultat ou de l'état laissé par un test précédent.
 
-- Chaque test doit initialiser et nettoyer son propre état via un nettoyage systématique après chaque test (afterEach / base SQLite en mémoire isolée + seed déterministe, transactions isolées ou fixtures dédiées).
+- Chaque test prépare et nettoie son état (`afterEach`, base isolée avec données fixes, transactions ou fixtures).
 
 - Les tests doivent pouvoir être exécutés en parallèle ou dans un ordre aléatoire sans générer d'échec.
 
@@ -102,7 +108,7 @@ Chaque scénario E2E doit être rigoureusement indépendant et autonome.
 
 Le plan de recette s'appuie sur la méthodologie ISTQB pour structurer la validation fonctionnelle et technique avant le passage en production.
 
-### Périmètre des Tests de Non-Régression Obligatoires
+### Périmètre de non-régression (selon les fonctions présentes)
 
 - Parcours nominal de bout en bout (Happy Path)
 
@@ -122,7 +128,7 @@ Le plan de recette s'appuie sur la méthodologie ISTQB pour structurer la valida
 
 - Validation Responsive & Multi-Écrans
 
-- Pour les applications Web / UI adaptatives, exécution obligatoire de l'ensemble de la suite E2E critique multi-écrans et cross-browser (ex. Chromium + Firefox) sur au moins deux configurations d'affichage (s'adapte en tests CLI/WebView pour les apps natives/CLI) :
+- Pour une interface web, lancer les parcours critiques sur au moins deux tailles d'écran, et sur un second moteur (ex. Firefox) si le public l'utilise :
 
 - Mobile Portrait : Viewport 375×812 (émulation d'appareil mobile).
 
@@ -140,7 +146,7 @@ Le plan de recette s'appuie sur la méthodologie ISTQB pour structurer la valida
 
 ## 5. Grille de Validation QA des Tests (7 points de contrôle)
 
-Toute PR contenant des tests automatisés E2E doit être évaluée selon la grille de contrôle ci-dessous avant d'être validée.
+À passer sur les tests E2E ajoutés ou modifiés.
 
 | N° | Point de Contrôle | Critère de Validation | Conformité |
 | --- | --- | --- | --- |

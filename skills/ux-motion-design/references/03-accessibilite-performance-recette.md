@@ -15,21 +15,25 @@ Certaines personnes ressentent des vertiges, des nausées ou des migraines face 
 | Ambiance en boucle | Arrêtée |
 | Tracé SVG | Tracé complet directement |
 
-Écrire la règle **globale** et locale au même endroit que l'effet, en incluant impérativement les pseudo-éléments (`*` seul ne coupe pas `::before` ni `::after`) [N3, WCAG 2.3.3] :
+Écrire la règle **globale** et locale au même endroit que l'effet, avec les pseudo-éléments (`*` seul ne coupe pas `::before` ni `::after`) [N3, WCAG 2.3.3] :
 
 ```css
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after, ::backdrop {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
   .draw { stroke-dashoffset: 0; }
 }
 ```
 
-Critère vérifiable en navigateur : sous `prefers-reduced-motion: reduce`, `document.documentElement.getAnimations({ subtree: true }).length === 0` sur chaque écran.
+Sans les deux lignes `-delay`, un titre en cascade avec `animation-fill-mode: both` reste invisible jusqu'à la fin de son délai, même en mouvement réduit (essai dans Chrome, décembre 2026).
+
+Critère vérifiable, sur chaque écran sous `prefers-reduced-motion: reduce`, après une image : `document.getAnimations().filter(a => a.playState === 'running').length === 0`. Une animation terminée avec `fill` reste listée par `getAnimations()` : la compter ne signale pas un mouvement.
 
 Critères WCAG 2.2 concernés :
 
@@ -59,6 +63,20 @@ Critères WCAG 2.2 concernés :
 - **Lisible pendant** : un texte n'est jamais illisible plus de ~1 s à cause de son animation.
 - **Clavier** : un élément qui reçoit le focus est visible tout de suite, même s'il n'a pas encore été « révélé ».
 
+## 3 bis. Inventaire des transitions
+
+Pour un produit entier ou un audit du mouvement, lister **tous** les changements visibles avant d'en régler un seul. Sinon l'accueil est soigné et le reste saute.
+
+| Famille | À relever |
+| --- | --- |
+| Entre les vues | Aller, retour, lien direct, retour du navigateur, erreur 404 |
+| Dans la vue | Onglet, filtre, tri, ajout et retrait dans une liste, repli |
+| Au-dessus | Modale, tiroir, menu, message : ouverture **et** fermeture |
+| États | Chargement vers contenu, vide, erreur, session expirée, succès |
+| Geste | Appui, survol, focus, glisser, interruption |
+
+Par ligne : déclencheur, ce que le mouvement explique, mouvement ou coupe nette, jetons utilisés, version réduite, interruption, statut. **« Immédiat » est une bonne réponse** si elle est choisie. Compter les lignes relevées, traitées et non faites.
+
 ## 4. Grille de recette
 
 Chaque ligne avec son statut (Exécuté, Lu dans le code, Simulé, Non fait) et sa preuve.
@@ -74,7 +92,7 @@ Chaque ligne avec son statut (Exécuté, Lu dans le code, Simulé, Non fait) et 
 | 7 | Clavier : le focus rend visible ce qu'il touche | Parcours à la touche Tab |
 | 8 | Aucun clignotement > 3 par seconde ; boucles d'ambiance pausables ou arrêtées après 5 s | Observation, lecture du code |
 | 9 | Clichés de la fiche `01` §5 absents, ou justifiés par écrit | Relecture des captures côte à côte |
-| 10 | Scènes pilotées, tactiles longs et reflets propres | Captures à plusieurs instants (planche contact 375 et 1440 px) ; glisser au doigt simulé par CDP (`Input.dispatchTouchEvent`) ; sans JS et `getAnimations().length === 0` en mouvement réduit via [`assets/verif-mouvement.mjs`](../assets/verif-mouvement.mjs). **Ranger les scripts adaptés dans `scripts/verif/` du dépôt, jamais dans un dossier temporaire** [N4] |
+| 10 | Scènes pilotées, tactiles longs et reflets propres | Captures à plusieurs instants (planche contact 375 et 1440 px) ; glisser au doigt simulé par CDP (`Input.dispatchTouchEvent`) ; sans JS et aucune animation en cours en mouvement réduit (§1) via [`assets/verif-mouvement.mjs`](../assets/verif-mouvement.mjs). **Ranger les scripts adaptés dans `scripts/verif/` du dépôt, jamais dans un dossier temporaire** [N4] |
 
 ## 5. Sources
 

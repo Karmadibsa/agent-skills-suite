@@ -17,7 +17,7 @@
   border-radius: var(--ui-radius-m, 10px);
   background: var(--ps-surface);
   color: var(--ps-text);
-  font: 400 0.9375rem/1.45 system-ui, sans-serif;
+  font: 400 0.9375rem/1.45 var(--ui-font-ui, system-ui, sans-serif);
   display: grid;
   gap: 12px;
 }
@@ -51,18 +51,18 @@
   background: var(--ps-line);
 }
 
-.ps-dots { position: absolute; inset: 0 12px; }
+.ps-dots { position: absolute; inset: 0 12px; cursor: pointer; touch-action: pan-y; }
+.ps-dots:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: -2px; }
 
 .ps-dot {
   position: absolute;
   width: 12px;
   height: 12px;
-  padding: 0;
   border: 2px solid var(--ps-surface);
+  box-sizing: border-box;
   border-radius: 999px;
   background: var(--ps-peer);
   transform: translate(-50%, -50%);
-  cursor: pointer;
 }
 .ps-dot.is-you {
   width: 16px;
@@ -70,7 +70,7 @@
   background: var(--ps-accent);
   z-index: 2;
 }
-.ps-dot:focus-visible { outline: 2px solid var(--ps-accent); outline-offset: 2px; }
+.ps-dot.is-on { outline: 2px solid var(--ps-accent); outline-offset: 2px; z-index: 3; }
 
 .ps-ticks {
   display: flex;

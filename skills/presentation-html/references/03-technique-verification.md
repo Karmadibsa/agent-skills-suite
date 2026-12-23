@@ -61,6 +61,7 @@ L'audit mesure ce qui se compte. Il ne dit pas si le deck est beau : c'est le r√
 ## 5. Le script de recette (`assets/recette.mjs`)
 
 ```bash
+# copier d'abord assets/recette.mjs du skill dans le dossier du projet
 npm install --no-save --no-package-lock playwright@1.65.2
 npx playwright install chromium          # ou --chrome pour utiliser le Chrome install√©
 node recette.mjs deck-decideur.html deck-technique.html --out recette

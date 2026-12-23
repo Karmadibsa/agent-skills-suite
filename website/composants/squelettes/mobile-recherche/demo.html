@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Squelette : Recherche en premier</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="ecran">
+<div class="carte" id="carte"><div class="plan" id="plan"><img src="../images/plan.svg" alt="Plan de Vauclair" width="900" height="600"><span id="points"></span></div></div>
+<div class="barre"><form role="search" id="form"><label class="cache" for="q">Chercher un lieu</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 16l4 4"/></svg><input id="q" type="search" placeholder="Où allez-vous ?" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="reponses" aria-autocomplete="list"></form>
+<ul id="reponses" role="listbox" aria-label="Lieux" hidden></ul><div class="raccourcis" id="raccourcis"></div></div>
+<section class="lieu" aria-live="polite"><h1 id="nom"></h1><p id="temps"></p><button class="btn" type="button" id="yaller">Y aller</button></section>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
