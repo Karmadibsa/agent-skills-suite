@@ -3,7 +3,7 @@ name: start-here
 description: Orienter dans la suite Agent Skills, diagnostiquer un projet ou créer et mettre à jour .agents/profile.md. Pour « par où commencer ? », « quel skill choisir ? », « on reprend ce dépôt », « fais le point sur le projet », « ouvre la porte N », « qu'est-ce qui bloque avant la mise en ligne ? » (checklists par étape). Si le livrable est déjà précis, passer directement au skill du domaine. Use for project onboarding and skill selection.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "1.12.0"
+  version: "1.13.0"
   standard: "agentskills.io"
   order: "entry-point"
 ---

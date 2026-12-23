@@ -55,6 +55,8 @@ SYNC_FILES = {
         "01-cadrage-cahier-des-charges", "02-direction-artistique-landing", "03-accessibilite",
         "04-performance-eco-conception", "05-juridique", "06-qualite-mise-en-ligne", "07-reprise-projet")},
     "scripts/porte.py": "skills/start-here/assets/portes/porte.py",
+    "scripts/hook_deploiement.py": "skills/start-here/assets/portes/hook_deploiement.py",
+    "scripts/hook_validation.py": "skills/start-here/assets/portes/hook_validation.py",
 }
 
 

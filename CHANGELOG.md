@@ -4,6 +4,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Portes : verts qui périment et blocage des mises en ligne** (`start-here` 1.13.0) :
+  - `porte.py sceller` lie chaque vert au contenu des fichiers ; s'ils changent, le point redevient « à revérifier » ;
+  - porte 6 : ML34 à ML39 se prouvent après la publication ; `check --avant-publication` ne les exige plus avant ;
+  - `hook_deploiement.py`, facultatif, bloque une mise en production dans Claude Code tant que la porte 6 n'est pas franchie ;
+  - `hook_validation.py`, facultatif, demande confirmation avant qu'une validation ou une dérogation soit notée au nom d'une personne.
+
 - **Lot 13 : site vitrine refait de zéro** (branche `feat/vitrine-refonte`) :
   - accueil « l'équipe de nuit » : six personnages en relief sous un projecteur (WebGL2 dans un Worker, image fixe sans carte graphique ou en économie de données) ; Composants, Connaissances et Mentions légales dans le même style ;
   - 109 composants, 48 fiches et leurs adresses conservés ; catalogue et fiches chargés au premier geste ;

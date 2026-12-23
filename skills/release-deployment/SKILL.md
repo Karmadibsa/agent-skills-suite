@@ -36,7 +36,7 @@ Commencer par `references/00-builds-semver-ci-rollback.md`.
 | references/00-builds-semver-ci-rollback.md | SemVer 2.0.0, CI, limites des hébergements gratuits, smoke check et retour arrière | Version ou déploiement |
 | references/01-builds-reproductibles-et-config.md | Builds reproductibles, configuration vérifiée au démarrage, feature flags | Préparation du build ou de la configuration |
 
-**Porte 6** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/06-qualite-mise-en-ligne.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`.
+**Porte 6** (seulement si le projet est suivi par étapes) : checklist `start-here/assets/portes/06-qualite-mise-en-ligne.md`, méthode et suivi par script : fiche `portes-par-etape` de `start-here`. Dans Claude Code, un hook facultatif bloque la mise en ligne tant qu'elle n'est pas franchie (même fiche).
 
 # 2. Entrées et sorties
 

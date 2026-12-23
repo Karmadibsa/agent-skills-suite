@@ -26,10 +26,76 @@ Seulement si la demande suit le projet par étapes ; un correctif ponctuel n'en 
    - **`sans_objet`** : seulement si la fonctionnalité visée n'existe pas, avec une preuve qui montre cette absence (citation du fichier : « aucune animation dans `index.html` »). Si la fonctionnalité existe, ou si son absence n'est pas établie, le point n'est pas `sans_objet`.
    - **`differe`** : `"raison"` et `"echeance": "AAAA-MM-JJ"`. Un point bloquant différé bloque toujours ; un point conseillé bloque une fois la date passée.
 3. Dérogation : `{"raison", "date", "par": "<nom de la personne>"}`, écrite par le responsable.
-4. `python scripts/porte.py check .portes/<nom>.json` liste ce qui bloque ; `resume` compte par type.
-5. Annoncer : verts prouvés, bloquants restants, `Non fait`. Ne jamais lancer un déploiement tant que la porte 6 n'est pas verte et que le responsable n'a pas dit oui.
+4. **Sceller** : `python scripts/porte.py sceller .portes/<nom>.json` lie chaque vert (et `sans_objet`) au contenu actuel des fichiers. Un changement le rend « à revérifier », et il bloque de nouveau. Après une vraie nouvelle vérification, mettre la preuve à jour puis `sceller ... --revu ML2,ML6`. Pour qu'un point ne dépende que de certains fichiers : `"fichiers": ["*.css"]`. Un commit seul ne périme rien ; `.portes/`, `.agents/`, `.claude/`, `CHANGELOG.md` et `docs/HANDOFF.md` ne comptent pas.
+5. `python scripts/porte.py check .portes/<nom>.json` liste ce qui bloque ; `resume` compte par type.
+6. Annoncer : verts prouvés, bloquants restants, `Non fait`. Ne jamais lancer un déploiement tant que la porte 6 n'est pas verte pour tout ce qui se prouve avant (`check ... --avant-publication`) et que le responsable n'a pas dit oui. Les points « Après publication » se remplissent ensuite.
 
 Si le script ne peut pas tourner (Python absent), le dire et tenir le même tableau à la main dans `.portes/<nom>.md`, sans inventer d'outil.
+
+## Hooks facultatifs (Claude Code)
+
+Deux scripts de `assets/portes/`, à n'installer qu'avec l'accord du responsable. Sans dossier `.portes/`, ils ne font rien.
+
+- **`hook_deploiement.py`** bloque une mise en ligne si la porte 6 n'est pas franchie.
+- **`hook_validation.py`** demande confirmation avant d'écrire une décision humaine.
+
+### Mise en ligne
+
+`assets/portes/hook_deploiement.py` lance le contrôle de la porte 6 avant chaque commande de mise en production et l'arrête s'il reste un point bloquant, périmé ou non scellé. Prévisualisations et retours arrière restent permis.
+
+### Installation
+
+Ajouter à `.claude/settings.json` du projet, sans effacer les hooks présents (`python3` au lieu de `python` sous macOS et Linux ; adapter le chemin si le skill est installé ailleurs) :
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_deploiement.py"],
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_validation.py"],
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+- **Mises en ligne reconnues** : Netlify, Vercel, Cloudflare, Firebase, Fly, Railway, Surge, gh-pages, les scripts npm qui les appellent, et `git push` vers `main` ou `master` si `netlify.toml` ou `vercel.json` existe.
+- **Autre hébergeur ou autre branche** : `.portes/config.json`, par exemple `{"commandes": ["rsync .*prod"], "branche_production": "live"}`.
+- **Vérifier l'installation** : dans un projet de test, porte 6 ouverte et vide, demander la mise en ligne ; elle doit être refusée. Demander ensuite de valider un point [Responsable] ; une confirmation doit apparaître. Si Python manque ou si le chemin est faux, Claude Code laisse passer la commande.
+- **Limites** : garde-fou contre l'oubli, pas une protection contre la triche. Il ne juge pas si une preuve est vraie, ne voit ni une publication lancée depuis le site de l'hébergeur, par un connecteur MCP ou hors de Claude Code, ni une commande cachée dans un script.
+
+### Décisions humaines
+
+La confirmation apparaît quand l'assistant valide un point au nom de quelqu'un, écrit une dérogation, renouvelle un accord (`sceller --revu`), allège la porte (point retiré, non bloquant, sans responsable) ou change `.portes/config.json`. Elle apparaît aussi pour une commande qui modifie `.portes/` sans que son effet soit lisible (`sed`, `rm`, script) : passer par l'outil d'édition donne une question précise. Les preuves ordinaires passent sans question.
+
+- **Expliquer avant de demander**, dans la conversation et sans identifiant seul (« ML33 » ne dit rien au responsable) : ce qui est demandé, pourquoi maintenant, ce qui est vérifié et ce qui ne l'est pas, ce que change un oui, ce que change un non. Attendre la réponse, puis seulement écrire.
+- Prévenir qu'une fenêtre va s'ouvrir, et écrire tous les accords reçus en une fois : une seule confirmation au lieu de dix.
+- La fenêtre ne montre d'abord que trois lignes environ, et peut s'afficher dans une autre session ouverte : l'explication complète se donne dans la conversation, pas dans la fenêtre.
+- La preuve reprend les mots de la personne et la date. Un « ok » qui répond à autre chose n'est pas un accord.
+
+> Le site est prêt à être mis en ligne et j'ai besoin de ton accord. Vérifié : les tests passent et les liens fonctionnent. Pas vérifié : l'affichage sur un vrai téléphone. Si tu dis oui, je note ton accord (une fenêtre te demandera de confirmer), puis je lance la mise en ligne. Si tu dis non, rien n'est publié. Tu autorises la mise en ligne de cette version ?
+
+- Sans personne pour répondre (`claude -p`), l'écriture est refusée.
+- **Limites** : la confirmation montre que quelqu'un a cliqué, pas que c'était la personne nommée. Un script qui modifie l'état sans nommer `.portes`, un connecteur MCP ou le retrait du hook dans les réglages lui échappent.
 
 ## Ordre
 

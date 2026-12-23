@@ -8,6 +8,8 @@ Statuts, preuves et dérogations : fiche `portes-par-etape` de `start-here`. San
 
 Niveau module : ML2, ML3, ML4, ML5, ML6, ML7, ML10, ML12, ML13, ML14, ML15, ML29, ML31, ML33, ML35, ML36, ML37, ML39
 
+Après publication : ML34, ML35, ML36, ML37, ML38, ML39
+
 ## A. Version candidate
 
 | ID | Type | Bloc. | Critère | Preuve attendue |

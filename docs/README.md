@@ -51,6 +51,7 @@
 | [audit/2026-12-15-audit-consolidation-26-skills.md](audit/2026-12-15-audit-consolidation-26-skills.md) | Consolidation à 26 skills |
 | [audit/2026-12-15-revue-seo-geo.md](audit/2026-12-15-revue-seo-geo.md) | Revue de `seo-geo` |
 | [audit/2026-12-15-securite-skills-snyk.md](audit/2026-12-15-securite-skills-snyk.md) | Triage d'alertes de sécurité (#240) ; recontrôle externe noté « non fait » |
+| [audit/2026-12-22-audit-ecc.md](audit/2026-12-22-audit-ecc.md) | Étude du dépôt ECC : fonctionnement, écarts, priorités |
 | `audit/*.json` | Données de l'audit des parcours du catalogue |
 | [atelier-open-claude/inventaire-repetitions.md](atelier-open-claude/inventaire-repetitions.md) | Inventaire des répétitions entre projets |
 | [plans/2026-12-creation-ui-niveau-impeccable.md](plans/2026-12-creation-ui-niveau-impeccable.md) | Plan UI : lots 1 à 6 faits, banc de comparaison en attente au 7 décembre |
