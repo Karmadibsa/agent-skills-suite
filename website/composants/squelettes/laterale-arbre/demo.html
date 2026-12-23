@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Latérale en arbre</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="appli ">
+<aside class="cote"><nav aria-label="Dossiers" class="arbre"><details open><summary>Prise en main</summary><div data-un><a href="#" aria-current="page">Installer le lecteur</a><a href="#">Relier un compte</a><details><summary>Dépannage</summary><a href="#">Aucun son</a></details></div></details><details><summary>Réglages</summary><a href="#">Son</a><a href="#">Réseau</a></details><details><summary>Archives</summary><a href="#">Version 1</a></details></nav></aside>
+<div class="page"><h2>Installer le lecteur</h2><p>Mis à jour lundi.</p><ul class="rgs"><li><span><b>1. Brancher la base</b><small>Le voyant devient blanc</small></span></li><li><span><b>2. Ouvrir l’application</b><small>Elle trouve le lecteur seule</small></span></li><li><span><b>3. Choisir la pièce</b><small>Le son se règle tout seul</small></span></li></ul></div>
+</div>
+</div>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Relier un compte": ["Relier un compte", "Une fois suffit pour toute la maison.", [["1. Ouvrir Réglages", "L’icône en haut à droite"], ["2. Toucher Comptes", "La liste s’affiche"], ["3. Se connecter", "Le lecteur se souvient de vous"]]], "Aucun son": ["Aucun son", "Neuf fois sur dix, c’est le volume.", [["1. Monter le volume", "Sur le lecteur lui-même"], ["2. Vérifier la pièce", "Une autre joue peut-être"], ["3. Débrancher dix secondes", "Puis rebrancher"]]], "Son": ["Régler le son", "Pièce par pièce.", [["Graves", "Moins dans les petites pièces"], ["Volume du soir", "Baisse seul à 22 h"]]], "Réseau": ["Changer de réseau", "Après un déménagement ou une nouvelle box.", [["1. Garder le bouton appuyé", "Cinq secondes"], ["2. Choisir le réseau", "Dans l’application"]]], "Version 1": ["Version 1", "L’ancien guide, gardé pour mémoire.", [["Télécommande", "Remplacée par l’application"]]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

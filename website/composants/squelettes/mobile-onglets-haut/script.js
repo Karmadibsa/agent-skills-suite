@@ -1,0 +1,9 @@
+const onglets = [...document.querySelectorAll('[role=tab]')], volets = document.getElementById('volets'), garde = document.getElementById('garde'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches; let vise = null;
+const marquer = (i) => onglets.forEach((o, k) => { o.setAttribute('aria-selected', k === i); o.tabIndex = k === i ? 0 : -1; if (k === i) { const rail = o.parentElement; rail.scrollTo({ left: o.offsetLeft - (rail.clientWidth - o.offsetWidth) / 2, behavior: calme ? 'instant' : 'smooth' }); } });
+const aller = (i, focus) => { vise = i; marquer(i); volets.scrollTo({ left: i * volets.clientWidth, behavior: calme ? 'instant' : 'smooth' }); if (focus) onglets[i].focus({ preventScroll: true }); };
+onglets.forEach((o, i) => { o.addEventListener('click', () => aller(i)); o.addEventListener('keydown', (e) => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: onglets.length - 1 }[e.key]; if (n === undefined) return; e.preventDefault(); aller((n + onglets.length) % onglets.length, true); }); });
+// Glisser la page change la rubrique ; toucher la rubrique fait glisser la page.
+volets.addEventListener('scroll', () => { const i = Math.round(volets.scrollLeft / volets.clientWidth); if (vise !== null) { if (i === vise) vise = null; return; } if (onglets[i] && onglets[i].getAttribute('aria-selected') !== 'true') marquer(i); }, { passive: true });
+volets.addEventListener('pointerdown', () => { vise = null; });
+volets.addEventListener('click', (e) => { const b = e.target.closest('.rond'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); garde.querySelector('span').textContent = volets.querySelectorAll('[aria-pressed=true]').length; });
+garde.addEventListener('click', () => { const oui = garde.getAttribute('aria-pressed') !== 'true'; garde.setAttribute('aria-pressed', oui); volets.classList.toggle('triee', oui); });

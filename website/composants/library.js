@@ -3,27 +3,24 @@
 (() => {
   'use strict';
   const { calme, charger, dire, creer: el, norme } = window.site;
-  const CATALOG = window.COMPONENT_CATALOG || [];
+  const CATALOG = [...(window.COMPONENT_CATALOG || []), ...(window.COMPONENT_SQUELETTES || [])], { vitrine } = window;
   const DEFAULT_TITLE = document.title;
   const LOT_KEY = 'ass-component-lot';
   const $ = (id) => document.getElementById(id);
-  const carte = (slug) => document.querySelector(`.specimen[href="${slug}/demo.html"]`);
+  const slugDe = (a) => a.getAttribute('href').replace('/demo.html', ''), carte = (slug) => { const a = vitrine.pieces.find((x) => slugDe(x) === slug); return a && vitrine.boite(a); };
   const demoUrl = (c) => new URL(`${c.slug}/demo.html`, location.href.split('#')[0]).href;
 
   let STYLES = [], styleActif = '', sombre = false;
-  const getCatalogDa = () => STYLES.find((s) => s.id === styleActif) || null;
-  const theme = () => getCatalogDa()?.mode || (sombre ? 'dark' : 'light');
-  function habiller(frame) {
-    const root = frame?.contentDocument?.documentElement; if (!root) return;
-    if (getCatalogDa()) root.setAttribute('data-da', styleActif); else root.removeAttribute('data-da');
-    root.setAttribute('data-theme', theme()); root.style.colorScheme = theme();
-  }
+  const styleChoisi = () => STYLES.find((s) => s.id === styleActif) || null;
+  const theme = () => styleChoisi()?.mode || (sombre ? 'dark' : 'light');
+  const habiller = (frame) => { if (frame) window.habiller?.(frame, styleActif, theme()) ?? (frame.contentDocument && (frame.contentDocument.documentElement.dataset.theme = theme())); };
 
   /* Les fenêtres et la barre n'existent qu'une fois l'atelier ouvert. */
   const fermer = () => el('form', { method: 'dialog' }, el('button', { class: 'puce fermer', text: 'Fermer' }));
   document.body.append(
     el('div', { class: 'panier', id: 'lot-bar', hidden: '' }, el('span', { id: 'lot-count' }), el('button', { type: 'button', class: 'bouton petit', id: 'lot-review', 'aria-haspopup': 'dialog', text: 'Préparer la demande' })),
     el('dialog', { id: 'comp-dialog', 'aria-labelledby': 'd-title', closedby: 'any' }),
+    el('dialog', { id: 'styles', 'aria-labelledby': 'styles-titre', closedby: 'any' }),
     el('dialog', { id: 'manual-copy', class: 'feuille', 'aria-labelledby': 'manual-title' }, fermer(), el('h2', { id: 'manual-title', text: 'Copie à la main' }), el('label', { for: 'manual-content', text: 'Le navigateur a bloqué la copie. Le texte est sélectionné : faites Ctrl + C.' }), el('textarea', { id: 'manual-content', rows: '9', readonly: '' })),
     el('dialog', { id: 'lot-editor', class: 'feuille', 'aria-labelledby': 'lot-title' }, fermer(), el('h2', { id: 'lot-title', text: 'Ma liste' }), el('p', { id: 'lot-style' }), el('ol', { id: 'lot-items' }),
       el('fieldset', { id: 'lot-guidance' }, el('legend', { text: 'Conseils à joindre' }), el('div', { id: 'lot-options' }), el('a', { href: '../connaissances/', target: '_blank', rel: 'noopener', text: 'Choisir d’autres fiches (nouvel onglet)' })),
@@ -64,9 +61,7 @@
   }
 
   function defaultCustomState(c) {
-    const params = {};
-    for (const ctrl of c.controls || []) params[ctrl.id] = String(ctrl.default);
-    return { customHex: '#1D4ED8', params };
+    return { customHex: '#1D4ED8', params: Object.fromEntries((c.controls || []).map((k) => [k.id, String(k.default)])) };
   }
 
   function getCustomState(c) {
@@ -78,6 +73,13 @@
     if (!val || val === 'default') return null;
     if (val === 'custom') return { label: `Perso ${customHex.toUpperCase()}`, hex: customHex.toUpperCase(), ink: contrastInk(customHex) };
     return ACCENT_PRESETS.find((p) => p.id === val) || null;
+  }
+
+  // Un réglage "css" injecte une règle : $ est la valeur choisie. Un choix porte sa règle dans chaque option.
+  function regleCss(ctrl, val) {
+    if (val === String(ctrl.default)) return '';
+    if (ctrl.type === 'segmented') return ctrl.options.find((o) => String(o.value) === val)?.css || '';
+    return ctrl.css ? ctrl.css.replaceAll('$', val) : '';
   }
 
   function customPromptLines(c) {
@@ -101,8 +103,8 @@
       } else if (ctrl.type === 'toggle') {
         readable = val === String(ctrl.onValue) ? (ctrl.onLabel || 'Activé') : (ctrl.offLabel || 'Désactivé');
       }
-      const tech = ctrl.cssVar ? `${ctrl.cssVar}: ${val}${ctrl.unit || ''}` : `${ctrl.attr}="${val}"`;
-      lines.push(`- ${ctrl.label} : ${readable} (${tech}).`);
+      const regle = regleCss(ctrl, val), tech = regle ? regle.replace(/\s+/g, ' ') : ctrl.cssVar ? `${ctrl.cssVar}: ${val}${ctrl.unit || ''}` : ctrl.attr ? `${ctrl.attr}="${val}"` : '';
+      lines.push(`- ${ctrl.label} : ${readable}${tech ? ` (${tech})` : ''}.`);
     }
     return lines;
   }
@@ -115,8 +117,12 @@
       const root = doc.documentElement;
       const st = getCustomState(c);
 
+      let feuille = doc.getElementById('reglages'); if (!feuille) { feuille = doc.createElement('style'); feuille.id = 'reglages'; doc.head.append(feuille); }
+      feuille.textContent = c.controls.map((k) => regleCss(k, String(st.params[k.id] ?? k.default))).join('\n');
+
       for (const ctrl of c.controls) {
         const val = String(st.params[ctrl.id] ?? ctrl.default);
+        if (ctrl.type === 'texte') { const n = doc.querySelector(ctrl.target); if (n) { n.__avant ??= n.textContent; const v = val || n.__avant; if (n.textContent !== v) n.textContent = v; } continue; }
         if (ctrl.type === 'accent') {
           const acc = resolveAccent(val, st.customHex);
           if (acc) {
@@ -161,6 +167,7 @@
     const others = c.terms.slice(1);
     return [
       `${indent}Nom de référence : ${c.terms[0]}${others.length ? ` (aussi appelé : ${others.join(', ')})` : ''}.`,
+      c.parts ? `${indent}Ses parties, à nommer ainsi : ${c.parts.map((p) => `${p.fr} (${p.en})`).join(', ')}.` : '',
       c.question ? `${indent}Question à laquelle il répond : « ${c.question} »` : '',
       c.twist ? `${indent}Ce qu'il a de différent : ${c.twist}` : '',
       `${indent}Comportement attendu : ${c.what}`,
@@ -175,12 +182,12 @@
   }
   const promptFor = (c) => {
     const custom = customPromptLines(c);
-    const da = getCatalogDa();
+    const da = styleChoisi();
     return [
-      `Ajoute à ce projet le composant « ${c.name} ».`,
+      `Ajoute à ce projet ${c.code?.note?.startsWith('Structure') ? 'la structure' : 'le composant'} « ${c.name} ».`,
       '',
       details(c),
-      ...(da ? ['', `Direction artistique choisie : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
+      ...(da ? ['', da.prompt] : []),
       ...(custom.length ? ['', "Personnalisation choisie (à appliquer dès l'intégration) :", ...custom] : []),
       '',
       'Contraintes :',
@@ -188,12 +195,12 @@
     ].join('\n');
   };
   function compactBrief(items, extra) {
-    const da = getCatalogDa();
+    const da = styleChoisi();
     return [
       'Adapte à la pile et aux jetons du projet. Vérifie chaque composant avant de passer au suivant.',
-      da && 'Direction artistique commune · ' + da.nom + ' — ' + da.anatomie,
+      da && 'Style commun · ' + da.prompt.split('\n')[0],
       ...items.map((c) => [
-        c.name + ' — ' + c.what, 'Éviter · ' + c.avoid,
+        c.name + ' (' + c.terms[0] + ') — ' + c.what, 'Éviter · ' + c.avoid,
         'Mobile · ' + c.phone, 'Clavier · ' + c.keyboard, 'Mouvement réduit · ' + c.reduced,
         ...customPromptLines(c), c.status === 'ready' && demoUrl(c)
       ].filter(Boolean).join('\n')),
@@ -203,11 +210,11 @@
     ].filter(Boolean).join('\n');
   }
   const promptForLot = (items) => {
-    const da = getCatalogDa();
+    const da = styleChoisi();
     return [
       items.length === 1 ? 'Intègre et vérifie le composant suivant dans ce projet.' :
         `Ajoute à ce projet les ${items.length} composants suivants, un par un et dans cet ordre. Termine et vérifie chacun avant de passer au suivant.`,
-      ...(da ? ['', `Direction artistique commune : ${da.nom} (réf. ${da.refShort})`, da.prompt] : []),
+      ...(da ? ['', 'Style commun à tous :', da.prompt] : []),
       '',
       ...items.map((c, i) => {
         const custom = customPromptLines(c);
@@ -227,7 +234,7 @@
     try { localStorage.setItem(LOT_KEY, JSON.stringify(lot)); } catch {}
     const bar = $('lot-bar');
     bar.hidden = lot.length === 0;
-    $('lot-count').textContent = `${lot.length} composant${lot.length > 1 ? 's' : ''} choisi${lot.length > 1 ? 's' : ''}`;
+    $('lot-count').textContent = `${lot.length} élément${lot.length > 1 ? 's' : ''} choisi${lot.length > 1 ? 's' : ''}`;
     document.querySelectorAll('.btn-lot').forEach((b) => {
       const inLot = lot.includes(b.dataset.slug);
       b.setAttribute('aria-pressed', inLot);
@@ -301,7 +308,7 @@
     returnToCatalog();
   });
   $('lot-review').addEventListener('click', async () => {
-    $('lot-style').textContent = `Style : ${getCatalogDa()?.nom || 'celui de votre projet'}`;
+    $('lot-style').textContent = `Style : ${styleChoisi()?.nom || 'celui de votre projet'}`;
     renderItems();
     editor.showModal();
     // Les fiches (130 Ko) n'arrivent qu'ici : la liste s'affiche sans les attendre.
@@ -331,13 +338,13 @@
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
     const snippet = doc.querySelector('[data-snippet]');
     if (snippet) {
-      snippet.removeAttribute('data-snippet');
+      snippet.removeAttribute('data-snippet'); snippet.querySelectorAll('img[src]').forEach((i) => { i.src = new URL(i.getAttribute('src'), res.url).href; });
       files.push({ name: 'HTML', text: snippet.outerHTML.replace(/\n {2}/g, '\n').trim() });
     }
     for (const [label, path] of [['CSS', c.code?.css], ['JS', c.code?.js]]) {
       if (!path) continue;
       const r = await fetch(`${c.slug}/${path}`);
-      if (r.ok) files.push({ name: label, text: (await r.text()).trim() });
+      if (r.ok) files.push({ name: label, text: (await r.text()).trim().replace(/url\("(\.\.\/[^"]+)"\)/g, (_, u) => `url("${new URL(u, r.url).href}")`) });
     }
     return files;
   }
@@ -383,19 +390,30 @@
 
   /* ---------- Démo dans la fiche ---------- */
   function stage(c) {
-    const s = el('div', { class: 'stage', 'data-device': 'desktop' });
+    const debut = c.ecran === 'telephone' ? 'phone' : 'desktop', s = el('div', { class: 'stage', 'data-device': debut });
     const frame = el('iframe', { title: `Démo : ${c.name}`, src: `${c.slug}/demo.html?theme=${theme()}` });
-    frame.addEventListener('load', () => { habiller(frame); applyCustomizations(frame, c); });
+    const coque = el('div', { class: 'coque' }, frame), vue = el('div', { class: 'stage-view' }, coque), cadrer = () => window.vitrine.cadrer(coque); new ResizeObserver(cadrer).observe(vue);
+    frame.addEventListener('load', () => { habiller(frame); applyCustomizations(frame, c); if (c.vise) window.vitrine.eclairer(frame, c.vise); });
     const tailles = el('div', { class: 'rangee', role: 'group', 'aria-label': 'Taille d’écran' });
-    for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) tailles.append(el('button', { type: 'button', class: 'puce', 'aria-pressed': String(device === 'desktop'), text: label, onclick: (e) => { s.dataset.device = device; [...tailles.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }));
+    for (const [device, label] of [['desktop', 'Ordinateur'], ['phone', 'Téléphone']]) tailles.append(el('button', { type: 'button', class: 'puce', 'aria-pressed': String(device === debut), text: label, onclick: (e) => { s.dataset.device = device; cadrer(); window.vitrine.eclairer(frame); [...tailles.children].forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); } }));
     const nuit = el('button', { type: 'button', class: 'puce', 'aria-pressed': String(sombre), text: 'Sombre', onclick: () => { sombre = !sombre; nuit.setAttribute('aria-pressed', String(sombre)); habiller(frame); } });
-    if (getCatalogDa()) nuit.hidden = true;
-    s.append(el('div', { class: 'rangee stage-bar' }, tailles, nuit, el('button', { type: 'button', class: 'puce', text: 'Rejouer', onclick: () => { frame.src = `${c.slug}/demo.html?theme=${theme()}&r=${Date.now()}`; } }), el('a', { class: 'puce', href: `${c.slug}/demo.html?theme=${theme()}`, target: '_blank', rel: 'noopener', text: 'Plein écran' })), el('div', { class: 'stage-view' }, frame));
+    if (styleChoisi()) nuit.hidden = true;
+    s.append(el('div', { class: 'rangee stage-bar' }, tailles, nuit, el('button', { type: 'button', class: 'puce', text: 'Rejouer', onclick: () => { frame.src = `${c.slug}/demo.html?theme=${theme()}&r=${Date.now()}`; } }), el('a', { class: 'puce', href: `${c.slug}/demo.html?theme=${theme()}`, target: '_blank', rel: 'noopener', text: 'Plein écran' })), vue);
     return { stageEl: s, frame };
   }
 
+  /* Chaque nom éclaire la partie qu'il désigne dans la démo. */
+  function parties(c, frame) {
+    const liste = el('ul', { class: 'parties' }), noms = c.parts.map((p) => [p.fr, ' ', el('i', { lang: 'en', text: p.en })]);
+    c.parts.forEach((p, i) => liste.append(el('li', {}, ...(p.sel ? [el('button', { type: 'button', 'aria-pressed': 'false', onclick: (e) => {
+      const b = e.currentTarget, oui = b.getAttribute('aria-pressed') !== 'true'; eteindre(); if (window.vitrine.eclairer(frame, oui && p.sel, c.montre)) b.setAttribute('aria-pressed', 'true');
+    } }, ...noms[i])] : noms[i]))));
+    const eteindre = () => liste.querySelectorAll('[aria-pressed=true]').forEach((x) => x.setAttribute('aria-pressed', 'false')); frame.addEventListener('eteinte', eteindre);
+    return el('div', {}, c.parts.some((p) => p.sel) ? el('p', { class: 'aide', text: 'Touchez un nom pour voir où c’est.' }) : null, liste);
+  }
+
   function customizerPanel(c, frame, onUpdatePrompt) {
-    const wrap = el('section', { class: 'customizer', 'aria-labelledby': `cust-h-${c.slug}` });
+    const wrap = el('section', { class: 'customizer', 'aria-labelledby': 'cust-h' });
     const badge = el('span', { class: 'cust-badge' });
     const resetBtn = el('button', { type: 'button', class: 'puce cust-reset', text: 'Réinitialiser' });
     const previewPre = el('pre', { class: 'cust-preview-code' });
@@ -411,15 +429,10 @@
       resetBtn.hidden = count === 0;
       if (count > 0) {
         previewPre.textContent = ['Personnalisation choisie (à appliquer dès l’intégration) :', ...lines].join('\n');
-        previewSummary.textContent = `Consignes ajoutées au prompt IA (${count})`;
+        previewSummary.textContent = `Ce qui sera précisé à l’IA (${count})`;
       } else {
-        const levers = (c.controls || []).map((ctrl) =>
-          ctrl.type === 'accent'
-            ? `- ${ctrl.label} (--ui-accent / --ui-accent-text)`
-            : `- ${ctrl.label} (${ctrl.cssVar || ctrl.attr})`
-        );
-        previewPre.textContent = `Aucun réglage modifié pour l'instant.\nLeviers propres à ce composant :\n${levers.join('\n')}`;
-        previewSummary.textContent = "Leviers personnalisables pour l'IA";
+        previewPre.textContent = 'Aucun réglage changé. La demande décrit le composant tel qu’il est.';
+        previewSummary.textContent = 'Ce qui sera précisé à l’IA';
       }
       onUpdatePrompt(count);
     }
@@ -476,6 +489,7 @@
           for (const opt of ctrl.options) {
             const b = el('button', {
               type: 'button',
+              class: 'puce',
               'aria-pressed': String(cur === String(opt.value)),
               text: opt.label,
               onclick: () => {
@@ -487,6 +501,9 @@
             seg.append(b);
           }
           controlsWrap.append(el('div', { class: 'cust-field' }, el('span', { class: 'cust-label', id: cid, text: ctrl.label }), seg));
+        } else if (ctrl.type === 'texte') {
+          const input = el('input', { type: 'text', id: cid, class: 'cust-texte', placeholder: ctrl.placeholder || '', maxlength: '80', oninput: () => { st.params[ctrl.id] = input.value; commit(); } });
+          input.value = cur; controlsWrap.append(el('div', { class: 'cust-field' }, el('label', { class: 'cust-label', for: cid, text: ctrl.label }), input));
         } else if (ctrl.type === 'range') {
           const out = el('output', { class: 'cust-range-val', for: cid, text: `${cur}${ctrl.unit ? ` ${ctrl.unit}` : ''}` });
           const input = el('input', {
@@ -511,19 +528,17 @@
           const sw = el('button', {
             type: 'button',
             id: cid,
-            class: 'puce cust-toggle',
+            class: 'cust-toggle',
             role: 'switch',
             'aria-checked': String(on),
-            text: on ? (ctrl.onLabel || 'Activé') : (ctrl.offLabel || 'Désactivé'),
             onclick: () => {
-              const nextOn = st.params[ctrl.id] !== String(ctrl.onValue);
+              const nextOn = String(st.params[ctrl.id] ?? ctrl.default) !== String(ctrl.onValue);
               st.params[ctrl.id] = nextOn ? String(ctrl.onValue) : String(ctrl.offValue);
               sw.setAttribute('aria-checked', String(nextOn));
-              sw.textContent = nextOn ? (ctrl.onLabel || 'Activé') : (ctrl.offLabel || 'Désactivé');
               commit();
             },
           });
-          controlsWrap.append(el('div', { class: 'cust-field' }, el('label', { class: 'cust-label', for: cid, text: ctrl.label }), sw));
+          controlsWrap.append(el('div', { class: 'cust-field cust-ligne' }, el('label', { class: 'cust-label', for: cid, text: ctrl.label }), sw));
         }
       }
     }
@@ -541,7 +556,7 @@
     wrap.append(
       el('div', { class: 'cust-head' },
         el('div', { class: 'cust-title-row' },
-          el('h2', { id: `cust-h-${c.slug}`, text: 'Personnaliser en direct' }),
+          el('h2', { id: 'cust-h', text: 'Régler' }),
           badge),
         resetBtn),
       controlsWrap,
@@ -553,10 +568,14 @@
   /* ---------- Fiche d'un composant ---------- */
   const dialog = $('comp-dialog');
   let activeSlug = null, lastTriggerEl = null, lastTriggerStage = null, pendingTriggerStage = null, busy = false;
+  // Un geste pendant l'ouverture ou la fermeture : on coupe l'animation, puis on fait ce que la personne vient de demander.
+  let passage = null, ensuite = null;
+  const interrompre = (suite) => { ensuite = suite; passage?.skipTransition(); };
+  const reprendre = () => { busy = false; passage = null; const f = ensuite; ensuite = null; if (f) f(); };
 
   function renderDetailContent(c) {
     const freres = CATALOG.filter((x) => x.family === c.family), k = freres.indexOf(c);
-    const da = getCatalogDa();
+    const da = styleChoisi();
     const demande = el('button', { type: 'button', class: 'bouton', text: 'Copier la demande pour mon IA', onclick: (e) => copy(promptFor(c), e.currentTarget, 'Demande copiée. Collez-la dans votre IA.') });
     const { stageEl, frame } = stage(c);
     const code = codePanel(c, `${c.slug}-code`);
@@ -565,12 +584,13 @@
     const voisin = (x, sens) => x && el('a', { href: `#${x.slug}` }, el('small', { text: sens }), x.name);
     dialog.replaceChildren(
       el('button', { type: 'button', class: 'puce fermer', text: 'Fermer', onclick: () => closeDialog() }),
-      el('div', { class: 'gauche' }, stageEl, code, c.controls?.length ? faits : null),
+      el('div', { class: 'gauche' }, stageEl),
       el('div', { class: 'droite' },
-        el('header', {}, el('h2', { id: 'd-title', tabindex: '-1', text: c.name }), c.question ? el('p', { class: 'question', text: `« ${c.question} »` }) : null, el('p', { class: 'termes', text: `Aussi appelé : ${c.terms.join(', ')}` })),
+        el('div', { class: 'entete' }, el('h2', { id: 'd-title', tabindex: '-1', text: c.name }), c.question ? el('p', { class: 'question', text: `« ${c.question} »` }) : null, null),
+        el('section', { class: 'noms', 'aria-labelledby': 'n-titre' }, el('h2', { id: 'n-titre', text: 'Comment l’appeler' }), el('p', { class: 'termes', text: `En anglais : ${c.terms.join(', ')}` }), c.parts ? parties(c, frame) : null),
         el('div', { class: 'rangee' }, demande, el('button', { type: 'button', class: 'puce btn-lot', 'data-slug': c.slug, 'aria-pressed': 'false', onclick: () => toggleLot(c.slug) }), voir),
         da ? el('p', { class: 'termes', text: `Style joint à la demande : ${da.nom}` }) : null,
-        c.controls?.length ? customizerPanel(c, frame, () => {}) : faits,
+        code, c.controls?.length ? customizerPanel(c, frame, () => {}) : null, faits,
         el('nav', { class: 'pager', 'aria-label': `Autres composants : ${c.family}` }, voisin(freres[k - 1], 'Avant'), voisin(freres[k + 1], 'Après'))),
     );
     saveLot();
@@ -595,7 +615,7 @@
   }
 
   async function openDialog(c) {
-    if (busy) return;
+    if (busy) { interrompre(() => openDialog(c)); return; }
     busy = true;
     try {
       activeSlug = c.slug;
@@ -613,13 +633,14 @@
         let modalTarget = null;
         sourceStage.style.viewTransitionName = 'comp-morph-stage';
         try {
-          const vt = document.startViewTransition(() => {
+          const vt = passage = document.startViewTransition(() => {
             sourceStage.style.viewTransitionName = '';
             renderDetailContent(c);
             if (!dialog.open) dialog.showModal();
             modalTarget = dialog.querySelector('.stage') || dialog.querySelector('.dialog-body');
             if (modalTarget) modalTarget.style.viewTransitionName = 'comp-morph-stage';
           });
+          vt.ready.catch(() => {});
           await vt.finished.catch(() => {});
         } finally {
           sourceStage.style.viewTransitionName = '';
@@ -632,10 +653,10 @@
         if (fromRect) flipAnimateDialog(fromRect, true);
       }
 
-      dialog.scrollTop = 0;
+      dialog.scrollTop = 0; const colonne = dialog.querySelector('.droite'); if (colonne) colonne.scrollTop = 0;
       $('d-title')?.focus({ preventScroll: true });
     } finally {
-      busy = false;
+      reprendre();
     }
   }
 
@@ -645,6 +666,7 @@
   }
 
   async function closeDialog(after) {
+    if (busy && !after) { interrompre(() => closeDialog()); return; }
     if (!dialog.open || busy) { if (after) after(); return; }
     busy = true;
     const slug = activeSlug;
@@ -660,11 +682,12 @@
       if (canVT) {
         modalTarget.style.viewTransitionName = 'comp-morph-stage';
         try {
-          const vt = document.startViewTransition(() => {
+          const vt = passage = document.startViewTransition(() => {
             modalTarget.style.viewTransitionName = '';
             dialog.close();
             returnStage.style.viewTransitionName = 'comp-morph-stage';
           });
+          vt.ready.catch(() => {});
           await vt.finished.catch(() => {});
         } finally {
           modalTarget.style.viewTransitionName = '';
@@ -678,12 +701,12 @@
     } finally {
       lastTriggerEl = null;
       lastTriggerStage = null;
-      busy = false;
+      reprendre();
     }
   }
 
   dialog.addEventListener('cancel', (e) => {
-    if (busy) { e.preventDefault(); return; }
+    if (busy) { e.preventDefault(); if (activeSlug) closeDialog(); return; }
     if (document.startViewTransition && !calme && lastTriggerStage?.isConnected) {
       e.preventDefault();
       closeDialog();
@@ -698,59 +721,49 @@
     }
   });
 
-  document.addEventListener('click', (e) => { const s = e.target.closest('.specimen'); if (s) pendingTriggerStage = s; }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && busy && activeSlug && !dialog.open) closeDialog(); });
 
-  /* ---------- Recherche ---------- */
-  const q = $('q'), cartes = [...document.querySelectorAll('.specimen')], familles = [...document.querySelectorAll('.famille')];
-  const mots = new Map(CATALOG.map((c) => [c.slug, norme([c.name, c.family, c.what, c.question || '', c.slug, ...c.terms].join(' '))]));
-  const slugDe = (a) => a.getAttribute('href').split('/')[0];
-  function filtrer() {
-    const cherche = norme(q.value).split(/\s+/).filter(Boolean); let n = 0;
-    cartes.forEach((a) => { const ok = cherche.every((m) => mots.get(slugDe(a))?.includes(m)); a.hidden = !ok; if (ok) n++; });
-    familles.forEach((f) => { const v = f.querySelectorAll('.specimen:not([hidden])').length; f.hidden = !v; f.querySelector('h2 span').textContent = v; });
-    $('vide').hidden = n > 0; $('lib-count').textContent = cherche.length ? `${n} composant${n > 1 ? 's' : ''} sur ${CATALOG.length}` : '';
-  }
-  q.addEventListener('input', filtrer); if (q.value) filtrer();
+  document.addEventListener('click', (e) => { const s = e.target.closest('.piece'); if (s) pendingTriggerStage = vitrine.boite(s); }, true);
 
-  /* ---------- Styles : les vignettes visibles deviennent de vraies démos habillées ---------- */
-  const vivantes = [];
-  const retirer = (a) => { a.querySelector('iframe')?.remove(); const i = vivantes.indexOf(a); if (i >= 0) vivantes.splice(i, 1); };
-  function animer(a) {
-    if (a.querySelector('iframe')) return habiller(a.querySelector('iframe'));
-    while (vivantes.length >= 14) retirer(vivantes.find((x) => !x.visible) || vivantes[0]);
-    const f = el('iframe', { tabindex: '-1', 'aria-hidden': 'true', title: '', src: `${slugDe(a)}/demo.html?theme=${theme()}` });
-    f.addEventListener('load', () => {
-      habiller(f); const d = f.contentDocument, n = d?.querySelector('[data-snippet]'); if (!n) return; d.body.classList.add('is-preview');
-      const b = n.getBoundingClientRect(), L = a.clientWidth - 20, w = Math.min(760, Math.max(b.width + 40, 380, (b.height + 40) * 480 / 328)), k = L / w;
-      f.style.transform = `scale(${k}) translate(${-Math.max(0, Math.min(760 - w, b.x + b.width / 2 - w / 2))}px, ${-Math.max(0, b.y - Math.max(20, (w * 328 / 480 - b.height) / 2))}px)`; f.classList.add('prete');
-    });
-    a.append(f); vivantes.push(a);
-  }
-  const io = new IntersectionObserver((es) => es.forEach((e) => { e.target.visible = e.isIntersecting; if (e.isIntersecting && styleActif) animer(e.target); }), { rootMargin: '120px' });
-  cartes.forEach((a) => io.observe(a));
+  /* ---------- Recherche : le catalogue ajoute les synonymes et les noms anglais ---------- */
+  const mots = new Map(CATALOG.map((c) => [`${c.slug}/demo.html`, norme([c.name, c.family, c.what, c.question || '', c.slug, ...c.terms, ...(c.parts || []).map((p) => `${p.fr} ${p.en}`)].join(' '))]));
+  vitrine.texte = (a) => mots.get(a.getAttribute('href')) || '';
+
+  /* ---------- Styles ---------- */
+  const fiche = (a) => CATALOG.find((c) => c.slug === slugDe(a));
+  vitrine.theme = theme;
+  vitrine.apres = (f, a) => { if (styleActif) habiller(f); const c = fiche(a); if (c && customStates.has(c.slug)) applyCustomizations(f, c); };
+  const chargerStyles = () => charger('styles.js').then(() => charger('habiller.js')).then(() => { STYLES = window.DESIGN_STYLES || []; });
   async function style(id) {
-    if (id && !STYLES.length) { await charger('styles.js'); STYLES = window.DESIGN_STYLES || []; }
-    styleActif = STYLES.some((s) => s.id === id) ? id : ''; const st = getCatalogDa();
-    document.querySelectorAll('[data-style]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.style === styleActif)));
-    if (!st) [...vivantes].forEach(retirer); else { vivantes.forEach((a) => habiller(a.querySelector('iframe'))); cartes.filter((a) => a.visible).forEach(animer); }
+    if (id) await chargerStyles();
+    styleActif = STYLES.some((s) => s.id === id) ? id : ''; const st = styleChoisi();
+    vitrine.vivantes.forEach((a) => { const f = vitrine.boite(a).querySelector('iframe'); habiller(f); setTimeout(() => vitrine.ajuster(f), 200); });
     habiller(dialog.querySelector('.stage iframe'));
-    $('dossier').hidden = !st; if (!st) return;
-    const lien = (x) => { const c = CATALOG.find((y) => y.slug === x.slug); return c && el('a', { class: 'puce', href: `#${c.slug}`, text: c.name }); };
-    $('dossier').replaceChildren(
-      el('div', {}, el('h3', { text: st.nom }), el('p', { text: `Repères : ${(st.references || []).join(' ; ')}.` }), el('div', { class: 'rangee' }, el('button', { type: 'button', class: 'bouton petit', text: 'Copier ce style pour mon IA', onclick: (e) => copy(st.prompt, e.currentTarget, 'Style copié. Collez-le dans votre IA.') }), ...(st.composants || []).map(lien))),
-      el('dl', { class: 'facts' }, ...[['Ce qui le définit', st.anatomie], ['Pourquoi ça marche', st.pourquoi], ['Où l’utiliser', st.ouUtiliser], ['Le piège', st.piegeCss]].filter(([, v]) => v).map(([t, v]) => el('div', {}, el('dt', { text: t }), el('dd', { text: v })))));
-    dire(`${st.nom} appliqué aux composants`);
+    document.querySelectorAll('[data-style]').forEach((b) => { const oui = b.dataset.style === styleActif; b.setAttribute('aria-pressed', String(oui)); b.textContent = oui && b.dataset.style ? 'Appliqué' : b.dataset.style ? 'Appliquer à la page' : 'Style du site'; });
+    $('ouvrir-styles').textContent = st ? `Style : ${st.nom}` : 'Styles'; dire(st ? `Style appliqué : ${st.nom}` : 'Style du site');
+  }
+  async function styles() {
+    const boite = $('styles'); await chargerStyles();
+    if (!boite.childElementCount) {
+      const bouton = (id) => el('button', { type: 'button', class: 'puce', 'data-style': id, 'aria-pressed': String(id === styleActif), text: id && id === styleActif ? 'Appliqué' : id ? 'Appliquer à la page' : 'Style du site', onclick: () => style(id) });
+      boite.append(el('button', { type: 'button', class: 'puce fermer', text: 'Fermer', onclick: () => boite.close() }), el('h2', { id: 'styles-titre', text: 'Six styles, le même composant' }), el('p', { text: 'Appliquez-en un à toute la page pour comparer, ou copiez sa description pour votre IA.' }), el('p', { class: 'rangee' }, bouton('')),
+        el('div', { class: 'choix-styles' }, ...STYLES.map((s) => {
+          const f = el('iframe', { title: `Aperçu du style ${s.nom}`, tabindex: '-1', src: `kpi-tile/demo.html?theme=${s.mode}`, style: `--a:${s.a}` });
+          f.addEventListener('load', () => { f.contentDocument.body.classList.add('is-preview'); window.habiller(f, s.id, s.mode); });
+          return el('article', {}, f, el('h3', { text: s.nom }), el('p', { text: s.phrase }), el('p', {}, el('b', { text: 'Pour : ' }), s.pour), el('p', {}, el('b', { text: 'À éviter : ' }), s.eviter), el('div', { class: 'rangee' }, bouton(s.id), el('button', { type: 'button', class: 'puce', text: 'Copier ce style', onclick: (e) => copy(s.prompt, e.currentTarget, 'Style copié. Collez-le dans votre IA.') })));
+        })));
+    }
+    boite.showModal();
   }
 
-  /* ---------- Adresses : #composant, #famille-…, #styles-da, #da-… ---------- */
+  /* ---------- Adresses : #composant, #styles-da, #da-… (les familles sont gérées par page.js) ---------- */
   function route() {
     const id = decodeURIComponent(location.hash.slice(1)), c = CATALOG.find((x) => x.slug === id);
     if (c) return openDialog(c);
     if (dialog.open) dialog.close(); activeSlug = null;
-    if (id.startsWith('da-')) style(id.slice(3)).then(() => $('styles-da').scrollIntoView());
-    else if (id === 'repertoire-da') $('styles-da').scrollIntoView();
+    if (/^(da-|styles-da$|repertoire-da$)/.test(id)) styles();
   }
   addEventListener('hashchange', route);
-  window.bibliotheque = { style };
-  saveLot(); route();
+  window.bibliotheque = { style, styles, regler: (slug, id, v) => { getCustomState(CATALOG.find((c) => c.slug === slug)).params[id] = String(v); } };
+  saveLot(); if ($('q').value) vitrine.filtrer(); route();
 })();

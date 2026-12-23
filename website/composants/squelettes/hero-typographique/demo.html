@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero tout en lettres</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero lettres">
+<h1>Le pain d’abord.</h1>
+<div class="pied"><p class="chapo">Levain, four à bois et trois farines. Ouvert dès sept heures.</p><a class="btn" href="#">Voir les horaires</a></div>
+</div>
+</section>
+
+<script type="application/json" id="suite">{"Voir les horaires": ["Quand passer", "La dernière fournée sort à onze heures.", ["Mardi au samedi : 7 h à 19 h", "Dimanche : 7 h à 13 h", "Lundi : le four se repose"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

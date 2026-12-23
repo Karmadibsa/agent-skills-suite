@@ -8,39 +8,38 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="install.css">
-<style>.demo-btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--demo-line); border-radius: 10px; background: var(--demo-surface); color: inherit; font: inherit; cursor: pointer; }</style>
+<style>
+.ec { background: var(--ui-bg); } .saisie { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 10px; margin: 18px 0 8px; } .saisie .grand { padding: 0; } .courses { margin: 0; padding: 0 0 200px; list-style: none; } .courses li + li { border-top: 1.5px solid var(--ui-line); } .courses label { display: flex; align-items: center; gap: 14px; min-height: 64px; font-size: 19px; cursor: pointer; } .courses input { width: 28px; height: 28px; accent-color: var(--ui-accent); } .courses label:has(:checked) { color: var(--ui-muted); text-decoration: line-through; }
+</style>
 </head>
-<body>
-  <main class="demo-center">
-    <div style="display:grid;gap:16px;justify-items:center;text-align:center;max-width:460px">
-      <p class="demo-hint">Dans une vraie appli, l'invite n'apparaît qu'à la deuxième visite, quand le navigateur propose l'installation. Ici, on la simule.</p>
-      <button type="button" class="demo-btn" id="simuler">Simuler l'invite</button>
-      <p class="demo-hint" id="status" role="status"></p>
-    </div>
-  </main>
+<body class="ec">
+<main>
+<h1>Mes courses</h1><p class="doux" id="status" role="status">Ajoutez un article, il s’inscrit en haut.</p>
+<form class="saisie" id="form"><label class="cache" for="article">Article</label><input type="text" id="article" value="Du basilic" maxlength="24" autocomplete="off"><button type="submit" class="grand" id="ajouter" aria-label="Ajouter"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></form>
+<ul class="courses" id="courses"><li><label><input type="checkbox">Six œufs</label></li><li><label><input type="checkbox">Tomates anciennes</label></li><li><label><input type="checkbox">Pain de seigle</label></li><li><label><input type="checkbox">Fromage frais</label></li><li><label><input type="checkbox">Un citron</label></li></ul>
+</main>
 
-  <aside class="pi" data-pwa-install data-after-visits="2" aria-label="Installer l'application" hidden data-snippet>
-    <span class="pi-icon" aria-hidden="true"></span>
-    <strong>Installer Carnet de courses</strong>
-    <p>Accès en un geste depuis l'écran d'accueil, même hors connexion.</p>
-    <p class="pi-ios" hidden>Touchez <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager" role="img"><path d="M12 3v12M8 7l4-4 4 4M5 13v6h14v-6"/></svg>, puis « Sur l'écran d'accueil ».</p>
-    <div class="pi-actions">
-      <button type="button" class="pi-later">Plus tard</button>
-      <button type="button" class="pi-install">Installer</button>
-    </div>
-  </aside>
-
-  <script src="install.js"></script>
-  <script>
-    // Démo uniquement : un faux événement d'installation, pour voir l'invite sans manifeste ni HTTPS
-    const box = document.querySelector('[data-pwa-install]');
-    document.getElementById('simuler').addEventListener('click', () => {
-      try { localStorage.removeItem('pwa-install'); } catch (e) {}
-      box.hidden = true;
-      box.showInstall({ prompt() {}, userChoice: Promise.resolve({ outcome: 'accepted' }) });
-    });
-    box.addEventListener('pwa:installed', () => { document.getElementById('status').textContent = 'Application installée (simulation).'; });
-  </script>
+<aside class="pi" data-pwa-install data-after-visits="2" aria-label="Installer l’application" hidden data-snippet>
+<span class="pi-icon" aria-hidden="true"></span>
+<strong>Garder « Mes courses »</strong>
+<p>Sur l’écran d’accueil, même sans réseau dans le magasin.</p>
+<p class="pi-ios" hidden>Touchez <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager" role="img"><path d="M12 3v12M8 7l4-4 4 4M5 13v6h14v-6"/></svg>, puis « Sur l’écran d’accueil ».</p>
+<div class="pi-actions"><button type="button" class="pi-later">Plus tard</button><button type="button" class="pi-install">Installer</button></div>
+</aside>
+<script src="install.js"></script>
+<script>
+// Démo : l'invite arrive après un vrai geste réussi, une seule fois. L'installation elle-même est simulée.
+try { localStorage.removeItem('pwa-install'); } catch { /* stockage indisponible */ }
+const $ = (s) => document.querySelector(s), cree = (b, p = {}, ...e) => { const n = Object.assign(document.createElement(b), p); n.append(...e); return n; };
+const boite = $('[data-pwa-install]'); let proposee = false;
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault(); const champ = $('#article'), nom = champ.value.trim(); if (!nom) return champ.focus();
+  $('#courses').prepend(cree('li', {}, cree('label', {}, cree('input', { type: 'checkbox' }), nom))); champ.value = ''; $('#status').textContent = `${nom} : ajouté`;
+  if (!proposee) { proposee = true; boite.showInstall({ prompt() {}, userChoice: Promise.resolve({ outcome: 'accepted' }) }); }
+});
+boite.addEventListener('pwa:installed', () => { $('#status').textContent = 'Installation simulée : l’icône serait sur l’écran d’accueil.'; });
+</script>
 </body>
 </html>

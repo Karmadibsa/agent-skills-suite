@@ -8,39 +8,41 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="sheet.css">
-<style>.lieux { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--demo-line); } .lieux li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--demo-line); } .lieux span { color: var(--demo-muted); }</style>
+<style>
+.pied { position: fixed; inset: auto 0 0; display: grid; justify-content: center; padding: 14px 20px 22px; } .pied .grand { border-radius: 28px; box-shadow: 0 10px 26px rgb(20 10 30 / .3); } main { padding-bottom: 110px !important; }
+.choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 18px; padding: 0; border: 0; } .choix legend { margin-bottom: 10px; font: 700 18px/1.2 var(--ui-font-display); } .choix label { position: relative; display: grid; place-items: center; min-height: 58px; border: 2px solid var(--ui-text); border-radius: 18px; font-weight: 700; text-align: center; cursor: pointer; } .choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .choix label:has(:checked) { background: var(--ui-text); color: var(--ui-on-text); } .choix label:has(:focus-visible) { outline: 3px solid var(--ui-accent); outline-offset: 2px; }
+.ouvert { display: flex; justify-content: space-between; align-items: center; min-height: 56px; font: 700 18px/1.2 var(--ui-font-display); } .ouvert input { width: 28px; height: 28px; accent-color: var(--ui-accent); } .sheet-body .grand { width: 100%; margin-top: 10px; }
+</style>
 </head>
-<body>
-  <main class="demo-prose">
-    <h2>Ressourceries près de chez vous</h2>
-    <p>Adresses fictives. Le bouton ouvre les filtres : feuille à tirer sur téléphone, panneau latéral sur ordinateur.</p>
-    <div>
-      <div data-snippet>
-        <button type="button" class="demo-btn" data-sheet-open="filters">Filtres</button>
-        <dialog class="sheet" id="filters" aria-labelledby="filters-title">
-          <button type="button" class="sheet-handle" aria-label="Poignée : flèche haut pour agrandir, flèche bas pour réduire ou fermer"></button>
-          <div class="sheet-head"><h2 id="filters-title">Filtres</h2><button type="button" class="sheet-close" data-sheet-close>Fermer</button></div>
-          <div class="sheet-body">
-            <fieldset style="border:0;padding:0;margin:0 0 16px;display:grid;gap:10px">
-              <legend style="font-weight:600;margin-bottom:8px">Distance</legend>
-              <label><input type="radio" name="d" checked> Moins de 5 km</label>
-              <label><input type="radio" name="d"> Moins de 20 km</label>
-              <label><input type="radio" name="d"> Toute la région</label>
-            </fieldset>
-            <label style="display:flex;gap:8px;align-items:center"><input type="checkbox"> Ouvert maintenant</label>
-          </div>
-        </dialog>
-      </div>
-      <ul class="lieux">
-        <li><strong>La Remise</strong><span>1,2 km · ouvert</span></li>
-        <li><strong>Atelier des Quais</strong><span>2,8 km · ouvert</span></li>
-        <li><strong>Le Grenier vert</strong><span>4,1 km · ferme à 18 h</span></li>
-        <li><strong>Seconde main du Port</strong><span>12 km · fermé</span></li>
-      </ul>
-    </div>
-  </main>
-
-  <script src="sheet.js"></script>
+<body class="ec">
+<main>
+<h1>Ressourceries</h1><p class="doux" id="compte" role="status"></p>
+<ul class="rangs" id="lieux"><li class="rang" data-km="1.2" data-ouvert="1"><img src="../squelettes/images/chaise.svg" alt="" width="900" height="600"><span><b>La Remise</b><small>1,2 km, ouvert</small></span></li><li class="rang" data-km="2.8" data-ouvert="1"><img src="../squelettes/images/table.svg" alt="" width="900" height="600"><span><b>Atelier des Quais</b><small>2,8 km, ouvert</small></span></li><li class="rang" data-km="4.1" data-ouvert="1"><img src="../squelettes/images/cuisine-apres.svg" alt="" width="900" height="600"><span><b>Le Grenier vert</b><small>4,1 km, ouvert</small></span></li><li class="rang" data-km="12" data-ouvert="0"><img src="../squelettes/images/cuisine-avant.svg" alt="" width="900" height="600"><span><b>Seconde main du Port</b><small>12 km, fermé</small></span></li><li class="rang" data-km="18" data-ouvert="1"><img src="../squelettes/images/poterie.svg" alt="" width="900" height="600"><span><b>Terre et compagnie</b><small>18 km, ouvert</small></span></li></ul>
+</main>
+<div data-snippet>
+<div class="pied"><button type="button" class="grand" data-sheet-open="filters"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"/></svg>Filtrer</button></div>
+<dialog class="sheet" id="filters" aria-labelledby="filters-title">
+<button type="button" class="sheet-handle" aria-label="Poignée : flèche haut pour agrandir, flèche bas pour réduire ou fermer"></button>
+<div class="sheet-head"><h2 id="filters-title">Filtrer</h2><button type="button" class="sheet-close" data-sheet-close aria-label="Fermer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="sheet-body">
+<fieldset class="choix"><legend>À moins de</legend><label><input type="radio" name="d" value="99" checked>Tout</label><label><input type="radio" name="d" value="3">3 km</label><label><input type="radio" name="d" value="10">10 km</label></fieldset>
+<label class="ouvert">Ouvert maintenant<input type="checkbox" id="ouvert"></label>
+<button type="button" class="grand" data-sheet-close id="voir">Voir les lieux</button>
+</div>
+</dialog>
+</div>
+<script src="sheet.js"></script>
+<script>
+// Démo : les filtres trient vraiment la liste, et le bouton annonce le résultat avant de fermer.
+const $ = (s) => document.querySelector(s), cree = (b, p = {}, ...e) => { const n = Object.assign(document.createElement(b), p); n.append(...e); return n; };
+const filtrer = () => {
+  const km = +$('[name=d]:checked').value, ouvert = $('#ouvert').checked, lignes = [...document.querySelectorAll('#lieux li')];
+  lignes.forEach((l) => { l.hidden = +l.dataset.km > km || (ouvert && l.dataset.ouvert === '0'); });
+  const n = lignes.filter((l) => !l.hidden).length, mot = `${n} lieu${n > 1 ? 'x' : ''}`; $('#compte').textContent = `${mot} près de Vauclair`; $('#voir').textContent = `Voir ${n > 1 ? 'les ' : 'le '}${mot}`;
+};
+$('.sheet-body').addEventListener('change', filtrer); filtrer();
+</script>
 </body>
 </html>

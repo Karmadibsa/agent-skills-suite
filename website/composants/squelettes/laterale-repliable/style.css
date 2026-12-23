@@ -1,0 +1,31 @@
+/* Base commune aux squelettes : remplacez les variables --ui-* par celles de votre projet. */
+.sq { container-type: inline-size; background: var(--ui-surface, #fff); color: var(--ui-text, #1a1220); font: 400 16px/1.5 var(--ui-font-ui, system-ui, sans-serif); }
+.sq *, .sq *::before { box-sizing: border-box; } .sq :where(h1, h2, h3, p, ul, ol, dl, dd, form, address) { margin: 0; padding: 0; } .sq :where(ul, ol) { list-style: none; } .sq address { font-style: normal; } .sq a { color: inherit; }
+.sq :where(h1, h2, h3) { font-family: var(--ui-font-display, inherit); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.sq :is(button, input) { font: inherit; color: inherit; } .sq button { cursor: pointer; } .sq :focus-visible { outline: 3px solid var(--ui-accent, #c93510); outline-offset: 2px; }
+.sq .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--ui-accent, #c93510); border-radius: var(--ui-radius-m, 14px); background: var(--ui-accent, #c93510); color: var(--ui-accent-text, #fff); font-weight: 700; text-decoration: none; }
+.sq .btn.sec { background: none; color: inherit; border-color: currentColor; }
+.sq .vis { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--ui-radius-l, 22px); }
+.sq svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.appli { display: grid; min-height: 430px; }
+.cote { padding: 14px; background: var(--ui-bg, #fbf4e6); display: grid; align-content: start; gap: 4px; min-width: 0; }
+.cote .logo { padding: 12px 10px 16px; }
+.sq .cote nav { display: grid; gap: 2px; }
+.sq .cote :where(nav a, .ligne) { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: none; text-align: left; text-decoration: none; font-weight: 600; }
+.sq .cote :where([aria-current]) { background: var(--ui-text, #1a1220); color: var(--ui-on-text, #fff); }
+.cote h3 { font: 600 15px/1.3 var(--ui-font-ui, inherit); letter-spacing: 0; color: var(--ui-muted, #5c5266); padding: 16px 10px 4px; }
+.page { padding: clamp(20px, 4cqi, 40px); min-width: 0; }
+.page h2 { font-size: 26px; }
+.page p { margin-top: 8px; color: var(--ui-muted, #5c5266); }
+.sq [hidden] { display: none !important; }
+@container (min-width: 600px) { .appli { grid-template-columns: var(--cote, 230px) 1fr; } }
+.repli.plie { --cote: 72px; }
+.repli.plie .cote span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@container (max-width: 599px) { .repli.plie nav { display: none !important; }
+.repli.plie .cote span { position: static; width: auto; height: auto; clip-path: none; } }
+.page .rgs { margin-top: 22px; }
+.rgs li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1.5px solid var(--ui-line, #ddd); }
+.rgs b, .rgs small { display: block; }
+.rgs small { font-size: 15px; color: var(--ui-muted, #5c5266); }
+.rgs em { font: 700 17px/1.2 var(--ui-font-ui, inherit); white-space: nowrap; }

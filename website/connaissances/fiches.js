@@ -1,10 +1,115 @@
 /* Principes et conseils avec sources cliquables. */
 window.CONNAISSANCES_FICHES = [
   {
-    id: 'charge-cognitive-hick',
-    num: '01',
+    id: 'onboarding-premier-resultat',
+    pour: ['accueillir'],
     nature: 'principe',
-    chapitre: 'I. Comment l’œil et le cerveau décident',
+    chapitre: 'I. Première utilisation',
+    domaine: 'Interface',
+    titre: 'Onboarding : mener au premier résultat utile, pas faire visiter',
+    resume: 'L’onboarding, c’est tout ce qui se passe entre la première ouverture et le moment où l’outil a servi pour de vrai.',
+    niveau: '[N3]',
+    article: [
+      { h: 'Ce que c’est', p: 'L’onboarding (accueil, prise en main) couvre la première ouverture, le réglage de départ et la première action réussie. Il se termine quand la personne a obtenu ce qu’elle venait chercher : une facture envoyée, une note enregistrée, un trajet trouvé.' },
+      { h: 'Ce que ça change concrètement', p: 'Écrivez ce premier résultat en une phrase, puis retirez tout ce qui le précède sans l’aider. Demandez un compte seulement quand il sert. Partez d’un exemple réel que l’on peut supprimer. Donnez l’aide au moment du geste, puis faites-la disparaître.' },
+      { h: 'La limite à garder en tête', p: 'Une visite guidée qui recouvre l’écran est souvent passée, puis oubliée. Gardez-la pour un risque à comprendre avant d’agir, et laissez toujours une façon de passer et de revoir l’aide plus tard.' }
+    ],
+    controle: { regle: 'La première action utile se fait sans lire de tutoriel.', verif: 'Ouvrez un compte neuf et comptez les écrans avant le premier résultat. Pour chacun, dites ce qui se passerait sans lui.', eviter: 'Un carrousel de bienvenue, cinq bulles d’aide à la suite, une adresse e-mail demandée avant d’avoir rien montré.' },
+    tableau: { caption: 'Les phases d’un onboarding et leurs noms', headers: ['Phase', 'En anglais', 'À quoi elle sert'], rows: [
+      ['Première ouverture', 'first-run experience', 'Dire ce que l’on va obtenir, en une phrase et un bouton'],
+      ['Réglage de départ', 'setup, setup wizard', 'Poser les seules questions qui changent la suite'],
+      ['État vide utile', 'empty state', 'Montrer quoi créer, avec un exemple supprimable'],
+      ['Première action réussie', 'activation, aha moment', 'Obtenir le résultat que l’on venait chercher'],
+      ['Liste de démarrage', 'onboarding checklist', 'Rappeler ce qui reste à faire, sans l’imposer'],
+      ['Aide au bon moment', 'contextual help, tooltip', 'Expliquer un geste quand on s’apprête à le faire'],
+      ['Découverte progressive', 'progressive onboarding', 'Présenter une fonction le jour où elle devient utile']
+    ] },
+    source: 'Nielsen Norman Group (2023), tutoriels d’accueil et aide contextuelle.',
+    sources: [
+      { label: 'Nielsen Norman Group (2023) · Onboarding Tutorials vs. Contextual Help', niveau: '[N3]', url: 'https://www.nngroup.com/articles/onboarding-tutorials/', ceQuelleDit: 'Les tutoriels interrompent, n’améliorent pas forcément la réussite des tâches et s’oublient vite. Une aide donnée au moment où elle sert évite ces défauts.', application: 'Remplacer la visite de départ par une première action guidée, puis par de l’aide au moment du geste.' }
+    ],
+    skill: { label: 'ux-ui-design · fiche 03', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/03-onboarding-icones-feedback.md' },
+    composant: { slug: 'onboarding-checklist', nom: 'Liste de démarrage', contexte: 'Premiers jours', legende: 'Une liste courte que l’on peut replier ou masquer, avec un lien vers chaque action.' }
+  },
+  {
+    id: 'assistant-de-configuration',
+    pour: ['accueillir', 'saisir'],
+    nature: 'conseil',
+    chapitre: 'I. Première utilisation',
+    domaine: 'Interface',
+    titre: 'Assistant de configuration : régler l’outil une question à la fois',
+    resume: 'Le formulaire par étapes de la première utilisation s’appelle un setup wizard. Une question par écran, un plan visible, une sortie à chaque étape.',
+    niveau: '[N3]',
+    article: [
+      { h: 'Comment ça s’appelle', p: 'On dit assistant de configuration, ou setup wizard en anglais. La technique est la divulgation par étapes (staged disclosure) : tout le monde passe par chaque étape, l’une après l’autre. À ne pas confondre avec la divulgation progressive (progressive disclosure), où l’option avancée reste derrière un bouton que la plupart des gens n’ouvriront jamais.' },
+      { h: 'Ce que ça change concrètement', p: 'Ne gardez que les questions dont la réponse change la suite. Une par écran, avec la réponse la plus courante déjà choisie. Montrez le nom et le nombre des étapes. N’affichez une étape particulière que si une réponse la rend utile. Finissez par un récapitulatif modifiable, puis par un vrai résultat.' },
+      { h: 'La limite à garder en tête', p: 'Un assistant convient à une tâche rare ou nouvelle. Pour une saisie répétée chaque jour, il ralentit : préférez un formulaire sur une seule page. Et si l’outil marche bien avec des réglages courants, commencez sans rien demander.' }
+    ],
+    controle: { regle: 'Chaque étape a un nom, un retour et une façon de remettre à plus tard. Les réponses sont gardées.', verif: 'Avancez de trois étapes, revenez en arrière, fermez, rouvrez. Rien ne doit être perdu. Refaites le parcours au clavier.', eviter: 'Une étape qui ne change rien, un « Suivant » grisé sans explication, un récapitulatif que l’on ne peut pas corriger.' },
+    tableau: { caption: 'Les phases d’un assistant et leurs noms', headers: ['Phase', 'En anglais', 'Le bon réflexe'], rows: [
+      ['Écran d’accueil', 'welcome screen', 'Dire ce que l’on obtient à la fin et combien de questions il reste'],
+      ['Question de profil', 'segmentation question', 'Demander l’usage, pas le métier ni l’âge, si seul l’usage compte'],
+      ['Étape conditionnelle', 'branching, conditional step', 'La montrer seulement à ceux que la réponse concerne'],
+      ['Réglage déjà rempli', 'smart default', 'Proposer la valeur courante, modifiable en un geste'],
+      ['Options avancées', 'progressive disclosure', 'Les garder derrière « Plus de réglages »'],
+      ['Indicateur d’étapes', 'stepper, progress indicator', 'Afficher le nom de l’étape et le nombre total'],
+      ['Récapitulatif', 'review step', 'Un lien « Modifier » par ligne, qui ramène ensuite ici'],
+      ['Remettre à plus tard', 'skip, save and resume', 'Garder les réponses et fonctionner avec des réglages courants'],
+      ['Premier résultat', 'activation', 'Finir sur quelque chose d’utile, pas sur « Terminé »']
+    ] },
+    source: 'Nielsen Norman Group (2006 et 2017) ; système de design du gouvernement britannique.',
+    sources: [
+      { label: 'Nielsen Norman Group (2017) · Wizards', niveau: '[N3]', url: 'https://www.nngroup.com/articles/wizards/', ceQuelleDit: 'Un assistant fait saisir les informations dans un ordre fixé, et une étape peut dépendre des précédentes. Il convient aux débutants et aux tâches rares, comme une installation ou un réglage.', application: 'Réserver l’assistant au premier réglage, afficher la liste des étapes et l’étape en cours.' },
+      { label: 'Nielsen Norman Group (2006) · Progressive Disclosure', niveau: '[N3]', url: 'https://www.nngroup.com/articles/progressive-disclosure/', ceQuelleDit: 'La divulgation par étapes fait avancer en ligne droite ; la divulgation progressive garde les options rares sur un second écran. La première gêne quand les étapes dépendent trop les unes des autres.', application: 'Séparer les étapes indépendantes, et cacher les réglages rares au lieu d’en faire des étapes.' },
+      { label: 'GOV.UK Design System · Question pages', niveau: '[N3]', url: 'https://design-system.service.gov.uk/patterns/question-pages/', ceQuelleDit: 'Commencer par une seule question par page aide à comprendre ce qui est demandé et à se concentrer sur la réponse.', application: 'Une question par écran, avec la question comme titre.' },
+      { label: 'GOV.UK Design System · Check answers', niveau: '[N3]', url: 'https://design-system.service.gov.uk/patterns/check-answers/', ceQuelleDit: 'Laisser relire et corriger ses réponses avant l’envoi.', application: 'Ajouter un récapitulatif avec un lien « Modifier » par réponse.' }
+    ],
+    skill: { label: 'ux-ui-design · fiche 03', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/03-onboarding-icones-feedback.md' },
+    composant: { slug: 'setup-wizard', nom: 'Assistant de configuration', contexte: 'Première ouverture', legende: 'Avancez dans l’exemple : le nom de chaque phase s’affiche dessous. Choisissez « Électrique » pour faire apparaître une étape.' }
+  },
+  {
+    id: 'nommer-les-parties',
+    pour: ['dessiner', 'acces', 'ia'],
+    nature: 'conseil',
+    chapitre: 'I. Première utilisation',
+    domaine: 'Interface',
+    titre: 'Nommer les barres et les parties d’un écran pour bien demander',
+    resume: 'Une IA comprend mieux « barre latérale repliable avec rail d’icônes » que « le menu à gauche ». Les noms utiles, en français et en anglais.',
+    niveau: '[N4]',
+    article: [
+      { h: 'Le principe', p: 'Chaque partie d’un écran a un nom partagé par les designers, les développeurs et les bibliothèques de composants. L’employer évite de recevoir une barre du haut quand vous pensiez à une barre d’onglets.' },
+      { h: 'Ce que ça change concrètement', p: 'Dans votre demande, donnez le nom de la barre, sa place, ce qu’elle contient, ce qui se passe au défilement et ce qu’elle devient sur téléphone. Exemple : « Une barre latérale (sidebar) à gauche, repliable en rail d’icônes, avec deux groupes de liens et le compte en bas ; sur téléphone, un tiroir (drawer) ouvert par un bouton menu. »' },
+      { h: 'La limite à garder en tête', p: 'Un même mot change parfois de sens selon les bibliothèques : « tab bar » désigne la barre du bas sur mobile et une rangée d’onglets ailleurs. Ajoutez toujours la place et le rôle.' }
+    ],
+    controle: { regle: 'La demande cite le nom, la place, le contenu, le défilement et la version téléphone.', verif: 'Faites relire la demande à quelqu’un et demandez-lui de dessiner l’écran. Comparez.', eviter: '« Un menu moderne », « la barre », « le truc qui s’ouvre ».' },
+    tableau: { caption: 'Les noms à connaître', headers: ['En français', 'En anglais', 'Où et à quoi ça sert'], rows: [
+      ['Barre de navigation', 'navbar, top bar', 'En haut du site : logo, liens principaux, action'],
+      ['En-tête collant', 'sticky header', 'La barre du haut reste visible au défilement'],
+      ['Méga-menu', 'mega menu', 'Un grand panneau de liens rangés en colonnes'],
+      ['Barre latérale', 'sidebar', 'Sur le côté d’une application : les espaces et leurs pages'],
+      ['Rail d’icônes', 'navigation rail', 'La barre latérale repliée, icônes seules'],
+      ['Tiroir', 'drawer', 'Un menu qui glisse depuis un bord'],
+      ['Barre d’onglets', 'tab bar, bottom navigation', 'En bas du téléphone : trois à cinq destinations'],
+      ['Bouton d’action flottant', 'floating action button, FAB', 'L’action principale, posée au-dessus du contenu'],
+      ['Feuille du bas', 'bottom sheet', 'Un panneau qui monte depuis le bas'],
+      ['Fil d’Ariane', 'breadcrumb', 'Le chemin de la page dans le site'],
+      ['Ancres suivies', 'scrollspy', 'Un sommaire qui indique la partie lue'],
+      ['Palette de commandes', 'command palette', 'Une recherche d’actions au clavier'],
+      ['Hero', 'hero section', 'Le premier écran : une idée, une preuve, une action'],
+      ['Pied de page', 'footer', 'En bas : plan du site, contact, mentions']
+    ] },
+    source: 'W3C, repères de page (landmarks) ; vocabulaire courant des bibliothèques de composants.',
+    sources: [
+      { label: 'W3C · Landmark Regions', niveau: '[N3]', url: 'https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/', ceQuelleDit: 'Les éléments header, nav, main, aside et footer donnent à chaque région un rôle que les lecteurs d’écran annoncent et permettent d’atteindre.', application: 'Demander aussi la bonne balise : nav pour la navigation, aside pour la barre latérale, footer pour le pied de page.' }
+    ],
+    skill: { label: 'ux-forms-navigation · fiche 12', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/references/12-guide-choix-navigation.md' },
+    composant: { slug: 'squelettes/laterale-repliable', nom: 'Barre latérale repliable', contexte: 'Application', legende: 'Repliez la barre : elle devient un rail d’icônes. Dix barres de chaque sorte vous attendent dans les squelettes.' }
+  },
+  {
+    id: 'charge-cognitive-hick',
+    pour: ['dessiner', 'accueillir'],
+    nature: 'principe',
+    chapitre: 'II. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Limiter les choix simultanés (loi de Hick)',
     resume: 'Entre 2 et 4 options exclusives côte à côte se décident sans hésitation ; 9 réglages en vrac paralysent.',
@@ -29,9 +134,9 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'loi-fitts-pouce',
-    num: '02',
+    pour: ['dessiner', 'saisir', 'acces'],
     nature: 'principe',
-    chapitre: 'I. Comment l’œil et le cerveau décident',
+    chapitre: 'II. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Mettre les actions fréquentes sous le pouce (loi de Fitts)',
     resume: 'Une cible fréquente doit être assez grande (≥ 44 px) et proche de la main qui tient l\'écran.',
@@ -55,7 +160,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N1]',
         url: 'https://www.w3.org/TR/WCAG22/#target-size-minimum',
         ceQuelleDit: 'La norme WCAG 2.2 fixe un plancher minimal de 24×24 CSS px (44×44 px en niveau AAA / recommandé en ergonomie tactile) pour éviter les frappes accidentelles.',
-        application: 'Contrôle automatique des cibles d’action dans les grilles d’audit et les démos de composants.'
+        application: 'Mesurer chaque bouton sur un écran de téléphone, marges comprises.'
       }
     ],
     skill: { label: 'ux-forms-navigation · fiche 05', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/references/05-desktop-et-mobile-une-main.md' },
@@ -63,9 +168,9 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'divulgation-progressive',
-    num: '03',
+    pour: ['dessiner', 'accueillir'],
     nature: 'principe',
-    chapitre: 'I. Comment l’œil et le cerveau décident',
+    chapitre: 'II. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
     titre: 'Divulgation progressive : l\'essentiel d\'abord, le détail au clic',
     resume: 'Un bon écran reste lisible en 3 secondes quand le détail secondaire reste replié tant qu\'on ne l\'a pas demandé.',
@@ -82,7 +187,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N3]',
         url: 'https://www.nngroup.com/articles/progressive-disclosure/',
         ceQuelleDit: 'Reporter les réglages secondaires vers un second niveau améliore à la fois la prise en main des novices (moins de bruit) et la rapidité des experts.',
-        application: 'Règle [COG-02] : jamais plus de 5 choix primaires visibles d’emblée dans un panneau.'
+        application: 'Pas plus de cinq choix principaux visibles d’emblée dans un panneau.'
       }
     ],
     skill: { label: 'ux-ui-design · fiche 02', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/02-architecture-info-divulgation.md' },
@@ -90,12 +195,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'semiotique-affordances',
-    num: '04',
+    pour: ['dessiner', 'acces'],
     nature: 'principe',
-    chapitre: 'I. Comment l’œil et le cerveau décident',
+    chapitre: 'II. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
-    titre: 'Sémiotique & affordances : un signe = un sens unique',
-    resume: 'Icône, indice, symbole : ce qui est cliquable doit le montrer sans survol, et une étiquette ne doit jamais mimer un bouton.',
+    titre: 'Un signe, un seul sens',
+    nomTechnique: 'Sémiotique & affordances : un signe = un sens unique',
+    resume: 'Ce qui se clique doit le montrer sans survol, et une étiquette ne doit jamais ressembler à un bouton.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'En sémiotique (Peirce), un signe agit par ressemblance (icône), par lien d\'état réel (indice) ou par convention (symbole). Les affordances perçues (Don Norman) exigent qu\'un élément cliquable le montre immédiatement sans survol.' },
@@ -109,7 +215,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N3]',
         url: 'https://www.nngroup.com/articles/icon-usability/',
         ceQuelleDit: 'Hors de quelques icônes universelles (loupe, impression, croix), une icône seule ralentit la compréhension : la doubler d’un libellé textuel supprime l’ambiguïté.',
-        application: 'Règle fiche 21 : triple codage des états (couleur + icône + texte) et interdiction des pastilles décoratives imitant un bouton.'
+        application: 'Dire chaque état par une couleur, une icône et un mot. Aucune étiquette décorative en forme de bouton.'
       }
     ],
     skill: { label: 'ux-ui-design · fiche 21', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/21-semiotique-et-affordances.md' },
@@ -117,12 +223,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'accessibilite-clavier-focus',
-    num: '25',
+    pour: ['acces'],
     nature: 'principe',
-    chapitre: 'I. Comment l’œil et le cerveau décident',
+    chapitre: 'II. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
-    titre: 'Navigation clavier complète, ordre logique et focus toujours visible',
-    resume: 'Tout parcours utilisable à la souris doit fonctionner au clavier seul (Tab, flèches, Échap) avec anneau :focus-visible franc et retour du focus à la fermeture.',
+    titre: 'Tout faire au clavier, sans perdre le repère',
+    nomTechnique: 'Navigation clavier complète, ordre logique et focus toujours visible',
+    resume: 'Ce qui marche à la souris doit marcher au clavier (Tab, flèches, Échap), avec un contour visible sur l’élément actif.',
     niveau: '[N1]',
     article: [
       { h: 'Le principe', p: 'Selon les critères WCAG 2.1.1 (Clavier), 2.4.7 (Focus visible) et 2.4.11 (Focus non masqué), aucune action ne doit piéger le focus ni exiger un survol de souris pour apparaître. Les contrôles gardent un indicateur visible d’au moins 3:1 et ne disparaissent jamais sous un bandeau collant.' },
@@ -136,7 +243,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N1]',
         url: 'https://www.w3.org/TR/WCAG22/#focus-visible',
         ceQuelleDit: 'Exige que tout élément interactif focalisé au clavier présente un repère visuel distinct et ne soit jamais entièrement recouvert par un en-tête ou panneau fixe.',
-        application: 'Vérifié dans smoke_site.mjs (--flows, --journey), code_check.mjs et les démos via scroll-margin et :focus-visible.'
+        application: 'Parcourir l’écran avec la seule touche Tab : le contour reste visible et rien ne passe sous une barre fixe.'
       }
     ],
     skill: { label: 'ux-fundamentals-audit · Socle WCAG', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-fundamentals-audit/SKILL.md' },
@@ -148,26 +255,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'gestalt-saillance-hierarchie',
-    num: '28',
+    pour: ['dessiner'],
     nature: 'principe',
-    chapitre: 'I. Comment l’œil et le cerveau décident',
+    chapitre: 'II. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
-    titre: 'Gestalt et saillance : l’espace groupe mieux que les boîtes',
-    resume: 'Deux éléments proches (8 px contre 24 px) s’unissent naturellement sans bordure superflue ; limiter la saillance visuelle à 2 variables maximum.',
+    titre: 'Grouper par l’espace plutôt que par des boîtes',
+    nomTechnique: 'Gestalt et saillance : l’espace groupe mieux que les boîtes',
+    resume: 'Deux éléments proches se lisent ensemble, sans bordure. Un seul élément attire l’œil à la fois.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Les lois perceptives de la Gestalt montrent que la proximité spatiale crée des groupes bien plus vite qu’une multiplication de cartes bordées. En parallèle, n’utiliser qu’une ou deux variables de saillance (par exemple taille + graisse, ou contraste + position) dirige immédiatement le regard vers l’action principale.' },
       { h: 'Ce que ça change concrètement', p: 'Remplacer les boîtes imbriquées par du rythme d’espacement net (8 px dans un groupe, 24 px entre groupes) et réserver un seul bouton primaire très contrasté par bloc.' },
       { h: 'La limite à garder en tête', p: 'Ne jamais traduire la loi de Weber-Fechner en ratios CSS rigides universels (« ×1,618 obligatoire »), et traiter toute carte de chaleur prédictive produite par IA comme une hypothèse non mesurée [N6].' }
     ],
-    source: 'Wagemans et al. (2012, Gestalt) · Cahier 01 [PER-01..05].',
+    source: 'Wagemans et al. (2012, Gestalt).',
     sources: [
       {
         label: 'Wagemans et al. (2012) · A Century of Gestalt Psychology (PMC3482144)',
         niveau: '[N2]',
         url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3482144/',
         ceQuelleDit: 'Synthétise le regroupement perceptif (proximité, similarité, continuité) comme mécanisme pré-attentif structurant la lecture visuelle avant l’analyse consciente.',
-        application: 'Règle [PER-01..02] dans ux-ui-design (fiche 20) et le Cahier 01 : privilégier l’espacement au cloisonnement en cartes.'
+        application: 'Rapprocher ce qui va ensemble et écarter le reste, avant d’ajouter un cadre.'
       }
     ],
     skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
@@ -179,19 +287,20 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'typographie-cognitive-wcag',
-    num: '29',
+    pour: ['dessiner', 'acces'],
     nature: 'principe',
-    chapitre: 'I. Comment l’œil et le cerveau décident',
+    chapitre: 'II. Comment l’œil et le cerveau décident',
     domaine: 'Interface',
-    titre: 'Typographie cognitive, hauteur d’x et piège WCAG 1.4.12',
-    resume: 'Juger la taille au rendu réel (hauteur d’x), imposer tabular-nums sur les chiffres et survivre aux surcharges d’espacement WCAG 1.4.12 sans rien couper.',
+    titre: 'Un texte lisible, même agrandi',
+    nomTechnique: 'Typographie cognitive, hauteur d’x et piège WCAG 1.4.12',
+    resume: 'Juger la taille à l’écran, aligner les chiffres, et vérifier que rien n’est coupé quand la personne augmente les espacements.',
     niveau: '[N1]',
     article: [
       { h: 'Le principe', p: 'Deux polices déclarées à 16 px n’ont ni la même hauteur d’x ni le même encombrement réel (Legge & Bigelow, 2011). Quant au critère WCAG 2.2 1.4.12 (Espacement du texte), il n’impose pas un espacement large par défaut : il exige qu’aucun texte ni bouton ne soit tronqué ou superposé si l’utilisateur surcharge interligne (1,5×), paragraphes (2×), lettres (0,12×) et mots (0,16×).' },
       { h: 'Ce que ça change concrètement', p: 'Séparer lisibilité longue (55–75 caractères, max-width: 65ch), distinction stricte des glyphes proches (0/O, 1/l/I) en saisie, chiffres tabulaires (tabular-nums) et fontes WOFF2 auto-hébergées avec size-adjust.' },
       { h: 'La limite à garder en tête', p: 'Aucune police miracle ni règle absolue « sans-serif toujours supérieur au serif » : mesurer la lisibilité et le contraste sur écran réel.' }
     ],
-    source: 'W3C WCAG 2.2 (1.4.12) · Legge & Bigelow (2011) · Cahier 01 [TYP-R01..05].',
+    source: 'W3C WCAG 2.2 (1.4.12) · Legge & Bigelow (2011).',
     sources: [
       {
         label: 'W3C WCAG 2.2 · 1.4.12 Text Spacing',
@@ -205,7 +314,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N2]',
         url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3428264/',
         ceQuelleDit: 'Établit que la vitesse de lecture dépend de la taille angulaire perçue et de la hauteur d’x davantage que du corps nominal.',
-        application: 'Calibrage des échelles typographiques et des polices de repli avec size-adjust.'
+        application: 'Choisir une police de secours de même largeur, réglée avec size-adjust, pour que le texte ne bouge pas au chargement.'
       }
     ],
     skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
@@ -217,12 +326,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'latence-percue-etats',
-    num: '05',
+    pour: ['accueillir'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
+    chapitre: 'III. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Adapter l\'interface aux seuils de latence (et prévoir le vide)',
-    resume: 'Sous 100 ms rien ne clignote ; au-delà d\'1 s il faut un squelette structuré, et toujours un plan en cas de vide ou d\'erreur.',
+    titre: 'Que montrer pendant l’attente',
+    nomTechnique: 'Adapter l\'interface aux seuils de latence (et prévoir le vide)',
+    resume: 'Sous un dixième de seconde, rien ne clignote. Au-delà d’une seconde, une ébauche de la page. Et toujours un plan en cas de vide ou d’erreur.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Jakob Nielsen distingue trois seuils : <= 100 ms paraît instantané, 100 ms à 1 s maintient le fil de pensée, au-delà d\'1 s l\'attention décroche. Ajouter un squelette sur une réponse de 80 ms provoque un flash perçu comme une lenteur.' },
@@ -244,12 +354,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'continuite-spatiale',
-    num: '06',
+    pour: ['animer'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
+    chapitre: 'III. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Garder ses repères quand une vue s\'ouvre (View Transitions, Révélation circulaire & Transitions fluides)',
-    resume: 'Relier l\'élément cliqué au détail, ancrer une Révélation circulaire au geste, ou enchaîner des transitions fluides entre écrans (fluid screen transitions / soft fade + slight slide).',
+    titre: 'Garder ses repères quand une vue s’ouvre',
+    nomTechnique: 'Garder ses repères quand une vue s\'ouvre (View Transitions, Révélation circulaire & Transitions fluides)',
+    resume: 'La vignette touchée devient la fiche, puis revient à sa place. On sait d’où l’on vient et comment repartir.',
     niveau: '[N4]',
     article: [
       { h: 'Le principe', p: 'Une coupure sèche ou une animation linéaire brise le fil mental. Relier la vignette au panneau (View Transition) conserve le repère ; pour passer d\'un écran à l\'autre, utiliser des « transitions fluides entre écrans » (smooth page transitions / soft fade + slight slide en 180–260 ms avec cubic-bezier(0.22, 1, 0.36, 1)). Pour une bascule globale (thème clair ↔ sombre), la « Révélation circulaire ancrée au geste » (radial clip-path reveal) jaillit exactement du bouton cliqué sans ease-in.' },
@@ -271,12 +382,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'filtres-manipulation-directe',
-    num: '07',
+    pour: ['saisir'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
+    chapitre: 'III. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Manipulation directe : voir ses filtres actifs et agir dessus',
-    resume: 'Un filtre appliqué doit rester visible sous forme de pastille supprimable, avec le compte exact de résultats restants.',
+    titre: 'Voir ses filtres et les retirer d’un geste',
+    nomTechnique: 'Manipulation directe : voir ses filtres actifs et agir dessus',
+    resume: 'Un filtre actif reste affiché, se retire d’un toucher, et le nombre de résultats est exact.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Selon Ben Shneiderman, les interfaces efficaces rendent l\'état du système immédiatement visible et réversible : quand une liste paraît vide, l\'utilisateur doit voir quel filtre l\'a réduite et pouvoir le retirer en un geste.' },
@@ -298,12 +410,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'retour-non-bloquant-annulation',
-    num: '08',
+    pour: ['accueillir', 'saisir'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
-    domaine: 'Méthode',
-    titre: 'Privilégier le droit à l\'erreur (Annuler) aux modales d\'alerte',
-    resume: 'Demander « Êtes-vous sûr ? » à chaque action fatigue l\'attention ; exécuter puis offrir 5 secondes pour annuler est plus sûr.',
+    chapitre: 'III. Temps, mouvement et contrôle',
+    domaine: 'Interface',
+    titre: 'Laisser annuler plutôt que demander « Êtes-vous sûr ? »',
+    nomTechnique: 'Privilégier le droit à l\'erreur (Annuler) aux modales d\'alerte',
+    resume: 'Une question à chaque geste finit par ne plus être lue. Agir, puis proposer d’annuler, protège mieux.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'À force de cliquer machinalement sur « Oui, supprimer » dans des boîtes de confirmation répétitives, l\'utilisateur ne les lit plus. Pour toute action réversible, agir tout de suite et afficher un bandeau « Annuler » restaure le contrôle réel.' },
@@ -315,9 +428,9 @@ window.CONNAISSANCES_FICHES = [
       {
         label: 'Don Norman · Design of Everyday Things (Forcing Functions)',
         niveau: '[N2]',
-        url: 'https://jnd.org/design-thinking-and-the-design-of-everyday-things/',
+        url: 'https://jnd.org/books/the-design-of-everyday-things-revised-and-expanded-edition/',
         ceQuelleDit: 'L’erreur humaine est souvent induite par des confirmations répétitives qui automatisent le clic réflexe ; rendre l’action annulable réduit les erreurs graves.',
-        application: 'Snackbars avec bouton « Annuler » prioritaire sur les suppressions non critiques (composant #25 snackbar-undo).'
+        application: 'Un message court avec « Annuler » après une suppression sans gravité, comme dans le composant « Message avec annulation ».'
       }
     ],
     skill: { label: 'ux-ui-design · registre 00B', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/00B-registre-central-regles.md' },
@@ -325,57 +438,59 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'couleurs-contraste-oklch',
-    num: '26',
+    pour: ['dessiner', 'acces'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
+    chapitre: 'III. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Contraste mesuré (4,5:1 / 3:1) et jamais la couleur seule',
-    resume: 'Un texte courant exige au moins 4,5:1 de contraste (3:1 pour grands titres et bordures d’état) et tout signal critique double la teinte d’un texte ou d’une icône.',
+    titre: 'Un contraste mesuré, jamais la couleur seule',
+    nomTechnique: 'Contraste mesuré (4,5:1 / 3:1) et jamais la couleur seule',
+    resume: 'Un texte courant demande un contraste de 4,5 pour 1. Une alerte se lit aussi sans la couleur, par un mot ou une icône.',
     niveau: '[N1]',
     article: [
       { h: 'Le principe', p: 'WCAG 2.2 (1.4.3 Contraste minimum, 1.4.11 Contraste non textuel et 1.4.1 Utilisation de la couleur) interdit de distinguer un succès, une erreur ou une courbe uniquement par la couleur. Les jetons en espace OKLCH permettent de calibrer la clarté perceptuelle à la fois en thème clair et en thème sombre.' },
       { h: 'Ce que ça change concrètement', p: 'Mesurer automatiquement les rapports sur fond réel (y compris sur surface translucide) et associer chaque statut à un signe explicite (icône + libellé + motif).' },
       { h: 'La limite à garder en tête', p: 'Attention aux textes blancs sur boutons bleu/orange vifs ou gris clairs sur fond crème : toujours mesurer sur les deux thèmes.' }
     ],
-    source: 'W3C WCAG 2.2 · Critères 1.4.1, 1.4.3 et 1.4.11 · inspect-contrast.mjs.',
+    source: 'W3C WCAG 2.2 · Critères 1.4.1, 1.4.3 et 1.4.11.',
     sources: [
       {
         label: 'W3C WCAG 2.2 · 1.4.3 Contrast (Minimum) & 1.4.1 Use of Color',
         niveau: '[N1]',
         url: 'https://www.w3.org/TR/WCAG22/#contrast-minimum',
         ceQuelleDit: 'Fixe le seuil minimal de 4,5:1 pour le texte normal, 3:1 pour les composants d’interface/graphiques et interdit la couleur comme unique vecteur d’information.',
-        application: 'Mesuré automatiquement sur chaque composant et sur l’accueil par inspect-contrast.mjs dans smoke_site.mjs.'
+        application: 'Mesurer le contraste sur la couleur réellement affichée, dans chaque état et chaque thème.'
       }
     ],
     skill: { label: 'ux-art-direction · OKLCH & contrastes', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-art-direction/SKILL.md' },
     controle: {
       regle: 'Contraste texte >= 4,5:1, contrôles/bordures >= 3:1 en clair ET en sombre ; chaque état codé par couleur + texte/icône.',
-      verif: 'Lancer inspect-contrast.mjs et simuler le mode forced-colors ainsi que la vision monochrome.',
+      verif: 'Mesurer le contraste à l’écran et simuler le mode forced-colors ainsi que la vision monochrome.',
       eviter: 'Libellés gris pastel (#999 sur blanc), texte sur dégradé non protégé ou pastille rouge/verte sans intitulé.'
     }
   },
   {
     id: 'microcopie-etats-limites',
-    num: '27',
+    pour: ['accueillir', 'saisir'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
+    chapitre: 'III. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Microcopie d’action et conception des 4 états réels',
-    resume: 'Un écran n’est jamais livré uniquement sur données parfaites : prévoir vide utile, chargement calme, erreur actionnable et libellés ×3.',
+    titre: 'Les mots et les quatre états d’un écran',
+    nomTechnique: 'Microcopie d’action et conception des 4 états réels',
+    resume: 'Un écran se dessine aussi vide, en chargement et en erreur, avec des libellés trois fois plus longs que prévu.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'Une interface crédible nomme chaque bouton par l’action précise qu’il déclenche (« Enregistrer les modifications » plutôt que « Envoyer »), explique quoi faire quand une liste est vide et survit à des intitulés trois fois plus longs ou aux données extrêmes (0, 99 999) sans casser la mise en page.' },
       { h: 'Ce que ça change concrètement', p: 'Utiliser tabular-nums sur tous les chiffres alignés, prévoir text-overflow / retour à la ligne sûr (min-width: 0) et tester la vue vide et la vue en panne avant de livrer.' },
       { h: 'La limite à garder en tête', p: 'Ne jamais inventer ni réécrire silencieusement les textes d’identité ou d’entreprise du propriétaire : proposer toute reformulation explicitement avant/après.' }
     ],
-    source: 'ux-ui-design (fiche 16 & 20) · Bouchon de finition états limites.',
+    source: 'ux-ui-design.',
     sources: [
       {
         label: 'ux-ui-design · Surface, états limites et microcopie',
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/SKILL.md',
         ceQuelleDit: 'Exige le test de tout écran sur 4 états (normal, chargement, vide, erreur) + débordement 320 px et textes 3× plus longs.',
-        application: 'Contrôlé automatiquement dans test_knowledge.mjs (conversation très longue à 375 px) et test_reprise.mjs.'
+        application: 'Essayer un texte très long sur un écran de 375 px avant de livrer.'
       }
     ],
     skill: { label: 'ux-ui-design · Socle maître', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/SKILL.md' },
@@ -387,12 +502,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'cinq-temps-inp-anti-flicker',
-    num: '30',
+    pour: ['saisir'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
+    chapitre: 'III. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Les 5 temps de l’interaction, INP <= 200 ms et anti-flicker',
-    resume: 'Séparer retour immédiat, prochain rendu (INP <= 200 ms), réponse serveur, confirmation métier et animation ; temporiser le spinner 150–300 ms.',
+    titre: 'Répondre tout de suite à chaque geste',
+    nomTechnique: 'Les 5 temps de l’interaction, INP <= 200 ms et anti-flicker',
+    resume: 'Réagir en moins de 200 ms, puis attendre la vraie réponse avant d’annoncer que c’est fait.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'En ingénierie web, l’INP (Interaction to Next Paint <= 200 ms au 75e percentile) ne mesure ni la durée d’un appel API lent ni la durée d’une animation de sortie : il mesure le délai jusqu’au prochain rendu visuel après l’action. Distinguer 5 temps évite d’accuser le réseau quand le fil principal JS est bloqué.' },
@@ -410,14 +526,14 @@ window.CONNAISSANCES_FICHES = [
         ['5. Animation de suite', 'Transition fluide vers l’état final', 'Interruptible, GPU uniquement']
       ]
     },
-    source: 'web.dev (INP) · Cahier 01 [TIME-01..06] & [LOAD-01].',
+    source: 'web.dev (INP).',
     sources: [
       {
         label: 'web.dev · Interaction to Next Paint (INP)',
         niveau: '[N4]',
         url: 'https://web.dev/articles/inp',
         ceQuelleDit: 'Définit l’INP de l’entrée utilisateur au prochain rendu visuel peint et fixe 200 ms comme seuil « Bon » au 75e percentile.',
-        application: 'Sépare le blocage du thread principal (INP) des attentes réseau gérées par délai anti-flicker [LOAD-01].'
+        application: 'Sépare le blocage du thread principal (INP) des attentes réseau couvertes par un court délai avant l’indicateur.'
       }
     ],
     skill: { label: 'qa-perf-observability · Latence & CWV', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/qa-perf-observability/SKILL.md' },
@@ -429,26 +545,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'wayfinding-architecture-info',
-    num: '31',
+    pour: ['dessiner'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
+    chapitre: 'III. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Architecture d’information et 4 repères de wayfinding',
-    resume: 'Nommer les menus selon les tâches utilisateur (pas selon les tables SQL) et garantir en permanence où l’on est et comment revenir sans rien perdre.',
+    titre: 'Des menus rangés comme on les cherche',
+    nomTechnique: 'Architecture d’information et 4 repères de wayfinding',
+    resume: 'Nommer les entrées d’après ce que les gens veulent faire, et toujours montrer où l’on est et comment revenir.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Une architecture d’information parle la langue des tâches (« Factures à relancer », « Préparer la paie ») plutôt que celle du schéma technique (« Entités / Référentiels »). Dès que le catalogue dépasse 20 entrées, coupler la navigation avec une recherche tolérante et un état « 0 résultat » constructif.' },
       { h: 'Ce que ça change concrètement', p: 'À tout endroit — même en ouvrant directement un lien profond partagé — l’écran répond immédiatement aux 4 repères de wayfinding : Où suis-je ? (titre h1 + onglet actif), D’où viens-je ? (fil d’Ariane hiérarchique), Où aller ensuite ?, Comment revenir en gardant filtres et saisie ?' },
       { h: 'La limite à garder en tête', p: 'Ne jamais confondre fil d’Ariane hiérarchique (structure du site) et bouton Précédent du navigateur (historique de session).' }
     ],
-    source: 'Cahier 02 · [IA-01..02] & [WAY-01] · ux-forms-navigation.',
+    source: 'ux-forms-navigation.',
     sources: [
       {
-        label: 'Cahier 02 · Architecture de l’information & Wayfinding',
+        label: 'Architecture de l’information & Wayfinding',
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/02-navigation-ecriture-i18n-et-ui-ia.md',
         ceQuelleDit: 'Impose l’alignement sur les tâches réelles et les 4 repères permanents même après arrivée par lien direct profond.',
-        application: 'Appliqué entre l’accueil, l’Atelier /composants/ (liens directs #<slug>) et /connaissances/ (#<fiche>).'
+        application: 'Donner une adresse propre à chaque fiche et à chaque vue, pour pouvoir la partager et y revenir.'
       }
     ],
     skill: { label: 'ux-forms-navigation · Navigation', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/SKILL.md' },
@@ -460,29 +577,30 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'internationalisation-i18n-rtl',
-    num: '32',
+    pour: ['acces'],
     nature: 'principe',
-    chapitre: 'II. Temps, mouvement et contrôle',
+    chapitre: 'III. Temps, mouvement et contrôle',
     domaine: 'Interface',
-    titre: 'Internationalisation (i18n), expansion +40 % et RTL vérifiables',
-    resume: 'Prévoir +40 % de longueur de texte, utiliser les propriétés logiques CSS (inline-start), isoler les valeurs mixtes avec <bdi> et respecter Intl.PluralRules.',
+    titre: 'Prévoir d’autres langues dès le départ',
+    nomTechnique: 'Internationalisation (i18n), expansion +40 % et RTL vérifiables',
+    resume: 'Un texte traduit prend jusqu’à 40 % de place en plus, et certaines langues se lisent de droite à gauche.',
     niveau: '[N1]',
     article: [
       { h: 'Le principe', p: 'Un texte traduit du français ou de l’anglais vers l’allemand ou certaines langues européennes s’allonge couramment de 30 à 40 %. Les largeurs fixes en pixels et la concaténation naïve de pluriels cassent dès la première langue ajoutée.' },
       { h: 'Ce que ça change concrètement', p: 'Écrire margin-inline-start et text-align: start au lieu de left/right ; entourer URLs, montants et identifiants LTR par <bdi> en contexte RTL ; utiliser Intl.PluralRules (catégories CLDR zero/one/two/few/many/other) ; et séparer langue d’affichage, devise facturée et fuseau horaire IANA.' },
       { h: 'La limite à garder en tête', p: 'Ne jamais activer de langues factices non relues, et en mode RTL inverser les flèches de direction sans retourner les icônes universelles comme horloges ou coches.' }
     ],
-    source: 'MDN Intl.PluralRules · CSS Logical Properties · Cahier 02 [I18N-01..04].',
+    source: 'MDN Intl.PluralRules · CSS Logical Properties.',
     sources: [
       {
         label: 'MDN · Intl.PluralRules & CSS Logical Properties',
         niveau: '[N3]',
         url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules',
         ceQuelleDit: 'Gère nativement les règles de pluralisation CLDR des langues et l’adaptation géométrique LTR/RTL sans duplication de feuilles CSS.',
-        application: 'Socle de la fiche 12 d’ux-ui-design et du Cahier 02 sur les interfaces multilingues.'
+        application: 'Écrire les marges et alignements en début et fin de ligne, pas en gauche et droite.'
       }
     ],
-    skill: { label: 'ux-ui-design · fiche 12 (i18n)', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/12-i18n-et-localisation.md' },
+    skill: { label: 'ux-ui-design · fiche 12 (i18n)', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/12-coga-humain-ia-ethique-i18n.md' },
     controle: {
       regle: 'Dimensionnement intrinsèque (+40 % d’expansion), propriétés logiques CSS, <bdi> sur données mixtes et Intl.PluralRules.',
       verif: 'Basculer une vue en texte +40 % puis en dir="rtl" : aucun bouton coupé ni numéro de téléphone inversé.',
@@ -491,12 +609,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'encodage-cleveland-mcgill',
-    num: '09',
+    pour: ['chiffres'],
     nature: 'principe',
-    chapitre: 'III. Données et sincérité — Principes',
+    chapitre: 'IV. Données et sincérité — Principes',
     domaine: 'Données',
-    titre: 'Choisir la longueur avant l\'angle (Cleveland & McGill)',
-    resume: 'L\'œil compare avec précision des barres alignées sur zéro, pas des parts de camembert ni des aires.',
+    titre: 'Comparer des longueurs plutôt que des angles',
+    nomTechnique: 'Choisir la longueur avant l\'angle (Cleveland & McGill)',
+    resume: 'L’œil compare bien des barres qui partent de zéro, beaucoup moins des parts de camembert.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Les expériences de perception graphique de Cleveland & McGill établissent une hiérarchie nette : position sur une échelle commune et longueur sont lues bien plus justement que les angles, pentes ou surfaces.' },
@@ -510,7 +629,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N2]',
         url: 'https://doi.org/10.1080/01621459.1984.10478080',
         ceQuelleDit: 'Classement expérimental de 10 encodages graphiques élémentaires : la position sur échelle commune arrive en 1er, devant la longueur ; l’angle et l’aire génèrent le plus d’erreur d’estimation.',
-        application: 'Privilégier bar-chart, diverging-bars ou waffle-chart à ligne de base 0 plutôt que camemberts ou jauges.'
+        application: 'Choisir des barres qui partent de zéro plutôt qu’un camembert ou une jauge.'
       }
     ],
     skill: { label: 'ux-dataviz-admin · fiche 12', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/12-guide-question-graphique.md' },
@@ -518,9 +637,9 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'fraicheur-qualite-donnees',
-    num: '10',
+    pour: ['chiffres'],
     nature: 'principe',
-    chapitre: 'III. Données et sincérité — Principes',
+    chapitre: 'IV. Données et sincérité — Principes',
     domaine: 'Données',
     titre: 'Afficher l\'âge d\'une donnée plutôt que feindre le temps réel',
     resume: 'Un chiffre obsolète présenté comme actuel fausse la décision ; toujours dater et donner le geste de mise à jour.',
@@ -545,12 +664,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'interface-potemkine',
-    num: '11',
+    pour: ['chiffres', 'publier', 'ia'],
     nature: 'principe',
-    chapitre: 'III. Données et sincérité — Principes',
-    domaine: 'Méthode',
-    titre: 'Bannir l\'Interface Potemkine (fausses maquettes HTML, règle S31)',
-    resume: 'Ne jamais bricoler un faux mini-écran décoratif en HTML : soit une vraie capture vérifiée, soit un vrai composant manipulable, soit rien.',
+    chapitre: 'IV. Données et sincérité — Principes',
+    domaine: 'IA & Confiance',
+    titre: 'Pas de faux écran pour décorer',
+    nomTechnique: 'Bannir l\'Interface Potemkine (fausses maquettes HTML, règle S31)',
+    resume: 'Montrer une vraie capture ou un composant qui marche. Sinon, ne rien montrer.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'En architecture logicielle et design produit, on appelle « Interface Potemkine » (fake-hero / fake-dashboard mockup) une façade HTML qui imite un écran d\'application — fausses fenêtres, boutons inertes, faux graphiques ou chiffres creux — sans vrai produit fonctionnel derrière.' },
@@ -564,41 +684,42 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/15-signatures-slop-detectables.md',
         ceQuelleDit: 'Définit l\'Interface Potemkine (S31) — mini-dashboard HTML décoratif avec boutons factices ou valeurs « [nombre] » — comme un défaut éliminatoire de slop IA.',
-        application: 'Remplacement des faux écrans HTML par des captures 1440×900 vérifiées sur l\'accueil et par 75 vrais composants manipulables dans /composants/.'
+        application: 'Montrer une capture datée du produit, ou un composant que l’on peut vraiment manipuler.'
       },
       {
         label: '00B — Registre central · Règle SLOP-02',
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/00B-registre-central-regles.md',
         ceQuelleDit: 'Impose l\'audit systématique S1–S33 avant toute livraison UI, sans dérogation silencieuse.',
-        application: 'Interdiction de montrer un faux code ou un aperçu simulé à la place d\'un vrai rendu vérifié.'
+        application: 'Ne pas présenter un faux code ou un aperçu simulé comme un résultat réel.'
       }
     ],
     skill: { label: 'ux-ui-design · fiche 15 (S31)', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/15-signatures-slop-detectables.md' },
-    composant: { slug: 'corner-cutout-card', nom: 'Carte à encoche d\'angle', contexte: 'Composant vivant #75 · Aucun décor factice', legende: 'Vrai composant manipulable et personnalisable avec son code autonome.' }
+    composant: { slug: 'corner-cutout-card', nom: 'Carte à encoche d\'angle', contexte: 'Aucun décor factice', legende: 'Vrai composant manipulable et personnalisable avec son code autonome.' }
   },
   {
     id: 'confiance-calibree-couleurs',
-    num: '33',
+    pour: ['dessiner', 'ia'],
     nature: 'principe',
-    chapitre: 'III. Données et sincérité — Principes',
-    domaine: 'Méthode',
-    titre: 'Confiance calibrée et vérité sur la psychologie des couleurs',
-    resume: 'Séparer explicitement Observé, Estimé et Généré par IA ; aucune loi scientifique universelle ne relie une couleur à une émotion unique.',
+    chapitre: 'IV. Données et sincérité — Principes',
+    domaine: 'IA & Confiance',
+    titre: 'Dire ce qui est mesuré, estimé ou écrit par une IA',
+    nomTechnique: 'Confiance calibrée et vérité sur la psychologie des couleurs',
+    resume: 'La personne sait à quoi se fier. Et aucune étude ne relie une couleur à une seule émotion.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'En psychologie des facteurs humains (Lee & See, 2004), une interface sûre calibre la confiance : elle évite autant la méfiance que la sur-confiance aveugle envers une réponse d’IA. En parallèle, les études interculturelles (Elliot & Maier 2014, Jonauskaite et al. 2020) montrent que le sens des couleurs dépend du contexte de tâche, de la langue et de la culture.' },
       { h: 'Ce que ça change concrètement', p: 'Indiquer systématiquement la provenance d’un résultat (mesuré avec date, estimé avec intervalle, ou proposé par IA à relire). En direction artistique, tester la palette sur les vrais contenus et le public visé plutôt que d’appliquer des slogans figés ou d’ériger la règle « 60-30-10 » en vérité scientifique [N5].' },
       { h: 'La limite à garder en tête', p: 'La couleur ne peut jamais remplacer texte et icône pour un statut d’erreur ou d’alerte (WCAG 1.4.1).' }
     ],
-    source: 'Lee & See (2004) · Jonauskaite et al. (2020) · Cahier 01 [TRUST-01], [COL-01].',
+    source: 'Lee & See (2004) · Jonauskaite et al. (2020).',
     sources: [
       {
         label: 'Jonauskaite et al. (2020) · Universal Patterns in Color-Emotion Associations',
         niveau: '[N2]',
         url: 'https://doi.org/10.1177/0956797620948810',
         ceQuelleDit: 'Analyse sur 30 nations que les associations couleur-émotion varient selon la culture, le langage et le contexte, interdisant toute règle chromatique simpliste.',
-        application: 'Règle [COL-01] : ne jamais justifier une palette par des mythes pseudo-psychologiques ; privilégier contraste WCAG et cohérence de marque.'
+        application: 'Choisir une palette pour sa lisibilité et la marque, pas pour une émotion supposée.'
       }
     ],
     skill: { label: 'ux-art-direction · Sens des couleurs', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-art-direction/SKILL.md' },
@@ -610,12 +731,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'vingt-deux-antipatterns-ux',
-    num: '34',
+    pour: ['dessiner', 'publier'],
     nature: 'principe',
-    chapitre: 'III. Données et sincérité — Principes',
+    chapitre: 'IV. Données et sincérité — Principes',
     domaine: 'Interface',
-    titre: 'Les anti-patterns UX mesurables (Card Soup, Modal Hell, Disabled Trap…)',
-    resume: 'Distinguer les défauts mesurables sans exception (faux cliquable, saut de mise en page, piège désactivé) des choix contextuels encadrés.',
+    titre: 'Les défauts d’interface qui se mesurent',
+    nomTechnique: 'Les anti-patterns UX mesurables (Card Soup, Modal Hell, Disabled Trap…)',
+    resume: 'Faux bouton, page qui saute, action bloquée sans explication : ceux-là se corrigent toujours. Les autres dépendent du contexte.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'Interdire un motif en bloc sans contexte conduit à des dogmes rigides : une modale est mauvaise en chaîne sur des micro-éditions (Modal Hell), mais utile avant une suppression irréversible. En revanche, certains défauts restent éliminatoires partout (fausse affordance, absence de retour, erreur silencieuse, bouton désactivé sans raison).' },
@@ -623,7 +745,7 @@ window.CONNAISSANCES_FICHES = [
       { h: 'La limite à garder en tête', p: 'Si une exception contextuelle s’impose (ex. vue comparative dense), la documenter explicitement avec son test clavier et mobile.' }
     ],
     tableau: {
-      caption: 'Principaux anti-patterns UX et alternatives vérifiables (Cahier 02 · #182)',
+      caption: 'Principaux anti-patterns UX et alternatives vérifiables',
       headers: ['Anti-pattern', 'Symptôme', 'Alternative attendue'],
       rows: [
         ['Card Soup / Nested Cards', 'Boîtes bordées empilées sur 3 niveaux', 'Rythme d’espace + filets 1 px, <= 2 surfaces'],
@@ -634,14 +756,14 @@ window.CONNAISSANCES_FICHES = [
         ['Scroll Hijacking', 'Détournement forcé du défilement natif', 'Scroll natif + animation réversible optionnelle']
       ]
     },
-    source: 'Cahier 02 · Synthèse des 22 anti-patterns UX (#182).',
+    source: 'Synthèse de la suite.',
     sources: [
       {
-        label: 'Cahier 02 · Synthèse des 22 anti-patterns UX (#182)',
+        label: 'Synthèse des 22 anti-patterns UX',
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/02-navigation-ecriture-i18n-et-ui-ia.md',
         ceQuelleDit: 'Classe les défauts UX mesurables (zéro exception) face aux choix contextuels avec exception documentée.',
-        application: 'Grille de relecture de ux-ui-design et ux-fundamentals-audit sur les captures 1440×900 et 375×812 px.'
+        application: 'Relire l’écran sur ordinateur et sur téléphone avec cette liste sous les yeux.'
       }
     ],
     skill: { label: 'ux-fundamentals-audit · Anti-patterns', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-fundamentals-audit/SKILL.md' },
@@ -653,9 +775,10 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'objectif-bullet-chart',
+    pour: ['chiffres'],
     num: 'C1',
     nature: 'conseil',
-    chapitre: 'IV. Conseils et choix selon le cas',
+    chapitre: 'V. Conseils et choix selon le cas',
     domaine: 'Données',
     titre: 'Situer chaque chiffre face à une cible (bullet chart)',
     resume: 'Un indicateur seul ne dit pas s\'il est bon : associer valeur, cible et zones qualitatives dans un espace compact.',
@@ -672,7 +795,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N4]',
         url: 'https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf',
         ceQuelleDit: 'Remplace les compteurs de voiture sur les dashboards par une barre linéaire compacte associant valeur réelle, trait d’objectif et bandes d’arrière-plan qualitatives.',
-        application: 'Chaque KPI cible est rendu avec ses bornes exactes et son écart textuel à l’objectif.'
+        application: 'Afficher la valeur, l’objectif et l’écart écrit en toutes lettres.'
       }
     ],
     skill: { label: 'ux-dataviz-admin · fiche 11', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/11-mesures-kpi-et-qualite-donnees.md' },
@@ -680,9 +803,10 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'ecart-waterfall-chart',
+    pour: ['chiffres'],
     num: 'C2',
     nature: 'conseil',
-    chapitre: 'IV. Conseils et choix selon le cas',
+    chapitre: 'V. Conseils et choix selon le cas',
     domaine: 'Données',
     titre: 'Décomposer un passage entre deux chiffres (cascade)',
     resume: 'Pour expliquer comment on passe d\'un solde de départ à un solde final, montrer chaque contribution positive et négative.',
@@ -699,7 +823,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md',
         ceQuelleDit: 'Documente quand préférer un graphique en cascade à deux barres côte à côte, comment préserver les signes +/− au lecteur d’écran et comment traiter les totaux partiels.',
-        application: 'Implémenté dans le composant #41 waterfall-chart avec cumul navigable au clavier.'
+        application: 'Donner le total cumulé à chaque étape, lisible aussi au clavier.'
       }
     ],
     skill: { label: 'ux-dataviz-admin · fiche 10', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md' },
@@ -707,9 +831,10 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'simulation-what-if',
+    pour: ['saisir', 'chiffres'],
     num: 'C3',
     nature: 'conseil',
-    chapitre: 'IV. Conseils et choix selon le cas',
+    chapitre: 'V. Conseils et choix selon le cas',
     domaine: 'Données',
     titre: 'Remplacer le formulaire figé par une simulation en direct',
     resume: 'Quand l\'utilisateur cherche un compromis, laisser glisser le paramètre clé et afficher le nouvel équilibre sans rechargement.',
@@ -726,7 +851,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-dataviz-admin/references/10-graphiques-decisionnels.md',
         ceQuelleDit: 'Un simulateur direct doit garder la courbe ou le repère de référence figé en arrière-plan pour éviter de perdre l’ordre de grandeur pendant le glissement.',
-        application: 'Mise en œuvre dans #59 what-if-slider avec mise à jour immédiate et tabular-nums.'
+        application: 'Recalculer pendant que le curseur bouge, avec des chiffres qui gardent la même largeur.'
       }
     ],
     skill: { label: 'ux-ui-design · fiche 20', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/references/20-perception-gestalt-typo-latence.md' },
@@ -734,20 +859,22 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'matieres-optiques-verre',
+    pour: ['dessiner'],
     num: 'C8',
     nature: 'conseil',
-    chapitre: 'IV. Conseils et choix selon le cas',
+    chapitre: 'V. Conseils et choix selon le cas',
     domaine: 'Interface',
-    titre: 'Matières optiques : choisir entre Liquid Glass, Acrylic, Mica et Glassmorphism',
-    resume: 'Chaque matière translucide a un rôle précis (contrôles flottants, tiroirs transitoires, fond de fenêtre) et exige un repli opaque sous prefers-reduced-transparency.',
+    titre: 'Verre, acrylique, mica : choisir sa matière',
+    nomTechnique: 'Matières optiques : choisir entre Liquid Glass, Acrylic, Mica et Glassmorphism',
+    resume: 'Chaque matière transparente a son rôle, et devient opaque pour qui demande moins de transparence.',
     niveau: '[N3]',
     article: [
       { h: 'Le conseil', p: 'Confondre toutes les translucidités sous le terme « verre flouté » mène à des pages illisibles et coûteuses en GPU. En pratique, Liquid Glass (Apple) s’applique aux contrôles flottants qui survolent du contenu riche ; Acrylic (Microsoft Fluent) aux panneaux transitoires ; Mica à l’arrière-plan de la fenêtre principale ; et le Glassmorphism classique à 2 ou 3 zones ponctuelles maximum.' },
-      { h: 'Quand l’utiliser', p: 'Uniquement sur une barre de navigation flottante, un dock, un menu contextuel ou un panneau latéral transitoire lorsque la direction artistique choisie (comme Liquid Glass dans l’Atelier) le justifie.' },
+      { h: 'Quand l’utiliser', p: 'Uniquement sur une barre de navigation flottante, un dock, un menu contextuel ou un panneau latéral transitoire lorsque la direction artistique choisie le justifie.' },
       { h: 'La limite à garder en tête', p: 'Toujours fournir un repli opaque sous @media (prefers-reduced-transparency: reduce), garantir >= 4,5:1 sur le pire arrière-plan possible et ne jamais mettre de longs formulaires ou tableaux denses sur du verre flouté.' }
     ],
     tableau: {
-      caption: 'Comparatif des 4 matières optiques (Cahier 03 · [MAT-01..02])',
+      caption: 'Comparatif des 4 matières optiques',
       headers: ['Matière', 'Rôle exact', 'Limite & repli obligatoire'],
       rows: [
         ['Liquid Glass', 'Flou saturé + arête spéculaire + réfraction sur contrôles flottants', 'Contraste >= 4,5:1 sur pire fond + repli opaque'],
@@ -756,14 +883,14 @@ window.CONNAISSANCES_FICHES = [
         ['Glassmorphism', 'Flou + transparence + bordure fine décorative', '<= 2–3 zones ; interdit sur texte long ou tableau']
       ]
     },
-    source: 'Cahier 03 · Matières optiques [MAT-01..02] & MDN prefers-reduced-transparency.',
+    source: 'MDN prefers-reduced-transparency.',
     sources: [
       {
-        label: 'Cahier 03 · Matières optiques & design génératif',
+        label: 'Matières optiques & design génératif',
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/03-motion-moteurs-matieres-et-14-repos.md',
         ceQuelleDit: 'Distingue Liquid Glass, Acrylic, Mica et Glassmorphism avec leurs emplacements légitimes et l’obligation de repli réduit.',
-        application: 'Différencie clairement les DA Liquid Glass et Organique & Gooey dans website/composants/styles.js.'
+        application: 'Réserver le verre aux éléments qui flottent au-dessus du contenu, et vérifier la lecture sur un fond chargé.'
       }
     ],
     skill: { label: 'ux-art-direction · Matières optiques', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-art-direction/SKILL.md' },
@@ -774,8 +901,9 @@ window.CONNAISSANCES_FICHES = [
     }
   },
   {
-    id: 'transition-de-vue', num: 'C4', nature: 'conseil', domaine: 'Mouvement',
-    chapitre: 'V. Mouvement et continuité',
+    id: 'transition-de-vue',
+    pour: ['animer'], num: 'C4', nature: 'conseil', domaine: 'Mouvement',
+    chapitre: 'VI. Mouvement et continuité',
     titre: 'Transition de vue (View Transitions)',
     resume: 'Comment passer de la galerie à une œuvre sans perdre sa place ? Suivez le disque rouge à l’aller, puis revenez à la collection.',
     niveau: '[N5]',
@@ -784,7 +912,7 @@ window.CONNAISSANCES_FICHES = [
       { h: 'Le retour', p: 'Préservez les filtres et la position. Au retour, rendez le focus à l’œuvre choisie. Une nouvelle action interrompt le mouvement en cours.' },
       { h: 'Quand rester instantané', p: 'Respectez le choix du projet. Sans prise en charge des View Transitions ou en mouvement réduit, changez de vue immédiatement. Le titre et la sélection restent identifiables.' }
     ],
-    source: 'MDN · View Transition API',
+    source: 'MDN · View Transition API.',
     sources: [{ label: 'View Transition API', niveau: '[N3]',
       url: 'https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API',
       ceQuelleDit: 'Cette API permet d’animer des changements de contenu au sein d’un document ou entre documents.',
@@ -793,8 +921,9 @@ window.CONNAISSANCES_FICHES = [
     composant: { motion: 'view', nom: 'Galerie d’estampes', contexte: 'Collection et fiche' }
   },
   {
-    id: 'entree-en-cascade', num: 'C5', nature: 'conseil', domaine: 'Mouvement',
-    chapitre: 'V. Mouvement et continuité',
+    id: 'entree-en-cascade',
+    pour: ['animer'], num: 'C5', nature: 'conseil', domaine: 'Mouvement',
+    chapitre: 'VI. Mouvement et continuité',
     titre: 'Entrée en cascade (staggered animation)',
     resume: 'Comment construire une page sous les yeux du lecteur ? Sur cette fiche d’exposition, le titre, la date et le lieu arrivent dans l’ordre de lecture.',
     niveau: '[N5]',
@@ -803,7 +932,7 @@ window.CONNAISSANCES_FICHES = [
       { h: 'La première visite', p: 'Essayez trois groupes de 240 ms, espacés de 50 ms. Le dernier finit après 340 ms. Comparez au ralenti, puis à vitesse normale. Ces durées sont un exemple.' },
       { h: 'Quand rester instantané', p: 'Gardez les commandes, les erreurs et les données urgentes disponibles. Au retour, au filtrage ou en mouvement réduit, affichez le résultat sans délai.' }
     ],
-    source: 'MDN · animation-delay',
+    source: 'MDN · animation-delay.',
     sources: [{ label: 'Décalage des animations CSS', niveau: '[N3]',
       url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/animation-delay',
       ceQuelleDit: 'Chaque animation peut commencer après un délai choisi indépendamment de sa durée.',
@@ -813,33 +942,34 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'motion-philosophie',
-    num: '19',
+    pour: ['animer', 'acces'],
     nature: 'principe',
-    chapitre: 'V. Mouvement et continuité',
+    chapitre: 'VI. Mouvement et continuité',
     domaine: 'Mouvement',
-    titre: 'Philosophie Motion & accessibilité WCAG (jamais d’animation bloquante)',
-    resume: 'Une interface doit sembler vivante, continue et réactive, sans que ses animations deviennent un obstacle à son utilisation.',
+    titre: 'Animer sans jamais faire attendre',
+    nomTechnique: 'Philosophie Motion & accessibilité WCAG (jamais d’animation bloquante)',
+    resume: 'Une interface peut sembler vivante sans que ses animations retardent ou gênent la personne.',
     niveau: '[N1]',
     article: [
       { h: 'Le principe', p: 'Le mouvement sert la compréhension, la continuité spatiale et la réactivité. Il ne doit jamais bloquer un clic, ralentir la lecture ni déclencher d’inconfort vestibulaire : les préférences système (prefers-reduced-motion, WCAG 2.3.3) et la prévention des clignotements ou boucles distrayantes (WCAG 2.2.2, 2.3.1) priment toujours sur l’esthétique.' },
       { h: 'Ce que ça change concrètement', p: 'Concevoir l’état final lisible sans animation dès le départ ; sous prefers-reduced-motion: reduce, supprimer translations, zooms, parallaxes et décalages longs (et arrêter toute animation infinie ou > 5 s sur le contenu).' },
       { h: 'La limite à garder en tête', p: 'Un profil « Sobre » conserve des transitions courtes fonctionnelles ; ce n’est pas un synonyme de suppression totale des repères, tandis qu’un profil « Expressif » ne justifie jamais d’entraver la saisie ou la navigation.' }
     ],
-    source: 'W3C WCAG 2.2 (2.3.3, 2.2.2, 2.3.1) · ux-motion-design 1.9.0.',
+    source: 'W3C WCAG 2.2 (2.3.3, 2.2.2, 2.3.1) · ux-motion-design.',
     sources: [
       {
         label: 'W3C WCAG 2.2 · 2.3.3 Animation from Interactions',
         niveau: '[N1]',
         url: 'https://www.w3.org/TR/WCAG22/#animation-from-interactions',
         ceQuelleDit: 'Les animations déclenchées par une interaction doivent pouvoir être désactivées via prefers-reduced-motion lorsqu’elles ne sont pas indispensables à l’action.',
-        application: 'Vérifié automatiquement sur chaque page et démo par smoke_site.mjs en mode reduce (0 animation infinie, 0 bloc masqué).'
+        application: 'Activer la réduction des animations et vérifier que tout le contenu reste visible.'
       },
       {
         label: 'MDN · prefers-reduced-motion',
         niveau: '[N3]',
         url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion',
         ceQuelleDit: 'Documente l’adaptation CSS et JS (`matchMedia`) pour respecter la préférence utilisateur de mouvement réduit.',
-        application: 'Appliqué dans demo.css, tokens.css, app.js, library.js et connaissances.css.'
+        application: 'Couper déplacements et zooms quand la personne a demandé moins de mouvement.'
       }
     ],
     skill: { label: 'ux-motion-design · fiche 03', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/03-accessibilite-performance-recette.md' },
@@ -851,26 +981,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'motion-interruptible-reversible',
-    num: '20',
+    pour: ['animer'],
     nature: 'principe',
-    chapitre: 'V. Mouvement et continuité',
+    chapitre: 'VI. Mouvement et continuité',
     domaine: 'Mouvement',
-    titre: 'Continuité : Interruptible Motion & Reversible Motion',
-    resume: 'Une animation réussie s’interrompt dès que l’utilisateur agit (Interruptible Motion) et s’inverse proprement au retour (Reversible Motion).',
+    titre: 'Une animation qu’on peut couper et inverser',
+    nomTechnique: 'Continuité : Interruptible Motion & Reversible Motion',
+    resume: 'Elle s’arrête dès que la personne agit, et revient par le même chemin.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'Attendre la fin d’une transition de 400 ms pour ouvrir un autre onglet ou fermer un tiroir donne une sensation de lourdeur mécanique. Interruptible Motion signifie qu’une nouvelle action annule ou redirige aussitôt le mouvement en cours ; Reversible Motion signifie que le retour retrace symétriquement le trajet d’entrée.' },
       { h: 'Ce que ça change concrètement', p: 'Utiliser activeTransition.skipTransition() sur View Transitions, annuler les animations WAAPI en vol (el.getAnimations().forEach(a => a.cancel())), et garder des sorties plus courtes (~60 % de la durée d’entrée).' },
       { h: 'La limite à garder en tête', p: 'Ne jamais déclencher de nouveaux effets pendant l’interruption en laissant d’anciennes promesses écraser l’état le plus récent (toujours conserver un numéro de révision).' }
     ],
-    source: 'ux-motion-design · Interruptible & Reversible Motion (#180, #232).',
+    source: 'ux-motion-design · Interruptible & Reversible Motion.',
     sources: [
       {
         label: 'ux-motion-design · Fiche 05 Moteurs & continuité à l’interruption',
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md',
         ceQuelleDit: 'Documente la gestion des interruptions (skipTransition, WAAPI/Hermite, compteur de révision) pour ne jamais perdre l’état ni bloquer le focus.',
-        application: 'Testé en conditions d’allers-retours rapides et d’interruption au clavier dans test_catalog_journey.mjs.'
+        application: 'Ouvrir, fermer et rouvrir vite, à la souris puis au clavier : la dernière demande gagne.'
       }
     ],
     skill: { label: 'ux-motion-design · fiche 05', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md' },
@@ -882,12 +1013,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'motion-design-system',
-    num: '21',
+    pour: ['animer'],
     nature: 'principe',
-    chapitre: 'V. Mouvement et continuité',
+    chapitre: 'VI. Mouvement et continuité',
     domaine: 'Mouvement',
-    titre: 'Le Motion Design System : 10 paramètres et 3 profils d’intensité',
-    resume: 'Standardiser Duration, Easing, Delay, Stagger, Amplitude, Direction, Stiffness, Damping, Interruptibility et Reversibility sur 3 profils.',
+    titre: 'Régler le mouvement une fois pour tout le produit',
+    nomTechnique: 'Le Motion Design System : 10 paramètres et 3 profils d’intensité',
+    resume: 'Dix réglages (durée, courbe, décalage…) et trois niveaux d’intensité, pour que tout bouge de la même façon.',
     niveau: '[N4]',
     article: [
       { h: 'Le principe', p: 'Plutôt que d’ajuster chaque composant au hasard, un Motion Design System unifie 10 paramètres à l’échelle du produit. Chaque variation répond au niveau d’usage — sans jamais imposer un rythme uniforme sur toute la page.' },
@@ -910,31 +1042,32 @@ window.CONNAISSANCES_FICHES = [
         ['Reversibility', 'Inversion possible', 'Symétrique nette', 'FLIP / View Transition', 'Réversible au scroll']
       ]
     },
-    source: 'ux-motion-design 1.9.0 · Fiche 01 & Profils Sobre / Équilibré / Expressif.',
+    source: 'ux-motion-design · Fiche 01 & Profils Sobre / Équilibré / Expressif.',
     sources: [
       {
         label: 'ux-motion-design · Fiche 01 Motion Design System',
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/01-principes-systeme-choregraphie.md',
         ceQuelleDit: 'Définit les 10 paramètres tokenisables et les 3 profils contextuels (Sobre Utilitaire, Équilibré Standard, Expressif Immersif).',
-        application: 'Démontré en direct sur la page d’accueil (#hero-motion-lab) avec bascule instantanée des 3 profils.'
+        application: 'Ranger durées et courbes dans quelques variables, puis choisir un niveau d’intensité pour tout le produit.'
       }
     ],
     skill: { label: 'ux-motion-design · fiche 01', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/01-principes-systeme-choregraphie.md' },
     controle: {
       regle: 'Définir explicitement les valeurs de Duration, Easing et Stagger par profil et garder Interruptibility + Reversibility actives partout.',
-      verif: 'Vérifier sur le comparateur d’accueil et dans le Studio que le changement de profil modifie durée, courbe et décalage sans bloquer.',
+      verif: 'Vérifier dans le produit que le changement de profil modifie durée, courbe et décalage sans bloquer.',
       eviter: 'Mélanger durées aléatoires (ex. 120 ms puis 1,4 s) sans rôle hiérarchique ou oublier la sortie symétrique.'
     }
   },
   {
     id: 'motion-scroll-notions',
-    num: '22',
+    pour: ['animer'],
     nature: 'principe',
-    chapitre: 'V. Mouvement et continuité',
+    chapitre: 'VI. Mouvement et continuité',
     domaine: 'Mouvement',
-    titre: 'Notions Scroll : Scroll Reveal, Scroll-triggered, Scroll-driven, Parallax & Scrollytelling',
-    resume: 'Distinguer déclenchement à l’apparition (Scroll Reveal / Scroll-triggered) et progression continue liée au défilement (Scroll-driven / Parallax / Scrollytelling).',
+    titre: 'Les effets au défilement et leurs noms',
+    nomTechnique: 'Scroll Reveal, Scroll-triggered, Scroll-driven, Parallax & Scrollytelling',
+    resume: 'Apparition déclenchée, progression liée au défilement, parallaxe, récit : quatre effets différents, à ne pas confondre.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'Toutes les animations liées au scroll ne fonctionnent pas pareil : un Scroll Reveal ou une Scroll-triggered Animation démarre à durée fixe quand un bloc entre à l’écran (via Intersection Observer) ; une Scroll-driven Animation, un Parallax Scrolling ou un Scrollytelling lie directement sa progression au défilement et s’inverse dès qu’on remonte.' },
@@ -959,7 +1092,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N3]',
         url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations',
         ceQuelleDit: 'Permet de lier directement une animation CSS GPU au scroll via animation-timeline: scroll() ou view() sans boucle JS.',
-        application: 'Utilisé sur la lecture progressive et documenté dans la fiche 01 de ux-motion-design (§7 piloté vs déclenché).'
+        application: 'Distinguer un effet lancé une fois d’un effet qui suit le défilement.'
       }
     ],
     skill: { label: 'ux-motion-design · fiche 01', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/01-principes-systeme-choregraphie.md' },
@@ -967,12 +1100,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'motion-layout-flip',
-    num: '23',
+    pour: ['animer'],
     nature: 'principe',
-    chapitre: 'V. Mouvement et continuité',
+    chapitre: 'VI. Mouvement et continuité',
     domaine: 'Mouvement',
-    titre: 'Notions Layout & Technique : Layout Animations, FLIP Animation & Shared Element Transitions',
-    resume: 'Quand une liste se filtre ou qu’une vignette s’ouvre, calculer les positions First/Last puis animer uniquement sur transform et opacity.',
+    titre: 'Animer une liste qui se réorganise',
+    nomTechnique: 'Layout Animations, FLIP Animation & Shared Element Transitions',
+    resume: 'Mesurer la place de départ et d’arrivée, puis faire glisser chaque élément de l’une à l’autre (technique FLIP).',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'Animer width, height, top ou left force le navigateur à recalculer toute la page à chaque image. La technique FLIP (First, Last, Invert, Play) mesure l’ancienne et la nouvelle position après changement DOM, applique l’écart inverse en transform, puis anime vers transform: none à 60 fps.' },
@@ -995,24 +1129,25 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N3]',
         url: 'https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API',
         ceQuelleDit: 'Capture l’état visuel avant/après et interpole taille, position et opacité des éléments nommés sans recalcul de mise en page pendant l’animation.',
-        application: 'À l’œuvre dans l’Atelier /composants/ (comp-morph-stage) et le comparateur FLIP de la page d’accueil.'
+        application: 'Donner le même nom de transition à la vignette et à la fiche, le temps du passage.'
       }
     ],
     skill: { label: 'ux-motion-design · fiche 02', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/02-techniques-recettes.md' },
     controle: {
       regle: 'Animer exclusivement transform, opacity ou View Transition GPU — jamais top/left/width/height sur des listes animées.',
-      verif: 'Filtrer rapidement le comparateur d’accueil et vérifier l’absence de saut ou de recalcul bloquant.',
+      verif: 'Filtrer rapidement une liste et vérifier l’absence de saut ou de recalcul bloquant.',
       eviter: 'Lancer startViewTransition sans skipTransition() sur clic rapide ou laisser view-transition-name figé après fin.'
     }
   },
   {
     id: 'motion-choregraphie-ressorts',
-    num: '24',
+    pour: ['animer'],
     nature: 'principe',
-    chapitre: 'V. Mouvement et continuité',
+    chapitre: 'VI. Mouvement et continuité',
     domaine: 'Mouvement',
-    titre: 'Physique, Interaction & Chorégraphie : Spring, Assembly, Staggered, Enter/Exit, State & Micro-interactions',
-    resume: 'Donner du poids physique (Spring), orchestrer la construction d’un composant (Assembly / Enter-Exit / Staggered) et répondre au doigt (Micro-interactions / State Transitions).',
+    titre: 'Ressort, assemblage, entrée et sortie',
+    nomTechnique: 'Spring, Assembly, Staggered, Enter/Exit, State & Micro-interactions',
+    resume: 'Donner du poids à un élément, construire un composant pièce par pièce, répondre au doigt.',
     niveau: '[N4]',
     article: [
       { h: 'Le principe', p: 'Les 6 dernières notions couvrent la réponse immédiate et la mise en scène interne d’un composant : State Transitions (bascule d’état claire), Micro-interactions (clic, focus, survol), Spring Animations (ressort calibré par rigidité Stiffness et amortissement Damping), Assembly Animation (construction progressive contours → données), Staggered Animation (décalage ordonné <= 6–8 éléments) et Enter/Exit Animations (sortie plus rapide que l’entrée).' },
@@ -1038,7 +1173,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N3]',
         url: 'https://www.nngroup.com/articles/animation-duration/',
         ceQuelleDit: 'Les animations d’interface efficaces restent généralement entre 100 et 500 ms avec décélération franche à l’entrée et sortie rapide.',
-        application: 'Appliqué dans tous les composants dataviz et dans le bouton « ↻ Rejouer l’apparition » de l’Atelier /composants/.'
+        application: 'Construire un graphique une seule fois pour raconter, jamais à chaque mise à jour.'
       }
     ],
     skill: { label: 'ux-motion-design · fiche 04', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/04-principes-animation-cinema-et-espace.md' },
@@ -1050,12 +1185,14 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'motion-technologies',
+    pour: ['animer'],
     num: 'C7',
     nature: 'conseil',
-    chapitre: 'V. Mouvement et continuité',
+    chapitre: 'VI. Mouvement et continuité',
     domaine: 'Mouvement',
-    titre: 'Choisir la technologie d’animation : CSS, Observers, WAAPI, View Transitions, Motion ou GSAP',
-    resume: 'Aucune bibliothèque n’est imposée : comparer CSS natif, Intersection Observer, View Transition API, WAAPI, Motion et GSAP selon besoin, compatibilité et poids.',
+    titre: 'Avec quoi animer : CSS ou bibliothèque ?',
+    nomTechnique: 'CSS, Observers, WAAPI, View Transitions, Motion ou GSAP',
+    resume: 'Comparer ce que le navigateur sait déjà faire avec Motion et GSAP, selon le besoin et le poids.',
     niveau: '[N3]',
     article: [
       { h: 'Le conseil', p: 'Commencer par les capacités natives du navigateur (CSS Animations, Scroll-driven Animations, Intersection Observer, Web Animations API et View Transition API) qui n’ajoutent 0 Ko de dépendance et passent très bien en mode autonome. N’introduire Motion ou GSAP que lorsque le projet (React layout complexe ou timeline chorégraphiée longue) le justifie réellement.' },
@@ -1081,7 +1218,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N3]',
         url: 'https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API',
         ceQuelleDit: 'Permet de contrôler finement lecture, inversion, annulation et rythme des animations directement sur le compositeur GPU.',
-        application: 'Propulse le comparateur FLIP sur la page d’accueil avec 0 Ko de dépendance.'
+        application: 'Mesurer avant, mesurer après, puis animer l’écart, sans bibliothèque.'
       },
       {
         label: 'Motion (motion.dev) · Layout Animations',
@@ -1095,7 +1232,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N4]',
         url: 'https://gsap.com/',
         ceQuelleDit: 'Moteur de timelines et séquences multi-cibles pour animations éditoriales complexes.',
-        application: 'Évalué en veille technologique dans ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md.'
+        application: 'À envisager pour une longue chorégraphie. Pour un geste simple, le navigateur suffit.'
       }
     ],
     skill: { label: 'ux-motion-design · fiche 05', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md' },
@@ -1107,37 +1244,39 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'moteurs-animation-architecture',
+    pour: ['animer'],
     num: 'C9',
     nature: 'conseil',
-    chapitre: 'V. Mouvement et continuité',
+    chapitre: 'VI. Mouvement et continuité',
     domaine: 'Mouvement',
-    titre: 'Architecture des moteurs d’animation : leçons de 14 dépôts open source',
-    resume: 'Sans installer de lourdes dépendances, reprendre les 5 vrais motifs des moteurs modernes : batcher rAF, Hermite continu à l’interruption, Scope de nettoyage, miroir ARIA et tableaux typés.',
+    titre: 'Ce que 14 moteurs d’animation nous apprennent',
+    nomTechnique: 'Architecture des moteurs d’animation',
+    resume: 'Cinq idées à reprendre sans rien installer : regrouper les calculs, garder l’élan, nettoyer après soi.',
     niveau: '[N3]',
     article: [
-      { h: 'Le conseil', p: 'L’audit direct du code de 14 dépôts open source (#229 : motion, anime, ola, konva, two.js, gifenc, motion-canvas, affectui, etc.) révèle pourquoi certains moteurs restent fluides et d’autres fuient en mémoire ou échouent en accessibilité : ils tiennent sur 5 choix d’ingénierie reproductibles en JavaScript natif.' },
+      { h: 'Le conseil', p: 'L’audit direct du code de 14 dépôts open source (motion, anime, ola, konva, two.js, gifenc, motion-canvas, affectui, etc.) révèle pourquoi certains moteurs restent fluides et d’autres fuient en mémoire ou échouent en accessibilité : ils tiennent sur 5 choix d’ingénierie reproductibles en JavaScript natif.' },
       { h: 'Les 5 motifs à reprendre', p: '1) Ordonner chaque frame rAF en passes lecture puis écriture (zéro layout thrashing) avec pas borné à 40 ms (motion) ; 2) Conserver la vitesse instantanée v0 lors d’une interruption (Hermite lazy-on-read d’ola) ; 3) Encapsuler dans un Scope nettoyable d’un coup (anime) ; 4) Doubler tout Canvas interactif d’un miroir DOM/ARIA (konva) ; 5) Réutiliser des tableaux typés hors boucle (gifenc).' },
       { h: 'La limite à garder en tête', p: 'Écarter TweenJS (figé depuis déc. 2023), vérifier la licence avant d’embarquer un outil vidéo (ex. Remotion gratuit seulement jusqu’à 3 personnes) et bloquer les expressions dynamiques type Lottie pour protéger la CSP.' }
     ],
     tableau: {
-      caption: 'Les 5 patrons d’architecture tirés de l’audit des 14 dépôts (#229)',
+      caption: 'Les 5 patrons d’architecture tirés de l’audit des 14 dépôts',
       headers: ['Patron [ID]', 'Dépôt source', 'Effet concret sur votre code'],
       rows: [
-        ['[ENG-01] Batcher 8 passes', 'motiondivision/motion (MIT)', 'Lire tout le DOM avant d’écrire + maxElapsed 40 ms'],
-        ['[ENG-02] Hermite lazy-on-read', 'franciscop/ola (MIT)', 'Calcul à la lecture seule + continuité de vitesse v0'],
-        ['[ENG-03] Steps vs Actions', 'TweenJS / motion-canvas', 'Séparer étapes reproductibles et effets de bord'],
-        ['[ENG-04] Scope & réemploi RAM', 'anime / gifenc (MIT)', 'Tout nettoyer au démontage ; buffers hors boucle'],
-        ['[ENG-05] Canvas + miroir ARIA', 'konva / lottie-web', 'Couche DOM/ARIA parallèle obligatoire au clavier']
+        ['Batcher 8 passes', 'motiondivision/motion (MIT)', 'Lire tout le DOM avant d’écrire + maxElapsed 40 ms'],
+        ['Hermite lazy-on-read', 'franciscop/ola (MIT)', 'Calcul à la lecture seule + continuité de vitesse v0'],
+        ['Steps vs Actions', 'TweenJS / motion-canvas', 'Séparer étapes reproductibles et effets de bord'],
+        ['Scope & réemploi RAM', 'anime / gifenc (MIT)', 'Tout nettoyer au démontage ; buffers hors boucle'],
+        ['Canvas + miroir ARIA', 'konva / lottie-web', 'Couche DOM/ARIA parallèle obligatoire au clavier']
       ]
     },
-    source: 'Cahier 03 · Audit des 14 dépôts (#229) & ux-motion-design 05.',
+    source: 'Audit des 14 dépôts & ux-motion-design 05.',
     sources: [
       {
-        label: 'Cahier 03 · Ce que l’audit des 14 dépôts nous apprend (#229)',
+        label: 'Ce que l’audit des 14 dépôts nous apprend',
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/03-motion-moteurs-matieres-et-14-repos.md',
         ceQuelleDit: 'Documente les 5 patrons architecturaux extraits ligne par ligne des sources GitHub ainsi que les pièges de licence et de CSP.',
-        application: 'Guide le module natif Hermite/Scope et les composants d’observabilité (#232).'
+        application: 'Reprendre l’élan en cours quand un geste coupe l’animation, et tout nettoyer en quittant l’écran.'
       }
     ],
     skill: { label: 'ux-motion-design · fiche 05', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-motion-design/references/05-moteurs-interpolation-et-selection-outils.md' },
@@ -1149,12 +1288,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'minimisation-secrets',
-    num: '12',
+    pour: ['proteger'],
     nature: 'principe',
-    chapitre: 'VI. Sécurité, confidentialité et fiabilité du code',
+    chapitre: 'VII. Sécurité, confidentialité et fiabilité du code',
     domaine: 'Code & Sécurité',
-    titre: 'Minimiser les traces et expurger tout secret dès la source',
-    resume: 'Un outil de feedback ou d’audit ne doit jamais capturer de HTML brut, de jeton ou de secret : allowlist structurée et masquage à la source.',
+    titre: 'Ne jamais enregistrer un secret',
+    nomTechnique: 'Minimiser les traces et expurger tout secret dès la source',
+    resume: 'Un outil de retour ou d’audit garde seulement les informations prévues, et masque le reste à la source.',
     niveau: '[N1]',
     article: [
       { h: 'Le principe', p: 'Selon le RGPD (Art. 5 et 25) et la gestion des secrets OWASP, la moindre exposition d’un jeton, d’un mot de passe ou d’un DOM arbitraire dans un rapport devient une fuite exploitable. Toute remontée se limite aux champs strictement utiles (route normalisée sans requête ni jeton, sélecteur structurel, contexte optique).' },
@@ -1168,31 +1308,32 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N1]',
         url: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj',
         ceQuelleDit: 'Impose la minimisation des données collectées et la protection dès la conception : seule la donnée adéquate, pertinente et strictement nécessaire à la finalité peut être traitée.',
-        application: 'Appliqué dans ux-feedback-module 2.0.0 et website/feedback/feedback.js (routes normalisées, zéro DOM complet, diagnostics sur accord).'
+        application: 'N’envoyer que des informations choisies à l’avance, après accord, sans copie de la page.'
       },
       {
         label: 'OWASP Secrets Management Cheat Sheet',
         niveau: '[N3]',
         url: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html',
         ceQuelleDit: 'Prescrit de ne jamais écrire ni recopier de secrets dans les journaux, rapports ou dépôts, et d’automatiser la détection précoce.',
-        application: 'Testé à chaque commit par scripts/test_feedback_security.mjs et la règle SEC-AUDIT-REDACT de full-project-audit.'
+        application: 'Chercher les secrets avant chaque enregistrement du code, sans jamais afficher la valeur trouvée.'
       }
     ],
     skill: { label: 'ux-feedback-module · v2.0.0', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-feedback-module/SKILL.md' },
     controle: {
       regle: 'Remplacer toute valeur secrète détectée par [REDACTED] (jamais de préfixe/suffixe) ; zéro capture silencieuse avant accord explicite.',
-      verif: 'Exécuter node --test scripts/test_feedback_security.mjs et inspecter tout rapport avant export.',
+      verif: 'Envoyer un rapport d’essai avec un faux secret, et inspecter tout rapport avant export.',
       eviter: 'Envoyer innerHTML entier, copier window.location avec paramètres d’authentification ou stocker un historique permanent sans purge.'
     }
   },
   {
     id: 'sources-non-fiables',
-    num: '13',
+    pour: ['proteger', 'ia'],
     nature: 'principe',
-    chapitre: 'VI. Sécurité, confidentialité et fiabilité du code',
+    chapitre: 'VII. Sécurité, confidentialité et fiabilité du code',
     domaine: 'Code & Sécurité',
-    titre: 'Traiter toute source externe comme donnée non fiable',
-    resume: 'Page web inspectée, SVG externe, capture OCR ou fichier d’exemple ne donnent jamais d’ordres : zéro HTML injecté et validation côté serveur.',
+    titre: 'Se méfier de tout contenu venu d’ailleurs',
+    nomTechnique: 'Traiter toute source externe comme donnée non fiable',
+    resume: 'Une page web, une image ou un fichier reçu sont des données à vérifier, jamais des ordres à suivre.',
     niveau: '[N1]',
     article: [
       { h: 'Le principe', p: 'Une page tierce, un SVG copié, un texte issu d’un champ libre ou d’une capture OCR peut contenir des balises script, des attributs d’événement ou des instructions déguisées (injection de prompt). L’interface doit toujours insérer du texte par textContent et séparer données lues et règles exécutées.' },
@@ -1206,7 +1347,7 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N1]',
         url: 'https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html',
         ceQuelleDit: 'Recommande l’encodage contextuel strict et les API DOM sûres (textContent / createElement) plutôt que l’injection HTML brute.',
-        application: 'Contrôle automatique TRUST-INPUT dans clean-code-security, ux-art-direction et code_check.mjs.'
+        application: 'Traiter tout contenu reçu comme une donnée : le vérifier, le nettoyer, ne jamais l’exécuter.'
       }
     ],
     skill: { label: 'clean-code-security · Socle maître', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/clean-code-security/SKILL.md' },
@@ -1218,26 +1359,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'resilience-idempotence',
-    num: '14',
+    pour: ['proteger'],
     nature: 'principe',
-    chapitre: 'VI. Sécurité, confidentialité et fiabilité du code',
+    chapitre: 'VII. Sécurité, confidentialité et fiabilité du code',
     domaine: 'Code & Sécurité',
-    titre: 'Timeouts bornés, écritures idempotentes et sauvegardes testées',
-    resume: 'Un appel réseau sans délai limite gèle l’application ; une relance aveugle sur un paiement ou une création crée des doublons.',
+    titre: 'Réessayer sans créer de doublon',
+    nomTechnique: 'Timeouts bornés, écritures idempotentes et sauvegardes testées',
+    resume: 'Un délai maximum pour chaque appel, une relance qui ne paie pas deux fois, une sauvegarde déjà testée.',
     niveau: '[N4]',
     article: [
       { h: 'Le principe', p: 'Tout appel sortant doit porter un timeout explicite et une annulation propre des requêtes périmées (AbortController). On ne relance jamais automatiquement une écriture non idempotente (commande, paiement, transfert) sans clé d’idempotence vérifiée.' },
       { h: 'Ce que ça change concrètement', p: 'Les erreurs réseau affichent un état clair avec action de reprise ciblée (sans bloquer les écritures sûres, et en mode fail-closed pour la sécurité). Les sauvegardes sont testées en restauration effective plutôt que supposées valides.' },
       { h: 'La limite à garder en tête', p: 'En architecture distribuée, respecter le backoff exponentiel avec gigue (jitter) et borner les files (loi de Little) pour éviter d’aggraver une surcharge.' }
     ],
-    source: 'RFC 9457 (Problem Details) · Cahier 04 Résilience, pipelines et concurrence.',
+    source: 'RFC 9457 (Problem Details).',
     sources: [
       {
         label: 'RFC 9457 · Problem Details for HTTP APIs',
         niveau: '[N4]',
         url: 'https://www.rfc-editor.org/rfc/rfc9457',
         ceQuelleDit: 'Normalise les réponses d’erreur HTTP lisibles par humain et machine sans exposer les détails internes du serveur.',
-        application: 'Convention de contrat d’API dans api-data-architecture et reprise après panne vérifiée dans test_catalog_journey.mjs.'
+        application: 'Joindre une clé unique à chaque création, pour qu’une relance ne la fasse pas deux fois.'
       }
     ],
     skill: { label: 'api-data-architecture · Fiche 06', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/api-data-architecture/SKILL.md' },
@@ -1249,26 +1391,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'architecture-modulaire',
-    num: '15',
+    pour: ['proteger'],
     nature: 'principe',
-    chapitre: 'VI. Sécurité, confidentialité et fiabilité du code',
+    chapitre: 'VII. Sécurité, confidentialité et fiabilité du code',
     domaine: 'Code & Sécurité',
-    titre: 'Monolithe modulaire d’abord et dépendances sans cycle',
-    resume: 'Un seul déploiement bien découpé en modules métier nets bat une constellation de microservices sans preuve de charge.',
+    titre: 'Une seule application, bien rangée',
+    nomTechnique: 'Monolithe modulaire d’abord et dépendances sans cycle',
+    resume: 'Des modules nets dans un même projet suffisent, tant que rien ne prouve qu’il faut le découper.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'La suite privilégie un monolithe modulaire à graphe acyclique (Interface → Application → Domaine ← Persistance), sans boucle d’importation ni couche abstraite gratuite pour un petit module. On ne sépare en microservices que sur preuve mesurée de besoin.' },
       { h: 'Ce que ça change concrètement', p: 'Démarrage et tests restent exécutables en 1 à 2 commandes documentées. Les règles métier vivent dans le domaine, indépendantes du HTML ou du framework choisi, ce qui facilite la reprise à froid comme le refactoring.' },
       { h: 'La limite à garder en tête', p: 'Ne pas confondre simplicité avec relâchement des frontières : un module ne lit pas directement les tables ou détails privés d’un autre module.' }
     ],
-    source: 'Cahier 04 · Architecture logicielle, graphe acyclique et DevEx.',
+    source: 'Architecture logicielle, graphe acyclique et DevEx.',
     sources: [
       {
-        label: 'clean-code-security · Cahier 04 Ingénierie & architecture',
+        label: 'clean-code-security · Ingénierie & architecture',
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/04-ingenierie-architecture-donnees-et-resilience.md',
         ceQuelleDit: 'Formalise le monolithe modulaire par défaut, la direction unique des dépendances et l’interdiction de la sur-abstraction sur CRUD simple.',
-        application: 'Vérifié lors des audits d’architecture par clean-code-security et full-project-audit.'
+        application: 'Interdire qu’un module lise directement les données d’un autre, et le vérifier par un test.'
       }
     ],
     skill: { label: 'clean-code-security · Fiches architecture', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/clean-code-security/SKILL.md' },
@@ -1280,26 +1423,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'concurrence-pipelines-idempotents',
-    num: '35',
+    pour: ['proteger'],
     nature: 'principe',
-    chapitre: 'VI. Sécurité, confidentialité et fiabilité du code',
+    chapitre: 'VII. Sécurité, confidentialité et fiabilité du code',
     domaine: 'Code & Sécurité',
-    titre: 'Concurrence sûre et pipelines de données sans doublon',
-    resume: 'Annuler les requêtes périmées (AbortController + révision), verrouiller les éditions concurrentes (ETag/409) et bâtir tout import sur staging → SHA-256 → upsert → file morte.',
+    titre: 'Deux personnes, un import : rien ne s’écrase',
+    nomTechnique: 'Concurrence sûre et pipelines de données sans doublon',
+    resume: 'Ignorer une réponse périmée, prévenir en cas de modification simultanée, relancer un import sans doublon.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Deux requêtes lancées vite peuvent revenir dans le désordre : la plus ancienne écrase alors le résultat le plus récent (race condition). Côté serveur, relancer un import ou modifier une même ressource à deux sans contrôle produit des doublons ou des écrasements silencieux.' },
       { h: 'Ce que ça change concrètement', p: 'Côté client, coupler AbortController et compteur de génération sur recherche/filtre, et libérer timers/connexions dans finally. Côté serveur, exiger If-Match / ETag (réponse HTTP 409 Conflict) sur édition partagée, et structurer tout pipeline d’import en 4 temps : staging validé → empreinte SHA-256/clé métier → upsert transactionnel → file d’anomalies (dead-letter).' },
       { h: 'La limite à garder en tête', p: 'En file d’attente distribuée (loi de Little L = λ × W), borner la file et renvoyer 429 Retry-After avant saturation plutôt que de tout rejouer en rafale.' }
     ],
-    source: 'Cahier 04 · [CONC-01..03], [PIPE-01..02], [QUEUE-01..02].',
+    source: 'Synthèse de la suite.',
     sources: [
       {
-        label: 'Cahier 04 · Concurrence, pipelines et contrats API',
+        label: 'Concurrence, pipelines et contrats API',
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/04-ingenierie-architecture-donnees-et-resilience.md',
         ceQuelleDit: 'Formalise AbortController + génération côté client, ETag/409 contre les écrasements et l’import idempotent en 4 étapes sans doublon.',
-        application: 'Standard d’ingénierie de clean-code-security et api-data-architecture.'
+        application: 'Garder un numéro de version par donnée et refuser une écriture faite sur une version périmée.'
       }
     ],
     skill: { label: 'api-data-architecture · Pipelines & Concurrence', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/api-data-architecture/SKILL.md' },
@@ -1311,26 +1455,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'previsions-ram-finops-builds',
-    num: '36',
+    pour: ['chiffres', 'proteger'],
     nature: 'principe',
-    chapitre: 'VI. Sécurité, confidentialité et fiabilité du code',
+    chapitre: 'VII. Sécurité, confidentialité et fiabilité du code',
     domaine: 'Code & Sécurité',
-    titre: 'Prévisions honnêtes, profilage RAM (3 clichés), FinOps et builds reproductibles',
-    resume: 'Comparer toute prévision à une baseline naïve sans fuite temporelle, traquer les fuites RAM sur 3 clichés après GC, poser des plafonds FinOps et verrouiller dépendances et boot fail-fast.',
+    titre: 'Prévisions, mémoire et coûts sous contrôle',
+    nomTechnique: 'Prévisions honnêtes, profilage RAM (3 clichés), FinOps et builds reproductibles',
+    resume: 'Comparer une prévision à une méthode simple, repérer une fuite de mémoire, plafonner les dépenses.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Un modèle prédictif sans baseline naïve ni coupure chronologique stricte (temporal leakage) trompe par optimisme artificiel. De même, une application web qui fuit de la mémoire ou appelle des API payantes sans plafond finit en panne silencieuse ou en dérapage financier.' },
       { h: 'Ce que ça change concrètement', p: 'Séparer réalisé et projeté avec bande d’incertitude croissante ; traquer les fuites mémoire via 3 clichés de tas (initial → 5–10 cycles + GC) ; poser un budget et un plafond dur API/LLM (FinOps) ; verrouiller les builds (npm ci / --frozen-lockfile) et valider la configuration dès le démarrage avant d’ouvrir le port (fail-fast, zéro secret de secours en dur).' },
       { h: 'La limite à garder en tête', p: 'Mesurer CPU, mémoire et E-S au 95e percentile (p95) avant toute micro-optimisation prématurée.' }
     ],
-    source: 'Cahier 04 · [TS-01..03], [MEM-01..02], [FINO-01], [REP-01], [CFG-01].',
+    source: 'Synthèse de la suite.',
     sources: [
       {
-        label: 'Cahier 04 · Séries temporelles, RAM, FinOps & Builds reproductibles',
+        label: 'Séries temporelles, RAM, FinOps & Builds reproductibles',
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/04-ingenierie-architecture-donnees-et-resilience.md',
         ceQuelleDit: 'Exige baseline naïve sans fuite temporelle, 3-snapshot heap profiling contre les fuites DOM/observers, plafonds FinOps et artefacts verrouillés.',
-        application: 'Contrôlé dans clean-code-security, qa-perf-observability et release-deployment.'
+        application: 'Fixer les versions des dépendances et refuser de démarrer si un réglage manque.'
       }
     ],
     skill: { label: 'qa-perf-observability · Perf, RAM & FinOps', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/qa-perf-observability/SKILL.md' },
@@ -1342,33 +1487,34 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'seo-geo-verifiable',
-    num: '16',
+    pour: ['publier'],
     nature: 'principe',
-    chapitre: 'VII. SEO vérifiable, reprise d’existant et qualité',
-    domaine: 'SEO & Méthode',
-    titre: 'Séparer l’ingénierie SEO vérifiable des promesses GEO spéculatives',
-    resume: 'HTML indexable dès le chargement, canoniques exacts, gouvernance des robots IA et aucune promesse chiffrée de classement.',
+    chapitre: 'VIII. SEO vérifiable, reprise d’existant et qualité',
+    domaine: 'Mise en ligne',
+    titre: 'Être trouvé par Google et les IA, sans fausse promesse',
+    nomTechnique: 'Séparer l’ingénierie SEO vérifiable des promesses GEO spéculatives',
+    resume: 'Des pages lisibles dès le chargement, des adresses exactes, et aucune garantie de classement.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'Le skill seo-geo trace une frontière nette entre le socle technique vérifiable (HTML initial lisible, balises title/meta/canonical uniques, Schema.org fidèle à 100 % au visible, gouvernance robots.txt RFC 9309) et les pistes émergentes non garanties comme llms.txt (statut [N6]).' },
       { h: 'Ce que ça change concrètement', p: 'On distingue explicitement l’exploration pour recherche (OAI-SearchBot), l’entraînement (GPTBot, Google-Extended) et les documents privés (qui exigent une vraie authentification serveur, jamais un simple Disallow). Les pages éditoriales donnent une réponse directe et sourcée sans remplissage.' },
       { h: 'La limite à garder en tête', p: 'Tant qu’un site n’est pas déployé sur son domaine final, les contrôles Search Console ou d’indexation en ligne doivent être déclarés « Non fait ».' }
     ],
-    source: 'RFC 9309 (Robots Exclusion Protocol) · OpenAI & Google Crawler Docs · Cahier 06 seo-geo.',
+    source: 'RFC 9309 (Robots Exclusion Protocol) · OpenAI & Google Crawler Docs.',
     sources: [
       {
         label: 'RFC 9309 · Robots Exclusion Protocol',
         niveau: '[N3]',
         url: 'https://www.rfc-editor.org/rfc/rfc9309.html',
         ceQuelleDit: 'Spécifie comment robots.txt guide l’exploration des robots automatisés tout en rappelant qu’il ne constitue pas un mécanisme de contrôle d’accès.',
-        application: 'Socle technique du 26e skill seo-geo et du Cahier 06.'
+        application: 'Vérifier que le texte utile est déjà dans la page reçue, avant tout script.'
       },
       {
         label: 'OpenAI Crawlers Documentation',
         niveau: '[N4]',
         url: 'https://developers.openai.com/api/docs/bots',
         ceQuelleDit: 'Distingue OAI-SearchBot (indexation recherche), GPTBot (entraînement) et ChatGPT-User (consultation à la demande).',
-        application: 'Utilisé pour arbitrer recherche vs entraînement sans bloquer par erreur l’indexation ou les fichiers CSS/JS.'
+        application: 'Autoriser les robots de recherche et décider à part pour ceux qui entraînent des modèles.'
       }
     ],
     skill: { label: 'seo-geo · Skill 26', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/seo-geo/SKILL.md' },
@@ -1380,12 +1526,13 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'reprise-refonte-sure',
-    num: '17',
+    pour: ['publier'],
     nature: 'principe',
-    chapitre: 'VII. SEO vérifiable, reprise d’existant et qualité',
-    domaine: 'SEO & Méthode',
-    titre: 'Reprise d’existant et refonte par lots réversibles sans régression',
-    resume: 'Une demande de « refonte » ne signifie pas tout jeter ni changer la marque : caractériser l’existant, figer ce qui tient, migrer par étapes.',
+    chapitre: 'VIII. SEO vérifiable, reprise d’existant et qualité',
+    domaine: 'Mise en ligne',
+    titre: 'Refaire un produit sans le casser',
+    nomTechnique: 'Reprise d’existant et refonte par lots réversibles sans régression',
+    resume: 'Noter ce qui marche, garder la marque, avancer par petites étapes qu’on peut annuler.',
     niveau: '[N4]',
     article: [
       { h: 'Le principe', p: 'Avant toute réécriture ou refonte, l’archéologie du dépôt recoupe documentation, historique Git, routeur, API, tests et feuilles de style en lecture seule. Une matrice de conservation (REDESIGN-01) fixe explicitement ce qui reste intact (contrats d’API, droits, données, identité).' },
@@ -1399,38 +1546,39 @@ window.CONNAISSANCES_FICHES = [
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/references/reprise-audit-refonte.md',
         ceQuelleDit: 'Définit la gradation retouche locale / reprise / audit orienté transformation / refonte UI / refonte marque+UI et la migration incrémentale.',
-        application: 'Harmonise start-here 1.9.0, full-project-audit 2.7.0, brand-ui-redesign 1.4.0 et ux-fundamentals-audit 1.2.0.'
+        application: 'Noter l’existant, changer une partie à la fois, garder un retour possible.'
       }
     ],
     skill: { label: 'start-here · Protocole reprise/refonte', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/references/reprise-audit-refonte.md' },
     controle: {
       regle: 'Lister explicitement ce qui reste conservé avant d’éditer ; procéder par lots réversibles vérifiés avant/après.',
-      verif: 'Exécuter test_reprise.mjs et les tests de parcours réels du projet avant et après chaque lot.',
+      verif: 'Exécuter les tests de parcours réels du projet avant et après chaque lot.',
       eviter: 'Lancer une table rase totale sans inventaire ou écraser les textes d’identité et choix validés du propriétaire.'
     }
   },
   {
     id: 'evaluation-sans-note-factice',
-    num: '18',
+    pour: ['chiffres', 'publier'],
     nature: 'principe',
-    chapitre: 'VII. SEO vérifiable, reprise d’existant et qualité',
-    domaine: 'SEO & Méthode',
-    titre: 'Évaluer une interface sans fausse note chiffrée globale',
-    resume: 'Une note inventée du type « 91/100 » masque les vrais défauts : séparer seuils bloquants [N1], justesse contextuelle et goûts du propriétaire.',
+    chapitre: 'VIII. SEO vérifiable, reprise d’existant et qualité',
+    domaine: 'IA & Confiance',
+    titre: 'Évaluer une interface sans note inventée',
+    nomTechnique: 'Évaluer une interface sans fausse note chiffrée globale',
+    resume: 'Un « 91/100 » cache les vrais défauts. Séparer ce qui bloque, ce qui dépend du contexte et les goûts.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'La revue d’excellence rejette tout score synthétique artificiel. Un écran se juge sur trois plans distincts : (1) les seuils bloquants non négociables (sécurité, clavier, contraste, perte de données), (2) la justesse d’usage et d’originalité au contexte, (3) les préférences esthétiques arbitrées par le propriétaire.' },
       { h: 'Ce que ça change concrètement', p: 'Trois tests visuels éliminatoires guident la finition sur de vraies captures (1440×900 et 375×812 px) : test du flou (éviter le squelette IA uniforme), test du vrai objet (matière et profondeur justes) et test des états limites (texte 3× plus long, vide, erreur, zoom 200 %).' },
       { h: 'La limite à garder en tête', p: 'Les heuristiques d’originalité guident l’atelier mais ne remplacent pas 5 vrais utilisateurs observés sur une tâche réelle.' }
     ],
-    source: 'Cahier 05 · POS-01..03, design-excellence-review 1.3.0.',
+    source: 'Synthèse de la suite.',
     sources: [
       {
         label: 'design-excellence-review · Revue positive en lecture seule',
         niveau: '[N5]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/design-excellence-review/SKILL.md',
         ceQuelleDit: 'Structure l’inspection sur captures réelles en 8 principes maison subordonnés au niveau N1, sans notation artificielle sur 100.',
-        application: 'Sert de contre-audit visuel avant livraison dans brand-ui-redesign et full-project-audit.'
+        application: 'Dire pour chaque remarque si elle vient d’une norme, d’une étude ou d’un avis.'
       }
     ],
     skill: { label: 'design-excellence-review · v1.3.0', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/design-excellence-review/SKILL.md' },
@@ -1442,26 +1590,28 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'filtres-multicriteres',
+    pour: ['saisir'],
     num: 'C6',
     nature: 'conseil',
-    chapitre: 'VII. SEO vérifiable, reprise d’existant et qualité',
-    domaine: 'SEO & Méthode',
-    titre: 'Concevoir des filtres multicritères sans ambiguïté logique',
-    resume: 'Dès qu’un écran combine plusieurs critères, afficher une phrase récapitulative claire et séparer l’édition en brouillon de la requête appliquée.',
+    chapitre: 'VIII. SEO vérifiable, reprise d’existant et qualité',
+    domaine: 'Interface',
+    titre: 'Combiner plusieurs filtres sans se tromper',
+    nomTechnique: 'Concevoir des filtres multicritères sans ambiguïté logique',
+    resume: 'Une phrase résume les critères choisis, et rien ne change avant d’avoir validé.',
     niveau: '[N4]',
     article: [
       { h: 'Le conseil', p: 'Empiler des menus déroulants avec ET/OU implicites laisse l’utilisateur incertain de ce qui est filtré. Regrouper par blocs lisibles (« Toutes ces conditions » / « Au moins une »), traduire le filtre actif en phrase en français courant et annuler la requête précédente (AbortController) quand un critère change évite les résultats périmés.' },
       { h: 'Quand l’utiliser', p: 'Tableaux métier denses, catalogues techniques, recherches d’audit ou consoles d’exploitation dès 3 critères combinables.' },
       { h: 'La limite à garder en tête', p: 'Pour moins de 3 filtres simples sur une liste courte, garder des filtres instantanés à plat sans constructeur complexe.' }
     ],
-    source: 'Règles AFB-01..03 · Cahier 05 & ux-forms-navigation.',
+    source: 'Synthèse de la suite.',
     sources: [
       {
-        label: 'Cahier 05 · Constructeur de requêtes AdvancedFilterBuilder',
+        label: 'Constructeur de requêtes AdvancedFilterBuilder',
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/05-methode-excellence-marque-et-collaboration-ia.md',
         ceQuelleDit: 'Impose une logique de groupes sans ambiguïté, la réinitialisation des valeurs incompatibles si l’on change de champ et l’usage d’AbortController.',
-        application: 'Référence des tableaux filtrables et écrans d’administration dans ux-forms-navigation.'
+        application: 'Reprendre ce modèle dès que deux critères se combinent dans une liste ou un tableau.'
       }
     ],
     skill: { label: 'ux-forms-navigation · Fiches filtres', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-forms-navigation/SKILL.md' },
@@ -1473,26 +1623,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'interfaces-agents-ia-observabilite',
-    num: '37',
+    pour: ['ia'],
     nature: 'principe',
-    chapitre: 'VIII. Interfaces IA, marque & gouvernance',
-    domaine: 'Interface',
-    titre: 'Interfaces pour assistants IA et observabilité réelle des agents',
-    resume: 'Aperçu avant/après avant toute modification, bouton Arrêter accessible au clavier + Annuler en 1 clic, et trace réelle des outils plutôt qu’un théâtre d’animation factice.',
+    chapitre: 'IX. Interfaces IA, marque & gouvernance',
+    domaine: 'IA & Confiance',
+    titre: 'Une IA qu’on peut suivre et arrêter',
+    nomTechnique: 'Interfaces pour assistants IA et observabilité réelle des agents',
+    resume: 'Voir le changement avant de l’accepter, pouvoir arrêter et annuler, lire ce qu’elle a vraiment fait.',
     niveau: '[N3]',
     article: [
       { h: 'Le principe', p: 'Les interfaces pour assistants IA (Amershi et al. CHI 2019, Google PAIR, patrons affectUI) exigent de rendre l’action de l’agent transparente, interruptible et réversible : on ne laisse jamais un agent écraser silencieusement le travail d’une personne sans comparaison lisible.' },
-      { h: 'Ce que ça change concrètement', p: 'Quatre règles directrices ([AIUI-01..04]) : 1) Aperçu / diff avant d’appliquer ; 2) Bouton « Arrêter » focalisable au clavier pendant le streaming + « Annuler » en 1 clic ; 3) Sources cliquables et provenance vraie sans animation de faux neurones (« Analyse quantique… ») ; 4) Ligne d’appel d’outil dépliable (nom, statut, durée, entrée/sortie, Réessayer) avec cascade temps/coût.' },
+      { h: 'Ce que ça change concrètement', p: 'Quatre règles directrices : 1) Aperçu / diff avant d’appliquer ; 2) Bouton « Arrêter » focalisable au clavier pendant le streaming + « Annuler » en 1 clic ; 3) Sources cliquables et provenance vraie sans animation de faux neurones (« Analyse quantique… ») ; 4) Ligne d’appel d’outil dépliable (nom, statut, durée, entrée/sortie, Réessayer) avec cascade temps/coût.' },
       { h: 'La limite à garder en tête', p: 'Regrouper les demandes d’approbation humaine dans une boîte claire au lieu de harceler l’utilisateur avec 10 popups successives.' }
     ],
-    source: 'Amershi et al. (CHI 2019) · Google PAIR · Cahier 02 [AIUI-01..04].',
+    source: 'Amershi et al. (CHI 2019) · Google PAIR.',
     sources: [
       {
-        label: 'Cahier 02 · Interfaces pour assistants IA & observabilité d’agents',
+        label: 'Interfaces pour assistants IA & observabilité d’agents',
         niveau: '[N3]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/02-navigation-ecriture-i18n-et-ui-ia.md',
         ceQuelleDit: 'Formalise aperçu/diff, arrêt clavier, annulation en un clic et journal dépliable d’appels d’outils avec provenance réelle.',
-        application: 'Inspiré de l’audit d’affectUI (#229) pour les composants d’observabilité d’agents (#232) : TraceWaterfall, ToolCallRow et ApprovalInbox.'
+        application: 'Montrer les étapes réelles, les outils appelés et ce qui attend un accord.'
       }
     ],
     skill: { label: 'ux-ui-design · Interfaces IA', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/ux-ui-design/SKILL.md' },
@@ -1504,26 +1655,27 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'marque-dba-preuves-humaines',
-    num: '38',
+    pour: ['dessiner', 'publier'],
     nature: 'principe',
-    chapitre: 'VIII. Interfaces IA, marque & gouvernance',
-    domaine: 'SEO & Méthode',
-    titre: 'Actifs distinctifs de marque (DBA) et preuves humaines vs personas IA',
-    resume: 'Tenir 2 à 3 repères de marque durables sur 3 points de contact et ne jamais substituer des personas simulés par LLM [N6] à 5 vrais utilisateurs.',
+    chapitre: 'IX. Interfaces IA, marque & gouvernance',
+    domaine: 'Mise en ligne',
+    titre: 'Une marque reconnaissable, de vrais avis',
+    nomTechnique: 'Actifs distinctifs de marque (DBA) et preuves humaines vs personas IA',
+    resume: 'Deux ou trois signes gardés partout. Et cinq vraies personnes plutôt que des profils simulés.',
     niveau: '[N2]',
     article: [
       { h: 'Le principe', p: 'Les recherches sur les actifs distinctifs de marque (Ward, Yang, Romaniuk & Beal, 2020) montrent que l’originalité ressentie en atelier ne garantit pas la reconnaissance réelle. Parallèlement, simuler des retours utilisateurs avec un LLM reste une simple hypothèse interne [N6], jamais une validation d’usage.' },
       { h: 'Ce que ça change concrètement', p: 'Ancrer 2 à 3 repères durables (marque SVG lisible dès 16×16 px en currentColor, paire typographique et grammaire de formes, voix cohérente) déclinés sur au moins 3 supports (application, e-mail/PDF, documentation), et réserver les tests de validation à de vrais participants (5 personnes sur une tâche réelle) ou ateliers de tri de cartes.' },
       { h: 'La limite à garder en tête', p: 'Le test interne consistant à masquer le logo pour vérifier si l’interface reste reconnaissable (ORI-01) aide à sortir du modèle générique IA, mais demeure une heuristique d’atelier.' }
     ],
-    source: 'Ward, Yang, Romaniuk & Beal (2020) · Cahier 05 [DBA-01..03], [UXR-01..03].',
+    source: 'Ward, Yang, Romaniuk & Beal (2020).',
     sources: [
       {
         label: 'Ward, Yang, Romaniuk & Beal (2020) · Distinctive Brand Assets (DOI)',
         niveau: '[N2]',
         url: 'https://doi.org/10.1057/S41262-020-00187-6',
         ceQuelleDit: 'Démontre empiriquement la distinction entre originalité perçue en conception et reconnaissance effective mesurée en population réelle.',
-        application: 'Règles [DBA-01..03] et séparation preuves humaines vs simulations IA [N6] dans brand-ui-redesign et project-discovery-validation.'
+        application: 'Garder deux ou trois signes de marque partout, et observer de vraies personnes avant de conclure.'
       }
     ],
     skill: { label: 'brand-ui-redesign · Marque & Preuves', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/brand-ui-redesign/SKILL.md' },
@@ -1535,20 +1687,21 @@ window.CONNAISSANCES_FICHES = [
   },
   {
     id: 'gouvernance-autonomie-humain-ia',
-    num: '39',
+    pour: ['ia'],
     nature: 'principe',
-    chapitre: 'VIII. Interfaces IA, marque & gouvernance',
-    domaine: 'SEO & Méthode',
-    titre: 'Gouvernance humain-IA : 3 paliers d’autonomie et séparation des preuves',
-    resume: 'Lecture libre, édition locale réversible sans écraser le travail hors-session, et accord humain obligatoire avant push, fusion ou suppression.',
+    chapitre: 'IX. Interfaces IA, marque & gouvernance',
+    domaine: 'IA & Confiance',
+    titre: 'Ce que l’IA peut faire seule, et ce qu’elle demande',
+    nomTechnique: 'Gouvernance humain-IA : 3 paliers d’autonomie et séparation des preuves',
+    resume: 'Lire librement, modifier ce qui s’annule, demander avant d’envoyer, de fusionner ou de supprimer.',
     niveau: '[N4]',
     article: [
       { h: 'Le principe', p: 'Donner carte blanche à un assistant sur la branche principale ou sur des données sensibles crée des régressions silencieuses. La suite structure la coopération en 3 paliers d’autonomie explicites et impose la règle d’honnêteté sur les preuves : toujours séparer Exécuté, Lu dans le code, Simulé et Non fait.' },
-      { h: 'Ce que ça change concrètement', p: 'Tout retour terrain n’est clos que s’il laisse une règle datée + contre-exemple et un contrôle automatisé ; chaque règle ajoutée porte un identifiant unique contrôlé en CI (check_skills.py) ; l’agent effectue au moins un pré-mortem d’échec concret avant de livrer sans inventer de note sur 100.' },
+      { h: 'Ce que ça change concrètement', p: 'Tout retour terrain n’est clos que s’il laisse une règle datée + contre-exemple et un contrôle automatisé ; chaque règle ajoutée porte un identifiant unique contrôlé automatiquement ; l’agent effectue au moins un pré-mortem d’échec concret avant de livrer sans inventer de note sur 100.' },
       { h: 'La limite à garder en tête', p: 'La préservation des modifications humaines parallèles (Preserve user changes) prévaut toujours : ne jamais réinitialiser le dépôt entier pour nettoyer une seule erreur.' }
     ],
     tableau: {
-      caption: 'Les 3 paliers d’autonomie humain-IA (Cahier 05 · [COOP-01])',
+      caption: 'Les 3 paliers d’autonomie humain-IA',
       headers: ['Palier', 'Actions autorisées', 'Garde-fou obligatoire'],
       rows: [
         ['1. Lecture & diagnostic', 'Explorer, lire, auditer, mesurer sans écriture', 'Distinguer Exécuté / Lu / Non fait'],
@@ -1556,14 +1709,14 @@ window.CONNAISSANCES_FICHES = [
         ['3. Effets durables externes', 'Push distant, fusion main, suppression, dépense', 'Accord humain explicite obligatoire avant acte']
       ]
     },
-    source: 'Cahier 05 · [COOP-01..03], [CAP-02], [KNOW-01..05].',
+    source: 'Synthèse de la suite.',
     sources: [
       {
-        label: 'Cahier 05 · Gouvernance, collaboration humain-IA & capitalisation',
+        label: 'Gouvernance, collaboration humain-IA & capitalisation',
         niveau: '[N4]',
         url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/docs/connaissances/05-methode-excellence-marque-et-collaboration-ia.md',
         ceQuelleDit: 'Définit les 3 paliers d’autonomie, l’accord explicite avant push/fusion et l’exigence d’une boucle fermée règle + test sur chaque retour.',
-        application: 'Encadre start-here, full-project-audit et le préambule commun à tous les skills.'
+        application: 'Écrire à l’avance ce que l’IA fait seule et ce qui demande votre accord.'
       }
     ],
     skill: { label: 'start-here · Gouvernance & Sources', url: 'https://github.com/Karmadibsa/agent-skills-suite/blob/main/skills/start-here/references/gouvernance-connaissances.md' },

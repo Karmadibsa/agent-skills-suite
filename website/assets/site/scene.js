@@ -146,7 +146,7 @@
   // Construction par petits morceaux : la page répond pendant que la scène se prépare.
   const pause = () => new Promise((ok) => setTimeout(ok));
   self.creerScene = async (cv, opt = {}) => {
-    const gl = cv.getContext('webgl2', { antialias: true, alpha: !!opt.portrait, premultipliedAlpha: false, preserveDrawingBuffer: !!opt.portrait, powerPreference: 'low-power', failIfMajorPerformanceCaveat: !opt.portrait });
+    const gl = cv.getContext('webgl2', { antialias: true, alpha: !!opt.portrait, premultipliedAlpha: !!opt.vivant, preserveDrawingBuffer: !!opt.portrait && !opt.vivant, powerPreference: 'low-power', failIfMajorPerformanceCaveat: !opt.portrait });
     if (!gl) return null;
     const prog = (v, f) => {
       const p = gl.createProgram();
@@ -187,11 +187,11 @@
     const perso = EQUIPE.map((e, i) => ({ ...e, i, k: rgb(e.c), parts: e.p(e.c).filter((q) => maille[q[0]]).map(([f, m, c, t]) => ({ f, m, c: rgb(c), t: t || 0 })), x: 0, z: 0, y: 0, vy: 0, s: 0, vs: 0, pen: 0, rx: 0, ry: 0, lid: 1, clin: 0, eveil: 0 }));
     const calme = opt.calme || false;
     let vis = [0, 1, 0], but = [0, 1, 0], ouv = 0.12, ouvB = 0.12, force = 0, forceB = 0, amb = 0.55, ambB = 0.55;
-    let W = 0, H = 0, V, vpInv, oeil, etroit = false, raf = 0, av = 0, visible = true, fin = 0, seul = -1;
+    let W = 0, H = 0, V, vpInv, oeil, etroit = false, raf = 0, av = 0, visible = true, fin = 0, seul = opt.seul ?? -1, vise = [0, 1, 0];
     const lampe = () => (etroit ? [4.5, 12, 6] : [8.5, 11, 7.5]);
 
     const placer = () => {
-      const [l, h, dpr] = opt.taille || [cv.clientWidth, cv.clientHeight, devicePixelRatio || 1], d = Math.min(dpr, opt.portrait ? 1 : 1.75); W = Math.round(l * d); H = Math.round(h * d);
+      const [l, h, dpr] = opt.taille || [cv.clientWidth, cv.clientHeight, devicePixelRatio || 1], d = Math.min(dpr, opt.portrait && !opt.vivant ? 1 : 1.75); W = Math.round(l * d); H = Math.round(h * d);
       if (!W || !H) return; cv.width = W; cv.height = H; etroit = W / H < 0.95;
       const asp = W / H, place = etroit ? ETROIT : LARGE;
       perso.forEach((q, i) => { [q.x, q.z] = place[i]; });
@@ -199,7 +199,7 @@
       if (seul >= 0) { const q = perso[seul]; q.x = 0; q.z = 0; oeil = [0, 1.9, 8.6]; cible = [0, 1.32, 0]; }
       else if (etroit) { dist = Math.max(3.9 / (Math.tan(fov / 2) * asp), 28); /* tablette en hauteur : reculer pour garder les pieds */ oeil = [0, 0.42 * dist, dist]; cible = [0, opt.haut?.[1] ?? 3.1, 0]; }
       else { dist = Math.max(8.1 / (Math.tan(fov / 2) * asp), 16); oeil = [0, 3.4, dist]; cible = [0, opt.haut?.[0] ?? 3.3, 0]; }
-      V = mul(persp(fov, asp, 1, 90), look(oeil, cible)); reveil();
+      vise = cible; V = mul(persp(fov, asp, 1, 90), look(oeil, cible)); reveil();
       opt.surPlace?.(perso.map((q) => { const a = proj([q.x, q.h + 0.25, q.z]), b = proj([q.x, 0, q.z]), c = proj([q.x + q.r, 1, q.z]), m = proj([q.x, 1, q.z]); return { x: a[0], haut: a[1], bas: b[1], demi: Math.abs(c[0] - m[0]) }; }));
     };
     const proj = (p) => { const w = V[3] * p[0] + V[7] * p[1] + V[11] * p[2] + V[15]; return [((V[0] * p[0] + V[4] * p[1] + V[8] * p[2] + V[12]) / w) * 0.5 + 0.5, 0.5 - ((V[1] * p[0] + V[5] * p[1] + V[9] * p[2] + V[13]) / w) * 0.5]; };
@@ -259,7 +259,7 @@
       lumiere(o = {}) { if (o.but) but = o.but; if (o.ouv) ouvB = o.ouv; if (o.force != null) forceB = o.force; if (o.amb != null) ambB = o.amb; if (o.net) { vis = [...but]; ouv = ouvB; force = forceB; amb = ambB; } reveil(); },
       viser(i) { const q = perso[i]; api.lumiere({ but: [q.x, q.h * 0.6, q.z + 0.4] }); },
       viserEcran(x, y) { // point visé au plan z = 0
-        const f = 0.5, asp = W / H, z = norm(sub(oeil, [0, etroit ? (opt.haut?.[1] ?? 3.1) : (opt.haut?.[0] ?? 3.3), 0])), X1 = norm(cross([0, 1, 0], z)), Y1 = cross(z, X1), k = Math.tan(f / 2);
+        const f = 0.5, asp = W / H, z = norm(sub(oeil, vise)), X1 = norm(cross([0, 1, 0], z)), Y1 = cross(z, X1), k = Math.tan(f / 2);
         const d = [0, 1, 2].map((i) => -z[i] + X1[i] * (x * 2 - 1) * k * asp + Y1[i] * (1 - y * 2) * k), t = -oeil[2] / d[2];
         api.lumiere({ but: [oeil[0] + d[0] * t, Math.max(0.2, Math.min(3, oeil[1] + d[1] * t)), 0.4] });
       },

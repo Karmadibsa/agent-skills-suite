@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Squelette : Feuille du bas</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="ecran">
+<header class="haut"><h1 id="titre" tabindex="-1">À Vauclair</h1></header>
+<div class="vue"><div class="cartes" id="cartes"></div></div>
+<div class="pied"><button class="btn" type="button" id="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.500-7-12a7 7 0 0 1 14 0c0 5.500-7 12-7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg><span>Où aller ?</span></button></div>
+<dialog id="feuille" aria-labelledby="t-f"><div class="poignee" id="poignee"></div><h2 id="t-f">Où aller ?</h2><nav aria-label="Lieux" id="lieux"></nav><button class="fermer" type="button" id="fermer">Fermer</button></dialog>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

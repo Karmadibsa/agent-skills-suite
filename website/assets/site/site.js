@@ -28,5 +28,9 @@
   const repos = window.requestIdleCallback || ((f) => setTimeout(f, 100));
   const suite = [...document.querySelectorAll('.tard')], poser = () => { const s = suite.shift(); if (s) { s.classList.remove('tard'); requestAnimationFrame(() => repos(poser)); } };
   addEventListener('load', () => repos(poser));
+  // Les personnages prennent vie au premier geste, sauf mouvement réduit ou économie de données.
+  const ici = document.currentScript.src; let vie = false;
+  const vivre = () => { if (vie) return; vie = true; repos(() => charger(ici.replace('site.js', 'vivants.js')).catch(() => {})); };
+  if (!calme && !navigator.connection?.saveData) ['pointermove', 'pointerdown', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, vivre, { passive: true, once: true }));
   window.site = { calme, dire, copier, charger, anime, creer, norme };
 })();

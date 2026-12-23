@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre avec action</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="barre"><a class="logo" href="#"><span aria-hidden="true" style="--m:#2f4bd8">C</span>Cadence</a><nav class="liens grand" aria-label="Principale" data-un><a href="#" aria-current="page">Produit</a><a href="#">Tarifs</a><a href="#">Aide</a></nav><div class="fin bouts"><a class="lien grand" href="#">Se connecter</a><a class="btn" href="#">Essayer</a><button class="rond petit" type="button" data-ouvre="m3" aria-expanded="false" aria-controls="m3" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div></div>
+<nav class="volet petit" id="m3" aria-label="Menu" hidden><a href="#" aria-current="page">Produit</a><a href="#">Tarifs</a><a href="#">Aide</a><a href="#">Blog</a><a href="#">Contact</a></nav>
+<div class="page"><div><h2>Le budget de l’équipe, sans tableur</h2><p>Chacun voit ce qui reste avant de dépenser.</p></div><img class="vis" src="../images/budget.svg" alt="" width="900" height="600"></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Tarifs": ["Un prix par équipe, pas par personne", "Gratuit jusqu’à trois personnes, puis 12 € par mois.", "table"], "Aide": ["Une question, une personne", "On répond en moins d’une heure, de 9 h à 18 h.", "poterie"], "Blog": ["Tenir un budget à plusieurs", "Quatre habitudes qui évitent les mauvaises surprises.", "legumes"], "Contact": ["Parlons de votre équipe", "Vingt minutes suffisent pour savoir si l’outil vous convient.", "concert"], "Se connecter": ["Se connecter", "Un lien arrive par e-mail, sans mot de passe à retenir."], "Essayer": ["Combien êtes-vous ?", "Votre espace est créé tout de suite.", {"choix": ["1 à 3 personnes", "4 à 10 personnes", "Plus de 10"], "bouton": "Créer l’espace", "titre": "Votre espace est prêt", "fin": "{}. Ajoutez votre première dépense."}]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

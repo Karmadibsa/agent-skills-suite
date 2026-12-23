@@ -1,0 +1,25 @@
+/* Base commune aux squelettes : remplacez les variables --ui-* par celles de votre projet. */
+.sq { container-type: inline-size; background: var(--ui-surface, #fff); color: var(--ui-text, #1a1220); font: 400 16px/1.5 var(--ui-font-ui, system-ui, sans-serif); }
+.sq *, .sq *::before { box-sizing: border-box; } .sq :where(h1, h2, h3, p, ul, ol, dl, dd, form, address) { margin: 0; padding: 0; } .sq :where(ul, ol) { list-style: none; } .sq address { font-style: normal; } .sq a { color: inherit; }
+.sq :where(h1, h2, h3) { font-family: var(--ui-font-display, inherit); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.sq :is(button, input) { font: inherit; color: inherit; } .sq button { cursor: pointer; } .sq :focus-visible { outline: 3px solid var(--ui-accent, #c93510); outline-offset: 2px; }
+.sq .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--ui-accent, #c93510); border-radius: var(--ui-radius-m, 14px); background: var(--ui-accent, #c93510); color: var(--ui-accent-text, #fff); font-weight: 700; text-decoration: none; }
+.sq .btn.sec { background: none; color: inherit; border-color: currentColor; }
+.sq .vis { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--ui-radius-l, 22px); }
+
+.hero { padding: clamp(28px, 6cqi, 80px) clamp(18px, 5cqi, 64px); }
+.hero h1 { font-size: clamp(32px, 6cqi, 68px); }
+.hero .chapo { font-size: clamp(17px, 2cqi, 21px); max-width: 34em; margin-top: 16px; color: var(--ui-muted, #5c5266); }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.avap .ab { position: relative; margin: 28px 0 24px; height: clamp(220px, 40cqi, 420px); }
+.avap .ab .img { position: absolute; inset: 0; align-items: end; padding-bottom: 20px; }
+.avap .apres { justify-items: end; background: var(--ui-accent, #c93510); color: var(--ui-accent-text, #fff); }
+.avap .avant { justify-items: start; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.avap .ab::after { content: ""; position: absolute; inset-block: 0; left: var(--p); width: 4px; margin-left: -2px; background: var(--ui-text, #1a1220); }
+.avap input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.avap .ab:focus-within { outline: 3px solid var(--ui-accent, #c93510); outline-offset: 4px; }
+.avap .ab { aspect-ratio: 15 / 8; height: auto; }
+.avap .ab .vis { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+.avap .et { position: absolute; bottom: 14px; padding: 5px 12px; background: #1a1220; color: #fff; border-radius: 8px; }
+.avap .g { left: 14px; }
+.avap .d { right: 14px; }

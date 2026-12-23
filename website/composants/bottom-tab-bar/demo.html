@@ -8,32 +8,38 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="tabbar.css">
+<style>
+.une { height: 300px; border-radius: 30px; margin: 18px 0 14px; } main { display: grid; } #p-recherche input { margin-top: 18px; } .msg { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; width: 100%; min-height: 76px; padding: 8px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .msg b { display: block; font: 700 18px/1.2 var(--ui-font-display); } .msg.lu { color: var(--ui-muted); } .msg.lu b { font-weight: 500; } .champ { display: grid; gap: 8px; margin-top: 20px; font-weight: 600; }
+</style>
 </head>
-<body class="has-tabbar">
-  <main class="demo-prose">
-    <h2 id="titre">Accueil</h2>
-    <p>La barre reste en bas, à portée de pouce. L'onglet actif est marqué par sa couleur et par un repère, pas par la couleur seule.</p>
-    <p>Elle se limite à 3 à 5 destinations : au-delà, une entrée « Plus » ouvre le reste.</p>
-  </main>
+<body class="ec has-tabbar">
+<main>
+<section id="p-accueil"><h1>Ce soir</h1><img class="une" src="../squelettes/images/concert.svg" alt="" width="900" height="600"><h2>Nuit au bord de l’eau</h2><p class="doux">19 h, sur le quai Nord</p><ul class="rangs"><li class="rang"><img src="../squelettes/images/table.svg" alt="" width="900" height="600"><span><b>Dîner à douze</b><small>20 h, trois places</small></span></li><li class="rang"><img src="../squelettes/images/plat.svg" alt="" width="900" height="600"><span><b>Cuisine ouverte</b><small>18 h 30, rue du Four</small></span></li></ul></section>
+<section id="p-recherche" hidden><h1>Chercher</h1><label class="cache" for="q">Chercher une sortie</label><input type="search" id="q" placeholder="Une sortie, un jour"><ul class="rangs" id="res"><li class="rang"><img src="../squelettes/images/poterie.svg" alt="" width="900" height="600"><span><b>Initiation au tour</b><small>Samedi, 10 h</small></span></li><li class="rang"><img src="../squelettes/images/table.svg" alt="" width="900" height="600"><span><b>Dîner à douze</b><small>Samedi, 20 h</small></span></li><li class="rang"><img src="../squelettes/images/montagne.svg" alt="" width="900" height="600"><span><b>Nuit au refuge</b><small>Dimanche</small></span></li><li class="rang"><img src="../squelettes/images/legumes.svg" alt="" width="900" height="600"><span><b>Le marché</b><small>Jeudi, 8 h</small></span></li></ul><p class="vide" id="rien" hidden>Aucune sortie à ce nom.</p></section>
+<section id="p-messages" hidden><h1>Messages</h1><ul class="rangs"><li><button type="button" class="msg"><span class="tete" style="--c:#ffc2d6" aria-hidden="true">I</span><span><b>Ina</b>Il reste deux places samedi</span></button></li><li><button type="button" class="msg"><span class="tete" style="--c:#cdebc5" aria-hidden="true">B</span><span><b>Bilal</b>J’apporte le pain</span></button></li><li><button type="button" class="msg"><span class="tete" style="--c:#ddd0ff" aria-hidden="true">L</span><span><b>Lucie</b>Merci pour hier soir</span></button></li></ul></section>
+<section id="p-profil" hidden><h1 id="salut">Bonjour</h1><label class="champ">Votre prénom<input type="text" id="prenom" autocomplete="off"></label></section>
+</main>
 
-  <nav class="tabbar" aria-label="Navigation principale" style="--tb-n: 4" data-snippet>
+<nav class="tabbar" aria-label="Navigation principale" style="--tb-n: 4" data-snippet>
     <a href="#accueil" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>Accueil</a>
     <a href="#recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>Recherche</a>
     <a href="#messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Messages<span class="tb-badge" aria-label="3 non lus">3</span></a>
     <a href="#profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profil</a>
   </nav>
-
-  <script>
-    // Démo uniquement : l'onglet touché devient l'onglet courant
-    const nav = document.querySelector('.tabbar');
-    nav.addEventListener('click', (e) => {
-      const a = e.target.closest('a'); if (!a) return;
-      e.preventDefault();
-      nav.querySelectorAll('a').forEach((x) => x.removeAttribute('aria-current'));
-      a.setAttribute('aria-current', 'page');
-      document.getElementById('titre').textContent = a.textContent.replace(/\d+$/, '').trim();
-    });
-  </script>
+<script>
+// Démo : chaque onglet ouvre son écran ; lire un message fait baisser la pastille.
+const $ = (s) => document.querySelector(s), cree = (b, p = {}, ...e) => { const n = Object.assign(document.createElement(b), p); n.append(...e); return n; };
+const nav = $('.tabbar'), badge = $('.tb-badge');
+nav.addEventListener('click', (e) => {
+  const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+  nav.querySelector('[aria-current]').removeAttribute('aria-current'); a.setAttribute('aria-current', 'page');
+  document.querySelectorAll('main > section').forEach((s) => { s.hidden = s.id !== `p-${a.hash.slice(1)}`; }); scrollTo(0, 0);
+});
+document.querySelectorAll('.msg').forEach((m) => m.addEventListener('click', () => { m.classList.add('lu'); const n = document.querySelectorAll('.msg:not(.lu)').length; badge.textContent = n; badge.setAttribute('aria-label', `${n} non lus`); badge.hidden = !n; }));
+$('#q').addEventListener('input', (e) => { const mot = e.target.value.trim().toLowerCase(), l = [...document.querySelectorAll('#res li')]; l.forEach((x) => { x.hidden = !x.textContent.toLowerCase().includes(mot); }); $('#rien').hidden = l.some((x) => !x.hidden); });
+$('#prenom').addEventListener('input', (e) => { $('#salut').textContent = `Bonjour ${e.target.value}`.trim(); });
+</script>
 </body>
 </html>

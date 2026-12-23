@@ -12,9 +12,25 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 - **Lot 13 : site vitrine refait de zéro** (branche `feat/vitrine-refonte`) :
   - accueil « l'équipe de nuit » : six personnages en relief sous un projecteur (WebGL2 dans un Worker, image fixe sans carte graphique ou en économie de données) ; Composants, Connaissances et Mentions légales dans le même style ;
-  - 109 composants, 48 fiches et leurs adresses conservés ; catalogue et fiches chargés au premier geste ;
-  - `scripts/build_site.py` écrit et vérifie les listes des pages, `scripts/build_vignettes.mjs` refait les vignettes ;
+  - les 109 composants et 48 fiches d’origine et leurs adresses conservés ; catalogue et fiches chargés au premier geste ;
+  - `scripts/build_site.py` écrit et vérifie les listes des pages ;
   - retirés : `website/atelier-demo/`, `website/brand/`, tri des composants, aperçu du site dans les six styles ; module « Bug ou idée ? » gardé mais non relié.
+
+- **Lot 14 : retours d'Axel sur le site** (branche `feat/vitrine-refonte`, [audit](docs/audit/2026-12-22-audit-site.md)) :
+  - Composants : chaque composant s'essaie dans la grille et s'agrandit ; filtres, croix d'effacement, réglages propres à chacun, noms français et anglais des parties ;
+  - 50 squelettes nouveaux (heros, navigations, barres latérales, barres mobiles, pieds de page) et un assistant de configuration ;
+  - six styles retravaillés, à appliquer à toute la page ou à copier ;
+  - Connaissances : entrée par situation, demande à copier pour chaque notion, trois fiches nouvelles (onboarding, assistant de configuration, nommer les parties), 39 titres réécrits en mots simples avec le nom de métier gardé dans la fiche, notes internes retirées ;
+  - logo « 04. Le Vérificateur à l'œil fort » intégré ; personnages du pied de page et des bandeaux vivants ;
+  - [Ajouter au site](docs/AJOUTER_AU_SITE.md) : guide pour un composant, un squelette, une fiche ou un style ; nombres du site calculés par `build_site.py` ;
+  - corrigé : Échap ignoré pendant l'ouverture d'une fiche, deux liens de sources morts, contrastes des démos sous chaque style.
+
+- **Lot 15 : des écrans qui répondent vraiment** (branche `feat/vitrine-refonte`) :
+  - `scripts/test_vivant.mjs` touche chaque commande des 160 démos ; 198 ne faisaient rien, toutes agissent ou ont une suite (`website/composants/suite.js`) ;
+  - vingt écrans mobiles refaits, montrés dans un téléphone au bon format ; la partie dont on parle est éclairée, et chaque nom la montre ;
+  - la page ne défile plus derrière une fenêtre ouverte ;
+  - accueil : le faux écran devient un formulaire de réservation cassé, à essayer puis à faire réparer par l'équipe ;
+  - Connaissances : la carte grandit et devient une page de lecture, puis reprend sa place ; une colonne, la règle en grand, le détail replié, fiches voisines.
 
 - **Lot 11 : retour d'une vraie refonte** ([détail](docs/retours-skills/2026-12-22-refonte-cartes-et-caractere.md)) :
   - `slop_check.mjs` mesure les cartes imbriquées et les pages tout en cadres (S18) ;

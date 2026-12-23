@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Double latérale</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="appli duo">
+<aside class="cote"><div class="rail2" data-un><button data-suite type="button" class="rond" aria-label="Messages" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button data-suite type="button" class="rond" aria-label="Dossiers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 3h9v10H3z"/></svg></button><button data-suite type="button" class="rond" aria-label="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4"/></svg></button></div><div><h3>Messages</h3><nav aria-label="Messages" data-un><a href="#" aria-current="page">Tous</a><a href="#">Non lus</a><a href="#">Envoyés</a><a href="#">Archivés</a></nav></div></aside>
+<div class="page"><h2>Tous les messages</h2><p>Le plus récent en haut.</p><ul class="rgs"><li><span><b>Inès</b><small>La salle est réservée jusqu’à 18 h</small></span><em>9 h 12</em></li><li><span><b>Atelier Nord</b><small>Voici les trois propositions</small></span><em>8 h 40</em></li><li><span><b>Bilal</b><small>Je passe prendre les clés</small></span><em>Hier</em></li></ul></div>
+</div>
+</div>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Messages": ["Tous les messages", "Le plus récent en haut.", [["Inès", "La salle est réservée jusqu’à 18 h", "9 h 12"], ["Atelier Nord", "Voici les trois propositions", "8 h 40"], ["Bilal", "Je passe prendre les clés", "Hier"]]], "Non lus": ["Un message non lu", "", [["Inès", "La salle est réservée jusqu’à 18 h", "9 h 12"]]], "Envoyés": ["Messages envoyés", "", [["À Bilal", "Les clés sont à l’accueil", "Hier"], ["À la mairie", "Merci pour la salle", "Lundi"]]], "Archivés": ["Messages archivés", "", [["Imprimeur", "Votre commande est partie", "Octobre"]]], "Dossiers": ["Les dossiers", "Trois dossiers ouverts.", [["Maison Orme", "Attend votre réponse", "2 jours"], ["Festival des Rives", "Maquette envoyée", "4 jours"], ["Mairie de Vauclair", "Réunion fixée", "Lundi"]]], "En cours": ["Les dossiers", "Trois dossiers ouverts.", [["Maison Orme", "Attend votre réponse", "2 jours"], ["Festival des Rives", "Maquette envoyée", "4 jours"], ["Mairie de Vauclair", "Réunion fixée", "Lundi"]]], "Terminés": ["Dossiers terminés", "", [["Refuge du Haut", "Livré", "Été"], ["École des Rives", "Livré", "Printemps"]]], "Réglages": ["Les réglages", "Ils s’appliquent tout de suite.", [["Langue", "Français", "Oui"], ["Rappels", "La veille à 18 h", "Oui"], ["Sauvegarde", "Chaque nuit", "Oui"]]], "Général": ["Les réglages", "Ils s’appliquent tout de suite.", [["Langue", "Français", "Oui"], ["Rappels", "La veille à 18 h", "Oui"], ["Sauvegarde", "Chaque nuit", "Oui"]]], "Rappels": ["Les rappels", "", [["La veille", "À 18 h", "Oui"], ["Une heure avant", "Sur le téléphone", "Non"]]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

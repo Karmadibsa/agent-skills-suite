@@ -14,6 +14,7 @@
 <meta property="og:image" content="https://agent-skills-suite.am-creative.fr/assets/site/partage.jpg">
 <meta name="theme-color" content="#130d1b">
 <link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/site/icone-180.png">
 <link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site/site.css">
 <link rel="stylesheet" href="assets/site/accueil.css">
@@ -22,7 +23,7 @@
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 <header class="tete claire">
-  <a class="nom" href="#" translate="no">Agent Skills Suite</a>
+  <a class="nom" href="#" translate="no"><img src="assets/site/logo.svg" width="28" height="28" alt="">Agent Skills Suite</a>
   <nav aria-label="Navigation principale">
     <a class="eq" href="#equipe">L’équipe</a>
     <a href="composants/">Composants</a>
@@ -120,35 +121,37 @@
 
   <section id="demo" class="jour tard" aria-labelledby="t-demo">
     <div class="cadre">
-      <div class="intro"><h2 id="t-demo">Cet écran a six problèmes. Appelez l’équipe.</h2>
-      <p>Touchez un personnage : il répare ce qu’il connaît. L’écran est inventé pour l’exemple.</p></div>
+      <div class="intro"><h2 id="t-demo">Essayez de réserver ce&nbsp;cours. Bon&nbsp;courage.</h2>
+      <p>Voilà ce qu’une IA livre quand personne ne vérifie. Remplissez, butez, puis touchez le personnage qui peut vous aider.</p></div>
       <div class="atelier">
-        <div class="aides" id="aides">
-          <button type="button" data-r="0" style="--n:0" aria-pressed="false"><b>Démarrer</b><span>Sept champs, c’est trop. Il en garde trois.</span></button>
-          <button type="button" data-r="1" style="--n:1" aria-pressed="false"><b>Concevoir</b><span>Le bouton se voit et dit ce qu’il fait.</span></button>
-          <button type="button" data-r="2" style="--n:2" aria-pressed="false"><b>Construire</b><span>Le prix est enfin calculé.</span></button>
-          <button type="button" data-r="3" style="--n:3" aria-pressed="false"><b>Contrôler</b><span>Il dit ce qui n’a pas été testé.</span></button>
-          <button type="button" data-r="4" style="--n:4" aria-pressed="false"><b>Mettre en ligne</b><span>Il ajoute les pages obligatoires.</span></button>
-          <button type="button" data-r="5" style="--n:5" aria-pressed="false"><b>Présenter</b><span>La promesse tient en une phrase.</span></button>
+        <div class="aides" id="aides" role="group" aria-label="L’équipe : qui répare quoi">
+          <button type="button" data-r="0" style="--n:0" aria-pressed="false"><b>Démarrer</b><span class="mal">Sept questions pour un cours de poterie ?</span><span class="mieux">Il n’en garde que deux.</span></button>
+          <button type="button" data-r="1" style="--n:1" aria-pressed="false"><b>Concevoir</b><span class="mal">Où est le bouton pour réserver ?</span><span class="mieux">Il se voit et dit ce qu’il fait.</span></button>
+          <button type="button" data-r="2" style="--n:2" aria-pressed="false"><b>Construire</b><span class="mal">« NaN € » : je paie combien ?</span><span class="mieux">Le total se calcule tout seul.</span></button>
+          <button type="button" data-r="3" style="--n:3" aria-pressed="false"><b>Contrôler</b><span class="mal">Une erreur, et tout est effacé.</span><span class="mieux">L’erreur est claire, rien ne se perd.</span></button>
+          <button type="button" data-r="4" style="--n:4" aria-pressed="false"><b>Mettre en ligne</b><span class="mal">À qui part mon e-mail ?</span><span class="mieux">C’est écrit, et la case piège a disparu.</span></button>
+          <button type="button" data-r="5" style="--n:5" aria-pressed="false"><b>Présenter</b><span class="mal">Je n’ai pas compris ce qu’on y fait.</span><span class="mieux">Une phrase, et on a compris.</span></button>
         </div>
         <div class="tel" id="tel">
-          <div class="ecran">
-            <div class="bloc badge" data-f="3"><p class="av">Testé à 100 %, zéro bug</p><p class="ap">Clavier : pas encore testé</p></div>
+          <form class="ecran" novalidate aria-label="Réserver un cours de poterie, page d’exemple">
             <p class="t">Atelier Colza</p>
-            <div class="bloc" data-f="5"><p class="av">Une expérience céramique immersive et innovante qui révolutionne votre rapport à la matière.</p><p class="ap">Un bol, deux heures, un café.</p></div>
-            <div class="prix"><span>Cours de poterie</span><span class="bloc" data-f="2"><b class="av">NaN €</b><b class="ap">38 €</b></span></div>
-            <ul class="champs" data-f="0"><li>Prénom</li><li>E-mail</li><li>Date du cours</li><li class="trop">Civilité</li><li class="trop">Fax</li><li class="trop">Société</li><li class="trop">Code interne</li></ul>
-            <div class="bloc valider" data-f="1"><span class="av">Soumettre</span><span class="ap">Réserver mon cours</span></div>
-            <p class="bas" data-f="4">Mentions légales · Confidentialité</p>
-          </div>
+            <div class="bloc" data-f="5"><p class="av">Une expérience céramique immersive et innovante qui révolutionne votre rapport à la matière.</p><p class="ap">Façonnez votre bol en deux heures.</p></div>
+            <div class="champs" data-f="0"><label class=trop><span>Civilité</span><input name="civilite" type="text" autocomplete="off"></label><label><span>Prénom</span><input name="prenom" type="text" autocomplete="off"></label><label><span>E-mail</span><input name="mail" type="email" autocomplete="off"></label><label class=trop><span>Fax</span><input name="fax" type="tel" autocomplete="off"></label><label class=trop><span>Société</span><input name="societe" type="text" autocomplete="off"></label><label class=trop><span>N° client</span><input name="siret" type="text" autocomplete="off"></label><label class=trop><span>Code interne</span><input name="code" type="text" autocomplete="off"></label></div>
+            <div class="bloc accord" data-f="4"><label class="av"><input type="checkbox" name="pub" checked> J’accepte les offres des partenaires</label><p class="ap">Votre e-mail sert à confirmer ce cours, et à rien d’autre.</p></div>
+            <div class="prix" data-f="2"><div class="nb"><button type="button" data-p="-1" aria-label="Une personne de moins">−</button><output id="nb">1 personne</output><button type="button" data-p="1" aria-label="Une personne de plus">+</button></div><output id="total">NaN €</output></div>
+            <p class="souci" id="souci" role="alert"></p>
+            <div class="valider" data-f="1"><button type="submit">Soumettre</button></div>
+          </form>
+          <div class="ecran recu" id="recu" hidden><h3 tabindex="-1"></h3><p></p><button type="button" class="bouton petit" id="refaire">Refaire un essai</button></div>
         </div>
-        <div class="bilan"><p id="bilan" role="status">0 problème réparé sur 6</p><button type="button" class="bouton petit" id="tout">Appeler tout le monde</button></div>
+        <div class="bilan"><p id="bilan" role="status">Six choses à réparer</p><button type="button" class="bouton petit" id="tout">Appeler tout le monde</button></div>
+        <p class="note">Page d’exemple : l’atelier n’existe pas, rien n’est envoyé.</p>
       </div>
     </div>
   </section>
 
   <section id="composants" class="mur tard" aria-labelledby="t-mur">
-    <div class="cadre deux"><h2 id="t-mur">109 composants à essayer pour de vrai.</h2>
+    <div class="cadre deux"><h2 id="t-mur">110 composants à essayer pour de vrai.</h2>
       <div><p>Graphiques, formulaires, menus : manipulez-les, puis copiez la demande pour votre IA.</p><a class="bouton" href="composants/">Ouvrir les composants</a></div></div>
     <div class="rangs">
 <div class="rang">
@@ -172,7 +175,7 @@
 
   <section id="connaissances" class="savoir tard" aria-labelledby="t-savoir">
     <div class="cadre"><img src="assets/site/portrait-5.avif" width="746" height="564" alt="" loading="lazy">
-      <div><h2 id="t-savoir">Et 48 fiches pour savoir pourquoi.</h2><p>Chaque règle dit d’où elle vient : la loi, une étude, une habitude du métier ou un simple avis.</p><a class="bouton" href="connaissances/">Lire les fiches</a></div></div>
+      <div><h2 id="t-savoir">Et 51 fiches pour savoir pourquoi.</h2><p>Chaque règle dit d’où elle vient : la loi, une étude, une habitude du métier ou un simple avis.</p><a class="bouton" href="connaissances/">Lire les fiches</a></div></div>
   </section>
 
   <section id="installer" class="nuit fin tard" aria-labelledby="t-inst">
@@ -196,7 +199,7 @@ Ne modifie aucun autre fichier du projet sans me demander.</pre>
       </div>
     </div>
 <footer><div class="dodo"></div>
-  <div class="pied"><span translate="no">Agent Skills Suite</span><nav aria-label="Pied de page"><a href="https://github.com/Karmadibsa/agent-skills-suite">GitHub</a><a href="composants/">Composants</a><a href="connaissances/">Connaissances</a><a href="mentions-legales.html">Mentions légales</a></nav></div></footer>
+  <div class="pied"><span class="marque" translate="no"><img src="assets/site/logo.svg" width="22" height="22" alt="">Agent Skills Suite</span><nav aria-label="Pied de page"><a href="https://github.com/Karmadibsa/agent-skills-suite">GitHub</a><a href="composants/">Composants</a><a href="connaissances/">Connaissances</a><a href="mentions-legales.html">Mentions légales</a></nav></div></footer>
 
   </section>
 </main>

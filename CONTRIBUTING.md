@@ -13,7 +13,7 @@ Les corrections de sources sont particulièrement bienvenues : indiquez la règl
    ```
 
    Le script contrôle le frontmatter, la taille des `SKILL.md`, les liens vers `references/`, la synchronisation du bloc commun et du registre 00B partagé entre les skills UX, la fraîcheur de l'index des fiches et l'absence de tableaux cassés. `--fix` régénère tout ce qui est généré. La même vérification tourne sur GitHub à chaque push et pull request.
-3. Pour la bibliothèque de composants (`website/composants/`) :
+3. Pour le site, suivre [docs/AJOUTER_AU_SITE.md](docs/AJOUTER_AU_SITE.md). Pour la bibliothèque de composants (`website/composants/`) :
 
    ```bash
    python scripts/check_components.py

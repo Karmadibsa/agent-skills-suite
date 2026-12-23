@@ -1,5 +1,5 @@
 /* Styles communs aux pages de démo (ne font pas partie des composants).
-   Gabarito et Figtree habillent le rendu par défaut ; les autres polices servent aux six directions artistiques. */
+   Gabarito et Figtree habillent le rendu par défaut ; les autres polices servent aux six styles. */
 
 @font-face { font-family: 'Gabarito'; src: url('../assets/fonts/gabarito.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 @font-face { font-family: 'Figtree'; src: url('../assets/fonts/figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
@@ -152,7 +152,8 @@ body.is-preview .demo-center {
 body.is-preview .demo-hint {
   display: none;
 }
-body.is-preview .demo-spacer {
+body.is-preview.defile { overflow: auto; scrollbar-width: thin; }
+body.is-preview:not(.defile) .demo-spacer {
   min-height: 24px;
   padding: 8px;
 }

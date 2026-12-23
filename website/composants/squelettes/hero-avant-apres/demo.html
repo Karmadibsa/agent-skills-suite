@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero avant / après</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero avap">
+<h1>Votre cuisine repeinte, pas remplacée</h1>
+<p class="chapo">On garde les meubles, on refait les façades. Glissez pour comparer.</p>
+<div class="ab" style="--p:50%"><img class="vis apres" src="../images/cuisine-apres.svg" alt="Après : façades vertes et murs crème" width="900" height="600"><img class="vis avant" src="../images/cuisine-avant.svg" alt="Avant : façades beiges usées" width="900" height="600"><b class="et g">Avant</b><b class="et d">Après</b><input type="range" min="5" max="95" value="50" aria-label="Déplacer la limite entre avant et après"></div>
+<a class="btn" href="#">Demander un devis</a>
+</div>
+</section>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Demander un devis": ["Quelle cuisine ?", "Le prix dépend surtout de la longueur de façades.", {"choix": ["Moins de 3 mètres", "De 3 à 6 mètres", "Plus de 6 mètres"], "bouton": "Demander", "fin": "{} : on vous rappelle pour fixer la visite."}]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre de recherche centrale</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="barre rechbar"><a class="logo" href="#"><span aria-hidden="true" style="--m:#1b7544">C</span>Cueillette</a><form role="search"><label class="cache" for="q2">Chercher</label><input class="champ" id="q2" type="search" placeholder="Courges, pommes, farine…"></form><div class="outils"><a class="rond" href="#" aria-label="Favoris"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg></a><a class="rond" href="#" aria-label="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a></div></div>
+<nav class="liens defile" aria-label="Rayons" data-un><a href="#" aria-current="page">Tout</a><a href="#">Légumes</a><a href="#">Fruits</a><a href="#">Épicerie</a><a href="#">Promotions</a></nav>
+<div class="page"><div><h2>Les légumes de la semaine</h2><p>Récoltés hier, à retirer jeudi.</p></div><img class="vis" src="../images/legumes.svg" alt="" width="900" height="600"></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Légumes": ["Sept légumes d’hiver", "Courges, poireaux, choux, carottes et compagnie.", "legumes"], "Fruits": ["Pommes, poires, clémentines", "Cueillis à moins de quarante kilomètres.", "plat"], "Épicerie": ["Farines et légumes secs", "En vrac : apportez vos bocaux.", "table"], "Promotions": ["Le panier de fin de semaine", "Cinq kilos, 9 €, jusqu’à dimanche.", "legumes"], "Favoris": ["Vos favoris", "", ["Courge butternut", "Farine de seigle"]], "recherche": [["Courges", "2,90 € le kilo"], ["Pommes", "2,40 € le kilo"], ["Farine de seigle", "3,10 € le kilo"], ["Poireaux", "3,20 € la botte"], ["Clémentines", "3,80 € le kilo"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

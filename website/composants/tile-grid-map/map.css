@@ -5,7 +5,7 @@
   --map-line: var(--ui-line, light-dark(rgba(0,0,0,.14), rgba(255,255,255,.16)));
   --map-mark: var(--ui-chart-neutral, light-dark(#8f8b82, #7d7a72));
   --map-focus: var(--ui-accent, light-dark(#2f6fde, #6d9cf0));
-  --map-k1: light-dark(#e3ecfb, #1e2a40); --map-k2: light-dark(#b9cff5, #2d4673); --map-k3: light-dark(#8fb3f5, #6d9cf0); --map-k4: light-dark(#2558bd, #b9cff5);
+  --map-k1: var(--ui-k1, light-dark(#e3ecfb, #1e2a40)); --map-k2: var(--ui-k2, light-dark(#b9cff5, #2d4673)); --map-k3: var(--ui-k3, light-dark(#8fb3f5, #6d9cf0)); --map-k4: var(--ui-k4, light-dark(#2558bd, #b9cff5));
   --map-c1: var(--ui-chart-2, light-dark(#2f6fde,#6d9cf0)); --map-c2: var(--ui-chart-3, light-dark(#1e824c,#6ee7b7)); --map-c3: var(--ui-chart-4, light-dark(#b45309,#fbbf24)); --map-c4: var(--ui-chart-5, light-dark(#7c3aed,#c4b5fd));
 }
 .map { margin: 0; color: var(--map-text); font: 400 0.9375rem/1.4 var(--ui-font-ui, system-ui, sans-serif); }

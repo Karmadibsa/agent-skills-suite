@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Latérale de filtres</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="appli ">
+<aside class="cote"><form><h3>Affiner la recherche</h3><fieldset><legend>Type de meuble</legend><label><input type="checkbox" value="Chaises" checked> Chaises</label><label><input type="checkbox" value="Tables"> Tables</label><label><input type="checkbox" value="Lampes"> Lampes</label></fieldset><fieldset><legend>Livraison</legend><label><input type="checkbox" value="semaine" checked> Cette semaine</label><label><input type="checkbox" value="mois"> Ce mois-ci</label></fieldset><button class="btn sec" type="button" id="effacer">Tout effacer</button></form></aside>
+<div class="page"><h2 id="combien" aria-live="polite"></h2><div class="gri" id="produits">
+<a href="#" data-nom="Chaise 04" data-type="Chaises" data-quand="semaine"><img class="vis" src="../images/chaise.svg" alt="" width="900" height="600"><b>Chaise 04</b>190 €</a>
+<a href="#" data-nom="Tabouret 02" data-type="Chaises" data-quand="mois"><img class="vis" src="../images/poterie.svg" alt="" width="900" height="600"><b>Tabouret 02</b>95 €</a>
+<a href="#" data-nom="Table Orme" data-type="Tables" data-quand="semaine"><img class="vis" src="../images/table.svg" alt="" width="900" height="600"><b>Table Orme</b>640 €</a>
+<a href="#" data-nom="Lampe Dôme" data-type="Lampes" data-quand="mois"><img class="vis" src="../images/table.svg" alt="" width="900" height="600"><b>Lampe Dôme</b>120 €</a>
+</div></div>
+</div>
+</div>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Chaise 04": ["Chaise 04", "Chêne massif, tissu que l’on change soi-même. 190 €, livrée cette semaine."], "Tabouret 02": ["Tabouret 02", "Le petit frère de la chaise, empilable. 95 €, livré ce mois-ci."], "Table Orme": ["Table Orme", "Douze couverts et deux rallonges. 640 €, livrée cette semaine."], "Lampe Dôme": ["Lampe Dôme", "Acier émaillé jaune, 38 cm. 120 €, livrée ce mois-ci."]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

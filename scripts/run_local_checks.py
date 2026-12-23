@@ -57,6 +57,8 @@ def etapes(a):
             ("Pilote de reprise (navigateur)", ["node", "scripts/test_reprise.mjs"], "node"),
             ("Exemples locaux (navigateur)", ["node", "scripts/test_exemples.mjs"], "node"),
             ("Studio composants (navigateur)", ["node", "scripts/test_component_studio.mjs"], "node"),
+            ("Réglages des composants (navigateur)", ["node", "scripts/test_reglages.mjs"], "node"),
+            ("Fausses commandes des démos (navigateur)", ["node", "scripts/test_vivant.mjs"], "node"),
             ("Test de fumée navigateur", ["node", "scripts/smoke_site.mjs"], "node"),
             ("Parcours connaissances & pont", ["node", "scripts/smoke_site.mjs", "--knowledge"], "node"),
             ("Parcours composants interactifs", ["node", "scripts/smoke_site.mjs", "--flows"], "node"),

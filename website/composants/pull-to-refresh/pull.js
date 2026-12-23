@@ -55,6 +55,11 @@
       root.classList.remove('is-pulling');
       if (pull >= THRESHOLD) refresh(); else set(0);
     };
+    // À la souris : même geste, en gardant le bouton enfoncé
+    let souris = null;
+    scroller.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && !loading && scroller.scrollTop <= 0 && !e.target.closest('a, button')) souris = e.clientY; });
+    addEventListener('pointermove', (e) => { if (souris === null) return; const dy = e.clientY - souris; if (dy > 4) { root.classList.add('is-pulling'); set(Math.min(MAX, dy * 0.5)); } });
+    addEventListener('pointerup', () => { if (souris === null) return; souris = null; root.classList.remove('is-pulling'); if (pull >= THRESHOLD) refresh(); else if (pull && !loading) set(0); });
     scroller.addEventListener('touchend', end);
     scroller.addEventListener('touchcancel', end);
 

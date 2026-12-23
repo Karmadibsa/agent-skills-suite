@@ -20,13 +20,14 @@ document.querySelectorAll('[data-tags]').forEach((form) => {
     edit.type = 'button';
     edit.className = 'tags-edit';
     edit.textContent = value;
-    edit.setAttribute('aria-label', 'Modifier ' + value + (valid(value) ? '' : ', adresse incomplète'));
+    edit.setAttribute('aria-label', 'Modifier ' + value);
     if (!valid(value)) {
       li.className = 'is-bad';
       const why = document.createElement('span');
       why.className = 'tags-why';
       why.textContent = value.includes('@') ? 'Il manque la fin, par exemple .org' : 'Il manque le @';
-      edit.append(why);
+      edit.append(' ', why);
+      edit.setAttribute('aria-label', 'Modifier ' + value + ' ' + why.textContent);
     }
     const remove = document.createElement('button');
     remove.type = 'button';

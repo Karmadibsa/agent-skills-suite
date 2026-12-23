@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
 <link rel="stylesheet" href="breadcrumb.css">
+<style>.bc-liste { display: grid; gap: 0; margin: 16px 0; padding: 0; list-style: none; } .bc-liste li { padding: 12px 0; border-top: 1px solid var(--ui-line); font-weight: 700; } .bc-leaf button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--ui-accent); color: var(--ui-accent-text); font: 700 16px/1 var(--ui-font-ui); cursor: pointer; }</style>
 </head>
 <body>
 <main class="demo-center">
@@ -40,5 +41,19 @@
   </div>
 </main>
 <script src="breadcrumb.js"></script>
+<script>
+// Démo : chaque niveau montre ce qu'il contient, puis ramène à l'acte.
+(() => {
+  const NIVEAUX = { Archives: ['Les fonds', ['État civil', 'Cadastre', 'Presse ancienne']], 'État civil': ['Les arrondissements', ['Brissac', 'Montferrand', 'Vauclair']], Brissac: ['Les communes', ['Saint-Orme-les-Étangs', 'La Croix-Basse', 'Aubrac-le-Vieux']], 'Saint-Orme-les-Étangs': ['Les séries', ['Naissances', 'Mariages', 'Décès']], Naissances: ['Les registres', ['1883 – 1892', '1893 – 1902', '1903 – 1912']], '1893 – 1902': ['Les vues du registre', ['Vue 47 : mars 1895', 'Vue 48 : avril 1895', 'Vue 49 : mai 1895']] };
+  const feuille = document.querySelector('.bc-leaf'), acte = [...feuille.childNodes], cree = (b, p) => Object.assign(document.createElement(b), p), nav = document.querySelector('.bc-nav');
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.bc a'); if (!a) return; e.preventDefault(); const n = NIVEAUX[a.textContent.trim()];
+    nav.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'page');
+    if (!n) return feuille.replaceChildren(...acte);
+    const liste = cree('ul', { className: 'bc-liste' }), retour = cree('button', { type: 'button', textContent: 'Revenir à l’acte', onclick: () => { const der = [...nav.querySelectorAll('a')].pop(); der.click(); der.focus(); } }); liste.append(...n[1].map((x) => cree('li', { textContent: x })));
+    feuille.replaceChildren(cree('h1', { textContent: n[0] }), liste, retour);
+  });
+})();
+</script>
 </body>
 </html>

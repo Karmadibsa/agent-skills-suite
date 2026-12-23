@@ -4,7 +4,7 @@
   --sgn-danger: var(--ui-danger, light-dark(#B42318, #FCA5A5));
   --sgn-accent: var(--ui-accent, light-dark(#C82323, #EAB86B));
   --sgn-surface: var(--ui-surface, light-dark(#fff, #111B21));
-  --sgn-slip: light-dark(#EDE6D3, #1C2A30);
+  --sgn-slip: var(--ui-well, light-dark(#EDE6D3, #1C2A30));
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
   width: min(100%, 46rem);

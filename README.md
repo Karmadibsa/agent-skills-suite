@@ -108,8 +108,8 @@ Chaque skill marche seul : prenez celui dont vous avez besoin.
 
 ## La bibliothèque
 
-- **[109 composants](https://agent-skills-suite.am-creative.fr/composants/)** à manipuler en direct : saisie, navigation, graphiques, états et écrans complets. Clair et sombre, clavier, téléphone et mouvement réduit sont prévus pour chacun. Un panier prépare la consigne à donner à votre IA.
-- **[48 fiches de connaissances](https://agent-skills-suite.am-creative.fr/connaissances/)** avec leurs sources.
+- **[110 composants](https://agent-skills-suite.am-creative.fr/composants/)** à manipuler en direct : saisie, navigation, graphiques, états et écrans complets. Clair et sombre, clavier, téléphone et mouvement réduit sont prévus pour chacun. Un panier prépare la consigne à donner à votre IA.
+- **[51 fiches de connaissances](https://agent-skills-suite.am-creative.fr/connaissances/)** avec leurs sources.
 - **[Pilote de reprise humaine](skills/product-spec-docs/assets/reprise/README.md)** : un cas de panne et des guides hors ligne, pour reprendre un projet sans IA.
 
 ## Comment ça marche

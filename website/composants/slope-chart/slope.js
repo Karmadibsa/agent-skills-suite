@@ -48,7 +48,7 @@
         class: `sl-row ${cls}`,
         tabindex: 0,
         role: 'button',
-        'aria-label': `${d.name} : ${d.before}% à ${d.after}% (${sign}${Math.abs(diff)} pts)`,
+        'aria-label': `${d.name} · ${d.before}% ${d.after}% (${sign}${Math.abs(diff)}) points`,
       });
       g.style.setProperty('--i', String(idx));
       g.append(

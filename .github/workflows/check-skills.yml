@@ -56,6 +56,7 @@ jobs:
           node scripts/test_reprise.mjs
           node scripts/test_exemples.mjs
           node scripts/test_component_studio.mjs
+          node scripts/test_reglages.mjs
           node scripts/smoke_site.mjs
       - name: Installation d'un skill seul (copie isolée)
         run: |

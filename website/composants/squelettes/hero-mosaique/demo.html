@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Hero en mosaïque</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="sq" data-snippet>
+<div class="hero mosaique">
+<div class="txt"><h1>Une table, douze couverts, le marché du matin</h1>
+<p class="chapo">La carte change tous les jours. On vous raconte pourquoi à table.</p>
+<a class="btn" href="#">Réserver</a></div>
+<img class="vis a" src="../images/plat.svg" alt="Une assiette de légumes et un œuf" width="900" height="600">
+<img class="vis" src="../images/legumes.svg" alt="Une caisse de tomates et de carottes" width="900" height="600">
+<img class="vis" src="../images/table.svg" alt="Une table dressée sous une lampe" width="900" height="600">
+</div>
+</section>
+
+<script type="application/json" id="suite">{"Réserver": ["Quel soir ?", "Une seule table de douze, à 20 h.", {"choix": ["Vendredi", "Samedi", "Dimanche"], "bouton": "Réserver", "titre": "Deux couverts réservés", "fin": "{} à 20 h. La carte arrive le matin même."}]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

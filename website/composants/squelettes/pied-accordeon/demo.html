@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Pied à déplier</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<footer class="sq" data-snippet>
+<div class="pied dep">
+<details open><summary>Services</summary><ul><li><a href="#">Location</a></li><li><a href="#">Réparation</a></li><li><a href="#">Entretien</a></li></ul></details><details><summary>Entreprise</summary><ul><li><a href="#">À propos</a></li><li><a href="#">Équipe</a></li></ul></details><details><summary>Aide</summary><ul><li><a href="#">Questions</a></li><li><a href="#">Contact</a></li></ul></details>
+<div class="fine"><span>© Vélo Plaine</span><a href="#">Mentions légales</a><a href="#">Confidentialité</a></div>
+</div>
+</footer>
+
+<script type="application/json" id="suite">{"Location": ["Louer un vélo", "À la journée ou au mois, antivol compris.", ["Une journée : 15 €", "Un mois : 60 €"]], "Réparation": ["Réparer le vôtre", "Le jour même quand la pièce est là.", ["Crevaison : 12 €", "Freins : 25 €"]], "Entretien": ["Un entretien par an", "Freins, vitesses, éclairage : trente minutes."], "À propos": ["Trois mécaniciens à Vauclair", "L’atelier tient dans une ancienne poste."], "Équipe": ["Inès, Bilal et Lucie", "Ils roulent tous à vélo, même l’hiver."], "Recrutement": ["On cherche un mécanicien", "Débutant accepté, on forme sur place."], "Questions": ["On nous demande souvent", "", ["Faut-il un rendez-vous ? Non", "Prêtez-vous un vélo ? Oui"]], "Livraison": ["On vient chercher votre vélo", "Dans tout Vauclair, le mardi et le jeudi."], "Vélo Plaine": ["Vélo Plaine", "L’atelier de réparation du quai Nord."]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

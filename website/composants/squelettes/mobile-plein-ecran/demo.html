@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Squelette : Menu plein écran</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="ecran">
+<div class="photo"><img src="../images/chaise.svg" alt="" width="900" height="600"></div>
+<header class="haut"><b class="logo">Maison Orme</b><button class="ouvrir" type="button" id="menu" aria-haspopup="dialog">Menu</button></header>
+<div class="texte"><h1 id="titre" tabindex="-1">La chaise 04</h1><p id="mot">Chêne massif, tissu que l’on change soi-même.</p></div>
+<dialog id="total" aria-label="Menu"><button class="ouvrir" type="button" id="fermer">Fermer</button><nav aria-label="Rayons" id="rayons"></nav><p>Du mardi au samedi, 10 h à 19 h<br>12 rue du Four, Vauclair</p></dialog>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

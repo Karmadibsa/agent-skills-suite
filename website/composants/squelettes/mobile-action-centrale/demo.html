@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Squelette : Onglets avec action centrale</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="ecran">
+<div class="vues">
+<section class="vue" data-vue="carnet"><h1>Notre carnet</h1><div class="tuiles" id="plats"></div></section>
+<section class="vue" data-vue="courses" hidden><h1>Les courses</h1><p class="doux" id="reste" role="status"></p><ul class="courses"><li><label><input type="checkbox">Six œufs</label></li><li><label><input type="checkbox">Tomates anciennes</label></li><li><label><input type="checkbox">Basilic en pot</label></li><li><label><input type="checkbox">Pain de seigle</label></li><li><label><input type="checkbox">Fromage frais</label></li></ul></section>
+<section class="vue" data-vue="semaine" hidden><h1>La semaine</h1><div class="jours"><label>Lundi<select data-jour></select></label><label>Mardi<select data-jour></select></label><label>Mercredi<select data-jour></select></label><label>Jeudi<select data-jour></select></label><label>Vendredi<select data-jour></select></label></div></section>
+<section class="vue" data-vue="table" hidden><h1>Autour de la table</h1><div class="jours" id="gens"></div></section>
+</div>
+<nav class="bas" aria-label="Principale"><button type="button" data-vers="carnet" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H5zM21 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/></svg>Carnet</button><button type="button" data-vers="courses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-2 9H7zM7 7L6 3H3M9 20h.01M16 20h.01"/></svg>Courses</button><button class="plus" type="button" id="ajouter" aria-label="Ajouter un plat" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-vers="semaine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Semaine</button><button type="button" data-vers="table"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM2.500 20c0-3 3-5 6.500-5s6.500 2 6.500 5M16 5.500a3.200 3.200 0 0 1 0 6.200M18 15.500c2 .7 3.500 2.200 3.500 4.500"/></svg>Table</button></nav>
+<dialog id="fiche" aria-labelledby="t-fiche"><form method="dialog" id="formulaire"><h2 id="t-fiche">Un plat à retenir</h2><label for="nom">Son nom</label><input class="champ" id="nom" required maxlength="30" autocomplete="off"><fieldset class="images"><legend>Son image</legend><label><input type="radio" name="image" value="plat" checked><span class="cache">Assiette</span><img src="../images/plat.svg" alt="" width="900" height="600"></label><label><input type="radio" name="image" value="legumes"><span class="cache">Cagette</span><img src="../images/legumes.svg" alt="" width="900" height="600"></label><label><input type="radio" name="image" value="table"><span class="cache">Table</span><img src="../images/table.svg" alt="" width="900" height="600"></label></fieldset><button class="btn" type="submit">Ajouter au carnet</button><button class="annuler" type="button" id="annuler">Annuler</button></form></dialog>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

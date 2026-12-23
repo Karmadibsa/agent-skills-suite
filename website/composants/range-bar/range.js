@@ -19,7 +19,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'rb-row';
-      btn.setAttribute('aria-label', `${r.name} : entre ${r.min} et ${r.max} minutes, médiane ${r.med} minutes`);
+      btn.setAttribute('aria-label', `${r.name} ${r.min} min ${r.max} min, médiane ${r.med} min`);
 
       const left = pct(r.min);
       const width = pct(r.max) - left;

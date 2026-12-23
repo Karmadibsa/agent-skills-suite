@@ -1,0 +1,65 @@
+/* Assistant de configuration : une question à la fois, le plan toujours visible, une sortie à chaque étape. */
+.wz { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); width: min(100%, 46rem); margin: 0; background: var(--ui-surface); color: var(--ui-text); border-radius: var(--ui-radius-l, 22px); overflow: hidden; font-family: var(--ui-font-ui); }
+.wz [hidden] { display: none; }
+.wz-cote { background: var(--wz-cote, var(--ui-accent)); color: var(--ui-accent-text); padding: 1.6rem 1.4rem; display: flex; flex-direction: column; }
+.wz-nom { font: 700 1.25rem/1.15 var(--ui-font-display); }
+.wz-ou { margin: .3rem 0 0; font-size: .9375rem; }
+.wz-etapes { list-style: none; margin: auto 0 0; padding: 1.6rem 0 0; display: grid; gap: .2rem; }
+.wz-etapes li { position: relative; display: flex; align-items: center; gap: .7rem; min-height: 2.2rem; }
+.wz-etapes li::before { content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; box-sizing: border-box; }
+.wz-etapes li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: calc(50% + 6px); height: calc(100% - 9px); width: 2px; background: currentColor; opacity: .5; }
+.wz-etapes li.est-fait::before { background: currentColor; }
+.wz-etapes li[aria-current] { font-weight: 700; }
+.wz-etapes li[aria-current]::before { background: currentColor; outline: 2px solid currentColor; outline-offset: 2px; }
+.wz-scene { padding: 1.8rem; min-height: var(--wz-hauteur, 24rem); display: flex; flex-direction: column; min-width: 0; }
+.wz h2 { margin: 0; font: 700 clamp(1.5rem, 3.6vw, 2rem)/1.12 var(--ui-font-display); letter-spacing: -.015em; text-wrap: balance; }
+.wz h2:focus { outline: none; }
+.wz section > p { margin: .7rem 0 0; max-width: 42ch; line-height: 1.5; }
+.wz-image { display: block; width: min(100%, 19rem); margin: 1.6rem auto 0; fill: none; stroke: currentColor; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.wz-image .wz-sol { stroke: var(--ui-line); stroke-width: 3; } .wz-image .wz-plein { fill: var(--ui-accent); stroke: none; }
+.wz-choix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: 1.4rem; }
+.wz-choix label, .wz-lignes label { position: relative; cursor: pointer; border: 2px solid var(--ui-line); border-radius: var(--ui-radius-m, 14px); font-weight: 600; transition: border-color var(--ui-dur-fast, 120ms); }
+.wz-choix label { display: grid; gap: .7rem; padding: 1rem .8rem .8rem; }
+.wz-choix input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.wz-choix svg { width: 100%; height: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.wz-choix svg .wz-plein { fill: var(--ui-surface); }
+.wz label:has(:checked):not(.wz-case) { border-color: var(--ui-accent); background: color-mix(in srgb, var(--ui-accent) 9%, transparent); }
+.wz label:hover { border-color: var(--ui-muted); }
+.wz-lignes { display: grid; gap: .5rem; margin-top: 1.4rem; }
+.wz-lignes label { display: flex; align-items: center; gap: .8rem; min-height: 52px; padding: .3rem 1rem; }
+.wz-lignes input, .wz-case input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ui-accent); }
+.wz-lignes small { font-size: .9375rem; font-weight: 400; color: var(--ui-muted); margin-left: .35rem; }
+.wz-plus { margin-top: .8rem; }
+.wz-plus summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; list-style: none; }
+.wz-plus summary::-webkit-details-marker { display: none; }
+.wz-plus[open] summary { text-decoration: none; font-weight: 600; }
+.wz-case { display: flex; align-items: center; gap: .8rem; min-height: 44px; cursor: pointer; }
+.wz-bilan { margin: 1.1rem 0 0; }
+.wz-bilan div { display: grid; grid-template-columns: 7rem minmax(0, 1fr) auto; align-items: center; gap: .3rem .8rem; min-height: 54px; border-bottom: 1px solid var(--ui-line); }
+.wz-bilan dt { color: var(--ui-muted); }
+.wz-bilan dd { margin: 0; font-weight: 600; }
+.wz button { font: 600 1rem/1.2 var(--ui-font-ui); color: inherit; min-height: 46px; padding: 0 1.1rem; border: 0; border-radius: var(--ui-radius-s, 8px); background: none; cursor: pointer; }
+.wz-bilan button { padding: 0 .4rem; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.wz-rappel { margin-top: 1.3rem; padding: 1.3rem 1.4rem; border-radius: var(--ui-radius-m, 14px); background: color-mix(in srgb, var(--ui-accent) 11%, transparent); display: grid; gap: .25rem; }
+.wz-rappel strong { font: 700 1.5rem/1.15 var(--ui-font-display); }
+.wz-pied { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.6rem; }
+.wz-pied .wz-tard { margin-left: auto; text-decoration: underline; text-underline-offset: .2em; }
+.wz-pied .wz-retour { padding-inline: .2rem .8rem; }
+.wz .wz-suite { background: var(--ui-accent); color: var(--ui-accent-text); padding: 0 1.4rem; }
+.wz :is(button, summary):focus-visible, .wz-lignes label:has(:focus-visible), .wz-choix label:has(:focus-visible), .wz-case:has(:focus-visible) { outline: 3px solid var(--ui-text); outline-offset: 2px; }
+.wz-case:has(:focus-visible) { border-radius: 6px; } .wz :is(.wz-lignes, .wz-case) input:focus-visible { outline: none; }
+
+@media (max-width: 620px) {
+  .wz { grid-template-columns: minmax(0, 1fr); }
+  .wz-cote { padding: 1rem 1.2rem; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .wz-ou { margin: 0; } .wz-etapes { display: none; }
+  .wz-scene { padding: 1.3rem 1.2rem; }
+  .wz-choix label { padding: .7rem .5rem .6rem; }
+  .wz-pied { gap: .2rem; } .wz-pied button { padding-inline: .7rem; } .wz .wz-suite { padding-inline: 1rem; }
+  .wz-bilan div { grid-template-columns: 5rem minmax(0, 1fr) auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wz section.vient > * { animation: wz-vient var(--wz-duree, 260ms) var(--ui-ease-out, ease-out) backwards; }
+  .wz section.vient > :nth-child(n + 2) { animation-delay: 50ms; }
+  @keyframes wz-vient { from { opacity: 0; transform: translateX(calc(24px * var(--sens, 1))); } }
+}

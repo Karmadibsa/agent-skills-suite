@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Menu plein écran</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="scene"><div class="barre"><a class="logo" href="#"><span aria-hidden="true" style="--m:#1a1220">K</span>Studio Kern</a><button class="btn sec fin" type="button" data-ouvre="p1" aria-expanded="false" aria-controls="p1">Menu</button></div>
+<div class="page"><div><h2>On dessine des lieux calmes</h2><p>Trois maisons, une école et un refuge.</p></div><img class="vis" src="../images/montagne.svg" alt="" width="900" height="600"></div>
+<nav class="total" id="p1" aria-label="Menu" hidden><button class="btn sec" type="button" data-ferme="p1">Fermer</button><a href="#" aria-current="page">Projets</a><a href="#">Le studio</a><a href="#">Journal</a><a href="#">Nous écrire</a></nav></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Le studio": ["Cinq personnes, une table", "On se voit tous les lundis, le reste se passe sur place.", "table"], "Journal": ["Carnet d’un chantier", "Pourquoi le refuge a deux portes.", "poterie"], "Nous écrire": ["Racontez-nous le lieu", "Trois lignes suffisent pour commencer.", "plan"]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

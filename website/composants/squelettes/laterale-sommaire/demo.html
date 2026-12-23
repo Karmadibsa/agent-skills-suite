@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Sommaire de lecture</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="appli ">
+<aside class="cote"><nav aria-label="Dans cet article" class="som" data-un><h3>Dans cet article</h3><a href="#">Pourquoi l’eau stagne</a><a href="#" aria-current="page">Choisir le bon pot</a><a href="#">Arroser par le bas</a><a href="#">En hiver</a><a href="#">Questions</a></nav></aside>
+<div class="page"><img class="vis" src="../images/plantes.svg" alt="" width="900" height="600"><h2>Choisir le bon pot</h2><p>Un pot percé, deux doigts plus large que les racines. Plus grand, la terre reste humide trop longtemps et les racines pourrissent.</p></div>
+</div>
+</div>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Pourquoi l’eau stagne": ["Pourquoi l’eau stagne", "Sans trou au fond, l’eau n’a nulle part où aller. Les racines manquent d’air en deux ou trois jours.", "plantes"], "Arroser par le bas": ["Arroser par le bas", "Posez le pot dans une bassine, vingt minutes. La terre boit ce qu’il lui faut, le reste repart.", "poterie"], "En hiver": ["En hiver", "La plante dort : divisez l’arrosage par deux et éloignez-la du radiateur.", "montagne"], "Questions": ["Questions", "Un pot en terre cuite sèche plus vite qu’un pot émaillé. Les deux conviennent, il suffit de le savoir.", "poterie"]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

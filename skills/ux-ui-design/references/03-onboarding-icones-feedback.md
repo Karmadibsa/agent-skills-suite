@@ -15,6 +15,23 @@ Le but n'est pas de présenter l'outil, mais d'obtenir **un premier résultat ut
 
 Éviter les écrans de bienvenue à faire défiler et les bulles qui recouvrent l'interface. Exception : un risque à comprendre avant d'agir.
 
+### Assistant de configuration (*setup wizard*)
+
+Le formulaire par étapes de la première ouverture. Technique : divulgation par étapes (*staged disclosure*), où chacun passe par chaque étape. La divulgation progressive (*progressive disclosure*) garde au contraire les options rares à la demande [N3].
+
+| Phase | En anglais | Réflexe |
+| --- | --- | --- |
+| Accueil | *welcome screen* | Ce que l'on obtient, combien de questions |
+| Question de profil | *segmentation question* | Seulement si la réponse change la suite |
+| Étape conditionnelle | *branching* | Montrée à ceux qu'elle concerne |
+| Réglage déjà rempli | *smart default* | Valeur courante, modifiable en un geste |
+| Indicateur d'étapes | *stepper* | Nom de l'étape et nombre total |
+| Récapitulatif | *review step* | « Modifier » par ligne, puis retour ici |
+| Remettre à plus tard | *save and resume* | Réponses gardées, outil utilisable |
+| Premier résultat | *activation* | Finir sur quelque chose d'utile |
+
+Une question par écran. Ne pas l'employer pour une saisie répétée chaque jour, ni si des réglages courants suffisent pour commencer. Sources : [NN/g, Wizards](https://www.nngroup.com/articles/wizards/), [GOV.UK, Question pages](https://design-system.service.gov.uk/patterns/question-pages/).
+
 ## 2. État vide
 
 | Cause | Dire | Proposer |

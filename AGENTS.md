@@ -12,7 +12,7 @@ Dépôt Git : exécuter toutes les commandes depuis la racine du dépôt.
 - Complète avec navigateur local : `SMOKE_CHANNEL=chrome python scripts/run_local_checks.py --full`
 - Skills, liens et budget tokens : `python scripts/check_skills.py --strict --budget`
 - Synchronisation bloc commun / registre 00B / `index-fiches.md` / portes : `python scripts/check_skills.py --fix`
-- Cohérence des compteurs (`28` skills / `109` composants / `48` fiches) : `python scripts/check_counts.py`
+- Cohérence des compteurs (`28` skills / `110` composants / `51` fiches) : `python scripts/check_counts.py`
 
 ## Règles non négociables
 - Ne jamais pousser ni fusionner sur `main` ou `dev`, ni fermer d'issue sans accord explicite d'Axel.

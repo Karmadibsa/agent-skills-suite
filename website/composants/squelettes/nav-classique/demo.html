@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre classique</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="barre"><a class="logo" href="#"><span aria-hidden="true" style="--m:#c93510">L</span>Levain</a><nav class="liens grand fin" aria-label="Principale" data-un><a href="#" aria-current="page">La boutique</a><a href="#">Nos pains</a><a href="#">Les ateliers</a><a href="#">L’équipe</a></nav><button class="rond petit fin" type="button" data-ouvre="m1" aria-expanded="false" aria-controls="m1" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+<nav class="volet petit" id="m1" aria-label="Menu" hidden><a href="#" aria-current="page">La boutique</a><a href="#">Nos pains</a><a href="#">Les ateliers</a><a href="#">L’équipe</a><a href="#">Contact</a></nav>
+<div class="page"><div><h2>Le pain du jour sort à sept heures</h2><p>Seigle, épeautre et campagne, cuits au feu de bois.</p></div><img class="vis" src="../images/table.svg" alt="" width="900" height="600"></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Nos pains": ["Trois farines, un levain", "Campagne, seigle et épeautre, tous les matins.", "plat"], "Les ateliers": ["Pétrir un samedi matin", "Quatre heures, huit personnes, un pain chacun.", "poterie"], "L’équipe": ["Trois boulangers, un four", "Le four est allumé à trois heures du matin.", "concert"], "Contact": ["12 rue du Four, Vauclair", "Ouvert de 7 h à 19 h, sauf le lundi.", "plan"]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

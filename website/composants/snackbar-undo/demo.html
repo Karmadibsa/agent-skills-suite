@@ -8,31 +8,28 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="snackbar.css">
 <style>
-  .notes-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; width: min(460px, 100%); }
-  .notes-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; border: 1px solid var(--demo-line); border-radius: 12px; background: var(--demo-surface); }
-  .notes-list button { min-height: 40px; padding: 0 12px; border: 1px solid var(--demo-line); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.notes { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; } .notes li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 84px; padding: 10px 12px 10px 20px; border-radius: 24px; background: var(--c); color: #1a1220; font: 700 20px/1.15 var(--ui-font-display); } .notes button { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #fff; color: #1a1220; cursor: pointer; } .notes button svg { width: 22px; height: 22px; }
 </style>
 </head>
-<body>
-  <main class="demo-center">
-    <ul class="notes-list" aria-label="Notes">
-      <li>Acheter du pain<button type="button">Supprimer</button></li>
-      <li>Appeler le plombier<button type="button">Supprimer</button></li>
-      <li>Rendre les livres<button type="button">Supprimer</button></li>
-    </ul>
-  </main>
-  <div class="sb-region" data-snackbar role="status" aria-live="polite" data-snippet></div>
-  <script src="snackbar.js"></script>
-  <script>
-    // Démo uniquement : la suppression a lieu tout de suite, « Annuler » remet la note à sa place
-    document.querySelector('.notes-list').addEventListener('click', (e) => {
-      const btn = e.target.closest('button'); if (!btn) return;
-      const li = btn.closest('li'), list = li.parentElement, next = li.nextSibling, label = li.firstChild.textContent;
-      li.remove();
-      snackbar({ message: `« ${label} » supprimé.`, onAction: () => { list.insertBefore(li, next); li.querySelector('button').focus(); } });
-    });
-  </script>
+<body class="ec">
+<main>
+<h1>Mes notes</h1><p class="doux" id="reste" role="status"></p>
+<ul class="notes" aria-label="Notes"><li style="--c:#ffc2d6">Rendre les livres<button type="button" aria-label="Supprimer : Rendre les livres"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></li><li style="--c:#ffe08a">Appeler le plombier<button type="button" aria-label="Supprimer : Appeler le plombier"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></li><li style="--c:#cdebc5">Graines de courge<button type="button" aria-label="Supprimer : Graines de courge"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></li><li style="--c:#cfe3ff">Cadeau pour Inès<button type="button" aria-label="Supprimer : Cadeau pour Inès"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></li><li style="--c:#ffd0a8">Réparer la lampe<button type="button" aria-label="Supprimer : Réparer la lampe"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button></li></ul>
+<p class="vide" id="vide" hidden>Plus rien à faire.</p>
+</main>
+<div class="sb-region" data-snackbar role="status" aria-live="polite" data-snippet></div>
+<script src="snackbar.js"></script>
+<script>
+// Démo : la note part tout de suite, « Annuler » la remet exactement à sa place.
+const $ = (s) => document.querySelector(s), cree = (b, p = {}, ...e) => { const n = Object.assign(document.createElement(b), p); n.append(...e); return n; };
+const liste = $('.notes'), compter = () => { const n = liste.children.length; $('#reste').textContent = `${n} note${n > 1 ? 's' : ''}`; $('#vide').hidden = n > 0; }; compter();
+liste.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return; const li = b.closest('li'), suivante = li.nextSibling; li.remove(); compter();
+  snackbar({ message: `${li.textContent.trim()} : supprimé`, onAction: () => { liste.insertBefore(li, suivante?.isConnected ? suivante : null); compter(); b.focus(); } });
+});
+</script>
 </body>
 </html>

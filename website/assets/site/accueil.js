@@ -79,19 +79,40 @@
   onglets.forEach((o, i) => { o.addEventListener('click', () => choisir(i)); o.addEventListener('keydown', (e) => { const k = { ArrowRight: (i + 1) % 6, ArrowLeft: (i + 5) % 6, Home: 0, End: 5 }[e.key]; if (k != null) { e.preventDefault(); choisir(k, true); } }); });
   appels.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) choisir(+a.dataset.i); });
 
-  /* L'écran à réparer */
-  const aides = $$('#aides button'), bilan = $('#bilan'), tel = $('#tel'), tout = $('#tout');
-  const compte = () => { const n = aides.filter((b) => b.getAttribute('aria-pressed') === 'true').length; bilan.textContent = n === 6 ? 'Tout est réparé' : `${n} problème${n > 1 ? 's' : ''} réparé${n > 1 ? 's' : ''} sur 6`; tout.textContent = n === 6 ? 'Recommencer' : 'Appeler tout le monde'; };
-  const regler = (b, ok) => {
-    const f = +b.dataset.r, el = $(`[data-f="${f}"]`, tel), voisins = $$('.ecran > *, .champs li', tel), av = voisins.map((v) => v.getBoundingClientRect().top);
-    b.setAttribute('aria-pressed', ok); el.classList.toggle('ok', ok); 
-    voisins.forEach((v, i) => { const parent = v.parentElement.closest('.champs') ? av[voisins.indexOf(v.parentElement)] - v.parentElement.getBoundingClientRect().top : 0, d = av[i] - v.getBoundingClientRect().top - parent; if (v !== el && v.offsetParent && Math.abs(d) > 1) anime(v, [{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 420, easing: TRAJET }); });
-    const cible = el.classList.contains('bloc') ? $(ok ? '.ap' : '.av', el) : el;
-    if (ok) { anime(b, [{ transform: 'none' }, { transform: 'scale(1.1,.86)', offset: 0.18 }, { transform: 'translateY(-26px) scale(.94,1.08)', offset: 0.5 }, { transform: 'scale(1.06,.93)', offset: 0.8 }, { transform: 'none' }], { duration: 560, easing: 'ease-in-out', pseudoElement: '::before' }); anime(cible, [{ transform: 'scale(.8) rotate(-3deg)', opacity: 0 }, { transform: 'scale(1.05) rotate(1deg)', opacity: 1, offset: 0.6 }, { transform: 'none' }], { duration: 440, delay: f ? 140 : 0 }); }
-    compte();
+  /* L'écran à réparer : un vrai formulaire, cassé pour de vrai. Chaque personnage répare un vrai défaut. */
+  const aides = $$('#aides button'), bilan = $('#bilan'), tel = $('#tel'), tout = $('#tout'), form = $('form', tel), souci = $('#souci'), recu = $('#recu'), PRIX = 38; let nb = 1;
+  const repare = (i) => aides[i].getAttribute('aria-pressed') === 'true', euros = () => `${nb * PRIX} €`, personnes = () => `${nb} personne${nb > 1 ? 's' : ''}`;
+  const compte = () => {
+    const n = aides.filter((_, i) => repare(i)).length; bilan.textContent = n === 6 ? 'Tout est réparé. Réservez, maintenant.' : n ? `${n} sur 6 réparé${n > 1 ? 's' : ''}` : 'Six choses à réparer'; tout.textContent = n === 6 ? 'Tout casser à nouveau' : 'Appeler tout le monde';
+    $('#nb').textContent = personnes(); $('#total').textContent = repare(2) ? euros() : 'NaN €'; $('[type=submit]', form).textContent = repare(1) ? 'Réserver' : 'Soumettre';
   };
+  // Celui qui peut aider se signale : il saute, sa carte s'allume et vient à l'écran sur téléphone.
+  const appeler = (i, texte) => {
+    souci.textContent = texte; souci.classList.toggle('sec', !repare(3)); anime(souci, [{ transform: 'translateX(-9px)' }, { transform: 'translateX(7px)' }, { transform: 'translateX(-4px)' }, { transform: 'none' }], { duration: 320 }); souci.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    aides.forEach((b, k) => b.classList.toggle('moi', k === i && !repare(k))); if (i == null) return; const b = aides[i], rangee = b.parentElement; sauter(b); if (rangee.scrollWidth > rangee.clientWidth) rangee.scrollTo({ left: b.offsetLeft - rangee.clientWidth / 2 + b.offsetWidth / 2, behavior: calme ? 'auto' : 'smooth' });
+  };
+  const sauter = (b) => anime(b, [{ transform: 'none' }, { transform: 'scale(1.1,.86)', offset: 0.18 }, { transform: 'translateY(-26px) scale(.94,1.08)', offset: 0.5 }, { transform: 'scale(1.06,.93)', offset: 0.8 }, { transform: 'none' }], { duration: 560, easing: 'ease-in-out', pseudoElement: '::before' });
+  const regler = (b, ok) => {
+    const el = $(`[data-f="${b.dataset.r}"]`, tel), voisins = b.dataset.r === '3' ? [] : [...form.children], av = voisins.map((v) => v.getBoundingClientRect().top);
+    b.setAttribute('aria-pressed', ok); b.classList.remove('moi'); el?.classList.toggle('ok', ok); souci.textContent = ''; if (!recu.hidden) rouvrir(); compte();
+    voisins.forEach((v, i) => { const d = av[i] - v.getBoundingClientRect().top; if (v !== el && Math.abs(d) > 1) anime(v, [{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 420, easing: TRAJET }); });
+    if (!ok) return; sauter(b); if (el) anime(el, [{ transform: 'scale(.9) rotate(-2deg)', opacity: 0 }, { transform: 'scale(1.04) rotate(.6deg)', opacity: 1, offset: 0.6 }, { transform: 'none' }], { duration: 440 });
+    if (b.dataset.r === '3') { souci.classList.remove('sec'); souci.textContent = 'Désormais, une erreur dit quoi corriger et garde votre saisie.'; }
+  };
+  const rouvrir = () => { recu.hidden = true; form.hidden = false; };
   aides.forEach((b) => { b.addEventListener('click', () => regler(b, b.getAttribute('aria-pressed') !== 'true')); });
-  tout.addEventListener('click', () => { const reste = aides.filter((b) => b.getAttribute('aria-pressed') !== 'true'); if (!reste.length) return aides.forEach((b) => regler(b, false)); reste.forEach((b, i) => setTimeout(() => b.getAttribute('aria-pressed') !== 'true' && regler(b, true), calme ? 0 : i * 170)); });
+  tout.addEventListener('click', () => { const reste = aides.filter((_, i) => !repare(i)); if (!reste.length) { form.reset(); nb = 1; return aides.forEach((b) => regler(b, false)); } reste.forEach((b, i) => setTimeout(() => b.getAttribute('aria-pressed') !== 'true' && regler(b, true), calme ? 0 : i * 170)); });
+  $$('[data-p]', $('.nb')).forEach((b) => b.addEventListener('click', () => { nb = Math.min(8, Math.max(1, nb + +b.dataset.p)); compte(); if (!repare(2)) appeler(2, ''); }));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); const champs = $$('.champs input', form).filter((c) => c.checkVisibility()), vides = champs.filter((c) => !c.value.trim()), mail = form.elements.mail;
+    if (!repare(3)) { form.reset(); return appeler(3, 'Erreur 422 : unprocessable payload'); }
+    if (vides.length) { const noms = vides.map((c) => c.previousElementSibling.textContent); appeler(repare(0) ? null : 0, vides.length > 1 ? `Il manque ${vides.length} réponses : ${noms.join(', ').toLowerCase()}.` : `Il manque une réponse : ${noms[0].toLowerCase()}.`); return vides[0].focus({ preventScroll: true }); }
+    if (!mail.checkValidity()) { appeler(null, 'L’e-mail doit ressembler à prenom@exemple.fr.'); return mail.focus({ preventScroll: true }); }
+    if (!repare(2)) return appeler(2, 'Impossible de réserver : le total vaut « NaN € ».');
+    $('h3', recu).textContent = `C’est réservé, ${form.elements.prenom.value.trim()}`; $('p', recu).textContent = `Jeudi à 19 h, ${personnes()}, ${euros()}. Voilà ce que vos visiteurs devraient toujours vivre.`; form.hidden = true; recu.hidden = false; $('h3', recu).focus({ preventScroll: true });
+    anime(recu, [{ clipPath: 'circle(0% at 50% 90%)' }, { clipPath: 'circle(150% at 50% 90%)' }], { duration: 620, easing: TRAJET });
+  });
+  $('#refaire').addEventListener('click', () => { form.reset(); nb = 1; souci.textContent = ''; compte(); rouvrir(); $$('.champs input', form).find((c) => c.checkVisibility()).focus({ preventScroll: true }); });
 
   // L'image des douze vignettes attend qu'on approche du mur.
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); $('.mur').classList.add('vu'); } }, { rootMargin: '500px' }).observe($('.mur'));

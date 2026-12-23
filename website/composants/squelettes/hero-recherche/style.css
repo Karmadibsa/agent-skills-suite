@@ -1,0 +1,26 @@
+/* Base commune aux squelettes : remplacez les variables --ui-* par celles de votre projet. */
+.sq { container-type: inline-size; background: var(--ui-surface, #fff); color: var(--ui-text, #1a1220); font: 400 16px/1.5 var(--ui-font-ui, system-ui, sans-serif); }
+.sq *, .sq *::before { box-sizing: border-box; } .sq :where(h1, h2, h3, p, ul, ol, dl, dd, form, address) { margin: 0; padding: 0; } .sq :where(ul, ol) { list-style: none; } .sq address { font-style: normal; } .sq a { color: inherit; }
+.sq :where(h1, h2, h3) { font-family: var(--ui-font-display, inherit); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.sq :is(button, input) { font: inherit; color: inherit; } .sq button { cursor: pointer; } .sq :focus-visible { outline: 3px solid var(--ui-accent, #c93510); outline-offset: 2px; }
+.sq .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--ui-accent, #c93510); border-radius: var(--ui-radius-m, 14px); background: var(--ui-accent, #c93510); color: var(--ui-accent-text, #fff); font-weight: 700; text-decoration: none; }
+.sq .btn.sec { background: none; color: inherit; border-color: currentColor; }
+.sq .vis { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--ui-radius-l, 22px); }
+.sq .champ { min-height: 48px; min-width: 0; width: 100%; padding: 0 14px; border: 1.5px solid var(--ui-muted, #5c5266); border-radius: var(--ui-radius-m, 14px); background: var(--ui-surface, #fff); }
+
+.hero { padding: clamp(28px, 6cqi, 80px) clamp(18px, 5cqi, 64px); }
+.hero h1 { font-size: clamp(32px, 6cqi, 68px); }
+.hero .chapo { font-size: clamp(17px, 2cqi, 21px); max-width: 34em; margin-top: 16px; color: var(--ui-muted, #5c5266); }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.recherche h1 { max-width: 14em; }
+.rech { display: grid; gap: 8px; margin-top: 28px; }
+.rech label { font-weight: 700; }
+.rech .champ { min-height: 58px; font-size: 18px; }
+.recherche .aides { margin-top: 16px; line-height: 2; }
+@container (min-width: 640px) { .rech { grid-template-columns: 1fr auto; }
+.rech label { grid-column: 1 / -1; }
+.rech .btn { min-height: 58px; padding-inline: 32px; } }
+.recherche { background: var(--sq-fond, #2f4bd8); color: var(--sq-encre, #fff); }
+.recherche .rech { margin-top: 32px; }
+.recherche .champ { color: #1a1220; background: #fff; border-color: #fff; }
+.recherche .btn { background: var(--sq-btn, #ffc21f); border-color: var(--sq-btn, #ffc21f); color: var(--sq-btn-encre, #1a1220); }

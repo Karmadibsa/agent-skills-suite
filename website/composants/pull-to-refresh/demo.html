@@ -8,41 +8,31 @@
 <script>(() => { const t = new URLSearchParams(location.search).get('theme'); document.documentElement.style.colorScheme = t === 'light' || t === 'dark' ? t : 'light dark'; const a = new URLSearchParams(location.search).get('accent'); if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty('--ui-accent', a); })();</script>
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../demo.css">
+<link rel="stylesheet" href="../ecran.css">
 <link rel="stylesheet" href="pull.css">
+<style>
+.ptr { height: 100vh; height: 100dvh; max-width: 460px; margin-inline: auto; grid-template-rows: auto minmax(0, 1fr) auto; } .ptr-list .rang { grid-template-columns: 76px minmax(0, 1fr); padding: 10px 20px; border: 0; } .ptr-list .neuve { animation: arrive .4s cubic-bezier(.16, 1, .3, 1); } @keyframes arrive { from { opacity: 0; transform: translateY(-24px); } } @media (prefers-reduced-motion: reduce) { .ptr-list .neuve { animation: none; } } .etat { padding: 12px 20px 20px; text-align: center; color: var(--ui-muted); }
+</style>
 </head>
-<body>
-  <main class="demo-center">
-    <div style="width:min(420px,100%);display:grid;gap:12px">
-      <section class="ptr" data-pull-refresh aria-labelledby="ptr-title" data-snippet>
-        <div class="ptr-bar"><h2 id="ptr-title">Dernières annonces</h2><button type="button" class="ptr-refresh">Actualiser</button></div>
-        <div class="ptr-scroll">
-          <div class="ptr-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div>
-          <div class="ptr-content">
-            <ul class="ptr-list">
-              <li>Vide-grenier dimanche<small>Place du marché, de 8 h à 17 h</small></li>
-              <li>Travaux rue des Lilas<small>Circulation alternée jusqu'au 20</small></li>
-              <li>Collecte de jouets<small>À la médiathèque, tout le mois</small></li>
-              <li>Concert de la chorale<small>Église Saint-Pierre, samedi 20 h</small></li>
-              <li>Atelier vélo<small>Réparations gratuites, mercredi après-midi</small></li>
-            </ul>
-          </div>
-        </div>
-        <p class="demo-hint" data-ptr-status role="status" style="padding:8px">Au doigt : tirez la liste vers le bas depuis le haut.</p>
-      </section>
-    </div>
-  </main>
-  <script src="pull.js"></script>
-  <script>
-    // Démo uniquement : faux chargement d'une seconde qui ajoute une annonce
-    let n = 0;
-    document.querySelector('[data-pull-refresh]').addEventListener('pull-refresh', (e) => {
-      setTimeout(() => {
-        const li = document.createElement('li');
-        li.innerHTML = `Nouvelle annonce n° ${++n}<small>Ajoutée à l'instant</small>`;
-        document.querySelector('.ptr-list').prepend(li);
-        e.detail.done('Liste à jour : 1 nouvelle annonce.');
-      }, 1000);
-    });
-  </script>
+<body class="ec">
+<section class="ptr" data-pull-refresh aria-labelledby="ptr-title" data-snippet>
+<div class="ptr-bar"><h1 id="ptr-title">Annonces</h1><button type="button" class="ptr-refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button></div>
+<div class="ptr-scroll">
+<div class="ptr-indicator" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></div>
+<div class="ptr-content"><ul class="ptr-list"><li class="rang"><img src="../squelettes/images/chaise.svg" alt="" width="900" height="600"><span><b>Vide-grenier dimanche</b><small>Place du marché, 8 h à 17 h</small></span></li><li class="rang"><img src="../squelettes/images/concert.svg" alt="" width="900" height="600"><span><b>La chorale répète</b><small>Église Saint-Pierre, 20 h</small></span></li><li class="rang"><img src="../squelettes/images/legumes.svg" alt="" width="900" height="600"><span><b>Le marché déménage</b><small>Quai Nord, dès jeudi</small></span></li><li class="rang"><img src="../squelettes/images/table.svg" alt="" width="900" height="600"><span><b>Troc de boutures</b><small>Jardin partagé, samedi</small></span></li><li class="rang"><img src="../squelettes/images/montagne.svg" alt="" width="900" height="600"><span><b>Sentier rouvert</b><small>Jusqu’au refuge</small></span></li><li class="rang"><img src="../squelettes/images/poterie.svg" alt="" width="900" height="600"><span><b>Portes ouvertes</b><small>Atelier du Four, samedi</small></span></li></ul></div>
+</div>
+<p class="etat" data-ptr-status role="status">Tirez la liste vers le bas</p>
+</section>
+<script src="pull.js"></script>
+<script>
+// Démo : trois annonces attendent « sur le serveur » ; ensuite, il n'y a honnêtement plus rien de neuf.
+const $ = (s) => document.querySelector(s), cree = (b, p = {}, ...e) => { const n = Object.assign(document.createElement(b), p); n.append(...e); return n; };
+const attente = [['table', 'Dîner à douze', 'Il reste trois places'], ['plat', 'La recette du jour', 'Œuf, tomates, basilic'], ['cuisine-apres', 'Une cuisine à partager', 'Maison des associations']];
+$('[data-pull-refresh]').addEventListener('pull-refresh', (e) => setTimeout(() => {
+  const a = attente.shift(); if (!a) return e.detail.done('Rien de nouveau, vous êtes à jour');
+  $('.ptr-list').prepend(cree('li', { className: 'rang neuve' }, cree('img', { src: `../squelettes/images/${a[0]}.svg`, alt: '', width: 900, height: 600 }), cree('span', {}, cree('b', { textContent: a[1] }), cree('small', { textContent: a[2] }))));
+  e.detail.done('1 nouvelle annonce');
+}, 900));
+</script>
 </body>
 </html>

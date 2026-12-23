@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Barre à logo central</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sq" data-snippet>
+<div class="barre trois"><nav class="liens grand" aria-label="Principale"><a href="#" aria-current="page">Assises</a><a href="#">Tables</a><a href="#">Luminaires</a></nav><button class="rond petit" type="button" data-ouvre="m2" aria-expanded="false" aria-controls="m2" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="#">Maison Orme</a><div class="bouts"><a class="rond" href="#" aria-label="Chercher"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 16l4 4"/></svg></a><a class="rond" href="#" aria-label="Mon compte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a></div></div>
+<nav class="volet petit" id="m2" aria-label="Menu" hidden><a href="#" aria-current="page">Assises</a><a href="#">Tables</a><a href="#">Luminaires</a><a href="#">L’atelier</a><a href="#">Contact</a></nav>
+<div class="page"><div><h2>La chaise 04, faite pour durer</h2><p>Chêne massif et tissu remplaçable.</p></div><img class="vis" src="../images/chaise.svg" alt="" width="900" height="600"></div>
+</header>
+<script src="script.js"></script>
+<script type="application/json" id="suite">{"Tables": ["La grande Orme", "Douze couverts, deux rallonges, une seule planche.", "table"], "Luminaires": ["La lampe Dôme", "Une lumière douce, juste au-dessus des assiettes.", "table"], "L’atelier": ["Poussez la porte le jeudi", "On vous montre comment naît une chaise.", "poterie"], "Contact": ["12 rue du Four, Vauclair", "Du mardi au samedi, 10 h à 19 h.", "plan"], "Chercher": ["Que cherchez-vous ?", "Les trois demandes les plus fréquentes.", ["Chaise 04", "Grande Orme", "Lampe Dôme"]]}</script>
+<script src="../../suite.js"></script>
+</body>
+</html>

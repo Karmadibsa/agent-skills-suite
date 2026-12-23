@@ -21,8 +21,8 @@ if errorlevel 1 (
   exit /b 1
 )
 
-where py >nul 2>nul && (set "SERVER=py -3 -m http.server %PORT% --bind 127.0.0.1 --directory "%ROOT%"" & goto run)
-where python >nul 2>nul && (set "SERVER=python -m http.server %PORT% --bind 127.0.0.1 --directory "%ROOT%"" & goto run)
+where py >nul 2>nul && (set "SERVER=py -3 "%~dp0scripts\servir.py" %PORT%" & goto run)
+where python >nul 2>nul && (set "SERVER=python "%~dp0scripts\servir.py" %PORT%" & goto run)
 where npx >nul 2>nul && (
   npx --no-install serve --version >nul 2>nul
   if not errorlevel 1 (

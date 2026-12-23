@@ -1,0 +1,23 @@
+/* Base commune aux squelettes : remplacez les variables --ui-* par celles de votre projet. */
+.sq { container-type: inline-size; background: var(--ui-surface, #fff); color: var(--ui-text, #1a1220); font: 400 16px/1.5 var(--ui-font-ui, system-ui, sans-serif); }
+.sq *, .sq *::before { box-sizing: border-box; } .sq :where(h1, h2, h3, p, ul, ol, dl, dd, form, address) { margin: 0; padding: 0; } .sq :where(ul, ol) { list-style: none; } .sq address { font-style: normal; } .sq a { color: inherit; }
+.sq :where(h1, h2, h3) { font-family: var(--ui-font-display, inherit); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.sq :is(button, input) { font: inherit; color: inherit; } .sq button { cursor: pointer; } .sq :focus-visible { outline: 3px solid var(--ui-accent, #c93510); outline-offset: 2px; }
+.sq .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 2px solid var(--ui-accent, #c93510); border-radius: var(--ui-radius-m, 14px); background: var(--ui-accent, #c93510); color: var(--ui-accent-text, #fff); font-weight: 700; text-decoration: none; }
+.sq .btn.sec { background: none; color: inherit; border-color: currentColor; }
+.sq .vis { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--ui-radius-l, 22px); }
+
+.pied { padding: clamp(28px, 5cqi, 64px) clamp(18px, 4cqi, 48px); background: var(--ui-text, #1a1220); color: var(--ui-on-text, #fff); display: grid; gap: 28px; }
+.pied h2 { font-size: clamp(26px, 4.4cqi, 48px); }
+.pied h3 { font-size: 18px; margin-bottom: 6px; }
+.sq .pied ul a, .fine a { display: inline-block; padding: 9px 0; text-decoration: none; }
+.sq .pied a:hover { text-decoration: underline; }
+.fine { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center; font-size: 15px; }
+.fine span { margin-right: auto; padding: 9px 0; }
+.adr { display: grid; gap: 20px; }
+.sq .adr a { display: inline-block; padding: 8px 0; }
+.pied .img { color: inherit; background: color-mix(in srgb, currentColor 16%, transparent); }
+@container (min-width: 560px) { .adr { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 860px) { .adr { grid-template-columns: 1fr 1fr 1fr 1.6fr; } }
+.adr .vis { height: 100%; min-height: 150px; }
+.pied .fine { border-top: 1.5px solid color-mix(in srgb, currentColor 30%, transparent); padding-top: 14px; }

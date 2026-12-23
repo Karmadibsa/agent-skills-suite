@@ -2,7 +2,7 @@
   --srch-muted: var(--ui-muted, light-dark(#46525A, #B9C5CC));
   --srch-line: var(--ui-line, light-dark(rgba(17,22,26,.12), rgba(255,255,255,.13)));
   --srch-accent: var(--ui-accent, light-dark(#C82323, #EAB86B));
-  --srch-ground: light-dark(#D3DECF, #243A35);
+  --srch-ground: var(--ui-well, light-dark(#D3DECF, #243A35));
   width: min(100%, 56rem);
   align-self: start;
   display: grid;

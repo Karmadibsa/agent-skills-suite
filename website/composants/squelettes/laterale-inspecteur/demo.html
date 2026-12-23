@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Squelette : Inspecteur à droite</title>
+<script>document.documentElement.dataset.theme = new URLSearchParams(location.search).get('theme') || '';</script>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../demo.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sq" data-snippet>
+<div class="appli insp">
+<div class="page"><button type="button" class="objet sel" aria-pressed="true" data-nom="Affiche du festival" data-largeur="400" data-opacite="100"><img class="vis" src="../images/concert.svg" alt="L’affiche sélectionnée" width="900" height="600"></button></div>
+<aside class="cote" aria-label="Propriétés"><h3>Propriétés</h3><label for="i1">Nom</label><input class="champ" id="i1" value="Affiche du festival"><label for="i2">Largeur</label><input class="champ" id="i2" type="number" value="400"><label for="i3">Opacité</label><input id="i3" type="range" value="100"><button class="btn sec" type="button" id="dupliquer">Dupliquer</button></aside>
+</div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

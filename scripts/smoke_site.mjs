@@ -41,10 +41,9 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 // Les démos viennent du catalogue (même lecture que scripts/check_components.py)
-const catalogText = await readFile(join(ROOT, 'composants', 'catalog.js'), 'utf8');
-const json = catalogText.slice(catalogText.indexOf('window.COMPONENT_CATALOG =') + 'window.COMPONENT_CATALOG ='.length).trim().replace(/;\s*$/, '');
-const demos = JSON.parse(json).filter((c) => c.status === 'ready').map((c) => `/composants/${c.slug}/demo.html`);
-const pages = ['/', '/connaissances/', '/composants/', '/composants/#bar-chart', '/composants/#da-neo-brutalism', '/connaissances/#loi-fitts-pouce', '/mentions-legales.html', ...demos];
+const lire = async (f) => { const t = await readFile(join(ROOT, 'composants', f), 'utf8'); return JSON.parse(t.slice(t.indexOf(' = [') + 3).trim().replace(/;\s*$/, '')); };
+const demos = [...await lire('catalog.js'), ...await lire('squelettes.js')].filter((c) => c.status === 'ready').map((c) => `/composants/${c.slug}/demo.html`);
+const pages = ['/', '/connaissances/', '/composants/', '/composants/#bar-chart', '/composants/#famille-hero', '/composants/#squelettes/laterale-repliable', '/connaissances/#loi-fitts-pouce', '/connaissances/#pour-accueillir', '/mentions-legales.html', ...demos];
 
 const browser = await chromium.launch(process.env.SMOKE_CHANNEL ? { channel: process.env.SMOKE_CHANNEL } : {});
 if (['--flows', '--charts', '--knowledge'].some((arg) => process.argv.includes(arg))) {
@@ -69,11 +68,13 @@ if (['--flows', '--charts', '--knowledge'].some((arg) => process.argv.includes(a
 }
 const failures = [];
 let runs = 0;
+// Six pages à la fois : même contrôle, six fois moins d'attente.
+const parSix = async (liste, f) => { const file = [...liste]; await Promise.all(Array.from({ length: 6 }, async () => { while (file.length) await f(file.shift()); })); };
 
 for (const reducedMotion of ['no-preference', 'reduce']) {
   for (const viewport of [{ width: 1280, height: 800 }, { width: 375, height: 812 }]) {
     const context = await browser.newContext({ viewport, reducedMotion });
-    for (const path of pages) {
+    await parSix(pages, async (path) => {
       const page = await context.newPage();
       const errors = [];
       page.on('pageerror', (e) => errors.push(`exception : ${e.message}`));
@@ -100,7 +101,7 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
       }
       runs++;
       await page.close();
-    }
+    });
     await context.close();
   }
 }
@@ -108,7 +109,7 @@ for (const reducedMotion of ['no-preference', 'reduce']) {
 // Largeurs intermédiaires : la barre du haut et la mise en page tiennent de 320 px (WCAG 1.4.10) à l'écran large
 const sitePages = pages.filter((p) => !p.includes('/demo.html'));
 const sweep = [320, 600, 768, 901, 1024, 1180];
-for (const width of sweep) {
+await parSix(sweep, async (width) => {
   const page = await browser.newPage({ viewport: { width, height: 800 } });
   for (const path of sitePages) {
     await page.goto(base + path, { waitUntil: 'load' });
@@ -117,7 +118,7 @@ for (const width of sweep) {
     runs++;
   }
   await page.close();
-}
+});
 await browser.close();
 server.close();
 
