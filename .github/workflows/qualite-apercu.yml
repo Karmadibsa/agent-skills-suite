@@ -61,4 +61,5 @@ jobs:
           if not r.get("grade") or r.get("score") is None:
               sys.exit("EcoIndex n'a rendu aucune note")
           print(f"EcoIndex : {r['grade']} ({r['score']}/100), {r['nodes']} éléments, {r['requests']} requêtes, {r['size']:.0f} ko. Source : ecoindex.fr")
+          print("Sur un aperçu, la barre d'outils Netlify compte dans la mesure : la note du site publié peut être meilleure.")
           PY
