@@ -56,6 +56,7 @@ SYNC_FILES = {
         "04-performance-eco-conception", "05-juridique", "06-qualite-mise-en-ligne", "07-reprise-projet")},
     "scripts/porte.py": "skills/start-here/assets/portes/porte.py",
     "scripts/hook_deploiement.py": "skills/start-here/assets/portes/hook_deploiement.py",
+    "scripts/hook_envoi.py": "skills/start-here/assets/portes/hook_envoi.py",
     "scripts/hook_validation.py": "skills/start-here/assets/portes/hook_validation.py",
 }
 

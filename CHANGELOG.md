@@ -4,6 +4,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Hook contre les fuites** (`start-here` 1.14.0) : `hook_envoi.py`, facultatif, bloque dans Claude Code un commit ou un `git push` qui contient une clé secrète reconnaissable ou un fichier privé, même effacé depuis dans l'historique non envoyé.
+
 - **Sécurité du dépôt** :
   - `SECURITY.md` : comment signaler une faille en privé ;
   - actions GitHub figées par SHA, mises à jour proposées une fois par mois par Dependabot ;

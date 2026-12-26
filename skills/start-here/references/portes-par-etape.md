@@ -34,10 +34,11 @@ Si le script ne peut pas tourner (Python absent), le dire et tenir le même tabl
 
 ## Hooks facultatifs (Claude Code)
 
-Deux scripts de `assets/portes/`, à n'installer qu'avec l'accord du responsable. Sans dossier `.portes/`, ils ne font rien.
+Trois scripts de `assets/portes/`, à n'installer qu'avec l'accord du responsable. Sans dossier `.portes/`, les deux premiers ne font rien ; le troisième marche dans tout dépôt Git.
 
 - **`hook_deploiement.py`** bloque une mise en ligne si la porte 6 n'est pas franchie.
 - **`hook_validation.py`** demande confirmation avant d'écrire une décision humaine.
+- **`hook_envoi.py`** bloque un commit ou un `git push` qui contient une clé secrète ou un fichier privé.
 
 ### Mise en ligne
 
@@ -70,6 +71,12 @@ Ajouter à `.claude/settings.json` du projet, sans effacer les hooks présents (
             "command": "python",
             "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_validation.py"],
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "python",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_envoi.py"],
+            "timeout": 60
           }
         ]
       }
@@ -96,6 +103,19 @@ La confirmation apparaît quand l'assistant valide un point au nom de quelqu'un,
 
 - Sans personne pour répondre (`claude -p`), l'écriture est refusée.
 - **Limites** : la confirmation montre que quelqu'un a cliqué, pas que c'était la personne nommée. Un script qui modifie l'état sans nommer `.portes`, un connecteur MCP ou le retrait du hook dans les réglages lui échappent.
+
+### Clés secrètes et fichiers privés
+
+Au commit, `hook_envoi.py` lit ce qui va être enregistré. Au `git push`, il lit tous les commits que le dépôt distant n'a pas encore : une clé effacée ensuite reste lisible dans l'historique. Il bloque :
+
+- une clé reconnaissable (Anthropic, OpenAI, GitHub, AWS, Google, Slack, Stripe, npm, clé privée, adresse de base de données avec mot de passe) ;
+- un fichier sensible (`.env`, `*.pem`, `*.key`, `.claude/settings.local.json`…) ou un fichier de `.gitignore` ajouté de force ;
+- un chemin de `.claude/prive.txt` : un par ligne, `dossier/` ou motif, `!chemin` pour une exception. Changer cette liste demande une confirmation.
+
+Après un blocage : expliquer au responsable sans recopier la clé, la retirer, et la **remplacer** chez le fournisseur si elle a déjà été partagée. Ne pas réécrire l'historique sans son accord.
+
+- **Vérifier l'installation** : dans un dépôt de test, forcer l'ajout d'un fichier `.env` fictif et demander un commit ; il doit être refusé.
+- **Limites** : un mot de passe ordinaire, une donnée personnelle ou une clé de format inconnu passent. Rien n'est contrôlé hors de Claude Code, par un connecteur, dans une image, ou dans un texte publié sans Git (issue, gist). Compléter par la protection des secrets de GitHub.
 
 ## Ordre
 
