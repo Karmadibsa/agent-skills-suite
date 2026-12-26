@@ -6,6 +6,9 @@ on:
       url:
         description: "URL de la prévisualisation Netlify (https://deploy-preview-N--site.netlify.app)"
         required: true
+defaults:
+  run:
+    shell: bash # avec pipefail
 permissions:
   contents: read
 jobs:
@@ -29,10 +32,34 @@ jobs:
           runs: 3
           uploadArtifacts: true
           temporaryPublicStorage: false
-      - name: "EcoIndex (outil et options à vérifier à la première exécution, [N6])"
-        continue-on-error: true
+  ecoindex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Vérifier que l'adresse est bien une prévisualisation Netlify
         env:
           URL: ${{ inputs.url }}
         run: |
-          python -m pip install ecoindex_cli==2.32.0
-          ecoindex-cli analyze --url "$URL" --no-interaction || echo "EcoIndex non concluant : voir docs/socle-commun.md"
+          motif='^https://deploy-preview-[0-9]+--[a-z0-9-]+\.netlify\.app(/[A-Za-z0-9._~/%-]*)?$'
+          [[ "$URL" =~ $motif ]] || { echo "::error::Adresse refusée : attendu https://deploy-preview-N--site.netlify.app"; exit 1; }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12" # ecoindex_cli refuse Python 3.13 et plus
+      - name: Installer l'outil officiel et son navigateur
+        run: |
+          python -m pip install --quiet ecoindex_cli==2.32.0
+          python -m camoufox fetch
+      - name: Mesurer
+        env:
+          URL: ${{ inputs.url }}
+        run: ecoindex-cli analyze --url "$URL" --no-interaction --max-workers 1 --export-format json --output-file "$RUNNER_TEMP/ecoindex.json"
+      - name: Afficher la note (échoue s'il n'y en a pas)
+        run: |
+          python - "$RUNNER_TEMP/ecoindex.json" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          r = json.load(open(sys.argv[1], encoding="utf-8"))[0]
+          if not r.get("grade") or r.get("score") is None:
+              sys.exit("EcoIndex n'a rendu aucune note")
+          print(f"EcoIndex : {r['grade']} ({r['score']}/100), {r['nodes']} éléments, {r['requests']} requêtes, {r['size']:.0f} ko. Source : ecoindex.fr")
+          print("Sur un aperçu, la barre d'outils Netlify compte dans la mesure : la note du site publié peut être meilleure.")
+          PY
