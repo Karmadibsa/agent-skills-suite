@@ -1,14 +1,28 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
 import { chromium } from 'playwright';
+
+// Le brouillon est servi en http : ouvert en file://, Chromium ne relit pas toujours sessionStorage après un
+// rechargement (mesuré sur GitHub le 26 décembre 2026 : 19 pertes sur 581, contre 0 sur 580 en http).
+const brouillon=await readFile(new URL('../skills/ux-forms-navigation/assets/exemples/brouillon.html',import.meta.url));
+const serveur=createServer((req,res)=>{ res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}); res.end(brouillon); });
+await new Promise(r=>serveur.listen(0,'127.0.0.1',r));
+const adresse=`http://127.0.0.1:${serveur.address().port}/`;
 
 const browser=await chromium.launch(process.env.SMOKE_CHANNEL ? {channel:process.env.SMOKE_CHANNEL} : {});
 try {
   for(const reducedMotion of ['reduce','no-preference']){
-    const page=await browser.newPage({offline:true,reducedMotion,viewport:{width:320,height:760}});
-    page.setDefaultTimeout(4500);
     const errors=[];
-    page.on('pageerror',e=>errors.push(e.message));
-    page.on('console',m=>{ if(m.type()==='error') errors.push(m.text()); });
+    const ouvrirPage=async offline=>{
+      const p=await browser.newPage({offline,reducedMotion,viewport:{width:320,height:760}});
+      p.setDefaultTimeout(4500);
+      p.on('pageerror',e=>errors.push(e.message));
+      p.on('console',m=>{ if(m.type()==='error') errors.push(m.text()); });
+      return p;
+    };
+    const horsLigne=await ouvrirPage(true);
+    let page=horsLigne;
     const open=async (skill,file)=>{
       await page.goto(new URL('../skills/'+skill+'/assets/exemples/'+file+'.html',import.meta.url).href);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
@@ -24,7 +38,10 @@ try {
     assert.deepEqual(await page.locator('ul span').allTextContents(),['Affiches','Affiches']);
     assert.ok(await page.locator('#etat').evaluate(n=>n===document.activeElement));
 
-    await open('ux-forms-navigation','brouillon');
+    page=await ouvrirPage(false);
+    page.on('request',r=>{ if(!r.url().startsWith(adresse)) errors.push('appel externe : '+r.url()); });
+    await page.goto(adresse);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
     await press('.primary');
     assert.equal(await page.getAttribute('#titre','aria-invalid'),'true');
     await page.fill('#titre','La rentrée des ateliers');
@@ -44,6 +61,8 @@ try {
     await page.locator('#annuler').waitFor({state:'hidden'});
     await page.reload();
     assert.equal(await page.inputValue('#titre'),'');
+    await page.close();
+    page=horsLigne;
 
     await open('ux-motion-design','interruption');
     const continuity=await page.evaluate(()=>{
@@ -77,4 +96,4 @@ try {
     console.log('Décision, brouillon, interruption et trace-waterfall au clavier · 320 px · '+reducedMotion);
     await page.close();
   }
-} finally { await browser.close(); }
+} finally { await browser.close(); serveur.close(); }
