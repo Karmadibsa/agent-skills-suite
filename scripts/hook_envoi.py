@@ -1,0 +1,354 @@
+#!/usr/bin/env python3
+"""Hook Claude Code (PreToolUse) : bloque un commit ou un `git push` qui contient une clé secrète ou un fichier privé.
+
+Contrôle, au commit, ce qui va être enregistré ; à l'envoi, tous les commits que le dépôt distant n'a pas encore
+(une clé ajoutée puis effacée reste lisible dans l'historique). Bloque :
+- une clé reconnaissable (Anthropic, OpenAI, GitHub, AWS, Google, Slack, Stripe, npm, clé privée, adresse avec mot de passe) ;
+- un fichier sensible (.env, *.pem, *.key, id_rsa, .claude/settings.local.json...) ;
+- un nouveau fichier que .gitignore écarte, donc ajouté de force ;
+- un chemin listé dans .claude/prive.txt (un par ligne ; « dossier/ » ou motif ; « !chemin » pour une exception).
+
+Changer .claude/prive.txt demande une confirmation. Si Git ne répond pas, la question est posée au lieu de laisser passer.
+La valeur trouvée n'est jamais affichée en entier. Marche sans dossier .portes/.
+Installation et limites : fiche portes-par-etape de start-here. Code 2 = commande bloquée.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+from fnmatch import fnmatch
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from hook_deploiement import GESTIONNAIRES, SHELLS, _nettoyer, _nom, _script, segments  # noqa: E402
+
+LISTE = ".claude/prive.txt"
+LECTURE = {"cat", "ls", "grep", "rg", "head", "tail", "less", "wc", "diff", "test", "echo", "type", "get-content", "gc", "select-string", "test-path"}
+GIT_LECTURE = {"add", "commit", "status", "diff", "log", "show", "ls-files", "check-ignore", "blame", "grep"}
+COURANTES = GIT_LECTURE | {"push", "pull", "fetch", "switch", "checkout", "branch", "merge", "rebase", "restore", "reset", "stash", "rev-parse", "remote", "config"}
+SECRETS = [
+    ("clé Anthropic", re.compile(r"\bsk-ant-[\w-]{20,}")),
+    ("clé OpenAI", re.compile(r"\bsk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]*[A-Za-z0-9]{20,}")),
+    ("jeton GitHub", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_\w{40,})")),
+    ("clé AWS", re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")),
+    ("clé Google", re.compile(r"\bAIza[\w-]{35}")),
+    ("jeton Slack", re.compile(r"\bxox[abeprs]-[\w-]{20,}")),
+    ("clé Stripe", re.compile(r"\b[sr]k_live_[A-Za-z0-9]{20,}")),
+    ("jeton npm", re.compile(r"\bnpm_[A-Za-z0-9]{36}\b")),
+    ("clé privée", re.compile(r"-----BEGIN (?:[A-Z]+ )*PRIVATE KEY(?: BLOCK)?-----")),
+    ("mot de passe dans une adresse", re.compile(r"\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis|amqp)://[^\s:/@\"']+:[^\s@/\"'<>{}$]{6,}@(?!localhost|127\.0\.0\.1)[\w.-]+")),
+]
+FACTICE = re.compile(r"example|exemple|fictif|factice|placeholder|redacted|changeme|x{6,}|0{8,}|1234567|user:password@|user:motdepasse@", re.I)
+SENSIBLES = (".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "id_rsa", "id_ed25519", "id_ecdsa", ".netrc", "settings.local.json")
+MODELES = ("*.example", "*.sample", "*.template", "*.exemple", "*.dist")
+
+
+class GitMuet(Exception):
+    """Git n'a pas répondu : impossible de contrôler."""
+
+
+def git(dossier: Path, *args: str, entree: str | None = None, codes: tuple = (0,)) -> str:
+    try:
+        r = subprocess.run(["git", "-c", "core.quotePath=false", "-C", str(dossier), *args], capture_output=True, timeout=15,
+                           input=None if entree is None else entree.encode("utf-8"))
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise GitMuet(type(e).__name__) from e
+    if r.returncode not in codes:
+        raise GitMuet(r.stderr.decode("utf-8", "replace").strip().split("\n")[0][:160])
+    return r.stdout.decode("utf-8", "replace")
+
+
+def _liste(racine: Path) -> tuple[list[str], list[str]]:
+    f = racine / LISTE
+    lignes = [x.strip().replace("\\", "/") for x in f.read_text(encoding="utf-8-sig").splitlines()] if f.is_file() else []
+    lignes = [x for x in lignes if x and not x.startswith("#")]
+    return [x for x in lignes if not x.startswith("!")], [x[1:] for x in lignes if x.startswith("!")]
+
+
+def _dans(chemin: str, motifs: list[str]) -> bool:
+    c = chemin.lower()
+    for m in (m.lower().lstrip("/") for m in motifs):
+        if not m.endswith("/"):
+            trouve = fnmatch(c, m) or ("/" not in m and fnmatch(c.rsplit("/", 1)[-1], m))
+        else:  # « prive/ » vaut partout, « docs/prive/ » depuis la racine, comme dans .gitignore
+            trouve = f"/{m}" in f"/{c}" if m.count("/") == 1 else c.startswith(m)
+        if trouve:
+            return True
+    return False
+
+
+def fichiers_prives(racine: Path, touches: set[str], nouveaux: set[str]) -> list[str]:
+    """Fichiers à ne pas publier. « nouveaux » : ceux qui entrent dans Git, comparés aussi à .gitignore."""
+    prives, exceptions = _liste(racine)
+    ignores: set[str] = set()
+    if nouveaux:
+        ignores = set(git(racine, "check-ignore", "--no-index", "--stdin", "-z", entree="\0".join(sorted(nouveaux)) + "\0", codes=(0, 1)).split("\0"))
+    out = []
+    for c in sorted(touches | nouveaux):
+        nom = c.rsplit("/", 1)[-1].lower()
+        if _dans(c, exceptions):
+            continue
+        if _dans(c, prives):
+            out.append(f"{c} : chemin privé ({LISTE})")
+        elif any(fnmatch(nom, s) for s in SENSIBLES) and not any(fnmatch(nom, m) for m in MODELES):
+            out.append(f"{c} : fichier sensible")
+        elif c in ignores:
+            out.append(f"{c} : écarté par .gitignore, donc ajouté de force")
+    return out
+
+
+def secrets(texte: str, ou: str) -> list[str]:
+    out = []
+    for nom, motif in SECRETS:
+        for m in motif.finditer(texte):
+            v = m.group(0)
+            if FACTICE.search(v) or (nom != "clé privée" and len(set(v)) < 10):
+                continue
+            debut = "" if nom in ("clé privée", "mot de passe dans une adresse") else f" ({v[:6]}…)"
+            out.append(f"{ou} : {nom}{debut}")
+    return out
+
+
+def secrets_diff(diff: str, racine: Path) -> list[str]:
+    """Clés dans les lignes ajoutées d'un diff produit avec -U0.
+
+    Une fusion a un diff combiné (« @@@ », une colonne par parent) : seule une ligne absente de tous les parents y est nouvelle.
+    """
+    exceptions, out, chemin, n, entete, colonnes = _liste(racine)[1], [], "", 0, False, 1
+    for ligne in diff.split("\n"):
+        if ligne.startswith(("diff --git ", "diff --cc ", "diff --combined ")):
+            entete = True
+        elif entete and ligne.startswith("+++ "):
+            chemin = ligne[4:].strip().strip('"').removeprefix("b/")
+        elif ligne.startswith("@@"):
+            m, entete = re.search(r"\+(\d+)", ligne), False
+            n, colonnes = int(m.group(1)) if m else 0, len(ligne) - len(ligne.lstrip("@")) - 1
+        elif not entete and ligne and "-" not in ligne[:colonnes] and set(ligne[:colonnes]) <= {"+", " "}:
+            if ligne[:colonnes] == "+" * colonnes and not _dans(chemin, exceptions):
+                out += secrets(ligne[colonnes:], f"{chemin}, ligne {n}")
+            n += 1
+    return out
+
+
+DIFF = ("-U0", "--no-color", "--no-ext-diff", "--no-textconv", "--src-prefix=a/", "--dst-prefix=b/")
+
+
+def _z(texte: str) -> set[str]:
+    return {x for x in texte.split("\0") if x.strip()}
+
+
+def ajouts(racine: Path, dossier: Path, args: list[str]) -> set[str]:
+    """Fichiers qu'un `git add` de la même commande ajouterait (simulation, rien n'est modifié)."""
+    try:
+        simple = [a for a in args if a not in ("-v", "--verbose", "-p", "--patch", "-i", "-q")]
+        return set(re.findall(r"^add '(.*)'$", git(dossier, "add", "-n", *simple), re.M))
+    except GitMuet:  # variable du shell, fichier pas encore créé : prendre tout ce qui a changé
+        return _z(git(racine, "ls-files", "-mo", "--exclude-standard", "-z"))
+
+
+def controle_commit(dossier: Path, args: list[str], ajoutes: set[str]) -> list[str]:
+    racine = Path(git(dossier, "rev-parse", "--show-toplevel").strip())
+    touches = _z(git(racine, "diff", "--cached", "--name-only", "--diff-filter=ACMRT", "-z"))
+    nouveaux = _z(git(racine, "diff", "--cached", "--name-only", "--diff-filter=A", "-z"))
+    out = secrets_diff(git(racine, "diff", "--cached", *DIFF), racine)
+    if any(a == "--all" or re.fullmatch(r"-[a-zA-Z]*a[a-zA-Z]*", a) for a in args) or "--" in args or "-o" in args or "--only" in args:
+        ajoutes = ajoutes | _z(git(racine, "diff", "--name-only", "--diff-filter=ACMRT", "-z"))
+    if ajoutes:
+        suivis = _z(git(racine, "ls-files", "-z"))
+        connus, neufs = sorted(ajoutes & suivis), sorted(ajoutes - suivis)
+        if connus:
+            out += secrets_diff(git(racine, "diff", *DIFF), racine)
+        exceptions = _liste(racine)[1]
+        for c in neufs:
+            f = racine / c
+            if f.is_file() and f.stat().st_size < 5_000_000 and not _dans(c, exceptions):
+                for n, ligne in enumerate(f.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
+                    out += secrets(ligne, f"{c}, ligne {n}")
+        touches, nouveaux = touches | ajoutes, nouveaux | set(neufs)
+    return fichiers_prives(racine, touches, nouveaux) + out
+
+
+def _sources(racine: Path, refs: list[str], depot: str, reglages: list[str]) -> list[str]:
+    """Branches réellement envoyées : celles de la commande, sinon celles des réglages Git, sinon la branche courante."""
+    lire = lambda cle: git(racine, *reglages, "config", "--get-all", cle, codes=(0, 1)).split()  # noqa: E731
+    if not refs:
+        if lire(f"remote.{depot}.mirror")[-1:] == ["true"]:
+            return ["--branches", "--tags"]
+        refs = lire(f"remote.{depot}.push")
+        if not refs and lire("push.default")[-1:] == ["matching"]:
+            refs = [":"]
+        if not refs:
+            return ["HEAD"]
+    out = []
+    for r in refs:
+        r = r.lstrip("+")
+        source = r.split(":")[0]
+        if r == ":":
+            out.append("--branches")
+        elif "*" in source:
+            out.append(f"--glob={source}")
+        elif source and source != "tag" and not source.startswith("^"):
+            out.append(source)
+    return out
+
+
+def controle_push(dossier: Path, args: list[str], reglages: list[str]) -> list[str]:
+    if {"--dry-run", "-n", "--delete", "-d", "--help", "-h"} & set(args):
+        return []
+    racine = Path(git(dossier, "rev-parse", "--show-toplevel").strip())
+    libres, i, depot = [], 0, None
+    while i < len(args):
+        if args[i] in ("-o", "--push-option", "--repo", "--receive-pack", "--exec"):
+            depot = args[i + 1] if args[i] == "--repo" and i + 1 < len(args) else depot
+            i += 1
+        elif not args[i].startswith("-"):
+            libres.append(args[i])
+        i += 1
+    distants = git(racine, "remote").split()
+    if libres:
+        depot = libres[0]
+    if not depot:
+        branche = git(racine, "branch", "--show-current").strip()
+        for cle in (f"branch.{branche}.pushRemote", "remote.pushDefault", f"branch.{branche}.remote"):
+            depot = depot or git(racine, "config", "--get", cle, codes=(0, 1)).strip()
+        depot = depot or "origin"
+    sources = _sources(racine, libres[1:], depot, reglages)
+    if not sources and "--tags" not in args:  # « :branche » : suppression
+        return []
+    if {"--all", "--mirror", "--branches"} & set(args):
+        sources = ["--branches", "--tags"]
+    elif "--tags" in args or "--follow-tags" in args:
+        sources = [*sources, "--tags"]
+    portee = [*sources]
+    if depot in distants:
+        portee += ["--not", f"--remotes={depot}"]
+    portee.append("--")
+    portee.insert(0, "--cc")  # sans quoi git log ne montre rien pour un commit de fusion
+    touches = _z(git(racine, "log", "--format=", "--name-only", "--diff-filter=ACMRT", "-z", *portee))
+    nouveaux = _z(git(racine, "log", "--format=", "--name-only", "--diff-filter=A", "-z", *portee))
+    out = fichiers_prives(racine, {c.strip("\n") for c in touches}, {c.strip("\n") for c in nouveaux})
+    out += secrets_diff(git(racine, "log", "--format=", "-p", *DIFF, *portee), racine)
+    return out + secrets(git(racine, "log", "--format=%B", *portee), "message de commit")
+
+
+def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[str], str]:
+    """Problèmes trouvés et étape concernée (« commit » ou « envoi »)."""
+    out, etape, ajoutes = [], "", {}
+    for brut in segments(commande) if profondeur < 4 else []:
+        mots = _nettoyer(brut)
+        if not mots:
+            continue
+        n, args = _nom(mots[0]), mots[1:]
+        if n in ("cd", "pushd", "set-location", "sl") and args:
+            cible = dossier / os.path.expanduser(args[-1])
+            dossier = cible if cible.is_dir() else dossier
+        elif n in SHELLS:
+            for i, a in enumerate(args[:-1]):
+                if re.fullmatch(r"-\w*c|-command|/c", a.lower()):
+                    r, e = controler(" ".join(args[i + 1:]) if n in ("cmd", "pwsh", "powershell") else args[i + 1], dossier, profondeur + 1)
+                    out, etape = out + r, e or etape
+                    break
+        elif n in GESTIONNAIRES:
+            libres = [a for a in args if not a.startswith("-")]
+            nom = libres[1] if libres[:1] in (["run"], ["run-script"]) and len(libres) > 1 else (libres or [""])[0]
+            corps = _script(nom, dossier) if nom else None
+            if corps:
+                r, e = controler(corps, dossier, profondeur + 1)
+                out, etape = out + r, e or etape
+        elif n == "git":
+            ici, reglages = dossier, []
+            while args and args[0].startswith("-"):
+                option = args.pop(0)
+                if option in ("-C", "-c", "--git-dir", "--work-tree") and args:
+                    v = args.pop(0)
+                    ici = ici / v if option == "-C" else ici
+                    reglages += [option, v] if option == "-c" else []
+            sous, reste = (args[0], args[1:]) if args else ("", [])
+            if re.fullmatch(r"[\w-]+", sous) and sous not in COURANTES:
+                alias = git(ici, *reglages, "config", "--get", f"alias.{sous}", codes=(0, 1, 128)).strip()
+                if alias:
+                    suite = " ".join(shlex.quote(a) for a in reste)
+                    r, e = controler(f"{alias[1:]} {suite}" if alias.startswith("!") else f"git {alias} {suite}", ici, profondeur + 1)
+                    out, etape = out + r, e or etape
+                    continue
+            if sous == "add":
+                racine = Path(git(ici, "rev-parse", "--show-toplevel").strip())
+                ajoutes.setdefault(racine, set()).update(ajouts(racine, ici, reste))
+            elif sous == "commit" and "--dry-run" not in reste:
+                racine = Path(git(ici, "rev-parse", "--show-toplevel").strip())
+                r = controle_commit(ici, reste, ajoutes.get(racine, set()))
+                out, etape = out + r, etape or ("commit" if r else "")
+            elif sous == "push":
+                r = controle_push(ici, reste, reglages)
+                out, etape = out + r, "envoi" if r else etape
+    return list(dict.fromkeys(out)), etape
+
+
+def change_liste(outil: str, params: dict) -> bool:
+    if outil in ("Write", "Edit", "MultiEdit"):
+        return str(params.get("file_path") or "").replace("\\", "/").lower().endswith(LISTE)
+    texte = str(params.get("command") or "")
+    if "prive.txt" not in texte.lower():
+        return False
+    for brut in segments(texte):
+        mots = _nettoyer(brut)
+        ligne = " ".join(mots)
+        if not mots or "prive.txt" not in ligne.lower():
+            continue
+        if _nom(mots[0]) == "git":  # sous-commande, après les options globales
+            sous = re.sub(r"^\S+(?:\s+(?:-[Cc]\s+\S+|--?[\w-]+(?:=\S+)?))*\s*", "", ligne).split(" ")[0]
+            lecture = sous in GIT_LECTURE
+        else:
+            lecture = _nom(mots[0]) in LECTURE
+        if ">" in ligne or not lecture:
+            return True
+    return False
+
+
+def demander(texte: str) -> int:
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "ask",
+                                             "permissionDecisionReason": texte}}, ensure_ascii=False))
+    return 0
+
+
+def main() -> int:
+    for flux in (sys.stdout, sys.stderr):
+        if hasattr(flux, "reconfigure"):
+            flux.reconfigure(encoding="utf-8")
+    brut = ""
+    try:
+        brut = sys.stdin.buffer.read().decode("utf-8-sig")
+        entree = json.loads(brut)
+        outil, params = entree.get("tool_name"), entree.get("tool_input") or {}
+        if change_liste(outil, params):
+            return demander("Si tu acceptes : la liste des fichiers privés change, certains pourraient être envoyés sur GitHub. "
+                            f"Refuse si l'IA ne te l'a pas expliqué avant. — Fichier : {LISTE}")
+        if outil not in ("Bash", "PowerShell"):
+            return 0
+        trouve, etape = controler(str(params.get("command") or ""), Path(entree.get("cwd") or os.getcwd()))
+    except Exception as e:
+        if not re.search(r"\bgit\b.*\b(push|commit)\b", brut, re.S):  # sans rapport avec un envoi : ne pas gêner
+            return 0
+        return demander("Si tu acceptes : le commit ou l'envoi part sans contrôle des clés secrètes. Refuse en cas de doute. "
+                        f"— Le contrôle n'a pas pu se faire ({e or type(e).__name__})")
+    if not trouve:
+        return 0
+    lignes = [f"{'Envoi' if etape == 'envoi' else 'Commit'} bloqué : une clé secrète ou un fichier privé serait publié."]
+    lignes += [f"- {t}" for t in trouve[:10]] + ([f"- et {len(trouve) - 10} autre(s)"] if len(trouve) > 10 else [])
+    if etape == "envoi":
+        lignes.append("C'est déjà dans un commit local : effacer la ligne ne suffit pas, il faut la retirer de l'historique non envoyé. "
+                      "Demander l'accord du responsable avant de réécrire l'historique.")
+    else:
+        lignes.append("Retirer la clé du fichier (variable d'environnement) ou le fichier du commit (git restore --staged).")
+    lignes.append("Expliquer le problème au responsable en mots simples, sans recopier la clé. Une clé déjà partagée doit être remplacée. "
+                  f"Fausse alerte : proposer une exception « !chemin » dans {LISTE}. Ne pas contourner.")
+    print("\n".join(lignes), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

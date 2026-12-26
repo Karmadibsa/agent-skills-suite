@@ -26,6 +26,7 @@ def etapes(a):
         ("Tests du suivi des portes", [PY, "scripts/test_porte.py"], "python"),
         ("Tests du blocage des mises en ligne", [PY, "scripts/test_hook_deploiement.py"], "python"),
         ("Tests de la confirmation des décisions", [PY, "scripts/test_hook_validation.py"], "python"),
+        ("Tests du blocage des clés et fichiers privés", [PY, "scripts/test_hook_envoi.py"], "python"),
         ("Tests du contrôle des workflows GitHub", [PY, "scripts/test_check_actions.py"], "python"),
         ("Workflows GitHub (actions figées, commandes)", [PY, "scripts/check_actions.py"], "python"),
         ("Lots d'exemple (orchestrateur)", [PY, "scripts/check_lots.py", "skills/orchestrateur/assets/exemple-boutique-jeux/lots"], "python"),
