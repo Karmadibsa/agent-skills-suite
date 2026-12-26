@@ -8,6 +8,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
   - `SECURITY.md` : comment signaler une faille en privé ;
   - actions GitHub figées par SHA, mises à jour proposées une fois par mois par Dependabot ;
   - `qualite-apercu.yml` : l'adresse saisie ne peut plus exécuter de commande, et seules les prévisualisations Netlify sont acceptées ;
+  - `qualite-apercu.yml` : EcoIndex donne une vraie note, et le contrôle échoue s'il n'y en a pas ;
   - `scripts/check_actions.py` refuse le retour d'une action non figée, d'une valeur externe dans une commande ou d'un paquet sans version exacte.
 
 - **Portes : verts qui périment et blocage des mises en ligne** (`start-here` 1.13.0) :
