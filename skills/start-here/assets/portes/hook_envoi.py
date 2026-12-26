@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
 import subprocess
 import sys
 from fnmatch import fnmatch
@@ -27,6 +28,8 @@ from hook_deploiement import GESTIONNAIRES, SHELLS, _nettoyer, _nom, _script, se
 
 LISTE = ".claude/prive.txt"
 LECTURE = {"cat", "ls", "grep", "rg", "head", "tail", "less", "wc", "diff", "test", "echo", "type", "get-content", "gc", "select-string", "test-path"}
+GIT_LECTURE = {"add", "commit", "status", "diff", "log", "show", "ls-files", "check-ignore", "blame", "grep"}
+COURANTES = GIT_LECTURE | {"push", "pull", "fetch", "switch", "checkout", "branch", "merge", "rebase", "restore", "reset", "stash", "rev-parse", "remote", "config"}
 SECRETS = [
     ("clé Anthropic", re.compile(r"\bsk-ant-[\w-]{20,}")),
     ("clé OpenAI", re.compile(r"\bsk-(?!ant-)(?:proj-|svcacct-|admin-)?[A-Za-z0-9_-]*[A-Za-z0-9]{20,}")),
@@ -111,19 +114,22 @@ def secrets(texte: str, ou: str) -> list[str]:
 
 
 def secrets_diff(diff: str, racine: Path) -> list[str]:
-    """Clés dans les lignes ajoutées d'un diff produit avec -U0."""
-    exceptions, out, chemin, n, entete = _liste(racine)[1], [], "", 0, False
+    """Clés dans les lignes ajoutées d'un diff produit avec -U0.
+
+    Une fusion a un diff combiné (« @@@ », une colonne par parent) : seule une ligne absente de tous les parents y est nouvelle.
+    """
+    exceptions, out, chemin, n, entete, colonnes = _liste(racine)[1], [], "", 0, False, 1
     for ligne in diff.split("\n"):
-        if ligne.startswith("diff --git "):
+        if ligne.startswith(("diff --git ", "diff --cc ", "diff --combined ")):
             entete = True
         elif entete and ligne.startswith("+++ "):
             chemin = ligne[4:].strip().strip('"').removeprefix("b/")
         elif ligne.startswith("@@"):
             m, entete = re.search(r"\+(\d+)", ligne), False
-            n = int(m.group(1)) if m else 0
-        elif ligne.startswith("+") and not entete:
-            if not _dans(chemin, exceptions):
-                out += secrets(ligne[1:], f"{chemin}, ligne {n}")
+            n, colonnes = int(m.group(1)) if m else 0, len(ligne) - len(ligne.lstrip("@")) - 1
+        elif not entete and ligne and "-" not in ligne[:colonnes] and set(ligne[:colonnes]) <= {"+", " "}:
+            if ligne[:colonnes] == "+" * colonnes and not _dans(chemin, exceptions):
+                out += secrets(ligne[colonnes:], f"{chemin}, ligne {n}")
             n += 1
     return out
 
@@ -166,7 +172,31 @@ def controle_commit(dossier: Path, args: list[str], ajoutes: set[str]) -> list[s
     return fichiers_prives(racine, touches, nouveaux) + out
 
 
-def controle_push(dossier: Path, args: list[str]) -> list[str]:
+def _sources(racine: Path, refs: list[str], depot: str, reglages: list[str]) -> list[str]:
+    """Branches réellement envoyées : celles de la commande, sinon celles des réglages Git, sinon la branche courante."""
+    lire = lambda cle: git(racine, *reglages, "config", "--get-all", cle, codes=(0, 1)).split()  # noqa: E731
+    if not refs:
+        if lire(f"remote.{depot}.mirror")[-1:] == ["true"]:
+            return ["--branches", "--tags"]
+        refs = lire(f"remote.{depot}.push")
+        if not refs and lire("push.default")[-1:] == ["matching"]:
+            refs = [":"]
+        if not refs:
+            return ["HEAD"]
+    out = []
+    for r in refs:
+        r = r.lstrip("+")
+        source = r.split(":")[0]
+        if r == ":":
+            out.append("--branches")
+        elif "*" in source:
+            out.append(f"--glob={source}")
+        elif source and source != "tag" and not source.startswith("^"):
+            out.append(source)
+    return out
+
+
+def controle_push(dossier: Path, args: list[str], reglages: list[str]) -> list[str]:
     if {"--dry-run", "-n", "--delete", "-d", "--help", "-h"} & set(args):
         return []
     racine = Path(git(dossier, "rev-parse", "--show-toplevel").strip())
@@ -186,17 +216,18 @@ def controle_push(dossier: Path, args: list[str]) -> list[str]:
         for cle in (f"branch.{branche}.pushRemote", "remote.pushDefault", f"branch.{branche}.remote"):
             depot = depot or git(racine, "config", "--get", cle, codes=(0, 1)).strip()
         depot = depot or "origin"
-    sources = [s for s in (r.lstrip("+").split(":")[0] for r in libres[1:]) if s and s != "tag"]
-    if libres[1:] and not sources:  # « :branche » : suppression
+    sources = _sources(racine, libres[1:], depot, reglages)
+    if not sources and "--tags" not in args:  # « :branche » : suppression
         return []
     if {"--all", "--mirror", "--branches"} & set(args):
         sources = ["--branches", "--tags"]
     elif "--tags" in args or "--follow-tags" in args:
-        sources = (sources or ["HEAD"]) + ["--tags"]
-    portee = [*(sources or ["HEAD"])]
+        sources = [*sources, "--tags"]
+    portee = [*sources]
     if depot in distants:
         portee += ["--not", f"--remotes={depot}"]
     portee.append("--")
+    portee.insert(0, "--cc")  # sans quoi git log ne montre rien pour un commit de fusion
     touches = _z(git(racine, "log", "--format=", "--name-only", "--diff-filter=ACMRT", "-z", *portee))
     nouveaux = _z(git(racine, "log", "--format=", "--name-only", "--diff-filter=A", "-z", *portee))
     out = fichiers_prives(racine, {c.strip("\n") for c in touches}, {c.strip("\n") for c in nouveaux})
@@ -229,13 +260,21 @@ def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[s
                 r, e = controler(corps, dossier, profondeur + 1)
                 out, etape = out + r, e or etape
         elif n == "git":
-            ici = dossier
+            ici, reglages = dossier, []
             while args and args[0].startswith("-"):
                 option = args.pop(0)
                 if option in ("-C", "-c", "--git-dir", "--work-tree") and args:
                     v = args.pop(0)
                     ici = ici / v if option == "-C" else ici
+                    reglages += [option, v] if option == "-c" else []
             sous, reste = (args[0], args[1:]) if args else ("", [])
+            if re.fullmatch(r"[\w-]+", sous) and sous not in COURANTES:
+                alias = git(ici, *reglages, "config", "--get", f"alias.{sous}", codes=(0, 1, 128)).strip()
+                if alias:
+                    suite = " ".join(shlex.quote(a) for a in reste)
+                    r, e = controler(f"{alias[1:]} {suite}" if alias.startswith("!") else f"git {alias} {suite}", ici, profondeur + 1)
+                    out, etape = out + r, e or etape
+                    continue
             if sous == "add":
                 racine = Path(git(ici, "rev-parse", "--show-toplevel").strip())
                 ajoutes.setdefault(racine, set()).update(ajouts(racine, ici, reste))
@@ -244,7 +283,7 @@ def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[s
                 r = controle_commit(ici, reste, ajoutes.get(racine, set()))
                 out, etape = out + r, etape or ("commit" if r else "")
             elif sous == "push":
-                r = controle_push(ici, reste)
+                r = controle_push(ici, reste, reglages)
                 out, etape = out + r, "envoi" if r else etape
     return list(dict.fromkeys(out)), etape
 
@@ -257,7 +296,15 @@ def change_liste(outil: str, params: dict) -> bool:
         return False
     for brut in segments(texte):
         mots = _nettoyer(brut)
-        if mots and "prive.txt" in " ".join(mots).lower() and (">" in " ".join(mots) or _nom(mots[0]) not in LECTURE | {"git"}):
+        ligne = " ".join(mots)
+        if not mots or "prive.txt" not in ligne.lower():
+            continue
+        if _nom(mots[0]) == "git":  # sous-commande, après les options globales
+            sous = re.sub(r"^\S+(?:\s+(?:-[Cc]\s+\S+|--?[\w-]+(?:=\S+)?))*\s*", "", ligne).split(" ")[0]
+            lecture = sous in GIT_LECTURE
+        else:
+            lecture = _nom(mots[0]) in LECTURE
+        if ">" in ligne or not lecture:
             return True
     return False
 

@@ -88,6 +88,51 @@ class Envoi(unittest.TestCase):
         self.g("push", "-q")
         self.passe("git push")  # déjà sur le distant : plus rien à bloquer ici
 
+    def branche(self, nom, contenu):
+        self.g("switch", "-q", "-c", nom)
+        self.ecrire(f"{nom}.txt", contenu)
+        self.commit(nom)
+        self.g("switch", "-q", "main")
+
+    def test_cle_ajoutee_pendant_une_fusion(self):
+        self.branche("cote", "propre\n")
+        self.ecrire("b.txt", "b\n")
+        self.commit("b")
+        self.g("merge", "-q", "--no-commit", "--no-ff", "cote")
+        self.ecrire("a.txt", "bonjour\n" + CLE + "\n")
+        self.ecrire("neuf.txt", JETON + "\n")
+        self.ecrire("docs/prive/f.md", "x\n")
+        self.commit("fusion")
+        self.bloque("git push", "a.txt, ligne 2 : clé Anthropic", "neuf.txt, ligne 1 : jeton GitHub", "docs/prive/f.md")
+
+    def test_fusion_propre(self):
+        self.branche("cote", "propre\n")
+        self.ecrire("b.txt", "b\n")
+        self.commit("b")
+        self.g("merge", "-q", "--no-ff", "-m", "fusion", "cote")
+        self.passe("git push")
+
+    def test_branches_envoyees_par_reglage(self):
+        self.branche("release", CLE + "\n")
+        self.passe("git push")  # main seule est envoyée, elle est propre
+        self.passe("git push origin main")
+        for c in ("git push origin :", "git push origin 'refs/heads/*:refs/heads/*'", "git push origin release"):
+            self.bloque(c, "release.txt")
+        for cle, valeur in (("remote.origin.push", "refs/heads/release:refs/heads/release"), ("remote.origin.push", "+refs/heads/*:refs/heads/*"),
+                            ("remote.origin.push", ":"), ("push.default", "matching"), ("remote.origin.mirror", "true")):
+            self.g("config", cle, valeur)
+            self.bloque("git push", "release.txt")
+            self.g("config", "--unset", cle)
+        self.bloque("git -c push.default=matching push", "release.txt")
+
+    def test_alias_git(self):
+        self.g("config", "alias.envoie", "push origin")
+        self.g("config", "alias.tout", "!git add -A && git commit -m x")
+        self.ecrire("a.txt", CLE + "\n")
+        self.bloque("git tout", "a.txt, ligne 1")
+        self.commit("oups")
+        self.bloque("git envoie main", "a.txt, ligne 1")
+
     def test_autre_depot_distant(self):
         self.ecrire("a.txt", CLE + "\n")
         self.commit("oups")
@@ -116,10 +161,12 @@ class Envoi(unittest.TestCase):
 
     def test_changer_la_liste_demande(self):
         for r in (self.hook("", "Write", file_path=str(self.d / ".claude/prive.txt"), content="!a"),
-                  self.hook("echo '!a' >> .claude/prive.txt"), self.hook("rm .claude/prive.txt")):
+                  self.hook("echo '!a' >> .claude/prive.txt"), self.hook("rm .claude/prive.txt"),
+                  self.hook("git rm .claude/prive.txt"), self.hook("git -C . checkout HEAD~1 -- .claude/prive.txt")):
             self.assertEqual(r[0], 0)
             self.assertEqual(json.loads(r[2])["hookSpecificOutput"]["permissionDecision"], "ask")
-        self.passe("cat .claude/prive.txt")
+        for c in ("cat .claude/prive.txt", "git log -- .claude/prive.txt", "git diff .claude/prive.txt"):
+            self.passe(c)
 
     def test_faux_positifs(self):
         self.ecrire("doc.md", "\n".join(["AKIA" + "IOSFODNN7EXAMPLE", "sk-ant-" + "x" * 30, "postgres://user:password@db.example.org/x",
