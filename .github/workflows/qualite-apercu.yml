@@ -13,9 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Vérifier que l'adresse est bien une prévisualisation Netlify
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          motif='^https://deploy-preview-[0-9]+--[a-z0-9-]+\.netlify\.app(/[A-Za-z0-9._~/%-]*)?$'
+          [[ "$URL" =~ $motif ]] || { echo "::error::Adresse refusée : attendu https://deploy-preview-N--site.netlify.app"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: Lighthouse (3 passes, rapport conservé en artefact, aucun envoi externe)
-        uses: treosh/lighthouse-ci-action@v12
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
         with:
           urls: ${{ inputs.url }}
           runs: 3
@@ -23,6 +31,8 @@ jobs:
           temporaryPublicStorage: false
       - name: "EcoIndex (outil et options à vérifier à la première exécution, [N6])"
         continue-on-error: true
+        env:
+          URL: ${{ inputs.url }}
         run: |
-          python -m pip install ecoindex-cli
-          ecoindex-cli analyze --url "${{ inputs.url }}" --no-interaction || echo "EcoIndex non concluant : voir docs/socle-commun.md"
+          python -m pip install ecoindex_cli==2.32.0
+          ecoindex-cli analyze --url "$URL" --no-interaction || echo "EcoIndex non concluant : voir docs/socle-commun.md"
