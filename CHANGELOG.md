@@ -4,6 +4,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Sécurité du dépôt** :
+  - `SECURITY.md` : comment signaler une faille en privé ;
+  - actions GitHub figées par SHA, mises à jour proposées une fois par mois par Dependabot ;
+  - `qualite-apercu.yml` : l'adresse saisie ne peut plus exécuter de commande, et seules les prévisualisations Netlify sont acceptées ;
+  - `scripts/check_actions.py` refuse le retour d'une action non figée, d'une valeur externe dans une commande ou d'un paquet sans version exacte.
+
 - **Portes : verts qui périment et blocage des mises en ligne** (`start-here` 1.13.0) :
   - `porte.py sceller` lie chaque vert au contenu des fichiers ; s'ils changent, le point redevient « à revérifier » ;
   - porte 6 : ML34 à ML39 se prouvent après la publication ; `check --avant-publication` ne les exige plus avant ;

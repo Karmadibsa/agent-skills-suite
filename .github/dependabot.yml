@@ -1,0 +1,10 @@
+# Propose une fois par mois, en une seule pull request, la mise à jour des actions figées par SHA.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
