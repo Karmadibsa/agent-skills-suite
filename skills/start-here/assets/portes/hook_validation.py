@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hook_deploiement import HEREDOC, _nettoyer, _nom, segments  # noqa: E402
+from hook_deploiement import HEREDOC, _nettoyer, _nom, _variables, segments  # noqa: E402
 
 LECTURE = {"cat", "ls", "dir", "grep", "rg", "head", "tail", "less", "wc", "jq", "diff", "test", "[", "echo", "printf", "mkdir",
            "stat", "type", "get-content", "gc", "get-childitem", "gci", "select-string", "test-path", "cd", "pushd", "set-location", "sl"}
@@ -153,16 +153,6 @@ def _sceller(mots: list[str], dossier: Path) -> list[str]:
             for pid, p in points.items() if pid in revus and _decision(p)]
 
 
-def _variables(texte: str) -> str:
-    """Remplace $P par sa valeur quand la commande contient une seule affectation simple « P=chemin »."""
-    trouve = re.findall(r"""(?:^|[;&\n])[ \t]*([A-Za-z_]\w*)=("[^"$`\n]*"|'[^'\n]*'|[^\s;&|$`"'()<>]+)[ \t]*(?=[;&\n]|$)""", texte)
-    for nom, valeur in trouve:
-        if len(re.findall(rf"\b{nom}\+?=", texte)) == 1 and not re.search(rf"\b(?:read|for|export|unset|printf\s+-v)\b[^;&\n]*\b{nom}\b", texte):
-            valeur = valeur.strip("\"'")
-            texte = re.sub(rf"\$(?:{nom}\b|\{{{nom}\}})", lambda _: valeur, texte)
-    return texte
-
-
 def commande(texte: str, dossier: Path) -> list[str]:
     texte = _variables(texte)
     if ".portes" not in texte.lower() and not dans_portes(str(dossier)) and "--revu" not in texte:
@@ -218,7 +208,10 @@ def main() -> int:
         if ".portes" not in brut:  # panne sans rapport avec une porte : ne pas gêner le travail
             print(f"hook_validation : contrôle non fait ({type(e).__name__} : {e})", file=sys.stderr)
             return 0
-        trouve = [Constat(f"modifier le suivi des accords (.portes) ; le contrôle automatique a échoué ({type(e).__name__})", "illisible")]
+        print(f"Commande bloquée : impossible de vérifier ce qu'elle change dans le suivi des accords ({type(e).__name__} : {e}).\n"
+              "À toi de la relancer plus simplement, avec l'outil d'édition et un seul fichier de .portes/. "
+              "Si le blocage reste après deux essais, s'arrêter et l'expliquer au responsable en mots simples. Ne pas contourner.", file=sys.stderr)
+        return 2
     if trouve:
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "ask",
                                                  "permissionDecisionReason": message(trouve)}}, ensure_ascii=False))
