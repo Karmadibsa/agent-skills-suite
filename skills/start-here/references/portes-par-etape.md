@@ -58,7 +58,7 @@ Ajouter à `.claude/settings.json` du projet, sans effacer les hooks présents (
           {
             "type": "command",
             "command": "python",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_deploiement.py"],
+            "args": ["-c", "import os,runpy,sys; p=sys.argv[1]; os.path.isfile(p) and runpy.run_path(p, run_name='__main__')", "${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_deploiement.py"],
             "timeout": 60
           }
         ]
@@ -69,13 +69,13 @@ Ajouter à `.claude/settings.json` du projet, sans effacer les hooks présents (
           {
             "type": "command",
             "command": "python",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_validation.py"],
+            "args": ["-c", "import os,runpy,sys; p=sys.argv[1]; os.path.isfile(p) and runpy.run_path(p, run_name='__main__')", "${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_validation.py"],
             "timeout": 30
           },
           {
             "type": "command",
             "command": "python",
-            "args": ["${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_envoi.py"],
+            "args": ["-c", "import os,runpy,sys; p=sys.argv[1]; os.path.isfile(p) and runpy.run_path(p, run_name='__main__')", "${CLAUDE_PROJECT_DIR}/.claude/skills/start-here/assets/portes/hook_envoi.py"],
             "timeout": 60
           }
         ]
@@ -87,7 +87,9 @@ Ajouter à `.claude/settings.json` du projet, sans effacer les hooks présents (
 
 - **Mises en ligne reconnues** : Netlify, Vercel, Cloudflare, Firebase, Fly, Railway, Surge, gh-pages, les scripts npm qui les appellent, et `git push` vers `main` ou `master` si `netlify.toml` ou `vercel.json` existe.
 - **Autre hébergeur ou autre branche** : `.portes/config.json`, par exemple `{"commandes": ["rsync .*prod"], "branche_production": "live"}`.
-- **Vérifier l'installation** : dans un projet de test, porte 6 ouverte et vide, demander la mise en ligne ; elle doit être refusée. Demander ensuite de valider un point [Responsable] ; une confirmation doit apparaître. Si Python manque ou si le chemin est faux, Claude Code laisse passer la commande.
+- **Vérifier l'installation** : dans un projet de test, porte 6 ouverte et vide, demander la mise en ligne ; elle doit être refusée. Demander ensuite de valider un point [Responsable] ; une confirmation doit apparaître. Si Python manque ou si le chemin est faux, rien n'est contrôlé : ce test est le seul moyen de le voir.
+- **Garder le petit code `-c`** : sans lui, un script absent (ancienne branche, skill déplacé) fait sortir Python avec le code 2, et Claude Code bloque alors toutes les commandes.
+- **Dossier de démarrage** : seuls les réglages du dossier où la session démarre comptent. Une session ouverte au-dessus du dépôt n'est pas protégée par le `.claude/settings.json` du dépôt.
 - **Limites** : garde-fou contre l'oubli, pas une protection contre la triche. Il ne juge pas si une preuve est vraie, ne voit ni une publication lancée depuis le site de l'hébergeur, par un connecteur MCP ou hors de Claude Code, ni une commande cachée dans un script.
 
 ### Décisions humaines

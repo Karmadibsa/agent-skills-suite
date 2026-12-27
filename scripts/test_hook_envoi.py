@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Tests de hook_envoi.py sur de vrais dépôts Git temporaires. Les fausses clés sont assemblées ici pour ne pas être publiées."""
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,18 +14,26 @@ JETON = "gh" + "p_" + "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW3xY5"
 
 
 class Envoi(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        """Un dépôt modèle, copié pour chaque test : bien moins de commandes Git."""
+        cls.modele = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        cls.addClassCleanup(cls.modele.cleanup)
+        e, base = cls("g"), Path(cls.modele.name)
+        e.d = base / "projet"
+        e.g("init", "-q", "--bare", "distant.git", ou=base)
+        e.g("init", "-q", "-b", "main", "projet", ou=base)
+        e.g("remote", "add", "origin", "../distant.git")
+        e.ecrire(".gitignore", "docs/prive/\n.env\n")
+        e.ecrire("a.txt", "bonjour\n")
+        e.commit("depart")
+        e.g("push", "-q", "-u", "origin", "main")
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(self.tmp.cleanup)
+        shutil.copytree(self.modele.name, self.tmp.name, dirs_exist_ok=True)
         self.d = Path(self.tmp.name) / "projet"
-        distant = Path(self.tmp.name) / "distant.git"
-        self.g("init", "-q", "--bare", str(distant), ou=Path(self.tmp.name))
-        self.g("init", "-q", "-b", "main", str(self.d), ou=Path(self.tmp.name))
-        self.g("remote", "add", "origin", str(distant))
-        self.ecrire(".gitignore", "docs/prive/\n.env\n")
-        self.ecrire("a.txt", "bonjour\n")
-        self.commit("depart")
-        self.g("push", "-q", "-u", "origin", "main")
 
     def g(self, *args, ou=None):
         subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "core.autocrlf=false", *args],
