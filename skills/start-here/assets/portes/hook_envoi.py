@@ -20,6 +20,8 @@ import re
 import shlex
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatch
 from pathlib import Path
 
@@ -47,13 +49,44 @@ SENSIBLES = (".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "id_rsa", "id
 MODELES = ("*.example", "*.sample", "*.template", "*.exemple", "*.dist")
 
 
+# Un seul passage sur le texte entier ; le détail par ligne n'est cherché que s'il trouve quelque chose.
+INDICE = re.compile(r"sk-|gh[pousr]_|github_pat_|AKIA|ASIA|AIza|xox[abeprs]-|[sr]k_live_|npm_|PRIVATE KEY|://[^\s/@]+@")
+# Jamais ouverts : dans un projet plein de captures, les ouvrir prendrait plus d'une minute.
+MEDIAS = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".ico", ".mp3", ".wav", ".ogg", ".mp4", ".webm", ".mov", ".woff", ".woff2", ".ttf", ".otf",
+          ".zip", ".gz", ".7z", ".pdf", ".exe", ".dll")
+DELAI = 40  # secondes, sous la limite de 60 s du réglage : au-delà, Claude Code laisserait passer sans contrôle
+FIN = time.monotonic() + DELAI
+
+
 class GitMuet(Exception):
-    """Git n'a pas répondu : impossible de contrôler."""
+    """Contrôle impossible : Git n'a pas répondu ou le temps manque."""
+
+
+def reste() -> float:
+    r = FIN - time.monotonic()
+    if r <= 0:
+        raise GitMuet(f"trop de fichiers à lire en {DELAI} s")
+    return r
+
+
+def secrets_fichier(f: Path, nom: str) -> list[str]:
+    """Clés d'un fichier nouveau. Un fichier binaire (octet nul au début, comme pour Git) est ignoré."""
+    reste()
+    if f.suffix.lower() in MEDIAS or not f.is_file() or f.stat().st_size >= 5_000_000:
+        return []
+    with f.open("rb") as flux:
+        debut = flux.read(8000)
+        if b"\0" in debut:
+            return []
+        texte = (debut + flux.read()).decode("utf-8", "replace")
+    if not INDICE.search(texte):
+        return []
+    return [x for n, ligne in enumerate(texte.split("\n"), 1) if INDICE.search(ligne) for x in secrets(ligne, f"{nom}, ligne {n}")]
 
 
 def git(dossier: Path, *args: str, entree: str | None = None, codes: tuple = (0,)) -> str:
     try:
-        r = subprocess.run(["git", "-c", "core.quotePath=false", "-C", str(dossier), *args], capture_output=True, timeout=15,
+        r = subprocess.run(["git", "-c", "core.quotePath=false", "-C", str(dossier), *args], capture_output=True, timeout=min(15, reste()),
                            input=None if entree is None else entree.encode("utf-8"))
     except (OSError, subprocess.TimeoutExpired) as e:
         raise GitMuet(type(e).__name__) from e
@@ -128,7 +161,7 @@ def secrets_diff(diff: str, racine: Path) -> list[str]:
             m, entete = re.search(r"\+(\d+)", ligne), False
             n, colonnes = int(m.group(1)) if m else 0, len(ligne) - len(ligne.lstrip("@")) - 1
         elif not entete and ligne and "-" not in ligne[:colonnes] and set(ligne[:colonnes]) <= {"+", " "}:
-            if ligne[:colonnes] == "+" * colonnes and not _dans(chemin, exceptions):
+            if ligne[:colonnes] == "+" * colonnes and INDICE.search(ligne) and not _dans(chemin, exceptions):
                 out += secrets(ligne[colonnes:], f"{chemin}, ligne {n}")
             n += 1
     return out
@@ -163,11 +196,9 @@ def controle_commit(dossier: Path, args: list[str], ajoutes: set[str]) -> list[s
         if connus:
             out += secrets_diff(git(racine, "diff", *DIFF), racine)
         exceptions = _liste(racine)[1]
-        for c in neufs:
-            f = racine / c
-            if f.is_file() and f.stat().st_size < 5_000_000 and not _dans(c, exceptions):
-                for n, ligne in enumerate(f.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
-                    out += secrets(ligne, f"{c}, ligne {n}")
+        with ThreadPoolExecutor(8) as lecteurs:
+            for trouve in lecteurs.map(lambda c: secrets_fichier(racine / c, c), [c for c in neufs if not _dans(c, exceptions)]):
+                out += trouve
         touches, nouveaux = touches | ajoutes, nouveaux | set(neufs)
     return fichiers_prives(racine, touches, nouveaux) + out
 

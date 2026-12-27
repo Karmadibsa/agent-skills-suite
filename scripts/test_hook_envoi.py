@@ -5,10 +5,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI))
+import hook_envoi  # noqa: E402
 CLE = "sk-" + "ant-" + "api03-Qw7eRt9yUiOpAsDfGhJkLz"
 JETON = "gh" + "p_" + "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW3xY5"
 
@@ -198,6 +201,28 @@ class Envoi(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('"ask"', out)
         self.assertEqual(self.hook("ls", cwd=Path(self.tmp.name)), (0, "", ""))
+
+    def test_binaire_ignore(self):
+        (self.d / "i.bin").write_bytes(b"\x89PNG\0" + CLE.encode())
+        self.passe("git add i.bin && git commit -m x")
+
+    def test_beaucoup_de_fichiers(self):
+        (self.d / "img").mkdir()
+        for i in range(1500):
+            (self.d / "img" / f"{i}.png").write_bytes(b"\x89PNG\0" + b"a\n" * 50000)
+        self.ecrire("img/z.txt", CLE)
+        debut = time.monotonic()
+        self.bloque("git add -A && git commit -m x", "img/z.txt, ligne 1")
+        self.assertLess(time.monotonic() - debut, 30)
+
+    def test_temps_ecoule(self):
+        fin = hook_envoi.FIN
+        self.addCleanup(setattr, hook_envoi, "FIN", fin)
+        hook_envoi.FIN = 0  # main() transforme cette exception en question
+        self.ecrire("n.txt", "x")
+        with self.assertRaises(hook_envoi.GitMuet):
+            hook_envoi.controler("git add n.txt && git commit -m x", self.d)
+        self.assertLess(hook_envoi.DELAI, 60)
 
     def test_premier_commit(self):
         n = Path(self.tmp.name) / "neuf"

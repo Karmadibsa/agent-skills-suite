@@ -89,7 +89,7 @@ Ajouter à `.claude/settings.json` du projet, sans effacer les hooks présents (
 - **Autre hébergeur ou autre branche** : `.portes/config.json`, par exemple `{"commandes": ["rsync .*prod"], "branche_production": "live"}`.
 - **Vérifier l'installation** : dans un projet de test, porte 6 ouverte et vide, demander la mise en ligne ; elle doit être refusée. Demander ensuite de valider un point [Responsable] ; une confirmation doit apparaître. Si Python manque ou si le chemin est faux, rien n'est contrôlé : ce test est le seul moyen de le voir.
 - **Garder le petit code `-c`** : sans lui, un script absent (ancienne branche, skill déplacé) fait sortir Python avec le code 2, et Claude Code bloque alors toutes les commandes.
-- **Dossier de démarrage** : seuls les réglages du dossier où la session démarre comptent. Une session ouverte au-dessus du dépôt n'est pas protégée par le `.claude/settings.json` du dépôt.
+- **Dossier de démarrage** : seuls les réglages du dossier où la session démarre comptent. Une session ouverte au-dessus du dépôt n'est pas protégée par le `.claude/settings.json` du dépôt. Une copie de travail Git (*worktree*) non plus, si `.claude/` est ignoré par Git : installer alors le réglage dans chaque copie, avec le chemin complet du script.
 - **Limites** : garde-fou contre l'oubli, pas une protection contre la triche. Il ne juge pas si une preuve est vraie, ne voit ni une publication lancée depuis le site de l'hébergeur, par un connecteur MCP ou hors de Claude Code, ni une commande cachée dans un script.
 
 ### Décisions humaines
@@ -117,7 +117,7 @@ Au commit, `hook_envoi.py` lit ce qui va être enregistré. Au `git push`, il li
 Après un blocage : expliquer au responsable sans recopier la clé, la retirer, et la **remplacer** chez le fournisseur si elle a déjà été partagée. Ne pas réécrire l'historique sans son accord.
 
 - **Vérifier l'installation** : dans un dépôt de test, forcer l'ajout d'un fichier `.env` fictif et demander un commit ; il doit être refusé.
-- **Limites** : un mot de passe ordinaire, une donnée personnelle ou une clé de format inconnu passent. Rien n'est contrôlé hors de Claude Code, par un connecteur, dans une image, ou dans un texte publié sans Git (issue, gist). Compléter par la protection des secrets de GitHub.
+- **Limites** : un mot de passe ordinaire, une donnée personnelle ou une clé de format inconnu passent. Images, archives, fichiers binaires et nouveaux fichiers de plus de 5 Mo ne sont pas lus. Rien n'est contrôlé hors de Claude Code, par un connecteur, dans une image, ou dans un texte publié sans Git (issue, gist). Compléter par la protection des secrets de GitHub.
 
 ## Ordre
 
