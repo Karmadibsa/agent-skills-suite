@@ -145,6 +145,18 @@ class Envoi(unittest.TestCase):
         self.commit("oups")
         self.bloque("git envoie main", "a.txt, ligne 1")
 
+    def test_redirections_et_variables(self):
+        suites = ("git push -q -u origin main 2>&1 | grep a", "git push 2>&1 origin main", "git push origin main > j.txt", "git push >>j 2>>e",
+                  "git push &> j", "git push *> $null", "git push 2>/dev/null", 'git push origin "$B" 2>&1', "git push origin $(git branch --show-current)")
+        self.ecrire("a.txt", "bonsoir\n")
+        for c in (*suites, "git add a.txt >/dev/null 2>&1 && git commit -m 'a > b' 2>&1"):
+            self.passe(c)
+        self.ecrire("a.txt", CLE + "\n")
+        self.bloque("git add a.txt 2>&1 && git commit -m x > j", "a.txt, ligne 1")
+        self.commit("oups")
+        for c in suites:
+            self.bloque(c, "a.txt, ligne 1")
+
     def test_autre_depot_distant(self):
         self.ecrire("a.txt", CLE + "\n")
         self.commit("oups")

@@ -250,6 +250,8 @@ def controle_push(dossier: Path, args: list[str], reglages: list[str]) -> list[s
     sources = _sources(racine, libres[1:], depot, reglages)
     if not sources and "--tags" not in args:  # « :branche » : suppression
         return []
+    if any(not x.startswith("--") and not git(racine, "rev-parse", "--verify", "--quiet", x, codes=(0, 1, 128)).strip() for x in sources):
+        sources = ["--branches", "--tags"]  # variable du shell : nom inconnu, tout contrôler
     if {"--all", "--mirror", "--branches"} & set(args):
         sources = ["--branches", "--tags"]
     elif "--tags" in args or "--follow-tags" in args:
@@ -266,14 +268,30 @@ def controle_push(dossier: Path, args: list[str], reglages: list[str]) -> list[s
     return out + secrets(git(racine, "log", "--format=%B", *portee), "message de commit")
 
 
+def sans_redirections(mots: list[str]) -> list[str]:
+    """« > journal » ou « 2>/dev/null » ne sont pas des arguments de Git."""
+    out, sauter = [], False
+    for m in mots:
+        if sauter:
+            sauter = False
+        elif r := re.match(r"[\d*]?(?:>>?|<)", m):
+            sauter = r.end() == len(m)
+        else:
+            out.append(m)
+    return out
+
+
 def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[str], str]:
     """Problèmes trouvés et étape concernée (« commit » ou « envoi »)."""
     out, etape, ajoutes = [], "", {}
+    commande = re.sub(r"[\d*]?>&[\d-]", " ", commande).replace("&>", ">")  # sinon « & » couperait la commande en deux
     for brut in segments(commande) if profondeur < 4 else []:
         mots = _nettoyer(brut)
         if not mots:
             continue
         n, args = _nom(mots[0]), mots[1:]
+        if n == "git":
+            args = sans_redirections(args)
         if n in ("cd", "pushd", "set-location", "sl") and args:
             cible = dossier / os.path.expanduser(args[-1])
             dossier = cible if cible.is_dir() else dossier
@@ -364,8 +382,8 @@ def main() -> int:
     except Exception as e:
         if not re.search(r"\bgit\b.*\b(push|commit)\b", brut, re.S):  # sans rapport avec un envoi : ne pas gêner
             return 0
-        return demander("Si tu acceptes : le commit ou l'envoi part sans contrôle des clés secrètes. Refuse en cas de doute. "
-                        f"— Le contrôle n'a pas pu se faire ({e or type(e).__name__})")
+        return demander("Je n'ai pas pu vérifier s'il y a une clé secrète. Si tu acceptes, ça part sans vérification. "
+                        f"Dans le doute, refuse et demande à l'IA pourquoi. — Détail technique : {e or type(e).__name__}")
     if not trouve:
         return 0
     lignes = [f"{'Envoi' if etape == 'envoi' else 'Commit'} bloqué : une clé secrète ou un fichier privé serait publié."]
