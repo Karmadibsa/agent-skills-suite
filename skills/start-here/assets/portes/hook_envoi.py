@@ -8,7 +8,8 @@ Contrôle, au commit, ce qui va être enregistré ; à l'envoi, tous les commits
 - un nouveau fichier que .gitignore écarte, donc ajouté de force ;
 - un chemin listé dans .claude/prive.txt (un par ligne ; « dossier/ » ou motif ; « !chemin » pour une exception).
 
-Changer .claude/prive.txt demande une confirmation. Si Git ne répond pas, la question est posée au lieu de laisser passer.
+Changer .claude/prive.txt demande une confirmation. Si le contrôle ne peut pas se faire, la commande est
+bloquée et l'IA doit la relancer autrement : le responsable n'a pas à trancher une vérification technique.
 La valeur trouvée n'est jamais affichée en entier. Marche sans dossier .portes/.
 Installation et limites : fiche portes-par-etape de start-here. Code 2 = commande bloquée.
 """
@@ -382,8 +383,13 @@ def main() -> int:
     except Exception as e:
         if not re.search(r"\bgit\b.*\b(push|commit)\b", brut, re.S):  # sans rapport avec un envoi : ne pas gêner
             return 0
-        return demander("Je n'ai pas pu vérifier s'il y a une clé secrète. Si tu acceptes, ça part sans vérification. "
-                        f"Dans le doute, refuse et demande à l'IA pourquoi. — Détail technique : {e or type(e).__name__}")
+        print(f"Commande bloquée : impossible de vérifier s'il y a une clé secrète ou un fichier privé ({e or type(e).__name__}).\n"
+              "À toi de rendre la vérification possible, sans demander au responsable de trancher :\n"
+              "- lancer chaque étape dans une commande séparée (git init ou clone, puis git add, puis git commit, puis git push) ;\n"
+              "- écrire le dossier et la branche en clair, sans variable ;\n"
+              "- s'il y a trop de fichiers, ajouter seulement ceux qui sont utiles, par petits groupes.\n"
+              "Si le blocage reste après deux essais, s'arrêter et l'expliquer au responsable en mots simples. Ne pas contourner.", file=sys.stderr)
+        return 2
     if not trouve:
         return 0
     lignes = [f"{'Envoi' if etape == 'envoi' else 'Commit'} bloqué : une clé secrète ou un fichier privé serait publié."]

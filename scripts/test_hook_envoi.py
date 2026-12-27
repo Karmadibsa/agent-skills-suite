@@ -208,10 +208,14 @@ class Envoi(unittest.TestCase):
         self.commit("jeton " + JETON)
         self.bloque("npm run envoyer", "message de commit")
 
-    def test_git_muet_demande(self):
-        code, _, out = self.hook("git push", cwd=Path(self.tmp.name))
-        self.assertEqual(code, 0)
-        self.assertIn('"ask"', out)
+    def test_controle_impossible_bloque(self):
+        self.bloque("git push", "impossible de vérifier", "commande séparée", cwd=Path(self.tmp.name))
+        n = Path(self.tmp.name) / "neuf"
+        n.mkdir()
+        self.bloque("git init && git add . && git commit -m x", "commande séparée", cwd=n)
+        self.passe("git init", cwd=n)
+        self.g("init", "-q", ou=n)  # étape séparée, comme demandé : le contrôle redevient possible
+        self.passe("git add . && git commit -m x", cwd=n)
         self.assertEqual(self.hook("ls", cwd=Path(self.tmp.name)), (0, "", ""))
 
     def test_binaire_ignore(self):
@@ -230,7 +234,7 @@ class Envoi(unittest.TestCase):
     def test_temps_ecoule(self):
         fin = hook_envoi.FIN
         self.addCleanup(setattr, hook_envoi, "FIN", fin)
-        hook_envoi.FIN = 0  # main() transforme cette exception en question
+        hook_envoi.FIN = 0  # main() transforme cette exception en blocage
         self.ecrire("n.txt", "x")
         with self.assertRaises(hook_envoi.GitMuet):
             hook_envoi.controler("git add n.txt && git commit -m x", self.d)
