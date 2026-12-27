@@ -20,6 +20,8 @@ import re
 import shlex
 import subprocess
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from fnmatch import fnmatch
 from pathlib import Path
 
@@ -47,13 +49,44 @@ SENSIBLES = (".env", ".env.*", "*.pem", "*.key", "*.p12", "*.pfx", "id_rsa", "id
 MODELES = ("*.example", "*.sample", "*.template", "*.exemple", "*.dist")
 
 
+# Un seul passage sur le texte entier ; le détail par ligne n'est cherché que s'il trouve quelque chose.
+INDICE = re.compile(r"sk-|gh[pousr]_|github_pat_|AKIA|ASIA|AIza|xox[abeprs]-|[sr]k_live_|npm_|PRIVATE KEY|://[^\s/@]+@")
+# Jamais ouverts : dans un projet plein de captures, les ouvrir prendrait plus d'une minute.
+MEDIAS = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".avif", ".ico", ".mp3", ".wav", ".ogg", ".mp4", ".webm", ".mov", ".woff", ".woff2", ".ttf", ".otf",
+          ".zip", ".gz", ".7z", ".pdf", ".exe", ".dll")
+DELAI = 40  # secondes, sous la limite de 60 s du réglage : au-delà, Claude Code laisserait passer sans contrôle
+FIN = time.monotonic() + DELAI
+
+
 class GitMuet(Exception):
-    """Git n'a pas répondu : impossible de contrôler."""
+    """Contrôle impossible : Git n'a pas répondu ou le temps manque."""
+
+
+def reste() -> float:
+    r = FIN - time.monotonic()
+    if r <= 0:
+        raise GitMuet(f"trop de fichiers à lire en {DELAI} s")
+    return r
+
+
+def secrets_fichier(f: Path, nom: str) -> list[str]:
+    """Clés d'un fichier nouveau. Un fichier binaire (octet nul au début, comme pour Git) est ignoré."""
+    reste()
+    if f.suffix.lower() in MEDIAS or not f.is_file() or f.stat().st_size >= 5_000_000:
+        return []
+    with f.open("rb") as flux:
+        debut = flux.read(8000)
+        if b"\0" in debut:
+            return []
+        texte = (debut + flux.read()).decode("utf-8", "replace")
+    if not INDICE.search(texte):
+        return []
+    return [x for n, ligne in enumerate(texte.split("\n"), 1) if INDICE.search(ligne) for x in secrets(ligne, f"{nom}, ligne {n}")]
 
 
 def git(dossier: Path, *args: str, entree: str | None = None, codes: tuple = (0,)) -> str:
     try:
-        r = subprocess.run(["git", "-c", "core.quotePath=false", "-C", str(dossier), *args], capture_output=True, timeout=15,
+        r = subprocess.run(["git", "-c", "core.quotePath=false", "-C", str(dossier), *args], capture_output=True, timeout=min(15, reste()),
                            input=None if entree is None else entree.encode("utf-8"))
     except (OSError, subprocess.TimeoutExpired) as e:
         raise GitMuet(type(e).__name__) from e
@@ -128,7 +161,7 @@ def secrets_diff(diff: str, racine: Path) -> list[str]:
             m, entete = re.search(r"\+(\d+)", ligne), False
             n, colonnes = int(m.group(1)) if m else 0, len(ligne) - len(ligne.lstrip("@")) - 1
         elif not entete and ligne and "-" not in ligne[:colonnes] and set(ligne[:colonnes]) <= {"+", " "}:
-            if ligne[:colonnes] == "+" * colonnes and not _dans(chemin, exceptions):
+            if ligne[:colonnes] == "+" * colonnes and INDICE.search(ligne) and not _dans(chemin, exceptions):
                 out += secrets(ligne[colonnes:], f"{chemin}, ligne {n}")
             n += 1
     return out
@@ -163,11 +196,9 @@ def controle_commit(dossier: Path, args: list[str], ajoutes: set[str]) -> list[s
         if connus:
             out += secrets_diff(git(racine, "diff", *DIFF), racine)
         exceptions = _liste(racine)[1]
-        for c in neufs:
-            f = racine / c
-            if f.is_file() and f.stat().st_size < 5_000_000 and not _dans(c, exceptions):
-                for n, ligne in enumerate(f.read_text(encoding="utf-8", errors="replace").split("\n"), 1):
-                    out += secrets(ligne, f"{c}, ligne {n}")
+        with ThreadPoolExecutor(8) as lecteurs:
+            for trouve in lecteurs.map(lambda c: secrets_fichier(racine / c, c), [c for c in neufs if not _dans(c, exceptions)]):
+                out += trouve
         touches, nouveaux = touches | ajoutes, nouveaux | set(neufs)
     return fichiers_prives(racine, touches, nouveaux) + out
 
@@ -219,6 +250,8 @@ def controle_push(dossier: Path, args: list[str], reglages: list[str]) -> list[s
     sources = _sources(racine, libres[1:], depot, reglages)
     if not sources and "--tags" not in args:  # « :branche » : suppression
         return []
+    if any(not x.startswith("--") and not git(racine, "rev-parse", "--verify", "--quiet", x, codes=(0, 1, 128)).strip() for x in sources):
+        sources = ["--branches", "--tags"]  # variable du shell : nom inconnu, tout contrôler
     if {"--all", "--mirror", "--branches"} & set(args):
         sources = ["--branches", "--tags"]
     elif "--tags" in args or "--follow-tags" in args:
@@ -235,14 +268,30 @@ def controle_push(dossier: Path, args: list[str], reglages: list[str]) -> list[s
     return out + secrets(git(racine, "log", "--format=%B", *portee), "message de commit")
 
 
+def sans_redirections(mots: list[str]) -> list[str]:
+    """« > journal » ou « 2>/dev/null » ne sont pas des arguments de Git."""
+    out, sauter = [], False
+    for m in mots:
+        if sauter:
+            sauter = False
+        elif r := re.match(r"[\d*]?(?:>>?|<)", m):
+            sauter = r.end() == len(m)
+        else:
+            out.append(m)
+    return out
+
+
 def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[str], str]:
     """Problèmes trouvés et étape concernée (« commit » ou « envoi »)."""
     out, etape, ajoutes = [], "", {}
+    commande = re.sub(r"[\d*]?>&[\d-]", " ", commande).replace("&>", ">")  # sinon « & » couperait la commande en deux
     for brut in segments(commande) if profondeur < 4 else []:
         mots = _nettoyer(brut)
         if not mots:
             continue
         n, args = _nom(mots[0]), mots[1:]
+        if n == "git":
+            args = sans_redirections(args)
         if n in ("cd", "pushd", "set-location", "sl") and args:
             cible = dossier / os.path.expanduser(args[-1])
             dossier = cible if cible.is_dir() else dossier
@@ -333,8 +382,8 @@ def main() -> int:
     except Exception as e:
         if not re.search(r"\bgit\b.*\b(push|commit)\b", brut, re.S):  # sans rapport avec un envoi : ne pas gêner
             return 0
-        return demander("Si tu acceptes : le commit ou l'envoi part sans contrôle des clés secrètes. Refuse en cas de doute. "
-                        f"— Le contrôle n'a pas pu se faire ({e or type(e).__name__})")
+        return demander("Je n'ai pas pu vérifier s'il y a une clé secrète. Si tu acceptes, ça part sans vérification. "
+                        f"Dans le doute, refuse et demande à l'IA pourquoi. — Détail technique : {e or type(e).__name__}")
     if not trouve:
         return 0
     lignes = [f"{'Envoi' if etape == 'envoi' else 'Commit'} bloqué : une clé secrète ou un fichier privé serait publié."]
