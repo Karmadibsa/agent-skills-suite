@@ -114,6 +114,8 @@ Au commit, `hook_envoi.py` lit ce qui va être enregistré. Au `git push`, il li
 - un fichier sensible (`.env`, `*.pem`, `*.key`, `.claude/settings.local.json`…) ou un fichier de `.gitignore` ajouté de force ;
 - un chemin de `.claude/prive.txt` : un par ligne, `dossier/` ou motif, `!chemin` pour une exception. Changer cette liste demande une confirmation.
 
+Si le contrôle ne peut pas se faire (dépôt pas encore créé, trop de fichiers), la commande est bloquée aussi : la relancer étape par étape, sans demander au responsable de trancher.
+
 Après un blocage : expliquer au responsable sans recopier la clé, la retirer, et la **remplacer** chez le fournisseur si elle a déjà été partagée. Ne pas réécrire l'historique sans son accord.
 
 - **Vérifier l'installation** : dans un dépôt de test, forcer l'ajout d'un fichier `.env` fictif et demander un commit ; il doit être refusé.
