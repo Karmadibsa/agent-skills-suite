@@ -220,9 +220,12 @@ class Envoi(unittest.TestCase):
                   self.hook("", "Edit", file_path=f, old_string="plans/", new_string="plans/\ndocs/da/"),
                   self.hook("", "Edit", file_path=f, old_string="# note", new_string="# autre")):
             self.assertEqual(r, (0, "", ""))
-        for c in ("echo '!a' >> .claude/prive.txt", "sed -i d .claude/prive.txt", "git -C . checkout HEAD~1 -- .claude/prive.txt", "cat x > .claude/prive.txt"):
+        for c in ("echo '!a' >> .claude/prive.txt", "sed -i d .claude/prive.txt", "git -C . checkout HEAD~1 -- .claude/prive.txt", "cat x > .claude/prive.txt",
+                  'echo > "/tmp/mon projet/.claude/prive.txt"', 'echo >"/tmp/mon projet/.claude/prive.txt"', 'echo a 1>> "C:/mon projet/.claude/prive.txt" 2>&1',
+                  'echo >| "/tmp/mon projet/.claude/prive.txt"', 'git -C "/tmp/x add y" checkout -- .claude/prive.txt'):
             self.bloque(c, "outil d'édition")
-        for c in ("cat .claude/prive.txt", "git log -- .claude/prive.txt", "git diff .claude/prive.txt 2>&1", "git add .claude/prive.txt 2>/dev/null; git commit -qm x"):
+        for c in ("cat .claude/prive.txt", "git log -- .claude/prive.txt", "git diff .claude/prive.txt 2>&1", 'cat "/tmp/mon projet/.claude/prive.txt" 2>/dev/null',
+                  'git -C "/tmp/mon projet" log -- .claude/prive.txt > /dev/null', "git add .claude/prive.txt 2>/dev/null; git commit -qm x"):
             self.passe(c)
 
     def test_faux_positifs(self):

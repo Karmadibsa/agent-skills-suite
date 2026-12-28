@@ -455,16 +455,21 @@ def change_liste(outil: str, params: dict) -> str:
         return ""
     for brut in segments(texte):
         mots = _nettoyer(brut)
-        ligne = " ".join(mots)
-        if not mots or "prive.txt" not in ligne.lower():
+        if not mots or "prive.txt" not in " ".join(mots).lower():
             continue
         nom = _nom(mots[0])
         if nom == "git":  # sous-commande, après les options globales
-            nom = re.sub(r"^\S+(?:\s+(?:-[Cc]\s+\S+|--?[\w-]+(?:=\S+)?))*\s*", "", ligne).split(" ")[0]
+            args = mots[1:]
+            while args and args[0].startswith("-"):
+                args = args[2:] if args[0] in ("-C", "-c", "--git-dir", "--work-tree") else args[1:]
+            nom = args[0] if args else ""
             lecture = nom in GIT_LECTURE
         else:
             lecture = nom in LECTURE
-        if lecture and not re.search(r">\|?\s*\S*prive\.txt", ligne, re.I):  # « 2>/dev/null » n'écrit pas dans la liste
+        # Mot par mot : un chemin peut contenir des espaces. « 2>/dev/null » n'écrit pas dans la liste.
+        ecrit = any(re.search(r">.*prive\.txt", m, re.I | re.S) or re.search(r">\|?$", m) and "prive.txt" in suivant.lower()
+                    for m, suivant in zip(mots, [*mots[1:], ""]))
+        if lecture and not ecrit:
             continue
         if nom in SUPPRESSION:
             return ("L'IA veut supprimer la liste des fichiers protégés. Si tu acceptes, ils pourront tous partir sur GitHub. "
