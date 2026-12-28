@@ -4,6 +4,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Dep
 
 ## Non publié
 
+## 1.1.0 — 2026-12-28
+
+- **Deux agents relecteurs** dans le plugin Claude Code : `relecteur-interface` et `relecteur-code` relisent un travail terminé avec un regard neuf, en lecture seule. `ux-ui-design` 3.22.0 et `clean-code-security` 2.8.0 les lancent avant de livrer un travail important.
+
 ## 1.0.0 — 2026-12-28
 
 - **Plugin** pour Claude Code et Codex : toute la suite s'installe et se met à jour d'un coup. Dans Claude Code, il active les garde-fous (fuites, mise en ligne, accords), propose la protection Git dans un dépôt qui ne l'a pas et met à jour celle déjà acceptée.

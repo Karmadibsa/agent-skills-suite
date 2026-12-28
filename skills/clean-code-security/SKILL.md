@@ -3,7 +3,7 @@ name: clean-code-security
 description: "Écrire, nettoyer, refactoriser ou sécuriser du code (KISS, SOLID, OWASP, injections, secrets/clés laissées, fichiers morts). Pour « ce fichier est illisible », « vérifie qu'il n'y a pas de faille », « laissé une clé », « refactorise ce module ». Schéma/API : api-data-architecture ; tests/perf : qa-perf-observability ; incident : maintenance-incident."
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "2.7.0"
+  version: "2.8.0"
   standard: "agentskills.io"
   order: "4-code-security"
 ---
@@ -76,7 +76,7 @@ Si le skill voisin n'est pas installé, le signaler et appliquer le socle de ce 
 
 # 3. Étapes
 
-Pour un lot complet, suivre les six étapes dans l'ordre. Pour un petit changement, ne faire que celles qu'il touche et le dire. Deux demandes ont leur propre marche à suivre, dans la fiche `02` : un secret exposé (§1, révoquer avant de nettoyer) et la recherche de failles (§5, lecture seule d'abord).
+Pour un lot complet, suivre les étapes dans l'ordre. Pour un petit changement, ne faire que celles qu'il touche et le dire. Deux demandes ont leur propre marche à suivre, dans la fiche `02` : un secret exposé (§1, révoquer avant de nettoyer) et la recherche de failles (§5, lecture seule d'abord).
 
 | Étape | Faire | Terminé quand |
 | --- | --- | --- |
@@ -84,5 +84,6 @@ Pour un lot complet, suivre les six étapes dans l'ordre. Pour un petit changeme
 | 2. Structurer | Isoler la logique métier dans des fonctions sans interface ni base (fiche `01`) | La logique se teste seule |
 | 3. Sécuriser | Valider les entrées, paramétrer les requêtes, vérifier les droits sur chaque objet, aucun secret dans le code ; SSRF, uploads, CSP et CORS s'ils sont concernés (fiche `02`) | Les points applicables de la grille de la fiche `02` sont vérifiés |
 | 4. Tester | Tests unitaires et d'intégration, cas Gherkin et contre-exemples métier | Les tests sont exécutés et au vert |
+| 4 bis. Faire relire | Si l'agent `suite:relecteur-code` existe (plugin, Claude Code), le lancer une fois sur une fonctionnalité ou un changement qui touche données, droits, paiement ou suppression : lui donner la demande, le diff dans un fichier temporaire et la liste des fichiers. Pas pour une retouche | Chaque défaut signalé est vérifié, puis corrigé ou écarté avec sa raison |
 | 5. Nettoyer | Retirer fichiers obsolètes, journaux et code commenté ; vérifier la commande de lancement (fiche `03`) | Le projet se lance comme le `README.md` le dit |
 | 6. Tracer et transmettre | Commits cohérents (Conventional Commits), `CHANGELOG.md`, `docs/HANDOFF.md`, puis passage à `qa-perf-observability` | Le suivant sait ce qui est fait et ce qui reste |

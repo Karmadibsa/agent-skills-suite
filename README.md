@@ -153,7 +153,7 @@ Chaque règle porte un niveau, pour ne pas présenter une préférence comme une
 
 ### Plugin : toute la suite, pour tous vos projets
 
-Le plugin ajoute les 28 skills et, dans Claude Code, des garde-fous : il bloque l'envoi d'une clé secrète ou d'un fichier privé, et une mise en ligne dont les vérifications ne sont pas faites. Python 3.9 ou plus est nécessaire.
+Le plugin ajoute les 28 skills et, dans Claude Code, des garde-fous : il bloque l'envoi d'une clé secrète ou d'un fichier privé, et une mise en ligne dont les vérifications ne sont pas faites. Deux relecteurs, un pour les interfaces et un pour le code, reprennent le travail avec un regard neuf avant qu'il vous soit livré ; ils ne modifient rien. Python 3.9 ou plus est nécessaire.
 
 ```bash
 # Claude Code
@@ -199,6 +199,7 @@ Pour vérifier qu'il ne manque rien : « Utilise le skill start-here et vérifie
 ```text
 agent-skills-suite/
 ├── skills/<nom>/        # SKILL.md, references/*.md, parfois assets/ et scripts/
+├── agents/              # relecteurs livrés avec le plugin Claude Code (lecture seule)
 ├── shared/              # bloc commun recopié dans chaque SKILL.md, compléments externes de l'index
 ├── scripts/             # contrôles (run_local_checks.py les enchaîne) et banc d'évaluation
 ├── evals/               # scénarios joués à la main et cas automatisés
