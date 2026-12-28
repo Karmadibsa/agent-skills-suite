@@ -32,15 +32,19 @@ def jouer(nom: str, entree: bytes) -> tuple[int, str, str]:
 def main() -> int:
     for flux in (sys.stdout, sys.stderr):
         flux.reconfigure(encoding="utf-8")
-    entree, question = sys.stdin.buffer.read(), ""
+    entree, questions = sys.stdin.buffer.read(), []
     for nom in HOOKS:
         code, sortie, erreur = jouer(nom, entree)
         if code == 2:  # un blocage l'emporte sur une question
             print(erreur.strip(), file=sys.stderr)
             return 2
-        question = question or sortie.strip()
-    if question:
-        print(question)
+        questions += [sortie.strip()] if sortie.strip() else []
+    if len(questions) > 1:  # un seul « oui » ne doit pas valoir pour deux décisions
+        print("Commande bloquée : elle demande plusieurs décisions différentes au responsable (fichiers privés et suivi des accords). "
+              "La séparer en une commande par décision, et expliquer chacune avant.", file=sys.stderr)
+        return 2
+    if questions:
+        print(questions[0])
     return 0
 
 

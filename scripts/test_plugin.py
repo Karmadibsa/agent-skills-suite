@@ -71,6 +71,33 @@ class Plugin(unittest.TestCase):
         code, sortie, _ = self.outil("rm -rf .portes")
         self.assertEqual((code, json.loads(sortie)["hookSpecificOutput"]["permissionDecision"]), (0, "ask"))
 
+    def test_deux_decisions_separees(self):
+        (self.d / ".portes").mkdir()
+        code, sortie, erreur = self.outil("rm -rf .claude/prive.txt .portes")
+        self.assertEqual((code, sortie), (2, ""))
+        self.assertIn("une commande par décision", erreur)
+        for c in ("rm .claude/prive.txt", "rm -rf .portes"):
+            self.assertIn('"ask"', self.outil(c)[1])
+
+    @unittest.skipUnless(shutil.which("sh"), "sh absent")
+    def test_sans_python(self):
+        """PATH réduit aux outils de base : aucun Python."""
+        sh, outils = shutil.which("sh"), Path(self.tmp.name) / "outils"
+        outils.mkdir()
+        chemin = str(Path(shutil.which("dirname")).parent) if os.name == "nt" else str(outils)
+        if os.name != "nt":
+            for n in ("cat", "dirname"):
+                (outils / n).symlink_to(shutil.which(n))
+
+        def code(outil, commande, script="hook_suite.py"):
+            e = json.dumps({"tool_name": outil, "cwd": str(self.d), "tool_input": {"command": commande}}, separators=(",", ":")).encode()
+            r = subprocess.run([sh, (ROOT / "plugin/lanceur.sh").as_posix(), script], input=e, capture_output=True, cwd=self.d, env={**os.environ, "PATH": chemin})
+            return r.returncode
+
+        self.assertEqual([code("Bash", c) for c in ("ls", "npm run release", "git push", "vercel --prod", "rm .claude/prive.txt")], [0, 0, 2, 2, 2])
+        (self.d / ".portes").mkdir()
+        self.assertEqual([code("Bash", "npm run release"), code("Bash", "make x"), code("Write", "x"), code("Bash", "ls", "hook_session.py")], [2, 2, 0, 0])
+
     @unittest.skipUnless(shutil.which("sh"), "sh absent")
     def test_lanceur(self):
         sh, lanceur = shutil.which("sh"), (ROOT / "plugin/lanceur.sh").as_posix()
