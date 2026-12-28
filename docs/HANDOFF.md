@@ -47,7 +47,7 @@ Mise à jour du **22 décembre 2026**. À lire en premier (voir aussi [AGENTS.md
 - Après une modification de skill : `python scripts/check_skills.py --fix`, puis `--strict --budget`. Après une modification de `catalog.js` : `python scripts/index_components.py --fix`.
 - Les 21 briques de page (`nav-*`, `hero-*`, `footer-*`) ont leur propre `catalogue.jsonl` et ne comptent pas dans les 109.
 - `run_local_checks.py --full --jobs 3` dure environ 9 minutes ; avec une mémoire saturée, un contrôle peut dépasser son délai sans être en panne : le rejouer seul.
-- Publication automatique Netlify : dernier état connu verrouillé, à vérifier avant toute mise en ligne.
+- Publication automatique Netlify : le 28 décembre 2026, une fusion dans `main` n'a pas mis le site à jour (verrou probable). Après une fusion, publier depuis Netlify (« Publish deploy ») puis vérifier le site public.
 
 ## 5. Reste à faire
 
