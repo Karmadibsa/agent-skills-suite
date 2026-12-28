@@ -14,6 +14,11 @@ Dépôt Git : exécuter toutes les commandes depuis la racine du dépôt.
 - Synchronisation bloc commun / registre 00B / `index-fiches.md` / portes : `python scripts/check_skills.py --fix`
 - Cohérence des compteurs (`28` skills / `110` composants / `51` fiches) : `python scripts/check_counts.py`
 
+- Plugin et version de la suite : `python scripts/check_plugin.py`
+
+## Publier une version
+Dans Claude Code, un changement n'arrive aux utilisateurs du plugin que si la version augmente ; Codex prend la dernière version de `main` à chaque mise à jour demandée. Après accord d'Axel : même numéro dans `.claude-plugin/plugin.json` et `.codex-plugin/plugin.json`, et passer « Non publié » sous `## <version> — <date>` dans `CHANGELOG.md`.
+
 ## Règles non négociables
 - Ne jamais pousser ni fusionner sur `main` ou `dev`, ni fermer d'issue sans accord explicite d'Axel.
 - Ne jamais ajouter au staging `socle/ci-proposition/` (fichiers locaux laissés hors suivi).

@@ -1,0 +1,9 @@
+{
+  "name": "suite",
+  "version": "1.0.0",
+  "description": "28 skills en français, du cadrage à la mise en ligne.",
+  "author": { "name": "Karmadibsa" },
+  "repository": "https://github.com/Karmadibsa/agent-skills-suite",
+  "license": "CC-BY-SA-4.0 AND MIT",
+  "skills": "./skills/"
+}

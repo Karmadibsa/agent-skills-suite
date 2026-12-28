@@ -1,0 +1,12 @@
+{
+  "name": "karmadibsa",
+  "description": "Agent Skills Suite : skills et garde-fous pour Claude Code et Codex.",
+  "owner": { "name": "Karmadibsa" },
+  "plugins": [
+    {
+      "name": "suite",
+      "source": "./",
+      "description": "28 skills en français, du cadrage à la mise en ligne, et leurs garde-fous."
+    }
+  ]
+}

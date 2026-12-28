@@ -42,12 +42,14 @@ Tout dépôt Git reçoit la protection contre les fuites, dès le début du proj
 python <dossier du skill>/assets/portes/hook_envoi.py --installer <dossier du projet>
 ```
 
-- Git lance alors le contrôle avant chaque commit et chaque envoi, quel que soit l'outil (Claude Code, Codex, terminal), dans toutes les copies de travail du dépôt. Rien n'est ajouté aux fichiers du projet.
+- Git lance alors le contrôle avant chaque commit et chaque envoi, quel que soit l'outil (Claude Code, Codex, terminal), dans toutes les copies de travail du dépôt. Rien n'est ajouté aux fichiers du projet. Si le responsable refuse : `git config suite.protection non`, et ne plus le proposer.
 - Relancer la commande après une mise à jour du skill. Un autre `pre-commit` ou Husky déjà présent n'est jamais remplacé : le dire et ajouter l'appel à la main.
 - **Vérifier** : dans un dépôt de test, tenter le commit d'un `.env` fictif ajouté de force ; il doit être refusé.
 - **Limites** : chaque clone est à équiper. `git commit --no-verify` saute ce contrôle : le hook Claude Code ci-dessous refuse cette option, un autre outil peut l'utiliser.
 
 ## Hooks Claude Code
+
+**Avec le plugin `suite`**, ces trois hooks sont déjà actifs dans tous les projets : ne rien ajouter aux réglages, et retirer une ancienne installation manuelle. Le plugin propose aussi la protection Git et la tient à jour. La suite de cette section concerne une installation sans plugin.
 
 Trois scripts de `assets/portes/`, en complément, à installer avec l'accord du responsable. Sans dossier `.portes/`, les deux premiers ne font rien ; le troisième marche dans tout dépôt Git.
 

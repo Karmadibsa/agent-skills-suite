@@ -28,6 +28,8 @@ def etapes(a):
         ("Tests de la confirmation des décisions", [PY, "scripts/test_hook_validation.py"], "python"),
         ("Tests du blocage des clés et fichiers privés", [PY, "scripts/test_hook_envoi.py", "Envoi"], "python"),
         ("Tests du même blocage dans Git", [PY, "scripts/test_hook_envoi.py", "DansGit"], "python"),
+        ("Plugin (fichiers et version)", [PY, "scripts/check_plugin.py"], "python"),
+        ("Tests du plugin", [PY, "scripts/test_plugin.py"], "python"),
         ("Tests du contrôle des workflows GitHub", [PY, "scripts/test_check_actions.py"], "python"),
         ("Workflows GitHub (actions figées, commandes)", [PY, "scripts/check_actions.py"], "python"),
         ("Lots d'exemple (orchestrateur)", [PY, "scripts/check_lots.py", "skills/orchestrateur/assets/exemple-boutique-jeux/lots"], "python"),
