@@ -32,17 +32,32 @@ Seulement si la demande suit le projet par étapes ; un correctif ponctuel n'en 
 
 Si le script ne peut pas tourner (Python absent), le dire et tenir le même tableau à la main dans `.portes/<nom>.md`, sans inventer d'outil.
 
-## Hooks facultatifs (Claude Code)
+## Sécurité par défaut
 
-Trois scripts de `assets/portes/`, à n'installer qu'avec l'accord du responsable. Sans dossier `.portes/`, les deux premiers ne font rien ; le troisième marche dans tout dépôt Git.
+**Règle** : pour une clé secrète, une donnée privée ou une mise en ligne, un contrôle qui trouve un problème **ou qui ne peut pas se faire** bloque. Le responsable ne tranche pas une vérification technique ; il décide de publier, payer, supprimer ou donner son accord.
+
+Tout dépôt Git reçoit la protection contre les fuites, dès le début du projet et après un seul accord :
+
+```bash
+python <dossier du skill>/assets/portes/hook_envoi.py --installer <dossier du projet>
+```
+
+- Git lance alors le contrôle avant chaque commit et chaque envoi, quel que soit l'outil (Claude Code, Codex, terminal), dans toutes les copies de travail du dépôt. Rien n'est ajouté aux fichiers du projet.
+- Relancer la commande après une mise à jour du skill. Un autre `pre-commit` ou Husky déjà présent n'est jamais remplacé : le dire et ajouter l'appel à la main.
+- **Vérifier** : dans un dépôt de test, tenter le commit d'un `.env` fictif ajouté de force ; il doit être refusé.
+- **Limites** : chaque clone est à équiper. `git commit --no-verify` saute ce contrôle : le hook Claude Code ci-dessous refuse cette option, un autre outil peut l'utiliser.
+
+## Hooks Claude Code
+
+Trois scripts de `assets/portes/`, en complément, à installer avec l'accord du responsable. Sans dossier `.portes/`, les deux premiers ne font rien ; le troisième marche dans tout dépôt Git.
 
 - **`hook_deploiement.py`** bloque une mise en ligne si la porte 6 n'est pas franchie.
 - **`hook_validation.py`** demande confirmation avant d'écrire une décision humaine.
-- **`hook_envoi.py`** bloque un commit ou un `git push` qui contient une clé secrète ou un fichier privé.
+- **`hook_envoi.py`** bloque un commit ou un `git push` qui contient une clé secrète ou un fichier privé, ou qui saute le contrôle installé dans Git.
 
 ### Mise en ligne
 
-`assets/portes/hook_deploiement.py` lance le contrôle de la porte 6 avant chaque commande de mise en production et l'arrête s'il reste un point bloquant, périmé ou non scellé. Prévisualisations et retours arrière restent permis.
+`assets/portes/hook_deploiement.py` lance le contrôle de la porte 6 avant chaque commande de mise en production et l'arrête s'il reste un point bloquant, périmé ou non scellé. Prévisualisations et retours arrière restent permis. Si le contrôle tombe en panne sur une commande qui ressemble à une mise en ligne, elle est bloquée.
 
 ### Installation
 
@@ -119,7 +134,7 @@ Si le contrôle ne peut pas se faire (dépôt pas encore créé, trop de fichier
 Après un blocage : expliquer au responsable sans recopier la clé, la retirer, et la **remplacer** chez le fournisseur si elle a déjà été partagée. Ne pas réécrire l'historique sans son accord.
 
 - **Vérifier l'installation** : dans un dépôt de test, forcer l'ajout d'un fichier `.env` fictif et demander un commit ; il doit être refusé.
-- **Limites** : un mot de passe ordinaire, une donnée personnelle ou une clé de format inconnu passent. Images, archives, fichiers binaires et nouveaux fichiers de plus de 5 Mo ne sont pas lus. Rien n'est contrôlé hors de Claude Code, par un connecteur, dans une image, ou dans un texte publié sans Git (issue, gist). Compléter par la protection des secrets de GitHub.
+- **Limites** : un mot de passe ordinaire, une donnée personnelle ou une clé de format inconnu passent. Images, archives, fichiers binaires et nouveaux fichiers de plus de 5 Mo ne sont pas lus. Rien n'est contrôlé par un connecteur, dans une image, ou dans un texte publié sans Git (issue, gist). Compléter par la protection des secrets de GitHub.
 
 ## Ordre
 

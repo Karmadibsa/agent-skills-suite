@@ -57,6 +57,40 @@ def segments(commande: str) -> list[list[str]]:
     return out + ([courant] if courant else [])
 
 
+def sans_flux(commande: str) -> str:
+    """Retire « 2>&1 » : sinon « & » couperait la commande en deux."""
+    return re.sub(r"[\d*]?>&[\d-]", " ", commande).replace("&>", ">")
+
+
+def sans_redirections(mots: list[str]) -> list[str]:
+    """« > journal » ou « 2>/dev/null » ne sont pas des arguments de Git."""
+    out, sauter = [], False
+    for m in mots:
+        if sauter:
+            sauter = False
+        elif r := re.match(r"[\d*]?(?:>>?|<)", m):
+            sauter = r.end() == len(m)
+        else:
+            out.append(m)
+    return out
+
+
+def _variables(texte: str) -> str:
+    """Remplace $P par sa valeur quand la commande contient une seule affectation simple « P=chemin »."""
+    trouve = re.findall(r"""(?:^|[;&\n])[ \t]*([A-Za-z_]\w*)=("[^"$`\n]*"|'[^'\n]*'|[^\s;&|$`"'()<>]+)[ \t]*(?=[;&\n]|$)""", texte)
+    for nom, valeur in trouve:
+        if len(re.findall(rf"\b{nom}\+?=", texte)) == 1 and not re.search(rf"\b(?:read|for|export|unset|printf\s+-v)\b[^;&\n]*\b{nom}\b", texte):
+            valeur = valeur.strip("\"'")
+            texte = re.sub(rf"\$(?:{nom}\b|\{{{nom}\}})", lambda _: valeur, texte)
+    return texte
+
+
+def _chemin(dossier: Path, texte: str) -> Path:
+    """Dossier visé par cd ou git -C ; accepte $HOME, ~ et l'écriture Git Bash /c/dossier."""
+    texte = os.path.expanduser(os.path.expandvars(texte))
+    return dossier / (re.sub(r"^/([A-Za-z])(?=/|$)", r"\1:/", texte) if os.name == "nt" else texte)
+
+
 def _nom(mot: str) -> str:
     base = re.sub(r"\.(exe|cmd|bat|ps1)$", "", re.split(r"[\\/]", mot)[-1].lower())
     return base.split("@")[0] or base
@@ -103,10 +137,10 @@ def _pousse_production(args: list[str], dossier: Path, branches: set[str]) -> bo
         option = args.pop(0)
         if option in ("-C", "-c", "--git-dir", "--work-tree") and args:
             v = args.pop(0)
-            dossier = dossier / v if option == "-C" else dossier
+            dossier = _chemin(dossier, v) if option == "-C" else dossier
     if not branches or not args or args[0] != "push":
         return False
-    args = args[1:]
+    args = sans_redirections(args[1:])
     if {"--dry-run", "-n", "--delete", "-d"} & set(args):
         return False
     if {"--all", "--mirror", "--branches"} & set(args):
@@ -124,7 +158,8 @@ def _pousse_production(args: list[str], dossier: Path, branches: set[str]) -> bo
     courante = _git(dossier, "branch", "--show-current")
     for r in refs or ["HEAD"]:
         cible = r.lstrip("+").split(":")[-1].removeprefix("refs/heads/")
-        if (courante if cible in ("HEAD", "@") else cible) in branches:
+        cible = courante if cible in ("HEAD", "@") else cible
+        if not cible or cible.startswith("$") or cible in branches:  # branche inconnue : traitée comme la production
             return True
     return False
 
@@ -190,9 +225,9 @@ def deploiement(commande: str, dossier: Path, branches: set[str], profondeur: in
     """Vrai si la commande met en production."""
     if profondeur > 4:
         return False
-    for mots in segments(commande):
+    for mots in segments(sans_flux(commande)):
         if _nom(mots[0]) in ("cd", "pushd", "set-location", "sl") and len(mots) > 1:
-            cible = dossier / os.path.expanduser(mots[-1])
+            cible = _chemin(dossier, mots[-1])
             dossier = cible if cible.is_dir() else dossier
         elif _publie(mots, dossier, branches, profondeur):
             return True
@@ -205,9 +240,9 @@ def dossiers(commande: str, depart: Path) -> list[Path]:
     for mots in segments(commande):
         n = _nom(mots[0])
         if n in ("cd", "pushd", "set-location", "sl") and len(mots) > 1:
-            suivant = courant / os.path.expanduser(mots[-1])
+            suivant = _chemin(courant, mots[-1])
         elif n == "git" and "-C" in mots[:-1]:
-            suivant = courant / mots[mots.index("-C") + 1]
+            suivant = _chemin(courant, mots[mots.index("-C") + 1])
         else:
             continue
         if suivant.is_dir():
@@ -274,7 +309,7 @@ def controler(entree: dict) -> str | None:
     """Message de blocage, ou None si la commande peut passer."""
     if entree.get("tool_name") not in ("Bash", "PowerShell"):
         return None
-    commande = str((entree.get("tool_input") or {}).get("command") or "")
+    commande = _variables(str((entree.get("tool_input") or {}).get("command") or ""))
     depart = Path(entree.get("cwd") or os.getcwd())
     vues = set()
     for dossier in dossiers(commande, depart):
@@ -298,20 +333,30 @@ def controler(entree: dict) -> str | None:
             bloque = [f"contrôle impossible ({type(e).__name__} : {e})"]
         if bloque:
             reste = f"\n- et {len(bloque) - 8} autre(s)" if len(bloque) > 8 else ""
-            return ("Mise en ligne bloquée : la porte 6 n'est pas franchie.\n- " + "\n- ".join(bloque[:8]) + reste +
+            return ("Mise en ligne bloquée : la porte 6 n'est pas franchie (simple envoi d'une autre branche : écrire son nom en clair).\n- " + "\n- ".join(bloque[:8]) + reste +
                     "\nNe pas contourner ni remplir l'état sans preuve : vérifier chaque point. Pour un point [Responsable] "
                     "ou une dérogation, expliquer d'abord en mots simples : ce qui est demandé, pourquoi maintenant, ce qui a été "
                     "vérifié ou non, ce que change un oui et un non. Attendre la réponse avant d'écrire. Détail : porte.py check .portes/<nom>.json --avant-publication")
     return None
 
 
+RESSEMBLE = re.compile(r"deploy|publish|promote|--prod|\bpush\b|\bsurge\b|gh-pages|\brailway\b", re.I)
+
+
 def main() -> int:
     for flux in (sys.stdout, sys.stderr):
         if hasattr(flux, "reconfigure"):
             flux.reconfigure(encoding="utf-8")
+    brut = ""
     try:
-        message = controler(json.loads(sys.stdin.buffer.read().decode("utf-8-sig")))
-    except Exception as e:  # panne avant d'avoir reconnu une mise en ligne : ne pas gêner le travail
+        brut = sys.stdin.buffer.read().decode("utf-8-sig", "replace")
+        message = controler(json.loads(brut))
+    except Exception as e:
+        if RESSEMBLE.search(brut):  # dans le doute sur une mise en ligne : bloquer, sans faire trancher le responsable
+            print(f"Commande bloquée : impossible de vérifier si elle met en ligne ({type(e).__name__} : {e}).\n"
+                  "À toi de la relancer plus simplement : une seule étape, dossier et branche en clair. "
+                  "Si le blocage reste après deux essais, s'arrêter et l'expliquer au responsable en mots simples. Ne pas contourner.", file=sys.stderr)
+            return 2
         print(f"hook_deploiement : contrôle non fait ({type(e).__name__} : {e})", file=sys.stderr)
         return 0
     if message:

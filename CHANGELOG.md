@@ -4,6 +4,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La 
 
 ## Non publié
 
+- **Sécurité par défaut** (`start-here` 1.15.0) : `hook_envoi.py --installer` pose le contrôle des clés et fichiers privés dans Git, donc pour tous les outils et le terminal ; `start-here` le propose dès le début d'un projet. Les hooks de mise en ligne et d'accords bloquent aussi quand leur contrôle échoue, et `git push > journal` n'échappe plus au premier.
 - **Hook contre les fuites** (`start-here` 1.14.0) : `hook_envoi.py`, facultatif, bloque dans Claude Code un commit ou un `git push` qui contient une clé secrète reconnaissable ou un fichier privé, même effacé depuis dans l'historique non envoyé. Activé sur ce dépôt (`.claude/settings.json`, `.claude/prive.txt`).
 - **Installation des hooks** : un script absent ne bloque plus toutes les commandes.
 - **Hook contre les fuites sur un gros projet** (`start-here` 1.14.2) : images et archives ne sont plus lues ; si le temps manque, une confirmation est demandée au lieu de laisser passer. Une redirection (`2>&1`) ne déclenche plus cette question pour rien.

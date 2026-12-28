@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hook Claude Code (PreToolUse) : bloque un commit ou un `git push` qui contient une clé secrète ou un fichier privé.
+"""Hook Claude Code (PreToolUse) et hooks Git (pre-commit, pre-push) : bloque un commit ou un `git push` qui contient une clé secrète ou un fichier privé.
 
 Contrôle, au commit, ce qui va être enregistré ; à l'envoi, tous les commits que le dépôt distant n'a pas encore
 (une clé ajoutée puis effacée reste lisible dans l'historique). Bloque :
@@ -11,7 +11,8 @@ Contrôle, au commit, ce qui va être enregistré ; à l'envoi, tous les commits
 Changer .claude/prive.txt demande une confirmation. Si le contrôle ne peut pas se faire, la commande est
 bloquée et l'IA doit la relancer autrement : le responsable n'a pas à trancher une vérification technique.
 La valeur trouvée n'est jamais affichée en entier. Marche sans dossier .portes/.
-Installation et limites : fiche portes-par-etape de start-here. Code 2 = commande bloquée.
+Installer dans Git, pour tous les outils et le terminal : python hook_envoi.py --installer [dossier du projet]
+Installation dans Claude Code et limites : fiche portes-par-etape de start-here. Code 2 = commande bloquée.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -27,7 +29,7 @@ from fnmatch import fnmatch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hook_deploiement import GESTIONNAIRES, SHELLS, _nettoyer, _nom, _script, segments  # noqa: E402
+from hook_deploiement import GESTIONNAIRES, SHELLS, _chemin, _nettoyer, _nom, _script, _variables, sans_flux, sans_redirections, segments  # noqa: E402
 
 LISTE = ".claude/prive.txt"
 LECTURE = {"cat", "ls", "grep", "rg", "head", "tail", "less", "wc", "diff", "test", "echo", "type", "get-content", "gc", "select-string", "test-path"}
@@ -260,8 +262,12 @@ def controle_push(dossier: Path, args: list[str], reglages: list[str]) -> list[s
     portee = [*sources]
     if depot in distants:
         portee += ["--not", f"--remotes={depot}"]
-    portee.append("--")
-    portee.insert(0, "--cc")  # sans quoi git log ne montre rien pour un commit de fusion
+    return controle_portee(racine, portee)
+
+
+def controle_portee(racine: Path, portee: list[str]) -> list[str]:
+    """Contrôle les commits désignés par des arguments de git log."""
+    portee = ["--cc", *portee, "--"]  # --cc : sans quoi git log ne montre rien pour un commit de fusion
     touches = _z(git(racine, "log", "--format=", "--name-only", "--diff-filter=ACMRT", "-z", *portee))
     nouveaux = _z(git(racine, "log", "--format=", "--name-only", "--diff-filter=A", "-z", *portee))
     out = fichiers_prives(racine, {c.strip("\n") for c in touches}, {c.strip("\n") for c in nouveaux})
@@ -269,23 +275,86 @@ def controle_push(dossier: Path, args: list[str], reglages: list[str]) -> list[s
     return out + secrets(git(racine, "log", "--format=%B", *portee), "message de commit")
 
 
-def sans_redirections(mots: list[str]) -> list[str]:
-    """« > journal » ou « 2>/dev/null » ne sont pas des arguments de Git."""
-    out, sauter = [], False
-    for m in mots:
-        if sauter:
-            sauter = False
-        elif r := re.match(r"[\d*]?(?:>>?|<)", m):
-            sauter = r.end() == len(m)
-        else:
-            out.append(m)
-    return out
+MARQUE = "agent-skills : hook_envoi"
+LANCEUR = """#!/bin/sh
+# {marque} — bloque une clé secrète ou un fichier privé. Remis à jour par : hook_envoi.py --installer
+script="$(dirname "$0")/agent-skills/hook_envoi.py"
+for p in python3 python py; do
+  if "$p" -c "" </dev/null >/dev/null 2>&1; then exec "$p" -B "$script" --git {nom} "$@"; fi
+done
+echo "Bloqué : Python est introuvable, impossible de vérifier s'il y a une clé secrète." >&2
+exit 1
+"""
+
+
+class Contournement(Exception):
+    """La commande saute le contrôle installé dans Git."""
+
+
+def dossier_hooks(dossier: Path) -> Path:
+    return (dossier / git(dossier, "rev-parse", "--git-path", "hooks").strip()).resolve()
+
+
+def installe(dossier: Path) -> bool:
+    f = dossier_hooks(dossier) / "pre-commit"
+    return f.is_file() and MARQUE in f.read_text(encoding="utf-8", errors="replace")
+
+
+def installer(dossier: Path) -> int:
+    """Pose pre-commit et pre-push. Vaut pour toutes les copies de travail (worktrees) du dépôt."""
+    racine = Path(git(dossier, "rev-parse", "--show-toplevel").strip())
+    hooks = dossier_hooks(racine)
+    if git(racine, "config", "--get", "core.hooksPath", codes=(0, 1)).strip():
+        print(f"Non installé : ce dépôt range ses hooks ailleurs ({hooks}, par exemple avec Husky). Y ajouter la vérification à la main.", file=sys.stderr)
+        return 1
+    for nom in ("pre-commit", "pre-push"):
+        f = hooks / nom
+        if f.exists() and MARQUE not in f.read_text(encoding="utf-8", errors="replace"):
+            print(f"Non installé : {f} existe déjà et vient d'ailleurs. Rien n'a été modifié.", file=sys.stderr)
+            return 1
+    ici = Path(__file__).resolve().parent
+    (hooks / "agent-skills").mkdir(parents=True, exist_ok=True)
+    for nom in ("hook_envoi.py", "hook_deploiement.py", "porte.py"):
+        if ici != hooks / "agent-skills":
+            shutil.copyfile(ici / nom, hooks / "agent-skills" / nom)
+    for nom in ("pre-commit", "pre-push"):
+        (hooks / nom).write_bytes(LANCEUR.format(marque=MARQUE, nom=nom).encode("utf-8"))
+        (hooks / nom).chmod(0o755)
+    print(f"Installé : chaque commit et chaque envoi de {racine} est vérifié, quel que soit l'outil. Pour retirer : supprimer pre-commit et pre-push dans {hooks}")
+    return 0
+
+
+def depuis_git(nom: str, args: list[str]) -> tuple[list[str], str]:
+    """Appelé par Git lui-même : il donne exactement ce qui part."""
+    ici = Path.cwd()
+    if nom == "pre-commit":
+        return controle_commit(ici, [], set()), "commit"
+    racine, out = Path(git(ici, "rev-parse", "--show-toplevel").strip()), []
+    connu = args and args[0] in git(racine, "remote").split()
+    for ligne in sys.stdin.buffer.read().decode("utf-8").splitlines():
+        _, local, _, distant = ligne.split()
+        if set(local) == {"0"}:  # suppression d'une branche
+            continue
+        exclus = [f"--remotes={args[0]}"] if connu else []
+        if set(distant) != {"0"} and git(racine, "rev-parse", "--verify", "--quiet", distant + "^{commit}", codes=(0, 1, 128)).strip():
+            exclus.append(distant)
+        out += controle_portee(racine, [local, *(["--not", *exclus] if exclus else [])])
+    return list(dict.fromkeys(out)), "envoi"
+
+
+def refuser_contournement(dossier: Path, sous: str, args: list[str], reglages: list[str]) -> None:
+    saute = "--no-verify" in args or sous == "commit" and any(re.fullmatch(r"-[aqsve]*n[aqsvem]*", a) for a in args)
+    chemin = any("core.hookspath" in a.lower() for a in reglages)
+    if sous == "config" and any(a.lower() == "core.hookspath" for a in args):
+        chemin = not {"--get", "--get-all", "get"} & set(args) and len([a for a in args if not a.startswith("-")]) > 1
+    if (saute or chemin) and installe(dossier):
+        raise Contournement("--no-verify" if saute else "core.hooksPath")
 
 
 def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[str], str]:
     """Problèmes trouvés et étape concernée (« commit » ou « envoi »)."""
     out, etape, ajoutes = [], "", {}
-    commande = re.sub(r"[\d*]?>&[\d-]", " ", commande).replace("&>", ">")  # sinon « & » couperait la commande en deux
+    commande = sans_flux(_variables(commande))
     for brut in segments(commande) if profondeur < 4 else []:
         mots = _nettoyer(brut)
         if not mots:
@@ -294,8 +363,7 @@ def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[s
         if n == "git":
             args = sans_redirections(args)
         if n in ("cd", "pushd", "set-location", "sl") and args:
-            cible = dossier / os.path.expanduser(args[-1])
-            dossier = cible if cible.is_dir() else dossier
+            dossier = _chemin(dossier, args[-1])  # dossier inconnu : git échouera, donc blocage, au lieu de contrôler le mauvais dépôt
         elif n in SHELLS:
             for i, a in enumerate(args[:-1]):
                 if re.fullmatch(r"-\w*c|-command|/c", a.lower()):
@@ -315,7 +383,7 @@ def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[s
                 option = args.pop(0)
                 if option in ("-C", "-c", "--git-dir", "--work-tree") and args:
                     v = args.pop(0)
-                    ici = ici / v if option == "-C" else ici
+                    ici = _chemin(ici, v) if option == "-C" else ici
                     reglages += [option, v] if option == "-c" else []
             sous, reste = (args[0], args[1:]) if args else ("", [])
             if re.fullmatch(r"[\w-]+", sous) and sous not in COURANTES:
@@ -325,6 +393,8 @@ def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[s
                     r, e = controler(f"{alias[1:]} {suite}" if alias.startswith("!") else f"git {alias} {suite}", ici, profondeur + 1)
                     out, etape = out + r, e or etape
                     continue
+            if sous in ("commit", "push", "config", "merge"):
+                refuser_contournement(ici, sous, reste, reglages)
             if sous == "add":
                 racine = Path(git(ici, "rev-parse", "--show-toplevel").strip())
                 ajoutes.setdefault(racine, set()).update(ajouts(racine, ici, reste))
@@ -369,8 +439,13 @@ def main() -> int:
     for flux in (sys.stdout, sys.stderr):
         if hasattr(flux, "reconfigure"):
             flux.reconfigure(encoding="utf-8")
-    brut = ""
+    brut, args = "", sys.argv[1:]
+    depuis = args[1] if args[:1] == ["--git"] and len(args) > 1 else ""
     try:
+        if args[:1] == ["--installer"]:
+            return installer(Path(args[1] if len(args) > 1 else "."))
+        if depuis:
+            return rapport(*depuis_git(depuis, args[2:]))
         brut = sys.stdin.buffer.read().decode("utf-8-sig")
         entree = json.loads(brut)
         outil, params = entree.get("tool_name"), entree.get("tool_input") or {}
@@ -381,7 +456,14 @@ def main() -> int:
             return 0
         trouve, etape = controler(str(params.get("command") or ""), Path(entree.get("cwd") or os.getcwd()))
     except Exception as e:
-        if not re.search(r"\bgit\b.*\b(push|commit)\b", brut, re.S):  # sans rapport avec un envoi : ne pas gêner
+        if args[:1] == ["--installer"]:
+            print(f"Non installé : {e or type(e).__name__}", file=sys.stderr)
+            return 1
+        if isinstance(e, Contournement):
+            print(f"Commande bloquée : {e} saute la vérification des clés secrètes installée dans ce dépôt.\n"
+                  "Relancer sans cette option. Si la vérification bloque à tort, l'expliquer au responsable en mots simples.", file=sys.stderr)
+            return 2
+        if not depuis and not re.search(r"\bgit\b.*\b(push|commit)\b", brut, re.S):  # sans rapport avec un envoi : ne pas gêner
             return 0
         print(f"Commande bloquée : impossible de vérifier s'il y a une clé secrète ou un fichier privé ({e or type(e).__name__}).\n"
               "À toi de rendre la vérification possible, sans demander au responsable de trancher :\n"
@@ -390,6 +472,10 @@ def main() -> int:
               "- s'il y a trop de fichiers, ajouter seulement ceux qui sont utiles, par petits groupes.\n"
               "Si le blocage reste après deux essais, s'arrêter et l'expliquer au responsable en mots simples. Ne pas contourner.", file=sys.stderr)
         return 2
+    return rapport(trouve, etape)
+
+
+def rapport(trouve: list[str], etape: str) -> int:
     if not trouve:
         return 0
     lignes = [f"{'Envoi' if etape == 'envoi' else 'Commit'} bloqué : une clé secrète ou un fichier privé serait publié."]

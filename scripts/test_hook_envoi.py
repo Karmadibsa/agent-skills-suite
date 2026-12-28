@@ -157,6 +157,19 @@ class Envoi(unittest.TestCase):
         for c in suites:
             self.bloque(c, "a.txt, ligne 1")
 
+    def test_dossier_dans_une_variable(self):
+        self.ecrire("a.txt", CLE + "\n")
+        d, sain = self.d.as_posix(), Path(self.tmp.name) / "sain"
+        self.g("init", "-q", str(sain))
+        formes = [f'B="{d}"; cd "$B" && git commit -am x', f'B="{d}"\ngit -C "$B" commit -am x']
+        if sys.platform == "win32":
+            formes.append(f'cd "/{d[0].lower()}{d[2:]}" && git commit -am x')
+        for c in formes:
+            self.bloque(c, "a.txt, ligne 1", cwd=sain)
+        for c in ('cd "$INCONNU" && git commit -am x', "mkdir n && cd n && git init && git commit -m x"):
+            self.bloque(c, "impossible de vérifier", cwd=sain)
+        self.passe('cd "$INCONNU" && ls', cwd=sain)
+
     def test_autre_depot_distant(self):
         self.ecrire("a.txt", CLE + "\n")
         self.commit("oups")
@@ -245,6 +258,82 @@ class Envoi(unittest.TestCase):
         self.g("init", "-q", str(n), ou=Path(self.tmp.name))
         (n / "k.txt").write_text(CLE, encoding="utf-8")
         self.bloque("git add . && git commit -m x", "k.txt, ligne 1", cwd=n)
+
+
+class DansGit(Envoi):
+    """Le même contrôle, lancé par Git : aucun hook Claude Code dans ces essais."""
+
+    def setUp(self):
+        super().setUp()
+        r = self.installer()
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def installer(self):
+        return subprocess.run([sys.executable, str(ICI / "hook_envoi.py"), "--installer", str(self.d)], capture_output=True)
+
+    def git(self, *args, ou=None):
+        r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *args], cwd=ou or self.d, capture_output=True)
+        return r.returncode, r.stderr.decode("utf-8", "replace")
+
+    def refuse(self, *args, attendu, ou=None):
+        code, err = self.git(*args, ou=ou)
+        self.assertNotEqual(code, 0, args)
+        self.assertIn(attendu, err)
+        self.assertNotIn(CLE, err)
+
+    def test_git_commit(self):
+        self.ecrire("a.txt", CLE + "\n")
+        self.refuse("commit", "-qam", "x", attendu="a.txt, ligne 1")
+        self.refuse("commit", "-qm", "x", "a.txt", attendu="a.txt, ligne 1")
+        self.ecrire("a.txt", "bonsoir\n")
+        self.assertEqual(self.git("commit", "-qam", "x")[0], 0)
+        self.assertEqual(self.git("push", "-q")[0], 0)
+
+    def test_git_push(self):
+        self.ecrire("a.txt", CLE + "\n")
+        self.g("commit", "-qam", "oups", "--no-verify")
+        self.ecrire("a.txt", "propre\n")
+        self.g("commit", "-qam", "efface")
+        self.refuse("push", attendu="Envoi bloqué")
+        self.refuse("push", str(Path(self.tmp.name) / "distant.git"), "HEAD:refs/heads/x", attendu="a.txt, ligne 1")
+        self.g("branch", "sain", "origin/main")
+        self.assertEqual(self.git("push", "-q", "origin", "sain")[0], 0)
+        self.assertEqual(self.git("push", "-q", "origin", "--delete", "sain")[0], 0)
+
+    def test_git_copie_de_travail(self):
+        w = Path(self.tmp.name) / "copie"
+        self.g("worktree", "add", "-q", str(w))
+        (w / "k.txt").write_text(CLE, encoding="utf-8")
+        self.g("add", "k.txt", ou=w)
+        self.refuse("commit", "-qm", "x", attendu="k.txt, ligne 1", ou=w)
+
+    def test_git_panne_bloque(self):
+        (self.d / ".git/hooks/agent-skills/hook_envoi.py").unlink()
+        self.ecrire("a.txt", "bonsoir\n")
+        self.assertNotEqual(self.git("commit", "-qam", "x")[0], 0)
+
+    def test_contournement_refuse(self):
+        for c in ("git commit --no-verify -m x", "git commit -nm x", "git push --no-verify", "git -c core.hooksPath=/dev/null commit -m x",
+                  "git config core.hooksPath ailleurs", "git config --unset core.hooksPath x"):
+            self.bloque(c, "saute la vérification")
+        for c in ("git commit -m no-verify", "git config --get core.hooksPath", "git config user.name x", "git push -n"):
+            self.passe(c)
+        (self.d / ".git/hooks/pre-commit").unlink()
+        self.passe("git commit --no-verify -m x")
+
+    def test_installation(self):
+        self.assertEqual(self.installer().returncode, 0)  # remise à jour
+        autre = self.d / ".git/hooks/pre-push"
+        autre.write_text("#!/bin/sh\necho autre\n", encoding="utf-8")
+        self.assertEqual(self.installer().returncode, 1)
+        self.assertIn("echo autre", autre.read_text(encoding="utf-8"))
+        autre.unlink()
+        self.g("config", "core.hooksPath", ".husky")
+        self.assertIn("Husky", self.installer().stderr.decode("utf-8"))
+
+
+for _nom in [n for n in vars(Envoi) if n.startswith("test_")]:  # déjà joués par Envoi
+    setattr(DansGit, _nom, None)
 
 
 if __name__ == "__main__":

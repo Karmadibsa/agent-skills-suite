@@ -149,7 +149,10 @@ class Validation(unittest.TestCase):
         self.assertEqual((s["hookEventName"], s["permissionDecision"]), ("PreToolUse", "ask"))
         self.assertEqual(lancer(demande("npm test")), "")
         self.assertEqual(lancer(b"pas du json"), "")
-        self.assertIn('"ask"', lancer(demande("python scripts/porte.py sceller .portes/absent.json --revu ML15")))
+        # contrôle en panne : bloqué, sans faire trancher le responsable
+        r = subprocess.run([sys.executable, str(ICI / "hook_validation.py")], capture_output=True,
+                           input=demande("python scripts/porte.py sceller .portes/absent.json --revu ML15"))
+        self.assertEqual((r.returncode, r.stdout), (2, b""))
 
 
 if __name__ == "__main__":

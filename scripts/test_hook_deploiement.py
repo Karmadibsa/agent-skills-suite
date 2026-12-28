@@ -208,6 +208,20 @@ class Hook(unittest.TestCase):
         self.assertEqual(r.returncode, 0)
         self.assertIn("non fait", r.stderr.decode("utf-8"))
 
+    def test_panne_sur_une_mise_en_ligne(self):
+        """Dans le doute : bloquer, sans question au responsable."""
+        for brut, code in ((b"netlify deploy --prod", 2), (b'{"tool_name": "Bash", "tool_input": "git push"}', 2), (b'{"tool_name": "Bash", "tool_input": "ls"}', 0)):
+            r = subprocess.run([sys.executable, str(ICI / "hook_deploiement.py")], input=brut, capture_output=True)
+            self.assertEqual((r.returncode, r.stdout), (code, b""), brut)
+
+    def test_redirections_et_branche_inconnue(self):
+        self.ouvrir(vert=False)
+        (self.d / "netlify.toml").write_text("", encoding="utf-8")
+        for c in ("git push > journal", "git push 2> err", "git push 2>&1 | tail", 'git push origin "$B"', "git push origin main 2>&1"):
+            self.assertEqual(self.lancer(c)[0], 2, c)
+        for c in ("git push origin essai 2>&1", "git push origin essai > main"):
+            self.assertEqual(self.lancer(c)[0], 0, c)
+
     def test_apres_publication(self):
         t = CHECKLIST.read_text(encoding="utf-8")
         pts = p.extraire(t)
