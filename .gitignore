@@ -31,6 +31,9 @@ inbox/*
 # Documents privés du propriétaire (audits transverses de ses projets, feuilles de route) : jamais publiés
 docs/prive/
 
+# Essais de design et de logo, gardés sur le poste
+docs/da/
+
 # Rapports et sessions du banc d'évaluation (scripts/run_evals.py) : locaux, jamais publiés
 evals/resultats/
 evals/comparaison/

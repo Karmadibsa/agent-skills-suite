@@ -1,2 +1,3 @@
 # Chemins jamais publiés, lus par scripts/hook_envoi.py (docs/prive/ et evals/ : déjà dans .gitignore)
 socle/ci-proposition/
+docs/da/
