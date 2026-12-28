@@ -151,6 +151,25 @@ Chaque règle porte un niveau, pour ne pas présenter une préférence comme une
 
 ## Autres installations
 
+### Plugin : toute la suite, pour tous vos projets
+
+Le plugin ajoute les 28 skills et, dans Claude Code, des garde-fous : il bloque l'envoi d'une clé secrète ou d'un fichier privé, et une mise en ligne dont les vérifications ne sont pas faites. Python 3.9 ou plus est nécessaire.
+
+```bash
+# Claude Code
+claude plugin marketplace add Karmadibsa/agent-skills-suite
+claude plugin install suite@karmadibsa
+
+# Codex (skills seulement)
+codex plugin marketplace add Karmadibsa/agent-skills-suite
+codex plugin add suite@karmadibsa
+```
+
+- **Mises à jour** : dans Claude Code, `/plugin`, onglet Marketplaces, activer la mise à jour automatique de `karmadibsa`. Dans Codex : `codex plugin marketplace upgrade karmadibsa`.
+- Retirer d'abord les skills copiés à la main : sinon, chacun apparaît deux fois.
+
+### Skills au choix
+
 ```bash
 # Seulement l'interface
 npx skills add Karmadibsa/agent-skills-suite --skill ux-ui-design --skill ux-art-direction --skill brand-ui-redesign --skill ux-forms-navigation --skill ux-dataviz-admin --skill ux-motion-design --skill ux-component-library --skill ux-fundamentals-audit

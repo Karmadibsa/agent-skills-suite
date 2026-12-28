@@ -300,6 +300,15 @@ def installe(dossier: Path) -> bool:
     return f.is_file() and MARQUE in f.read_text(encoding="utf-8", errors="replace")
 
 
+def version_suite() -> str:
+    """Version du plugin qui contient ce script ; « 0 » pour une copie isolée."""
+    for d in Path(__file__).resolve().parents:
+        f = d / ".claude-plugin/plugin.json"
+        if f.is_file():
+            return str(json.loads(f.read_text(encoding="utf-8")).get("version") or "0")
+    return "0"
+
+
 def installer(dossier: Path) -> int:
     """Pose pre-commit et pre-push. Vaut pour toutes les copies de travail (worktrees) du dépôt."""
     racine = Path(git(dossier, "rev-parse", "--show-toplevel").strip())
@@ -317,6 +326,7 @@ def installer(dossier: Path) -> int:
     for nom in ("hook_envoi.py", "hook_deploiement.py", "porte.py"):
         if ici != hooks / "agent-skills":
             shutil.copyfile(ici / nom, hooks / "agent-skills" / nom)
+    (hooks / "agent-skills/version").write_text(version_suite(), encoding="utf-8")
     for nom in ("pre-commit", "pre-push"):
         (hooks / nom).write_bytes(LANCEUR.format(marque=MARQUE, nom=nom).encode("utf-8"))
         (hooks / nom).chmod(0o755)

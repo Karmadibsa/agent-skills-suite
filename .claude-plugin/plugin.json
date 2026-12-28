@@ -1,0 +1,11 @@
+{
+  "name": "suite",
+  "displayName": "Agent Skills Suite",
+  "version": "1.0.0",
+  "description": "28 skills en français, du cadrage à la mise en ligne, et des garde-fous contre les fuites de clés et les mises en ligne non vérifiées.",
+  "author": { "name": "Karmadibsa" },
+  "homepage": "https://github.com/Karmadibsa/agent-skills-suite",
+  "repository": "https://github.com/Karmadibsa/agent-skills-suite",
+  "license": "CC-BY-SA-4.0 AND MIT",
+  "hooks": "./plugin/hooks.json"
+}

@@ -1,9 +1,12 @@
 # Historique des versions
 
-Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). La suite n'a pas encore de version globale publiée : chaque skill porte sa propre version dans `metadata.version` (SemVer), et les entrées sont regroupées par date. Détail complet : `git log`.
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Depuis la 1.0.0, la suite a une version globale, celle du plugin ; chaque skill garde aussi la sienne dans `metadata.version` (SemVer). Les entrées plus anciennes sont regroupées par date. Détail complet : `git log`.
 
 ## Non publié
 
+## 1.0.0 — 2026-12-28
+
+- **Plugin** pour Claude Code et Codex : toute la suite s'installe et se met à jour d'un coup. Dans Claude Code, il active les garde-fous (fuites, mise en ligne, accords), propose la protection Git dans un dépôt qui ne l'a pas et met à jour celle déjà acceptée.
 - **Sécurité par défaut** (`start-here` 1.15.0) : `hook_envoi.py --installer` pose le contrôle des clés et fichiers privés dans Git, donc pour tous les outils et le terminal ; `start-here` le propose dès le début d'un projet. Les hooks de mise en ligne et d'accords bloquent aussi quand leur contrôle échoue, et `git push > journal` n'échappe plus au premier.
 - **Hook contre les fuites** (`start-here` 1.14.0) : `hook_envoi.py`, facultatif, bloque dans Claude Code un commit ou un `git push` qui contient une clé secrète reconnaissable ou un fichier privé, même effacé depuis dans l'historique non envoyé. Activé sur ce dépôt (`.claude/settings.json`, `.claude/prive.txt`).
 - **Installation des hooks** : un script absent ne bloque plus toutes les commandes.
