@@ -3,7 +3,7 @@ name: ux-ui-design
 description: Créer, refaire, implémenter ou auditer un écran web, mobile ou desktop. Pour « fais une landing page », « refais cet écran », « ça fait IA », « plus audacieux », une revue d’accessibilité ou un problème de mise en page. Pilote la page et la qualité du rendu. Pour un seul formulaire, graphique, composant réutilisable ou effet, privilégier le spécialiste concerné.
 license: CC-BY-SA-4.0 (contenus) ; MIT (code et scripts)
 metadata:
-  version: "3.21.1"
+  version: "3.22.0"
   standard: "agentskills.io"
 ---
 
@@ -149,4 +149,5 @@ Examiner le trajet dans les deux sens. Interrompre en cours de route, vérifier 
 - Pour une page web, lancer `scripts/code_check.mjs` sur les fichiers concernés et `scripts/slop_check.mjs` avec `--mobile` et le bon type. Vérifier les thèmes prévus, 1280, 1440 et 1920 px, puis 375 px. Examiner les captures pleine page jusqu’au pied de page et l’état après interaction. Contrôles manuels S13, S15–S17 de la fiche 15, audit de code et plans détaillés en fiche 17.
 - Répondre par écrit, capture ouverte : **« Cet écran est-il mémorable, et pourquoi ? »** (fiche 15 §2). Justifier chaque cadre restant (fiche 07 §6). Si l’avant et l’après se confondent en miniature, l’amélioration n’a pas eu lieu : le dire ou reprendre.
 - Relire l’ouverture, la hiérarchie et le résultat de l’action. Un signal automatique demande examen. Corriger les défauts dans le périmètre autorisé, reprendre la même capture et comparer. En audit seul, fournir le plan sans modifier le projet. Justifier chaque signal fort restant.
+- Nouvel écran ou refonte, si l’agent `suite:relecteur-interface` existe (plugin, Claude Code) : le lancer une fois avant de livrer, avec les captures 1440 et 375 px, les fichiers, la demande et la charte. Vérifier chaque défaut signalé, corriger les vrais, dire lesquels ont été écartés et pourquoi. Pas pour une retouche.
 - Rendre les décisions qui changent l’usage, les preuves observées et les limites. Signaler les contrôles non exécutés et leur raison.

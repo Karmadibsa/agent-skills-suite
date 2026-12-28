@@ -44,6 +44,16 @@ def verifier(racine: Path) -> list[str]:
     for chemin in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+)", json.dumps(lus["plugin/hooks.json"])):
         if not (racine / chemin).is_file():
             erreurs.append(f"plugin/hooks.json : {chemin} n'existe pas")
+    for agent in sorted((racine / "agents").glob("*.md")):
+        texte = agent.read_text(encoding="utf-8")
+        outils = re.search(r"^tools: (.+)$", texte, re.M)
+        if not outils or set(re.split(r",\s*", outils.group(1).strip())) - {"Read", "Grep", "Glob"}:
+            erreurs.append(f"agents/{agent.name} : un relecteur n'a droit qu'à Read, Grep et Glob")
+        if f"\nname: {agent.stem}\n" not in texte:
+            erreurs.append(f"agents/{agent.name} : le champ name doit reprendre le nom du fichier")
+        for chemin in re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([\w./-]+)", texte):
+            if not (racine / chemin).is_file():
+                erreurs.append(f"agents/{agent.name} : {chemin} n'existe pas")
     return erreurs
 
 

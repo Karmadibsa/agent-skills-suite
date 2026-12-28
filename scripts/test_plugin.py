@@ -59,6 +59,19 @@ class Plugin(unittest.TestCase):
             self.assertIn(attendu, erreurs)
         self.assertEqual(check_plugin.en_attente(r), 2)
 
+    def test_relecteurs_en_lecture_seule(self):
+        r = Path(self.tmp.name) / "copie"
+        for n in (".claude-plugin", ".codex-plugin", "plugin", "agents"):
+            shutil.copytree(ROOT / n, r / n)
+        (r / "skills").mkdir()
+        (r / "CHANGELOG.md").write_text("", encoding="utf-8")
+        a = r / "agents/relecteur-code.md"
+        a.write_text(a.read_text(encoding="utf-8").replace("tools: Read", "tools: Bash, Read").replace("name: relecteur-code", "name: autre"), encoding="utf-8")
+        erreurs = " ".join(check_plugin.verifier(r))
+        for attendu in ("relecteur-code.md : un relecteur", "le champ name", "02-securite-applicative-owasp-secrets.md n'existe pas"):
+            self.assertIn(attendu, erreurs)
+        self.assertNotIn("relecteur-interface.md : un relecteur", erreurs)
+
     def test_hook_unique(self):
         self.assertEqual(self.outil("ls"), (0, "", ""))
         (self.d / "a.txt").write_text(CLE, encoding="utf-8")
