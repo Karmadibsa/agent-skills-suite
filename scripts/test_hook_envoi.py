@@ -196,13 +196,33 @@ class Envoi(unittest.TestCase):
         self.bloque("git add notes && git commit -m x", "brouillon-1.md")
         self.passe("git add tests && git commit -m x")
 
-    def test_changer_la_liste_demande(self):
-        for r in (self.hook("", "Write", file_path=str(self.d / ".claude/prive.txt"), content="!a"),
-                  self.hook("echo '!a' >> .claude/prive.txt"), self.hook("rm .claude/prive.txt"),
-                  self.hook("git rm .claude/prive.txt"), self.hook("git -C . checkout HEAD~1 -- .claude/prive.txt")):
-            self.assertEqual(r[0], 0)
-            self.assertEqual(json.loads(r[2])["hookSpecificOutput"]["permissionDecision"], "ask")
-        for c in ("cat .claude/prive.txt", "git log -- .claude/prive.txt", "git diff .claude/prive.txt"):
+    def test_changer_la_liste(self):
+        """Retirer une protection : question qui dit laquelle. En ajouter une : rien. Illisible : bloqué."""
+        self.ecrire(".claude/prive.txt", "# note\nsocle/ci/\nplans/\n!tests/\n")
+        f = str(self.d / ".claude/prive.txt")
+
+        def question(r, *attendus):
+            self.assertEqual(r[0], 0, r)
+            d = json.loads(r[2])["hookSpecificOutput"]
+            self.assertEqual(d["permissionDecision"], "ask")
+            for a in attendus:
+                self.assertIn(a, d["permissionDecisionReason"])
+            return d["permissionDecisionReason"]
+
+        retrait = question(self.hook("", "Write", file_path=f, content="socle/ci/\n!tests/\n"), "arrêter de protéger : plans/.")
+        self.assertNotIn("socle", retrait)
+        question(self.hook("", "Edit", file_path=f, old_string="plans/\n", new_string=""), "plans/")
+        question(self.hook("", "Edit", file_path=f, old_string="!tests/", new_string="!tests/\n!plans/x"), "plans/x")
+        question(self.hook("", "MultiEdit", file_path=f, edits=[{"old_string": "# note", "new_string": "# n"}, {"old_string": "socle/ci/", "new_string": ""}]), "socle/ci/")
+        for c in ("rm .claude/prive.txt", "git rm .claude/prive.txt"):
+            question(self.hook(c), "supprimer la liste")
+        for r in (self.hook("", "Write", file_path=f, content="docs/da/\nplans/\nsocle/ci/\n"),
+                  self.hook("", "Edit", file_path=f, old_string="plans/", new_string="plans/\ndocs/da/"),
+                  self.hook("", "Edit", file_path=f, old_string="# note", new_string="# autre")):
+            self.assertEqual(r, (0, "", ""))
+        for c in ("echo '!a' >> .claude/prive.txt", "sed -i d .claude/prive.txt", "git -C . checkout HEAD~1 -- .claude/prive.txt", "cat x > .claude/prive.txt"):
+            self.bloque(c, "outil d'édition")
+        for c in ("cat .claude/prive.txt", "git log -- .claude/prive.txt", "git diff .claude/prive.txt 2>&1", "git add .claude/prive.txt 2>/dev/null; git commit -qm x"):
             self.passe(c)
 
     def test_faux_positifs(self):

@@ -129,7 +129,7 @@ Au commit, `hook_envoi.py` lit ce qui va être enregistré. Au `git push`, il li
 
 - une clé reconnaissable (Anthropic, OpenAI, GitHub, AWS, Google, Slack, Stripe, npm, clé privée, adresse de base de données avec mot de passe) ;
 - un fichier sensible (`.env`, `*.pem`, `*.key`, `.claude/settings.local.json`…) ou un fichier de `.gitignore` ajouté de force ;
-- un chemin de `.claude/prive.txt` : un par ligne, `dossier/` ou motif, `!chemin` pour une exception. Changer cette liste demande une confirmation.
+- un chemin de `.claude/prive.txt` : un par ligne, `dossier/` ou motif, `!chemin` pour une exception. En retirer un demande une confirmation ; en ajouter un, non. La modifier avec l'outil d'édition, pas par une commande.
 
 Si le contrôle ne peut pas se faire (dépôt pas encore créé, trop de fichiers), la commande est bloquée aussi : la relancer étape par étape, sans demander au responsable de trancher.
 
