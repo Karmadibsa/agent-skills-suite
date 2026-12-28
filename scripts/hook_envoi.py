@@ -8,7 +8,7 @@ Contrôle, au commit, ce qui va être enregistré ; à l'envoi, tous les commits
 - un nouveau fichier que .gitignore écarte, donc ajouté de force ;
 - un chemin listé dans .claude/prive.txt (un par ligne ; « dossier/ » ou motif ; « !chemin » pour une exception).
 
-Changer .claude/prive.txt demande une confirmation. Si le contrôle ne peut pas se faire, la commande est
+Retirer une protection de .claude/prive.txt demande une confirmation ; en ajouter une, non. Si le contrôle ne peut pas se faire, la commande est
 bloquée et l'IA doit la relancer autrement : le responsable n'a pas à trancher une vérification technique.
 La valeur trouvée n'est jamais affichée en entier. Marche sans dossier .portes/.
 Installer dans Git, pour tous les outils et le terminal : python hook_envoi.py --installer [dossier du projet]
@@ -33,6 +33,7 @@ from hook_deploiement import GESTIONNAIRES, SHELLS, _chemin, _nettoyer, _nom, _s
 
 LISTE = ".claude/prive.txt"
 LECTURE = {"cat", "ls", "grep", "rg", "head", "tail", "less", "wc", "diff", "test", "echo", "type", "get-content", "gc", "select-string", "test-path"}
+SUPPRESSION = {"rm", "del", "erase", "remove-item", "ri", "unlink"}
 GIT_LECTURE = {"add", "commit", "status", "diff", "log", "show", "ls-files", "check-ignore", "blame", "grep"}
 COURANTES = GIT_LECTURE | {"push", "pull", "fetch", "switch", "checkout", "branch", "merge", "rebase", "restore", "reset", "stash", "rev-parse", "remote", "config"}
 SECRETS = [
@@ -100,7 +101,11 @@ def git(dossier: Path, *args: str, entree: str | None = None, codes: tuple = (0,
 
 def _liste(racine: Path) -> tuple[list[str], list[str]]:
     f = racine / LISTE
-    lignes = [x.strip().replace("\\", "/") for x in f.read_text(encoding="utf-8-sig").splitlines()] if f.is_file() else []
+    return _lire_liste(f.read_text(encoding="utf-8-sig") if f.is_file() else "")
+
+
+def _lire_liste(texte: str) -> tuple[list[str], list[str]]:
+    lignes = [x.strip().replace("\\", "/") for x in texte.splitlines()]
     lignes = [x for x in lignes if x and not x.startswith("#")]
     return [x for x in lignes if not x.startswith("!")], [x[1:] for x in lignes if x.startswith("!")]
 
@@ -418,25 +423,59 @@ def controler(commande: str, dossier: Path, profondeur: int = 0) -> tuple[list[s
     return list(dict.fromkeys(out)), etape
 
 
-def change_liste(outil: str, params: dict) -> bool:
+class ListeIllisible(Exception):
+    """La liste des fichiers privés change d'une façon que ce script ne sait pas lire."""
+
+
+def _apres(outil: str, params: dict, avant: str) -> str:
+    """Contenu de la liste une fois la modification faite."""
+    if outil == "Write":
+        return str(params.get("content") or "")
+    for e in params.get("edits") or [params]:
+        vieux, neuf = (str(e.get(k) or "").replace("\r\n", "\n") for k in ("old_string", "new_string"))
+        avant = avant.replace(vieux, neuf, -1 if e.get("replace_all") else 1) if vieux else avant + neuf
+    return avant
+
+
+def change_liste(outil: str, params: dict) -> str:
+    """Question à poser si une protection disparaît ; vide si la liste ne change pas ou protège davantage."""
     if outil in ("Write", "Edit", "MultiEdit"):
-        return str(params.get("file_path") or "").replace("\\", "/").lower().endswith(LISTE)
+        f = Path(str(params.get("file_path") or ""))
+        if not f.as_posix().replace("\\", "/").lower().endswith(LISTE):
+            return ""
+        avant = f.read_text(encoding="utf-8-sig", errors="replace") if f.is_file() else ""
+        (prives, exceptions), (prives2, exceptions2) = _lire_liste(avant), _lire_liste(_apres(outil, params, avant))
+        perdus = [x for x in prives if x not in prives2] + [x for x in exceptions2 if x not in exceptions]
+        if not perdus:
+            return ""
+        return (f"L'IA veut arrêter de protéger : {', '.join(perdus[:5])}{'…' if len(perdus) > 5 else ''}. "
+                "Si tu acceptes, ces fichiers pourront partir sur GitHub. Si tu ne l'as pas demandé, refuse.")
     texte = str(params.get("command") or "")
     if "prive.txt" not in texte.lower():
-        return False
+        return ""
     for brut in segments(texte):
         mots = _nettoyer(brut)
-        ligne = " ".join(mots)
-        if not mots or "prive.txt" not in ligne.lower():
+        if not mots or "prive.txt" not in " ".join(mots).lower():
             continue
-        if _nom(mots[0]) == "git":  # sous-commande, après les options globales
-            sous = re.sub(r"^\S+(?:\s+(?:-[Cc]\s+\S+|--?[\w-]+(?:=\S+)?))*\s*", "", ligne).split(" ")[0]
-            lecture = sous in GIT_LECTURE
+        nom = _nom(mots[0])
+        if nom == "git":  # sous-commande, après les options globales
+            args = mots[1:]
+            while args and args[0].startswith("-"):
+                args = args[2:] if args[0] in ("-C", "-c", "--git-dir", "--work-tree") else args[1:]
+            nom = args[0] if args else ""
+            lecture = nom in GIT_LECTURE
         else:
-            lecture = _nom(mots[0]) in LECTURE
-        if ">" in ligne or not lecture:
-            return True
-    return False
+            lecture = nom in LECTURE
+        # Mot par mot : un chemin peut contenir des espaces. « 2>/dev/null » n'écrit pas dans la liste.
+        ecrit = any(re.search(r">.*prive\.txt", m, re.I | re.S) or re.search(r">\|?$", m) and "prive.txt" in suivant.lower()
+                    for m, suivant in zip(mots, [*mots[1:], ""]))
+        if lecture and not ecrit:
+            continue
+        if nom in SUPPRESSION:
+            return ("L'IA veut supprimer la liste des fichiers protégés. Si tu acceptes, ils pourront tous partir sur GitHub. "
+                    "Si tu ne l'as pas demandé, refuse.")
+        raise ListeIllisible
+    return ""
 
 
 def demander(texte: str) -> int:
@@ -459,9 +498,9 @@ def main() -> int:
         brut = sys.stdin.buffer.read().decode("utf-8-sig")
         entree = json.loads(brut)
         outil, params = entree.get("tool_name"), entree.get("tool_input") or {}
-        if change_liste(outil, params):
-            return demander("Si tu acceptes : la liste des fichiers privés change, certains pourraient être envoyés sur GitHub. "
-                            f"Refuse si l'IA ne te l'a pas expliqué avant. — Fichier : {LISTE}")
+        question = change_liste(outil, params)
+        if question:
+            return demander(question)
         if outil not in ("Bash", "PowerShell"):
             return 0
         trouve, etape = controler(str(params.get("command") or ""), Path(entree.get("cwd") or os.getcwd()))
@@ -469,6 +508,11 @@ def main() -> int:
         if args[:1] == ["--installer"]:
             print(f"Non installé : {e or type(e).__name__}", file=sys.stderr)
             return 1
+        if isinstance(e, ListeIllisible):
+            print(f"Commande bloquée : elle réécrit {LISTE} d'une façon impossible à vérifier.\n"
+                  "Modifier ce fichier avec l'outil d'édition (Edit ou Write) : un ajout passe sans question, "
+                  "un retrait est montré clairement au responsable.", file=sys.stderr)
+            return 2
         if isinstance(e, Contournement):
             print(f"Commande bloquée : {e} saute la vérification des clés secrètes installée dans ce dépôt.\n"
                   "Relancer sans cette option. Si la vérification bloque à tort, l'expliquer au responsable en mots simples.", file=sys.stderr)

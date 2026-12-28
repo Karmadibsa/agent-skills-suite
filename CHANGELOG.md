@@ -4,6 +4,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Dep
 
 ## Non publié
 
+## 1.1.1 — 2026-12-28
+
+- **Question trompeuse corrigée** (`start-here` 1.16.1) : ajouter un fichier privé ou enregistrer la liste ne demande plus rien. La question ne vient que si une protection disparaît, et dit laquelle.
 - **Site** : une scène montre ce que le plugin bloque, et l'installation propose le plugin pour Claude Code et Codex. Le prompt à copier choisit la bonne méthode selon l'outil.
 
 ## 1.1.0 — 2026-12-28
