@@ -7,7 +7,7 @@
   /* Copier */
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-copie]'); if (!b) return; const v = b.dataset.copie;
-    if (!v) copier(b.previousElementSibling.textContent, b.previousElementSibling); else if (v[0] === '#') copier($(v).textContent, $(v)); else copier(v, $('code', b), 'Commande copiée. Collez-la dans votre terminal.');
+    if (!v) copier(b.previousElementSibling.textContent, b.previousElementSibling); else if (v[0] === '#') copier($(v).textContent, $(v), $(v).dataset.fait); else copier(v, $('code', b), 'Commande copiée. Collez-la dans votre terminal.');
   });
   // La demande d'un skill n'entre dans la page qu'à l'ouverture de sa ligne.
   $$('[data-p]').forEach((d) => d.addEventListener('toggle', () => { if (d.open && !$('.consigne', d)) d.append(creer('div', { class: 'consigne' }, creer('p', { text: d.dataset.p }), creer('button', { type: 'button', class: 'bouton petit', 'data-copie': '', text: 'Copier la demande' }))); }));

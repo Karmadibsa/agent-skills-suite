@@ -4,6 +4,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Dep
 
 ## Non publié
 
+- **Site** : une scène montre ce que le plugin bloque, et l'installation propose le plugin pour Claude Code et Codex. Le prompt à copier choisit la bonne méthode selon l'outil.
+
 ## 1.1.0 — 2026-12-28
 
 - **Deux agents relecteurs** dans le plugin Claude Code : `relecteur-interface` et `relecteur-code` relisent un travail terminé avec un regard neuf, en lecture seule. `ux-ui-design` 3.22.0 et `clean-code-security` 2.8.0 les lancent avant de livrer un travail important.

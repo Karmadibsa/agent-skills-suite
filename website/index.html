@@ -178,19 +178,45 @@
       <div><h2 id="t-savoir">Et 51 fiches pour savoir pourquoi.</h2><p>Chaque règle dit d’où elle vient : la loi, une étude, une habitude du métier ou un simple avis.</p><a class="bouton" href="connaissances/">Lire les fiches</a></div></div>
   </section>
 
+  <section id="gardes" class="gardes tard" aria-labelledby="t-gardes">
+    <div class="cadre">
+      <div class="dit"><h2 id="t-gardes">Elle allait publier votre clé secrète.</h2>
+        <p>Le plugin, c’est toute la suite en une seule installation. Dans Claude Code, il surveille aussi votre IA et l’arrête s’il voit une clé reconnaissable ou un fichier que vous avez déclaré privé.</p>
+        <p>Pour un travail important, il ajoute un relecteur : une seconde IA, qui ne peut rien modifier, cherche les défauts avant vous.</p>
+        <a class="bouton" href="#installer">Installer le plugin</a></div>
+      <figure class="arret">
+        <ol><li class="ia"><b>Votre IA</b>C’est prêt, j’enregistre le projet.</li>
+          <li class="stop"><b>Le plugin</b>Commit bloqué : une clé secrète ou un fichier privé serait publié.<code>config.js, ligne 12 : clé Stripe (sk_liv…)</code></li>
+          <li class="ia"><b>Votre IA</b>Je retire la clé du fichier et je recommence.</li></ol>
+        <img src="assets/site/portrait-3.avif" width="678" height="663" alt="" loading="lazy">
+        <figcaption>Exemple fictif, vrai message du plugin.</figcaption>
+      </figure></div>
+  </section>
+
   <section id="installer" class="nuit fin tard" aria-labelledby="t-inst">
     <div class="cadre">
       <div class="pose"><h2 id="t-inst">Collez ceci dans votre IA. Elle installe et vous guide.</h2>
-        <p>Pour Claude Code, Cursor, Codex, Gemini CLI et les autres outils compatibles.</p>
+        <p>Dans Claude Code et Codex, elle installe le plugin. Dans Cursor, Gemini CLI et les autres outils compatibles, les 28 skills seuls.</p>
         <button type="button" class="bouton" data-copie="#consigne">Copier le prompt complet</button></div>
       <pre id="consigne" tabindex="0" aria-label="Prompt complet">Installe la suite Agent Skills dans ce projet, puis démarre :
-1. Lance : npx skills add Karmadibsa/agent-skills-suite
-2. Si Node.js n&#x27;est pas disponible, clone https://github.com/Karmadibsa/agent-skills-suite dans un dossier temporaire et copie le contenu de son dossier skills/ dans le dossier de skills de ton outil (.claude/skills/ pour Claude Code, .cursor/skills/ pour Cursor, .agents/skills/ sinon), puis supprime le dossier temporaire.
-3. Vérifie que le dossier start-here est bien présent et dis-moi où les skills ont été installés.
+1. Installe-la selon ton outil :
+   - Claude Code : claude plugin marketplace add Karmadibsa/agent-skills-suite, puis claude plugin install suite@karmadibsa
+   - Codex : codex plugin marketplace add Karmadibsa/agent-skills-suite, puis codex plugin add suite@karmadibsa
+   - autre outil, ou si la commande n&#x27;existe pas : npx skills add Karmadibsa/agent-skills-suite
+2. Si rien de cela ne marche, clone https://github.com/Karmadibsa/agent-skills-suite dans un dossier temporaire et copie le contenu de son dossier skills/ dans le dossier de skills de ton outil (.claude/skills/ pour Claude Code, .cursor/skills/ pour Cursor, .agents/skills/ sinon), puis supprime le dossier temporaire.
+3. Vérifie que le skill start-here est bien présent et dis-moi où les skills ont été installés. S&#x27;il n&#x27;est pas encore chargé, lis son fichier SKILL.md à cet endroit. Dans Claude Code, dis-moi aussi si le plugin est actif et vérifie que Python 3.9 ou plus est présent ; sinon, explique-moi comment l&#x27;installer.
 4. Utilise le skill start-here : pose-moi au plus 3 questions et crée .agents/profile.md.
 5. Si le projet contient déjà du code : utilise ensuite le skill full-project-audit en lecture seule (interface, code, sécurité, données, tests, performance, conformité juridique), écris le rapport dans docs/audit/ et propose-moi un plan de correction par petits lots.
    Si le projet démarre de zéro : utilise ensuite project-discovery-validation et avançons étape par étape, en me demandant mon accord avant chaque étape.
 Ne modifie aucun autre fichier du projet sans me demander.</pre>
+      <div class="voies" id="plugin"><h3>Ou installez le plugin <span class="uni">vous-même</span>, dans un terminal.</h3>
+        <div><h4>Claude Code</h4><p>28 skills, les blocages et les relecteurs. Python 3.9 ou plus est nécessaire.</p>
+          <pre id="c-claude" tabindex="0" aria-label="Commandes pour Claude Code" data-fait="Commandes copiées. Collez-les dans votre terminal.">claude plugin marketplace add Karmadibsa/agent-skills-suite
+claude plugin install suite@karmadibsa</pre><button type="button" class="bouton petit" data-copie="#c-claude" aria-label="Copier les commandes pour Claude Code">Copier</button><p class="maj">Mises à jour automatiques : dans Claude Code, tapez <code>/plugin</code>, puis activez-les pour karmadibsa dans l’onglet Marketplaces.</p></div>
+        <div><h4>Codex</h4><p>28 skills, sans les blocages ni les relecteurs.</p>
+          <pre id="c-codex" tabindex="0" aria-label="Commandes pour Codex" data-fait="Commandes copiées. Collez-les dans votre terminal.">codex plugin marketplace add Karmadibsa/agent-skills-suite
+codex plugin add suite@karmadibsa</pre><button type="button" class="bouton petit" data-copie="#c-codex" aria-label="Copier les commandes pour Codex">Copier</button><p class="maj">Pour mettre à jour : <code>codex plugin marketplace upgrade karmadibsa</code></p></div>
+      </div>
       <div class="faq" id="faq">
         <details><summary>Est-ce gratuit ?</summary><p>Oui. Les textes sont sous licence CC BY-SA 4.0, le code et les composants sous licence MIT. Votre assistant IA et votre hébergeur gardent leurs propres tarifs.</p></details>
         <details><summary>Ça marche sur un projet déjà commencé ?</summary><p>Oui. L’audit lit d’abord votre projet sans rien modifier, puis propose un plan.</p></details>
